@@ -1,4 +1,5 @@
 {
+  "homepage": ".",
   "name": "accio-boardfront",
   "version": "0.1.0",
   "private": true,
