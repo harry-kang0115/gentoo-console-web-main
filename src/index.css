@@ -7,6 +7,57 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style:normal;
+  font-weight:100;
+  src:url("./style/fonts/NanumSquareNeoTTF-aLt.woff") format('woff'); /* thin */
+}
+@font-face {
+  font-family:NanumSquareNeo;
+  font-style:normal;
+  font-weight:400;
+  src:url("./style/fonts/NanumSquareNeoTTF-bRg.woff") format('woff'); /* regular == normal */ 
+}	
+@font-face {
+  font-family:NanumSquareNeo;
+  font-style:normal;
+  font-weight:700;
+  src:url("./style/fonts/NanumSquareNeoTTF-cBd.woff") format('woff'); /* bold */ 
+}	
+@font-face {
+  font-family:NanumSquareNeo;
+  font-style:normal;
+  font-weight:800;
+  src:url("./style/fonts/NanumSquareNeoTTF-dEb.woff") format('woff'); /* extra bold */ 
+}	
+@font-face {
+  font-family:NanumSquareNeo;
+  font-style:normal;
+  font-weight:900;
+  src:url("./style/fonts/NanumSquareNeoTTF-eHv.woff") format('woff'); /* heavy */
+}
+
+html, body {
+  background-color: #e0e4ec;
+  width: 100vw;
+  height: 100vh;
+  font-family: "NanumSquareNeo";
+  font-weight: 400;
+}
+
+div, span, button {
+  box-sizing: border-box;
+  font-family: "NanumSquareNeo";
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, p, a {
+  margin: 0;
+  font-family: "NanumSquareNeo";
+  font-weight: 400;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
