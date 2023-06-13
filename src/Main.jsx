@@ -15,9 +15,9 @@ const Main = () => {
                 <SideMenu>
                     <MenuGroup>
                         <p>G.Console</p>
-                        <Menu><MenuIcons /> Overview</Menu>
-                        <Menu><MenuIcons /> Products</Menu>
-                        <Menu><MenuIcons /> Settings</Menu>
+                        <Menu><MenuIcons /> 커머스 지표</Menu>
+                        <Menu><MenuIcons /> 키워드 분석</Menu>
+                        <Menu><MenuIcons /> 상품 관리</Menu>
                     </MenuGroup>
                 </SideMenu>
                 <Dashboard />
@@ -29,7 +29,7 @@ const Main = () => {
 const Container = styled.div`
     width: 100%;
     height: 100vh;
-    max-width: 1080px;
+    max-width: 1280px;
     margin: auto;
     background-color: ${colors.backLight};
 `
@@ -37,7 +37,7 @@ const Container = styled.div`
 const Anchor = styled.div`
     position: absolute;
     width: 100%;
-    max-width: 1080px;
+    max-width: 1280px;
     height: 60px;
 `
 
