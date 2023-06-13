@@ -1,15 +1,12 @@
 import styled from 'styled-components';
 import { colors } from './style/colorVar';
 import Dashboard from './components/Main/Dashboard';
+import TopNav from './components/Main/TopNav';
 
 const Main = () => {
     return (
         <Container>
-            <Anchor>
-                <TopNav>
-                    <p>top nav area</p>
-                </TopNav>
-            </Anchor>
+            <TopNav />
             <Buffer />
             <Wrap>
                 <SideMenu>
@@ -32,23 +29,6 @@ const Container = styled.div`
     max-width: 1280px;
     margin: auto;
     background-color: ${colors.backLight};
-`
-
-const Anchor = styled.div`
-    position: absolute;
-    width: 100%;
-    max-width: 1280px;
-    height: 60px;
-`
-
-const TopNav = styled.div`
-    width: 100%;
-    height: 60px;
-    background-color: ${colors.base};
-    position: relative;
-    top; 0;
-    left: 0;
-    z-index: 5;
 `
 
 const Buffer = styled.div`
