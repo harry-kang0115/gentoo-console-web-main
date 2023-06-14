@@ -5,12 +5,19 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './Main';
+import Dashboard from './components/Main/Dashboard';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
   {
     path: '',
     element: <Main />,
+    children: [
+      {
+        path: '',
+        element: <Dashboard />,
+      }
+    ]
   },
 ]
 
