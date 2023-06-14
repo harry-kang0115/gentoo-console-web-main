@@ -96,9 +96,7 @@ const Content1 = () => {
     )
 }
 
-const Dashboard = () => {
-
-
+const Content2 = () => {
     const composedData = [
         {
             name: '06-07',
@@ -139,47 +137,53 @@ const Dashboard = () => {
     ];
 
     return (
+        <GridBoard gridCol="1.2fr 1.8fr">
+            <SubBoard>
+                <Headline>이번 주 클릭 전환율</Headline>
+                <Headline fontSize="24px" fontWeight="900">7.8%</Headline>
+                <br />
+                <Headline>이번 주 상품 추천수</Headline>
+                <Headline fontSize="24px" fontWeight="900">3213회</Headline>
+            </SubBoard>
+            <SubBoard>
+                <ChartWrap>
+                    <ResponsiveContainer>
+                        <ComposedChart
+                            width={350}
+                            height={400}
+                            data={composedData}
+                        >
+                            <XAxis
+                                dataKey="name"
+                                stroke='#555'
+                                fontSize={"10px"}
+                                fontWeight={900}
+                            />
+                            <YAxis
+                                stroke='#555'
+                                axisLine={false}
+                                tickLine={false}
+                                fontSize={"10px"}
+                                fontWeight={900}
+                            />
+                            <Tooltip />
+                            {/* <Legend /> */}
+                            {/* <Area type="monotone" dataKey="amt" fill="#8884d8" stroke="#8884d8" /> */}
+                            <Bar dataKey="pv" barSize={30} fill={colors.main} />
+                            <Line type="monotone" dataKey="uv" stroke={colors.pointGreen} />
+                        </ComposedChart>
+                    </ResponsiveContainer>
+                </ChartWrap>
+            </SubBoard>
+        </GridBoard>
+    )
+}
+
+const Dashboard = () => {
+    return (
         <Container>
             <Content1 />
-            <GridBoard gridCol="1.2fr 1.8fr">
-                <SubBoard>
-                    <Headline>이번 주 클릭 전환율</Headline>
-                    <Headline fontSize="24px" fontWeight="900">7.8%</Headline>
-                    <br />
-                    <Headline>이번 주 상품 추천수</Headline>
-                    <Headline fontSize="24px" fontWeight="900">3213회</Headline>
-                </SubBoard>
-                <SubBoard>
-                    <ChartWrap>
-                        <ResponsiveContainer>
-                            <ComposedChart
-                                width={350}
-                                height={400}
-                                data={composedData}
-                            >
-                                <XAxis
-                                    dataKey="name"
-                                    stroke='#555'
-                                    fontSize={"10px"}
-                                    fontWeight={900}
-                                />
-                                <YAxis
-                                    stroke='#555'
-                                    axisLine={false}
-                                    tickLine={false}
-                                    fontSize={"10px"}
-                                    fontWeight={900}
-                                />
-                                <Tooltip />
-                                {/* <Legend /> */}
-                                {/* <Area type="monotone" dataKey="amt" fill="#8884d8" stroke="#8884d8" /> */}
-                                <Bar dataKey="pv" barSize={30} fill={colors.main} />
-                                <Line type="monotone" dataKey="uv" stroke={colors.pointGreen} />
-                            </ComposedChart>
-                        </ResponsiveContainer>
-                    </ChartWrap>
-                </SubBoard>
-            </GridBoard>
+            <Content2 />
             <Board />
         </Container>
     )

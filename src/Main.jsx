@@ -1,9 +1,11 @@
 import styled from 'styled-components';
 import { colors } from './style/colorVar';
-import Dashboard from './components/Main/Dashboard';
 import TopNav from './components/Main/TopNav';
+import { Link, Outlet } from 'react-router-dom';
 
 const Main = () => {
+
+
     return (
         <Container>
             <TopNav />
@@ -12,12 +14,33 @@ const Main = () => {
                 <SideMenu>
                     <MenuGroup>
                         <p>G.Console</p>
-                        <Menu><MenuIcons /> 커머스 지표</Menu>
-                        <Menu><MenuIcons /> 키워드 분석</Menu>
-                        <Menu><MenuIcons /> 상품 관리</Menu>
+                        <div style={{height: "100%"}}>
+                            <FlexRow>
+                                <Menu id="menu1" type='radio' name='menu'/>
+                                <MenuLabel for="menu1"><MenuIcons /> 커머스 지표</MenuLabel>    
+                            </FlexRow>
+                            <FlexRow>
+                                <Menu id="menu2" type='radio' name='menu'/>
+                                <MenuLabel for="menu2"><MenuIcons /> 키워드 분석</MenuLabel>    
+                            </FlexRow>
+                            <FlexRow>
+                                <Menu id="menu3" type='radio' name='menu'/>
+                                <MenuLabel for="menu3"><MenuIcons /> 상품 관리</MenuLabel>    
+                            </FlexRow>
+                        </div>
+                        <div>
+                            <FlexRow>
+                                <Menu id="menu4" type='radio' name='menu'/>
+                                <MenuLabel for="menu4"><MenuIcons /> 구독 관리</MenuLabel>    
+                            </FlexRow>
+                            <FlexRow>
+                                <Menu id="menu5" type='radio' name='menu'/>
+                                <MenuLabel for="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
+                            </FlexRow>
+                        </div>
                     </MenuGroup>
                 </SideMenu>
-                <Dashboard />
+                <Outlet />
             </Wrap>
         </Container>
     )
@@ -47,18 +70,23 @@ const Wrap = styled.div`
 const SideMenu = styled.div`
     width: 20%;
     height: 100%;
+    padding-right: 8px;
     // background-color: gray;
 `
 
-const MenuGroup = styled.ul`
-    list-style-position: inside;
-    padding-left: 20px;
-    list-style-type: none;
+const MenuGroup = styled.div`
+    height: 100%;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
     p {
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 16px;
+        font-weight: 600;
+        word-spacing: 0.3;
         margin-bottom: 8px;
+        margin-left: 8px;
     }
 `
 
@@ -69,7 +97,7 @@ const MenuIcons = styled.div`
     margin-right: 8px;
 `
 
-const Menu = styled.li`
+const Menu = styled.input`
     display: flex;
     flex-direction: row;
     height: 40px;
@@ -78,8 +106,31 @@ const Menu = styled.li`
     color: ${colors.fontGray};
     margin: 4px 0;
     align-items: center;
+
+    &[type="radio"] {
+        appearance: none;
+    }
+
+    &[type=radio]:checked + label {
+        background: ${colors.pointBlue};
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+    }
 `
 
+const MenuLabel = styled.label`
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 4px 16px;
+    font-size: 12px;
+`
+
+const FlexRow = styled.div`
+    display: flex;
+    flex-direction: row;
+`
 
 
 
