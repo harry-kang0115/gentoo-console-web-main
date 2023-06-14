@@ -103,7 +103,6 @@ const Menu = styled.input`
     height: 40px;
     font-size: 12px;
     font-weight: 800;
-    color: ${colors.fontGray};
     margin: 4px 0;
     align-items: center;
 
@@ -125,6 +124,8 @@ const MenuLabel = styled.label`
     align-items: center;
     padding: 4px 16px;
     font-size: 12px;
+    color: ${colors.fontGray};
+    font-weight: 700;
 `
 
 const FlexRow = styled.div`

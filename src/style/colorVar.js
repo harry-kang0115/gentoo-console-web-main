@@ -5,5 +5,5 @@ export const colors = {
     "backLight": "#e4f1ff",
     "backDark": "#e0e4ec",
     "base": "#ffffff",
-    "fontGray": "#bbbbbb",
+    "fontGray": "#777",
 }
