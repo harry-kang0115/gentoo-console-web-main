@@ -45,9 +45,9 @@ const Content1 = () => {
 
     return (
         <GridBoard
-            gridCol="1fr 2fr"
-            gridColStart="1"
-            gridColEnd="4"
+            $gridCol="1fr 2fr"
+            $gridColStart="1"
+            $gridColEnd="4"
         >
             <SubBoard>
                 <Headline>이번 주 사용자 수</Headline>
@@ -137,7 +137,7 @@ const Content2 = () => {
     ];
 
     return (
-        <GridBoard gridCol="1.2fr 1.8fr">
+        <GridBoard $gridCol="1.2fr 1.8fr">
             <SubBoard>
                 <Headline>이번 주 클릭 전환율</Headline>
                 <Headline fontSize="24px" fontWeight="900">7.8%</Headline>
@@ -204,9 +204,9 @@ const Board = styled.div`
 
 const GridBoard = styled(Board)`
     display: grid;
-    grid-template-columns: ${props => props.gridCol || ""};
-    grid-column-start: ${props => props.gridColStart || ""};
-    grid-column-end: ${props => props.gridColEnd || ""};
+    grid-template-columns: ${props => props.$gridCol || ""};
+    grid-column-start: ${props => props.$gridColStart || ""};
+    grid-column-end: ${props => props.$gridColEnd || ""};
 `
 
 const SubBoard = styled.div`

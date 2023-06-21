@@ -1,10 +1,25 @@
 import styled from 'styled-components';
-import { colors } from './style/colorVar';
-import TopNav from './components/Main/TopNav';
-import { Link, Outlet } from 'react-router-dom';
+import { colors } from '../style/colorVar';
+import TopNav from '../components/Main/TopNav';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 
 const Main = () => {
+    const navigate = useNavigate();
 
+    const handleNavigate = (e) => {
+        // e.preventDefault();
+        switch (e.currentTarget.id) {
+            case "menu1":
+                navigate('/');
+                break;
+            case "menu2":
+                navigate('/keyword');
+                break;
+            case "menu3":
+                navigate('/products');
+                break;
+        }
+    }
 
     return (
         <Container>
@@ -16,26 +31,26 @@ const Main = () => {
                         <p>G.Console</p>
                         <div style={{height: "100%"}}>
                             <FlexRow>
-                                <Menu id="menu1" type='radio' name='menu'/>
-                                <MenuLabel for="menu1"><MenuIcons /> 커머스 지표</MenuLabel>    
+                                <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}}/>
+                                <MenuLabel htmlFor="menu1"><MenuIcons /> 커머스 지표</MenuLabel>    
                             </FlexRow>
                             <FlexRow>
-                                <Menu id="menu2" type='radio' name='menu'/>
-                                <MenuLabel for="menu2"><MenuIcons /> 키워드 분석</MenuLabel>    
+                                <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}}/>
+                                <MenuLabel htmlFor="menu2"><MenuIcons /> 키워드 분석</MenuLabel>    
                             </FlexRow>
                             <FlexRow>
-                                <Menu id="menu3" type='radio' name='menu'/>
-                                <MenuLabel for="menu3"><MenuIcons /> 상품 관리</MenuLabel>    
+                                <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}}/>
+                                <MenuLabel htmlFor="menu3"><MenuIcons /> 상품 관리</MenuLabel>    
                             </FlexRow>
                         </div>
                         <div>
                             <FlexRow>
                                 <Menu id="menu4" type='radio' name='menu'/>
-                                <MenuLabel for="menu4"><MenuIcons /> 구독 관리</MenuLabel>    
+                                <MenuLabel htmlFor="menu4"><MenuIcons /> 구독 관리</MenuLabel>    
                             </FlexRow>
                             <FlexRow>
                                 <Menu id="menu5" type='radio' name='menu'/>
-                                <MenuLabel for="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
+                                <MenuLabel htmlFor="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
                             </FlexRow>
                         </div>
                     </MenuGroup>
@@ -68,7 +83,7 @@ const Wrap = styled.div`
 `
 
 const SideMenu = styled.div`
-    width: 20%;
+    width: 200px;
     height: 100%;
     padding-right: 8px;
     // background-color: gray;

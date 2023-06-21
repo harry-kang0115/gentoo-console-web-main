@@ -1,11 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
-import Main from './Main';
+import Main from './pages/Main';
 import Dashboard from './components/Main/Dashboard';
+import FilterLayout from './components/Keyword/FilterLayout';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -16,7 +16,15 @@ const routes = [
       {
         path: '',
         element: <Dashboard />,
-      }
+      },
+      {
+        path: 'keyword',
+        element: <FilterLayout />,
+      },
+      {
+        path: 'products',
+        element: <h1>products page</h1>,
+      },
     ]
   },
 ]
