@@ -1,47 +1,27 @@
 import styled from 'styled-components';
 import { colors } from '../../style/colorVar';
-import {
-    BarChart,
-    XAxis,
-    YAxis,
-    Tooltip,
-    Bar,
-    ResponsiveContainer,
-    ComposedChart,
-    Line
-} from 'recharts';
+import { getClickRate, getProdRate, getWAU } from '../../apis/api/kpis';
+import { getClickRateList, getProdRateList, getWAUList } from '../../apis/services/kpis';
+import { useEffect, useState } from 'react';
+import { Chart1, Chart2, Chart3 } from './Charts';
 
 const Content1 = () => {
-    const data = [
-        {
-            "date": "06-07",
-            "uv": 4000,
-        },
-        {
-            "date": "06-08",
-            "uv": 3000,
-        },
-        {
-            "date": "06-09",
-            "uv": 2000,
-        },
-        {
-            "date": "06-10",
-            "uv": 2780,
-        },
-        {
-            "date": "06-11",
-            "uv": 1890,
-        },
-        {
-            "date": "06-12",
-            "uv": 2390,
-        },
-        {
-            "date": "06-13",
-            "uv": 3490,
+    const [WAUList, setWAUList] = useState({
+        WAUdata: [0, 0, 0, 0],
+        revisit: 0,
+    });
+    let [info, setInfo] = useState([false, false]);
+
+    useEffect(() => {
+        const WAUcall = () => {
+            getWAU()
+            .then(getWAUList)
+            .then((res) => setWAUList(res))
         }
-    ];
+        WAUcall();
+    },[]);
+
+    console.log('WAU list: ', WAUList);
 
     return (
         <GridBoard
@@ -50,130 +30,141 @@ const Content1 = () => {
             $gridColEnd="4"
         >
             <SubBoard>
-                <Headline>이번 주 사용자 수</Headline>
-                <Headline
-                    fontSize="38px"
-                    fontWeight="900"
+                <KPILabel>
+                    이번 주 사용자 수 
+                    <InfoIcon
+                        src={`${process.env.PUBLIC_URL}/img/dashboard/info_FILL0_wght400_GRAD0_opsz48.svg`}
+                        onMouseOver={() => {setInfo([true, false])}}
+                        onMouseOut={() => setInfo([false, false])}
+                    />
+                    { info[0] ? <InfoModal style={{position: 'absolute'}}>한 주간 아씨오 채팅을 이용한 사용자의 수를 나타냅니다.</InfoModal> : null }
+                </KPILabel>
+                <KPILabel
+                    $fontSize="1.5em"
+                    $fontWeight="800"
                 >
-                    138명
-                </Headline>
+                    {WAUList?.WAUdata[3]}명
+                </KPILabel>
+                <br />
+                <KPILabel>
+                    이번 주 재방문자 수
+                    <InfoIcon
+                        src={`${process.env.PUBLIC_URL}/img/dashboard/info_FILL0_wght400_GRAD0_opsz48.svg`}
+                        onMouseOver={() => {setInfo([false, true])}}
+                        onMouseOut={() => setInfo([false, false])}
+                    />
+                    { info[1] ? <InfoModal style={{position: 'absolute'}}>이번주 아씨오 채팅 사용자 중 이전 사용 경험이 있는 사용자 수를 나타냅니다.</InfoModal> : null }    
+                </KPILabel>
+                <KPILabel
+                    $fontSize="1.5em"
+                    $fontWeight="800"
+                >
+                    {WAUList?.revisit}명
+                </KPILabel>
                 <HeadIcon></HeadIcon>
             </SubBoard>
             <SubBoard>
-                <ChartWrap>
-                    <ResponsiveContainer width="95%">
-                        <BarChart
-                            width={450}
-                            height={200}
-                            data={data}
-                        >
-                            <XAxis
-                                dataKey="date"
-                                interval={0}
-                                fontSize={"10px"}
-                                stroke='#555'
-                                fontWeight={900}
-                            />
-                            <YAxis
-                                axisLine={false}
-                                tickLine={false}
-                                fontSize={"10px"}
-                                stroke='#555'
-                                fontWeight={900}
-                            />
-                            <Tooltip />
-                            {/* <Legend /> */}
-                            <Bar
-                                dataKey="uv"
-                                fill={colors.pointGreen}
-                                radius={"10"}
-                            />
-                        </BarChart>
-                    </ResponsiveContainer>
-                </ChartWrap>
+                <Chart1 WAUList={WAUList}/>
             </SubBoard>
         </GridBoard>
     )
 }
 
 const Content2 = () => {
-    const composedData = [
-        {
-            name: '06-07',
-            uv: 590,
-            pv: 800,
-            amt: 1400,
-        },
-        {
-            name: '06-08',
-            uv: 868,
-            pv: 967,
-            amt: 1506,
-        },
-        {
-            name: '06-09',
-            uv: 1397,
-            pv: 1098,
-            amt: 989,
-        },
-        {
-            name: '06-10',
-            uv: 1480,
-            pv: 1200,
-            amt: 1228,
-        },
-        {
-            name: '06-11',
-            uv: 1520,
-            pv: 1108,
-            amt: 1100,
-        },
-        {
-            name: '06-12',
-            uv: 1400,
-            pv: 680,
-            amt: 1700,
-        },
-    ];
+    const [clickRateList, setClickRateList] = useState({
+        recommendCount: [0, 0, 0, 0],
+        clickRate: [0, 0, 0, 0],
+    });
+    let [info, setInfo] = useState([false, false]);
+
+    useEffect(() => {
+        const clickRateCall = () => {
+            getClickRate()
+            .then(getClickRateList)
+            .then((res) => setClickRateList(res))
+        }
+        clickRateCall();
+    },[]);
+
+    console.log('clickRate list: ', clickRateList);
 
     return (
         <GridBoard $gridCol="1.2fr 1.8fr">
             <SubBoard>
-                <Headline>이번 주 클릭 전환율</Headline>
-                <Headline fontSize="24px" fontWeight="900">7.8%</Headline>
+                <KPILabel>
+                    이번 주 클릭 전환율
+                    <InfoIcon
+                        src={`${process.env.PUBLIC_URL}/img/dashboard/info_FILL0_wght400_GRAD0_opsz48.svg`}
+                        onMouseOver={() => {setInfo([true, false])}}
+                        onMouseOut={() => setInfo([false, false])}
+                    />
+                    { info[0] ? <InfoModal style={{position: 'absolute'}}>채팅에서 제공한 추천 중 사용자가 클릭한 비율을 나타냅니다.</InfoModal> : null }    
+                </KPILabel>
+                <KPILabel 
+                    $fontSize="1.5em" 
+                    $fontWeight="800"
+                >
+                    {clickRateList.clickRate[3]}%
+                </KPILabel>
                 <br />
-                <Headline>이번 주 상품 추천수</Headline>
-                <Headline fontSize="24px" fontWeight="900">3213회</Headline>
+                <KPILabel>
+                    이번 주 추천 제공수
+                    <InfoIcon
+                        src={`${process.env.PUBLIC_URL}/img/dashboard/info_FILL0_wght400_GRAD0_opsz48.svg`}
+                        onMouseOver={() => {setInfo([false, true])}}
+                        onMouseOut={() => setInfo([false, false])}
+                    />
+                    { info[1] ? <InfoModal style={{position: 'absolute'}}>채팅을 통해 사용자에게 제공된 추천 횟수를 나타냅니다.</InfoModal> : null }        
+                </KPILabel>
+                <KPILabel 
+                    $fontSize="1.5em" 
+                    $fontWeight="800"
+                >
+                    {clickRateList.recommendCount[3]}회
+                </KPILabel>
             </SubBoard>
             <SubBoard>
-                <ChartWrap>
-                    <ResponsiveContainer>
-                        <ComposedChart
-                            width={350}
-                            height={400}
-                            data={composedData}
-                        >
-                            <XAxis
-                                dataKey="name"
-                                stroke='#555'
-                                fontSize={"10px"}
-                                fontWeight={900}
-                            />
-                            <YAxis
-                                stroke='#555'
-                                axisLine={false}
-                                tickLine={false}
-                                fontSize={"10px"}
-                                fontWeight={900}
-                            />
-                            <Tooltip />
-                            {/* <Legend /> */}
-                            {/* <Area type="monotone" dataKey="amt" fill="#8884d8" stroke="#8884d8" /> */}
-                            <Bar dataKey="pv" barSize={30} fill={colors.main} />
-                            <Line type="monotone" dataKey="uv" stroke={colors.pointGreen} />
-                        </ComposedChart>
-                    </ResponsiveContainer>
-                </ChartWrap>
+                <Chart2 clickRateList={clickRateList}/>
+            </SubBoard>
+        </GridBoard>
+    )
+}
+
+const Content3 = () => {
+    const [prodRateList, setProdRateList] = useState();
+    let [info, setInfo] = useState([false]);
+
+    useEffect(() => {
+        const prodRateCall = () => {
+            getProdRate()
+            .then(getProdRateList)
+            .then((res) => setProdRateList(res))
+        }
+        prodRateCall();
+    },[]);
+
+    console.log('prodRate list: ', prodRateList);
+
+    return (
+        <GridBoard $gridRow="1.1fr 2.9fr">
+            <SubBoard>
+                <br /><br />
+                <KPILabel>
+                    이번 주 노출된 상품
+                    <InfoIcon
+                        src={`${process.env.PUBLIC_URL}/img/dashboard/info_FILL0_wght400_GRAD0_opsz48.svg`}
+                        onMouseOver={() => {setInfo([true])}}
+                        onMouseOut={() => setInfo([false])}
+                    />
+                    { info[0] ? <InfoModal style={{position: 'absolute'}}>전체 상품 갯수 중 아씨오 추천을 통해 노출된 상품 갯수를 나타냅니다.</InfoModal> : null }    
+                </KPILabel>
+                <KPILabel
+                    $fontSize="1.5em"
+                    $fontWeight="800"
+                >{prodRateList?.impression}개</KPILabel>
+            </SubBoard>
+            <SubBoard>
+                <Chart3 prodRateList={prodRateList}/>
             </SubBoard>
         </GridBoard>
     )
@@ -184,7 +175,7 @@ const Dashboard = () => {
         <Container>
             <Content1 />
             <Content2 />
-            <Board />
+            <Content3 />
         </Container>
     )
 };
@@ -205,6 +196,7 @@ const Board = styled.div`
 const GridBoard = styled(Board)`
     display: grid;
     grid-template-columns: ${props => props.$gridCol || ""};
+    grid-template-rows: ${props => props.$gridRow || ""};
     grid-column-start: ${props => props.$gridColStart || ""};
     grid-column-end: ${props => props.$gridColEnd || ""};
 `
@@ -212,7 +204,7 @@ const GridBoard = styled(Board)`
 const SubBoard = styled.div`
     width: 100%;
     // background-color: green;
-    margin: 4px;
+    // margin: 4px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -220,28 +212,32 @@ const SubBoard = styled.div`
     justify-content: center;
 `
 
-const Headline = styled.p`
-    font-size: ${props => props.fontSize || "18px"};
-    font-weight: ${props => props.fontWeight || 800};
-    line-height: 1.4;
-    margin-bottom: 8px;
+const KPILabel = styled.p`
+    font-size: ${props => props.$fontSize || "0.8em"};
+    font-weight: ${props => props.$fontWeight || 800};
+    line-height: 1.5;
+`
+
+const InfoIcon = styled.img`
+    width: 16px;
+    margin: 0 4px;
+`
+
+const InfoModal = styled.span`
+    width: 140px;
+    padding: 8px;
+    border-radius: 5px;
+    background-color: ${colors.backDark};
+    color: ${colors.fontGray};
+    font-size: 12px;
+    word-break: keep-all;
 `
 
 const HeadIcon = styled.div`
-    width: 60px;
-    height: 60px;
+    width: 40px;
+    height: 40px;
+    margin-top: 8px;
     background: url("/img/dashboard/trending_up_FILL0_wght700_GRAD0_opsz48.svg");
-`
-
-const ChartWrap = styled.div`
-    width: 90%;
-    height: 80%;
-    padding-top: 16px;
-    margin: 0 16px;
-    border-radius: 10px;
-    // background: ${colors.backLight};
-    display: flex;
-    align-items: center;
 `
 
 export default Dashboard
