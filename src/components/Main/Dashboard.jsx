@@ -181,8 +181,9 @@ const Dashboard = () => {
 };
 
 const Container = styled.div`
-    width: 80%;
+    width: 100%;
     height: 100%;
+    padding: 32px;
     display: grid;
     grid-template-columns: 2.8fr 1.2fr;
 `

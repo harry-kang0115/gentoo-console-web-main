@@ -50,6 +50,7 @@ html, body {
   font-family: "NanumSquareNeo", "Noto Sans", sans-serif;
   font-weight: 400;
   transform: rotate(0.04deg);
+  overflow-x: hidden;
 }
 
 div, span, button {

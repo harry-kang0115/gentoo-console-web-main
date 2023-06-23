@@ -6,6 +6,8 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './pages/Main';
 import Dashboard from './components/Main/Dashboard';
 import FilterLayout from './components/Keyword/FilterLayout';
+import Product from './components/Products/Product';
+import Usage from './components/Usage/Usage';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -23,7 +25,11 @@ const routes = [
       },
       {
         path: 'products',
-        element: <h1>products page</h1>,
+        element: <Product />,
+      },
+      {
+        path: 'usage',
+        element: <Usage />,
       },
     ]
   },

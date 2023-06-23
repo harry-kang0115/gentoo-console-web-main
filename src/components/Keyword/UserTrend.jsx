@@ -1,8 +1,11 @@
 import styled from 'styled-components';
+import Prep from '../Prep';
 
 const UserTrend = () => {
     return (
-        <h1>user trend comp</h1>
+        <div style={{height: "90%"}}>
+            <Prep />
+        </div>
     )
 };
 
