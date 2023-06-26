@@ -3,11 +3,14 @@ import { colors } from '../style/colorVar';
 import TopNav from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import Login from './Login';
 
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
-    var [clientWidth, setClientWidth] = useState(0);
+    const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
+    const [tryLogout, setTryLogout] = useState(false);
+    let [clientWidth, setClientWidth] = useState(0);
     
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout').clientWidth);
@@ -32,44 +35,74 @@ const Main = () => {
         }
     }
 
+    const handleLogout = (e) => {
+        e.preventDefault();
+        const target = e.currentTarget.id;
+
+        if (target === 'menu5') {
+            setTryLogout(true);   
+        } else if (target === 'logout-success') {
+            setTryLogout(false);
+            sessionStorage.removeItem('login');
+            setIsLogin(sessionStorage.getItem('login'));
+        } else if (target === 'logout-fail') {
+            setTryLogout(false);
+        }
+    }
+
     return (
         <Container id="main-layout">
             <TopNav />
             <Buffer />
-            <GridWrap $gridCol="200px 1fr">
-                <SideMenu>
-                    <MenuGroup>
-                        <p>G.Console</p>
-                        <div style={{height: "100%"}}>
-                            <FlexRow>
-                                <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
-                                <MenuLabel htmlFor="menu1"><MenuIcons /> 커머스 지표</MenuLabel>    
-                            </FlexRow>
-                            <FlexRow>
-                                <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/keyword'}/>
-                                <MenuLabel htmlFor="menu2"><MenuIcons /> 키워드 분석</MenuLabel>    
-                            </FlexRow>
-                            <FlexRow>
-                                <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                <MenuLabel htmlFor="menu3"><MenuIcons /> 상품 관리</MenuLabel>    
-                            </FlexRow>
-                        </div>
-                        <div>
-                            <FlexRow>
-                                <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
-                                <MenuLabel htmlFor="menu4"><MenuIcons /> 사용량 관리</MenuLabel>    
-                            </FlexRow>
-                            <FlexRow>
-                                <Menu id="menu5" type='radio' name='menu'/>
-                                <MenuLabel htmlFor="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
-                            </FlexRow>
-                        </div>
-                    </MenuGroup>
-                </SideMenu>
-                <OutletWrap>
-                    <Outlet />
-                </OutletWrap>
-            </GridWrap>
+
+            {
+                !isLogin ? 
+                <Login isLogin={isLogin} setIsLogin={setIsLogin}/> :
+                <GridWrap $gridCol="200px 1fr">
+                    <SideMenu>
+                        <MenuGroup>
+                            <p>G.Console</p>
+                            <div style={{height: "100%"}}>
+                                <FlexRow>
+                                    <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
+                                    <MenuLabel htmlFor="menu1"><MenuIcons /> 커머스 지표</MenuLabel>    
+                                </FlexRow>
+                                <FlexRow>
+                                    <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/keyword'}/>
+                                    <MenuLabel htmlFor="menu2"><MenuIcons /> 키워드 분석</MenuLabel>    
+                                </FlexRow>
+                                <FlexRow>
+                                    <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
+                                    <MenuLabel htmlFor="menu3"><MenuIcons /> 상품 관리</MenuLabel>    
+                                </FlexRow>
+                            </div>
+                            <div>
+                                <FlexRow>
+                                    <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
+                                    <MenuLabel htmlFor="menu4"><MenuIcons /> 사용량 관리</MenuLabel>    
+                                </FlexRow>
+                                <FlexRow>
+                                    <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
+                                    <MenuLabel htmlFor="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
+                                </FlexRow>
+                                {
+                                    tryLogout ?
+                                    <LogoutModal>
+                                        <span onClick={() => {setTryLogout(false)}}>x</span>
+                                        <p>로그아웃 하시겠습니까?</p>
+                                        <button id="logout-fail" onClick={(e) => {handleLogout(e)}}>취소</button>
+                                        <button id="logout-success" onClick={(e) => {handleLogout(e)}} style={{backgroundColor: colors.pointBlue, color: colors.base}}>로그아웃</button>
+                                    </LogoutModal> :
+                                    null
+                                }
+                            </div>
+                        </MenuGroup>
+                    </SideMenu>
+                    <OutletWrap>
+                        <Outlet />
+                    </OutletWrap>
+                </GridWrap>
+            }
         </Container>
     )
 };
@@ -171,6 +204,44 @@ const OutletWrap = styled.div`
     height: calc(100vh - 60px - 16px);
 `
 
+const LogoutModal = styled.div`
+    position: absolute;
+    top: 40%;
+    left: 40%;
+    width: 300px;
+    height: 150px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 1px 1px 3px ${colors.fontGray};
+    z-index: 10;
+
+    span {
+        position: relative;
+        top: 5%;
+        left: 90%;
+        cursor: pointer;
+    }
+
+    p {
+        text-align: center;
+        position: relative;
+        top: 16%;
+    }
+
+    button {
+        position: relative;
+        top: 22%;
+        left: 17%;
+        width: 30%;
+        margin: 4px;
+        background-color: ${colors.backDark};
+        border: none;
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+
+`
 
 
 export default Main
