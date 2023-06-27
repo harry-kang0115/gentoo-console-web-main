@@ -1,24 +1,24 @@
 import styled from 'styled-components';
 import { colors } from '../../style/colorVar';
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import { ko } from 'date-fns/esm/locale';
 
 import "react-datepicker/dist/react-datepicker.css";
 import ProductTrend from './ProductTrend';
 import UserTrend from './UserTrend';
+import { getKeywords } from '../../apis/api/kpis';
+import { getKeywordsList } from '../../apis/services/kpis';
 
 const Calendar = (props) => {
-    // const today = new Date();
-    const today = new Date(2023, 5, 15);
-    const nextWeek = new Date(today);
+    const today = new Date();
+    const lastWeek = new Date(today);
 
-    nextWeek.setDate(today.getDate() + 7);
+    lastWeek.setDate(today.getDate() - 7);
 
-    // const [startDate, setStartDate] = useState(new Date());
-    const [startDate, setStartDate] = useState(today);
-    const [endDate, setEndDate] = useState(new Date(nextWeek));
+    const [startDate, setStartDate] = useState(new Date(lastWeek));
+    const [endDate, setEndDate] = useState(today);
 
     let expStartDate = props.expStartDate;
     let expEndDate = props.expEndDate;
@@ -52,16 +52,39 @@ const Calendar = (props) => {
 };
 
 const FilterLayout = () => {
-    const tagData = ["달달", "입문", "상 받은 거", "과일향", "도수 낮은"];
+    const tagData2 = ["달달", "입문", "상 받은 거", "과일향", "도수 낮은"];
     let [selectedTag, setSelectedTag] = useState(new Array());
     let [toggle, setToggle] = useState('product');
 
-    // let [startDate, setStartDate] = useState(new Date());
-    let [startDate, setStartDate] = useState(new Date(2023, 5, 15));
-    let [endDate, setEndDate] = useState(new Date());
+    const today = new Date();
+    const lastWeek = new Date(today);
+
+    lastWeek.setDate(today.getDate() - 7);
+
+    let [startDate, setStartDate] = useState(new Date(lastWeek));
+    let [endDate, setEndDate] = useState(today);
+
+    const [keywordList, setKeywordList] = useState([0]);
+
+    useEffect(() => {
+        const call = () => {
+            getKeywords(startDate, endDate)
+            .then(getKeywordsList)
+            .then((res) => setKeywordList(res))
+        }
+        call();
+         
+    },[startDate, endDate]);
+
+    console.log('keyword list: ', keywordList);
+
+    let tagData = new Array();
+    keywordList.dialogues?.map((elem) => tagData.push(...elem.dial_keyword));
+    tagData = new Set(tagData);
+    tagData.delete('');
+    tagData = Array.from(tagData);
 
     const handleTagClick = (e) => {
-        // e.preventDefault();
         const target = e.currentTarget;
 
         let copy = [...selectedTag];
@@ -110,16 +133,51 @@ const FilterLayout = () => {
 
     console.log('date@FilterLayout: ', startDate, endDate);
 
+    const scrollRef = useRef(null);
+    const [isDrag, setIsDrag] = useState(false);
+    const [startX, setStartX] = useState();
+
+    const onDragStart = (e) => {
+        e.preventDefault();
+        setIsDrag(true);
+        setStartX(e.pageX + scrollRef.current.scrollLeft);
+    }
+
+    const onDragEnd = () => {
+        setIsDrag(false);
+    }
+
+    const onDragMove = (e) => {
+        if (isDrag) {
+            scrollRef.current.scrollLeft = startX - e.pageX;
+        }
+    }
+    
+
     return (
         <Container>
-            <TagGroup>
-                {
-                    tagData.map((tag, idx) => {
-                        return (
-                            <Tag key={idx} data-value={tag} onClick={(e) => {handleTagClick(e)}}>#{tag}</Tag>
-                        )
-                    })
-                }
+            <TagGroup 
+                onMouseDown={(e) => {onDragStart(e)}}
+                onMouseMove={(e) => {onDragMove(e)}}
+                onMouseUp={onDragEnd}
+                onMouseLeave={onDragEnd}
+                ref={scrollRef}    
+            >
+                <TagWrap>
+                    {
+                        tagData.map((tag, idx) => {
+                            return (
+                                <Tag 
+                                    key={idx} 
+                                    data-value={tag} 
+                                    onClick={(e) => {handleTagClick(e)}}  
+                                >
+                                    #{tag}
+                                </Tag>
+                            )
+                        })
+                    }
+                </TagWrap>
             </TagGroup>
             <FlexWrap $justifyContent="space-between" $margin="16px 0 0 0" >
                 <ToggleGroup>
@@ -130,7 +188,7 @@ const FilterLayout = () => {
             </FlexWrap>
             {
                 toggle === 'product' ?
-                <ProductTrend tag={selectedTag} startDate={startDate} endDate={endDate} /> :
+                <ProductTrend selectedTag={selectedTag} keywordList={keywordList} startDate={startDate} endDate={endDate} /> :
                 <UserTrend />
             }
         </Container>
@@ -170,7 +228,24 @@ const ToggleGroup = styled.span`
 
 const TagGroup = styled.div`
     width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
     margin: 8px 0;
+    overflow-x: scroll;
+    overflow-y: hidden;
+
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+
+    &::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera*/
+    }
+`
+
+const TagWrap = styled.div`
+    white-space: nowrap;
+    width: 1px;
 `
 
 const Tag = styled.span`

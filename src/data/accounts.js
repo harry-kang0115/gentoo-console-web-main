@@ -1,5 +1,9 @@
 export const accounts = [
     {
+        id: 'a',
+        password: 'a',
+    },
+    {
         id: 'waddle',
         password: 'wdwd0417!',
     },

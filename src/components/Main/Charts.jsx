@@ -151,14 +151,14 @@ export const Chart3 = (props) => {
 
     return (
         <ResponsiveContainer width="100%" height="70%">
-            <PieChart width={400} height={300}>
+            <PieChart width={"100%"} height={"100%"}>
                 <Pie
                     data={prodRateData.data}
                     cx="50%"
                     cy="50%"
                     labelLine={false}
                     label={renderCustomizedLabel}
-                    outerRadius={100}
+                    outerRadius={"100%"}
                     fill="#8884d8"
                     dataKey="value"
                 >

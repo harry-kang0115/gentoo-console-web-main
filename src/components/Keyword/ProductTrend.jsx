@@ -9,40 +9,52 @@ const ProductTrend = (props) => {
     const endDate = `${props.endDate.getFullYear()}-${props.endDate.getMonth()+1}-${props.endDate.getDate()}`;
     const [dialogues, setDialogues] = useState();
     const [topKeywords, setTopKeywords] = useState();
+    const selectedTag = props.selectedTag;
+    const keywordList = props.keywordList;
+    
+    let selectedArr = [];
+    let interKeyword = [];
 
-    // useEffect(() => {
-    //     console.log('date@ProductTrend: ', startDate, endDate);
-    //     const promise = getKeywords(startDate, endDate);
-    //     const getData = () => {
-    //         promise.then((results) => {
-    //             setDialogues(results.dialogues);
-    //             setTopKeywords(results.topKeywords);
-    //         })
-    //     };
-    //     getData();
-    // }, [startDate, endDate])
-    // console.log('getRes: ', dialogues, topKeywords);
-    // console.log('selected tag: ', tag);
+    const findSelected = (compared) => {
+        let count = 0;
+        // console.log('init: ', selectedTag, compared, count);
+        selectedTag.map((tag) => {
+            if (compared.includes(tag)) count++;
+        })
+        // console.log('after: ', count);
+        if (selectedTag.length === count) {return compared}
+        else {return false}
+    }
 
-    const [keywordList, setKeywordList] = useState([0]);
+    const findIntersact = (selectedArr) => {
+        let flattenedArr = selectedArr.flat();
+        let uniqueArr = [...new Set(flattenedArr)];
 
-    useEffect(() => {
-        const call = () => {
-            getKeywords(startDate, endDate)
-            .then(getKeywordsList)
-            .then((res) => setKeywordList(res))
+        let intersaction = uniqueArr;
+        
+        for (let i=0; i<selectedArr.length; i++) {
+            intersaction = intersaction.filter(x => selectedArr[i].includes(x));
         }
-        call();
-         
-    },[startDate, endDate]);
 
-    console.log('keyword list: ', keywordList);
+        intersaction = intersaction.filter(x => !selectedTag.includes(x));
+        console.log('ints: ', intersaction);
+        return intersaction
+    }
+
+    if (selectedTag.length !== 0) {
+        keywordList.dialogues?.map((elem) => {
+            let res = findSelected(elem.dial_keyword);
+            if (res) selectedArr.push(res);
+            console.log('selectedArr', selectedArr);
+        })
+        interKeyword = findIntersact(selectedArr);
+    };
     
     return (
         <Container>
             <GridWrap $gridRow="0.5fr 0.5fr 3fr">
                 <Summary>
-                    <span>#{props.tag.join(' #')}</span> 과 함께 등장한 키워드는 <span>#입문 #제주도</span> 입니다
+                    <span>#{selectedTag.join(' #')}</span> 과 함께 등장한 키워드는 <span>#{interKeyword.join(' #')}</span> 입니다
                 </Summary>
                 <Summary>
                     <span>{startDate} ~ {endDate}</span> 기간 동안에는 <span>#{keywordList?.topKeywordsArr?.join(" #")}</span> 의 키워드가 가장 많이 검색 되었어요!

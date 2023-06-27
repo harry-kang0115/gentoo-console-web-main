@@ -2,14 +2,22 @@ import styled from 'styled-components';
 import { colors } from '../../style/colorVar';
 
 const TopNav = () => {
+    const username = sessionStorage.getItem('login');
+    console.log('username: ', username);
     return (
         <Anchor>
             <Container>
                 <Logo />
                 <Profile>
-                    <ProfileImg />
-                    <p>{"user "}님</p>
-                    <DropImg />
+                    {
+                        username === null ?
+                        null :
+                        <>
+                            <ProfileImg />
+                            <p>{username}님</p>
+                            <DropImg />
+                        </>
+                    }
                 </Profile>
             </Container>
         </Anchor>

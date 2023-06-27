@@ -37,7 +37,7 @@ const Content1 = () => {
                         onMouseOver={() => {setInfo([true, false])}}
                         onMouseOut={() => setInfo([false, false])}
                     />
-                    { info[0] ? <InfoModal style={{position: 'absolute'}}>한 주간 아씨오 채팅을 이용한 사용자의 수를 나타냅니다.</InfoModal> : null }
+                    { info[0] ? <InfoModal>한 주간 아씨오 채팅을 이용한 사용자의 수를 나타냅니다.</InfoModal> : null }
                 </KPILabel>
                 <KPILabel
                     $fontSize="1.5em"
@@ -53,7 +53,7 @@ const Content1 = () => {
                         onMouseOver={() => {setInfo([false, true])}}
                         onMouseOut={() => setInfo([false, false])}
                     />
-                    { info[1] ? <InfoModal style={{position: 'absolute'}}>이번주 아씨오 채팅 사용자 중 이전 사용 경험이 있는 사용자 수를 나타냅니다.</InfoModal> : null }    
+                    { info[1] ? <InfoModal>이번주 아씨오 채팅 사용자 중 이전 사용 경험이 있는 사용자 수를 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel
                     $fontSize="1.5em"
@@ -98,7 +98,7 @@ const Content2 = () => {
                         onMouseOver={() => {setInfo([true, false])}}
                         onMouseOut={() => setInfo([false, false])}
                     />
-                    { info[0] ? <InfoModal style={{position: 'absolute'}}>채팅에서 제공한 추천 중 사용자가 클릭한 비율을 나타냅니다.</InfoModal> : null }    
+                    { info[0] ? <InfoModal>채팅에서 제공한 추천 중 사용자가 클릭한 비율을 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel 
                     $fontSize="1.5em" 
@@ -114,7 +114,7 @@ const Content2 = () => {
                         onMouseOver={() => {setInfo([false, true])}}
                         onMouseOut={() => setInfo([false, false])}
                     />
-                    { info[1] ? <InfoModal style={{position: 'absolute'}}>채팅을 통해 사용자에게 제공된 추천 횟수를 나타냅니다.</InfoModal> : null }        
+                    { info[1] ? <InfoModal>채팅을 통해 사용자에게 제공된 추천 횟수를 나타냅니다.</InfoModal> : null }        
                 </KPILabel>
                 <KPILabel 
                     $fontSize="1.5em" 
@@ -156,7 +156,7 @@ const Content3 = () => {
                         onMouseOver={() => {setInfo([true])}}
                         onMouseOut={() => setInfo([false])}
                     />
-                    { info[0] ? <InfoModal style={{position: 'absolute'}}>전체 상품 갯수 중 아씨오 추천을 통해 노출된 상품 갯수를 나타냅니다.</InfoModal> : null }    
+                    { info[0] ? <InfoModal>전체 상품 갯수 중 아씨오 추천을 통해 노출된 상품 갯수를 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel
                     $fontSize="1.5em"
@@ -186,6 +186,7 @@ const Container = styled.div`
     padding: 32px;
     display: grid;
     grid-template-columns: 2.8fr 1.2fr;
+    grid-template-rows: 2fr 2fr;
 `
 
 const Board = styled.div`
@@ -225,6 +226,7 @@ const InfoIcon = styled.img`
 `
 
 const InfoModal = styled.span`
+    position: absolute;
     width: 140px;
     padding: 8px;
     border-radius: 5px;
