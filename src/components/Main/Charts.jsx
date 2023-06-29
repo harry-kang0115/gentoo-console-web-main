@@ -95,7 +95,7 @@ export const Chart2 = (props) => {
             <ResponsiveContainer>
                 <ComposedChart
                     width={350}
-                    height={400}
+                    height={200}
                     data={clickRateData}
                 >
                     <XAxis
@@ -138,12 +138,12 @@ export const Chart3 = (props) => {
     }
 
     const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
-        const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+        const radius = innerRadius + (outerRadius - innerRadius) * 0.3;
         const x = cx + radius * Math.cos(-midAngle * prodRateData.RADIAN);
         const y = cy + radius * Math.sin(-midAngle * prodRateData.RADIAN);
 
         return (
-            <text x={x} y={y} fill="#eee" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
+            <text x={x} y={y} fill="#eee" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central" fontSize={"1rem"}>
                 {`${(percent * 100).toFixed(0)}%`}
             </text>
         );

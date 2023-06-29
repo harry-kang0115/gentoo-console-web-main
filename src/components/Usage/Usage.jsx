@@ -64,7 +64,7 @@ const Usage = () => {
 const Container = styled.div`
     width: 100%;
     height: 100%;
-    padding: 32px;
+    padding: 0 32px 16px 32px;
 `
 
 const Wrap = styled.div`
@@ -99,6 +99,10 @@ const ProgressLabel = styled.div`
     width: 100%;
     display: flex;
     justify-content: space-between;
+
+    p {
+        margin-bottom: 8px;
+    }
 `
 
 const ProgressBar = styled.progress`

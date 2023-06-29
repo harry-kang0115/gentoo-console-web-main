@@ -52,7 +52,7 @@ const ProductTrend = (props) => {
     
     return (
         <Container>
-            <GridWrap $gridRow="0.5fr 0.5fr 3fr">
+            <GridWrap $gridRow="0.3fr 0.3fr 3.4fr">
                 <Summary>
                     <span>#{selectedTag.join(' #')}</span> 과 함께 등장한 키워드는 <span>#{interKeyword.join(' #')}</span> 입니다
                 </Summary>
@@ -94,7 +94,7 @@ const ProductTrend = (props) => {
 
 const Container = styled.div`
     width: 100%;
-    height: 90%;
+    height: calc(100vh - 198px);
     background-color: ${colors.base};
     padding: 16px;
     padding-bottom: 32px;

@@ -7,6 +7,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body::-webkit-scrollbar {
+  display: none;
+}
+
 @font-face {
   font-family: NanumSquareNeo;
   font-style:normal;
@@ -51,6 +55,10 @@ html, body {
   font-weight: 400;
   transform: rotate(0.04deg);
   overflow-x: hidden;
+
+  -webkit-text-size-adjust: none;
+	-moz-text-size-adjust: none;
+	-ms-text-size-adjust: none;
 }
 
 div, span, button {

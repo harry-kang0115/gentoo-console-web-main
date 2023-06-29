@@ -40,7 +40,7 @@ const Content1 = () => {
                     { info[0] ? <InfoModal>한 주간 아씨오 채팅을 이용한 사용자의 수를 나타냅니다.</InfoModal> : null }
                 </KPILabel>
                 <KPILabel
-                    $fontSize="1.5em"
+                    $fontSize="1.5rem"
                     $fontWeight="800"
                 >
                     {WAUList?.WAUdata[3]}명
@@ -56,7 +56,7 @@ const Content1 = () => {
                     { info[1] ? <InfoModal>이번주 아씨오 채팅 사용자 중 이전 사용 경험이 있는 사용자 수를 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel
-                    $fontSize="1.5em"
+                    $fontSize="1.5rem"
                     $fontWeight="800"
                 >
                     {WAUList?.revisit}명
@@ -101,7 +101,7 @@ const Content2 = () => {
                     { info[0] ? <InfoModal>채팅에서 제공한 추천 중 사용자가 클릭한 비율을 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel 
-                    $fontSize="1.5em" 
+                    $fontSize="1.5rem" 
                     $fontWeight="800"
                 >
                     {clickRateList.clickRate[3]}%
@@ -117,7 +117,7 @@ const Content2 = () => {
                     { info[1] ? <InfoModal>채팅을 통해 사용자에게 제공된 추천 횟수를 나타냅니다.</InfoModal> : null }        
                 </KPILabel>
                 <KPILabel 
-                    $fontSize="1.5em" 
+                    $fontSize="1.5rem" 
                     $fontWeight="800"
                 >
                     {clickRateList.recommendCount[3]}회
@@ -148,7 +148,6 @@ const Content3 = () => {
     return (
         <GridBoard $gridRow="1.1fr 2.9fr">
             <SubBoard>
-                <br /><br />
                 <KPILabel>
                     이번 주 노출된 상품
                     <InfoIcon
@@ -156,10 +155,10 @@ const Content3 = () => {
                         onMouseOver={() => {setInfo([true])}}
                         onMouseOut={() => setInfo([false])}
                     />
-                    { info[0] ? <InfoModal>전체 상품 갯수 중 아씨오 추천을 통해 노출된 상품 갯수를 나타냅니다.</InfoModal> : null }    
+                    { info[0] ? <InfoModal $width="110px">전체 상품 갯수 중 아씨오 추천을 통해 노출된 상품 갯수를 나타냅니다.</InfoModal> : null }    
                 </KPILabel>
                 <KPILabel
-                    $fontSize="1.5em"
+                    $fontSize="1.5rem"
                     $fontWeight="800"
                 >{prodRateList?.impression}개</KPILabel>
             </SubBoard>
@@ -183,7 +182,7 @@ const Dashboard = () => {
 const Container = styled.div`
     width: 100%;
     height: 100%;
-    padding: 32px;
+    padding: 0 16px 16px 16px;
     display: grid;
     grid-template-columns: 2.8fr 1.2fr;
     grid-template-rows: 2fr 2fr;
@@ -215,7 +214,7 @@ const SubBoard = styled.div`
 `
 
 const KPILabel = styled.p`
-    font-size: ${props => props.$fontSize || "0.8em"};
+    font-size: ${props => props.$fontSize || "0.8rem"};
     font-weight: ${props => props.$fontWeight || 800};
     line-height: 1.5;
 `
@@ -227,13 +226,14 @@ const InfoIcon = styled.img`
 
 const InfoModal = styled.span`
     position: absolute;
-    width: 140px;
+    width: ${props => props.$width || "140px"};
     padding: 8px;
     border-radius: 5px;
     background-color: ${colors.backDark};
     color: ${colors.fontGray};
     font-size: 12px;
     word-break: keep-all;
+    z-index: 10;
 `
 
 const HeadIcon = styled.div`

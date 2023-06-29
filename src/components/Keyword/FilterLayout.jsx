@@ -200,7 +200,7 @@ const Container = styled.div`
     height: 100%;
     background-color: ${colors.backLight};
     border-radius: 10px;
-    padding: 32px;
+    padding: 0 32px 16px 32px;
 `
 
 const FlexWrap = styled.div`
