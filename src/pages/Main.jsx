@@ -11,6 +11,7 @@ const Main = () => {
     const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
     const [tryLogout, setTryLogout] = useState(false);
     let [clientWidth, setClientWidth] = useState(0);
+    const username = sessionStorage.getItem('login');
     
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout').clientWidth);
@@ -52,8 +53,8 @@ const Main = () => {
 
     return (
         <Container id="main-layout">
-            <TopNav />
-            <Buffer />
+            {/* <TopNav /> */}
+            {/* <Buffer /> */}
 
             {
                 !isLogin ? 
@@ -61,7 +62,7 @@ const Main = () => {
                 <GridWrap $gridCol="200px 1fr">
                     <SideMenu>
                         <MenuGroup>
-                            <p>G.Console</p>
+                            <p>{username}</p>
                             <div style={{height: "100%"}}>
                                 <FlexRow>
                                     <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
@@ -127,7 +128,8 @@ const GridWrap = styled.div`
     grid-column-start: ${props => props.$gridColStart || ""};
     grid-column-end: ${props => props.$gridColEnd || ""};
     // width: 100%;
-    height: calc(100vh - 60px);
+    // height: calc(100vh - 60px);
+    height: 100%;
     // display: flex;
     // flex-direction: row;
     padding: 16px;
@@ -151,7 +153,7 @@ const MenuGroup = styled.div`
         font-size: 16px;
         font-weight: 600;
         word-spacing: 0.3;
-        margin-bottom: 8px;
+        margin-bottom: 16px;
         margin-left: 8px;
     }
 `
@@ -201,7 +203,8 @@ const FlexRow = styled.div`
 
 const OutletWrap = styled.div`
     width: 100%;
-    height: calc(100vh - 60px - 16px);
+    // height: calc(100vh - 60px - 16px);
+    height: 100%;
 `
 
 const LogoutModal = styled.div`

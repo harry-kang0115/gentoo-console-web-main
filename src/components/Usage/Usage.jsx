@@ -64,7 +64,7 @@ const Usage = () => {
 const Container = styled.div`
     width: 100%;
     height: 100%;
-    padding: 0 32px 16px 32px;
+    padding: 8px 24px 24px 24px;
 `
 
 const Wrap = styled.div`

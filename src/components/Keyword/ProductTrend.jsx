@@ -94,7 +94,7 @@ const ProductTrend = (props) => {
 
 const Container = styled.div`
     width: 100%;
-    height: calc(100vh - 198px);
+    height: calc(100vh - 154px);
     background-color: ${colors.base};
     padding: 16px;
     padding-bottom: 32px;
