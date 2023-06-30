@@ -21,7 +21,7 @@ const Content1 = () => {
         WAUcall();
     },[]);
 
-    console.log('WAU list: ', WAUList);
+    // console.log('WAU list: ', WAUList);
 
     return (
         <GridBoard
@@ -86,7 +86,7 @@ const Content2 = () => {
         clickRateCall();
     },[]);
 
-    console.log('clickRate list: ', clickRateList);
+    // console.log('clickRate list: ', clickRateList);
 
     return (
         <GridBoard $gridCol="1.2fr 1.8fr">
@@ -143,7 +143,7 @@ const Content3 = () => {
         prodRateCall();
     },[]);
 
-    console.log('prodRate list: ', prodRateList);
+    // console.log('prodRate list: ', prodRateList);
 
     return (
         <GridBoard $gridRow="1.1fr 2.9fr">

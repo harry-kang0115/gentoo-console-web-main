@@ -76,7 +76,7 @@ const FilterLayout = () => {
          
     },[startDate, endDate]);
 
-    console.log('keyword list: ', keywordList);
+    // console.log('keyword list: ', keywordList);
 
     let tagData = new Array();
     keywordList.dialogues?.map((elem) => tagData.push(...elem.dial_keyword));
@@ -95,7 +95,7 @@ const FilterLayout = () => {
             copy.splice(findIdx, 1);
         }
         setSelectedTag(copy);
-        console.log(selectedTag);
+        // console.log(selectedTag);
 
         if (target.style.color === '') {
             target.style.boxShadow = `0 0 0 2px ${colors.pointBlue} inset`;
@@ -108,10 +108,10 @@ const FilterLayout = () => {
 
     useEffect(() => {
         const selected = document.getElementById(toggle);
-        console.log(selected.id);
+        // console.log(selected.id);
 
         if (selected.id === 'product') {
-            console.log('product selected');
+            // console.log('product selected');
             const user = document.getElementById('user');
             user.style.backgroundColor = colors.base;
             user.style.color = colors.fontGray;
@@ -120,7 +120,7 @@ const FilterLayout = () => {
             selected.style.color = colors.base;
             selected.style.fontWeight = '800';
         } else {
-            console.log('user selected');
+            // console.log('user selected');
             const product = document.getElementById('product');
             product.style.backgroundColor = colors.base;
             product.style.color = colors.fontGray;
@@ -131,7 +131,7 @@ const FilterLayout = () => {
         }
     }, [toggle]);
 
-    console.log('date@FilterLayout: ', startDate, endDate);
+    // console.log('date@FilterLayout: ', startDate, endDate);
 
     const scrollRef = useRef(null);
     const [isDrag, setIsDrag] = useState(false);

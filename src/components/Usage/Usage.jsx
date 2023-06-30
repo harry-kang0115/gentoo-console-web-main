@@ -20,7 +20,7 @@ const Usage = () => {
     },[]);
 
     let sum = clickRateList.clickRate.reduce((acc, curVal) => {
-        console.log(acc, Number(curVal));
+        // console.log(acc, Number(curVal));
         if ( Number(curVal) ) {return acc + Number(curVal)}
         return acc
     }, 0);

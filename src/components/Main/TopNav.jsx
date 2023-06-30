@@ -3,7 +3,7 @@ import { colors } from '../../style/colorVar';
 
 const TopNav = () => {
     const username = sessionStorage.getItem('login');
-    console.log('username: ', username);
+    // console.log('username: ', username);
     return (
         <Anchor>
             <Container>

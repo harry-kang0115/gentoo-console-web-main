@@ -15,7 +15,7 @@ const Main = () => {
     
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout').clientWidth);
-        console.log(clientWidth);   
+        // console.log(clientWidth);   
     },[])
 
     const handleNavigate = (e) => {

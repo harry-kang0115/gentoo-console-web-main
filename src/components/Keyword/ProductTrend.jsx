@@ -37,7 +37,7 @@ const ProductTrend = (props) => {
         }
 
         intersaction = intersaction.filter(x => !selectedTag.includes(x));
-        console.log('ints: ', intersaction);
+        // console.log('ints: ', intersaction);
         return intersaction
     }
 
@@ -45,7 +45,7 @@ const ProductTrend = (props) => {
         keywordList.dialogues?.map((elem) => {
             let res = findSelected(elem.dial_keyword);
             if (res) selectedArr.push(res);
-            console.log('selectedArr', selectedArr);
+            // console.log('selectedArr', selectedArr);
         })
         interKeyword = findIntersact(selectedArr);
     };

@@ -1,6 +1,6 @@
 
 export const getKeywordsList = (rawKeywordData) => {
-    console.log('rawKeywordData: ', rawKeywordData);
+    // console.log('rawKeywordData: ', rawKeywordData);
     let topKeywordsArr = [];
     rawKeywordData.top_keywords.map((keyword) => {topKeywordsArr.push(keyword.keyword)});
     return {
@@ -11,7 +11,7 @@ export const getKeywordsList = (rawKeywordData) => {
 }
 
 export const getWAUList = (rawWAUData) => {
-    console.log('rawWAUData: ', rawWAUData);
+    // console.log('rawWAUData: ', rawWAUData);
 
     return {
         WAUdata: [rawWAUData.three_weeks_ago, rawWAUData.two_weeks_ago, rawWAUData.one_week_ago, rawWAUData.this_week],
@@ -20,7 +20,7 @@ export const getWAUList = (rawWAUData) => {
 }
 
 export const getClickRateList = (rawClickRateData) => {
-    console.log('rawClickRateData: ', rawClickRateData);
+    // console.log('rawClickRateData: ', rawClickRateData);
 
     return {
         recommendCount: [
@@ -39,7 +39,7 @@ export const getClickRateList = (rawClickRateData) => {
 }
 
 export const getProdRateList = (rawProdRateData) => {
-    console.log('rawProdRateData: ', rawProdRateData);
+    // console.log('rawProdRateData: ', rawProdRateData);
 
     return {
         impression: rawProdRateData.impressios,
