@@ -17,9 +17,6 @@ const TopNav = (props) => {
     let startDateArr = new Array(maxWeek);
     let endDateArr = new Array(maxWeek);
 
-    // let [startDate, setStartDate] = useState(new Date(lastWeek));
-    // let [endDate, setEndDate] = useState(today);
-
     for (var i=0; i<maxWeek; i++) {
         const endDate = new Date(lastMonday);
         endDate.setDate(lastMonday.getDate() - 6);
@@ -36,7 +33,6 @@ const TopNav = (props) => {
 
     return (
         <Container>
-            {/* <Calendar expStartDate={setStartDate} expEndDate={setEndDate}/> */}
             <FlexContainer $width="auto">
                 <MenuIcons />
                 <p>Dashboard</p>
