@@ -1,12 +1,45 @@
-import { Bar, BarChart, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, LabelList, Legend, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import styled from 'styled-components';
-import { colors } from '../../style/colorVar';
+import { colorSet, colors } from '../../style/colorVar';
 import { prodData } from '../../data/dashboardData';
+import { getFormattedDate } from '../../apis/api/utils';
 
 export const Chart1 = (props) => {
     const WAUList = props.WAUList;
 
     const WAUdata = [
+        {
+            "date": "11주 전",
+            "WAU": WAUList?.WAUdata[0],
+        },
+        {
+            "date": "10주 전",
+            "WAU": WAUList?.WAUdata[1],
+        },
+        {
+            "date": "9주 전",
+            "WAU": WAUList?.WAUdata[2],
+        },
+        {
+            "date": "8주 전",
+            "WAU": WAUList?.WAUdata[3],
+        },
+        {
+            "date": "7주 전",
+            "WAU": WAUList?.WAUdata[0],
+        },
+        {
+            "date": "6주 전",
+            "WAU": WAUList?.WAUdata[1],
+        },
+        {
+            "date": "5주 전",
+            "WAU": WAUList?.WAUdata[2],
+        },
+        {
+            "date": "4주 전",
+            "WAU": WAUList?.WAUdata[3],
+        },
         {
             "date": "3주 전",
             "WAU": WAUList?.WAUdata[0],
@@ -26,11 +59,11 @@ export const Chart1 = (props) => {
     ];
 
     return (
-        <ChartWrap $padding="16px">
-            <ResponsiveContainer width="95%">
+        <ChartWrap $width="auto" $height="246px">
+            <ResponsiveContainer width="99.9%">
                 <BarChart
-                    width={450}
-                    height={200}
+                    width="100%"
+                    height={246}
                     data={WAUdata}
                 >
                     <XAxis
@@ -41,7 +74,8 @@ export const Chart1 = (props) => {
                         fontWeight={900}
                     />
                     <YAxis
-                        axisLine={false}
+                        width={20}
+                        axisLine={true}
                         tickLine={false}
                         fontSize={"10px"}
                         stroke='#555'
@@ -51,7 +85,7 @@ export const Chart1 = (props) => {
                     {/* <Legend /> */}
                     <Bar
                         dataKey="WAU"
-                        fill={colors.pointGreen}
+                        fill={colorSet.prim300}
                         radius={"10"}
                     />
                 </BarChart>
@@ -91,7 +125,7 @@ export const Chart2 = (props) => {
     ];
 
     return (
-        <ChartWrap $padding="16px">
+        <ChartWrap $width="auto" $padding="16px">
             <ResponsiveContainer>
                 <ComposedChart
                     width={350}
@@ -130,11 +164,11 @@ export const Chart3 = (props) => {
             { name: 'Group A', value: prodRateList?.impression },
             { name: 'Group B', value: (prodRateList?.total - prodRateList?.impression) },
         ],
-    
+
         COLORS: ['#0088FE', '#eee'],
-    
+
         RADIAN: Math.PI / 180,
-        
+
     }
 
     const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
@@ -171,15 +205,217 @@ export const Chart3 = (props) => {
     )
 };
 
+export const FunnelChart = (props) => {
+    const data = [
+        {
+            name: '전체 대화 수',
+            ref: 0,
+            cur: 4500,
+        },
+        {
+            name: '유효 대화 수',
+            ref: 1000,
+            cur: 3500,
+        },
+        {
+            name: '상품 클릭 수',
+            ref: 1500,
+            cur: 2000,
+        },
+    ];
+
+    const cvRate = [
+        {
+            name: '유효 대화 수',
+            value: (((4500 - 3500) / 4500)*100).toFixed(2),
+        },
+        {
+            name: '상품 클릭 수',
+            value: (((3500 - 2000) / 3500)*100).toFixed(2),
+        }
+    ]
+
+    const getIntroOfPage = (name, payload) => {
+        console.log('payload, ', payload);
+        if (name === '전체 대화 수') {
+            return;
+        }
+        if (name === '유효 대화 수') {
+            return `유효 대화 전환율: ${cvRate[0].value}%`;
+        }
+        if (name === '상품 클릭 수') {
+            return `유효 대화 전환율: ${cvRate[1].value}%`;
+        }
+        return '';
+    };
+
+    const CustomTooltip = ({ active, payload, label }) => {
+        if (active && payload && payload.length) {
+            return (
+                <TooltipContainer className="custom-tooltip">
+                    <p className="label">{`${label} : ${payload[0].value}`}</p>
+                    <p className="intro">{getIntroOfPage(label, payload)}</p>
+                    {/* <p className="desc">Anything you want can be displayed here.</p> */}
+                </TooltipContainer>
+            );
+        }
+        
+
+        return null;
+
+    };
+
+    return (
+        <ResponsiveContainer width="99%" height="99%">
+            <BarChart
+                width={500}
+                height={324}
+                data={data}
+                margin={{
+                    top: 20,
+                    right: 20,
+                    left: 20,
+                    bottom: 0,
+                }}
+            >
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="name" hide={true} />
+                <YAxis axisLine={{ strokeWidth: 0.2 }} fontSize={14} />
+                <Tooltip content={<CustomTooltip />} />
+                <Bar dataKey="cur" stackId="a" fill={colorSet.prim700} />
+                <Bar dataKey="ref" stackId="a" fill={colorSet.prim50} />
+            </BarChart>
+        </ResponsiveContainer>
+    )
+}
+
+export const ClickRateChart = (props) => {
+    const WAUList = props.WAUList;
+    let selectedDate = props.selectedDate;
+
+    const today = new Date();
+    const lastWeek = new Date(today);
+
+    lastWeek.setDate(today.getDate() - 7);
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
+    const day = String(today.getDate()).padStart(2, '0');
+
+    // const formattedDate = `${month}-${day}`;
+
+    const maxWeek = 12;
+    let dateArr = new Array();
+    let copy = new Date(selectedDate);
+
+    for (var i = 0; i < maxWeek; i++) {
+        if (copy.getDay() !== 1) {
+            copy.setDate(copy.getDate() - copy.getDay() + 1);
+        }
+        dateArr[i] = getFormattedDate(copy, 'semi');
+        copy.setDate(copy.getDate() - 7);
+    }
+    console.log(dateArr);
+
+    const data = [
+        {
+            name: dateArr[11],
+            WAU: WAUList?.WAUdata[0],
+            click_rate: 8,
+        },
+        {
+            name: dateArr[10],
+            WAU: WAUList?.WAUdata[1],
+            click_rate: 9,
+        },
+        {
+            name: dateArr[9],
+            WAU: WAUList?.WAUdata[0],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[8],
+            WAU: WAUList?.WAUdata[1],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[7],
+            WAU: WAUList?.WAUdata[2],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[6],
+            WAU: WAUList?.WAUdata[3],
+            click_rate: 6,
+        },
+        {
+            name: dateArr[5],
+            WAU: WAUList?.WAUdata[0],
+            click_rate: 8,
+        },
+        {
+            name: dateArr[4],
+            WAU: WAUList?.WAUdata[1],
+            click_rate: 9,
+        },
+        {
+            name: dateArr[3],
+            WAU: WAUList?.WAUdata[0],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[2],
+            WAU: WAUList?.WAUdata[1],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[1],
+            WAU: WAUList?.WAUdata[2],
+            click_rate: 1,
+        },
+        {
+            name: dateArr[0],
+            WAU: WAUList?.WAUdata[3],
+            click_rate: 6,
+        },
+    ];
+
+
+    return (
+        <ResponsiveContainer width="99%" height="99%">
+            <ComposedChart
+                width={500}
+                height={400}
+                data={data}
+            >
+                <CartesianGrid stroke="#f5f5f5" vertical={false} />
+                <XAxis dataKey="name" fontSize={14} />
+                <YAxis fontSize={14} />
+                <Tooltip />
+                <Legend iconSize={14} wrapperStyle={{ fontSize: "12px", paddingTop: "12px" }} />
+                <Bar name='사용자 수' dataKey="WAU" barSize={40} fill={colorSet.prim500} />
+                <Line name='클릭 전환율(%)' type="monotone" dataKey="click_rate" stroke={colorSet.main} strokeWidth={3} />
+            </ComposedChart>
+        </ResponsiveContainer>
+    )
+}
+
 const ChartWrap = styled.div`
-    width: 90%;
-    height: 80%;
+    width: ${props => props.$width || "100%"};
+    height: ${props => props.$height || "100%"};
     padding-top: ${props => props.$padding || "0"};
-    margin: 0 16px;
+    margin: 0;
     border-radius: 10px;
     // background: ${colors.backLight};
     display: flex;
     flex-direction: ${props => props.$flexDirection || "row"};
     align-items: center;
     justify-content: center;
+`
+
+const TooltipContainer = styled.div`
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    padding: 4px;
+    border-radius: 5px;
 `
