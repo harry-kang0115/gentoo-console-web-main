@@ -514,7 +514,7 @@ export const UserScatterChart = (props) => {
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea1' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "36px" } : {}}
+                    label={selectedArea === 'scatterArea1' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea2'
@@ -528,7 +528,7 @@ export const UserScatterChart = (props) => {
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea2' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "36px" } : {}}
+                    label={selectedArea === 'scatterArea2' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea3'
@@ -542,7 +542,7 @@ export const UserScatterChart = (props) => {
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea3' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "36px" } : {}}
+                    label={selectedArea === 'scatterArea3' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea4'
@@ -556,7 +556,7 @@ export const UserScatterChart = (props) => {
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea4' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "36px" } : {}}
+                    label={selectedArea === 'scatterArea4' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
             </ScatterChart>
         </ResponsiveContainer>
