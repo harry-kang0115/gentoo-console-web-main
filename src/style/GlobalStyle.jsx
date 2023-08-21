@@ -7,7 +7,6 @@ const GlobalStyle = createGlobalStyle`
     }
 
     body {
-        font-family: "NanumSquareNeo", "Noto Sans", sans-serif;
         font-weight: 400;
         font-size: 16px;
         color: ${colorSet.scnd900};

@@ -1,5 +1,5 @@
-import styled from 'styled-components';
-import { colorSet, colors } from './colorVar';
+import styled, { css, keyframes } from 'styled-components';
+import { colorSet } from './colorVar';
 
 function getHeight({ axis, size }) {
     return axis === 'horizontal' ? 1 : size;
@@ -8,6 +8,26 @@ function getHeight({ axis, size }) {
 function getWidth({ axis, size }) {
     return axis === 'vertical' ? 1 : size;
 }
+
+export const fadeIn = keyframes`
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+`
+
+export const fadeOut = keyframes`
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+`
 
 export const Spacer = styled.span`
     display: block;
@@ -49,6 +69,18 @@ export const ChartBox = styled(Container)`
     border-radius: 5px;
     padding: ${props => props.$padding || '8px'};
     box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.25);
+`
+
+export const FadeChartBox = styled(ChartBox)`
+    opacity: 0;
+    animation: ${fadeIn} 0.3s ease-in-out forwards;
+
+    ${props => 
+        props.out && 
+        css`
+            animation: ${fadeOut} 0.3s ease-in-out forwards;
+        `
+    }
 `
 
 export const ChartTitle = styled.p`

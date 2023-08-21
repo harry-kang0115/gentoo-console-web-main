@@ -6,7 +6,7 @@ import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
 const TopNav = (props) => {
-    const username = sessionStorage.getItem('login');
+    const page = props.page;
     const setSelectedDate = props.setSelectedDate;
 
     let date = new Date();
@@ -35,7 +35,7 @@ const TopNav = (props) => {
         <Container>
             <FlexContainer $width="auto">
                 <MenuIcons />
-                <p>Dashboard</p>
+                <p>{page}</p>
             </FlexContainer>
             <StyledSelect id="period" name="period" onChange={handleSelect}>
                 <option value={today}>Select Period </option>

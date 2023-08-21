@@ -195,7 +195,7 @@ const Dashboard = () => {
 
     return (
         <Container>
-            <TopNav setSelectedDate={setSelectedDate}/>
+            <TopNav page={"Dashboard"} setSelectedDate={setSelectedDate}/>
             <ChartBox>
                 <GridContainer
                     $gridCol="1fr 2fr"

@@ -26,7 +26,7 @@ const Main = () => {
                 navigate('/');
                 break;
             case "menu2":
-                navigate('/keyword');
+                navigate('/insight');
                 break;
             case "menu3":
                 navigate('/products');
@@ -71,25 +71,25 @@ const Main = () => {
                                 <MenuWrap $flex="1 0 max-content">
                                     <FlexRow>
                                         <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
-                                        <MenuLabel htmlFor="menu1"><MenuIcons /> 대시보드</MenuLabel>    
+                                        <MenuLabel htmlFor="menu1"><MenuIcons /> DASHBOARD</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
-                                        <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/keyword'}/>
-                                        <MenuLabel htmlFor="menu2"><MenuIcons /> 트렌드 통계</MenuLabel>    
+                                        <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/insight'}/>
+                                        <MenuLabel htmlFor="menu2"><MenuIcons /> INSIGHT</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu3"><MenuIcons /> 구매 요인 분석</MenuLabel>    
+                                        <MenuLabel htmlFor="menu3"><MenuIcons /> -</MenuLabel>    
                                     </FlexRow>
                                 </MenuWrap>
                                 <FlexWrap $flex="0 0 auto">
                                     <FlexRow>
                                         <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
-                                        <MenuLabel htmlFor="menu4"><MenuIcons /> 사용량 관리</MenuLabel>    
+                                        <MenuLabel htmlFor="menu4"><MenuIcons /> PLANS</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                        <MenuLabel htmlFor="menu5"><MenuIcons /> 로그아웃</MenuLabel>    
+                                        <MenuLabel htmlFor="menu5"><MenuIcons /> LOGOUT</MenuLabel>    
                                     </FlexRow>
                                 </FlexWrap>
                             </MenuGroup>
@@ -220,7 +220,7 @@ const MenuLabel = styled.label`
     padding: 4px 16px;
     font-size: 16px;
     color: ${colors.fontGray};
-    font-weight: 700;
+    font-weight: 500;
 `
 
 const FlexRow = styled.div`
