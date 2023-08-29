@@ -12,9 +12,3 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
 
     return formattedDate
 }
-
-const date = new Date(1989, 11, 12);
-
-console.log(getFormattedDate());
-console.log(getFormattedDate(date));
-console.log(getFormattedDate(date, 'semi'));

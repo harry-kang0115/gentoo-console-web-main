@@ -38,7 +38,6 @@ const TopNav = (props) => {
                 <p>{page}</p>
             </FlexContainer>
             <StyledSelect id="period" name="period" onChange={handleSelect}>
-                <option value={today}>Select Period </option>
                 <option value={today}>This week</option>
                 <option value={startDateArr[0]}>{startDateArr[0]} ~ {endDateArr[0]}</option>
                 <option value={startDateArr[1]}>{startDateArr[1]} ~ {endDateArr[1]}</option>

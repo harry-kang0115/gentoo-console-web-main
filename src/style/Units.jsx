@@ -42,6 +42,8 @@ export const Container = styled.div`
     height: ${props => props.$height || 'fit-content'};
     margin: ${props => props.$margin || '0'};
     padding: ${props => props.$padding || '0'};
+    visibility: ${props => props.$visibility || 'visible'};
+    max-width: ${props => props.$maxWidth || ''};
 `
 
 export const GridContainer = styled(Container)`
@@ -65,20 +67,21 @@ export const FlexContainer = styled(Container)`
 `
 
 export const ChartBox = styled(Container)`
-    background: ${colorSet.scnd50};
-    border-radius: 5px;
+    background: ${props => props.$background || colorSet.scnd50};
+    border-radius: ${props => props.$borderRadius || '5px'};
+    margin: ${props => props.$margin || 0};
     padding: ${props => props.$padding || '8px'};
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: ${props => props.$boxShadow || "3px 3px 10px rgba(0, 0, 0, 0.25)"};
 `
 
 export const FadeChartBox = styled(ChartBox)`
     opacity: 0;
-    animation: ${fadeIn} 0.3s ease-in-out forwards;
+    animation: ${fadeIn} 0.1s ease-in-out forwards;
 
     ${props => 
         props.out && 
         css`
-            animation: ${fadeOut} 0.3s ease-in-out forwards;
+            animation: ${fadeOut} 0.1s ease-in-out forwards;
         `
     }
 `

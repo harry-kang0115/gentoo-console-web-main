@@ -401,53 +401,20 @@ export const ClickRateChart = (props) => {
 }
 
 export const UserScatterChart = (props) => {
-    const scatterDataVislble = props.scatterDataVislble;
     const setSelectedTableData = props.setSelectedTableData;
-    const zero = [
-        {}
-    ]
-    const data =
-        [
-            { x: -60, y: 1, z: 200 },
-            { x: -90, y: 20, z: 300 },
-            { x: 30, y: 10, z: 10 },
-            { x: 80, y: 11, z: 1 },
-            { x: -90, y: 12, z: 1 },
-            { x: -90, y: 2, z: 1 },
-            { x: 50, y: 12, z: 10 },
-            { x: 70, y: 3, z: 1 },
-            { x: 70, y: 3, z: 10 },
-            { x: 40, y: 5, z: 10 },
-            { x: -40, y: 15, z: 1 },
-            { x: 50, y: 4, z: 1 },
-            { x: 10, y: 8, z: 1 },
-            { x: -10, y: 18, z: 10 }
-        ];
-    
+    const coordinates = props.coordinates;
+
     // anchor dots for fixed chart size
     const anchorData = [
-        {x: 100, y: 20},
+        {x: 100, y: 8},
         {x: 100, y: 0},
-        {x: -100, y: 20},
-        {x: -100, y: 0},
+        {x: 0, y: 8},
+        {x: 0, y: 0},
     ]
-
-    // the position of 4 corners at chart
-    const calcCorners = data.reduce((acc, curr) => {
-        return {
-            xMax: Math.max(acc.xMax, curr.x),
-            yMax: Math.max(acc.yMax, curr.y),
-            xmin: Math.min(acc.xmin, curr.x),
-            ymin: Math.min(acc.ymin, curr.y),
-        }
-    }, {xMax: -Infinity, yMax: -Infinity, xmin: Infinity, ymin: Infinity})
-
-    const COLORS = [colorSet.prim300, colorSet.prim50];
 
     // chart hover event
     let [selectedArea, setSelectedArea] = useState(-1);
     const handleChartMouseOver = (e) => {
-        if (!scatterDataVislble) return;
         setSelectedArea(e.target.id);
     }
 
@@ -456,7 +423,6 @@ export const UserScatterChart = (props) => {
     }
 
     const handleChartClick = (e) => {
-        if (!scatterDataVislble) return;
         const selected = e.target.id;
 
         switch(selected) {
@@ -481,7 +447,7 @@ export const UserScatterChart = (props) => {
         <ResponsiveContainer width="100%" height={550}>
             <ScatterChart
                 width={600}
-                height={calcCorners.yMax + Math.abs(calcCorners.ymin)}
+                height={20}
                 margin={{
                     top: 20,
                     right: 20,
@@ -490,73 +456,74 @@ export const UserScatterChart = (props) => {
                 }}
             >
                 {/* <CartesianGrid vertical={false} strokeOpacity={0.3}/> */}
-                <XAxis type="number" dataKey="x" name="구체성" unit="" hide={true}/>
-                <YAxis type="number" dataKey="y" name="발화 수" unit="회" hide={true} />
+                <XAxis type="number" dataKey="x" name="구체성" unit="" hide={false}/>
+                <YAxis type="number" dataKey="y" name="발화 수" unit="회" hide={false} />
                 <ZAxis range={[200, 201]} />
                 {/* <Tooltip cursor={{ strokeDasharray: "3 3" }} /> */}
-                <Scatter name="character" data={(!scatterDataVislble ? zero : data)} fill="#8884d8" isAnimationActive={true}>
-                    {data.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
+                <Scatter name="recommend" data={coordinates?.recommend} fill="#8884d8" isAnimationActive={true}>
+                    <Cell fill={colorSet.prim300} />
+                </Scatter>
+                <Scatter name="information" data={coordinates?.information} fill="#8884d8" isAnimationActive={true}>
+                    <Cell fill={colorSet.prim50} />
                 </Scatter>
                 <Scatter name="anchor" data={anchorData} shape={null} />
                 <ReferenceLine y={4} stroke={colorSet.scnd300} strokeWidth={1} label={{ value: "구체성", position: "insideTopRight" }} />
-                <ReferenceLine x={0} stroke={colorSet.scnd300} strokeWidth={1} label={{ value: "발화 수", position: "insideTopLeft" }} />
+                <ReferenceLine x={50} stroke={colorSet.scnd300} strokeWidth={1} label={{ value: "발화 수", position: "insideTopLeft" }} />
                 <ReferenceArea
                     id='scatterArea1'
-                    x1={0}
+                    x1={50}
                     x2={100}
                     y1={4}
-                    y2={20}
+                    y2={8}
                     ifOverflow='hidden'
-                    fill={colorSet.scnd900}
+                    fill={colorSet.scnd500}
                     fillOpacity={selectedArea === 'scatterArea1' ? 0.5 : 0}
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea1' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
+                    // label={selectedArea === 'scatterArea1' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea2'
-                    x1={0}
-                    x2={-100}
+                    x1={50}
+                    x2={0}
                     y1={4}
-                    y2={20}
+                    y2={8}
                     ifOverflow='hidden'
-                    fill={colorSet.scnd900}
+                    fill={colorSet.scnd500}
                     fillOpacity={selectedArea === 'scatterArea2' ? 0.5 : 0}
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea2' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
+                    // label={selectedArea === 'scatterArea2' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea3'
-                    x1={0}
-                    x2={-100}
+                    x1={50}
+                    x2={0}
                     y1={4}
                     y2={0}
                     ifOverflow='hidden'
-                    fill={colorSet.scnd900}
+                    fill={colorSet.scnd500}
                     fillOpacity={selectedArea === 'scatterArea3' ? 0.5 : 0}
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea3' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
+                    // label={selectedArea === 'scatterArea3' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
                 <ReferenceArea
                     id='scatterArea4'
-                    x1={0}
+                    x1={50}
                     x2={100}
                     y1={4}
                     y2={0}
                     ifOverflow='hidden'
-                    fill={colorSet.scnd900}
+                    fill={colorSet.scnd500}
                     fillOpacity={selectedArea === 'scatterArea4' ? 0.5 : 0}
                     onMouseOver={(e) => {handleChartMouseOver(e)}}
                     onMouseOut={handleChartMouseOut}
                     onClick={(e) => {handleChartClick(e)}}
-                    label={selectedArea === 'scatterArea4' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
+                    // label={selectedArea === 'scatterArea4' ? { value: "대화 키워드 분석", fill: 'white', fontSize: "32px", position: 'insideTopRight' } : {}}
                 />
             </ScatterChart>
         </ResponsiveContainer>
