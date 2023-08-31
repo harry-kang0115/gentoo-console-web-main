@@ -1,3 +1,4 @@
+import { getFormattedDate } from "../api/utils";
 
 export const getKeywordsList = (rawKeywordData) => {
     // console.log('rawKeywordData: ', rawKeywordData);
@@ -11,12 +12,17 @@ export const getKeywordsList = (rawKeywordData) => {
 }
 
 export const getWAUList = (rawWAUData) => {
-    // console.log('rawWAUData: ', rawWAUData);
+    // let thisMonday = new Date();
+    // thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
+    // thisMonday = getFormattedDate(thisMonday, 'semi');
+    // console.log('thisMonday: ', thisMonday);
 
-    return {
-        WAUdata: [rawWAUData.three_weeks_ago, rawWAUData.two_weeks_ago, rawWAUData.one_week_ago, rawWAUData.this_week],
-        revisit: rawWAUData.revisit,
-    }
+    // const WAUList = [rawWAUData.thisWeek];
+    // WAUList[0].week = thisMonday;
+    // rawWAUData.weeks.map(data => WAUList.push(data));
+    // console.log('WAU list: ', WAUList);
+
+    return rawWAUData.weeks
 }
 
 export const getClickRateList = (rawClickRateData) => {
@@ -24,16 +30,12 @@ export const getClickRateList = (rawClickRateData) => {
 
     return {
         recommendCount: [
-            rawClickRateData.recommend_count.three_weeks_ago, 
-            rawClickRateData.recommend_count.two_weeks_ago, 
-            rawClickRateData.recommend_count.one_week_ago, 
-            rawClickRateData.recommend_count.this_week,
+            rawClickRateData.recommend_count.weeks,
+            rawClickRateData.recommend_count.thisWeek,
         ],
         clickRate: [
-            rawClickRateData.click_rate.three_weeks_ago?.toFixed(1),
-            rawClickRateData.click_rate.two_weeks_ago?.toFixed(1),
-            rawClickRateData.click_rate.one_week_ago?.toFixed(1),
-            rawClickRateData.click_rate.this_week?.toFixed(1),
+            rawClickRateData.click_rate.weeks?.toFixed(1),
+            rawClickRateData.click_rate.thisWeek?.toFixed(1),
         ],
     }
 }

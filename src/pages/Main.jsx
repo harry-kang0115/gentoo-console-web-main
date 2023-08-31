@@ -75,11 +75,11 @@ const Main = () => {
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/insight'}/>
-                                        <MenuLabel htmlFor="menu2"><MenuIcons /> INSIGHT</MenuLabel>    
+                                        <MenuLabel htmlFor="menu2"><MenuIcons $background="url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24.svg)" /> INSIGHT</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu3"><MenuIcons /> -</MenuLabel>    
+                                        <MenuLabel htmlFor="menu3"><MenuIcons /> ANALYTICS</MenuLabel>    
                                     </FlexRow>
                                 </MenuWrap>
                                 <FlexWrap $flex="0 0 auto">
@@ -188,7 +188,7 @@ const MenuWrap = styled(FlexWrap)`
 const MenuIcons = styled.div`
     width: 30px;
     height: 30px;
-    background: url("/img/menu/menu_overview_w300.svg");
+    background: ${props => props.$background || "url(/img/menu/menu_overview_w300.svg)"};
     margin-right: 8px;
 `
 

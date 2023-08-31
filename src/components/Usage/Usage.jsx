@@ -42,7 +42,7 @@ const Usage = () => {
                     </ProgressLabel>
                     <ProgressBar value={today.getDate()} max={lastDay.getDate()} />
                 </ProgressWrap>
-                <ProgressWrap>
+                {/* <ProgressWrap>
                     <ProgressLabel>
                         <p>상품 클릭</p>
                         <p>{parseInt(sum)} / 3000 건</p>
@@ -55,7 +55,7 @@ const Usage = () => {
                         <p>300 / 3000 건</p>
                     </ProgressLabel>
                     <ProgressBar value={"300"} max={"3000"} />
-                </ProgressWrap>
+                </ProgressWrap> */}
             </Wrap>
         </Container>
     )

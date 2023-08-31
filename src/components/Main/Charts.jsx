@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, LabelList, Legend, Line, Pie, PieChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Label, LabelList, Legend, Line, Pie, PieChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
 import styled from 'styled-components';
 import { colorSet, colors } from '../../style/colorVar';
 import { getFormattedDate } from '../../apis/api/utils';
@@ -206,45 +206,46 @@ export const Chart3 = (props) => {
 };
 
 export const FunnelChart = (props) => {
+    const WAUList = props.WAUList;
     const data = [
         {
             name: '전체 대화 수',
             ref: 0,
-            cur: 4500,
+            cur: WAUList[0]?.total,
         },
         {
             name: '유효 대화 수',
-            ref: 1000,
-            cur: 3500,
+            ref: WAUList[0]?.total - WAUList[0]?.served,
+            cur: WAUList[0]?.served,
         },
         {
             name: '상품 클릭 수',
-            ref: 1500,
-            cur: 2000,
+            ref: WAUList[0]?.served - WAUList[0]?.clicked,
+            cur: WAUList[0]?.clicked,
         },
     ];
 
     const cvRate = [
         {
             name: '유효 대화 수',
-            value: (((4500 - 3500) / 4500) * 100).toFixed(2),
+            value: WAUList[0]?.servedRate,
         },
         {
             name: '상품 클릭 수',
-            value: (((3500 - 2000) / 3500) * 100).toFixed(2),
+            value: WAUList[0]?.clickRate,
         }
     ]
 
     const getIntroOfPage = (name, payload) => {
-        console.log('payload, ', payload);
+        // console.log('payload, ', payload);
         if (name === '전체 대화 수') {
             return;
         }
         if (name === '유효 대화 수') {
-            return `유효 대화 전환율: ${cvRate[0].value}%`;
+            return `유효 대화 전환율: ${cvRate[0]?.value}%`;
         }
         if (name === '상품 클릭 수') {
-            return `유효 대화 전환율: ${cvRate[1].value}%`;
+            return `상품 클릭 전환율: ${cvRate[1]?.value}%`;
         }
         return '';
     };
@@ -291,110 +292,26 @@ export const FunnelChart = (props) => {
 
 export const ClickRateChart = (props) => {
     const WAUList = props.WAUList;
-    let selectedDate = props.selectedDate;
-
-    const today = new Date();
-    const lastWeek = new Date(today);
-
-    lastWeek.setDate(today.getDate() - 7);
-
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
-    const day = String(today.getDate()).padStart(2, '0');
-
-    // const formattedDate = `${month}-${day}`;
-
-    const maxWeek = 12;
-    let dateArr = new Array();
-    let copy = new Date(selectedDate);
-
-    for (var i = 0; i < maxWeek; i++) {
-        if (copy.getDay() !== 1) {
-            copy.setDate(copy.getDate() - copy.getDay() + 1);
-        }
-        dateArr[i] = getFormattedDate(copy, 'semi');
-        copy.setDate(copy.getDate() - 7);
-    }
-    console.log(dateArr);
-
-    const data = [
-        {
-            name: dateArr[11],
-            WAU: WAUList?.WAUdata[0],
-            click_rate: 8,
-        },
-        {
-            name: dateArr[10],
-            WAU: WAUList?.WAUdata[1],
-            click_rate: 9,
-        },
-        {
-            name: dateArr[9],
-            WAU: WAUList?.WAUdata[0],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[8],
-            WAU: WAUList?.WAUdata[1],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[7],
-            WAU: WAUList?.WAUdata[2],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[6],
-            WAU: WAUList?.WAUdata[3],
-            click_rate: 6,
-        },
-        {
-            name: dateArr[5],
-            WAU: WAUList?.WAUdata[0],
-            click_rate: 8,
-        },
-        {
-            name: dateArr[4],
-            WAU: WAUList?.WAUdata[1],
-            click_rate: 9,
-        },
-        {
-            name: dateArr[3],
-            WAU: WAUList?.WAUdata[0],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[2],
-            WAU: WAUList?.WAUdata[1],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[1],
-            WAU: WAUList?.WAUdata[2],
-            click_rate: 1,
-        },
-        {
-            name: dateArr[0],
-            WAU: WAUList?.WAUdata[3],
-            click_rate: 6,
-        },
-    ];
-
 
     return (
         <ResponsiveContainer width="99%" height="99%">
             <ComposedChart
                 width={500}
                 height={400}
-                data={data}
+                data={WAUList}
             >
                 <CartesianGrid stroke="#f5f5f5" vertical={false} />
-                <XAxis dataKey="name" fontSize={14} />
-                <YAxis fontSize={14} />
+                <XAxis dataKey="week" fontSize={14} reversed={true} />
+                <YAxis yAxisId="left" orientation="left" fontSize={14} >
+                    <Label angle={-90} value='사용자 수' position='insideLeft' style={{textAnchor: 'middle'}} />
+                </YAxis>
+                <YAxis yAxisId="right" orientation="right" fontSize={14} >
+                    <Label angle={-90} value='클릭 전환율(%)' position='insideRight' style={{textAnchor: 'middle'}} />
+                </YAxis>
                 <Tooltip />
                 <Legend iconSize={14} wrapperStyle={{ fontSize: "12px", paddingTop: "12px" }} />
-                <Bar name='사용자 수' dataKey="WAU" barSize={40} fill={colorSet.prim500} />
-                <Line name='클릭 전환율(%)' type="monotone" dataKey="click_rate" stroke={colorSet.main} strokeWidth={3} />
+                <Bar yAxisId="left" name='사용자 수' dataKey="wau" barSize={40} fill={colorSet.prim500} />
+                <Line yAxisId="right" name='클릭 전환율(%)' type="monotone" dataKey="clickRate" stroke={colorSet.main} strokeWidth={3} />
             </ComposedChart>
         </ResponsiveContainer>
     )
@@ -450,9 +367,9 @@ export const UserScatterChart = (props) => {
                 height={20}
                 margin={{
                     top: 20,
-                    right: 20,
+                    right: 28,
                     bottom: 20,
-                    left: 20
+                    left: 8
                 }}
             >
                 {/* <CartesianGrid vertical={false} strokeOpacity={0.3}/> */}

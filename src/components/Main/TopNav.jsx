@@ -1,7 +1,5 @@
 import styled from 'styled-components';
-import { colorSet, colors } from '../../style/colorVar';
-import Calendar from '../Units/Calendar';
-import { useState } from 'react';
+import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
@@ -11,7 +9,9 @@ const TopNav = (props) => {
 
     let date = new Date();
     const maxWeek = 4;
-    let today = getFormattedDate(date);
+    let thisMonday = new Date();
+    thisMonday.setDate(thisMonday.getDate() - date.getDay() + 1);
+    thisMonday = getFormattedDate(thisMonday);
     let lastMonday = new Date(date);
     lastMonday.setDate(date.getDate() - date.getDay() - 6);
     let startDateArr = new Array(maxWeek);
@@ -19,7 +19,7 @@ const TopNav = (props) => {
 
     for (var i=0; i<maxWeek; i++) {
         const endDate = new Date(lastMonday);
-        endDate.setDate(lastMonday.getDate() - 6);
+        endDate.setDate(lastMonday.getDate() + 6);
         startDateArr[i] = getFormattedDate(lastMonday);
         endDateArr[i] = getFormattedDate(endDate);
         lastMonday.setDate(lastMonday.getDate() - 7);
@@ -38,7 +38,7 @@ const TopNav = (props) => {
                 <p>{page}</p>
             </FlexContainer>
             <StyledSelect id="period" name="period" onChange={handleSelect}>
-                <option value={today}>This week</option>
+                <option value={thisMonday}>This week</option>
                 <option value={startDateArr[0]}>{startDateArr[0]} ~ {endDateArr[0]}</option>
                 <option value={startDateArr[1]}>{startDateArr[1]} ~ {endDateArr[1]}</option>
                 <option value={startDateArr[2]}>{startDateArr[2]} ~ {endDateArr[2]}</option>
@@ -49,7 +49,7 @@ const TopNav = (props) => {
 }
 
 const StyledSelect = styled.select`
-    width: 230px;
+    width: 240px;
     border: none;
     padding: 4px 16px;
     border-radius: 5px;

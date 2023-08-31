@@ -9,7 +9,9 @@ import { getFormattedDate } from '../../apis/api/utils';
 import TopNav from '../Main/TopNav';
 
 const Insight = () => {
-    let [selectedDate, setSelectedDate] = useState(getFormattedDate());
+    let thisMonday = new Date();
+    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
+    let [selectedDate, setSelectedDate] = useState(thisMonday);
     let [selectedTableIdx, setSelectedTableIdx] = useState(-1);
     let [topHover, setTopHover] = useState(false);
     let [scatterDataVislble, setScatterDataVisible] = useState(false);
@@ -66,7 +68,7 @@ const Insight = () => {
                         <span style={{ width: "20px", height: "20px", background: colorSet.scnd300, borderRadius: "5px", marginRight: "4px" }}></span>
                         <p style={{ marginRight: "8px" }}>이탈 사용자</p>
                     </FlexContainer>
-                    <FlexContainer $justifyContent="flex-start" style={{ borderRadius: "10px", overflow: "hidden", margin: "8px 0" }}>
+                    <FlexContainer $justifyContent="flex-start" style={{ borderRadius: "5px", overflow: "hidden", margin: "8px 0" }}>
                         {
                             userNums?.totalUserNums === 0 ?
                                 <div style={{ width: "100%", height: "64px", background: colorSet.scnd500, display: "flex", alignItems: "center", justifyContent: "center", color: colorSet.scnd50, fontSize: "32px" }}>N/A data</div> :
@@ -94,7 +96,7 @@ const Insight = () => {
                     이탈 사용자 특성
                 </div>
             </FlexContainer>
-            <ChartBox $borderRadius="0 5px 5px 5px">
+            <ChartBox $borderRadius="0 5px 5px 5px" $padding="16px 20px">
                 {
                     selectedTab === 0 ?
                     <>

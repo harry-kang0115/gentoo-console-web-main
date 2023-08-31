@@ -1,54 +1,65 @@
 import styled from 'styled-components';
 import { colorSet, colors } from '../../style/colorVar';
-import { getClickRate, getProdRate, getWAU } from '../../apis/api/kpis';
-import { getClickRateList, getProdRateList, getWAUList } from '../../apis/services/kpis';
+import { getCardData, getWAU } from '../../apis/api/kpis';
+import { getCardDataList, getWAUList } from '../../apis/services/kpis';
 import { useEffect, useState } from 'react';
-import { Chart1, Chart2, Chart3, ClickRateChart, FunnelChart } from './Charts';
+import { ClickRateChart, FunnelChart } from './Charts';
 import TopNav from './TopNav';
-import { ChartBox, ChartTitle, Container, FlexContainer, GridContainer, Spacer, TextDeco, TextWrap } from '../../style/Units';
+import { ChartBox, ChartTitle, Container, FlexContainer, GridContainer, Spacer, TextDeco } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
 const Dashboard = () => {
     // For chart1
-    const [WAUList, setWAUList] = useState({
-        WAUdata: [0, 0, 0, 0],
-        revisit: 0,
-    });
-    let [info, setInfo] = useState([false, false]);
-
+    const [WAUList, setWAUList] = useState([0]);
+    let thisMonday = new Date();
+    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
+    let [selectedDate, setSelectedDate] = useState(thisMonday);
+    let [cardDataList, setCardDataList] = useState(new Array());
+    let cardArr= [{'에러 발생 비율': 0}, {'상품 노출 비율': 0}, {'평균 응답 시간': 0}];
     useEffect(() => {
+        const date = getFormattedDate(selectedDate);
         const WAUcall = () => {
-            getWAU()
+            getWAU(date)
                 .then(getWAUList)
                 .then((res) => setWAUList(res))
         }
         WAUcall();
-    }, []);
-
-    let [selectedDate, setSelectedDate] = useState(getFormattedDate());
-
+        console.log('dashboard WAUList: ', WAUList);
+        
+        console.log('date: ', date);
+        const cardDataCall = () => {
+            getCardData(date)
+                .then((res) => {
+                    cardArr[0]['에러 발생 비율'] = res.errorRate;
+                    cardArr[1]['상품 노출 비율'] = res.impression;
+                    setCardDataList(cardArr);
+                })
+        }
+        cardDataCall();
+        console.log('dashboard cardDataList: ', cardDataList);
+    }, [selectedDate]);
 
 
     return (
         <Container>
             <TopNav page={"Dashboard"} setSelectedDate={setSelectedDate}/>
-            <ChartBox>
+            <ChartBox $margin="8px 0 0 0">
                 <GridContainer
                     $gridCol="1fr 2fr"
                 >
                     <InfoPannel>
                         <Content>
                             <p>주간 클릭 전환율</p>
-                            <h1 style={{ color: colorSet.main }}>00.00 <span>%</span></h1>
+                            <h1 style={{ color: colorSet.main }}>{WAUList[0]?.clickRate} <span>%</span></h1>
                         </Content>
                         <Content>
                             <p>주간 사용자 수</p>
-                            <h1>000 <span>명</span></h1>
+                            <h1>{WAUList[0]?.wau} <span>명</span></h1>
                         </Content>
                     </InfoPannel>
                     <div>
                         <Container $height="324px">
-                            <FunnelChart />
+                            <FunnelChart WAUList={WAUList} />
                         </Container>
                         <FunnelTable>
                             <tbody>
@@ -58,9 +69,9 @@ const Dashboard = () => {
                                     <td>상품 클릭 수</td>
                                 </tr>
                                 <tr>
-                                    <td>0000 회</td>
-                                    <td>0000 회</td>
-                                    <td>0000 회</td>
+                                    <td>{WAUList[0]?.total} 회</td>
+                                    <td>{WAUList[0]?.served} 회</td>
+                                    <td>{WAUList[0]?.clicked} 회</td>
                                 </tr>
                             </tbody>
                         </FunnelTable>
@@ -71,21 +82,22 @@ const Dashboard = () => {
             <ChartBox>
                 <ChartTitle $margin="0" $padding="8px 0 16px 40px">주간 사용자 수 및 클릭 전환율(%)</ChartTitle>
                 <Container $height="247px">
-                    <ClickRateChart WAUList={WAUList} selectedDate={selectedDate} />
+                    <ClickRateChart WAUList={WAUList} />
                 </Container>
             </ChartBox>
             <Spacer size={16} />
             <FlexContainer $justifyContent="flex-start" $gap="14px"> 
                 {
-                    [0,0,0,0,0].map((x, i) => {
+                    cardDataList?.map((x, i) => {
+                        console.log('card arr: ', x, i);
                         return (
                             <KPICard key={i}>
                                 <FlexContainer $height="34px" $flexDir="column" $alignItems="start">
-                                    <TextDeco $margin="4px 0 4px 16px">title</TextDeco>
+                                    <TextDeco $margin="4px 0 4px 16px">{Object.keys(x)}</TextDeco>
                                     <hr style={{ width: "100%", margin: 0 }} />
                                 </FlexContainer>
                                 <FlexContainer $height="96px" $flexDir="column">
-                                    <TextDeco $fontSize="36px" $fontWeight="600">00 %</TextDeco>
+                                    <TextDeco $fontSize="36px" $fontWeight="600">{Object.values(x)} %</TextDeco>
                                 </FlexContainer>
                             </KPICard>
                         )

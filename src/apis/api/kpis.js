@@ -26,7 +26,7 @@ export const getKeywords = async (startDate, endDate) => {
 export const getInsight = async (date) => {
     let startDate = date;
     let endDate = new Date(startDate);
-    endDate.setDate(endDate.getDate() + 7);
+    endDate.setDate(endDate.getDate() + 6);
     endDate = getFormattedDate(endDate);
     try {
         const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/insight", {
@@ -45,12 +45,19 @@ export const getInsight = async (date) => {
     }
 }
 
-export const getWAU = async () => {
+export const getWAU = async (date) => {
+    console.log('getWAU date: ', date);
     try {
-        const response = await axios.post("https://9cptwlkebc.execute-api.ap-northeast-2.amazonaws.com/dev/data/wau", {});
+        const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/wau", {
+            params: {
+                "to": date,
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
 
-        // console.log('wau API res: ', response.data);
-        return response.data.body
+        return response.data
     } catch (error) {
         console.error(`Error while calling wau API: ${error.message}`);
         throw error;
@@ -77,6 +84,44 @@ export const getProdRate = async () => {
         return response.data.body
     } catch (error) {
         console.error(`Error while calling imp API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getCardData = async (date) => {
+    console.log('getCard date: ', date);
+    let startDate = date;
+    let endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 6);
+    endDate = getFormattedDate(endDate);
+
+    try {
+        const response1 = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/error", {
+            params: {
+                "from": startDate,
+                "to": endDate,
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+
+        const response2 = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/impression", {
+            params: {
+                "from": startDate,
+                "to": endDate,
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+
+        return {
+            errorRate: response1.data.rate,
+            impression: response2.data.rate,
+        };
+    } catch (error) {
+        console.error(`Error while calling error API: ${error.message}`);
         throw error;
     }
 }
