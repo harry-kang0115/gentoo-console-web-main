@@ -46,11 +46,13 @@ export const getInsight = async (date) => {
 }
 
 export const getWAU = async (date) => {
-    console.log('getWAU date: ', date);
+    let toDate = new Date(date);
+    toDate.setDate(toDate.getDate() + 6);
+    toDate = getFormattedDate(toDate);
     try {
         const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/wau", {
             params: {
-                "to": date,
+                "to": toDate,
             },
             headers: {
                 "Content-Type": "application/json"
