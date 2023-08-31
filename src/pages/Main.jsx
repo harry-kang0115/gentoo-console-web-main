@@ -79,17 +79,17 @@ const Main = () => {
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu3"><MenuIcons /> ANALYTICS</MenuLabel>    
+                                        <MenuLabel htmlFor="menu3"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> ANALYTICS</MenuLabel>    
                                     </FlexRow>
                                 </MenuWrap>
                                 <FlexWrap $flex="0 0 auto">
                                     <FlexRow>
                                         <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
-                                        <MenuLabel htmlFor="menu4"><MenuIcons /> PLANS</MenuLabel>    
+                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/plans_FILL0_wght300_GRAD0_opsz24.svg)" /> PLANS</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                        <MenuLabel htmlFor="menu5"><MenuIcons /> LOGOUT</MenuLabel>    
+                                        <MenuLabel htmlFor="menu5"><MenuIcons $background="url(/img/menu/logout_FILL0_wght300_GRAD0_opsz24.svg)" /> LOGOUT</MenuLabel>    
                                     </FlexRow>
                                 </FlexWrap>
                             </MenuGroup>
