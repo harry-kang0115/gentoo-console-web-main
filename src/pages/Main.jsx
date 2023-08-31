@@ -62,7 +62,7 @@ const Main = () => {
                 {
                     !isLogin ? 
                     <Login isLogin={isLogin} setIsLogin={setIsLogin}/> :
-                    <GridWrap $gridCol="280px 1fr">
+                    <GridWrap $gridCol="260px 1fr">
                         <SideMenu>
                             <MenuGroup>
                                 <FlexWrap $flex="0 0 162px">
@@ -104,7 +104,7 @@ const Main = () => {
                             </LogoutModal> :
                             null
                         }
-                        <div style={{width: "280px", height: "100vh"}}></div>
+                        <div style={{width: "260px", height: "100vh"}}></div>
                         <OutletWrap>
                             <Outlet />
                         </OutletWrap>
@@ -145,15 +145,15 @@ const SideMenu = styled.div`
     top: 0;
     left: 0;
     overflow-y: hidden;
-    width: 280px;
+    width: 260px;
     height: 100vh;
     padding: 16px 28px;
     background: ${colorSet.scnd50};
 `
 
 const Logo = styled.div`
-    width: 217px;
-    height: 162px;
+    width: 200px;
+    height: 149px;
     background-image: url("/img/menu/waddle-logo-crop.png");
     background-size: contain;
     background-position: center;
@@ -229,7 +229,7 @@ const FlexRow = styled.div`
 `
 
 const OutletWrap = styled.div`
-    width: calc(100vw - 280px);
+    width: calc(100vw - 260px);
     // height: calc(100vh - 60px - 16px);
     height: 100%;
     padding: 16px;
