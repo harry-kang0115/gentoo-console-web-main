@@ -5,9 +5,9 @@ import reportWebVitals from './reportWebVitals';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './pages/Main';
 import Dashboard from './components/Main/Dashboard';
-import FilterLayout from './components/Keyword/FilterLayout';
 import Product from './components/Products/Product';
 import Usage from './components/Usage/Usage';
+import Insight from './components/Insight/Insight';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -20,8 +20,8 @@ const routes = [
         element: <Dashboard />,
       },
       {
-        path: 'keyword',
-        element: <FilterLayout />,
+        path: 'insight',
+        element: <Insight />,
       },
       {
         path: 'products',

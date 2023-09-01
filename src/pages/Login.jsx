@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { colors } from '../style/colorVar';
+import { colorSet, colors } from '../style/colorVar';
 import { useState } from 'react';
 import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
@@ -76,9 +76,9 @@ const FlexWrap = styled.div`
 `
 
 const Box = styled.div`
-    width: 500px;
-    height: 300px;
-    background-color: ${colors.base};
+    width: 600px;
+    height: 400px;
+    background-color: ${colorSet.scnd50};
     border-radius: 10px;
     text-align: center;
     display: flex;
@@ -90,31 +90,37 @@ const Box = styled.div`
         font-size: 24px;
         font-weight: 800;
         padding-bottom: 32px;
+        color: ${colorSet.scnd900};
     }
 `
 
 const InputWrap = styled.div`
-    width: 50%;
+    display: grid;
+    grid-template-columns: 40px 320px;
     padding-bottom: 16px;
-    text-align: right;
+    text-align: left;
+    align-items: center;
 
     label {
-        width: 20%;
-        padding-right: 8px;
+        width: 40px;
     }
     input {
-        width: 80%;
+        width: 100%;
+        height: 32px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        border-radius: 5px;
     }
 `
 
 const LoginBtn = styled.button`
-    width: 100px;
-    height: 30px;
-    margin-top: 32px;
+    width: 120px;
+    height: 40px;
+    font-size: 16px;
+    margin-top: 24px;
     border: none;
     border-radius: 10px;
-    background-color: ${colors.pointBlue};
-    color: ${colors.base};
+    background-color: ${colorSet.main};
+    color: ${colorSet.scnd50};
 `
 
 export default Login

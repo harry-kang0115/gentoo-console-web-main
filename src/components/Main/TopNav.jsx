@@ -1,47 +1,82 @@
 import styled from 'styled-components';
-import { colors } from '../../style/colorVar';
+import { colorSet } from '../../style/colorVar';
+import { FlexContainer } from '../../style/Units';
+import { getFormattedDate } from '../../apis/api/utils';
 
-const TopNav = () => {
-    const username = sessionStorage.getItem('login');
-    // console.log('username: ', username);
+const TopNav = (props) => {
+    const page = props.page;
+    const setSelectedDate = props.setSelectedDate;
+
+    let date = new Date();
+    const maxWeek = 4;
+    let thisMonday = new Date();
+    thisMonday.setDate(thisMonday.getDate() - date.getDay() + 1);
+    thisMonday = getFormattedDate(thisMonday);
+    let lastMonday = new Date(date);
+    lastMonday.setDate(date.getDate() - date.getDay() - 6);
+    let startDateArr = new Array(maxWeek);
+    let endDateArr = new Array(maxWeek);
+
+    for (var i=0; i<maxWeek; i++) {
+        const endDate = new Date(lastMonday);
+        endDate.setDate(lastMonday.getDate() + 6);
+        startDateArr[i] = getFormattedDate(lastMonday);
+        endDateArr[i] = getFormattedDate(endDate);
+        lastMonday.setDate(lastMonday.getDate() - 7);
+    }
+
+    const handleSelect = () => {
+        const selected = document.getElementById('period');
+        const selectedValue = selected.value;
+        setSelectedDate(new Date(selectedValue));
+    }
+
     return (
-        <Anchor>
-            <Container>
-                <Logo />
-                <Profile>
-                    {
-                        username === null ?
-                        null :
-                        <>
-                            <ProfileImg />
-                            <p>{username}님</p>
-                            <DropImg />
-                        </>
-                    }
-                </Profile>
-            </Container>
-        </Anchor>
+        <Container>
+            <FlexContainer $width="auto">
+                <MenuIcons />
+                <p>{page}</p>
+            </FlexContainer>
+            <StyledSelect id="period" name="period" onChange={handleSelect}>
+                <option value={thisMonday}>This week</option>
+                <option value={startDateArr[0]}>{startDateArr[0]} ~ {endDateArr[0]}</option>
+                <option value={startDateArr[1]}>{startDateArr[1]} ~ {endDateArr[1]}</option>
+                <option value={startDateArr[2]}>{startDateArr[2]} ~ {endDateArr[2]}</option>
+                <option value={startDateArr[3]}>{startDateArr[3]} ~ {endDateArr[3]}</option>
+            </StyledSelect>
+        </Container>
     )
 }
+
+const StyledSelect = styled.select`
+    width: 240px;
+    border: none;
+    padding: 4px 16px;
+    border-radius: 5px;
+`
 
 const Anchor = styled.div`
     position: absolute;
     width: 100%;
-    max-width: 1280px;
     height: 60px;
+    top: 0;
+    left: 280px;
 `
 
 const Container = styled.div`
     width: 100%;
-    height: 60px;
-    background-color: ${colors.base};
-    position: relative;
-    top; 0;
-    left: 0;
-    z-index: 5;
-    padding: 0 32px;
+    height: 40px;
+    background-color: ${colorSet.scnd300};
     display: flex;
     justify-content: space-between;
+    align-items: center;
+`
+
+const MenuIcons = styled.div`
+    width: 30px;
+    height: 30px;
+    background: url("/img/menu/menu_overview_w300_scnd900.svg");
+    margin-right: 8px;
 `
 
 const Logo = styled.div`

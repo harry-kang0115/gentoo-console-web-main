@@ -1,129 +1,78 @@
-import styled from 'styled-components';
-import { colors } from '../../style/colorVar';
-import { useEffect, useState } from 'react';
-import { getClickRate } from '../../apis/api/kpis';
-import { getClickRateList } from '../../apis/services/kpis';
+import styled, { css } from 'styled-components';
+import { colorSet } from '../../style/colorVar';
+import { useState } from 'react';
+import { ChartBox, Container, FlexContainer } from '../../style/Units';
 
 const Usage = () => {
-    const [clickRateList, setClickRateList] = useState({
-        recommendCount: [0, 0, 0, 0],
-        clickRate: [0, 0, 0, 0],
-    });
+    let [toggle, setToggle] = useState(false);
+    let [selectedLabelArr, setSelectedLabelArr] = useState([true, false]);
 
-    useEffect(() => {
-        const clickRateCall = () => {
-            getClickRate()
-            .then(getClickRateList)
-            .then((res) => setClickRateList(res))
-        }
-        clickRateCall();
-    },[]);
-
-    let sum = clickRateList.clickRate.reduce((acc, curVal) => {
-        // console.log(acc, Number(curVal));
-        if ( Number(curVal) ) {return acc + Number(curVal)}
-        return acc
-    }, 0);
-
-    let today = new Date();
-    let startDate = new Date(today.getFullYear(), today.getMonth(), 1);
-    let lastDay = new Date(today.getFullYear(), today.getMonth()+1, 0);
+    const handleToggleclick = () => {
+        setToggle(!toggle);
+        setSelectedLabelArr(selectedLabelArr.map(data => !data));
+    }
 
     return (
         <Container>
-            <Wrap>
-                <Summary>
-                    현재 사용하고 계신 요금제는 <span>Starter</span> 입니다.
-                </Summary>
-                <ProgressWrap>
-                    <ProgressLabel>
-                        <p>사용 기간</p>
-                        <p>{today.getDate()} / {lastDay.getDate()} 일</p>
-                    </ProgressLabel>
-                    <ProgressBar value={today.getDate()} max={lastDay.getDate()} />
-                </ProgressWrap>
-                <ProgressWrap>
-                    <ProgressLabel>
-                        <p>상품 클릭</p>
-                        <p>{parseInt(sum)} / 3000 건</p>
-                    </ProgressLabel>
-                    <ProgressBar value={sum} max={"3000"} />
-                </ProgressWrap>
-                <ProgressWrap>
-                    <ProgressLabel>
-                        <p>등록된 상품</p>
-                        <p>300 / 3000 건</p>
-                    </ProgressLabel>
-                    <ProgressBar value={"300"} max={"3000"} />
-                </ProgressWrap>
-            </Wrap>
+            <ChartBox $padding="24px">
+                <FlexContainer $justifyContent="flex-end">
+                    <ToggleLabel $selected={selectedLabelArr[0]}>월 결제</ToggleLabel>
+                    <ToggleWrap onClick={handleToggleclick} $shift={toggle}>
+                        <Toggle $shift={toggle}></Toggle>
+                    </ToggleWrap>
+                    <ToggleLabel $selected={selectedLabelArr[1]}>연 결제</ToggleLabel>
+                    <ToggleLabel $fontSize="14px" $selected={selectedLabelArr[1]} $margin="0" $point>-20%</ToggleLabel>
+                </FlexContainer>
+                <ImgWrap>
+                    {
+                        selectedLabelArr[0] ?
+                        <img src={`${process.env.PUBLIC_URL}/img/plans/monthly.png`} width="100%"/> :
+                        <img src={`${process.env.PUBLIC_URL}/img/plans/yearly.png`} width="100%"/>
+                    }
+                </ImgWrap>
+            </ChartBox>
         </Container>
     )
 };
 
-const Container = styled.div`
-    width: 100%;
-    height: 100%;
-    padding: 8px 24px 24px 24px;
-`
-
-const Wrap = styled.div`
-    width: 100%;
-    height: 100%;
-    background-color: ${colors.base};
-    border-radius: 10px;
-    padding: 16px 54px;
-`
-
-const Summary = styled.div`
-    width: 100%;
-    font-size: 16px;
-    font-weight: 800;
-    margin-top: 32px;
-    margin-bottom: 54px;
-
-    span {
-        font-size: 20px;
-        font-weight: 800;
-        color: ${colors.pointBlue};
-        vertical-align: middle;
-    }
-`
-
-const ProgressWrap = styled.div`
-    width: 100%;
-    padding-bottom: 32px;
-`
-
-const ProgressLabel = styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-
-    p {
-        margin-bottom: 8px;
-    }
-`
-
-const ProgressBar = styled.progress`
-    width: 100%;
+const ToggleWrap = styled.div`
+    width: 44px;
     height: 24px;
-    -webkit-appearance: none;
+    border-radius: 12px;
+    background: ${props => props.$shift ? colorSet.main : colorSet.scnd300};
+    transition: all 0.5s;
+`
 
-    &::-webkit-progress-inner-element {
-        height: 24px;
+const Toggle  = styled.div`
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+    transform: ${props => props.$shift && 'translateX(20px)'};
+    border-radius: 50%;
+    background: ${colorSet.scnd50};
+    transition: all 0.5s;
+`
+
+const ToggleLabel = styled.p`
+    font-size: ${props => props.$fontSize || "16px"};
+    font-family: "NanumSquareNeo";
+    margin: ${props => props.$margin || "0 8px"};
+    color: ${props => !props.$selected && colorSet.scnd300};
+    transition: all 0.5s;
+
+    ${props => 
+        props.$point &&
+        css`
+            color: ${props => props.$selected ? colorSet.main : colorSet.scnd300};
+            font-weight: 600;
+        `
     }
-    
-    &::-webkit-progress-bar {
-        height: 24px;
-        border-radius: 10px;
-        background-color: ${colors.backDark};
-    }
-    
-    &::-webkit-progress-value {
-        border-radius: 10px 0 0 10px;
-        background-color: ${colors.pointGreen};
-    }
+`
+
+const ImgWrap = styled.div`
+    width: 100%;
+    height: fit-content;
+    padding: 50px 0;
 `
 
 export default Usage
