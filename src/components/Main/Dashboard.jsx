@@ -24,9 +24,7 @@ const Dashboard = () => {
                 .then((res) => setWAUList(res))
         }
         WAUcall();
-        console.log('dashboard WAUList: ', WAUList);
         
-        console.log('date: ', date);
         const cardDataCall = () => {
             getCardData(date)
                 .then((res) => {
@@ -36,7 +34,6 @@ const Dashboard = () => {
                 })
         }
         cardDataCall();
-        console.log('dashboard cardDataList: ', cardDataList);
     }, [selectedDate]);
 
 
@@ -89,7 +86,6 @@ const Dashboard = () => {
             <FlexContainer $justifyContent="flex-start" $gap="14px"> 
                 {
                     cardDataList?.map((x, i) => {
-                        console.log('card arr: ', x, i);
                         return (
                             <KPICard key={i}>
                                 <FlexContainer $height="34px" $flexDir="column" $alignItems="start">

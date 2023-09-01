@@ -91,7 +91,6 @@ export const getProdRate = async () => {
 }
 
 export const getCardData = async (date) => {
-    console.log('getCard date: ', date);
     let startDate = date;
     let endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + 6);

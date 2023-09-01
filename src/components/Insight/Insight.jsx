@@ -25,7 +25,6 @@ const Insight = () => {
     // table item click event
     const handleTableClick = (e) => {
         setSelectedTableIdx(e.target.dataset.id);
-        console.log(e.target.dataset.id);
     }
 
     // hover
@@ -51,7 +50,6 @@ const Insight = () => {
         insightCall(selectedDate);
         setSelectedTableData(-1);
         setSelectedTableIdx(-1);
-        console.log('insight list: ', insightList);
     }, [selectedDate]);
 
 
@@ -149,7 +147,6 @@ const Insight = () => {
                                 <tbody>
                                     {
                                         Object.entries(tableData[selectedTableData]?.contents[selectedTableIdx]?.features || { '': '' })?.map((data, idx) =>{
-                                            console.log(data);
                                             return <tr className='keywords' key={idx}>
                                                         <td>{data[1].keyword}</td>
                                                         <td>{data[1].count}</td>

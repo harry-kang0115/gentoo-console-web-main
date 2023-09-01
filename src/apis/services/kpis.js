@@ -78,8 +78,6 @@ export const getInsightList = (rawInsightData) => {
             'contents': rawInsightData.keywords[data],
         })
     })
-    
-    console.log('tableData: ', tableData);
 
     return {
         userNums: userNumsRatio,
