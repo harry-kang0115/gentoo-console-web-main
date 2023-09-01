@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { ChartBox, Container, FlexContainer } from '../../style/Units';
 
 const Usage = () => {
-    let [toggle, setToggle] = useState(false);
-    let [selectedLabelArr, setSelectedLabelArr] = useState([true, false]);
+    let [toggle, setToggle] = useState(true);
+    let [selectedLabelArr, setSelectedLabelArr] = useState([false, true]);
 
     const handleToggleclick = () => {
         setToggle(!toggle);

@@ -4,7 +4,7 @@ import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
 const TopNav = (props) => {
-    const page = props.page;
+    const { page, background } = props;
     const setSelectedDate = props.setSelectedDate;
 
     let date = new Date();
@@ -34,7 +34,7 @@ const TopNav = (props) => {
     return (
         <Container>
             <FlexContainer $width="auto">
-                <MenuIcons />
+                <MenuIcons $background={background} />
                 <p>{page}</p>
             </FlexContainer>
             <StyledSelect id="period" name="period" onChange={handleSelect}>
@@ -75,7 +75,7 @@ const Container = styled.div`
 const MenuIcons = styled.div`
     width: 30px;
     height: 30px;
-    background: url("/img/menu/menu_overview_w300_scnd900.svg");
+    background: ${props => props.$background || "url(/img/menu/menu_overview_w300_scnd900.svg)"};
     margin-right: 8px;
 `
 
