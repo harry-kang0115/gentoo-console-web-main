@@ -98,7 +98,7 @@ const Insight = () => {
                 {
                     selectedTab === 0 ?
                     <>
-                        <ChartBox $background={colorSet.scnd100} $padding="16px 8px" $boxShadow="none">💡각 사분면 영역을 클릭하시면 사용자 행동 유형별 대화 키워드 분석 결과를 확인하실 수 있어요</ChartBox>
+                        <ChartBox $background={colorSet.scnd100} $padding="16px" $boxShadow="none">💡 각 사분면 영역을 클릭하시면 사용자 행동 유형별 대화 키워드 분석 결과를 확인하실 수 있어요</ChartBox>
                         <UserScatterChart coordinates={coordinates} setSelectedTableData={setSelectedTableData} />
                     </> :
                     <FlexContainer $height="550px" style={{fontSize: "32px", fontWeight: "700", color: colorSet.scnd300}}>준비 중인 기능이에요!</FlexContainer>
