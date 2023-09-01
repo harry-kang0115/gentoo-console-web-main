@@ -1,3 +1,6 @@
+// customer category
+// [fnb: fb00x, contents: ct00x, bnh: bh00x, ...]
+
 export const accounts = [
     {
         id: 'a',
@@ -12,7 +15,7 @@ export const accounts = [
         password: 'sool2350!',
     },
     {
-        id: 'cid0002',
-        password: 'cpw7489!',
+        id: 'fdko',
+        password: 'fdkofb001!',
     }
 ]
