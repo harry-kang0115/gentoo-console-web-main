@@ -10,10 +10,11 @@ import { getFormattedDate } from '../../apis/api/utils';
 
 const Dashboard = () => {
     // For chart1
+    const userId = sessionStorage.getItem('login');
     const [WAUList, setWAUList] = useState([0]);
     let thisMonday = new Date();
     thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
-    let [selectedDate, setSelectedDate] = useState(thisMonday);
+    let [selectedDate, setSelectedDate] = useState(userId === 'demo' ? '2023-09-04' : thisMonday);
     let [cardDataList, setCardDataList] = useState(new Array());
     let cardArr= [{'에러 발생 비율': 0}, {'상품 노출 비율': 0}, {'평균 응답 시간': 0}];
     useEffect(() => {
