@@ -2,7 +2,7 @@ import axios from "axios";
 import { getFormattedDate } from "./utils";
 
 export const getInsight = async (date, userId) => {
-    let startDate = date;
+    let startDate = getFormattedDate(date);
     let endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + 6);
     endDate = getFormattedDate(endDate);

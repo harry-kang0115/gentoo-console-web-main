@@ -10,18 +10,18 @@ import TopNav from '../Main/TopNav';
 
 const Insight = () => {
     let thisMonday = new Date();
-    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
-    let [selectedDate, setSelectedDate] = useState(thisMonday);
+    const userId = sessionStorage.getItem('login');
+    let [selectedDate, setSelectedDate] = useState(userId === 'demo' ? '2023-09-04' : thisMonday);
     let [selectedTableIdx, setSelectedTableIdx] = useState(-1);
     let [topHover, setTopHover] = useState(false);
     let [scatterDataVislble, setScatterDataVisible] = useState(false);
     let [selectedTableData, setSelectedTableData] = useState(-1);
     let [insightList, setInsightList] = useState({});
     let [selectedTab, setSelectedTab] = useState(0);
-    const userId = sessionStorage.getItem('login');
     const userNums = insightList.userNums;
     const coordinates = insightList.coordinates;
     const tableData = insightList.tableData;
+    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
     
     // table item click event
     const handleTableClick = (e) => {
