@@ -28,7 +28,6 @@ export const getWAU = async (date, userId) => {
     let toDate = new Date(date);
     toDate.setDate(toDate.getDate() + 6);
     toDate = getFormattedDate(toDate);
-    console.log('toDate: ', toDate);
     try {
         const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/wau", {
             params: {

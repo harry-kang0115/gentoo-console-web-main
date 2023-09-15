@@ -28,7 +28,6 @@ const TopNav = (props) => {
     const handleSelect = () => {
         const selected = document.getElementById('period');
         const selectedValue = selected.value;
-        console.log('selected date: ', selectedValue);
         setSelectedDate(new Date(selectedValue));
     }
 
