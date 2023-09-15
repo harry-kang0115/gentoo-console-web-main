@@ -1,9 +1,7 @@
 import axios from "axios";
 import { getFormattedDate } from "./utils";
 
-const userId = sessionStorage.getItem('login');
-
-export const getInsight = async (date) => {
+export const getInsight = async (date, userId) => {
     let startDate = date;
     let endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + 6);
@@ -26,7 +24,7 @@ export const getInsight = async (date) => {
     }
 }
 
-export const getWAU = async (date) => {
+export const getWAU = async (date, userId) => {
     let toDate = new Date(date);
     toDate.setDate(toDate.getDate() + 6);
     toDate = getFormattedDate(toDate);
@@ -49,7 +47,7 @@ export const getWAU = async (date) => {
     }
 }
 
-export const getCardData = async (date) => {
+export const getCardData = async (date, userId) => {
     let startDate = date;
     let endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + 6);
@@ -60,6 +58,7 @@ export const getCardData = async (date) => {
             params: {
                 "from": startDate,
                 "to": endDate,
+                "userId": userId,
             },
             headers: {
                 "Content-Type": "application/json;charset=UTF-8"
@@ -70,6 +69,7 @@ export const getCardData = async (date) => {
             params: {
                 "from": startDate,
                 "to": endDate,
+                "userId": userId,
             },
             headers: {
                 "Content-Type": "application/json;charset=UTF-8"

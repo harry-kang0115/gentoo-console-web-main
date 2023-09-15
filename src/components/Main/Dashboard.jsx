@@ -20,14 +20,14 @@ const Dashboard = () => {
     useEffect(() => {
         const date = getFormattedDate(selectedDate);
         const WAUcall = () => {
-            getWAU(date)
+            getWAU(date, userId)
                 .then(getWAUList)
                 .then((res) => setWAUList(res))
         }
         WAUcall();
         
         const cardDataCall = () => {
-            getCardData(date)
+            getCardData(date, userId)
                 .then((res) => {
                     cardArr[0]['에러 발생 비율'] = res.errorRate;
                     cardArr[1]['상품 노출 비율'] = res.impression;

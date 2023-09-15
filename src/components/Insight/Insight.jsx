@@ -18,6 +18,7 @@ const Insight = () => {
     let [selectedTableData, setSelectedTableData] = useState(-1);
     let [insightList, setInsightList] = useState({});
     let [selectedTab, setSelectedTab] = useState(0);
+    const userId = sessionStorage.getItem('login');
     const userNums = insightList.userNums;
     const coordinates = insightList.coordinates;
     const tableData = insightList.tableData;
@@ -43,7 +44,7 @@ const Insight = () => {
     // characteristics dummy data
     useEffect(() => {
         const insightCall = (selectedDate) => {
-            getInsight(selectedDate)
+            getInsight(selectedDate, userId)
                 .then(getInsightList)
                 .then((res) => setInsightList(res))
         }
