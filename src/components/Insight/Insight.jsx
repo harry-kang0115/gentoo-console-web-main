@@ -10,8 +10,8 @@ import TopNav from '../Main/TopNav';
 
 const Insight = () => {
     let thisMonday = new Date();
-    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
-    let [selectedDate, setSelectedDate] = useState(thisMonday);
+    const userId = sessionStorage.getItem('login');
+    let [selectedDate, setSelectedDate] = useState(userId === 'demo' ? '2023-09-04' : thisMonday);
     let [selectedTableIdx, setSelectedTableIdx] = useState(-1);
     let [topHover, setTopHover] = useState(false);
     let [scatterDataVislble, setScatterDataVisible] = useState(false);
@@ -21,6 +21,7 @@ const Insight = () => {
     const userNums = insightList.userNums;
     const coordinates = insightList.coordinates;
     const tableData = insightList.tableData;
+    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
     
     // table item click event
     const handleTableClick = (e) => {
@@ -43,7 +44,7 @@ const Insight = () => {
     // characteristics dummy data
     useEffect(() => {
         const insightCall = (selectedDate) => {
-            getInsight(selectedDate)
+            getInsight(selectedDate, userId)
                 .then(getInsightList)
                 .then((res) => setInsightList(res))
         }

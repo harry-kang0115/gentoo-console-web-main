@@ -377,11 +377,9 @@ export const UserScatterChart = (props) => {
                 <YAxis type="number" dataKey="y" name="발화 수" unit="회" hide={false} />
                 <ZAxis range={[200, 201]} />
                 {/* <Tooltip cursor={{ strokeDasharray: "3 3" }} /> */}
-                <Scatter name="recommend" data={coordinates?.recommend} fill="#8884d8" isAnimationActive={true}>
-                    <Cell fill={colorSet.prim300} />
+                <Scatter name="recommend" data={coordinates?.recommend} fill={colorSet.prim300} isAnimationActive={true}>
                 </Scatter>
-                <Scatter name="information" data={coordinates?.information} fill="#8884d8" isAnimationActive={true}>
-                    <Cell fill={colorSet.prim50} />
+                <Scatter name="information" data={coordinates?.information} fill={colorSet.prim50} isAnimationActive={true}>
                 </Scatter>
                 <Scatter name="anchor" data={anchorData} shape={null} />
                 <ReferenceLine y={4} stroke={colorSet.scnd300} strokeWidth={1} label={{ value: "구체성", position: "insideTopRight" }} />
