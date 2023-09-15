@@ -320,7 +320,6 @@ export const ClickRateChart = (props) => {
 export const UserScatterChart = (props) => {
     const setSelectedTableData = props.setSelectedTableData;
     const coordinates = props.coordinates;
-    console.log('coor: ', coordinates);
 
     // anchor dots for fixed chart size
     const anchorData = [
