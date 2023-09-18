@@ -18,9 +18,24 @@ const GlobalStyle = createGlobalStyle`
         display: none;
       }
       
-    div {
-    -ms-overflow-style: none; /* 인터넷 익스플로러 */
-    scrollbar-width: none; /* 파이어폭스 */
+    div, span, button {
+        box-sizing: border-box;
+        font-family: "NanumSquareNeo", sans-serif;
+        
+        -ms-overflow-style: none; /* 인터넷 익스플로러 */
+        scrollbar-width: none; /* 파이어폭스 */
+    }
+    
+    button {
+    cursor: pointer;
+    }
+    
+    h1, h2, h3, h4, h5, h6, p, a {
+        box-sizing: border-box;
+        vertical-align: middle;
+        margin: 0;
+        font-family: "NanumSquareNeo", sans-serif;
+        font-weight: 400;
     }
 `
 
