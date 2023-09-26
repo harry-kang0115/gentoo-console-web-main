@@ -26,8 +26,8 @@ const Usage = () => {
                 <ImgWrap>
                     {
                         selectedLabelArr[0] ?
-                        <img src={`${process.env.PUBLIC_URL}/img/plans/monthly.png`} width="100%"/> :
-                        <img src={`${process.env.PUBLIC_URL}/img/plans/yearly.png`} width="100%"/>
+                        <img src={`${process.env.PUBLIC_URL}/img/plans/monthly.png`} width="100%" alt='monthly plan'/> :
+                        <img src={`${process.env.PUBLIC_URL}/img/plans/yearly.png`} width="100%" alt='yearly plan'/>
                     }
                 </ImgWrap>
             </ChartBox>

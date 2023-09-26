@@ -301,9 +301,14 @@ export const ClickRateChart = (props) => {
                 data={WAUList}
             >
                 <CartesianGrid stroke="#f5f5f5" vertical={false} />
-                <XAxis dataKey="week" fontSize={14} reversed={true} />
-                <YAxis yAxisId="left" orientation="left" fontSize={14} >
-                    <Label angle={-90} value='사용자 수' position='insideLeft' style={{textAnchor: 'middle'}} />
+                <XAxis dataKey="week" fontSize={13} reversed={true} />
+                <YAxis yAxisId="left" orientation="left" fontSize={13} >
+                    <Label 
+                        angle={-90} 
+                        value='사용자 수' 
+                        position='insideLeft' 
+                        style={{textAnchor: 'middle'}} 
+                    />
                 </YAxis>
                 <YAxis yAxisId="right" orientation="right" fontSize={14} >
                     <Label angle={-90} value='클릭 전환율(%)' position='insideRight' style={{textAnchor: 'middle'}} />
