@@ -7,7 +7,7 @@ export const getInsight = async (date, userId) => {
     endDate.setDate(endDate.getDate() + 6);
     endDate = getFormattedDate(endDate);
     try {
-        const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/insight", {
+        const response = await axios.get(process.env.REACT_APP_GET_INSIGHT_URL, {
             params: {
                 "userId": userId,
                 "from": startDate,
@@ -29,7 +29,7 @@ export const getWAU = async (date, userId) => {
     toDate.setDate(toDate.getDate() + 6);
     toDate = getFormattedDate(toDate);
     try {
-        const response = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/wau", {
+        const response = await axios.get(process.env.REACT_APP_GET_WAU_URL, {
             params: {
                 "userId": userId,
                 "to": toDate,
@@ -53,7 +53,7 @@ export const getCardData = async (date, userId) => {
     endDate = getFormattedDate(endDate);
 
     try {
-        const response1 = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/error", {
+        const response1 = await axios.get(process.env.REACT_APP_GET_ERROR_RATE_URL, {
             params: {
                 "from": startDate,
                 "to": endDate,
@@ -64,7 +64,7 @@ export const getCardData = async (date, userId) => {
             }
         });
 
-        const response2 = await axios.get("https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/impression", {
+        const response2 = await axios.get(process.env.REACT_APP_GET_INPRESSION_URL, {
             params: {
                 "from": startDate,
                 "to": endDate,

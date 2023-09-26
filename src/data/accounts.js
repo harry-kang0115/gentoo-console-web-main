@@ -21,5 +21,9 @@ export const accounts = [
     {
         id: 'fdko',
         password: 'fdkofb001!',
+    },
+    {
+        id: 'dlst',
+        password: 'dlstfb002!',
     }
 ]
