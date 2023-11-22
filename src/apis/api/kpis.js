@@ -84,3 +84,44 @@ export const getCardData = async (date, userId) => {
         throw error;
     }
 }
+
+export const getFeed = async () => {
+    try {
+        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/insight', {
+            params: {
+                userId: 'dlst',
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+        console.log('in', response.data.data[0]);
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getFeed API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getFeedContent = async (feedId, type, text) => {
+    console.log('input', feedId, type, text);
+    try {
+        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/insight/content', {
+            params: {
+                userId: 'dlst',
+                feedId: feedId,
+                type: type,
+                text: text,
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+        console.log('feed content', response.data.data);
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getFeed API: ${error.message}`);
+        throw error;
+    }
+}
+
