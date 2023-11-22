@@ -206,9 +206,9 @@ export const InsightDLST = () => {
     };
 
     const handleClickFeed = (e) => {
-        setIsClickFeed(true);
         const contents = JSON.parse(e.currentTarget.dataset.feed);
         console.log('dataset', contents);
+        setIsClickFeed(contents.feedId);
         setClickedMsg({'feedId': contents.feedId, 'feedType': contents.type, 'feed': contents.text});
     }
 
@@ -285,7 +285,7 @@ export const InsightDLST = () => {
                                                 $fontSize={isClickFeed ? "14px" : "16px"} 
                                                 $fontWeight="800" 
                                                 $margin="0px 0 0 0"
-                                                style={{cursor: 'pointer'}}
+                                                style={{cursor: 'pointer', color: (isClickFeed === data.feedId && colorSet.prim700)}}
                                                 dangerouslySetInnerHTML={{__html: data.text}}
                                             ></TextDeco>
                                         </FlexContainer>
