@@ -292,7 +292,14 @@ export const InsightDLST = () => {
                                         <Spacer size={40} />
                                         {
                                             isClickFeed ?
-                                            <MsgIcon src="/img/insight/msg.svg" width="24px"></MsgIcon> :
+                                            <a href='/dlst/messages'>
+                                                <MsgIcon 
+                                                    src="/img/insight/msg.svg" 
+                                                    onClick={(e) => {handleGenMsg(e)}}
+                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                    width="24px" 
+                                                />
+                                            </a> :
                                             <a href='/dlst/messages'>
                                                 <MsgBtn 
                                                     onClick={(e) => {handleGenMsg(e)}}

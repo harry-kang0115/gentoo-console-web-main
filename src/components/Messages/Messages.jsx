@@ -13,7 +13,7 @@ const Messages = () => {
                     {
                         msgHistory?.map((data, idx) => {
                             return (
-                                <li>{data.text}</li>
+                                <li dangerouslySetInnerHTML={{__html: data.text}}></li>
                             )
                         })
                     }
