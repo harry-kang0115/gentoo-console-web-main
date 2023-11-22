@@ -96,6 +96,8 @@ export const getFeed = async () => {
             }
         });
         console.log('in', response.data.data[0]);
+        console.log('text', response.data.data[0].feed[0].text);
+        console.log('text', response.data.data[0].feed[0].text.includes('\n'));
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getFeed API: ${error.message}`);

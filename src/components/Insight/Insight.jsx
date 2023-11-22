@@ -286,9 +286,8 @@ export const InsightDLST = () => {
                                                 $fontWeight="800" 
                                                 $margin="0px 0 0 0"
                                                 style={{cursor: 'pointer'}}
-                                            >
-                                                {data.text}
-                                            </TextDeco>
+                                                dangerouslySetInnerHTML={{__html: data.text}}
+                                            ></TextDeco>
                                         </FlexContainer>
                                         <Spacer size={40} />
                                         {
@@ -331,7 +330,7 @@ export const InsightDLST = () => {
                         </FlexContainer>
                         <Spacer size={26} />
                         <Container>
-                            <TextDeco $fontSize="20px" $fontWeight="800">{clickedMsg.feed}</TextDeco>
+                            <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: clickedMsg.feed}}></TextDeco>
                             <Spacer size={4} />
                             <TextDeco>클릭한 인사이트와 관련된 주요 대화 내용을 확인해보세요</TextDeco>
                         </Container>
