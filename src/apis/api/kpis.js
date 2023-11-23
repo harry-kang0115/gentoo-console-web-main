@@ -95,9 +95,6 @@ export const getFeed = async () => {
                 "Content-Type": "application/json;charset=UTF-8"
             }
         });
-        console.log('in', response.data.data[0]);
-        console.log('text', response.data.data[0].feed[0].text);
-        console.log('text', response.data.data[0].feed[0].text.includes('\n'));
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getFeed API: ${error.message}`);
@@ -119,7 +116,6 @@ export const getFeedContent = async (feedId, type, text) => {
                 "Content-Type": "application/json;charset=UTF-8"
             }
         });
-        console.log('feed content', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getFeed API: ${error.message}`);
@@ -127,3 +123,29 @@ export const getFeedContent = async (feedId, type, text) => {
     }
 }
 
+export const getAnalytics = async (date) => {
+    let startDate = date;
+    let endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 6);
+    endDate = getFormattedDate(endDate);
+    startDate = getFormattedDate(startDate);
+
+    try {
+        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/analytics', {
+            params: {
+                "userId": 'dlst',
+                "from": startDate,
+                "to": endDate,
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log(response.data.data);
+        return response.data.data
+    } catch (error) {
+        console.error(`Error while calling wau API: ${error.message}`);
+        throw error;
+    }
+}

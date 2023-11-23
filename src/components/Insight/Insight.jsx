@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { UserScatterChart } from '../Main/Charts';
 import { ChartBox, Container, ContentsBox, FadeChartBox, FlexContainer, IconWrap, Spacer, TextDeco, fadeIn } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
-import TopNav from '../Main/TopNav';
+import { TopNav } from '../Main/TopNav';
 import { Link, useNavigate } from 'react-router-dom';
 
 export const Insight = () => {
@@ -246,14 +246,11 @@ export const InsightDLST = () => {
     }, []);
 
     useEffect(() => {
-        console.log('clickedMsg1 ', clickedMsg);
         const feedContentCall = () => {
             getFeedContent(clickedMsg?.feedId, clickedMsg?.type, clickedMsg?.text)
                 .then((res) => setFeedContent(res));
         }
         if (clickedMsg === undefined) return;
-        console.log('clickedMsg2 ', clickedMsg);
-        console.log('feed content call');
         feedContentCall();
     }, [clickedMsg]);
     

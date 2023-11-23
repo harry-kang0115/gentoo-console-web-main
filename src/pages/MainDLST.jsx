@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { colorSet, colors } from '../style/colorVar';
-import TopNav from '../components/Main/TopNav';
+import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
@@ -33,7 +33,7 @@ const MainDLST = () => {
                 navigate('/dlst/insight');
                 break;
             case "menu3":
-                navigate('/dlst/products');
+                navigate('/dlst/analytics');
                 break;
             case "menu4":
                 navigate('/dlst/messages');
@@ -86,7 +86,7 @@ const MainDLST = () => {
                                         <MenuLabel htmlFor="menu2"><MenuIcons $background="url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24.svg)" /> Insight</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
-                                        <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/dlst/products'}/>
+                                        <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/dlst/analytics'}/>
                                         <MenuLabel htmlFor="menu3"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> Analytics</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
@@ -232,7 +232,7 @@ const MenuLabel = styled.label`
     padding: 4px 16px;
     font-size: 16px;
     color: ${colors.fontGray};
-    font-weight: 500;
+    font-weight: 400;
 `
 
 const FlexRow = styled.div`

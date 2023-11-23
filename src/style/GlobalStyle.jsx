@@ -14,6 +14,10 @@ const GlobalStyle = createGlobalStyle`
         line-height: 1.5;
     }
 
+    * {
+        font-family: "NanumSquareNeo", sans-serif;
+    }
+
     div::-webkit-scrollbar {
         display: none;
       }

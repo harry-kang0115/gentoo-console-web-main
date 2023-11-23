@@ -11,40 +11,100 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
+/* number & special char */
+@font-face {
+  font-family: NanumSquareNeo;
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v36/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTSKmu0SC55K5gw.woff2) format('woff2');
+}
+
 @font-face {
   font-family: NanumSquareNeo;
   font-style:normal;
   font-weight:100;
   src:url("./style/fonts/NanumSquareNeoTTF-aLt.woff") format('woff'); /* thin */
-  unicode-range: U+0020-007E;
+  unicode-range: U+AC00-D7AF, U+0041-005A, U+0061-007A;
 }
 @font-face {
   font-family:NanumSquareNeo;
   font-style:normal;
   font-weight:400;
   src:url("./style/fonts/NanumSquareNeoTTF-bRg.woff") format('woff'); /* regular == normal */ 
-  unicode-range: U+0020-007E;
+  unicode-range: U+AC00-D7AF, U+0041-005A, U+0061-007A;
 }	
 @font-face {
   font-family:NanumSquareNeo;
   font-style:normal;
   font-weight:700;
   src:url("./style/fonts/NanumSquareNeoTTF-cBd.woff") format('woff'); /* bold */ 
-  unicode-range: U+0020-007E;
+  unicode-range: U+AC00-D7AF, U+0041-005A, U+0061-007A;
 }	
 @font-face {
   font-family:NanumSquareNeo;
   font-style:normal;
   font-weight:800;
   src:url("./style/fonts/NanumSquareNeoTTF-dEb.woff") format('woff'); /* extra bold */ 
-  unicode-range: U+0020-007E;
+  unicode-range: U+AC00-D7AF, U+0041-005A, U+0061-007A;
 }	
 @font-face {
   font-family:NanumSquareNeo;
   font-style:normal;
   font-weight:900;
   src:url("./style/fonts/NanumSquareNeoTTF-eHv.woff") format('woff'); /* heavy */
-  unicode-range: U+0020-007E;
+  unicode-range: U+AC00-D7AF, U+0041-005A, U+0061-007A;
 }
 
 html, body {
@@ -59,6 +119,10 @@ html, body {
   text-size-adjust : none
 }
 
+* {
+  font-family: "NanumSquareNeo", sans-serif;
+}
+
 div, span, button {
   box-sizing: border-box;
   font-family: "NanumSquareNeo", sans-serif;
@@ -69,7 +133,7 @@ button {
   cursor: pointer;
 }
 
-h1, h2, h3, h4, h5, h6, p, a {
+h1, h2, h3, h4, h5, h6, p, a, label {
   box-sizing: border-box;
   vertical-align: middle;
   margin: 0;

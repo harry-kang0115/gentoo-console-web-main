@@ -10,6 +10,7 @@ import Usage from './components/Usage/Usage';
 import { Insight, InsightDLST } from './components/Insight/Insight';
 import MainDLST from './pages/MainDLST';
 import Messages from './components/Messages/Messages';
+import Analytics from './components/Analytics/Analytics';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -48,8 +49,8 @@ const routes = [
         element: <InsightDLST />,
       },
       {
-        path: 'products',
-        element: <Product />,
+        path: 'analytics',
+        element: <Analytics />,
       },
       {
         path: 'messages',

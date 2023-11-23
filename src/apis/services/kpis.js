@@ -100,3 +100,16 @@ export const getFeedList = (rawFeedData) => {
 
     return feedListArr
 }
+
+export const getFreqList = (freqObj) => {
+    let freqListArr = [];
+
+    Object.entries(freqObj).map(([key, value], idx) => {
+        freqListArr.unshift({
+            date: key,
+            '빈도수': value,
+        })
+    })
+
+    return freqListArr;
+}

@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Label, LabelList, Legend, Line, Pie, PieChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Label, LabelList, Legend, Line, LineChart, Pie, PieChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
 import styled from 'styled-components';
 import { colorSet, colors } from '../../style/colorVar';
 import { getFormattedDate } from '../../apis/api/utils';
@@ -449,6 +449,76 @@ export const UserScatterChart = (props) => {
         </ResponsiveContainer>
     )
 }
+
+export const FreqLineChart = (props) => {
+    const freqData = [
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+        {
+            date: '00-00',
+            '빈도수': 0, 
+        },
+    ];
+    const freqObj = props.freqObj || freqData;
+
+    return (
+        <ChartWrap $width="auto" $padding="16px">
+            <ResponsiveContainer>
+                <LineChart
+                    width={350}
+                    height={200}
+                    data={freqObj}
+                >
+                    <XAxis
+                        dataKey="date"
+                        stroke='#555'
+                        fontSize={"10px"}
+                        fontWeight={900}
+                    />
+                    <YAxis
+                        stroke='#555'
+                        axisLine={false}
+                        tickLine={false}
+                        fontSize={"10px"}
+                        fontWeight={900}
+                    >
+                        <Label 
+                            angle={-90} 
+                            value='빈도수' 
+                            position='center' 
+                        />
+                    </YAxis>
+                    <Tooltip />
+                    {/* <Legend /> */}
+                    {/* <Area type="monotone" dataKey="amt" fill="#8884d8" stroke="#8884d8" /> */}
+                    <Line type="monotone" dataKey="빈도수" isAnimationActive={false} stroke={colorSet.prim700} fill={colorSet.prim700} />
+                </LineChart>
+            </ResponsiveContainer>
+        </ChartWrap>
+    )
+};
 
 const ChartWrap = styled.div`
     width: ${props => props.$width || "100%"};

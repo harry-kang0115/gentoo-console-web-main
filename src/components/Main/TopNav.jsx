@@ -3,7 +3,7 @@ import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
-const TopNav = (props) => {
+export const TopNav = (props) => {
     const { page, background } = props;
     const setSelectedDate = props.setSelectedDate;
 
@@ -51,6 +51,48 @@ const TopNav = (props) => {
                     <option value={startDateArr[3]}>{startDateArr[3]} ~ {endDateArr[3]}</option>
                 </StyledSelect>
             }
+        </Container>
+    )
+}
+
+export const TopNavDLST = (props) => {
+    const { page, background } = props;
+    const setSelectedDate = props.setSelectedDate;
+
+    let date = new Date();
+    const maxWeek = 4;
+    let thisMonday = new Date();
+    thisMonday.setDate(thisMonday.getDate() - date.getDay() + 1);
+    thisMonday = getFormattedDate(thisMonday);
+    let lastMonday = new Date(date);
+    lastMonday.setDate(date.getDate() - date.getDay() - 6);
+    let startDateArr = new Array(maxWeek);
+    let endDateArr = new Array(maxWeek);
+
+    for (var i=0; i<maxWeek; i++) {
+        const endDate = new Date(lastMonday);
+        endDate.setDate(lastMonday.getDate() + 6);
+        startDateArr[i] = getFormattedDate(lastMonday);
+        endDateArr[i] = getFormattedDate(endDate);
+        lastMonday.setDate(lastMonday.getDate() - 7);
+    }
+
+    const handleSelect = () => {
+        const selected = document.getElementById('period');
+        const selectedValue = selected.value;
+        setSelectedDate(new Date(selectedValue));
+    }
+
+    return (
+        <Container>
+            <FlexContainer $width="auto">
+                <MenuIcons $background={background} />
+                <p>{page}</p>
+            </FlexContainer>
+            <StyledSelect id="period" name="period" onChange={handleSelect}>
+                <option value={'2023-10-02'}>2023-10-02 ~ 2023-10-08</option>
+                <option value={'2023-09-25'}>2023-09-25 ~ 2023-10-01</option>
+            </StyledSelect>
         </Container>
     )
 }
@@ -116,5 +158,3 @@ const DropImg = styled.div`
     background-image: url("/img/topnav/arrow_drop_down_FILL0_wght700_GRAD0_opsz48.svg");
     margin-bottom: 4px;
 `
-
-export default TopNav
