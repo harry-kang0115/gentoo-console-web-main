@@ -504,11 +504,6 @@ export const FreqLineChart = (props) => {
                         fontSize={"10px"}
                         fontWeight={900}
                     >
-                        <Label 
-                            angle={-90} 
-                            value='빈도수' 
-                            position='center' 
-                        />
                     </YAxis>
                     <Tooltip />
                     {/* <Legend /> */}

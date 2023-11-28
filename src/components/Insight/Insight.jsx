@@ -271,12 +271,13 @@ export const InsightDLST = () => {
     
 
     return (
-        <FlexContainer $height={"calc(100vh - 18px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
+        <FlexContainer $height={"calc(100vh - 22px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
             <TopNav page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
+            <Spacer size={8} />
             <ChartBox 
                 $padding="8px 24px"
                 $width= {isClickFeed ? "40%" : "100%"}
-                $height="100%"
+                $height={"calc(100vh - 60px)"}
                 style={{overflowY: "scroll"}}
             >
                 <Container $maxWidth="680px" $margin="auto">
@@ -334,7 +335,7 @@ export const InsightDLST = () => {
                 $padding={isClickFeed ? "8px 24px" : "0"}
                 $margin={isClickFeed ? "0 0 0 1%" : "0"}
                 $width= {isClickFeed ? "59%" : "0%"}
-                $height="100%"
+                $height={"calc(100vh - 60px)"}
                 style={{overflowY: "scroll"}}
             >
                 { 
@@ -357,21 +358,24 @@ export const InsightDLST = () => {
                         {
                             feedContent?.map((content, idx) => {
                                 return (
-                                    <ContentsBox $key={idx} $padding={"8px 16px"} $margin={"0 0 16px 0"}>
-                                        {
-                                            content?.map((data, idx) => {
-                                                return (
-                                                    <>
-                                                        <FlexContainer key={idx} $justifyContent="flex-start" $alignItems="flex-start" $flexWrap="no-wrap" $padding="8px 0">
-                                                            <IconWrap $width="16px" $height="16px" $background={data.role === 'user' ? colorSet.prim100 : colorSet.prim300} />
-                                                            <Spacer size={8} />
-                                                            <TextDeco $fontSize="14px">{data.content}</TextDeco>
-                                                        </FlexContainer>
-                                                    </>
-                                                )
-                                            })
-                                        }
-                                    </ContentsBox>
+                                    <>
+                                        <ContentsBox $key={idx} $padding={"8px 16px"}>
+                                            {
+                                                content?.map((data, idx) => {
+                                                    return (
+                                                        <>
+                                                            <FlexContainer key={idx} $justifyContent="flex-start" $alignItems="flex-start" $flexWrap="no-wrap" $padding="8px 0">
+                                                                <IconWrap $width="16px" $height="16px" $background={data.role === 'user' ? colorSet.prim100 : colorSet.prim300} />
+                                                                <Spacer size={8} />
+                                                                <TextDeco $fontSize="14px">{data.content}</TextDeco>
+                                                            </FlexContainer>
+                                                        </>
+                                                    )
+                                                })
+                                            }
+                                        </ContentsBox>
+                                        <Spacer size={16} />
+                                    </>
                                 )
                             })
                         }

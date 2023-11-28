@@ -55,6 +55,7 @@ const Messages = () => {
             getPushMessages()
                 .then((res) => {
                     setMsgList(res);
+                    console.log('msg list in call', res[0]);
                     (selectedFeed || setSelectedFeed(res[0]));
                 })
         }
@@ -65,11 +66,12 @@ const Messages = () => {
     return (
         <Container>
             <TopNavDLST page={"Messages"} background={"url(/img/menu/msg202020.svg)"} setSelectedDate={setSelectedDate} />
+            <Spacer size={8} />
             <FlexContainer $justifyContent="space-between" $alignItems="flex-start">
-                <ChartBox $width="33%" $padding="0" $height="calc(100vh - 60px)" style={{overflowY: "scroll"}}>
+                <ChartBox $width="33%" $padding="0" $height="calc(100vh - 68px)" style={{overflowY: "scroll"}}>
                     <DrawListWrap>
                         {
-                            msgList ?
+                            msgList && msgList.length > 0 ?
                             msgList?.map((data, idx) => {
                                 return (
                                     <DrawList 
@@ -92,7 +94,7 @@ const Messages = () => {
                 <ChartBox $width="66.5%" $padding="12px 40px" $height="calc(100vh - 60px)" style={{overflowY: "scroll"}}>
                     <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: selectedFeed?.feedContent}}></TextDeco>
                     <Spacer size={4} />
-                    <TextDeco>클릭한 인사이트에 대해 아씨오가 푸시 메세지를 만들어 보았어요.</TextDeco>
+                    <TextDeco>클릭한 인사이트를 활용하여 오픈률을 높일 수 있는 CRM 메시지를 만들었어요.</TextDeco>
                     <Spacer size={24} />
                     {console.log('selected feed before like', selectedFeed)}
                     {

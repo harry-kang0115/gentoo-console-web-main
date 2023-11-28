@@ -36,6 +36,7 @@ const Analytics = () => {
     return (
         <Container>
             <TopNavDLST page={"Analytics"} background={"url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
+            <Spacer size={8} />
             <ChartBox>
                 <FlexContainer $alignItems="flex-start" $justifyContent="space-around">
                     <FlexContainer 
@@ -116,12 +117,13 @@ const Analytics = () => {
             </ChartBox>
             <Spacer size={16} />
             <ChartBox>
-                <TextDeco $padding="0 0 0 42px">
+                <TextDeco $padding="16px 0 0 42px">
                     <span style={{color: colorSet.prim700, fontWeight: '800'}}>{(freqList?.name || '선택 없음')}</span>의 언급 빈도수
                 </TextDeco>
-                <Container $width="97%" $height="300px">
+                <Container $width="96.5%" $height="300px">
                     <FreqLineChart freqObj={freqList?.freq}/>
                 </Container>
+                <Spacer size={4} />
             </ChartBox>
         </Container>
     )
