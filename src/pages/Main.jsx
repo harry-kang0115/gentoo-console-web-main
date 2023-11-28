@@ -86,7 +86,7 @@ const Main = () => {
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> Messages</MenuLabel>    
+                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/msgCCCCCC.svg)" /> Messages</MenuLabel>    
                                     </FlexRow>
                                 </MenuWrap>
                                 <FlexWrap $flex="0 0 auto">

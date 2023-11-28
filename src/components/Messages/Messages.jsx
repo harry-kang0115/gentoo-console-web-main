@@ -1,26 +1,148 @@
 import styled from 'styled-components';
 import Prep from '../Prep';
-import { ChartBox } from '../../style/Units';
+import { ChartBox, Container, FlexContainer, Spacer, TextDeco } from '../../style/Units';
+import { TopNavDLST } from '../Main/TopNav';
+import { useEffect, useState } from 'react';
+import { colorSet } from '../../style/colorVar';
+import { getPushMessages, postMsgLike, postPushMessages } from '../../apis/api/kpis';
 
 const Messages = () => {
-    let msgHistory = sessionStorage.getItem('genHistory');
-    msgHistory = JSON.parse(msgHistory);
-    console.log('msg history', msgHistory);
+    let [selectedDate, setSelectedDate] = useState('2023-10-02');
+    let [msgList, setMsgList] = useState();
+    let [selectedFeed, setSelectedFeed] = useState('');
+    let [likeCall, setLikeCall] = useState(false);
+    let [likeArr, setLikeArr] = useState([]);
+
+
+    const handleClickMsg = (e) => {
+        let feed = e.currentTarget.dataset.feed;
+        feed = JSON.parse(feed);
+        setSelectedFeed(feed);
+    }
+
+    const handleLike = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const likeData = JSON.parse(e.currentTarget.dataset.like);
+        // setSelectedFeed((prev) => {
+        //     if (prev === 'messages') {
+        //         prev.map((message, idx) => {
+        //             if (message.messageId === likeData.messageId) {message.like = !message.like}
+        //         })
+        //     }
+        // });
+        setSelectedFeed((prev) => {
+            if (prev && prev.messages) {
+                return {
+                    ...prev,
+                    messages: prev.messages.map((message) => {
+                        if (message.messageId === likeData.messageId) {
+                            return { ...message, like: !message.like };
+                        }
+                        return message;
+                    }),
+                };
+            }
+            return prev;
+        });
+        
+        postMsgLike(likeData);
+        setLikeCall(!likeCall);
+    }
+
+    useEffect(() => {
+        const msgListCall = () => {
+            getPushMessages()
+                .then((res) => {
+                    setMsgList(res);
+                    (selectedFeed || setSelectedFeed(res[0]));
+                })
+        }
+        msgListCall();
+        console.log('msgListCall');
+    },[selectedFeed])
+
     return (
-        <div style={{width: "100%", height: "100%", padding: "8px 24px 24px 24px"}}>
-            <ChartBox>
-                <ul>
+        <Container>
+            <TopNavDLST page={"Messages"} background={"url(/img/menu/msg202020.svg)"} setSelectedDate={setSelectedDate} />
+            <FlexContainer $justifyContent="space-between" $alignItems="flex-start">
+                <ChartBox $width="33%" $padding="0" $height="calc(100vh - 60px)" style={{overflowY: "scroll"}}>
+                    <DrawListWrap>
+                        {
+                            msgList ?
+                            msgList?.map((data, idx) => {
+                                return (
+                                    <DrawList 
+                                        key={idx}
+                                        data-feed={JSON.stringify(data)} 
+                                        dangerouslySetInnerHTML={{__html: data?.feedContent}} 
+                                        onClick={(e) => {handleClickMsg(e)}}
+                                        style={{
+                                            color: (selectedFeed?.feedId === data?.feedId && colorSet.prim500),
+                                            fontWeight: (selectedFeed?.feedId === data?.feedId && '800'),
+                                            cursor: 'pointer'
+                                        }}
+                                    ></DrawList>
+                                )
+                            }) :
+                            <DrawList>생성된 메세지가 없습니다.<br /> Insight 탭에서 메세지를 생성하고 싶은 피드를 확인해주세요!</DrawList>
+                        }
+                    </DrawListWrap>
+                </ChartBox>
+                <ChartBox $width="66.5%" $padding="12px 40px" $height="calc(100vh - 60px)" style={{overflowY: "scroll"}}>
+                    <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: selectedFeed?.feedContent}}></TextDeco>
+                    <Spacer size={4} />
+                    <TextDeco>클릭한 인사이트에 대해 아씨오가 푸시 메세지를 만들어 보았어요.</TextDeco>
+                    <Spacer size={24} />
+                    {console.log('selected feed before like', selectedFeed)}
                     {
-                        msgHistory?.map((data, idx) => {
+                        selectedFeed &&
+                        selectedFeed?.messages?.map((data, idx) => {
                             return (
-                                <li dangerouslySetInnerHTML={{__html: data.text}}></li>
+                                <MsgContent key={idx}>
+                                    <FlexContainer $justifyContent="space-between">
+                                        <div>
+                                            <div>{data.title}</div>
+                                            <div>{data.content}</div>
+                                        </div>
+                                        <img 
+                                            data-like={JSON.stringify(data)}
+                                            onClick={(e) => handleLike(e)}
+                                            src={data.like ? '/img/messages/heartFill.svg' : '/img/messages/heart.svg'} 
+                                            width={20}
+                                        />
+                                    </FlexContainer>
+                                </MsgContent>
                             )
                         })
                     }
-                </ul>
-            </ChartBox>
-        </div>
+                </ChartBox>
+            </FlexContainer>
+        </Container>
     )
 }
+
+const DrawListWrap = styled.ul`
+    height: 100%;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+`
+
+const DrawList = styled.li`
+    font-size: 14px;
+    color: ${colorSet.scnd500};
+    padding: 12px 20px;
+    border-bottom: 1px solid #ddd;
+    word-wrap: no-wrap;
+`
+
+const MsgContent = styled.div`
+    width; 100%;
+    padding: 16px 32px;
+    margin: 0 0 8px 0;
+    background: #e8eef8;
+    border-radius: 10px;
+`
 
 export default Messages

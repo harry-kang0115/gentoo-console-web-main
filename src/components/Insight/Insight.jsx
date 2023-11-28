@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { colorSet } from '../../style/colorVar';
-import { getFeed, getFeedContent, getInsight } from '../../apis/api/kpis';
+import { getFeed, getFeedContent, getInsight, getPushMessages, postPushMessages } from '../../apis/api/kpis';
 import { getFeedList, getInsightList } from '../../apis/services/kpis';
 import { useEffect, useState } from 'react';
 import { UserScatterChart } from '../Main/Charts';
@@ -214,13 +214,28 @@ export const InsightDLST = () => {
 
     const handleGenMsg = (e) => {
         let prev = new Array();
+        let feed = e.currentTarget.dataset.feed;
+        feed = JSON.parse(feed);
         if (sessionStorage.getItem('genHistory')) {
             let tmp = sessionStorage.getItem('genHistory');
             prev = JSON.parse(tmp);
+
+            let isExist = false;
+            prev.map((data, idx) => {
+                if (feed.feedId === data.feedId) {
+                    alert('이미 메세지가 생성된 피드입니다. 메세지 탭에서 확인해주세요!');
+                    isExist = true;
+                    return;
+                }
+            })
+            if (!isExist) {
+                postPushMessages(feed);
+                prev.unshift(feed);
+            }
+        } else {
+            postPushMessages(feed);
+            prev.unshift(feed);
         }
-        console.log('prev', prev);
-        console.log('gen msg dataset', e.currentTarget.dataset.feed);
-        prev.unshift(JSON.parse(e.currentTarget.dataset.feed));
         sessionStorage.setItem('genHistory', JSON.stringify(prev));
     }
 

@@ -149,3 +149,61 @@ export const getAnalytics = async (date) => {
         throw error;
     }
 }
+
+export const postPushMessages = async (data) => {
+    try {
+        const response = await axios.post('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message', {
+            "userId": "dlst",
+            "feedId": data.feedId,
+            "type": data.type,
+            "text": data.text, 
+
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+    } catch (error) {
+        console.error(`Error while calling push msg API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getPushMessages = async () => {
+    try {
+        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message', {
+            params: {
+                "userId": "dlst",
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log('getPushMessages called', response.data.data);
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling push msg API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const postMsgLike = async (data) => {
+    try {
+        console.log('like data', data);
+        const response = await axios.post('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message/like', {
+            'userId': 'dlst',
+            'messageId': data.messageId,
+            'title': data.title,
+            'content': data.content,
+
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log('postMsgLike called', response.data);
+    } catch (error) {
+        console.error(`Error while calling post msg like API: ${error.message}`);
+        throw error;
+    }
+}
