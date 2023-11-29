@@ -216,27 +216,10 @@ export const InsightDLST = () => {
         let prev = new Array();
         let feed = e.currentTarget.dataset.feed;
         feed = JSON.parse(feed);
-        if (sessionStorage.getItem('genHistory')) {
-            let tmp = sessionStorage.getItem('genHistory');
-            prev = JSON.parse(tmp);
 
-            let isExist = false;
-            prev.map((data, idx) => {
-                if (feed.feedId === data.feedId) {
-                    alert('이미 메세지가 생성된 피드입니다. 메세지 탭에서 확인해주세요!');
-                    isExist = true;
-                    return;
-                }
-            })
-            if (!isExist) {
-                postPushMessages(feed);
-                prev.unshift(feed);
-            }
-        } else {
-            postPushMessages(feed);
-            prev.unshift(feed);
-        }
-        sessionStorage.setItem('genHistory', JSON.stringify(prev));
+        postPushMessages(feed)
+            .then((res) => {!res ? alert('이미 메세지가 생성된 피드입니다. 메세지 탭에서 확인해주세요!') : navigate('/dlst/messages')})
+        
     }
 
     // characteristics dummy data
@@ -307,23 +290,19 @@ export const InsightDLST = () => {
                                             <Spacer size={40} />
                                             {
                                                 isClickFeed ?
-                                                <a href='/dlst/messages'>
-                                                    <MsgIcon 
-                                                        src="/img/insight/msg.svg" 
-                                                        onClick={(e) => {handleGenMsg(e)}}
-                                                        data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
-                                                        width="24px" 
-                                                    />
-                                                </a> :
-                                                <a href='/dlst/messages'>
-                                                    <MsgBtn 
-                                                        onClick={(e) => {handleGenMsg(e)}}
-                                                        data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
-                                                        $margin="4px 0 0 0"
-                                                    >
-                                                        메세지 만들기
-                                                    </MsgBtn>
-                                                </a>
+                                                <MsgIcon 
+                                                    src="/img/insight/msg.svg" 
+                                                    onClick={(e) => {handleGenMsg(e)}}
+                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                    width="24px" 
+                                                /> :
+                                                <MsgBtn 
+                                                    onClick={(e) => {handleGenMsg(e)}}
+                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                    $margin="4px 0 0 0"
+                                                >
+                                                    메세지 만들기
+                                                </MsgBtn>
                                             }
                                         </FlexContainer>
                                         <Spacer size={40} />

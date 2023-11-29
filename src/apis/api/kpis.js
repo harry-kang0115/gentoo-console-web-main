@@ -162,6 +162,9 @@ export const postPushMessages = async (data) => {
                 "Content-Type": "application/json"
             }
         });
+
+        if (response.data.statusCode === 200) { return true }
+        else { return false }
     } catch (error) {
         console.error(`Error while calling push msg API: ${error.message}`);
         throw error;
