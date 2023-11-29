@@ -98,10 +98,11 @@ export const TopNavDLST = (props) => {
 }
 
 const StyledSelect = styled.select`
-    width: 240px;
+    width: 250px;
     border: none;
     padding: 4px 16px;
     border-radius: 5px;
+    font-size: 14px;
 `
 
 const Anchor = styled.div`
