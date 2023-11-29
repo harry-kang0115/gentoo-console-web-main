@@ -112,6 +112,7 @@ const Messages = () => {
                                             onClick={(e) => handleLike(e)}
                                             src={data.like ? '/img/messages/heartFill.svg' : '/img/messages/heart.svg'} 
                                             width={20}
+                                            style={{cursor: 'pointer'}}
                                         />
                                     </FlexContainer>
                                 </MsgContent>

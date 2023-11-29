@@ -406,9 +406,11 @@ const MsgBtn = styled.button`
     background-color: #5B82DB;
     color: #fff;
     font-size: 12px;
+    cursor: pointer;
 `
 
 const MsgIcon = styled.img`
     width: 24px;
     height: 24px;
+    cursor: pointer;
 `
