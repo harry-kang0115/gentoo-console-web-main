@@ -103,7 +103,7 @@ export const getFeed = async () => {
 }
 
 export const getFeedContent = async (feedId, type, text) => {
-    console.log('input', feedId, type, text);
+    console.log('input feed content', feedId, type, text);
     try {
         const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/insight/content', {
             params: {

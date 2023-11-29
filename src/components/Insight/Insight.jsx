@@ -262,127 +262,130 @@ export const InsightDLST = () => {
 
     useEffect(() => {
         const feedContentCall = () => {
-            getFeedContent(clickedMsg?.feedId, clickedMsg?.type, clickedMsg?.text)
+            getFeedContent(clickedMsg?.feedId, clickedMsg?.feedType, clickedMsg?.feed)
                 .then((res) => setFeedContent(res));
         }
-        if (clickedMsg === undefined) return;
+        console.log('clicked msg: ', clickedMsg);
+        if (clickedMsg === '') return;
         feedContentCall();
     }, [clickedMsg]);
     
 
     return (
-        <FlexContainer $height={"calc(100vh - 22px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
+        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 22px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
             <TopNav page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
             <Spacer size={8} />
-            <ChartBox 
-                $padding="8px 24px"
-                $width= {isClickFeed ? "40%" : "100%"}
-                $height={"calc(100vh - 60px)"}
-                style={{overflowY: "scroll"}}
-            >
-                <Container $maxWidth="680px" $margin="auto">
-                    <TextDeco $fontSize={"12px"} $fontWeight="600" $margin="16px 0">{feedList[0]?.date}</TextDeco>
-                    {
-                        feedList[0]?.feedArr.map((data, idx) => {
-                            return (
-                                <div key={idx}>
-                                    <FlexContainer $justifyContent={"space-between"} $alignItems={"flex-start"} $flexWrap="no-wrap">
-                                        <FlexContainer $justifyContent={"flex-start"} $alignItems={"flex-start"} $flexWrap="no-wrap">
-                                            <IconWrap $background={colorMatch(data.type)} $margin="4px 0 0 0">
-                                                <img src={`/img/insight/${data.type}.svg`} width='22px' />
-                                            </IconWrap>
-                                            <Spacer size={16} />
-                                            <TextDeco 
-                                                onClick={(e) => {handleClickFeed(e)}}
-                                                data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
-                                                $fontSize={isClickFeed ? "14px" : "16px"} 
-                                                $fontWeight="800" 
-                                                $margin="0px 0 0 0"
-                                                style={{cursor: 'pointer', color: (isClickFeed === data.feedId && colorSet.prim700)}}
-                                                dangerouslySetInnerHTML={{__html: data.text}}
-                                            ></TextDeco>
+            <FlexContainer>
+                <ChartBox 
+                    $padding="8px 24px"
+                    $width= {isClickFeed ? "40%" : "100%"}
+                    $height={"calc(100vh - 60px)"}
+                    style={{overflowY: "scroll"}}
+                >
+                    <Container $maxWidth="680px" $margin="auto">
+                        <TextDeco $fontSize={"12px"} $fontWeight="600" $margin="16px 0">{feedList[0]?.date}</TextDeco>
+                        {
+                            feedList[0]?.feedArr.map((data, idx) => {
+                                return (
+                                    <div key={idx}>
+                                        <FlexContainer $justifyContent={"space-between"} $alignItems={"flex-start"} $flexWrap="no-wrap">
+                                            <FlexContainer $justifyContent={"flex-start"} $alignItems={"flex-start"} $flexWrap="no-wrap">
+                                                <IconWrap $background={colorMatch(data.type)} $margin="4px 0 0 0">
+                                                    <img src={`/img/insight/${data.type}.svg`} width='22px' />
+                                                </IconWrap>
+                                                <Spacer size={16} />
+                                                <TextDeco 
+                                                    onClick={(e) => {handleClickFeed(e)}}
+                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                    $fontSize={isClickFeed ? "14px" : "16px"} 
+                                                    $fontWeight="800" 
+                                                    $margin="0px 0 0 0"
+                                                    style={{cursor: 'pointer', color: (isClickFeed === data.feedId && colorSet.prim700)}}
+                                                    dangerouslySetInnerHTML={{__html: data.text}}
+                                                ></TextDeco>
+                                            </FlexContainer>
+                                            <Spacer size={40} />
+                                            {
+                                                isClickFeed ?
+                                                <a href='/dlst/messages'>
+                                                    <MsgIcon 
+                                                        src="/img/insight/msg.svg" 
+                                                        onClick={(e) => {handleGenMsg(e)}}
+                                                        data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                        width="24px" 
+                                                    />
+                                                </a> :
+                                                <a href='/dlst/messages'>
+                                                    <MsgBtn 
+                                                        onClick={(e) => {handleGenMsg(e)}}
+                                                        data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
+                                                        $margin="4px 0 0 0"
+                                                    >
+                                                        메세지 만들기
+                                                    </MsgBtn>
+                                                </a>
+                                            }
                                         </FlexContainer>
                                         <Spacer size={40} />
-                                        {
-                                            isClickFeed ?
-                                            <a href='/dlst/messages'>
-                                                <MsgIcon 
-                                                    src="/img/insight/msg.svg" 
-                                                    onClick={(e) => {handleGenMsg(e)}}
-                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
-                                                    width="24px" 
-                                                />
-                                            </a> :
-                                            <a href='/dlst/messages'>
-                                                <MsgBtn 
-                                                    onClick={(e) => {handleGenMsg(e)}}
-                                                    data-feed={JSON.stringify({'feedId': data.feedId, 'type': data.type, 'text': data.text})}
-                                                    $margin="4px 0 0 0"
-                                                >
-                                                    메세지 만들기
-                                                </MsgBtn>
-                                            </a>
-                                        }
-                                    </FlexContainer>
-                                    <Spacer size={40} />
-                                </div>
-                            )
-                        })
-                    }
-                </Container>
-            </ChartBox>
-            <ChartBox 
-                $padding={isClickFeed ? "8px 24px" : "0"}
-                $margin={isClickFeed ? "0 0 0 1%" : "0"}
-                $width= {isClickFeed ? "59%" : "0%"}
-                $height={"calc(100vh - 60px)"}
-                style={{overflowY: "scroll"}}
-            >
-                { 
-                    isClickFeed ?
-                    <>
-                        <FlexContainer $justifyContent={"flex-end"}>
-                            <img 
-                                onClick={() => {setIsClickFeed(false)}}
-                                style={{cursor: 'pointer'}}
-                                src='/img/insight/close.svg' width={isClickFeed ? '24px' : 0}
-                            />
-                        </FlexContainer>
-                        <Spacer size={26} />
-                        <Container>
-                            <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: clickedMsg.feed}}></TextDeco>
-                            <Spacer size={4} />
-                            <TextDeco>클릭한 인사이트와 관련된 주요 대화 내용을 확인해보세요</TextDeco>
-                        </Container>
-                        <Spacer size={16} />
-                        {
-                            feedContent?.map((content, idx) => {
-                                return (
-                                    <>
-                                        <ContentsBox $key={idx} $padding={"8px 16px"}>
-                                            {
-                                                content?.map((data, idx) => {
-                                                    return (
-                                                        <>
-                                                            <FlexContainer key={idx} $justifyContent="flex-start" $alignItems="flex-start" $flexWrap="no-wrap" $padding="8px 0">
-                                                                <IconWrap $width="16px" $height="16px" $background={data.role === 'user' ? colorSet.prim100 : colorSet.prim300} />
-                                                                <Spacer size={8} />
-                                                                <TextDeco $fontSize="14px">{data.content}</TextDeco>
-                                                            </FlexContainer>
-                                                        </>
-                                                    )
-                                                })
-                                            }
-                                        </ContentsBox>
-                                        <Spacer size={16} />
-                                    </>
+                                    </div>
                                 )
                             })
                         }
-                    </> :
-                    null
-                }
-            </ChartBox>
+                    </Container>
+                </ChartBox>
+                <ChartBox 
+                    $padding={isClickFeed ? "8px 24px" : "0"}
+                    $margin={isClickFeed ? "0 0 0 1%" : "0"}
+                    $width= {isClickFeed ? "59%" : "0%"}
+                    $height={"calc(100vh - 60px)"}
+                    style={{overflowY: "scroll"}}
+                >
+                    { 
+                        isClickFeed ?
+                        <>
+                            <FlexContainer $justifyContent={"flex-end"}>
+                                <img 
+                                    onClick={() => {setIsClickFeed(false)}}
+                                    style={{cursor: 'pointer'}}
+                                    src='/img/insight/close.svg' width={isClickFeed ? '24px' : 0}
+                                />
+                            </FlexContainer>
+                            <Spacer size={26} />
+                            <Container>
+                                <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: clickedMsg.feed}}></TextDeco>
+                                <Spacer size={4} />
+                                <TextDeco>클릭한 인사이트와 관련된 주요 대화 내용을 확인해보세요</TextDeco>
+                            </Container>
+                            <Spacer size={16} />
+                            {
+                                feedContent?.map((content, idx) => {
+                                    return (
+                                        <>
+                                            <ContentsBox $key={idx} $padding={"8px 16px"}>
+                                                {
+                                                    content?.map((data, idx) => {
+                                                        return (
+                                                            <>
+                                                                <FlexContainer key={idx} $justifyContent="flex-start" $alignItems="flex-start" $flexWrap="no-wrap" $padding="8px 0">
+                                                                    <IconWrap $width="16px" $height="16px" $background={data.role === 'user' ? colorSet.prim100 : colorSet.prim300} />
+                                                                    <Spacer size={8} />
+                                                                    <TextDeco $fontSize="14px">{data.content}</TextDeco>
+                                                                </FlexContainer>
+                                                            </>
+                                                        )
+                                                    })
+                                                }
+                                            </ContentsBox>
+                                            <Spacer size={16} />
+                                        </>
+                                    )
+                                })
+                            }
+                        </> :
+                        null
+                    }
+                </ChartBox>
+            </FlexContainer>
         </FlexContainer>
     )
 };
