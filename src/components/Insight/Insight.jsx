@@ -218,8 +218,12 @@ export const InsightDLST = () => {
         feed = JSON.parse(feed);
 
         postPushMessages(feed)
-            .then((res) => {!res ? alert('이미 메세지가 생성된 피드입니다. 메세지 탭에서 확인해주세요!') : navigate('/dlst/messages')})
-        
+            .then((res) => {
+                if (!res) {
+                    alert('이미 메세지가 생성된 피드입니다. 메세지 탭에서 확인하시겠습니까?')
+                }
+                window.location.replace('/dlst/messages')
+            })
     }
 
     // characteristics dummy data

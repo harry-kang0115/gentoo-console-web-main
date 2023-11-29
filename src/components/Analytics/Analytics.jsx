@@ -34,7 +34,7 @@ const Analytics = () => {
     }
     
     return (
-        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 22px)"} $justifyContent={"flex-start"} style={{overflowY: 'hidden'}}>
+        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 22px)"} $justifyContent={"flex-start"}>
             <TopNavDLST page={"Analytics"} background={"url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
             <Spacer size={8} />
             <ChartBox>

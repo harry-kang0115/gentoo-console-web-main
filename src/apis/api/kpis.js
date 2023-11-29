@@ -87,7 +87,7 @@ export const getCardData = async (date, userId) => {
 
 export const getFeed = async () => {
     try {
-        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/insight', {
+        const response = await axios.get(process.env.REACT_APP_GET_FEED_URL, {
             params: {
                 userId: 'dlst',
             },
@@ -105,7 +105,7 @@ export const getFeed = async () => {
 export const getFeedContent = async (feedId, type, text) => {
     console.log('input feed content', feedId, type, text);
     try {
-        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/insight/content', {
+        const response = await axios.get(process.env.REACT_APP_GET_FEED_CONTENT_URL, {
             params: {
                 userId: 'dlst',
                 feedId: feedId,
@@ -131,7 +131,7 @@ export const getAnalytics = async (date) => {
     startDate = getFormattedDate(startDate);
 
     try {
-        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/analytics', {
+        const response = await axios.get(process.env.REACT_APP_GET_ANALYTICS_URL, {
             params: {
                 "userId": 'dlst',
                 "from": startDate,
@@ -152,7 +152,7 @@ export const getAnalytics = async (date) => {
 
 export const postPushMessages = async (data) => {
     try {
-        const response = await axios.post('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message', {
+        const response = await axios.post(process.env.REACT_APP_GET_MESSAGE_URL, {
             "userId": "dlst",
             "feedId": data.feedId,
             "type": data.type,
@@ -173,7 +173,7 @@ export const postPushMessages = async (data) => {
 
 export const getPushMessages = async () => {
     try {
-        const response = await axios.get('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message', {
+        const response = await axios.get(process.env.REACT_APP_GET_MESSAGE_URL, {
             params: {
                 "userId": "dlst",
             },
@@ -193,7 +193,7 @@ export const getPushMessages = async () => {
 export const postMsgLike = async (data) => {
     try {
         console.log('like data', data);
-        const response = await axios.post('https://c0idvpanqj.execute-api.ap-northeast-2.amazonaws.com/dev/message/like', {
+        const response = await axios.post(process.env.REACT_APP_POST_MESSAGE_LIKE_URL, {
             'userId': 'dlst',
             'messageId': data.messageId,
             'title': data.title,
