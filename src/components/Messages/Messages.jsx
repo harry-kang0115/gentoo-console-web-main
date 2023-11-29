@@ -64,7 +64,7 @@ const Messages = () => {
     },[selectedFeed])
 
     return (
-        <Container>
+        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 16px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
             <TopNavDLST page={"Messages"} background={"url(/img/menu/msg202020.svg)"} setSelectedDate={setSelectedDate} />
             <Spacer size={8} />
             <FlexContainer $justifyContent="space-between" $alignItems="flex-start">
@@ -91,7 +91,7 @@ const Messages = () => {
                         }
                     </DrawListWrap>
                 </ChartBox>
-                <ChartBox $width="66.5%" $padding="12px 40px" $height="calc(100vh - 60px)" style={{overflowY: "scroll"}}>
+                <ChartBox $width="66.5%" $padding="12px 40px" $height="calc(100vh - 68px)" style={{overflowY: "scroll"}}>
                     <TextDeco $fontSize="20px" $fontWeight="800" dangerouslySetInnerHTML={{__html: selectedFeed?.feedContent}}></TextDeco>
                     <Spacer size={4} />
                     <TextDeco>클릭한 인사이트를 활용하여 오픈률을 높일 수 있는 CRM 메시지를 만들었어요.</TextDeco>
@@ -120,7 +120,7 @@ const Messages = () => {
                     }
                 </ChartBox>
             </FlexContainer>
-        </Container>
+        </FlexContainer>
     )
 }
 

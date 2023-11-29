@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { UserScatterChart } from '../Main/Charts';
 import { ChartBox, Container, ContentsBox, FadeChartBox, FlexContainer, IconWrap, Spacer, TextDeco, fadeIn } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
-import { TopNav } from '../Main/TopNav';
+import { TopNav, TopNavDLST } from '../Main/TopNav';
 import { Link, useNavigate } from 'react-router-dom';
 
 export const Insight = () => {
@@ -272,14 +272,14 @@ export const InsightDLST = () => {
     
 
     return (
-        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 22px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
-            <TopNav page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
+        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 16px)"} $alignItems={"flex-start"} style={{overflowY: 'hidden'}}>
+            <TopNavDLST page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
             <Spacer size={8} />
             <FlexContainer>
                 <ChartBox 
                     $padding="8px 24px"
                     $width= {isClickFeed ? "40%" : "100%"}
-                    $height={"calc(100vh - 60px)"}
+                    $height={"calc(100vh - 64px)"}
                     style={{overflowY: "scroll"}}
                 >
                     <Container $maxWidth="680px" $margin="auto">
@@ -337,7 +337,7 @@ export const InsightDLST = () => {
                     $padding={isClickFeed ? "8px 24px" : "0"}
                     $margin={isClickFeed ? "0 0 0 1%" : "0"}
                     $width= {isClickFeed ? "59%" : "0%"}
-                    $height={"calc(100vh - 60px)"}
+                    $height={"calc(100vh - 64px)"}
                     style={{overflowY: "scroll"}}
                 >
                     { 
