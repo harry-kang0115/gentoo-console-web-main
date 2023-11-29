@@ -7,7 +7,10 @@ import Main from './pages/Main';
 import Dashboard from './components/Main/Dashboard';
 import Product from './components/Products/Product';
 import Usage from './components/Usage/Usage';
-import Insight from './components/Insight/Insight';
+import { Insight, InsightDLST } from './components/Insight/Insight';
+import MainDLST from './pages/MainDLST';
+import Messages from './components/Messages/Messages';
+import Analytics from './components/Analytics/Analytics';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -33,6 +36,32 @@ const routes = [
       },
     ]
   },
+  {
+    path: 'dlst',
+    element: <MainDLST />,
+    children: [
+      {
+        path: '',
+        element: <Dashboard />,
+      },
+      {
+        path: 'insight',
+        element: <InsightDLST />,
+      },
+      {
+        path: 'analytics',
+        element: <Analytics />,
+      },
+      {
+        path: 'messages',
+        element: <Messages />,
+      },
+      {
+        path: 'usage',
+        element: <Usage />,
+      },
+    ]
+  }
 ]
 
 const router = createBrowserRouter(routes, {basename: basename});

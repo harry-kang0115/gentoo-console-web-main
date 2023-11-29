@@ -84,3 +84,129 @@ export const getCardData = async (date, userId) => {
         throw error;
     }
 }
+
+export const getFeed = async () => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_GET_FEED_URL, {
+            params: {
+                userId: 'dlst',
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getFeed API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getFeedContent = async (feedId, type, text) => {
+    console.log('input feed content', feedId, type, text);
+    try {
+        const response = await axios.get(process.env.REACT_APP_GET_FEED_CONTENT_URL, {
+            params: {
+                userId: 'dlst',
+                feedId: feedId,
+                type: type,
+                text: text,
+            },
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
+            }
+        });
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getFeed API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getAnalytics = async (date) => {
+    let startDate = date;
+    let endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 6);
+    endDate = getFormattedDate(endDate);
+    startDate = getFormattedDate(startDate);
+
+    try {
+        const response = await axios.get(process.env.REACT_APP_GET_ANALYTICS_URL, {
+            params: {
+                "userId": 'dlst',
+                "from": startDate,
+                "to": endDate,
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log(response.data.data);
+        return response.data.data
+    } catch (error) {
+        console.error(`Error while calling wau API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const postPushMessages = async (data) => {
+    try {
+        const response = await axios.post(process.env.REACT_APP_GET_MESSAGE_URL, {
+            "userId": "dlst",
+            "feedId": data.feedId,
+            "type": data.type,
+            "text": data.text, 
+
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (response.data.statusCode === 200) { return true }
+        else { return false }
+    } catch (error) {
+        console.error(`Error while calling push msg API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const getPushMessages = async () => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_GET_MESSAGE_URL, {
+            params: {
+                "userId": "dlst",
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log('getPushMessages called', response.data.data);
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling push msg API: ${error.message}`);
+        throw error;
+    }
+}
+
+export const postMsgLike = async (data) => {
+    try {
+        console.log('like data', data);
+        const response = await axios.post(process.env.REACT_APP_POST_MESSAGE_LIKE_URL, {
+            'userId': 'dlst',
+            'messageId': data.messageId,
+            'title': data.title,
+            'content': data.content,
+
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        console.log('postMsgLike called', response.data);
+    } catch (error) {
+        console.error(`Error while calling post msg like API: ${error.message}`);
+        throw error;
+    }
+}

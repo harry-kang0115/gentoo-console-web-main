@@ -4,7 +4,7 @@ import { getCardData, getWAU } from '../../apis/api/kpis';
 import { getCardDataList, getWAUList } from '../../apis/services/kpis';
 import { useEffect, useState } from 'react';
 import { ClickRateChart, FunnelChart } from './Charts';
-import TopNav from './TopNav';
+import { TopNav } from './TopNav';
 import { ChartBox, ChartTitle, Container, FlexContainer, GridContainer, Spacer, TextDeco } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 

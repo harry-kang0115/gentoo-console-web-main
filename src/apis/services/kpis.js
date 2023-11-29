@@ -1,3 +1,4 @@
+import { colorSet, colors } from "../../style/colorVar";
 import { getFormattedDate } from "../api/utils";
 
 export const getKeywordsList = (rawKeywordData) => {
@@ -84,4 +85,31 @@ export const getInsightList = (rawInsightData) => {
         coordinates: coordinates,
         tableData: tableData,
     }
+}
+
+export const getFeedList = (rawFeedData) => {
+    console.log('rawFeedData1: ', rawFeedData);
+    const feedListArr = [];
+
+    rawFeedData.map((data, idx) => {
+        feedListArr.push({
+            date: data.date,
+            feedArr: data.feed,
+        })
+    })
+
+    return feedListArr
+}
+
+export const getFreqList = (freqObj) => {
+    let freqListArr = [];
+
+    Object.entries(freqObj).map(([key, value], idx) => {
+        freqListArr.unshift({
+            date: key,
+            '빈도수': value,
+        })
+    })
+
+    return freqListArr;
 }

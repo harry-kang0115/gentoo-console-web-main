@@ -43,7 +43,8 @@ const Login = (props) => {
         else if (matchAccounts()) {
             sessionStorage.setItem('login', inputId);
             props.setIsLogin(true);
-            navigate('/');
+            if (inputId === 'dlst') navigate('/dlst')
+            else navigate('/');
         } else {alert('아이디/비밀번호를 다시 확인해주세요.')}
     };
 

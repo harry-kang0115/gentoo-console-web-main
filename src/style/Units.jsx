@@ -72,6 +72,8 @@ export const ChartBox = styled(Container)`
     margin: ${props => props.$margin || 0};
     padding: ${props => props.$padding || '8px'};
     box-shadow: ${props => props.$boxShadow || "3px 3px 10px rgba(0, 0, 0, 0.25)"};
+
+    transition: all 0.5s;
 `
 
 export const FadeChartBox = styled(ChartBox)`
@@ -92,6 +94,11 @@ export const ChartTitle = styled.p`
     padding: ${props => props.$padding || '0'};
 `
 
+export const ContentsBox = styled(Container)`
+    background: ${colorSet.scnd100};
+    border-radius: 10px;
+`
+
 export const TextDeco = styled.p`
     font-size: ${props => props.$fontSize || '16px'};
     font-weight: ${props => props.$fontWeight || '400'};
@@ -99,4 +106,16 @@ export const TextDeco = styled.p`
     text-align: ${props => props.textAlign || 'left'};
     margin: ${props => props.$margin || '0'};
     padding: ${props => props.$padding || '0'};
+`
+
+export const IconWrap = styled.div`
+    width: ${props => props.$width || '30px'};
+    height: ${props => props.$height || '30px'};
+    background: ${props => props.$background || '#ddd'};
+    margin: ${props => props.$margin || 0};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 `

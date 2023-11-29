@@ -32,6 +32,9 @@ const Main = () => {
                 navigate('/products');
                 break;
             case "menu4":
+                navigate('/products');
+                break;
+            case "menu5":
                 navigate('/usage');
                 break;
         }
@@ -41,7 +44,7 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu5') {
+        if (target === 'menu6') {
             setTryLogout(true);   
         } else if (target === 'logout-success') {
             setTryLogout(false);
@@ -71,25 +74,29 @@ const Main = () => {
                                 <MenuWrap $flex="1 0 max-content">
                                     <FlexRow>
                                         <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
-                                        <MenuLabel htmlFor="menu1"><MenuIcons /> DASHBOARD</MenuLabel>    
+                                        <MenuLabel htmlFor="menu1"><MenuIcons /> Dashboard</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/insight'}/>
-                                        <MenuLabel htmlFor="menu2"><MenuIcons $background="url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24.svg)" /> INSIGHT</MenuLabel>    
+                                        <MenuLabel htmlFor="menu2"><MenuIcons $background="url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24.svg)" /> Insight</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
                                         <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu3"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> ANALYTICS</MenuLabel>    
+                                        <MenuLabel htmlFor="menu3"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> Analytics</MenuLabel>    
+                                    </FlexRow>
+                                    <FlexRow>
+                                        <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
+                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/msgCCCCCC.svg)" /> Messages</MenuLabel>    
                                     </FlexRow>
                                 </MenuWrap>
                                 <FlexWrap $flex="0 0 auto">
                                     <FlexRow>
-                                        <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
-                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/plans_FILL0_wght300_GRAD0_opsz24.svg)" /> PLANS</MenuLabel>    
+                                        <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
+                                        <MenuLabel htmlFor="menu5"><MenuIcons $background="url(/img/menu/plans_FILL0_wght300_GRAD0_opsz24.svg)" /> Plans</MenuLabel>    
                                     </FlexRow>
                                     <FlexRow>
-                                        <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                        <MenuLabel htmlFor="menu5"><MenuIcons $background="url(/img/menu/logout_FILL0_wght300_GRAD0_opsz24.svg)" /> LOGOUT</MenuLabel>    
+                                        <Menu id="menu6" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
+                                        <MenuLabel htmlFor="menu6"><MenuIcons $background="url(/img/menu/logout_FILL0_wght300_GRAD0_opsz24.svg)" /> Logout</MenuLabel>    
                                     </FlexRow>
                                 </FlexWrap>
                             </MenuGroup>

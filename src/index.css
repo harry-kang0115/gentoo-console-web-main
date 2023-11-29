@@ -13,38 +13,33 @@ body::-webkit-scrollbar {
 
 @font-face {
   font-family: NanumSquareNeo;
-  font-style:normal;
-  font-weight:100;
-  src:url("./style/fonts/NanumSquareNeoTTF-aLt.woff") format('woff'); /* thin */
-  unicode-range: U+0020-007E;
+  font-style: normal;
+  font-weight: 100;
+  src: url("./style/fonts/NanumSquareNeoTTF-aLt.woff") format('woff'); /* thin */
 }
 @font-face {
   font-family:NanumSquareNeo;
-  font-style:normal;
-  font-weight:400;
-  src:url("./style/fonts/NanumSquareNeoTTF-bRg.woff") format('woff'); /* regular == normal */ 
-  unicode-range: U+0020-007E;
+  font-style: normal;
+  font-weight: 400;
+  src: url("./style/fonts/NanumSquareNeoTTF-bRg.woff") format('woff'); /* regular ==  normal */ 
 }	
 @font-face {
   font-family:NanumSquareNeo;
-  font-style:normal;
-  font-weight:700;
-  src:url("./style/fonts/NanumSquareNeoTTF-cBd.woff") format('woff'); /* bold */ 
-  unicode-range: U+0020-007E;
+  font-style: normal;
+  font-weight: 700;
+  src: url("./style/fonts/NanumSquareNeoTTF-cBd.woff") format('woff'); /* bold */ 
 }	
 @font-face {
   font-family:NanumSquareNeo;
-  font-style:normal;
-  font-weight:800;
-  src:url("./style/fonts/NanumSquareNeoTTF-dEb.woff") format('woff'); /* extra bold */ 
-  unicode-range: U+0020-007E;
+  font-style: normal;
+  font-weight: 800;
+  src: url("./style/fonts/NanumSquareNeoTTF-dEb.woff") format('woff'); /* extra bold */ 
 }	
 @font-face {
   font-family:NanumSquareNeo;
-  font-style:normal;
-  font-weight:900;
-  src:url("./style/fonts/NanumSquareNeoTTF-eHv.woff") format('woff'); /* heavy */
-  unicode-range: U+0020-007E;
+  font-style: normal;
+  font-weight: 900;
+  src: url("./style/fonts/NanumSquareNeoTTF-eHv.woff") format('woff'); /* heavy */
 }
 
 html, body {
@@ -59,6 +54,10 @@ html, body {
   text-size-adjust : none
 }
 
+* {
+  font-family: "NanumSquareNeo", sans-serif;
+}
+
 div, span, button {
   box-sizing: border-box;
   font-family: "NanumSquareNeo", sans-serif;
@@ -69,7 +68,7 @@ button {
   cursor: pointer;
 }
 
-h1, h2, h3, h4, h5, h6, p, a {
+h1, h2, h3, h4, h5, h6, p, a, label {
   box-sizing: border-box;
   vertical-align: middle;
   margin: 0;
