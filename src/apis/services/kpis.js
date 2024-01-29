@@ -88,7 +88,6 @@ export const getInsightList = (rawInsightData) => {
 }
 
 export const getFeedList = (rawFeedData) => {
-    console.log('rawFeedData1: ', rawFeedData);
     const feedListArr = [];
 
     rawFeedData.map((data, idx) => {

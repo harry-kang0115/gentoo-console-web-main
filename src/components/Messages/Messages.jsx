@@ -55,12 +55,10 @@ const Messages = () => {
             getPushMessages()
                 .then((res) => {
                     setMsgList(res);
-                    console.log('msg list in call', res[0]);
                     (selectedFeed || setSelectedFeed(res[0]));
                 })
         }
         msgListCall();
-        console.log('msgListCall');
     },[selectedFeed])
 
     return (
@@ -96,7 +94,6 @@ const Messages = () => {
                     <Spacer size={4} />
                     <TextDeco>클릭한 인사이트를 활용하여 오픈률을 높일 수 있는 CRM 메시지를 만들었어요.</TextDeco>
                     <Spacer size={24} />
-                    {console.log('selected feed before like', selectedFeed)}
                     {
                         selectedFeed &&
                         selectedFeed?.messages?.map((data, idx) => {

@@ -18,7 +18,6 @@ const Analytics = () => {
             getAnalytics(selectedDate)
                 .then((res) => setAnalyticsList(res));
         };
-        console.log(analyticsList);
         analyticsCall();
         setFreqList();
     }, [selectedDate]);
@@ -28,8 +27,6 @@ const Analytics = () => {
         let name = e.currentTarget.dataset?.name;
         data = JSON.parse(data);
         const res = getFreqList(data);
-        console.log('res', res);
-        console.log('name', name);
         setFreqList({name: name, freq: res});
     }
     

@@ -103,7 +103,6 @@ export const getFeed = async () => {
 }
 
 export const getFeedContent = async (feedId, type, text) => {
-    console.log('input feed content', feedId, type, text);
     try {
         const response = await axios.get(process.env.REACT_APP_GET_FEED_CONTENT_URL, {
             params: {
@@ -141,8 +140,6 @@ export const getAnalytics = async (date) => {
                 "Content-Type": "application/json"
             }
         });
-
-        console.log(response.data.data);
         return response.data.data
     } catch (error) {
         console.error(`Error while calling wau API: ${error.message}`);
@@ -182,7 +179,6 @@ export const getPushMessages = async () => {
             }
         });
 
-        console.log('getPushMessages called', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling push msg API: ${error.message}`);
@@ -192,7 +188,6 @@ export const getPushMessages = async () => {
 
 export const postMsgLike = async (data) => {
     try {
-        console.log('like data', data);
         const response = await axios.post(process.env.REACT_APP_POST_MESSAGE_LIKE_URL, {
             'userId': 'dlst',
             'messageId': data.messageId,
@@ -204,7 +199,7 @@ export const postMsgLike = async (data) => {
             }
         });
 
-        console.log('postMsgLike called', response.data);
+        console.log('postMsgLike on success');
     } catch (error) {
         console.error(`Error while calling post msg like API: ${error.message}`);
         throw error;

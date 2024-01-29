@@ -58,7 +58,6 @@ const MainDLST = () => {
             setTryLogout(false);
         }
     }
-    console.log('loca', location);
 
     return (
         <>
