@@ -207,7 +207,6 @@ export const InsightDLST = () => {
 
     const handleClickFeed = (e) => {
         const contents = JSON.parse(e.currentTarget.dataset.feed);
-        console.log('dataset', contents);
         setIsClickFeed(contents.feedId);
         setClickedMsg({'feedId': contents.feedId, 'feedType': contents.type, 'feed': contents.text});
     }
@@ -252,7 +251,6 @@ export const InsightDLST = () => {
             getFeedContent(clickedMsg?.feedId, clickedMsg?.feedType, clickedMsg?.feed)
                 .then((res) => setFeedContent(res));
         }
-        console.log('clicked msg: ', clickedMsg);
         if (clickedMsg === '') return;
         feedContentCall();
     }, [clickedMsg]);
