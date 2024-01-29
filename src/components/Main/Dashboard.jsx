@@ -4,7 +4,7 @@ import { getCardData, getWAU } from '../../apis/api/kpis';
 import { getCardDataList, getWAUList } from '../../apis/services/kpis';
 import { useEffect, useState } from 'react';
 import { ClickRateChart, FunnelChart } from './Charts';
-import { TopNav } from './TopNav';
+import { TopNav, TopNavDLST } from './TopNav';
 import { ChartBox, ChartTitle, Container, FlexContainer, GridContainer, Spacer, TextDeco } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 
@@ -40,7 +40,7 @@ const Dashboard = () => {
 
     return (
         <Container>
-            <TopNav page={"Dashboard"} setSelectedDate={setSelectedDate}/>
+            <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/>
             <ChartBox $margin="8px 0 0 0">
                 <GridContainer
                     $gridCol="1fr 2fr"
