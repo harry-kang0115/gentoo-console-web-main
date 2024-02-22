@@ -1,40 +1,107 @@
 import styled from 'styled-components';
 import { colorSet, colors } from '../style/colorVar';
+import mainStyle from '../style/pages/main.module.css';
+import '../style/global.css';
 import TopNav from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
-import GlobalStyle from '../style/GlobalStyle';
 
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
+    console.log('loca, ', location);
     const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
     const [tryLogout, setTryLogout] = useState(false);
     let [clientWidth, setClientWidth] = useState(0);
     const username = sessionStorage.getItem('login');
+
+    const [selectedList, setSelectedList] = useState(0);
     
+    const menuList = 
+    { 
+        top:
+        [
+            {
+                id: 0,
+                list: 'Dashboard',
+                imgSrc: '/img/main/main-dashboard.png',
+                redirect: '/',
+            },
+            {
+                id: 1,
+                list: 'Gentoo Agent',
+                imgSrc: '/img/main/main-gentoo-agent.png',
+                redirect: '/agent',
+                children: [
+                    {
+                        id: 100,
+                        list: '젠투 에이전트 생성',
+                        imgSrc: '',
+                        redirect: '/agent/create',
+                    },
+                    {
+                        id: 101,
+                        list: '젠투 에이전트 리스트',
+                        imgSrc: '',
+                        redirect: '/agent/list',
+                    },
+                ]
+            },
+            {
+                id: 2,
+                list: 'Insight',
+                imgSrc: '/img/main/main-insight.png',
+                redirect: '/insight',
+            },
+            {
+                id: 3,
+                list: 'Analytics',
+                imgSrc: '/img/main/main-analytics.png',
+                redirect: '/products',
+            },
+            {
+                id: 4,
+                list: 'Messages',
+                imgSrc: '/img/main/main-messages.png',
+                redirect: '/products',
+            },
+        ],
+        bottom: [
+            {
+                id: 5,
+                list: 'Plans',
+                imgSrc: '/img/main/main-plans.png',
+                redirect: '/usage',
+            },
+        ]
+    };
+
     useEffect(() => {
-        setClientWidth(document.getElementById('main-layout').clientWidth);
+        setClientWidth(document.getElementById('main-layout')?.clientWidth);
         // console.log(clientWidth);   
     },[])
 
     const handleNavigate = (e) => {
         // e.preventDefault();
+        e.stopPropagation();
         switch (e.currentTarget.id) {
             case "menu1":
                 navigate('/');
                 break;
             case "menu2":
-                navigate('/insight');
+                navigate('/agent/create');
                 break;
             case "menu3":
-                navigate('/products');
+                navigate('/insight');
                 break;
             case "menu4":
                 navigate('/products');
                 break;
             case "menu5":
+                navigate('/products');
+                break;
+            case "menu6":
                 navigate('/usage');
                 break;
         }
@@ -44,7 +111,7 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu6') {
+        if (target === 'menu7') {
             setTryLogout(true);   
         } else if (target === 'logout-success') {
             setTryLogout(false);
@@ -57,50 +124,144 @@ const Main = () => {
 
     return (
         <>
-            <GlobalStyle />
-            <Background id="main-layout" style={{overflowY: "scroll"}} $backgroundColor={(isLogin ? null : colorSet.scnd50)}>
+            <div className={mainStyle.Main__Background}>
                 {/* <TopNav /> */}
                 {/* <Buffer /> */}
 
                 {
                     !isLogin ? 
                     <Login isLogin={isLogin} setIsLogin={setIsLogin}/> :
-                    <GridWrap $gridCol="260px 1fr">
-                        <SideMenu>
-                            <MenuGroup>
-                                <FlexWrap $flex="0 0 162px">
-                                    <Logo />
-                                </FlexWrap>
-                                <MenuWrap $flex="1 0 max-content">
-                                    <FlexRow>
-                                        <Menu id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
-                                        <MenuLabel htmlFor="menu1"><MenuIcons /> Dashboard</MenuLabel>    
-                                    </FlexRow>
-                                    <FlexRow>
-                                        <Menu id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/insight'}/>
-                                        <MenuLabel htmlFor="menu2"><MenuIcons $background="url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24.svg)" /> Insight</MenuLabel>    
-                                    </FlexRow>
-                                    <FlexRow>
-                                        <Menu id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu3"><MenuIcons $background="url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24.svg)" /> Analytics</MenuLabel>    
-                                    </FlexRow>
-                                    <FlexRow>
-                                        <Menu id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
-                                        <MenuLabel htmlFor="menu4"><MenuIcons $background="url(/img/menu/msgCCCCCC.svg)" /> Messages</MenuLabel>    
-                                    </FlexRow>
-                                </MenuWrap>
-                                <FlexWrap $flex="0 0 auto">
-                                    <FlexRow>
-                                        <Menu id="menu5" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
-                                        <MenuLabel htmlFor="menu5"><MenuIcons $background="url(/img/menu/plans_FILL0_wght300_GRAD0_opsz24.svg)" /> Plans</MenuLabel>    
-                                    </FlexRow>
-                                    <FlexRow>
-                                        <Menu id="menu6" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                        <MenuLabel htmlFor="menu6"><MenuIcons $background="url(/img/menu/logout_FILL0_wght300_GRAD0_opsz24.svg)" /> Logout</MenuLabel>    
-                                    </FlexRow>
-                                </FlexWrap>
-                            </MenuGroup>
-                        </SideMenu>
+                    <div className={mainStyle.Main__Wrap}>
+                        <div className={mainStyle.Main__SideBar}>
+                            <div className={mainStyle.Main__SideBar__TopMenuBox}>
+                                <div className={mainStyle.Main__SideBar__LogoBox}>
+                                    <img src='/img/main/main-logo.png' width={145} />
+                                </div>
+                                <div className='spacing-16' />
+                                <div>
+                                    {
+                                        menuList.top.map((list, idx) => {
+                                            if (list.children) {
+                                                console.log('list match: ', list.redirect === location);
+                                                return (
+                                                    <div key={idx}>
+                                                        <div className={mainStyle.Main__List}>
+                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {navigate('/agent/create')}}/>
+                                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
+                                                                <img src={list.imgSrc} width={24} />
+                                                                <div className='spacing-16' />
+                                                                <p className='h6 fc-gray-600'>{list.list}</p>
+                                                            </label>    
+                                                        </div>
+                                                        {
+                                                            list.children.map((child, idx) => {
+                                                                console.log('child match: ', child.redirect === location);
+                                                                //TODO: children 있을 경우 checked style 적용 안되게 설정
+                                                                return (
+                                                                    <div className={mainStyle.Main__List} key={idx}>
+                                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${child.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === child.redirect}/>
+                                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${child.id+1}`}>
+                                                                            <img src={child.imgSrc} width={24} />
+                                                                            <div className='spacing-16' />
+                                                                            <p className='h6 fc-gray-600'>{child.list}</p>
+                                                                        </label>    
+                                                                    </div>
+                                                                )
+                                                            })
+                                                        }
+                                                    </div>
+                                                )
+                                            } else {
+                                                return (
+                                                    <div className={mainStyle.Main__List} key={idx}>
+                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === list.redirect}/>
+                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
+                                                            <img src={list.imgSrc} width={24} />
+                                                            <div className='spacing-16' />
+                                                            <p className='h6 fc-gray-600'>{list.list}</p>
+                                                        </label>    
+                                                    </div>
+                                                )
+                                            }
+                                        })
+                                    }
+                                    {/* <div className={mainStyle.Main__List}>
+                                        <input className={mainStyle.Main__List__MenuInput} id="menu1" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/dashboard'}/>
+                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu1">
+                                            <img src='/img/main/main-dashboard.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Dashboard</p>
+                                        </label>    
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <input className={mainStyle.Main__List__MenuInput} id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
+                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu2">
+                                            <img src='/img/main/main-gentoo-agent.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Gentoo Agent</p>
+                                        </label>
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <input className={mainStyle.Main__List__MenuInput} id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
+                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu2">
+                                            <img src='' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h7 fc-gray-600'>젠투 에이전트 생성</p>
+                                        </label>    
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <input className={mainStyle.Main__List__MenuInput} id="menu2" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/'}/>
+                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu2">
+                                            <img src='' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h7 fc-gray-600'>젠투 에이전트 리스트</p>
+                                        </label>    
+                                    </div> 
+                                    <div className={mainStyle.Main__List}>
+                                        <div className={mainStyle.Main__List__MenuInput} id="menu3" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/insight'}/>
+                                        <div className={mainStyle.Main__List__MenuLabel} htmlFor="menu3">
+                                            <img src='/img/main/main-insight.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Insight</p>
+                                        </div>    
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <div className={mainStyle.Main__List__MenuInput} id="menu4" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
+                                        <div className={mainStyle.Main__List__MenuLabel} htmlFor="menu4">
+                                            <img src='/img/main/main-analytics.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Analytics</p>
+                                        </div>    
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <div className={mainStyle.Main__List__MenuInput} id="menu5" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/products'}/>
+                                        <div className={mainStyle.Main__List__MenuLabel} htmlFor="menu5">
+                                            <img src='/img/main/main-messages.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Messages</p>
+                                        </div>    
+                                    </div> */}
+                                </div>
+                            </div>
+                            <div className={mainStyle.Main__SideBar__BottomMenuBox}>
+                                <div className={mainStyle.Main__List}>
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu6" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu6">
+                                        <img src='/img/main/main-plans.png' width={24} />
+                                        <div className='spacing-16' />
+                                        <p className='h6 fc-gray-600'>Plans</p>
+                                    </label>    
+                                </div>
+                                <div className={mainStyle.Main__List}>
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu7" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu7">
+                                        <img src='/img/main/main-logout.png' width={24} />
+                                        <div className='spacing-16' />
+                                        <p className='h6 fc-gray-600'>Logout</p>
+                                    </label>    
+                                </div>
+                            </div>
+                        </div>
                         {
                             tryLogout ?
                             <LogoutModal>
@@ -111,13 +272,12 @@ const Main = () => {
                             </LogoutModal> :
                             null
                         }
-                        <div style={{width: "260px", height: "100vh"}}></div>
                         <OutletWrap>
                             <Outlet />
                         </OutletWrap>
-                    </GridWrap>
+                    </div>
                 }
-            </Background>
+            </div>
         </>
     )
 };

@@ -116,7 +116,7 @@ const Anchor = styled.div`
 const Container = styled.div`
     width: 100%;
     min-height: 40px;
-    background-color: ${colorSet.scnd300};
+    background-color: ${colorSet.scnd200};
     display: flex;
     justify-content: space-between;
     align-items: center;

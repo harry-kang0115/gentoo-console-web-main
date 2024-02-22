@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+// import './index.css';
+import './style/global.css';
 import reportWebVitals from './reportWebVitals';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './pages/Main';
 import Dashboard from './components/Main/Dashboard';
 import Product from './components/Products/Product';
@@ -11,6 +12,9 @@ import { Insight, InsightDLST } from './components/Insight/Insight';
 import MainDLST from './pages/MainDLST';
 import Messages from './components/Messages/Messages';
 import Analytics from './components/Analytics/Analytics';
+import CompTest from './pages/CompTest';
+import Prep from './components/Prep';
+import AgentCreate from './components/Agent/AgentCreate';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -19,8 +23,12 @@ const routes = [
     element: <Main />,
     children: [
       {
-        path: '',
+        path: '/',
         element: <Dashboard />,
+      },
+      {
+        path: '/agent/create',
+        element: <AgentCreate />,
       },
       {
         path: 'insight',
@@ -61,6 +69,10 @@ const routes = [
         element: <Usage />,
       },
     ]
+  },
+  {
+    path: 'test',
+    element: <CompTest />
   }
 ]
 
