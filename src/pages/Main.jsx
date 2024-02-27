@@ -12,7 +12,7 @@ const Main = () => {
     const location = window.location.pathname;
     console.log('loca, ', location);
     // const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
-    const [isLogin, setIsLogin] = true;
+    const [isLogin, setIsLogin] = useState(true);
     const [tryLogout, setTryLogout] = useState(false);
     let [clientWidth, setClientWidth] = useState(0);
     // const username = sessionStorage.getItem('login');
