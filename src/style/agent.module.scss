@@ -1,0 +1,75 @@
+@import './guideVar.scss';
+
+.AgentCreate {
+    &__Container {
+        width: 100%;
+        height: 100%;
+        background: $color-gray-200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__Wrap {
+        width: 582px;
+        height: 607px;
+        background: $color-white;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: $spacing40;
+    }
+
+    &__Top {
+        width: 486px;
+        height: 82px;
+    }
+
+    &__Bottom {
+        width: 486px;
+        height: 226px;
+    }
+}
+
+.AgentCustom {
+    &__Container {
+        width: calc(100% - 272px);
+        height: fit-content;
+        background: $color-white;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        padding: $spacing32;
+        position: absolute;
+    }
+    
+    &__Wrap {
+        width: 100%;
+        display: flex;
+        gap: $spacing32;
+        justify-content: center;
+    }
+
+    &__Left {
+        min-width: 455px;
+        height: 697px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    &__Right {
+        width: 100%;
+        max-width: 529px;
+        height: fit-content;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    &__Hr {
+        width: 100%;
+        border: 1px solid $color-gray-200;
+    }
+}

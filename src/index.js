@@ -14,7 +14,9 @@ import Messages from './components/Messages/Messages';
 import Analytics from './components/Analytics/Analytics';
 import CompTest from './pages/CompTest';
 import Prep from './components/Prep';
-import AgentCreate from './components/Agent/AgentCreate';
+import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate';
+import { Provider } from 'react-redux';
+import store from './redux/store.js'
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -29,6 +31,10 @@ const routes = [
       {
         path: '/agent/create',
         element: <AgentCreate />,
+      },
+      {
+        path: '/agent/chat/:email',
+        element: <AgentCustom />,
       },
       {
         path: 'insight',
@@ -81,7 +87,9 @@ const router = createBrowserRouter(routes, {basename: basename});
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   // <React.StrictMode>
+  <Provider store={store}>
     <RouterProvider router={router} />
+  </Provider>
   // </React.StrictMode>
 );
 

@@ -1,0 +1,64 @@
+.AgentCreate__Container {
+  width: 100%;
+  height: 100%;
+  background: #efefef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.AgentCreate__Wrap {
+  width: 582px;
+  height: 607px;
+  background: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+.AgentCreate__Top {
+  width: 486px;
+  height: 82px;
+}
+.AgentCreate__Bottom {
+  width: 486px;
+  height: 226px;
+}
+
+.AgentCustom__Container {
+  width: calc(100% - 272px);
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 32px;
+  position: absolute;
+}
+.AgentCustom__Wrap {
+  width: 100%;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+.AgentCustom__Left {
+  min-width: 455px;
+  height: 697px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.AgentCustom__Right {
+  width: 100%;
+  max-width: 529px;
+  height: -moz-fit-content;
+  height: fit-content;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.AgentCustom__Hr {
+  width: 100%;
+  border: 1px solid #efefef;
+}/*# sourceMappingURL=agent.module.css.map */

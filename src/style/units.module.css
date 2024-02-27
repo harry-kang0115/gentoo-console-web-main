@@ -63,4 +63,194 @@
 }
 .FileTransfer__Upload__UploadButton {
   width: 100%;
+}
+
+.Preview__Container {
+  width: 455px;
+  min-width: 375px;
+  height: 100%;
+  background: #efefef;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.Preview__Wrap {
+  width: 375px;
+  height: 633px;
+  background: #ffffff;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+.Preview__Header {
+  width: 100%;
+  height: 56px;
+  background: #ffffff;
+}
+.Preview__Contents {
+  width: 100%;
+  height: 491px;
+  background: #f6f6f6;
+  padding: 16px;
+  padding-bottom: 0;
+}
+.Preview__Bottom {
+  width: 100%;
+  height: 86px;
+  background: #ffffff;
+  padding: 8px 16px;
+  text-align: center;
+}
+.Preview__Greeting {
+  width: 100%;
+  display: flex;
+  align-items: start;
+}
+.Preview__ExampleWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 8px;
+}
+.Preview__Bubble__bot {
+  width: -moz-fit-content;
+  width: fit-content;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+}
+.Preview__Bubble__user {
+  width: -moz-fit-content;
+  width: fit-content;
+  background: #e0e6f3;
+  border-radius: 10px;
+  padding: 16px;
+}
+.Preview__InputWrap {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+}
+.Preview__Input {
+  width: 100%;
+  height: 48px;
+  background: #f6f6f6;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.CustomSet__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: start;
+  justify-content: flex-start;
+  position: relative;
+}
+.CustomSet__TextInput {
+  width: 100%;
+  max-width: 436px;
+  height: 49px;
+  background: #f6f6f6;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 0 16px;
+}
+.CustomSet__RecSizeWrap {
+  width: 100%;
+  max-width: 436px;
+  display: flex;
+  gap: 16px;
+}
+.CustomSet__RecSize, .CustomSet__RecSize__single, .CustomSet__RecSize__multi {
+  width: 134px;
+  height: 160px;
+  background: #f6f6f6;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.CustomSet__RecSize__multi {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.CustomSet__RecSize__single {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__RecSize__activate {
+  background: #e0e6f3;
+  border: 1px solid #154cca;
+}
+.CustomSet__RadioWrapVert {
+  width: 100%;
+  max-width: 436px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.CustomSet__ColorInput, .CustomSet__ColorInput__active {
+  width: 90px;
+  height: 54px;
+  background: #f6f6f6;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.CustomSet__ColorInput__Wrap {
+  display: flex;
+  gap: 12px;
+}
+.CustomSet__ColorInput__Circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.CustomSet__ColorInput__active {
+  border: 1px solid #154cca;
+}
+
+.Carousel__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  padding-left: 40px;
+  overflow-x: scroll;
+  gap: 8px;
+}
+.Carousel__Wrap {
+  width: 166px;
+  height: 315px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 8px;
+}
+.Carousel__Label {
+  width: 36px;
+  height: 21px;
+  background: #f6f6f6;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Carousel__Horizontal__Wrap {
+  min-width: 274px;
+  height: 156px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
 }/*# sourceMappingURL=units.module.css.map */
