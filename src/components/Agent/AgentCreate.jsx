@@ -89,7 +89,7 @@ export const AgentCustom = () => {
 
     const sendQuery = () => {
         const query = JSON.stringify(initSettings);
-        window.location.href = `https://dev-demo.gentooai.com/register?${query}`;
+        window.location.href = `https://dev-demo.gentooai.com/register?customset=${query}`;
         //TODO: chatbot query params parsing
     }
 
