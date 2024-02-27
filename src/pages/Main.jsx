@@ -11,10 +11,12 @@ const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
     console.log('loca, ', location);
-    const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
+    // const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
+    const [isLogin, setIsLogin] = true;
     const [tryLogout, setTryLogout] = useState(false);
     let [clientWidth, setClientWidth] = useState(0);
-    const username = sessionStorage.getItem('login');
+    // const username = sessionStorage.getItem('login');
+    const username = 'demo';
 
     const [selectedList, setSelectedList] = useState(0);
     
