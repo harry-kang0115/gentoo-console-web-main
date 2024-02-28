@@ -172,7 +172,7 @@ const Main = () => {
                                                 return (
                                                     <div className={mainStyle.Main__List} key={idx}>
                                                         <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}}/>
-                                                        <label className={selectedList === list.id ? mainStyle.Main__List__MenuLabel__selected :mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
+                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                             <img src={list.imgSrc} width={24} />
                                                             <div className='spacing-16' />
                                                             <p className='h6 fc-gray-600'>{list.list}</p>
