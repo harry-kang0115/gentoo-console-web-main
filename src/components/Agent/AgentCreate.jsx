@@ -3,9 +3,13 @@ import agentStyle from '../../style/agent.module.css';
 import { CarouselDirInput, ColorInput, ExceptKeyword, GreetingInput, LogoInput, NameInput, RecommendSizeInput } from '../Units/CustomSet';
 import { FileDownload, FileUpload } from "../Units/FileTransfer"
 import { Preview } from '../Units/Preview';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const AgentCreate = () => {
+    const email = useParams().email;
+    localStorage.setItem('user', email);
+    console.log('email, ', email);
+
     return (
         <div className={agentStyle.AgentCreate__Container}>
             <div className={agentStyle.AgentCreate__Wrap}>
@@ -21,7 +25,7 @@ export const AgentCreate = () => {
                 </div>
                 <div className='spacing-16' />
                 <div className={agentStyle.AgentCreate__Bottom}>
-                    <FileUpload acceptable='.xlsx' />
+                    <FileUpload acceptable='.xlsx' email={email} />
                 </div>
             </div>
         </div>
@@ -29,7 +33,13 @@ export const AgentCreate = () => {
 }
 
 export const AgentCustom = () => {
+    const email = useParams().email;
+    let example = localStorage.getItem('example');
+    example = JSON.parse(example);
+    console.log('custom exam', example);
+
     const navigate = useNavigate();
+    const [carouselVisible, setCarouselVisible] = useState(false);
     const [initSettings, setInitSettings] = useState({
         logoInput: '/img/units/gentoo-symbol.png',
         nameInput: '젠투',
@@ -72,12 +82,13 @@ export const AgentCustom = () => {
                 green: 230,
                 blue: 243,
                 alpha: 1,
-            }
+            },
         ],
         greetingInput: '안녕하세요 🧐 어떤 상품을 찾아드릴까요? 젠투가 추천해드릴게요.',
         recommendSizeInput: 'multi',
         carouselDirInput: 'carousel-vertical',
         exceptKeyword: [],
+        example: example,
     });
 
     const updateSetting = (key, newValue) => {
@@ -86,10 +97,13 @@ export const AgentCustom = () => {
             [key]: newValue,
         }));
     }
+    
 
     const sendQuery = () => {
-        const query = JSON.stringify(initSettings);
-        window.location.href = `https://dev-demo.gentooai.com/register?customset=${query}`;
+        const i = initSettings;
+        const queryURL = `https://accio-webclient-git-feat-sendemail-waddle.vercel.app/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
+        
+        window.location.href = queryURL;
         //TODO: chatbot query params parsing
     }
 
@@ -99,20 +113,22 @@ export const AgentCustom = () => {
             <div className='spacing-32' />
             <div className={agentStyle.AgentCustom__Wrap}>
                 <div className={agentStyle.AgentCustom__Left}>
-                    <Preview initSettings={initSettings}/>
+                    <Preview initSettings={initSettings} carouselVisible={carouselVisible} />
                 </div>
                 <div className={agentStyle.AgentCustom__Right}>
                     <LogoInput />
                     <div className='spacing-32' />
                     <NameInput initName={initSettings.nameInput} updateSetting={updateSetting} />
                     <div className='spacing-32' />
-                    <ColorInput initColor={initSettings.colorInput} updateSetting={updateSetting}/>
+                    <ColorInput initColor={initSettings.colorInput} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
                     <GreetingInput initGreeting={initSettings.greetingInput} updateSetting={updateSetting}/>
                     <div className='spacing-32' />
-                    <RecommendSizeInput initRecommendSize={initSettings.recommendSizeInput} updateSetting={updateSetting} />
+                    <RecommendSizeInput initRecommendSize={initSettings.recommendSizeInput} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
-                    <CarouselDirInput initCarouselDirInput={initSettings.carouselDirInput} updateSetting={updateSetting} />
+                    <CarouselDirInput 
+                        initCarouselDirInput={initSettings.carouselDirInput} updateSetting={updateSetting}
+                    />
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />
                     <div className='spacing-32' />

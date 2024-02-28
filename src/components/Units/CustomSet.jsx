@@ -50,7 +50,7 @@ export const NameInput = (props) => {
 }
 
 export const ColorInput = (props) => {
-    const {initColor, updateSetting} = props;
+    const {initColor, updateSetting, setCarouselVisible} = props;
     const [background, setBackground] = useState(initColor);
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
@@ -77,6 +77,7 @@ export const ColorInput = (props) => {
         copy[idx] = true;
         setSelected(idx);
         setOpenPicker(copy);
+        setCarouselVisible(false);
     }
 
     const handleClosePicker = (e) => {
@@ -144,7 +145,7 @@ export const GreetingInput = (props) => {
 }
 
 export const RecommendSizeInput = (props) => {
-    const {initRecommendSize, updateSetting} = props;
+    const {initRecommendSize, updateSetting, setCarouselVisible} = props;
     const [selected, setSelected] = useState(initRecommendSize);
 
     const handleClickInput = (e) => {
@@ -152,6 +153,7 @@ export const RecommendSizeInput = (props) => {
         const value = e.target.value;
         updateSetting('recommendSizeInput', value);
         setSelected(value);
+        setCarouselVisible(true);
     }
 
     return (

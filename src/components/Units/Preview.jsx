@@ -4,7 +4,7 @@ import previewStyle from '../../style/units.module.css';
 import { Carousel } from './Carousel';
 
 export const Preview = (props) => {
-    const {initSettings} = props;
+    const {initSettings, carouselVisible} = props;
     const [isHovered, setIsHovered] = useState([false, false, false]);
 
     const handleMouseOver = (idx) => {
@@ -38,30 +38,33 @@ export const Preview = (props) => {
                         </div>
                     </div>
                     <div className='spacing-16' />
-                    {/* <div className={previewStyle.Preview__ExampleWrap}>
-                        {
-                            SampleContents.examples.map((example, idx) => {
-                                return (
-                                    <div 
-                                        key={idx} className={previewStyle.Preview__Bubble__user}
-                                        style={{background: isHovered[idx] ? 
-                                            `rgba(${initSettings.colorInput[1].red}, ${initSettings.colorInput[1].green}, ${initSettings.colorInput[1].blue}, ${initSettings.colorInput[1].alpha})` :
-                                            `rgba(${initSettings.colorInput[2].red}, ${initSettings.colorInput[2].green}, ${initSettings.colorInput[2].blue}, ${initSettings.colorInput[2].alpha})`}}
-                                        onMouseEnter={() => handleMouseOver(idx)}
-                                        onMouseLeave={() => handleMouseLeave()}
-                                    >
-                                        <p 
-                                            className='h7 fc-prim-800' 
-                                            style={{color: `rgba(${initSettings.colorInput[0].red}, ${initSettings.colorInput[0].green}, ${initSettings.colorInput[0].blue}, ${initSettings.colorInput[0].alpha})`}}
+                    {
+                        carouselVisible ?
+                        <Carousel size={initSettings.recommendSizeInput} dir={initSettings.carouselDirInput} /> :
+                        <div className={previewStyle.Preview__ExampleWrap}>
+                            {
+                                SampleContents.examples.map((example, idx) => {
+                                    return (
+                                        <div 
+                                            key={idx} className={previewStyle.Preview__Bubble__user}
+                                            style={{background: isHovered[idx] ? 
+                                                `rgba(${initSettings.colorInput[1].red}, ${initSettings.colorInput[1].green}, ${initSettings.colorInput[1].blue}, ${initSettings.colorInput[1].alpha})` :
+                                                `rgba(${initSettings.colorInput[2].red}, ${initSettings.colorInput[2].green}, ${initSettings.colorInput[2].blue}, ${initSettings.colorInput[2].alpha})`}}
+                                            onMouseEnter={() => handleMouseOver(idx)}
+                                            onMouseLeave={() => handleMouseLeave()}
                                         >
-                                            {example}
-                                        </p>
-                                    </div>
-                                )
-                            })
-                        }
-                    </div> */}
-                    <Carousel size={initSettings.recommendSizeInput} dir={initSettings.carouselDirInput} />
+                                            <p 
+                                                className='h7 fc-prim-800' 
+                                                style={{color: `rgba(${initSettings.colorInput[0].red}, ${initSettings.colorInput[0].green}, ${initSettings.colorInput[0].blue}, ${initSettings.colorInput[0].alpha})`}}
+                                            >
+                                                {example}
+                                            </p>
+                                        </div>
+                                    )
+                                })
+                            }
+                        </div>
+                    }
                 </div>
                 <div className={previewStyle.Preview__Bottom}>
                     <div className={previewStyle.Preview__InputWrap}>

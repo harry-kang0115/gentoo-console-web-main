@@ -24,13 +24,13 @@ export const FileDownload = () => {
 };
 
 export const FileUpload = (props) => {
-    const { acceptable, isLoading = false } = props;
+    const { acceptable, isLoading = false, email } = props;
+    console.log('email in file upload', email);
     
     const [uploaded, setUploaded] = useState(null);
     const [checkState, setCheckState] = useState([false, false]);
     const [uploadedState, setUploadedState] = useState(false);
     const randomId = parseInt(Math.random()*1e9);
-    const [myEmail, setMyEmail] = useState('test@email.com');
     //TODO: register 에서 이메일 쿼리로 받아와야 함
     const [isCreating, setIsCreating] = useState(false);
 
@@ -43,17 +43,13 @@ export const FileUpload = (props) => {
         const selected = e.target.files[0];
         setUploaded(selected);
         if (!checkState[1]) setCheckState([true, false]);
-        importXLSX(selected, myEmail, setCheckState, setUploadedState, setIsCreating, dispatch);
-    }
-
-    const handleEmailInput = (e) => {
-        setMyEmail(e.target.value);
+        importXLSX(selected, email, setCheckState, setUploadedState, setIsCreating, dispatch);
     }
 
     useEffect(() => {
         if (uploadedState) {
             const handleNavigateToChat = () => {
-                navigate(`/agent/chat/${encodeURIComponent('test@email.com')}`);
+                navigate(`/agent/custom/${encodeURIComponent(email)}`);
             }
             handleNavigateToChat();
         }

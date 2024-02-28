@@ -3,7 +3,7 @@ import { colorSet, colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
 import '../style/global.css';
 import TopNav from '../components/Main/TopNav';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
 
@@ -17,6 +17,7 @@ const Main = () => {
     let [clientWidth, setClientWidth] = useState(0);
     // const username = sessionStorage.getItem('login');
     const username = 'demo';
+    const email = localStorage.getItem('user');
 
     const [selectedList, setSelectedList] = useState(0);
     
@@ -46,7 +47,7 @@ const Main = () => {
                         id: 101,
                         list: '젠투 에이전트 리스트',
                         imgSrc: '',
-                        redirect: '/agent/list',
+                        redirect: '/agent/custom',
                     },
                 ]
             },
@@ -92,7 +93,7 @@ const Main = () => {
                 navigate('/');
                 break;
             case "menu2":
-                navigate('/agent/create');
+                navigate(`/agent/create/${encodeURIComponent(email)}`);
                 break;
             case "menu3":
                 navigate('/insight');
@@ -147,7 +148,7 @@ const Main = () => {
                                                 return (
                                                     <div key={idx}>
                                                         <div className={mainStyle.Main__List}>
-                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {navigate('/agent/create')}}/>
+                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {navigate(`/agent/create/${encodeURIComponent(email)}`)}}/>
                                                             <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                                 <img src={list.imgSrc} width={24} />
                                                                 <div className='spacing-16' />

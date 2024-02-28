@@ -29,11 +29,11 @@ const routes = [
         element: <Dashboard />,
       },
       {
-        path: '/agent/create',
+        path: '/agent/create/:email',
         element: <AgentCreate />,
       },
       {
-        path: '/agent/chat/:email',
+        path: '/agent/custom/:email',
         element: <AgentCustom />,
       },
       {

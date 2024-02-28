@@ -41,6 +41,7 @@ export const convertEmail = (email) => {
     if (match) {
         const id = match[1];
         const domainWithoutTld = match[2];
+        console.log('matched email', id, domainWithoutTld);
         return `${id}_${domainWithoutTld}`;
     } else {
         console.error('올바른 이메일 주소 형식이 아닙니다');
@@ -48,7 +49,7 @@ export const convertEmail = (email) => {
     }
 }
 
-export const readXLSX = (file, myEmail, setCheckState, setUploadedState, setIsCreating, dispatch) => {
+export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCreating, dispatch) => {
     console.log('readXLSX func called', file);
     const reader = new FileReader();
 
@@ -69,7 +70,7 @@ export const readXLSX = (file, myEmail, setCheckState, setUploadedState, setIsCr
 
         // JSON 객체를 문자열로 변환하여 FormData에 추가
         formData.append('file', blob, 'data.json');
-        formData.append('namespace', convertEmail(myEmail));
+        formData.append('namespace', convertEmail(email));
 
         // 파일을 FormData에 추가 (fileInput은 파일을 선택하는 input 엘리먼트여야 함)
         // var fileInput = document.getElementById('myfile');
@@ -78,7 +79,9 @@ export const readXLSX = (file, myEmail, setCheckState, setUploadedState, setIsCr
         upsertXLSX(formData, setCheckState)
             .then(
                 (res) => {
+                    console.log('upsert xlsx, ', res);
                     setUploadedState(res?.status);
+                    localStorage.setItem('example', JSON.stringify(res?.example));
                     setIsCreating(false);
                     dispatch({ type: GET_INIT_EXAM_DATA, payload: { example: res?.example }});
                 })
@@ -87,10 +90,10 @@ export const readXLSX = (file, myEmail, setCheckState, setUploadedState, setIsCr
     reader.readAsBinaryString(file);
 }
 
-export const importXLSX = (uploaded, myEmail, setCheckState, setUploadedState, setIsCreating, dispatch) => {
+export const importXLSX = (uploaded, email, setCheckState, setUploadedState, setIsCreating, dispatch) => {
     console.log('importXLSX func called', uploaded);
     if (uploaded) {
         setIsCreating(true);
-        readXLSX(uploaded, myEmail, setCheckState, setUploadedState, setIsCreating, dispatch);
+        readXLSX(uploaded, email, setCheckState, setUploadedState, setIsCreating, dispatch);
     }
 }
