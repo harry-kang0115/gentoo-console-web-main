@@ -35,13 +35,13 @@
 
 .AgentCustom {
     &__Container {
-        width: calc(100% - 272px);
+        width: 100%;
         height: fit-content;
         background: $color-white;
         border: 1px solid $color-gray-300;
         border-radius: 10px;
         padding: $spacing32;
-        position: absolute;
+        position: relative;
     }
     
     &__Wrap {
@@ -71,5 +71,21 @@
     &__Hr {
         width: 100%;
         border: 1px solid $color-gray-200;
+    }
+
+    &__ButtonWrap {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__Button {
+        width: fit-content;
+        height: fit-content;
+        padding: $spacing12 20px;
+        background: $color-prim-800;
+        border: none;
+        border-radius: 10px;
     }
 }

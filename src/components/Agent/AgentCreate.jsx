@@ -101,7 +101,7 @@ export const AgentCustom = () => {
 
     const sendQuery = () => {
         const i = initSettings;
-        const queryURL = `https://accio-webclient-git-feat-sendemail-waddle.vercel.app/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
+        const queryURL = `https://dev-demo.gentooai.com/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
         
         window.location.href = queryURL;
         //TODO: chatbot query params parsing
@@ -133,7 +133,12 @@ export const AgentCustom = () => {
                     <hr className={agentStyle.AgentCustom__Hr} />
                     <div className='spacing-32' />
                     <ExceptKeyword />
-                    <button onClick={() => sendQuery()}>생성</button>
+                    <div className='spacing-56' />
+                    <div className={agentStyle.AgentCustom__ButtonWrap}>
+                        <button className={agentStyle.AgentCustom__Button} onClick={() => sendQuery()}>
+                            <p className='h4 fc-white'>완료</p>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

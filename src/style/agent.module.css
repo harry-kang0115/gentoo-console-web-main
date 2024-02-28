@@ -27,14 +27,14 @@
 }
 
 .AgentCustom__Container {
-  width: calc(100% - 272px);
+  width: 100%;
   height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
   border-radius: 10px;
   padding: 32px;
-  position: absolute;
+  position: relative;
 }
 .AgentCustom__Wrap {
   width: 100%;
@@ -61,4 +61,21 @@
 .AgentCustom__Hr {
   width: 100%;
   border: 1px solid #efefef;
+}
+.AgentCustom__ButtonWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  justify-content: flex-end;
+}
+.AgentCustom__Button {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 12px 20px;
+  background: #154cca;
+  border: none;
+  border-radius: 10px;
 }/*# sourceMappingURL=agent.module.css.map */

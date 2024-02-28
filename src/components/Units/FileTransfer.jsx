@@ -63,7 +63,7 @@ export const FileUpload = (props) => {
                     style={{textAlign: 'center'}}
                 >
                     <img 
-                        src='/img/units/filetransfer-upload.png' 
+                        src={isCreating ? '/img/units/spinner_40px.gif' : '/img/units/filetransfer-upload.png'} 
                         width={104} 
                         className='pointer'
                     />

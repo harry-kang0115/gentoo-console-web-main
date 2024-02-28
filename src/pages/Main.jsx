@@ -10,16 +10,15 @@ import Login from './Login';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
-    console.log('loca, ', location);
+    console.log('loca, ', location, location.includes('/agent/create'));
     // const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
     const [isLogin, setIsLogin] = useState(true);
     const [tryLogout, setTryLogout] = useState(false);
+    const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
     let [clientWidth, setClientWidth] = useState(0);
     // const username = sessionStorage.getItem('login');
     const username = 'demo';
     const email = localStorage.getItem('user');
-
-    const [selectedList, setSelectedList] = useState(0);
     
     const menuList = 
     { 
@@ -30,52 +29,58 @@ const Main = () => {
                 list: 'Dashboard',
                 imgSrc: '/img/main/main-dashboard.png',
                 redirect: '/',
+                child: false,
             },
             {
                 id: 1,
                 list: 'Gentoo Agent',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 redirect: '/agent',
-                children: [
-                    {
-                        id: 100,
-                        list: '젠투 에이전트 생성',
-                        imgSrc: '',
-                        redirect: '/agent/create',
-                    },
-                    {
-                        id: 101,
-                        list: '젠투 에이전트 리스트',
-                        imgSrc: '',
-                        redirect: '/agent/custom',
-                    },
-                ]
+                child: false,
             },
             {
                 id: 2,
-                list: 'Insight',
-                imgSrc: '/img/main/main-insight.png',
-                redirect: '/insight',
+                list: '젠투 에이전트 생성',
+                imgSrc: '',
+                redirect: '/agent/create',
+                child: true,
             },
             {
                 id: 3,
-                list: 'Analytics',
-                imgSrc: '/img/main/main-analytics.png',
-                redirect: '/products',
+                list: '젠투 에이전트 리스트',
+                imgSrc: '',
+                redirect: '/agent/custom',
+                child: true,
             },
             {
                 id: 4,
+                list: 'Insight',
+                imgSrc: '/img/main/main-insight.png',
+                redirect: '/insight',
+                child: false,
+            },
+            {
+                id: 5,
+                list: 'Analytics',
+                imgSrc: '/img/main/main-analytics.png',
+                redirect: '/products',
+                child: false,
+            },
+            {
+                id: 6,
                 list: 'Messages',
                 imgSrc: '/img/main/main-messages.png',
                 redirect: '/products',
+                child: false,
             },
         ],
         bottom: [
             {
-                id: 5,
+                id: 7,
                 list: 'Plans',
                 imgSrc: '/img/main/main-plans.png',
                 redirect: '/usage',
+                child: false,
             },
         ]
     };
@@ -96,15 +101,21 @@ const Main = () => {
                 navigate(`/agent/create/${encodeURIComponent(email)}`);
                 break;
             case "menu3":
-                navigate('/insight');
+                navigate(`/agent/create/${encodeURIComponent(email)}`);
                 break;
             case "menu4":
-                navigate('/products');
+                navigate(`/agent/custom/${encodeURIComponent(email)}`);
                 break;
             case "menu5":
-                navigate('/products');
+                navigate('/insight');
                 break;
             case "menu6":
+                navigate('/products');
+                break;
+            case "menu7":
+                navigate('/products');
+                break;
+            case "menu8":
                 navigate('/usage');
                 break;
         }
@@ -144,43 +155,28 @@ const Main = () => {
                                 <div>
                                     {
                                         menuList.top.map((list, idx) => {
-                                            if (list.children) {
+                                            if (list.child === true) {
                                                 return (
                                                     <div key={idx}>
-                                                        <div className={mainStyle.Main__List}>
-                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {navigate(`/agent/create/${encodeURIComponent(email)}`)}}/>
+                                                        <div className={mainStyle.Main__List} key={idx}>
+                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === list.redirect}/>
                                                             <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                                 <img src={list.imgSrc} width={24} />
                                                                 <div className='spacing-16' />
                                                                 <p className='h6 fc-gray-600'>{list.list}</p>
                                                             </label>    
                                                         </div>
-                                                        {
-                                                            list.children.map((child, idx) => {
-                                                                //TODO: children 있을 경우 checked style 적용 안되게 설정
-                                                                return (
-                                                                    <div className={mainStyle.Main__List} key={idx}>
-                                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${child.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === child.redirect}/>
-                                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${child.id+1}`}>
-                                                                            <img src={child.imgSrc} width={24} />
-                                                                            <div className='spacing-16' />
-                                                                            <p className='h6 fc-gray-600'>{child.list}</p>
-                                                                        </label>    
-                                                                    </div>
-                                                                )
-                                                            })
-                                                        }
                                                     </div>
                                                 )
                                             } else {
                                                 return (
                                                     <div className={mainStyle.Main__List} key={idx}>
                                                         <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === list.redirect}/>
-                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
+                                                        <label className={selectedList === list.id ? mainStyle.Main__List__MenuLabel__selected :mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                             <img src={list.imgSrc} width={24} />
                                                             <div className='spacing-16' />
                                                             <p className='h6 fc-gray-600'>{list.list}</p>
-                                                        </label>    
+                                                        </label>
                                                     </div>
                                                 )
                                             }
@@ -190,7 +186,7 @@ const Main = () => {
                             </div>
                             <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                 <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu6" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} defaultChecked={location === '/usage'}/>
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu6" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
                                     <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu6">
                                         <img src='/img/main/main-plans.png' width={24} />
                                         <div className='spacing-16' />
@@ -218,7 +214,7 @@ const Main = () => {
                             null
                         }
                         <OutletWrap>
-                            <Outlet style={{width: '100%', overflowY: 'scroll'}} />
+                            <Outlet style={{width: 'calc(100% - 272px)', overflowY: 'scroll'}} />
                         </OutletWrap>
                     </div>
                 }
@@ -346,6 +342,9 @@ const OutletWrap = styled.div`
     height: 100%;
     padding: 16px;
     overflow-y: scroll;
+    position: relative;
+    top: 0;
+    left: 240px;
 `
 
 const LogoutModal = styled.div`
