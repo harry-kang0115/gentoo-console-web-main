@@ -64,6 +64,16 @@
             &[type="radio"] {
                 appearance: none;
             }
+
+            &[type=radio]:checked + label {
+                background: $color-prim-100;
+                border: none;
+                border-radius: 10px;
+
+                p {
+                    color: $color-prim-800;
+                }
+            }
         }
 
         &__MenuLabel {
