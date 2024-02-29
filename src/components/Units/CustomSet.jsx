@@ -2,14 +2,18 @@ import customStyle from '../../style/units.module.css';
 import { SampleContents } from '../../data/unitsData';
 import { useState } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
+import { uploadImg } from '../../apis/services/create/utils';
 
-export const LogoInput = () => {
+export const LogoInput = (props) => {
+    const {initLogo, updateSetting} = props;
     const checkFileSize = (e) => {
         const fileSize = e.target?.files[0]?.size;
         const sizeToMB = (fileSize / (1024 * 1024)).toFixed(1);
 
         if (sizeToMB > 2) {
             alert('2MB 이하 파일만 업로드 가능합니다');
+        } else {
+            uploadImg(e.target?.files[0], updateSetting);
         }
     }
 

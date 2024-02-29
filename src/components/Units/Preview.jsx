@@ -6,6 +6,7 @@ import { Carousel } from './Carousel';
 export const Preview = (props) => {
     const {initSettings, carouselVisible} = props;
     const [isHovered, setIsHovered] = useState([false, false, false]);
+    console.log('init logo', initSettings.logoInput);
 
     const handleMouseOver = (idx) => {
         console.log('mouse over');
@@ -27,7 +28,7 @@ export const Preview = (props) => {
                 <div className={previewStyle.Preview__Header} />
                 <div className={previewStyle.Preview__Contents}>
                     <div className={previewStyle.Preview__Greeting}>
-                        <img src={initSettings.logoInput} width={32}/>
+                        <img src={initSettings.logoInput} width={32} height={32}/>
                         <div className='spacing-8' />
                         <div>
                             <p className='h13 fc-gray-500'>{initSettings.nameInput}</p>

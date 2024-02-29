@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { keyMap } from '../../../data/template';
-import { upsertXLSX } from './api';
+import { convertImg, upsertXLSX } from './api';
 import { useDispatch } from 'react-redux';
 import { GET_INIT_EXAM_DATA } from '../../../redux/test/testTypes';
 
@@ -96,4 +96,14 @@ export const importXLSX = (uploaded, email, setCheckState, setUploadedState, set
         setIsCreating(true);
         readXLSX(uploaded, email, setCheckState, setUploadedState, setIsCreating, dispatch);
     }
+}
+
+export const uploadImg = (file, updateSetting) => {
+    console.log('uploadImg func called');
+    const formData = new FormData();
+    formData.append('file', file);
+    
+
+    convertImg(formData)
+        .then((res) => updateSetting('logoInput', res));
 }
