@@ -17,6 +17,7 @@ import Prep from './components/Prep';
 import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate';
 import { Provider } from 'react-redux';
 import store from './redux/store.js'
+import { AgentList } from './components/Agent/AgentList';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -35,6 +36,10 @@ const routes = [
       {
         path: '/agent/custom/:email',
         element: <AgentCustom />,
+      },
+      {
+        path: '/agent/list/:email',
+        element: <AgentList />,
       },
       {
         path: 'insight',

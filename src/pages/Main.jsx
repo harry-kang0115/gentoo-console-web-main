@@ -49,7 +49,7 @@ const Main = () => {
                 id: 3,
                 list: '젠투 에이전트 리스트',
                 imgSrc: '',
-                redirect: '/agent/custom',
+                redirect: '/agent/list',
                 child: true,
             },
             {
@@ -104,7 +104,7 @@ const Main = () => {
                 navigate(`/agent/create/${encodeURIComponent(email)}`);
                 break;
             case "menu4":
-                navigate(`/agent/custom/${encodeURIComponent(email)}`);
+                navigate(`/agent/list/${encodeURIComponent(email)}`);
                 break;
             case "menu5":
                 navigate('/insight');
@@ -340,7 +340,7 @@ const OutletWrap = styled.div`
     width: calc(100% - 240px);
     // height: calc(100vh - 60px - 16px);
     height: 100%;
-    padding: 16px;
+    padding: 32px;
     overflow-y: scroll;
     position: relative;
     top: 0;
