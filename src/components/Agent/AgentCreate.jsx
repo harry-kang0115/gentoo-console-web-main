@@ -92,10 +92,12 @@ export const AgentCustom = () => {
     });
 
     const updateSetting = (key, newValue) => {
+        console.log('updated set, ', key, newValue);
         setInitSettings((prev) => ({
             ...initSettings,
             [key]: newValue,
         }));
+        console.log('init set, ', initSettings);
     }
     
 
@@ -132,8 +134,8 @@ export const AgentCustom = () => {
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />
                     <div className='spacing-32' />
-                    <ExceptKeyword />
-                    <div className='spacing-56' />
+                    <ExceptKeyword initKeywords={initSettings.exceptKeyword} updateSetting={updateSetting} />
+                    <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button className={agentStyle.AgentCustom__Button} onClick={() => sendQuery()}>
                             <p className='h4 fc-white'>완료</p>

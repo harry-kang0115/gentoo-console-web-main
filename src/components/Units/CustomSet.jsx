@@ -236,16 +236,84 @@ export const CarouselDirInput = (props) => {
     )
 }
 
-export const ExceptKeyword = () => {
+export const ExceptKeyword = (props) => {
+    const {initKeywords, updateSetting} = props;
+    const [isInputFocused, setisInputFocused] = useState(false);
+    const [input, setInput] = useState('');
+    const [inputArr, setInputArr] = useState(initKeywords);
+
+    const handleFocusInput = () => {
+        setisInputFocused(true);
+    }
+
+    const handleBlurInput = () => {
+        if (input.length === 0) setisInputFocused(false);
+    }
+
+    const handleChangeInput = (e) => {
+        console.log('input, ', e.target.value);
+        setInput(e.target.value);
+    }
+
+    const handleClickAdd = (e) => {
+        console.log('handleClickAdd called');
+        if (input.length === 0) return;
+        let arr = [...inputArr];
+        arr.push(input);
+        setInput('');
+        setInputArr(arr);
+        updateSetting('exceptKeyword', arr);
+        setisInputFocused(false);
+    }
+
+    const handleClickDelete = (idx) => {
+        let arr = [...inputArr];
+        arr.splice(idx, 1);
+        setInputArr(arr);
+        updateSetting('exceptKeyword', arr);
+    }
+
     return (
         <div className={customStyle.CustomSet__Container}>
             <p style={{width: '56px'}} className='h6 fc-gray-600'>제외 키워드</p>
             <div className='spacing-32' />
-            <input 
-                type='text' 
-                placeholder=''
-                className={customStyle.CustomSet__TextInput}
-            />
+            <div style={{width: '100%'}}>
+                <div className={customStyle.CustomSet__ExKeywords__TextInputWrap} style={{border: isInputFocused && `1px solid #154cca`}}>
+                    <input 
+                        type='text' 
+                        placeholder=''
+                        className={customStyle.CustomSet__ExKeywords__TextInput}
+                        onFocus={() => handleFocusInput()}
+                        onBlur={() => handleBlurInput()}
+                        onChange={(e) => handleChangeInput(e)}
+                        value={input}
+                    />
+                    {
+                        isInputFocused &&
+                        <img 
+                            src='/img/units/custom-add.png' width={24} height={24}
+                            onClick={(e) => handleClickAdd(e)}
+                        />
+                    }
+                </div>
+                <div className='spacing-8' />
+                <div className={customStyle.CustomSet__ExKeywords__KeywordsWrap}>
+                    {
+                        inputArr.map((keyword, idx) => {
+                            return (
+                                    <div key={idx} className={customStyle.CustomSet__ExKeywords__Keyword}>
+                                        <p className='h7 fc-gray-700'>{keyword}</p>
+                                        <img 
+                                            src='/img/units/toast-close.png' width={24} height={24} 
+                                            onClick={() => handleClickDelete(idx)}
+                                        />
+                                    </div>
+                                )
+                            }
+                        )
+                    }
+                </div>
+            </div>
         </div>
     )
 }

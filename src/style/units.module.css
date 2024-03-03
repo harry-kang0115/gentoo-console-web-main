@@ -218,6 +218,46 @@
 .CustomSet__ColorInput__active {
   border: 1px solid #154cca;
 }
+.CustomSet__ExKeywords__KeywordsWrap {
+  width: 100%;
+  max-width: 436px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.CustomSet__ExKeywords__Keyword {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 14px 16px;
+  background: #f6f6f6;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+.CustomSet__ExKeywords__TextInputWrap {
+  width: 100%;
+  max-width: 436px;
+  height: 49px;
+  background: #f6f6f6;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.CustomSet__ExKeywords__TextInput {
+  width: 100%;
+  max-width: 412px;
+  height: 100%;
+  background: none;
+  border: none;
+}
+.CustomSet__ExKeywords__TextInput:focus-visible {
+  outline: none;
+}
 
 .Carousel__Container {
   width: 100%;

@@ -258,6 +258,51 @@
             border: 1px solid $color-prim-800;
         }
     }
+
+    &__ExKeywords {
+        &__KeywordsWrap {
+            width: 100%;
+            max-width: 436px;
+            display: flex;
+            gap: $spacing8;
+            flex-wrap: wrap;
+        }
+
+        &__Keyword {
+            width: fit-content;
+            height: fit-content;
+            padding: 14px $spacing16;
+            background: $color-gray-100;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        &__TextInputWrap {
+            width: 100%;
+            max-width: 436px;
+            height: 49px;
+            background: $color-gray-100;
+            border: 1px solid $color-gray-300;
+            border-radius: 10px;
+            padding: 0 $spacing16;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    
+        &__TextInput {
+            width: 100%;
+            max-width: 412px;
+            height: 100%;
+            background: none;
+            border: none;
+    
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
 }
 
 .Carousel {
