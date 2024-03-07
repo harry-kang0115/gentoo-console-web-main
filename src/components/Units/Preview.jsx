@@ -6,10 +6,8 @@ import { Carousel } from './Carousel';
 export const Preview = (props) => {
     const {initSettings, carouselVisible} = props;
     const [isHovered, setIsHovered] = useState([false, false, false]);
-    console.log('init logo', initSettings.logoInput);
 
     const handleMouseOver = (idx) => {
-        console.log('mouse over');
         setIsHovered((prev) => {
             let newData = [...prev];
             newData[idx] = true;

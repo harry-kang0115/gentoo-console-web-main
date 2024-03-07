@@ -10,7 +10,7 @@ import Login from './Login';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
-    console.log('loca, ', location, location.includes('/agent/create'));
+    console.log('loca, ', location);
     // const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
     const [isLogin, setIsLogin] = useState(true);
     const [tryLogout, setTryLogout] = useState(false);
@@ -35,7 +35,7 @@ const Main = () => {
                 id: 1,
                 list: 'Gentoo Agent',
                 imgSrc: '/img/main/main-gentoo-agent.png',
-                redirect: '/agent',
+                redirect: '/agent/create',
                 child: false,
             },
             {
@@ -125,7 +125,7 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu7') {
+        if (target === 'menu9') {
             setTryLogout(true);   
         } else if (target === 'logout-success') {
             setTryLogout(false);
@@ -159,7 +159,7 @@ const Main = () => {
                                                 return (
                                                     <div key={idx}>
                                                         <div className={mainStyle.Main__List} key={idx}>
-                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} />
+                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location.includes(list.redirect)} />
                                                             <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                                 <img src={list.imgSrc} width={24} />
                                                                 <div className='spacing-16' />
@@ -171,7 +171,7 @@ const Main = () => {
                                             } else {
                                                 return (
                                                     <div className={mainStyle.Main__List} key={idx}>
-                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}}/>
+                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/' ? location === list.redirect : list.redirect.includes(location)}/>
                                                         <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
                                                             <img src={list.imgSrc} width={24} />
                                                             <div className='spacing-16' />
@@ -186,16 +186,16 @@ const Main = () => {
                             </div>
                             <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                 <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu6" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu6">
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu8" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu8">
                                         <img src='/img/main/main-plans.png' width={24} />
                                         <div className='spacing-16' />
                                         <p className='h6 fc-gray-600'>Plans</p>
                                     </label>    
                                 </div>
                                 <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu7" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu7">
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu9" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu9">
                                         <img src='/img/main/main-logout.png' width={24} />
                                         <div className='spacing-16' />
                                         <p className='h6 fc-gray-600'>Logout</p>

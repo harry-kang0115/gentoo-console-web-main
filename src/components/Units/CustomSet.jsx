@@ -251,7 +251,6 @@ export const ExceptKeyword = (props) => {
     }
 
     const handleChangeInput = (e) => {
-        console.log('input, ', e.target.value);
         setInput(e.target.value);
     }
 

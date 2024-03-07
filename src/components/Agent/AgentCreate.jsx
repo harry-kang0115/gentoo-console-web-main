@@ -8,7 +8,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const AgentCreate = () => {
     const email = useParams().email;
     localStorage.setItem('user', email);
-    console.log('email, ', email);
 
     return (
         <div className={agentStyle.AgentCreate__Container}>
@@ -36,7 +35,6 @@ export const AgentCustom = () => {
     const email = useParams().email;
     let example = localStorage.getItem('example');
     example = JSON.parse(example);
-    console.log('custom exam', example);
 
     const navigate = useNavigate();
     const [carouselVisible, setCarouselVisible] = useState(false);
@@ -92,12 +90,10 @@ export const AgentCustom = () => {
     });
 
     const updateSetting = (key, newValue) => {
-        console.log('updated set, ', key, newValue);
         setInitSettings((prev) => ({
             ...initSettings,
             [key]: newValue,
         }));
-        console.log('init set, ', initSettings);
     }
     
 
