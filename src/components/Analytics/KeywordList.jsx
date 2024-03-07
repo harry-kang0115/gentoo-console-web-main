@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import { keyword10Data, keywordCardData, keywordTrendData } from '../../data/analyticsData';
+import anlStyle from '../../style/analytics.module.css';
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
+export const KeywordList = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    return (
+        <>
+            <p className='h4 fc-gray-700'>🔥 키워드 TOP 10</p>
+            <div className='spacing-4' />
+            <p className='h7 fc-gray-600'>설정한 기간 동안 사용자의 대화에서 가장 많이 검색된 상위 10개의 키워드를 보여줍니다.</p>
+            <div className='spacing-16' />
+            <hr className={anlStyle.Analytics__BreakLine} />
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__Table__Wrap}>
+                <table className={anlStyle.Analytics__Table}>
+                    <thead>
+                        <tr>
+                            <th className={anlStyle.Analytics__Table__Head} />
+                            {
+                                keyword10Data.head.map((th, idx) => {
+                                    return (
+                                        <th key={idx} className={anlStyle.Analytics__Table__Head}>
+                                            <p className='h6'>{th}</p>
+                                        </th>
+                                    )
+                                })
+                            }
+                            <th className={anlStyle.Analytics__Table__Head} />
+                        </tr>
+                    </thead>
+                    <tbody>
+                            {
+                                keyword10Data.body.map((td, idx) => {
+                                    return (
+                                        <>
+                                            <tr onClick={() => setIsModalOpen(true)}>
+                                                <td className={anlStyle.Analytics__Table__Body} />
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.rank}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.keyword}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.entity}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.exposureNr}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.exposureMost}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                    <p className='h7'>{td.clickMost}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Body} />
+                                            </tr>
+                                            <tr>
+                                                <td className={anlStyle.Analytics__Table__Detail} />
+                                                <td colSpan={6} className={anlStyle.Analytics__Table__Detail}>
+                                                    <p className='h7 fc-gray-600'>{td.detail}</p>
+                                                </td>
+                                                <td className={anlStyle.Analytics__Table__Detail} />
+                                            </tr>
+                                        </>
+                                    )
+                                })
+                            }
+                    </tbody>
+                </table>
+            </div>
+            {
+                isModalOpen ?
+                <div className={anlStyle.Analytics__Dimmed}>
+                    <KeywordModal setIsModalOpen={setIsModalOpen}/>
+                </div> :
+                null
+            }
+        </>
+    )
+}
+
+export const KeywordModal = (props) => {
+    const {setIsModalOpen} = props;
+
+    return (
+        <div className={anlStyle.Analytics__KeywordModal__Wrap}>
+            <div className={anlStyle.Analytics__KeywordModal__Header}>
+                <div className={anlStyle.Analytics__KeywordModal__Header__top}>
+                    <p className='h4 fc-gray-600'>키워드 #1</p>
+                    <img 
+                        src='/img/units/toast-close.png' width={48} height={48} 
+                        onClick={() => setIsModalOpen(false)}
+                    />
+                </div>
+                <div className={anlStyle.Analytics__KeywordModal__Header__title}>
+                    <span className='h1'>위스키</span>
+                    <div className='spacing-16' />
+                    <span className='h7'>주종</span>
+                </div>
+            </div>
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__KeywordModal__RankingWrap}>
+                {
+                    keywordCardData.map((data, idx) => {
+                        return (
+                            <div key={idx} className={anlStyle.Analytics__KeywordModal__RankingCard}>
+                                <p className='h4 fc-gray-700'>{data.title}</p>
+                                <div className='spacing-32' />
+                                <div className={anlStyle.Analytics__Table__Wrap}>
+                                    <table className={anlStyle.Analytics__Table}>
+                                        <thead>
+                                            <tr>
+                                                <th className={anlStyle.Analytics__KeywordModal__TableHead}/>
+                                                {
+                                                    data.head.map((th, thIdx) => {
+                                                        return (
+                                                            <th key={thIdx} className={anlStyle.Analytics__KeywordModal__TableHead}>
+                                                                <p className='h6'>{th}</p>
+                                                            </th>
+                                                        )
+                                                    })
+                                                }
+                                                <th className={anlStyle.Analytics__KeywordModal__TableHead}/>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                {
+                                                    data.body.map((td, tdIdx) => {
+                                                        return (
+                                                            <tr key={tdIdx}>
+                                                                <td className={anlStyle.Analytics__KeywordModal__TableBody} />
+                                                                <td className={anlStyle.Analytics__KeywordModal__TableBody}>
+                                                                    <p className='h7'>{td.rank}</p>
+                                                                </td>
+                                                                <td className={anlStyle.Analytics__KeywordModal__TableBody}>
+                                                                    <span className='h7' style={{textDecoration: 'underline'}}>{`${td.product} `}</span>
+                                                                    <a href={td.link}>
+                                                                        <img src='/img/analytics/analytics-open.png' width={14} height={14} />
+                                                                    </a>
+                                                                </td>
+                                                                <td className={anlStyle.Analytics__KeywordModal__TableBody} />
+                                                            </tr>
+                                                        )
+                                                    })
+                                                }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )
+                    })
+                }
+            </div>
+            <div className={anlStyle.Analytics__KeywordModal__TrendWrap}>
+                <div className={anlStyle.Analytics__KeywordModal__TrendCard}>
+                    <p className='h4 fc-gray-700'>노출량 추이</p>
+                    <div className='spacing-32' />
+                    <ResponsiveContainer width='100%' height={322}>
+                        <LineChart 
+                            width='100%' height='100%' data={keywordTrendData}
+                            margin={{ right: 30, left: 10 }}
+                        >
+                            <CartesianGrid vertical={false} />
+                            <XAxis dataKey="name" tickLine={false} padding={{ left: 30, right: 30 }} axisLine={{stroke: '#e1e1e1'}} />
+                            <YAxis axisLine={false} tickLine={false} />
+                            <Tooltip />
+                            <Line type="monotone" dataKey="노출량" stroke="#154cca" />
+                        </LineChart>
+                    </ResponsiveContainer>
+                </div>
+            </div>
+        </div>
+    )
+}

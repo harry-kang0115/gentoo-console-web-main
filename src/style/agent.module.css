@@ -90,12 +90,16 @@
   width: 100%;
   display: flex;
 }
-.AgentList__Header__Tab {
+.AgentList__Header__Tab, .AgentList__Header__Tab__selected {
   width: -moz-fit-content;
   width: fit-content;
   min-height: 70px;
-  border-bottom: 2px solid #154cca;
+  border-bottom: 1px solid #e1e1e1;
   padding: 24px;
+  cursor: pointer;
+}
+.AgentList__Header__Tab__selected {
+  border-bottom: 2px solid #154cca;
 }
 .AgentList__Header__Blank {
   flex: 1;
@@ -181,4 +185,12 @@
   background: #154cca;
   border: none;
   border-radius: 10px;
+}
+.AgentList__BotStat__Title {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }/*# sourceMappingURL=agent.module.css.map */

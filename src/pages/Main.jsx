@@ -63,7 +63,7 @@ const Main = () => {
                 id: 5,
                 list: 'Analytics',
                 imgSrc: '/img/main/main-analytics.png',
-                redirect: '/products',
+                redirect: '/analytics',
                 child: false,
             },
             {
@@ -110,7 +110,7 @@ const Main = () => {
                 navigate('/insight');
                 break;
             case "menu6":
-                navigate('/products');
+                navigate('/analytics');
                 break;
             case "menu7":
                 navigate('/products');

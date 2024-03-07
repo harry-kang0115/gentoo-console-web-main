@@ -1,0 +1,164 @@
+.Analytics__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  position: relative;
+}
+.Analytics__Header {
+  width: 100%;
+  display: flex;
+}
+.Analytics__Header__Tab, .Analytics__Header__Tab__selected {
+  width: -moz-fit-content;
+  width: fit-content;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+  padding: 24px;
+  cursor: pointer;
+}
+.Analytics__Header__Tab__selected {
+  border-bottom: 2px solid #154cca;
+}
+.Analytics__Header__Blank {
+  flex: 1;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+}
+.Analytics__Contents {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 32px;
+}
+.Analytics__BreakLine {
+  width: 100%;
+  height: 1px;
+  background: #e1e1e1;
+  border: 0;
+  margin: 0;
+}
+.Analytics__Table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.Analytics__Table__Wrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+.Analytics__Table__Head, .Analytics__KeywordModal__TableHead {
+  word-break: keep-all;
+  padding: 16px 8px;
+  text-align: left;
+  background: #f2f4fa;
+  border-bottom: 2px solid #e1e1e1;
+}
+.Analytics__Table__Body, .Analytics__KeywordModal__TableBody {
+  word-break: break-all;
+  padding: 16px 8px;
+  text-align: left;
+}
+.Analytics__Table__Detail {
+  padding: 16px 8px;
+  text-align: left;
+  background: #f6f6f6;
+}
+.Analytics__Dimmed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.Analytics__KeywordModal__Wrap {
+  width: 100%;
+  max-width: 1008px;
+  height: 100%;
+  background: #ffffff;
+  overflow-y: scroll;
+}
+.Analytics__KeywordModal__Header {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #f2f4fa;
+  padding: 32px;
+}
+.Analytics__KeywordModal__Header__top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.Analytics__KeywordModal__Header__title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.Analytics__KeywordModal__RankingWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  padding: 0 32px;
+  gap: 32px;
+  justify-content: space-between;
+}
+.Analytics__KeywordModal__RankingCard {
+  width: 30%;
+  max-width: 293px;
+  height: 432px;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+}
+.Analytics__KeywordModal__TableHead {
+  background: #f6f6f6;
+}
+.Analytics__KeywordModal__TableBody {
+  border-bottom: 1px solid #e1e1e1;
+}
+.Analytics__KeywordModal__TrendWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 32px;
+}
+.Analytics__KeywordModal__TrendCard {
+  width: 100%;
+  height: 444px;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 32px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+}
+.Analytics__KeywordModal__TrendChartWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.Analytics__TopChart__PieWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.Analytics__TopChart__InfoBox {
+  width: 100%;
+  background: #E0E5F8;
+  border: 1px solid #AAB8ED;
+  border-radius: 10px;
+  display: flex;
+  padding: 16px;
+  align-items: center;
+}/*# sourceMappingURL=analytics.module.css.map */

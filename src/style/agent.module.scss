@@ -104,8 +104,14 @@
         &__Tab {
             width: fit-content;
             min-height: 70px;
-            border-bottom: 2px solid $color-prim-800;
+            border-bottom: 1px solid $color-gray-300;
             padding: $spacing24;
+            cursor: pointer;
+            
+            &__selected {
+                @extend .AgentList__Header__Tab;
+                border-bottom: 2px solid $color-prim-800;
+            }
         }
 
         &__Blank {
@@ -206,6 +212,16 @@
                 border: none;
                 border-radius: 10px;
             }
+        }
+    }
+
+    &__BotStat {
+        &__Title {
+            width: 100%;
+            height: fit-content;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
         }
     }
 }

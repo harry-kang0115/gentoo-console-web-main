@@ -1,0 +1,194 @@
+@import './guideVar.scss';
+
+.Analytics {
+    &__Container {
+        width: 100%;
+        height: fit-content;
+        position: relative;      
+    }
+
+    &__Header {
+        width: 100%;
+        display: flex;
+
+        &__Tab {
+            width: fit-content;
+            min-height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+            padding: $spacing24;
+            cursor: pointer;
+            
+            &__selected {
+                @extend .Analytics__Header__Tab;
+                border-bottom: 2px solid $color-prim-800;
+            }
+        }
+
+        &__Blank {
+            flex: 1;
+            min-height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+        }
+    }
+
+    &__Contents {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background: $color-white;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        padding: $spacing32;
+    }
+
+    &__BreakLine {
+        width: 100%;
+        height: 1px;
+        background: $color-gray-300;
+        border: 0;
+        margin: 0;
+    }
+
+    &__Table {
+        border-collapse: collapse;
+        width: 100%;
+
+        &__Wrap {
+            width: 100%;
+            height: fit-content;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+        }
+
+        &__Head {
+            word-break: keep-all;
+            padding: $spacing16 $spacing8;
+            text-align: left;
+            background: $color-prim-50;
+            border-bottom: 2px solid $color-gray-300;
+        }
+
+        &__Body {
+            word-break: break-all;
+            padding: $spacing16 $spacing8;
+            text-align: left;
+        }
+
+        &__Detail {
+            padding: $spacing16 $spacing8;
+            text-align: left;
+            background: $color-gray-100;
+        }
+
+    }
+
+    &__Dimmed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    &__KeywordModal {
+        &__Wrap {
+            width: 100%;
+            max-width: 1008px;
+            height: 100%;
+            background: $color-white;
+            overflow-y: scroll;
+        }
+
+        &__Header {
+            width: 100%;
+            height: fit-content;
+            background: $color-prim-50;
+            padding: $spacing32;
+
+            &__top {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            &__title {
+                width: 100%;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        &__RankingWrap {
+            width: 100%;
+            height: fit-content;
+            display: flex;
+            padding: 0 $spacing32;
+            gap: $spacing32;
+            justify-content: space-between;
+        }
+
+        &__RankingCard {
+            width: 30%;
+            max-width: 293px;
+            height: 432px;
+            border: 1px solid $color-gray-300;
+            border-radius: 10px;
+            padding: $spacing24;
+            box-shadow: 0 4px 20px 0 rgba($color: $color-gray-900, $alpha: 0.05);
+        }
+
+        &__TableHead {
+            @extend .Analytics__Table__Head;
+            background: $color-gray-100;
+        }
+
+        &__TableBody {
+            @extend .Analytics__Table__Body;
+            border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__TrendWrap {
+            width: 100%;
+            height: fit-content;
+            padding: $spacing32;
+        }
+
+        &__TrendCard {
+            width: 100%;
+            height: 444px;
+            border: 1px solid $color-gray-300;
+            border-radius: 10px;
+            padding: $spacing32;
+            box-shadow: 0 4px 20px 0 rgba($color: $color-gray-900, $alpha: 0.05);
+        }
+
+        &__TrendChartWrap {
+            width: 100%;
+            height: fit-content;
+        }
+    }
+
+    &__TopChart {
+        &__PieWrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &__InfoBox {
+            width: 100%;
+            background: $color-prim-150;
+            border: 1px solid $color-prim-300;
+            border-radius: 10px;
+            display: flex;
+            padding: $spacing16;
+            align-items: center;
+        }
+    }
+}

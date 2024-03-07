@@ -46,6 +46,10 @@ const routes = [
         element: <Insight />,
       },
       {
+        path: 'analytics',
+        element: <Analytics />,
+      },
+      {
         path: 'products',
         element: <Product />,
       },
