@@ -3,6 +3,7 @@ import msgStyle from '../../style/messages.module.css';
 import SegmentList from './SegmentList';
 import SegmentSet from './SegmentSet';
 import { listBodyInitObj } from '../../data/segmentData';
+import { Calendar } from '../Units/Calendar';
 
 
 const Segment = () => {
@@ -87,6 +88,7 @@ const Segment = () => {
                     </div>
                 }
                 <div className={msgStyle.Messages__Header__Blank} />
+                <Calendar type="segment" />
             </div>
             <div className='spacing-32' />
             {

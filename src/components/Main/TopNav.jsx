@@ -37,7 +37,7 @@ export const TopNav = (props) => {
                 <MenuIcons $background={background} />
                 <p>{page}</p>
             </FlexContainer>
-            {
+            {/* {
                 sessionStorage.getItem('login') === 'demo' ?
                 <StyledSelect id="period" name="period" onChange={handleSelect}>
                     <option value={'2023-09-04'}>2023-09-04 ~ 2023-09-10</option>
@@ -50,7 +50,7 @@ export const TopNav = (props) => {
                     <option value={startDateArr[2]}>{startDateArr[2]} ~ {endDateArr[2]}</option>
                     <option value={startDateArr[3]}>{startDateArr[3]} ~ {endDateArr[3]}</option>
                 </StyledSelect>
-            }
+            } */}
         </Container>
     )
 }
@@ -114,7 +114,10 @@ const Anchor = styled.div`
 `
 
 const Container = styled.div`
-    width: 100%;
+    width: calc(100% - 240px);
+    position: relative;
+    top: 0;
+    left: 240px;
     min-height: 40px;
     background-color: ${colorSet.scnd50};
     display: flex;

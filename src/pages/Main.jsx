@@ -149,8 +149,6 @@ const Main = () => {
     return (
         <>
             <div className={mainStyle.Main__Background}>
-                <TopNav />
-
                 {
                     !isLogin ? 
                     <Login isLogin={isLogin} setIsLogin={setIsLogin}/> :
@@ -222,9 +220,12 @@ const Main = () => {
                             </LogoutModal> :
                             null
                         }
-                        <OutletWrap>
-                            <Outlet style={{width: 'calc(100% - 272px)', overflowY: 'scroll'}} />
-                        </OutletWrap>
+                        <div style={{width: '100%', position: 'relative'}}>
+                            <TopNav />
+                            <OutletWrap>
+                                <Outlet style={{width: 'calc(100% - 272px)', overflowY: 'scroll'}} />
+                            </OutletWrap>
+                        </div>
                     </div>
                 }
             </div>

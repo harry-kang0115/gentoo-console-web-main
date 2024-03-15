@@ -14,7 +14,7 @@ const Analytics = () => {
                     <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
                 </div>
                 <div className={anlStyle.Analytics__Header__Blank} />
-                <Calendar />
+                <Calendar type="analytics"/>
             </div>
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__Contents}>
