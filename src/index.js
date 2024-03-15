@@ -17,8 +17,8 @@ import Prep from './components/Prep.jsx';
 import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate.jsx';
 import { Provider } from 'react-redux';
 import store from './redux/store.js'
-import { AgentList } from './components/Agent/AgentList';
-import Segment from './components/Messages/Segment';
+import { AgentList } from './components/Agent/AgentList.jsx';
+import Segment from './components/Messages/Segment.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
