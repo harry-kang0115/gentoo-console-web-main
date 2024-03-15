@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getFormattedDate } from "./utils";
+import { getFormattedDate } from "./utils.js";
 
 export const getInsight = async (date, userId) => {
     let startDate = getFormattedDate(date);

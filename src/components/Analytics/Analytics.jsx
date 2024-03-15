@@ -1,8 +1,12 @@
 import anlStyle from '../../style/analytics.module.css';
 import { KeywordList, KeywordModal } from './KeywordList';
 import { TopCharts } from './TopCharts';
+import '../../../node_modules/pikaday/css/pikaday.css';
+import { Calendar } from '../Units/Calendar';
+
 
 const Analytics = () => {
+
     return (
         <div className={anlStyle.Analytics__Container}>
             <div className={anlStyle.Analytics__Header}>
@@ -10,6 +14,7 @@ const Analytics = () => {
                     <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
                 </div>
                 <div className={anlStyle.Analytics__Header__Blank} />
+                <Calendar />
             </div>
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__Contents}>

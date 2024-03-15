@@ -112,27 +112,27 @@ export const keywordCardData = [
             {
                 rank: 1,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 2,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 3,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 4,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 5,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
         ]
     },
@@ -146,27 +146,27 @@ export const keywordCardData = [
             {
                 rank: 1,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 2,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 3,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 4,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 5,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
         ]
     },
@@ -180,27 +180,27 @@ export const keywordCardData = [
             {
                 rank: 1,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 2,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 3,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 4,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
             {
                 rank: 5,
                 product: '에반 윌리엄스 블랙',
-                link: '/',
+                link: 'https://dailyshot.co/m/item/10730',
             },
         ]
     }

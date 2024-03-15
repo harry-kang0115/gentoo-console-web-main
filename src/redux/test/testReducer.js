@@ -1,4 +1,4 @@
-import { GET_INIT_EXAM_DATA } from "./testTypes"
+import { GET_INIT_EXAM_DATA } from "./testTypes.js"
 
 
 const initialState = {

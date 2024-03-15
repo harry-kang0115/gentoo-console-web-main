@@ -1,8 +1,8 @@
 import * as XLSX from 'xlsx';
-import { keyMap } from '../../../data/template';
-import { convertImg, upsertXLSX } from './api';
+import { keyMap } from '../../../data/template.js';
+import { convertImg, upsertXLSX } from './api.js';
 import { useDispatch } from 'react-redux';
-import { GET_INIT_EXAM_DATA } from '../../../redux/test/testTypes';
+import { GET_INIT_EXAM_DATA } from '../../../redux/test/testTypes.js';
 
 export const exportXLSX = (data) => {
     const fileName = `template.xlsx`;
