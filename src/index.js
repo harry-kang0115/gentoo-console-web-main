@@ -10,7 +10,7 @@ import Product from './components/Products/Product';
 import Usage from './components/Usage/Usage';
 import { Insight, InsightDLST } from './components/Insight/Insight';
 import MainDLST from './pages/MainDLST';
-import Messages from './components/Messages/Messages';
+import Messages from './components/Messages/MessagesOld';
 import Analytics from './components/Analytics/Analytics';
 import CompTest from './pages/CompTest';
 import Prep from './components/Prep';
@@ -18,6 +18,7 @@ import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate';
 import { Provider } from 'react-redux';
 import store from './redux/store.js'
 import { AgentList } from './components/Agent/AgentList';
+import Segment from './components/Messages/Segment';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -52,6 +53,10 @@ const routes = [
       {
         path: 'products',
         element: <Product />,
+      },
+      {
+        path: '/messages/segment/:email',
+        element: <Segment />,
       },
       {
         path: 'usage',

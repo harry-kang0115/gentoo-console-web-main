@@ -25,6 +25,69 @@
     }
 }
 
+.Button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: $spacing12 $spacing16;
+    
+    &__primary {
+        @extend .Button;
+        width: 100%;
+        height: 100%;
+        background: $color-prim-800;
+        border: none;
+        border-radius: 10px;
+    }
+
+    &__secondary {
+        @extend .Button;
+        width: 100%;
+        height: 100%;
+        background: $color-gray-400;
+        border: none;
+        border-radius: 10px;
+    }
+
+    &__cancel {
+        @extend .Button;
+        width: 100%;
+        height: 100%;
+        background: $color-white;
+        border: 1px solid $color-prim-800;
+        border-radius: 10px;
+    }
+}
+
+.Flex {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+
+    &__HCenter {
+        @extend .Flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__HRight {
+        @extend .Flex__HCenter;
+        justify-content: flex-end;
+    }
+
+    &__HLeft {
+        @extend .Flex__HCenter;
+        justify-content: flex-start;
+    }
+
+    &__VCenter {
+        @extend .Flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
 .FileTransfer {
     &__Download {
         &__Background {

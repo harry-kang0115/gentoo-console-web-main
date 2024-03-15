@@ -6,6 +6,8 @@
         height: 100vh;
         margin: auto;
         background: $color-gray-100;
+        position: fixed;
+        overflow: scroll;
         // overflow-y: scroll;
     }
 

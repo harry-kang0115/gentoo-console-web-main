@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { colorSet, colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
 import '../style/global.css';
-import TopNav from '../components/Main/TopNav';
+import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
@@ -73,10 +73,17 @@ const Main = () => {
                 redirect: '/products',
                 child: false,
             },
+            {
+                id: 7,
+                list: 'SegmentList',
+                imgSrc: '',
+                redirect: '/messages/segment',
+                child: true,
+            }
         ],
         bottom: [
             {
-                id: 7,
+                id: 8,
                 list: 'Plans',
                 imgSrc: '/img/main/main-plans.png',
                 redirect: '/usage',
@@ -113,9 +120,12 @@ const Main = () => {
                 navigate('/analytics');
                 break;
             case "menu7":
-                navigate('/products');
+                navigate(`/messages/segment/${encodeURIComponent(email)}`);
                 break;
             case "menu8":
+                navigate(`/messages/segment/${encodeURIComponent(email)}`);
+                break;
+            case "menu9":
                 navigate('/usage');
                 break;
         }
@@ -125,7 +135,7 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu9') {
+        if (target === 'menu10') {
             setTryLogout(true);   
         } else if (target === 'logout-success') {
             setTryLogout(false);
@@ -139,8 +149,7 @@ const Main = () => {
     return (
         <>
             <div className={mainStyle.Main__Background}>
-                {/* <TopNav /> */}
-                {/* <Buffer /> */}
+                <TopNav />
 
                 {
                     !isLogin ? 
@@ -186,16 +195,16 @@ const Main = () => {
                             </div>
                             <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                 <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu8" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu8">
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu9" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu9">
                                         <img src='/img/main/main-plans.png' width={24} />
                                         <div className='spacing-16' />
                                         <p className='h6 fc-gray-600'>Plans</p>
                                     </label>    
                                 </div>
                                 <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu9" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu9">
+                                    <input className={mainStyle.Main__List__MenuInput} id="menu10" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
+                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu10">
                                         <img src='/img/main/main-logout.png' width={24} />
                                         <div className='spacing-16' />
                                         <p className='h6 fc-gray-600'>Logout</p>
@@ -223,118 +232,6 @@ const Main = () => {
     )
 };
 
-const Background = styled.div`
-    width: 100%;
-    height: 100vh;
-    margin: auto;
-    background-color: ${props => props.$backgroundColor || colorSet.scnd300};
-`
-
-const Buffer = styled.div`
-    width: 100%;
-    height: 60px;
-`
-
-const GridWrap = styled.div`
-    display: grid;
-    grid-template-columns: ${props => props.$gridCol || ""};
-    grid-template-rows: ${props => props.$gridRow || ""};
-    grid-column-start: ${props => props.$gridColStart || ""};
-    grid-column-end: ${props => props.$gridColEnd || ""};
-    // width: 100%;
-    // height: calc(100vh - 60px);
-    height: 100%;
-    // display: flex;
-    // flex-direction: row;
-`
-
-const SideMenu = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    overflow-y: hidden;
-    width: 260px;
-    height: 100vh;
-    padding: 16px 28px;
-    background: ${colorSet.scnd50};
-`
-
-const Logo = styled.div`
-    width: 200px;
-    height: 149px;
-    background-image: url("/img/menu/waddle-logo-crop.png");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-`
-
-const MenuGroup = styled.div`
-    height: 100%;
-    padding: 12px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-
-    p {
-        font-size: 16px;
-        font-weight: 600;
-        word-spacing: 0.3;
-        margin-bottom: 16px;
-        margin-left: 8px;
-    }
-`
-
-const FlexWrap = styled.div`
-    width: 100%;
-    flex: ${props => props.$flex || "0 0 auto"};
-`
-
-const MenuWrap = styled(FlexWrap)`
-    padding-top: 32px;
-`
-
-const MenuIcons = styled.div`
-    width: 30px;
-    height: 30px;
-    background: ${props => props.$background || "url(/img/menu/menu_overview_w300.svg)"};
-    margin-right: 8px;
-`
-
-const Menu = styled.input`
-    display: flex;
-    flex-direction: row;
-    height: 40px;
-    font-size: 16px;
-    font-weight: 800;
-    margin: 4px 0;
-    align-items: center;
-
-    &[type="radio"] {
-        appearance: none;
-    }
-
-    &[type=radio]:checked + label {
-        background: ${colors.pointBlue};
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-    }
-`
-
-const MenuLabel = styled.label`
-    width: 100%;
-    display: flex;
-    align-items: center;
-    padding: 4px 16px;
-    font-size: 16px;
-    color: ${colors.fontGray};
-    font-weight: 500;
-`
-
-const FlexRow = styled.div`
-    display: flex;
-    flex-direction: row;
-`
 
 const OutletWrap = styled.div`
     width: calc(100% - 240px);

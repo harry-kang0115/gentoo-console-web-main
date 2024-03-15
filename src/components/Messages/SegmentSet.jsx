@@ -1,0 +1,308 @@
+import { useEffect, useState } from 'react';
+import msgStyle from '../../style/messages.module.css';
+import unitStyle from '../../style/units.module.css';
+import { listBodyInitObj, segmentFilterObj } from '../../data/segmentData';
+import { getFormattedDate } from '../../apis/api/utils';
+
+const FilterInput = (props) => {
+    const { idx, updateFilterInput } = props;
+    const [openCondition, setOpenCondition] = useState(false);
+    const [openConditionFilter, setOpenConditionFilter] = useState(false);
+    const [addFilter, setAddFilter] = useState(false);
+    const [isValidate, setIsValidate] = useState(false);
+    const [conditionArr, setConditionArr] = useState(['포함', '']);
+    const [selectedFilter, setSelectedFilter] = useState();
+
+    const handleSengmentFilter = (e) => {
+        const optionVal = e.target.value;
+        setSelectedFilter(optionVal);
+        if (optionVal.length > 0) setOpenCondition(true);
+        else { setOpenCondition(false) }
+    }
+
+    const clearSelect = () => {
+        const dropdown = document.getElementsByClassName('filter-dropdown')[idx];
+        dropdown.value = '';
+    }
+
+    const validateFill = (e) => {
+        console.log('val', e.target.value);
+        if (!openCondition) return;
+        if (e.target.value.length === 0) return;
+        setIsValidate(true);
+    }
+
+    const updateConditionArr = (idx, newVal) => {
+        let copy = [...conditionArr];
+        copy[idx] = newVal
+        setConditionArr(copy);
+    }
+
+    return (
+        <div className={msgStyle.Messages__FilterWrap__BottomFilter}>
+            <div className={msgStyle.Messages__FilterWrap__Input}>
+                <div className={msgStyle.Messages__FilterWrap__Input__flex}>
+                    <div className={msgStyle.Messages__FilterWrap__SelectWrap}>
+                        <select
+                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown`}
+                            onChange={(e) => handleSengmentFilter(e)}
+                        >
+                            <option selected value=''>새 필터 추가하기</option>
+                            {
+                                Object.keys(segmentFilterObj).map((key, idx) => {
+                                    return <option value={key}>{key}</option>
+                                })
+                            }
+                        </select>
+                    </div>
+                    <div className='spacing-16' />
+                    {
+                        openCondition &&
+                        <div>
+                            {
+                                openConditionFilter &&
+                                <div className={msgStyle.Messages__Modal__Wrap}>
+                                    <p className='h13 fc-gray-600'>조건</p>
+                                    <div className='spacing-16' />
+                                    <div className={msgStyle.Messages__FilterWrap__Input}>
+                                        <select 
+                                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown`}
+                                            onChange={(e) => updateConditionArr(0, e.target.value)}
+                                        >
+                                            <option value='포함'>포함</option>
+                                            <option value='불포함'>불포함</option>
+                                        </select>
+                                    </div>
+                                    <div className='spacing-16' />
+                                    {
+                                        selectedFilter === '클릭한 상품' || selectedFilter === '추천받은 상품' ?
+                                        <input 
+                                            type='text' 
+                                            className={msgStyle.Messages__FilterWrap__Input} 
+                                            onChange={(e) => {
+                                                updateConditionArr(1, e.target.value)
+                                                validateFill(e);
+                                            }}
+                                        /> :
+                                        <div className={msgStyle.Messages__FilterWrap__Input}>
+                                            <select 
+                                                className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown`}
+                                                onChange={(e) => {
+                                                    updateConditionArr(1, e.target.value)
+                                                    validateFill(e);
+                                                }}
+                                            >
+                                                <option value='' selected disabled>선택</option>
+                                                {
+                                                    segmentFilterObj[selectedFilter].map((val, idx) => {
+                                                        return <option value={val}>{val}</option>
+                                                    })
+                                                }
+                                            </select>
+                                        </div>
+                                    }
+                                    <div className='spacing-16' />
+                                    <hr className={msgStyle.Messages__BreakLine} />
+                                    <div className='spacing-16' />
+                                    <div className={unitStyle.Flex__HRight}>
+                                        <div
+                                            className={unitStyle.Button__cancel}
+                                            style={{ width: '92px' }}
+                                            onClick={() => {
+                                                setConditionArr(['포함', ''])
+                                                setOpenConditionFilter(false)
+                                            }}
+                                        >
+                                            <p className='h6 fc-prim-800 pointer'>취소하기</p>
+                                        </div>
+                                        <div className='spacing-16' />
+                                        <div 
+                                            className={isValidate ? unitStyle.Button__primary : unitStyle.Button__secondary} 
+                                            style={{ width: '92px' }}
+                                            onClick={() => setOpenConditionFilter(false)}
+                                        >
+                                            <p className='h6 fc-white pointer'>적용하기</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            {
+                                conditionArr[1].length > 0 ?
+                                <div
+                                    key={idx}
+                                    className={msgStyle.Messages__FilterWrap__Tag}
+                                >
+                                    <span className='h7 fc-gray-700'>{`${conditionArr[1]}을(를) ${conditionArr[0]}한 경우`}</span>
+                                    <img 
+                                        src='/img/messages/messages-close.png' 
+                                        width={18} height={18} 
+                                        onClick={() => setConditionArr(['포함', ''])}
+                                    />
+                                </div> :
+                                <div
+                                    className={msgStyle.Messages__FilterWrap__Tag}
+                                    onClick={() => setOpenConditionFilter(true)}
+                                >
+                                    <img src='/img/messages/messages-add.png' width={18} height={18} style={{ marginRight: '2px' }} />
+                                    <span className='h7 fc-gray-700'>조건 추가</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div className={msgStyle.Messages__FilterWrap__Input__flex}>
+                    {
+                        !addFilter &&
+                        <div 
+                            className={msgStyle.Messages__FilterWrap__Operator}
+                            onClick={() => {
+                                updateFilterInput();
+                                setAddFilter(true);
+                            }}
+                        >
+                            <p className='h7 fc-prim-800'>또는</p>
+                        </div>
+                    }
+                    <div className='spacing-16' />
+                    <img 
+                        src='/img/messages/messages-cancel.png' 
+                        width={24} height={24} 
+                        onClick={(e) => clearSelect(e)}
+                    />
+                </div>
+            </div>
+            {
+                addFilter &&
+                <>
+                    <div className='spacing-16' />
+                    <div className={unitStyle.Flex__HCenter}>
+                        <hr className={msgStyle.Messages__BreakLine} />
+                        <div className={msgStyle.Messages__FilterWrap__Operator__clicked}>
+                            <p className='h7 fc-gray-700'>또는</p>
+                            <img src='/img/messages/messages-close.png' width={18} height={18} />
+                        </div>
+                        <hr className={msgStyle.Messages__BreakLine} />
+                    </div>
+                </>
+            }
+        </div>
+    )
+}
+
+const FilterWrap = (props) => {
+    const {idx, updateFilterSet} = props;
+    const [filterInputArr, setFilterInputArr] = useState([true]);
+    const [addFilter, setAddFilter] = useState(false);
+
+    const updateFilterInput = () => {
+        let copy = [...filterInputArr];
+        copy.push(true);
+        setFilterInputArr(copy);
+    }
+
+    return (
+        <>
+            <div className='spacing-16' />
+            <div className={msgStyle.Messages__FilterWrap__Box}>
+                <div className={msgStyle.Messages__FilterWrap__Box__left}>A</div>
+                <div className={msgStyle.Messages__FilterWrap__Box__right}>
+                    <div className={msgStyle.Messages__FilterWrap__TopFilter}>
+                        <p className='h7 fc-gray-700'>다음 기준을 충족하는 사용자를</p>
+                        <select className={msgStyle.Messages__FilterWrap__TopFilter__Select}>
+                            <option>포함</option>
+                            <option>불포함</option>
+                        </select>
+                        <p className='h7 fc-gray-700'>합니다.</p>
+                    </div>
+                    <hr className={msgStyle.Messages__BreakLine} />
+                    <div className='spacing-16' />
+                    {
+                        filterInputArr.map((input, idx) => {
+                            return (
+                                <FilterInput key={idx} idx={idx} updateFilterInput={updateFilterInput}/>
+                            )
+                        })
+                    }
+                </div>
+            </div>
+            <div className='spacing-16' />
+            {
+                addFilter ?
+                <div 
+                    className={msgStyle.Messages__FilterWrap__Operator__clicked}
+                    onClick={() => updateFilterSet()}
+                >
+                    <p className='h7 fc-gray-700'>그리고</p>
+                    <img src='/img/messages/messages-close.png' width={18} height={18} />
+                </div> :
+                <div 
+                    className={msgStyle.Messages__FilterWrap__Operator}
+                    onClick={() => {
+                        updateFilterSet();
+                        setAddFilter(true);
+                    }}
+                >
+                    <p className='h7 fc-prim-800'>그리고</p>
+                </div>
+                
+            }
+        </>
+    )
+}
+
+const SegmentSet = (props) => {
+    const { navigateTab, updateBodyList, lastId, setIsEditorOpen } = props;
+    const [filterSetArr, setFilterSetArr] = useState([true]);
+
+    const updateFilterSet = () => {
+        let copy = [...filterSetArr];
+        copy.push(true);
+        setFilterSetArr(copy);
+    }
+
+    return (
+        <div className={msgStyle.Messages__Contents}>
+            <p className="h4 fc-gray-600">세그먼트 설정</p>
+            <div className='spacing-24' />
+            <div>
+                <p className="h6 fc-gray-600">세그먼트 이름</p>
+                <div className='spacing-8' />
+                <input
+                    type="text"
+                    className={msgStyle.Messages__SegmentSet__NameInput}
+                    placeholder='세그먼트 이름'
+                    onChange={(e) => {
+                        console.log(lastId, e.target.value);
+                        updateBodyList(lastId, 'name', e.target.value);
+                    }}
+                />
+            </div>
+            <div className='spacing-32' />
+            <hr className={msgStyle.Messages__BreakLine} />
+            <div className='spacing-32' />
+            <p className="h6 fc-gray-600">필터</p>
+            {
+                filterSetArr.map((set, idx) => {
+                    return <FilterWrap key={idx} idx={idx} updateFilterSet={updateFilterSet} />
+                })
+            }
+            <div className='spacing-32' />
+            <div className={unitStyle.Flex__HRight}>
+                <div 
+                    className={`${unitStyle.Button__secondary} pointer`} 
+                    style={{ width: '75px', height: '50px' }}
+                    onClick={() => {
+                        const newDate = getFormattedDate(new Date(), 'full')
+                        updateBodyList(lastId, 'createdDate', newDate);
+                        setIsEditorOpen(false);
+                        navigateTab(0);
+                    }}
+                >
+                    <p className='h4 fc-white'>완료</p>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default SegmentSet
