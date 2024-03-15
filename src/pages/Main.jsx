@@ -75,7 +75,7 @@ const Main = () => {
             },
             {
                 id: 7,
-                list: 'SegmentList',
+                list: '세그먼트 리스트',
                 imgSrc: '',
                 redirect: '/messages/segment',
                 child: true,
