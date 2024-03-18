@@ -88,7 +88,6 @@ const Segment = () => {
                     </div>
                 }
                 <div className={msgStyle.Messages__Header__Blank} />
-                <Calendar type="segment" />
             </div>
             <div className='spacing-32' />
             {
