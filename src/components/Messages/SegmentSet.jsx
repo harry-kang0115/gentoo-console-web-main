@@ -3,9 +3,10 @@ import msgStyle from '../../style/messages.module.css';
 import unitStyle from '../../style/units.module.css';
 import { listBodyInitObj, segmentFilterObj } from '../../data/segmentData';
 import { getFormattedDate } from '../../apis/api/utils';
+import { Calendar } from '../Units/Calendar';
 
 const FilterInput = (props) => {
-    const { idx, updateFilterInput } = props;
+    const { idx, updateFilterInput, setIsFinish } = props;
     const [openCondition, setOpenCondition] = useState(false);
     const [openConditionFilter, setOpenConditionFilter] = useState(false);
     const [addFilter, setAddFilter] = useState(false);
@@ -23,6 +24,8 @@ const FilterInput = (props) => {
     const clearSelect = () => {
         const dropdown = document.getElementsByClassName('filter-dropdown')[idx];
         dropdown.value = '';
+        setConditionArr(['포함', '']);
+        setIsFinish(false);
     }
 
     const validateFill = (e) => {
@@ -44,7 +47,7 @@ const FilterInput = (props) => {
                 <div className={msgStyle.Messages__FilterWrap__Input__flex}>
                     <div className={msgStyle.Messages__FilterWrap__SelectWrap}>
                         <select
-                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown`}
+                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown pointer`}
                             onChange={(e) => handleSengmentFilter(e)}
                         >
                             <option selected value=''>새 필터 추가하기</option>
@@ -66,7 +69,7 @@ const FilterInput = (props) => {
                                     <div className='spacing-16' />
                                     <div className={msgStyle.Messages__FilterWrap__Input}>
                                         <select 
-                                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown`}
+                                            className={`${msgStyle.Messages__FilterWrap__Select} filter-dropdown pointer`}
                                             onChange={(e) => updateConditionArr(0, e.target.value)}
                                         >
                                             <option value='포함'>포함</option>
@@ -111,6 +114,7 @@ const FilterInput = (props) => {
                                             onClick={() => {
                                                 setConditionArr(['포함', ''])
                                                 setOpenConditionFilter(false)
+                                                setIsFinish(false)
                                             }}
                                         >
                                             <p className='h6 fc-prim-800 pointer'>취소하기</p>
@@ -119,7 +123,10 @@ const FilterInput = (props) => {
                                         <div 
                                             className={isValidate ? unitStyle.Button__primary : unitStyle.Button__secondary} 
                                             style={{ width: '92px' }}
-                                            onClick={() => setOpenConditionFilter(false)}
+                                            onClick={() => {
+                                                setOpenConditionFilter(false)
+                                                setIsFinish(true)
+                                            }}
                                         >
                                             <p className='h6 fc-white pointer'>적용하기</p>
                                         </div>
@@ -134,16 +141,24 @@ const FilterInput = (props) => {
                                 >
                                     <span className='h7 fc-gray-700'>{`${conditionArr[1]}을(를) ${conditionArr[0]}한 경우`}</span>
                                     <img 
+                                        className='pointer'
                                         src='/img/messages/messages-close.png' 
                                         width={18} height={18} 
-                                        onClick={() => setConditionArr(['포함', ''])}
+                                        onClick={() => {
+                                            clearSelect()
+                                            setIsFinish(false);
+                                        }}
                                     />
                                 </div> :
                                 <div
                                     className={msgStyle.Messages__FilterWrap__Tag}
                                     onClick={() => setOpenConditionFilter(true)}
                                 >
-                                    <img src='/img/messages/messages-add.png' width={18} height={18} style={{ marginRight: '2px' }} />
+                                    <img 
+                                        className='pointer'
+                                        src='/img/messages/messages-add.png' 
+                                        width={18} height={18} 
+                                        style={{ marginRight: '2px' }} />
                                     <span className='h7 fc-gray-700'>조건 추가</span>
                                 </div>
                             }
@@ -154,9 +169,9 @@ const FilterInput = (props) => {
                     {
                         !addFilter &&
                         <div 
-                            className={msgStyle.Messages__FilterWrap__Operator}
+                            className={`${msgStyle.Messages__FilterWrap__Operator} pointer`}
                             onClick={() => {
-                                updateFilterInput();
+                                updateFilterInput('add');
                                 setAddFilter(true);
                             }}
                         >
@@ -165,12 +180,15 @@ const FilterInput = (props) => {
                     }
                     <div className='spacing-16' />
                     <img 
+                        className='pointer'
                         src='/img/messages/messages-cancel.png' 
                         width={24} height={24} 
                         onClick={(e) => clearSelect(e)}
                     />
                 </div>
             </div>
+            <div className='spacing-16' />
+            <Calendar type="segment" />
             {
                 addFilter &&
                 <>
@@ -179,7 +197,15 @@ const FilterInput = (props) => {
                         <hr className={msgStyle.Messages__BreakLine} />
                         <div className={msgStyle.Messages__FilterWrap__Operator__clicked}>
                             <p className='h7 fc-gray-700'>또는</p>
-                            <img src='/img/messages/messages-close.png' width={18} height={18} />
+                            <img 
+                                className='pointer'
+                                src='/img/messages/messages-close.png' 
+                                width={18} height={18} 
+                                onClick={() => {
+                                    updateFilterInput('delete');
+                                    setAddFilter(false);
+                                }}
+                            />
                         </div>
                         <hr className={msgStyle.Messages__BreakLine} />
                     </div>
@@ -190,13 +216,14 @@ const FilterInput = (props) => {
 }
 
 const FilterWrap = (props) => {
-    const {idx, updateFilterSet} = props;
+    const {idx, updateFilterSet, setIsFinish} = props;
     const [filterInputArr, setFilterInputArr] = useState([true]);
     const [addFilter, setAddFilter] = useState(false);
 
-    const updateFilterInput = () => {
+    const updateFilterInput = (type) => {
         let copy = [...filterInputArr];
-        copy.push(true);
+        if (type === 'add') copy.push(true);
+        if (type === 'delete') copy.pop();
         setFilterInputArr(copy);
     }
 
@@ -208,7 +235,7 @@ const FilterWrap = (props) => {
                 <div className={msgStyle.Messages__FilterWrap__Box__right}>
                     <div className={msgStyle.Messages__FilterWrap__TopFilter}>
                         <p className='h7 fc-gray-700'>다음 기준을 충족하는 사용자를</p>
-                        <select className={msgStyle.Messages__FilterWrap__TopFilter__Select}>
+                        <select className={`${msgStyle.Messages__FilterWrap__TopFilter__Select} pointer`}>
                             <option>포함</option>
                             <option>불포함</option>
                         </select>
@@ -219,7 +246,11 @@ const FilterWrap = (props) => {
                     {
                         filterInputArr.map((input, idx) => {
                             return (
-                                <FilterInput key={idx} idx={idx} updateFilterInput={updateFilterInput}/>
+                                <FilterInput 
+                                    key={idx} idx={idx} 
+                                    updateFilterInput={updateFilterInput}
+                                    setIsFinish={setIsFinish}
+                                />
                             )
                         })
                     }
@@ -230,15 +261,22 @@ const FilterWrap = (props) => {
                 addFilter ?
                 <div 
                     className={msgStyle.Messages__FilterWrap__Operator__clicked}
-                    onClick={() => updateFilterSet()}
                 >
                     <p className='h7 fc-gray-700'>그리고</p>
-                    <img src='/img/messages/messages-close.png' width={18} height={18} />
+                    <img 
+                        className='pointer'
+                        src='/img/messages/messages-close.png' 
+                        width={18} height={18} 
+                        onClick={() => {
+                            updateFilterSet('delete');
+                            setAddFilter(false);
+                        }}
+                    />
                 </div> :
                 <div 
-                    className={msgStyle.Messages__FilterWrap__Operator}
+                    className={`${msgStyle.Messages__FilterWrap__Operator} pointer`}
                     onClick={() => {
-                        updateFilterSet();
+                        updateFilterSet('add');
                         setAddFilter(true);
                     }}
                 >
@@ -253,10 +291,12 @@ const FilterWrap = (props) => {
 const SegmentSet = (props) => {
     const { navigateTab, updateBodyList, lastId, setIsEditorOpen } = props;
     const [filterSetArr, setFilterSetArr] = useState([true]);
+    const [isFinish, setIsFinish] = useState(false);
 
-    const updateFilterSet = () => {
+    const updateFilterSet = (type) => {
         let copy = [...filterSetArr];
-        copy.push(true);
+        if (type === 'add') copy.push(true);
+        if (type === 'delete') copy.pop();
         setFilterSetArr(copy);
     }
 
@@ -283,13 +323,13 @@ const SegmentSet = (props) => {
             <p className="h6 fc-gray-600">필터</p>
             {
                 filterSetArr.map((set, idx) => {
-                    return <FilterWrap key={idx} idx={idx} updateFilterSet={updateFilterSet} />
+                    return <FilterWrap key={idx} idx={idx} updateFilterSet={updateFilterSet} setIsFinish={setIsFinish}/>
                 })
             }
             <div className='spacing-32' />
             <div className={unitStyle.Flex__HRight}>
                 <div 
-                    className={`${unitStyle.Button__secondary} pointer`} 
+                    className={`${isFinish ? unitStyle.Button__primary : unitStyle.Button__secondary} pointer`} 
                     style={{ width: '75px', height: '50px' }}
                     onClick={() => {
                         const newDate = getFormattedDate(new Date(), 'full')

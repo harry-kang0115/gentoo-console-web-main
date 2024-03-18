@@ -40,7 +40,7 @@ const Dashboard = () => {
 
     return (
         <Container>
-            <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/>
+            {/* <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/> */}
             <ChartBox $margin="8px 0 0 0">
                 <GridContainer
                     $gridCol="1fr 2fr"

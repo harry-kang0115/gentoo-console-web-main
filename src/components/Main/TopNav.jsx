@@ -2,9 +2,10 @@ import styled from 'styled-components';
 import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
+import { useEffect, useState } from 'react';
 
 export const TopNav = (props) => {
-    const { page, background } = props;
+    const { background } = props;
     const setSelectedDate = props.setSelectedDate;
 
     let date = new Date();
@@ -31,11 +32,41 @@ export const TopNav = (props) => {
         setSelectedDate(new Date(selectedValue));
     }
 
+        const location = window.location.pathname;
+        const [page, setPage] = useState('');
+
+        useEffect(() => {
+            console.log(location);
+            switch(true) {
+                case location.includes('agent/c'):
+                    setPage('젠투 에이전트 생성');
+                    break;
+                case location.includes('agent/list'):
+                    setPage('젠투 에이전트 리스트');
+                    break;
+                case location.includes('insight'):
+                    setPage('Insight');
+                    break;
+                case location.includes('analytics'):
+                    setPage('Analytics');
+                    break;
+                case location.includes('segment'):
+                    setPage('세그먼트 리스트');
+                    break;
+                case location.includes('usage'):
+                    setPage('Plans');
+                    break;
+                default:
+                    setPage('Dashboards');
+                    break;
+            }
+        }, [location])
+
     return (
         <Container>
             <FlexContainer $width="auto">
                 <MenuIcons $background={background} />
-                <p>{page}</p>
+                <p className='h4'>{page}</p>
             </FlexContainer>
             {/* {
                 sessionStorage.getItem('login') === 'demo' ?
@@ -115,6 +146,7 @@ const Anchor = styled.div`
 
 const Container = styled.div`
     width: calc(100% - 240px);
+    height: 70px;
     position: relative;
     top: 0;
     left: 240px;

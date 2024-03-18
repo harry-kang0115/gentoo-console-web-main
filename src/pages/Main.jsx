@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { colorSet, colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
+import unitStyle from '../style/units.module.css';
 import '../style/global.css';
 import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
@@ -10,125 +11,84 @@ import Login from './Login';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
-    console.log('loca, ', location);
-    // const [isLogin, setIsLogin] = useState(sessionStorage.getItem('login'));
     const [isLogin, setIsLogin] = useState(true);
     const [tryLogout, setTryLogout] = useState(false);
     const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
-    let [clientWidth, setClientWidth] = useState(0);
-    // const username = sessionStorage.getItem('login');
+    const [clientWidth, setClientWidth] = useState(0);
+    const [activeSubMenu, setActiveSubMenu] = useState(null);
     const username = 'demo';
     const email = localStorage.getItem('user');
-    
-    const menuList = 
-    { 
-        top:
-        [
-            {
-                id: 0,
-                list: 'Dashboard',
-                imgSrc: '/img/main/main-dashboard.png',
-                redirect: '/',
-                child: false,
-            },
-            {
-                id: 1,
-                list: 'Gentoo Agent',
-                imgSrc: '/img/main/main-gentoo-agent.png',
-                redirect: '/agent/create',
-                child: false,
-            },
-            {
-                id: 2,
-                list: '젠투 에이전트 생성',
-                imgSrc: '',
-                redirect: '/agent/create',
-                child: true,
-            },
-            {
-                id: 3,
-                list: '젠투 에이전트 리스트',
-                imgSrc: '',
-                redirect: '/agent/list',
-                child: true,
-            },
-            {
-                id: 4,
-                list: 'Insight',
-                imgSrc: '/img/main/main-insight.png',
-                redirect: '/insight',
-                child: false,
-            },
-            {
-                id: 5,
-                list: 'Analytics',
-                imgSrc: '/img/main/main-analytics.png',
-                redirect: '/analytics',
-                child: false,
-            },
-            {
-                id: 6,
-                list: 'Messages',
-                imgSrc: '/img/main/main-messages.png',
-                redirect: '/products',
-                child: false,
-            },
-            {
-                id: 7,
-                list: '세그먼트 리스트',
-                imgSrc: '',
-                redirect: '/messages/segment',
-                child: true,
-            }
-        ],
-        bottom: [
-            {
-                id: 8,
-                list: 'Plans',
-                imgSrc: '/img/main/main-plans.png',
-                redirect: '/usage',
-                child: false,
-            },
-        ]
-    };
+
+    const routes = [
+        {
+            id: 0,
+            path: '/',
+            name: 'Dashboard',
+            imgSrc: '/img/main/main-dashboard.png',
+        },
+        {
+            id: 1,
+            path: `/agent/create/${encodeURIComponent(email)}`,
+            name: 'Gentoo Agent',
+            imgSrc: '/img/main/main-gentoo-agent.png',
+            child: [
+                {
+                    id: 2,
+                    path: `/agent/create/${encodeURIComponent(email)}`,
+                    name: '젠투 에이전트 생성',
+                },
+                {
+                    id: 3,
+                    path: `/agent/list/${encodeURIComponent(email)}`,
+                    name: '젠투 에이전트 리스트',
+                }
+            ]
+        },
+        {
+            id: 2,
+            path: '/insight',
+            name: 'Insight',
+            imgSrc: '/img/main/main-insight.png',
+        },
+        {
+            id: 3,
+            path: '/analytics',
+            name: 'Analytics',
+            imgSrc: '/img/main/main-analytics.png',
+        },
+        {
+            id: 4,
+            path: `/messages/segment/${encodeURIComponent(email)}`,
+            name: 'Messages',
+            imgSrc: '/img/main/main-messages.png',
+            child: [
+                {
+                    id: 7,
+                    path: `/messages/segment/${encodeURIComponent(email)}`,
+                    name: '세그먼트 리스트',
+                }
+            ]
+        },
+        {
+            id: 5,
+            path: '/usage',
+            name: 'Plans',
+            imgSrc: '/img/main/main-plans.png',
+        }
+    ];
+
+    const [showAgentMenus, setShowAgentMenus] = useState(false);
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
-        // console.log(clientWidth);   
-    },[])
+    }, []);
 
-    const handleNavigate = (e) => {
-        // e.preventDefault();
-        e.stopPropagation();
-        switch (e.currentTarget.id) {
-            case "menu1":
-                navigate('/');
-                break;
-            case "menu2":
-                navigate(`/agent/create/${encodeURIComponent(email)}`);
-                break;
-            case "menu3":
-                navigate(`/agent/create/${encodeURIComponent(email)}`);
-                break;
-            case "menu4":
-                navigate(`/agent/list/${encodeURIComponent(email)}`);
-                break;
-            case "menu5":
-                navigate('/insight');
-                break;
-            case "menu6":
-                navigate('/analytics');
-                break;
-            case "menu7":
-                navigate(`/messages/segment/${encodeURIComponent(email)}`);
-                break;
-            case "menu8":
-                navigate(`/messages/segment/${encodeURIComponent(email)}`);
-                break;
-            case "menu9":
-                navigate('/usage');
-                break;
-        }
+    const handleNavigate = (path) => {
+        navigate(path);
+    }
+
+    const handleToggleSubMenu = (id) => {
+        setActiveSubMenu(activeSubMenu === id ? null : id);
     }
 
     const handleLogout = (e) => {
@@ -136,7 +96,7 @@ const Main = () => {
         const target = e.currentTarget.id;
 
         if (target === 'menu10') {
-            setTryLogout(true);   
+            setTryLogout(true);
         } else if (target === 'logout-success') {
             setTryLogout(false);
             sessionStorage.removeItem('login');
@@ -150,83 +110,87 @@ const Main = () => {
         <>
             <div className={mainStyle.Main__Background}>
                 {
-                    !isLogin ? 
-                    <Login isLogin={isLogin} setIsLogin={setIsLogin}/> :
-                    <div className={mainStyle.Main__Wrap}>
-                        <div className={mainStyle.Main__SideBar}>
-                            <div className={mainStyle.Main__SideBar__TopMenuBox}>
-                                <div className={mainStyle.Main__SideBar__LogoBox}>
-                                    <img src='/img/main/main-logo.png' width={145} />
-                                </div>
-                                <div className='spacing-16' />
-                                <div>
-                                    {
-                                        menuList.top.map((list, idx) => {
-                                            if (list.child === true) {
-                                                return (
-                                                    <div key={idx}>
-                                                        <div className={mainStyle.Main__List} key={idx}>
-                                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location.includes(list.redirect)} />
-                                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
-                                                                <img src={list.imgSrc} width={24} />
+                    !isLogin ?
+                        <Login isLogin={isLogin} setIsLogin={setIsLogin} /> :
+                        <div className={mainStyle.Main__Wrap}>
+                            <div className={mainStyle.Main__SideBar}>
+                                <div className={mainStyle.Main__SideBar__TopMenuBox}>
+                                    <div className={mainStyle.Main__SideBar__LogoBox}>
+                                        <img src='/img/main/main-logo.png' width={145} />
+                                    </div>
+                                    <div className='spacing-16' />
+                                    <div>
+                                        {routes.map((route, idx) => (
+                                            <div className={mainStyle.Main__List} key={idx}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input
+                                                        className={mainStyle.Main__List__MenuInput}
+                                                        id={`menu${route.id + 1}`}
+                                                        type='radio'
+                                                        name='menu'
+                                                        onClick={() => {
+                                                            handleNavigate(route.path);
+                                                            if (route.child) {
+                                                                handleToggleSubMenu(route.id)
+                                                            }
+                                                        }}
+                                                        checked={!route.child && location === route.path}
+                                                    />
+                                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${route.id + 1}`}>
+                                                        <img src={route.imgSrc} width={24} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h6 fc-gray-600'>{route.name}</p>
+                                                        {
+                                                            route.child &&
+                                                            <>
                                                                 <div className='spacing-16' />
-                                                                <p className='h6 fc-gray-600'>{list.list}</p>
-                                                            </label>    
-                                                        </div>
+                                                                <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                            </>
+                                                        }
+                                                    </label>
+                                                </div>
+                                                {route.child && activeSubMenu === route.id && (
+                                                    <div className={mainStyle.Main__SubMenu}>
+                                                        {route.child.map((subRoute, subIdx) => (
+                                                            <div className={mainStyle.Main__List} key={subIdx}>
+                                                                <input
+                                                                    className={mainStyle.Main__List__MenuInput}
+                                                                    id={`submenu${subRoute.id}`}
+                                                                    type='radio'
+                                                                    name='submenu'
+                                                                    onClick={() => handleNavigate(subRoute.path)}
+                                                                    checked={location === subRoute.path}
+                                                                />
+                                                                <label className={mainStyle.Main__List__SubLabel__Content} htmlFor={`submenu${subRoute.id}`}>
+                                                                    <div className='spacing-16' />
+                                                                    <p className='h6 fc-gray-600'>{subRoute.name}</p>
+                                                                </label>
+                                                            </div>
+                                                        ))}
                                                     </div>
-                                                )
-                                            } else {
-                                                return (
-                                                    <div className={mainStyle.Main__List} key={idx}>
-                                                        <input className={mainStyle.Main__List__MenuInput} id={`menu${list.id+1}`} type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/' ? location === list.redirect : list.redirect.includes(location)}/>
-                                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${list.id+1}`}>
-                                                            <img src={list.imgSrc} width={24} />
-                                                            <div className='spacing-16' />
-                                                            <p className='h6 fc-gray-600'>{list.list}</p>
-                                                        </label>
-                                                    </div>
-                                                )
-                                            }
-                                        })
-                                    }
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className={mainStyle.Main__SideBar__BottomMenuBox}>
+                                    <div className={mainStyle.Main__List}>
+                                        <input className={mainStyle.Main__List__MenuInput} id="menu10" type='radio' name='menu' onClick={handleLogout} />
+                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu10">
+                                            <img src='/img/main/main-logout.png' width={24} />
+                                            <div className='spacing-16' />
+                                            <p className='h6 fc-gray-600'>Logout</p>
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
-                            <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                                <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu9" type='radio' name='menu' onClick={(e) => {handleNavigate(e)}} checked={location === '/usage'}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu9">
-                                        <img src='/img/main/main-plans.png' width={24} />
-                                        <div className='spacing-16' />
-                                        <p className='h6 fc-gray-600'>Plans</p>
-                                    </label>    
-                                </div>
-                                <div className={mainStyle.Main__List}>
-                                    <input className={mainStyle.Main__List__MenuInput} id="menu10" type='radio' name='menu' onClick={(e) => {handleLogout(e)}}/>
-                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu10">
-                                        <img src='/img/main/main-logout.png' width={24} />
-                                        <div className='spacing-16' />
-                                        <p className='h6 fc-gray-600'>Logout</p>
-                                    </label>    
-                                </div>
+                            <div style={{ width: '100%', position: 'relative' }}>
+                                <TopNav />
+                                <OutletWrap>
+                                    <Outlet style={{ width: 'calc(100% - 272px)', overflowY: 'scroll' }} />
+                                </OutletWrap>
                             </div>
                         </div>
-                        {
-                            tryLogout ?
-                            <LogoutModal>
-                                <span onClick={() => {setTryLogout(false)}}>x</span>
-                                <p>로그아웃 하시겠습니까?</p>
-                                <button id="logout-fail" onClick={(e) => {handleLogout(e)}}>취소</button>
-                                <button id="logout-success" onClick={(e) => {handleLogout(e)}} style={{backgroundColor: colors.pointBlue, color: colors.base}}>로그아웃</button>
-                            </LogoutModal> :
-                            null
-                        }
-                        <div style={{width: '100%', position: 'relative'}}>
-                            <TopNav />
-                            <OutletWrap>
-                                <Outlet style={{width: 'calc(100% - 272px)', overflowY: 'scroll'}} />
-                            </OutletWrap>
-                        </div>
-                    </div>
                 }
             </div>
         </>
@@ -237,7 +201,7 @@ const Main = () => {
 const OutletWrap = styled.div`
     width: calc(100% - 240px);
     // height: calc(100vh - 60px - 16px);
-    height: 100%;
+    height: calc(100% - 70px);
     padding: 32px;
     overflow-y: scroll;
     position: relative;

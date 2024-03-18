@@ -21,7 +21,10 @@ export const Calendar = (props) => {
     const [selectedDate, setSelectedDate] = useState(formattedToday);
     const [openCalendar, setOpenCalendar] = useState(false);
     const [isSelectionOpen, setIsSelectionOpen] = useState(false);
-    
+
+    const wrapStyle = (type === 'segment') ? anlStyle.Calendar__Wrap : anlStyle.Calendar__WrapAbs;
+    const selectionStyle = (type === 'segment') ? anlStyle.Calendar__Selection : anlStyle.Calendar__SelectionAbs;
+
     const handleClickDate = (e) => {
         e.stopPropagation();
         console.log(e.currentTarget.dataset.value);
@@ -36,7 +39,7 @@ export const Calendar = (props) => {
 
     return (
         <>
-            <div className={anlStyle.Calendar__Wrap} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
+            <div className={wrapStyle} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
                 <img src='/img/analytics/analytics-calendar.png' width={24} height={24} />
                 <span className='h6 fc-gray-600'>{selectedDate}</span>
                 <label htmlFor='datepicker' >
@@ -45,7 +48,7 @@ export const Calendar = (props) => {
             </div>
             {
                 isSelectionOpen &&
-                <div className={anlStyle.Calendar__Selection}>
+                <div className={selectionStyle}>
                     <Selection 
                         type={type}
                         setSelectedDate={setSelectedDate} 
@@ -59,14 +62,18 @@ export const Calendar = (props) => {
                             <hr />
                             <div style={{display: 'flex', justifyContent: 'flex-end'}}>
                                 <div
-                                    className={unitStyle.Button__cancel}
+                                    className={`${unitStyle.Button__cancel} pointer`}
                                     style={{width: '92px', height: '42px'}}
+                                    onClick={() => {
+                                        setOpenCalendar(false)
+                                        setIsSelectionOpen(false)
+                                    }}
                                 >
                                     <p className='h6 fc-prim-800'>취소하기</p>
                                 </div>
                                 <div className='spacing-16' />
                                 <div
-                                    className={unitStyle.Button__primary}
+                                    className={`${unitStyle.Button__primary} pointer`}
                                     style={{width: '92px', height: '42px'}}
                                     onClick={() => {
                                         setOpenCalendar(false)

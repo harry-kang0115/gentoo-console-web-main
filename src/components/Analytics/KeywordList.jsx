@@ -38,22 +38,22 @@ export const KeywordList = () => {
                                         <>
                                             <tr onClick={() => setIsModalOpen(true)}>
                                                 <td className={anlStyle.Analytics__Table__Body} />
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.rank}</p>
                                                 </td>
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.keyword}</p>
                                                 </td>
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.entity}</p>
                                                 </td>
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.exposureNr}</p>
                                                 </td>
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.exposureMost}</p>
                                                 </td>
-                                                <td className={anlStyle.Analytics__Table__Body}>
+                                                <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.clickMost}</p>
                                                 </td>
                                                 <td className={anlStyle.Analytics__Table__Body} />
