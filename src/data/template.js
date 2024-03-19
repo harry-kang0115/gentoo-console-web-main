@@ -21,5 +21,8 @@ export const templateData = [
         '상품 페이지 링크': 'https://www.espoir.com/ko/shop/shop_prd_view.do?i_sProductcd=125101364',
         '이미지 링크': 'https://images.espoir.com/UPLOAD/UPLOAD_IMAGE/PRD_TP02_02/202205/IMG1652vcZ859867072.jpg',
         '평점': '5.0',
+        '추가 항목1': '',
+        '추가 항목2': '',
+        '추가 항목3': '',
     }
 ]

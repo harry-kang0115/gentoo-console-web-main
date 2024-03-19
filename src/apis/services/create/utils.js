@@ -7,9 +7,11 @@ import { GET_INIT_EXAM_DATA } from '../../../redux/test/testTypes.js';
 export const exportXLSX = (data) => {
     const fileName = `template.xlsx`;
     const workbook = XLSX.utils.book_new();
-    const worksheet = XLSX.utils.json_to_sheet(data, {origin: 'A2'});
+    const worksheet = XLSX.utils.json_to_sheet(data, {origin: 'A4'});
 
     XLSX.utils.sheet_add_aoa(worksheet, [['아래의 예시와 같이 데이터를 입력해주세요. PID, 상품 가격(원), 평점은 꼭 숫자만 입력해 주세요!']], {origin: 'A1'});
+    XLSX.utils.sheet_add_aoa(worksheet, [['원하는 항목의 데이터를 아래 [추가 항목]의 값으로 입력하실 수 있습니다. (선택 사항)']], {origin: 'A2'});
+    XLSX.utils.sheet_add_aoa(worksheet, [['↓↓ 원하는 이름으로 바꾸고, 값을 추가해보세요!']], {origin: 'J3'});
     XLSX.utils.book_append_sheet(workbook, worksheet, 'template sheet');
 
     XLSX.writeFile(workbook, fileName);
@@ -60,8 +62,9 @@ export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCrea
         const sheetName = workbook.SheetNames[0];
         const sheet = workbook.Sheets[sheetName];
         const res = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-        const truncatedRes = res.slice(1, 32);
+        const truncatedRes = res.slice(3, 34);
         let convertedRes = convertKey(truncatedRes);
+        console.log('convertedRes', convertedRes);
         convertedRes = JSON.stringify(convertedRes);
 
         const blob = new Blob([convertedRes], { type: 'application/json' });
@@ -84,7 +87,7 @@ export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCrea
                     localStorage.setItem('example', JSON.stringify(res?.example));
                     setIsCreating(false);
                     dispatch({ type: GET_INIT_EXAM_DATA, payload: { example: res?.example }});
-                })
+                });
     }
 
     reader.readAsBinaryString(file);
