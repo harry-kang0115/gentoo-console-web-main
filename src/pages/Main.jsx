@@ -180,7 +180,7 @@ const Main = () => {
                                                                 />
                                                                 <label className={mainStyle.Main__List__SubLabel__Content} htmlFor={`submenu${subRoute.id}`}>
                                                                     <div className='spacing-16' />
-                                                                    <p className='h6 fc-gray-600'>{subRoute.name}</p>
+                                                                    <p className='h7 fc-gray-600'>{subRoute.name}</p>
                                                                 </label>
                                                             </div>
                                                         ))}
