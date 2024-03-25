@@ -34,30 +34,38 @@ export const TopNav = (props) => {
 
         const location = window.location.pathname;
         const [page, setPage] = useState('');
+        const [icon, setIcon] = useState('');
 
         useEffect(() => {
             console.log(location);
             switch(true) {
                 case location.includes('agent/c'):
                     setPage('젠투 에이전트 생성');
+                    setIcon('/img/main/main-gentoo-agent.png');
                     break;
                 case location.includes('agent/list'):
                     setPage('젠투 에이전트 리스트');
+                    setIcon('/img/main/main-gentoo-agent.png');
                     break;
                 case location.includes('insight'):
-                    setPage('Insight');
+                    setPage('인사이트');
+                    setIcon('/img/main/main-insight.png');
                     break;
                 case location.includes('analytics'):
-                    setPage('Analytics');
+                    setPage('젠투 에이전트 분석');
+                    setIcon('/img/main/main-analytics.png');
                     break;
                 case location.includes('segment'):
                     setPage('세그먼트 리스트');
+                    setIcon('/img/main/main-messages.png');
                     break;
                 case location.includes('usage'):
-                    setPage('Plans');
+                    setPage('요금');
+                    setIcon('/img/main/main-plans.png');
                     break;
                 default:
-                    setPage('Dashboards');
+                    setPage('대시보드');
+                    setIcon('/img/main/main-dashboard.png');
                     break;
             }
         }, [location])
@@ -66,6 +74,8 @@ export const TopNav = (props) => {
         <Container>
             <FlexContainer $width="auto">
                 <MenuIcons $background={background} />
+                <img src={icon} width={24} height={24} />
+                <div className='spacing-8' />
                 <p className='h4'>{page}</p>
             </FlexContainer>
             {/* {

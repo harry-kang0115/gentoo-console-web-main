@@ -19,63 +19,80 @@ const Main = () => {
     const username = 'demo';
     const email = localStorage.getItem('user');
 
-    const routes = [
-        {
-            id: 0,
-            path: '/',
-            name: '대시보드',
-            imgSrc: '/img/main/main-dashboard.png',
-        },
-        {
-            id: 1,
-            path: `/agent/create/${encodeURIComponent(email)}`,
-            name: '젠투 에이전트',
-            imgSrc: '/img/main/main-gentoo-agent.png',
-            child: [
-                {
-                    id: 2,
-                    path: `/agent/create/${encodeURIComponent(email)}`,
-                    name: '젠투 에이전트 생성',
-                },
-                {
-                    id: 3,
-                    path: `/agent/list/${encodeURIComponent(email)}`,
-                    name: '젠투 에이전트 리스트',
-                }
-            ]
-        },
-        {
-            id: 2,
-            path: '/insight',
-            name: '인사이트',
-            imgSrc: '/img/main/main-insight.png',
-        },
-        {
-            id: 3,
-            path: '/analytics',
-            name: '분석',
-            imgSrc: '/img/main/main-analytics.png',
-        },
-        {
-            id: 4,
-            path: `/messages/segment/${encodeURIComponent(email)}`,
-            name: '세그멘테이션',
-            imgSrc: '/img/main/main-messages.png',
-            child: [
-                {
-                    id: 7,
-                    path: `/messages/segment/${encodeURIComponent(email)}`,
-                    name: '세그먼트 리스트',
-                }
-            ]
-        },
-        {
-            id: 5,
-            path: '/usage',
-            name: '요금제',
-            imgSrc: '/img/main/main-plans.png',
-        }
-    ];
+    const routes = {
+        top: [
+            {
+                id: 0,
+                path: '/',
+                name: '대시보드',
+                imgSrc: '/img/main/main-dashboard.png',
+            },
+            {
+                id: 1,
+                path: `/agent/create/${encodeURIComponent(email)}`,
+                name: '젠투 에이전트',
+                imgSrc: '/img/main/main-gentoo-agent.png',
+                child: [
+                    {
+                        id: 0,
+                        path: `/agent/create/${encodeURIComponent(email)}`,
+                        name: '젠투 에이전트 생성',
+                    },
+                    {
+                        id: 1,
+                        path: `/agent/list/${encodeURIComponent(email)}`,
+                        name: '젠투 에이전트 리스트',
+                    }
+                ]
+            },
+            // {
+            //     id: 2,
+            //     path: '/insight',
+            //     name: '인사이트',
+            //     imgSrc: '/img/main/main-insight.png',
+            // },
+            {
+                id: 2,
+                path: '/analytics',
+                name: '분석',
+                imgSrc: '/img/main/main-analytics.png',
+                child: [
+                    {
+                        id: 0,
+                        path: `/analytics`,
+                        name: '젠투 에이전트 분석',
+                    }
+                ]
+            },
+            {
+                id: 3,
+                path: `/messages/segment/${encodeURIComponent(email)}`,
+                name: '세그멘테이션',
+                imgSrc: '/img/main/main-messages.png',
+                child: [
+                    {
+                        id: 0,
+                        path: `/messages/segment/${encodeURIComponent(email)}`,
+                        name: '세그먼트 리스트',
+                    }
+                ]
+            },
+        ],
+        bottom: [
+            {
+                id: 4,
+                path: '/usage',
+                name: '요금',
+                imgSrc: '/img/main/main-plans.png',
+            },
+            {
+                id: 5,
+                path: '',
+                name: '로그아웃',
+                imgSrc: '/img/main/main-logout.png',
+            }
+        ]
+    };
 
     const [showAgentMenus, setShowAgentMenus] = useState(false);
 
@@ -120,7 +137,7 @@ const Main = () => {
                                     </div>
                                     <div className='spacing-16' />
                                     <div>
-                                        {routes.map((route, idx) => (
+                                        {routes.top.map((route, idx) => (
                                             <div className={mainStyle.Main__List} key={idx}>
                                                 <div className={unitStyle.Flex__HLeft}>
                                                     <input
@@ -175,12 +192,43 @@ const Main = () => {
                                 </div>
                                 <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                     <div className={mainStyle.Main__List}>
-                                        <input className={mainStyle.Main__List__MenuInput} id="menu10" type='radio' name='menu' onClick={handleLogout} />
-                                        <label className={mainStyle.Main__List__MenuLabel} htmlFor="menu10">
-                                            <img src='/img/main/main-logout.png' width={24} />
-                                            <div className='spacing-16' />
-                                            <p className='h6 fc-gray-600'>Logout</p>
-                                        </label>
+                                        <div className={unitStyle.Flex__HLeft}>
+                                            <input
+                                                className={mainStyle.Main__List__MenuInput}
+                                                id={`menu${routes.bottom[0].id + 1}`}
+                                                type='radio'
+                                                name='menu'
+                                                onClick={() => {
+                                                    handleNavigate(routes.bottom[0].path);
+                                                    if (routes.bottom[0].child) {
+                                                        handleToggleSubMenu(routes.bottom[0].id)
+                                                    }
+                                                }}
+                                                checked={!routes.bottom[0].child && location === routes.bottom[0].path}
+                                            />
+                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${routes.bottom[0].id + 1}`}>
+                                                <img src={routes.bottom[0].imgSrc} width={24} />
+                                                <div className='spacing-16' />
+                                                <p className='h6 fc-gray-600'>{routes.bottom[0].name}</p>
+                                                {
+                                                    routes.bottom[0].child &&
+                                                    <>
+                                                        <div className='spacing-16' />
+                                                        <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                    </>
+                                                }
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div className={mainStyle.Main__List}>
+                                        <div className={unitStyle.Flex__HLeft}>
+                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${routes.bottom[1].id + 1}`}>
+                                                <img src={routes.bottom[1].imgSrc} width={24} />
+                                                <div className='spacing-16' />
+                                                <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
