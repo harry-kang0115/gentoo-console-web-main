@@ -23,13 +23,13 @@ const Main = () => {
         {
             id: 0,
             path: '/',
-            name: 'Dashboard',
+            name: '대시보드',
             imgSrc: '/img/main/main-dashboard.png',
         },
         {
             id: 1,
             path: `/agent/create/${encodeURIComponent(email)}`,
-            name: 'Gentoo Agent',
+            name: '젠투 에이전트',
             imgSrc: '/img/main/main-gentoo-agent.png',
             child: [
                 {
@@ -47,19 +47,19 @@ const Main = () => {
         {
             id: 2,
             path: '/insight',
-            name: 'Insight',
+            name: '인사이트',
             imgSrc: '/img/main/main-insight.png',
         },
         {
             id: 3,
             path: '/analytics',
-            name: 'Analytics',
+            name: '분석',
             imgSrc: '/img/main/main-analytics.png',
         },
         {
             id: 4,
             path: `/messages/segment/${encodeURIComponent(email)}`,
-            name: 'Messages',
+            name: '세그멘테이션',
             imgSrc: '/img/main/main-messages.png',
             child: [
                 {
@@ -72,7 +72,7 @@ const Main = () => {
         {
             id: 5,
             path: '/usage',
-            name: 'Plans',
+            name: '요금제',
             imgSrc: '/img/main/main-plans.png',
         }
     ];
