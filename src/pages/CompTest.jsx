@@ -11,54 +11,18 @@ registerLocale('ko', ko)
 const CompTest = () => {
     const [state, setState] = useState(false);
 
+    const sendPostMessages = () => {
+        const targetWindow = window.parent;
+        targetWindow.postMessage('test');
+    }
+
     return (
         <div style={{width: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
-            <button onClick={() => setState(!state)}>클릭</button>
-            <div style={{width: '100%', background: '#fff', padding: '16px'}}>
-                {
-                    state ?
-                    <Example /> :
-                    <Example2 />
-                }
+            <div>
+                <button onClick={() => sendPostMessages()}></button>
             </div>
         </div>
     )
 }
-
-
-// CSS Modules, react-datepicker-cssmodules.css
-// import 'react-datepicker/dist/react-datepicker-cssmodules.css';
-
-const Example = () => {
-    const [dateRange, setDateRange] = useState([new Date(), new Date()]);
-    const [startDate, endDate] = dateRange;
-    return (
-        <DatePicker
-            width="100%"
-            selectsRange={true}
-            startDate={startDate}
-            endDate={endDate}
-            onChange={(update) => {
-                setDateRange(update);
-            }}
-            showIcon
-            isClearable={true}
-            isShow={true}
-        />
-    );
-};
-
-const Example2 = () => {
-    const [startDate, setStartDate] = useState(new Date());
-    return (
-        <DatePicker
-            selected={startDate}
-            onChange={(date) => setStartDate(date)}
-            showIcon
-            isClearable={true}
-            isShow={true}
-        />
-    );
-};
 
 export default CompTest
