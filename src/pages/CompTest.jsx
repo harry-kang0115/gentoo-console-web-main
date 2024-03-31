@@ -13,13 +13,13 @@ const CompTest = () => {
 
     const sendPostMessages = () => {
         const targetWindow = window.parent;
-        targetWindow.postMessage('test');
+        targetWindow.postMessage('test test test');
     }
 
     return (
         <div style={{width: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
             <div>
-                <button onClick={() => sendPostMessages()}></button>
+                <button onClick={() => sendPostMessages()}>send message</button>
             </div>
         </div>
     )
