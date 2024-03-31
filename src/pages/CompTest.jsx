@@ -13,7 +13,7 @@ const CompTest = () => {
 
     const sendPostMessages = () => {
         const targetWindow = window.parent;
-        targetWindow.postMessage('test test test');
+        targetWindow.postMessage('test test test', '*');
     }
 
     return (
