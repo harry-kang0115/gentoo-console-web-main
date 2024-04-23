@@ -19,6 +19,7 @@ import { Provider } from 'react-redux';
 import store from './redux/store.js'
 import { AgentList } from './components/Agent/AgentList.jsx';
 import Segment from './components/Messages/Segment.jsx';
+import Login from './pages/Login.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -63,6 +64,10 @@ const routes = [
         element: <Usage />,
       },
     ]
+  },
+  {
+    path: 'login',
+    element: <Login />,
   },
   {
     path: 'dlst',

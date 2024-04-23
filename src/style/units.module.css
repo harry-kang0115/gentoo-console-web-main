@@ -72,6 +72,15 @@
   justify-content: center;
 }
 
+.Break__Hr {
+  --width: 100%;
+  --thickness: 1px;
+  --color: #e1e1e1;
+  width: var(--width);
+  height: 1px;
+  border: var(--thickness) solid var(--color);
+}
+
 .FileTransfer__Download__Background {
   width: 100%;
   height: 100%;
