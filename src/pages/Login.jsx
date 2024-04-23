@@ -2,9 +2,10 @@ import styled from 'styled-components';
 import loginStyle from '../style/login.module.css';
 import unitStyle from '../style/units.module.css';
 import { colorSet, colors } from '../style/colorVar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
+import { login, signup } from '../apis/api/auth/api';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -28,24 +29,21 @@ const Login = (props) => {
         }
     }
 
-    const matchAccounts = () => {
-        let matchAccount = false;
-        accounts.forEach(elem => {
-            if(elem.id === inputId && elem.password === inputPW) {
-                matchAccount = true;
-            }
-        })
-        return matchAccount
-    }
-
     const handleLogin = (e) => {
         e.preventDefault();
         if (inputId === '') {alert('아이디를 입력하세요.')}
         else if (inputPW === '') {alert('비밀번호를 입력하세요.')}
-        else if (matchAccounts()) {
-            sessionStorage.setItem('login', inputId);
-            navigate('/');
-        } else {alert('아이디/비밀번호를 다시 확인해주세요.')}
+        else {
+            login(inputId, inputPW)
+                .then(res => {
+                    if(res.randomId === undefined) alert('아이디 또는 비밀번호를 다시 확인하세요.');
+                    else {
+                        sessionStorage.setItem('user', res.randomId)
+                        navigate('/');
+                    }
+                })
+                .catch(error => alert('아이디 또는 비밀번호를 다시 확인하세요.'))
+        }
     };
 
     return (
