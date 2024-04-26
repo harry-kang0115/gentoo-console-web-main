@@ -3,6 +3,7 @@ import { KeywordList, KeywordModal } from './KeywordList';
 import { TopCharts } from './TopCharts';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import { Calendar } from '../Units/Calendar';
+import { ProdBookmark } from './ProdBookmark';
 
 
 const Analytics = () => {
@@ -19,6 +20,10 @@ const Analytics = () => {
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__Contents}>
                 <TopCharts />
+            </div>
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__Contents}>
+                <ProdBookmark />
             </div>
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__Contents}>

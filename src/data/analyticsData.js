@@ -242,5 +242,79 @@ export const keywordTrendData = [
       "노출량": 3490,
       "amt": 2100
     }
-  ]
-  
+]
+
+export const bookmarkList = {
+    head: [
+        " ",
+        "상품명",
+        "노출수",
+        "클릭수",
+    ],
+    body: [
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+        {
+            iconURL: "/img/analytics/bookmark-fill.png",
+            product: '에반 윌리엄스 블랙',
+            exposure: 150,
+            click: 77,
+        },
+    ]
+}
+
+export const relativeKeywordList = {
+    head: [
+        "순위",
+        "상품명",
+        "언급수",
+        "클릭수",
+    ],
+    body: []
+}

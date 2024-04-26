@@ -67,12 +67,22 @@
             text-align: left;
             background: $color-prim-50;
             border-bottom: 2px solid $color-gray-300;
+
+            &__gray {
+                @extend .Analytics__Table__Head;
+                background: $color-gray-100;
+            }
         }
 
         &__Body {
             word-break: break-all;
             padding: $spacing16 $spacing8;
             text-align: left;
+
+            &__underline {
+                @extend .Analytics__Table__Body;
+                border-bottom: 1px solid $color-gray-300;
+            }
         }
 
         &__Detail {
@@ -270,6 +280,85 @@
             padding: 0 $spacing16;
             display: flex;
             align-items: center;
+        }
+    }
+}
+
+.ProdBookmark {
+    &__ListContainer {
+        width: 100%;
+        height: 100%;
+        display: flex;
+    }
+
+    &__ListBox {
+        width: 100%;
+        height: 100%;
+        
+        &__left {
+            @extend .ProdBookmark__ListBox;
+            border-right: 1px solid $color-gray-300;
+            padding-left: $spacing8;
+            padding-right: $spacing40;
+        }
+
+        &__right {
+            @extend .ProdBookmark__ListBox;
+            padding-left: $spacing40;
+            padding-right: $spacing8;
+        }
+    }
+
+    &__Button {
+        &__Add {
+            width: 90px;
+            height: 34px;
+            background: $color-prim-150;
+            border: none;
+            border-radius: 10px;
+        }
+    }
+
+    &__SearchModal {
+        &__Wrap {
+            @extend .Analytics__KeywordModal__Wrap;
+            padding: $spacing32;
+        }
+
+        &__Top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        &__SearchWrap {
+            width: 100%;
+            padding: $spacing32;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.05);
+        }
+
+        &__InputWrap {
+            width: 80%;
+            border-bottom: 2px solid $color-gray-700;
+            display: flex;
+            padding: $spacing4;
+        }
+
+        &__Input {
+            width: 100%;
+            border: none;
+        }
+
+        &__ListWrap {
+            @extend .ProdBookmark__SearchModal__SearchWrap;
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 }

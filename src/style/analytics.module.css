@@ -52,17 +52,23 @@
   border-radius: 10px 10px 0 0;
   overflow: hidden;
 }
-.Analytics__Table__Head, .Analytics__KeywordModal__TableHead {
+.Analytics__Table__Head, .Analytics__KeywordModal__TableHead, .Analytics__Table__Head__gray {
   word-break: keep-all;
   padding: 16px 8px;
   text-align: left;
   background: #f2f4fa;
   border-bottom: 2px solid #e1e1e1;
 }
-.Analytics__Table__Body, .Analytics__KeywordModal__TableBody {
+.Analytics__Table__Head__gray {
+  background: #f6f6f6;
+}
+.Analytics__Table__Body, .Analytics__KeywordModal__TableBody, .Analytics__Table__Body__underline {
   word-break: break-all;
   padding: 16px 8px;
   text-align: left;
+}
+.Analytics__Table__Body__underline {
+  border-bottom: 1px solid #e1e1e1;
 }
 .Analytics__Table__Detail {
   padding: 16px 8px;
@@ -80,7 +86,7 @@
   align-items: flex-end;
   justify-content: flex-end;
 }
-.Analytics__KeywordModal__Wrap {
+.Analytics__KeywordModal__Wrap, .ProdBookmark__SearchModal__Wrap {
   width: 100%;
   max-width: 1008px;
   height: 100%;
@@ -228,4 +234,63 @@
   padding: 0 16px;
   display: flex;
   align-items: center;
+}
+
+.ProdBookmark__ListContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.ProdBookmark__ListBox, .ProdBookmark__ListBox__right, .ProdBookmark__ListBox__left {
+  width: 100%;
+  height: 100%;
+}
+.ProdBookmark__ListBox__left {
+  border-right: 1px solid #e1e1e1;
+  padding-left: 8px;
+  padding-right: 40px;
+}
+.ProdBookmark__ListBox__right {
+  padding-left: 40px;
+  padding-right: 8px;
+}
+.ProdBookmark__Button__Add {
+  width: 90px;
+  height: 34px;
+  background: #E0E5F8;
+  border: none;
+  border-radius: 10px;
+}
+.ProdBookmark__SearchModal__Wrap {
+  padding: 32px;
+}
+.ProdBookmark__SearchModal__Top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.ProdBookmark__SearchModal__SearchWrap, .ProdBookmark__SearchModal__ListWrap {
+  width: 100%;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+}
+.ProdBookmark__SearchModal__InputWrap {
+  width: 80%;
+  border-bottom: 2px solid #444444;
+  display: flex;
+  padding: 4px;
+}
+.ProdBookmark__SearchModal__Input {
+  width: 100%;
+  border: none;
+}
+.ProdBookmark__SearchModal__ListWrap {
+  flex-direction: column;
+  align-items: flex-start;
 }/*# sourceMappingURL=analytics.module.css.map */
