@@ -31,8 +31,8 @@ export const getWAU = async (date, userId) => {
     try {
         const response = await axios.get(process.env.REACT_APP_GET_WAU_URL, {
             params: {
-                "userId": userId,
-                "to": toDate,
+                randomId: userId,
+                to: toDate,
             },
             headers: {
                 "Content-Type": "application/json"
@@ -55,9 +55,9 @@ export const getCardData = async (date, userId) => {
     try {
         const response1 = await axios.get(process.env.REACT_APP_GET_ERROR_RATE_URL, {
             params: {
-                "from": startDate,
-                "to": endDate,
-                "userId": userId,
+                from: startDate,
+                to: endDate,
+                randomId: userId,
             },
             headers: {
                 "Content-Type": "application/json;charset=UTF-8"
@@ -66,9 +66,9 @@ export const getCardData = async (date, userId) => {
 
         const response2 = await axios.get(process.env.REACT_APP_GET_INPRESSION_URL, {
             params: {
-                "from": startDate,
-                "to": endDate,
-                "userId": userId,
+                from: startDate,
+                to: endDate,
+                randomId: userId,
             },
             headers: {
                 "Content-Type": "application/json;charset=UTF-8"
