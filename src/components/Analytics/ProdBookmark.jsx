@@ -1,10 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { bookmarkList, keywordCardData, relativeKeywordList } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
-import { postBookmark, searchProduct } from '../../apis/api/analytics/kpis';
+import { getBookmark, postBookmark, searchProduct } from '../../apis/api/analytics/kpis';
 
 export const ProdBookmark = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [bookmarkList, setBookmarkList] = useState();
+    const [isBookmarkUpdated, setIsBookmarkUpdated] = useState(false);
+    const userId = sessionStorage.getItem('user');
+
+    useEffect(() => {
+        console.log('executed');
+        getBookmark(userId)
+            .then(res => setBookmarkList(res))
+    }, [isModalOpen, isBookmarkUpdated])
 
     return (
         <>
@@ -18,14 +27,17 @@ export const ProdBookmark = () => {
                     <div className='spacing-48' />
                     <div className='flex f-between'>
                         <p className='h4 fc-gray-700'>핵심 상품 리스트</p>
-                        <button 
-                            className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
-                            onClick={() => setIsModalOpen(true)}
-                        >
-                            <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
-                            <div className='spacing-4' />
-                            <p className='h6 fc-prim-800'>추가하기</p>
-                        </button>
+                        {
+                            bookmarkList?.length > 0 &&
+                            <button 
+                                className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                onClick={() => setIsModalOpen(true)}
+                            >
+                                <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                <div className='spacing-4' />
+                                <p className='h6 fc-prim-800'>추가하기</p>
+                            </button>
+                        }
                     </div>
                     <div className='spacing-24' />
                     <div className={anlStyle.Analytics__Table__Wrap}>
@@ -33,36 +45,47 @@ export const ProdBookmark = () => {
                             <thead>
                                 <tr>
                                     <th className={anlStyle.Analytics__Table__Head__gray} />
-                                    {
-                                        bookmarkList.head.map((th, idx) => {
-                                            return (
-                                                <th key={idx} className={anlStyle.Analytics__Table__Head__gray}>
-                                                    <p className='h6'>{th}</p>
-                                                </th>
-                                            )
-                                        })
-                                    }
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'> </p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>상품명</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>노출수</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>클릭수</p>
+                                        </th>
                                     <th className={anlStyle.Analytics__Table__Head__gray} />
                                 </tr>
                             </thead>
                             <tbody>
                                     {
-                                        bookmarkList.body.map((td, idx) => {
+                                        bookmarkList?.map((td, idx) => {
                                             return (
                                                 <>
                                                     <tr>
                                                         <td className={anlStyle.Analytics__Table__Body__underline} />
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <img src={td.iconURL} width={24} height={24} className='pointer' />
+                                                            <img 
+                                                                src='/img/analytics/bookmark-fill.png' 
+                                                                width={24} height={24} 
+                                                                className='pointer' 
+                                                                onClick={() => {
+                                                                    postBookmark(userId, td.PID, 0)
+                                                                        .then(() => setIsBookmarkUpdated(!isBookmarkUpdated));
+                                                                }}
+                                                            />
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.product}</p>
+                                                            <p className='h7'>{td.name}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.exposure}</p>
+                                                            <p className='h7'>{td.exposedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.click}</p>
+                                                            <p className='h7'>{td.clickedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline} />
                                                     </tr>
@@ -72,6 +95,26 @@ export const ProdBookmark = () => {
                                     }
                             </tbody>
                         </table>
+                        {
+                            bookmarkList?.length === 0 &&
+                            <div className={'flex flexcol f-center'}>
+                                <div className='spacing-56' />
+                                <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                                <div className='spacing-4' />
+                                <p className='h7 fc-gray-500'>No Data</p>
+                                <p className='h7 fc-gray-500'>핵심 상품 리스트가 비었어요</p>
+                                <div className='spacing-16' />
+                                <button 
+                                    className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                    onClick={() => setIsModalOpen(true)}
+                                >
+                                    <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                    <div className='spacing-4' />
+                                    <p className='h6 fc-prim-800'>추가하기</p>
+                                </button>
+                                <div className='spacing-56' />
+                            </div>
+                        }
                     </div>
                 </div>
                 <div className={anlStyle.ProdBookmark__ListBox__right}>

@@ -1,10 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { keyword10Data, keywordCardData, keywordTrendData } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { getKeyword10 } from '../../apis/api/analytics/kpis';
 
 export const KeywordList = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const userId = sessionStorage.getItem('user');
+    const [keywordData, setKeywordData] = useState();
+    
+    useEffect(() => {
+        getKeyword10('dlst')
+            .then(res => setKeywordData(res));
+    }, [])
 
     return (
         <>
@@ -33,7 +41,7 @@ export const KeywordList = () => {
                     </thead>
                     <tbody>
                             {
-                                keyword10Data.body.map((td, idx) => {
+                                keywordData?.map((td, idx) => {
                                     return (
                                         <>
                                             <tr onClick={() => setIsModalOpen(true)}>
@@ -48,20 +56,20 @@ export const KeywordList = () => {
                                                     <p className='h7'>{td.entity}</p>
                                                 </td>
                                                 <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
-                                                    <p className='h7'>{td.exposureNr}</p>
+                                                    <p className='h7'>{td.count}</p>
                                                 </td>
                                                 <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
-                                                    <p className='h7'>{td.exposureMost}</p>
+                                                    <p className='h7'>{td.mostTotalCountItem}</p>
                                                 </td>
                                                 <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
-                                                    <p className='h7'>{td.clickMost}</p>
+                                                    <p className='h7'>{td.mostClickedCountItem}</p>
                                                 </td>
                                                 <td className={anlStyle.Analytics__Table__Body} />
                                             </tr>
                                             <tr>
                                                 <td className={anlStyle.Analytics__Table__Detail} />
                                                 <td colSpan={6} className={anlStyle.Analytics__Table__Detail}>
-                                                    <p className='h7 fc-gray-600'>{td.detail}</p>
+                                                    <p className='h7 fc-gray-600'>{`(한줄 설명) 사용자 요청 409건 중 222건에서 '국가명'과 함께 위스키를 찾았습니다`}</p>
                                                 </td>
                                                 <td className={anlStyle.Analytics__Table__Detail} />
                                             </tr>

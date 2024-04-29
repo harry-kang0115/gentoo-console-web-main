@@ -64,7 +64,7 @@
 }
 .Analytics__Table__Body, .Analytics__KeywordModal__TableBody, .Analytics__Table__Body__underline {
   word-break: break-all;
-  padding: 16px 8px;
+  padding: 24px 8px;
   text-align: left;
 }
 .Analytics__Table__Body__underline {
