@@ -10,7 +10,7 @@ import { getFormattedDate } from '../../apis/api/utils';
 
 const Dashboard = () => {
     // For chart1
-    const userId = sessionStorage.getItem('login');
+    const userId = sessionStorage.getItem('user');
     const [WAUList, setWAUList] = useState([0]);
     let thisMonday = new Date();
     thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
