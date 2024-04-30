@@ -11,13 +11,14 @@ import Login from './Login';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
-    const [isLogin, setIsLogin] = useState(true);
+    const [isLogin, setIsLogin] = useState(false);
     const [tryLogout, setTryLogout] = useState(false);
     const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
     const [clientWidth, setClientWidth] = useState(0);
     const [activeSubMenu, setActiveSubMenu] = useState(null);
     const username = 'demo';
-    const email = localStorage.getItem('user');
+    const email = sessionStorage.getItem('user');
+    console.log('email, ', email);
 
     const routes = {
         top: [
@@ -98,6 +99,7 @@ const Main = () => {
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
+        if (email) setIsLogin(true);
     }, []);
 
     const handleNavigate = (path) => {
@@ -117,7 +119,7 @@ const Main = () => {
         } else if (target === 'logout-success') {
             setTryLogout(false);
             sessionStorage.removeItem('login');
-            setIsLogin(sessionStorage.getItem('login'));
+            setIsLogin(sessionStorage.getItem('user'));
         } else if (target === 'logout-fail') {
             setTryLogout(false);
         }
@@ -128,7 +130,7 @@ const Main = () => {
             <div className={mainStyle.Main__Background}>
                 {
                     !isLogin ?
-                        <Login isLogin={isLogin} setIsLogin={setIsLogin} /> :
+                        navigate('/login') :
                         <div className={mainStyle.Main__Wrap}>
                             <div className={mainStyle.Main__SideBar}>
                                 <div className={mainStyle.Main__SideBar__TopMenuBox}>
