@@ -35,3 +35,19 @@ export const convertPieData = (rawData) => {
     console.log('convertedRes, ', convertedRes)
     return convertedRes;
 }
+
+export const convertFilterOption = (data) => {
+    let convertedRes = new Object();
+    convertedRes.entity = new Array();
+    convertedRes.keyword = new Array();
+
+    data.entity.map((ent) => {
+        convertedRes.entity.push(ent.entity);
+    })
+
+    data.keyword.map((key) => {
+        convertedRes.keyword.push(key.keyword)
+    })
+
+    return convertedRes;
+}

@@ -75,10 +75,10 @@ const Segment = () => {
                 {
                     isEditorOpen &&
                     <div
-                        className={isTabSelected === 1 ? msgStyle.Messages__Header__Tab__selected : msgStyle.Messages__Header__Tab}
+                        className={isTabSelected > 0 ? msgStyle.Messages__Header__Tab__selected : msgStyle.Messages__Header__Tab}
                         onClick={() => setIsTabSelected((1))}
                     >
-                        <p className={`h6 ${isTabSelected === 1 ? 'fc-prim-800' : 'fc-gray-300'}`}>{`편집: '${segmentListData.body[segmentListData.body.length - 1].name}'`}</p>
+                        <p className={`h6 ${isTabSelected > 0 ? 'fc-prim-800' : 'fc-gray-300'}`}>{`편집: '${segmentListData.body[segmentListData.body.length - 1].name}'`}</p>
                         <div className='spacing-8' />
                         <img 
                             src='/img/messages/messages-cancel.png' 

@@ -4,6 +4,8 @@ import unitStyle from '../../style/units.module.css';
 import { listBodyInitObj, segmentFilterObj } from '../../data/segmentData';
 import { getFormattedDate } from '../../apis/api/utils';
 import { Calendar } from '../Units/Calendar';
+import { getRate } from '../../apis/api/analytics/kpis';
+import { convertFilterOption } from '../../apis/api/analytics/utils';
 
 const FilterInput = (props) => {
     const { idx, updateFilterInput, setIsFinish } = props;
@@ -13,6 +15,8 @@ const FilterInput = (props) => {
     const [isValidate, setIsValidate] = useState(false);
     const [conditionArr, setConditionArr] = useState(['포함', '']);
     const [selectedFilter, setSelectedFilter] = useState();
+    const [filterOption, setFilterOption] = useState();
+    const userId = sessionStorage.getItem('user');
 
     const handleSengmentFilter = (e) => {
         const optionVal = e.target.value;
@@ -40,6 +44,12 @@ const FilterInput = (props) => {
         copy[idx] = newVal
         setConditionArr(copy);
     }
+
+    useEffect(() => {
+        getRate(userId)
+            .then(res => convertFilterOption(res))
+            .then(res => console.log(res))
+    }, [])
 
     return (
         <div className={msgStyle.Messages__FilterWrap__BottomFilter}>
@@ -188,7 +198,6 @@ const FilterInput = (props) => {
                 </div>
             </div>
             <div className='spacing-16' />
-            <Calendar type="segment" />
             {
                 addFilter &&
                 <>
@@ -233,14 +242,6 @@ const FilterWrap = (props) => {
             <div className={msgStyle.Messages__FilterWrap__Box}>
                 <div className={msgStyle.Messages__FilterWrap__Box__left}>A</div>
                 <div className={msgStyle.Messages__FilterWrap__Box__right}>
-                    <div className={msgStyle.Messages__FilterWrap__TopFilter}>
-                        <p className='h7 fc-gray-700'>다음 기준을 충족하는 사용자를</p>
-                        <select className={`${msgStyle.Messages__FilterWrap__TopFilter__Select} pointer`}>
-                            <option>포함</option>
-                            <option>불포함</option>
-                        </select>
-                        <p className='h7 fc-gray-700'>합니다.</p>
-                    </div>
                     <hr className={msgStyle.Messages__BreakLine} />
                     <div className='spacing-16' />
                     {
@@ -319,6 +320,10 @@ const SegmentSet = (props) => {
             </div>
             <div className='spacing-32' />
             <hr className={msgStyle.Messages__BreakLine} />
+            <div className='spacing-32' />
+            <p className="h6 fc-gray-600">기간 설정</p>
+            <div className='spacing-8' />
+            <Calendar type="segment" />
             <div className='spacing-32' />
             <p className="h6 fc-gray-600">필터</p>
             {
