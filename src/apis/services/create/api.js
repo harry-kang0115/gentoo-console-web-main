@@ -13,7 +13,6 @@ export const upsertXLSX = async (formData, setCheckState) => {
             }
         )
         setCheckState([true, true]);
-        console.log('res ', response);
         return {
             status: true,
             example: response.data.data.example,

@@ -1,7 +1,6 @@
 import axios from 'axios';
 
 export const getRate = async (userId, entity = '') => {
-    console.log('get rate input, ', userId, entity)
     try {
         const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/rate', {
             params: {
@@ -14,7 +13,6 @@ export const getRate = async (userId, entity = '') => {
             },
             headers: {}
         })
-        console.log('get rate res: ', response.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getRate API: ${error}`);
@@ -37,10 +35,28 @@ export const getKeyword10 = async (userId) => {
                 }
             }
         )
-        console.log('getKeyword10 res, ', response.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getKeyword10 API: ${error.message}`);
+    }
+}
+
+export const getModalProduct = async (userId, from, to, keyword, entity, email = '', chatbotId = '') => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword/product', {
+            params: {
+                randomId: userId,
+                from: '2024-04-01',
+                to: '2024-04-29',
+                keyword: keyword,
+                entity: entity,
+                email: email,
+                chatbotId: chatbotId,
+            },
+            headers: {},
+        })
+    } catch (error) {
+        console.error(`Error while calling getModalProduct API: ${error}`)
     }
 }
 
@@ -72,7 +88,6 @@ export const postBookmark = async (randomId, itemId, bookmarkBool) => {
                 headers: {}
             }
         )
-        console.log('postBookmark res, ', response)
     } catch (error) {
         console.error(`Error while calling postBookmark API: ${error}`)
     }
@@ -87,7 +102,6 @@ export const getBookmark = async (randomId) => {
             headers: {},
         })
 
-        console.log('getBookmark res', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getBookmark API: ${error}`)

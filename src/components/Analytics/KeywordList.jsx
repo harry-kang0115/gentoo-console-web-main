@@ -2,12 +2,28 @@ import { useEffect, useState } from 'react';
 import { keyword10Data, keywordCardData, keywordTrendData } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { getKeyword10 } from '../../apis/api/analytics/kpis';
+import { getKeyword10, getModalProduct } from '../../apis/api/analytics/kpis';
 
 export const KeywordList = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const userId = sessionStorage.getItem('user');
     const [keywordData, setKeywordData] = useState();
+    const [modalData, setModalData] = useState(
+        {
+            rank: '',
+            keyword: '',
+            entity: '',
+        }
+    )
+
+    const updateModalData = (newValue) => {
+        setModalData({
+            rank: newValue.rank,
+            keyword: newValue.keyword,
+            entity: newValue.entity,
+        })
+        console.log('Modal update: ', modalData, newValue)
+    }
     
     useEffect(() => {
         getKeyword10('dlst')
@@ -44,7 +60,12 @@ export const KeywordList = () => {
                                 keywordData?.map((td, idx) => {
                                     return (
                                         <>
-                                            <tr onClick={() => setIsModalOpen(true)}>
+                                            <tr 
+                                                onClick={() => {
+                                                    updateModalData(td)
+                                                    setIsModalOpen(true)
+                                                }}
+                                            >
                                                 <td className={anlStyle.Analytics__Table__Body} />
                                                 <td className={`${anlStyle.Analytics__Table__Body} pointer`}>
                                                     <p className='h7'>{td.rank}</p>
@@ -83,7 +104,7 @@ export const KeywordList = () => {
             {
                 isModalOpen ?
                 <div className={anlStyle.Analytics__Dimmed}>
-                    <KeywordModal setIsModalOpen={setIsModalOpen}/>
+                    <KeywordModal setIsModalOpen={setIsModalOpen} modalData={modalData}/>
                 </div> :
                 null
             }
@@ -92,22 +113,27 @@ export const KeywordList = () => {
 }
 
 export const KeywordModal = (props) => {
-    const {setIsModalOpen} = props;
+    const {setIsModalOpen, modalData} = props;
+    const userId = sessionStorage.getItem('user');
+    
+    useEffect(() => {
+        getModalProduct(userId, '2024-04-01', '2024-04-29', modalData.keyword, modalData.entity)
+    }, [])
 
     return (
         <div className={anlStyle.Analytics__KeywordModal__Wrap}>
             <div className={anlStyle.Analytics__KeywordModal__Header}>
                 <div className={anlStyle.Analytics__KeywordModal__Header__top}>
-                    <p className='h4 fc-gray-600'>키워드 #1</p>
+                    <p className='h4 fc-gray-600'>키워드 #{modalData.rank}</p>
                     <img 
                         src='/img/units/toast-close.png' width={48} height={48} 
                         onClick={() => setIsModalOpen(false)}
                     />
                 </div>
                 <div className={anlStyle.Analytics__KeywordModal__Header__title}>
-                    <span className='h1'>위스키</span>
+                    <span className='h1'>{modalData.keyword}</span>
                     <div className='spacing-16' />
-                    <span className='h7'>주종</span>
+                    <span className='h7'>{modalData.entity}</span>
                 </div>
             </div>
             <div className='spacing-32' />

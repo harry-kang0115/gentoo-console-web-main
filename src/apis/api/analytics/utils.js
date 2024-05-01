@@ -32,7 +32,6 @@ export const convertPieData = (rawData) => {
     convertedRes.entity = convertData(rawData.entity);
     convertedRes.keyword = convertData(rawData.keyword);
 
-    console.log('convertedRes, ', convertedRes)
     return convertedRes;
 }
 
