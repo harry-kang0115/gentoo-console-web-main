@@ -50,3 +50,16 @@ export const convertFilterOption = (data) => {
 
     return convertedRes;
 }
+
+export const convertModalGraphData = (data) => {
+    let convertedRes = new Array();
+
+    data.map((obj) => {
+        convertedRes.push({
+            name: obj.date,
+            노출량: obj.frequency,
+        })
+    })
+
+    return convertedRes;
+}

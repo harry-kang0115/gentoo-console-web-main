@@ -64,32 +64,33 @@ export const ProdBookmark = () => {
                                     {
                                         bookmarkList?.map((td, idx) => {
                                             return (
-                                                <>
-                                                    <tr>
-                                                        <td className={anlStyle.Analytics__Table__Body__underline} />
-                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <img 
-                                                                src='/img/analytics/bookmark-fill.png' 
-                                                                width={24} height={24} 
-                                                                className='pointer' 
-                                                                onClick={() => {
-                                                                    postBookmark(userId, td.PID, 0)
-                                                                        .then(() => setIsBookmarkUpdated(!isBookmarkUpdated));
-                                                                }}
-                                                            />
-                                                        </td>
-                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.name}</p>
-                                                        </td>
-                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.exposedNum}</p>
-                                                        </td>
-                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>{td.clickedNum}</p>
-                                                        </td>
-                                                        <td className={anlStyle.Analytics__Table__Body__underline} />
-                                                    </tr>
-                                                </>
+                                                <tr key={idx}>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <img 
+                                                            src='/img/analytics/bookmark-fill.png' 
+                                                            width={24} height={24} 
+                                                            className='pointer' 
+                                                            onClick={() => {
+                                                                postBookmark(userId, td.PID, 0)
+                                                                    .then(() => setIsBookmarkUpdated(!isBookmarkUpdated));
+                                                            }}
+                                                        />
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p 
+                                                            className='h7'
+                                                            onClick={() => {getBookmark(userId)}}
+                                                        >{td.name}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.exposedNum}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.clickedNum}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                </tr>
                                             )
                                         })
                                     }
@@ -237,39 +238,37 @@ export const SearchModal = (props) => {
                                         {
                                             products.map((td, idx) => {
                                                 return (
-                                                    <>
-                                                        <tr>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline} />
-                                                            <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                                <img 
-                                                                    src={td.bookmark ? '/img/analytics/bookmark-fill.png' : '/img/analytics/bookmark-add.png'} 
-                                                                    width={24} height={24} 
-                                                                    className='pointer' 
-                                                                    onClick={() => {
-                                                                        postBookmark(userId, td.PID, !td.bookmark)
-                                                                            .then(() => {
-                                                                                let copy = [...products];
-                                                                                copy[idx].bookmark = !td.bookmark;
-                                                                                setProducts(copy);
-                                                                            })
-                                                                    }}
-                                                                />
-                                                            </td>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                                <p className='h7'>{td.PID}</p>
-                                                            </td>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                                <p className='h7'>{td.name}</p>
-                                                            </td>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                                <p className='h7'>1111</p>
-                                                            </td>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                                <p className='h7'>111</p>
-                                                            </td>
-                                                            <td className={anlStyle.Analytics__Table__Body__underline} />
-                                                        </tr>
-                                                    </>
+                                                    <tr key={idx}>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                            <img 
+                                                                src={td.bookmark ? '/img/analytics/bookmark-fill.png' : '/img/analytics/bookmark-add.png'} 
+                                                                width={24} height={24} 
+                                                                className='pointer' 
+                                                                onClick={() => {
+                                                                    postBookmark(userId, td.PID, !td.bookmark)
+                                                                        .then(() => {
+                                                                            let copy = [...products];
+                                                                            copy[idx].bookmark = !td.bookmark;
+                                                                            setProducts(copy);
+                                                                        })
+                                                                }}
+                                                            />
+                                                        </td>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                            <p className='h7'>{td.PID}</p>
+                                                        </td>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                            <p className='h7'>{td.name}</p>
+                                                        </td>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                            <p className='h7'>1111</p>
+                                                        </td>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                            <p className='h7'>111</p>
+                                                        </td>
+                                                        <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                    </tr>
                                                 )
                                             })
                                         }
