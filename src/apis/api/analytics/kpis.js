@@ -105,7 +105,7 @@ export const getModalGraphData = async (userId, from, to, keyword, entity, email
 
 export const searchProduct = async (randomId, keyword) => {
     try {
-        const response = await axios.get('https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/search', {
+        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/search', {
                 params: {
                     randomId: randomId,
                     keyword: keyword,
@@ -121,7 +121,7 @@ export const searchProduct = async (randomId, keyword) => {
 
 export const postBookmark = async (randomId, itemId, bookmarkBool) => {
     try {
-        const response = await axios.post('https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/bookmark', 
+        const response = await axios.post(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/bookmark', 
             {
                 randomId: randomId,
                 itemId: itemId,
@@ -138,7 +138,7 @@ export const postBookmark = async (randomId, itemId, bookmarkBool) => {
 
 export const getBookmark = async (randomId) => {
     try {
-        const response = await axios.get('https://0x95i6wwoj.execute-api.ap-northeast-2.amazonaws.com/dev/console/bookmark', {
+        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/bookmark', {
             params: {
                 randomId: randomId,
             },
