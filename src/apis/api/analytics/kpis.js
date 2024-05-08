@@ -1,12 +1,12 @@
 import axios from 'axios';
 
-export const getRate = async (userId, entity = '') => {
+export const getRate = async (userId, from, to, entity = '') => {
     try {
         const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/rate', {
             params: {
                 randomId: userId,
-                from: '2024-04-01',
-                to: '2024-04-29',
+                from: from,
+                to: to,
                 entity: entity,
                 email: '',
                 chatbotId: '',
@@ -19,13 +19,13 @@ export const getRate = async (userId, entity = '') => {
     }
 }
 
-export const getKeyword10 = async (userId) => {
+export const getKeyword10 = async (userId, from, to) => {
     try {
         const response = await axios.post(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword',
             {
                 randomId: userId,
-                from: '2024-04-01',
-                to: '2024-04-29',
+                from: from,
+                to: to,
                 email: '',
                 chatbotId: '',  
             },
@@ -149,5 +149,21 @@ export const getBookmark = async (randomId) => {
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getBookmark API: ${error}`)
+    }
+}
+
+export const getBookmarkKeyword = async (randomId, itemId) => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/bookmark/keyword', {
+            params: {
+                randomId: randomId,
+                itemId: itemId,
+            },
+            headers: {},
+        })
+
+        console.log('getBookmarkKeyword res, ', response.data.data);
+    } catch (error) {
+        console.error(`Error while calling getBookmarkKeyword API: ${error}`)
     }
 }

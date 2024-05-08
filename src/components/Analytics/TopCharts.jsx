@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { getRate } from '../../apis/api/analytics/kpis';
 import { convertPieData } from '../../apis/api/analytics/utils';
 
-export const TopCharts = () => {
+export const TopCharts = (props) => {
+    const {from, to} = props;
     const [clickedCell, setClickedCell] = useState('unselected');
     const userId = sessionStorage.getItem('user');
     const [rateData, setRateData] = useState();
@@ -131,10 +132,10 @@ export const TopCharts = () => {
     }
 
     useEffect(() => {
-        getRate('dlst', clickedEntity)
+        getRate(userId, from, to, clickedEntity)
             .then(res => convertPieData(res))
             .then(res => setRateData(res)); 
-    }, [clickedEntity, clickedCell])
+    }, [clickedEntity, clickedCell, from])
 
     return (
         <>
@@ -145,104 +146,115 @@ export const TopCharts = () => {
             <hr className={anlStyle.Analytics__BreakLine} />
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__TopChart__PieWrap}>
-                <PieChart width={800} height={400}>
-                    {
-                        clickedCell !== 'unselected' ?
-                        <>
-                            <Pie
-                                data={rateData?.entity}
-                                cx={200}
-                                cy={200}
-                                innerRadius={72}
-                                outerRadius={143}
-                                labelLine={false}
-                                label={(props) => renderCustomizedLabel(props, rateData.entity)}
-                                fill="#8884d8"
-                                paddingAngle={1}
-                                dataKey="value"
-                                isAnimationActive={false}
-                            >
-                                <Label value='엔티티' position='center' fill='#444' />
-                                {rateData.entity.map((entry, index) => (
+                {
+                    rateData?.length > 0 ?
+                    <PieChart width={800} height={400}>
+                        {
+                            clickedCell !== 'unselected' ?
+                            <>
+                                <Pie
+                                    data={rateData?.entity}
+                                    cx={200}
+                                    cy={200}
+                                    innerRadius={72}
+                                    outerRadius={143}
+                                    labelLine={false}
+                                    label={(props) => renderCustomizedLabel(props, rateData.entity)}
+                                    fill="#8884d8"
+                                    paddingAngle={1}
+                                    dataKey="value"
+                                    isAnimationActive={false}
+                                >
+                                    <Label value='엔티티' position='center' fill='#444' />
+                                    {rateData.entity.map((entry, index) => (
+                                        <Cell 
+                                            key={`cell-${index}`} 
+                                            fill={clickedCell === index ? entityPieData.colors[index % entityPieData.colors.length] : '#e1e1e1'} 
+                                            onClick={() => handleClickCell(entry.name, index)}
+                                            onBlur={() => {
+                                                setClickedCell('unselected')
+                                                setClickedEntity('')
+                                            }}
+                                        />
+                                    ))}
+                                </Pie>
+                                <Pie
+                                    data={rateData?.keyword}
+                                    cx={600}
+                                    cy={200}
+                                    innerRadius={72}
+                                    outerRadius={143}
+                                    labelLine={false}
+                                    label={(props) => renderCustomizedLabel(props, keywordPieData.data)}
+                                    fill="#8884d8"
+                                    paddingAngle={1}
+                                    dataKey="value"
+                                    isAnimationActive={false}
+                                >
+                                    <Label value={rateData?.entity[clickedCell].name} position='center' fill='#444' />
+                                    {rateData?.keyword.map((entry, index) => (
                                     <Cell 
                                         key={`cell-${index}`} 
-                                        fill={clickedCell === index ? entityPieData.colors[index % entityPieData.colors.length] : '#e1e1e1'} 
-                                        onClick={() => handleClickCell(entry.name, index)}
-                                        onBlur={() => {
-                                            setClickedCell('unselected')
-                                            setClickedEntity('')
-                                        }}
+                                        fill={SELECTED_COLORS[index % SELECTED_COLORS.length]} 
+                                        style={{outline: 'none'}}
                                     />
-                                ))}
-                            </Pie>
-                            <Pie
-                                data={rateData?.keyword}
-                                cx={600}
-                                cy={200}
-                                innerRadius={72}
-                                outerRadius={143}
-                                labelLine={false}
-                                label={(props) => renderCustomizedLabel(props, keywordPieData.data)}
-                                fill="#8884d8"
-                                paddingAngle={1}
-                                dataKey="value"
-                                isAnimationActive={false}
-                            >
-                                <Label value={rateData?.entity[clickedCell].name} position='center' fill='#444' />
-                                {rateData?.keyword.map((entry, index) => (
-                                <Cell 
-                                    key={`cell-${index}`} 
-                                    fill={SELECTED_COLORS[index % SELECTED_COLORS.length]} 
-                                    style={{outline: 'none'}}
-                                />
-                                ))}
-                            </Pie> 
-                        </> :
-                        <>
-                            <Pie
-                                data={rateData?.entity}
-                                cx={200}
-                                cy={200}
-                                innerRadius={72}
-                                outerRadius={143}
-                                labelLine={false}
-                                label={(props) => renderCustomizedLabel(props, rateData?.entity)}
-                                fill="#8884d8"
-                                paddingAngle={1}
-                                dataKey="value"
-                                isAnimationActive={false}
-                            >
-                                <Label value='엔티티' position='center' fill='#444' />
-                                {rateData?.entity.map((entry, index) => (
-                                    <Cell 
-                                        key={`cell-${index}`} 
-                                        fill={entityPieData.colors[index % entityPieData.colors.length]} 
-                                        onClick={() => handleClickCell(entry.name, index)}
-                                        className='pointer'
-                                    />
-                                ))}
-                            </Pie>
-                            <Pie
-                                data={rateData?.keyword}
-                                cx={600}
-                                cy={200}
-                                innerRadius={72}
-                                outerRadius={143}
-                                labelLine={false}
-                                label={(props) => renderCustomizedLabel(props, rateData?.keyword)}
-                                fill="#8884d8"
-                                paddingAngle={1}
-                                dataKey="value"
-                                isAnimationActive={false}
-                            >
-                                <Label value='키워드' position='center' fill='#444' />
-                                {keywordPieData.data.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={keywordPieData.colors[index % keywordPieData.colors.length]} />
-                                ))}
-                            </Pie>
-                        </>
-                    }
-                </PieChart>
+                                    ))}
+                                </Pie> 
+                            </> :
+                            <>
+                                <Pie
+                                    data={rateData?.entity}
+                                    cx={200}
+                                    cy={200}
+                                    innerRadius={72}
+                                    outerRadius={143}
+                                    labelLine={false}
+                                    label={(props) => renderCustomizedLabel(props, rateData?.entity)}
+                                    fill="#8884d8"
+                                    paddingAngle={1}
+                                    dataKey="value"
+                                    isAnimationActive={false}
+                                >
+                                    <Label value='엔티티' position='center' fill='#444' />
+                                    {rateData?.entity.map((entry, index) => (
+                                        <Cell 
+                                            key={`cell-${index}`} 
+                                            fill={entityPieData.colors[index % entityPieData.colors.length]} 
+                                            onClick={() => handleClickCell(entry.name, index)}
+                                            className='pointer'
+                                        />
+                                    ))}
+                                </Pie>
+                                <Pie
+                                    data={rateData?.keyword}
+                                    cx={600}
+                                    cy={200}
+                                    innerRadius={72}
+                                    outerRadius={143}
+                                    labelLine={false}
+                                    label={(props) => renderCustomizedLabel(props, rateData?.keyword)}
+                                    fill="#8884d8"
+                                    paddingAngle={1}
+                                    dataKey="value"
+                                    isAnimationActive={false}
+                                >
+                                    <Label value='키워드' position='center' fill='#444' />
+                                    {keywordPieData.data.map((entry, index) => (
+                                    <Cell key={`cell-${index}`} fill={keywordPieData.colors[index % keywordPieData.colors.length]} />
+                                    ))}
+                                </Pie>
+                            </>
+                        }
+                    </PieChart> :
+                    <div className={'flex flexcol f-center'}>
+                        <div className='spacing-56' />
+                        <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                        <div className='spacing-4' />
+                        <p className='h7 fc-gray-500'>No Data</p>
+                        <p className='h7 fc-gray-500'>데이터가 없어요</p>
+                        <div className='spacing-56' />
+                    </div>
+                }
             </div>
             <div className={anlStyle.Analytics__TopChart__InfoBox}>
                 <img src='/img/analytics/analytics-info.png' width={24} height={24} />

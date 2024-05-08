@@ -5,7 +5,8 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import { getKeyword10, getKeywordRelated, getModalGraphData, getModalKeyword, getModalProduct } from '../../apis/api/analytics/kpis';
 import { convertModalGraphData } from '../../apis/api/analytics/utils';
 
-export const KeywordList = () => {
+export const KeywordList = (props) => {
+    const {from, to} = props;
     const [isModalOpen, setIsModalOpen] = useState(false);
     const userId = sessionStorage.getItem('user');
     const [keywordData, setKeywordData] = useState();
@@ -27,9 +28,9 @@ export const KeywordList = () => {
     }
     
     useEffect(() => {
-        getKeyword10('dlst')
+        getKeyword10(userId, from, to)
             .then(res => setKeywordData(res));
-    }, [])
+    }, [from, to])
 
     return (
         <>

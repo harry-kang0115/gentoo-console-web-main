@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { bookmarkList, keywordCardData, relativeKeywordList } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
-import { getBookmark, postBookmark, searchProduct } from '../../apis/api/analytics/kpis';
+import { getBookmark, getBookmarkKeyword, postBookmark, searchProduct } from '../../apis/api/analytics/kpis';
 
 export const ProdBookmark = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -79,8 +79,8 @@ export const ProdBookmark = () => {
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
-                                                            className='h7'
-                                                            onClick={() => {getBookmark(userId)}}
+                                                            className='h7 pointer'
+                                                            onClick={() => {getBookmarkKeyword(userId, td.PID)}}
                                                         >{td.name}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>

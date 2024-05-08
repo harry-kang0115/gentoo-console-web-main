@@ -5,7 +5,7 @@ export const convertPieData = (rawData) => {
     const convertData = (data) => {
         let converted = new Array();
         let subContents = new Array();
-        data.forEach(elem => {
+        data?.forEach(elem => {
             if (elem.entity === '기타' || elem.keyword === '기타') {
                 elem.content.forEach(sub => {
                     subContents.push({
@@ -40,11 +40,11 @@ export const convertFilterOption = (data) => {
     convertedRes.entity = new Array();
     convertedRes.keyword = new Array();
 
-    data.entity.map((ent) => {
+    data.entity?.map((ent) => {
         convertedRes.entity.push(ent.entity);
     })
 
-    data.keyword.map((key) => {
+    data.keyword?.map((key) => {
         convertedRes.keyword.push(key.keyword)
     })
 

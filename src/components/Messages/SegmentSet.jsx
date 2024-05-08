@@ -341,6 +341,7 @@ const SegmentSet = (props) => {
     const { navigateTab, updateBodyList, lastId, setIsEditorOpen } = props;
     const [filterSetArr, setFilterSetArr] = useState([true]);
     const [isFinish, setIsFinish] = useState(false);
+    const [dateRange, setDateRange] = useState([new Date(), new Date()]);
     const segmentFilter = JSON.parse(sessionStorage.getItem('segmentFilter'));
     const userId = sessionStorage.getItem('user');
 
@@ -349,6 +350,21 @@ const SegmentSet = (props) => {
         if (type === 'add') copy.push(true);
         if (type === 'delete') copy.pop();
         setFilterSetArr(copy);
+    }
+
+    let today = new Date();
+    
+    const formatDate = (m, d, y) => {
+        return `${m+1}월 ${d}일, ${y}`;
+    }
+    
+    let formattedToday = formatDate(today.getMonth(), today.getDate(), today.getFullYear());
+    
+    const [displayedDate, setDisplayedDate] = useState(formattedToday);
+
+    const updateDateRange = (update) => {
+        console.log('update', update);
+        setDateRange(update);
     }
 
     return (
@@ -375,7 +391,12 @@ const SegmentSet = (props) => {
             <div className='spacing-32' />
             <p className="h6 fc-gray-600">기간 설정</p>
             <div className='spacing-8' />
-            <Calendar type="segment" />
+            <Calendar 
+                type="segment" 
+                displayedDate={displayedDate}
+                setDisplayedDate={setDisplayedDate}
+                updateDateRange={updateDateRange}
+            />
             <div className='spacing-32' />
             <p className="h6 fc-gray-600">필터</p>
             {

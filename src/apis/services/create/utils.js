@@ -46,8 +46,7 @@ export const convertEmail = (email) => {
         console.log('matched email', id, domainWithoutTld);
         return `${id}_${domainWithoutTld}`;
     } else {
-        console.error('올바른 이메일 주소 형식이 아닙니다');
-        return null;
+        return email
     }
 }
 
