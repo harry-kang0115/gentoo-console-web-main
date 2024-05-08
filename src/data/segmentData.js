@@ -41,3 +41,26 @@ export const segmentFilterObj = {
   '클릭한 상품': [],
   '추천받은 상품': [],
 }
+
+
+export const initSegmentFilterData = {
+  segName: "",
+  randomId: "",
+  filters: [
+      [
+          {
+              "type": 0,
+              "include": 1,
+              "keyword": ""
+          },
+      ],
+  ],
+  from: "2023-04-01",
+  to: "2024-04-29"
+}
+
+export const initFilter = {
+  "type": 0,
+  "include": 1,
+  "keyword": ""
+}

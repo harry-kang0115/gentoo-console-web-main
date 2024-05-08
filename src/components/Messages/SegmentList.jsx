@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react';
-import { listBodyInitObj, segmentListInitData } from '../../data/segmentData';
+import { initSegmentFilterData, listBodyInitObj, segmentListInitData } from '../../data/segmentData';
 import msgStyle from '../../style/messages.module.css';
 import unitStyle from '../../style/units.module.css';
+import { getSegmentFilters } from '../../apis/api/segment/kpis';
 
 
 const SegmentList = (props) => {
     const { segmentListData, addBodyList } = props;
+    const [segmentList, setSegmentList] = useState()
+    const userId = sessionStorage.getItem('user');
 
     useEffect(() => {
         if (!sessionStorage.getItem('segmentListData')) {
             sessionStorage.setItem('segmentListData', JSON.stringify(segmentListInitData));
         }
+        sessionStorage.setItem('segmentFilter', JSON.stringify(initSegmentFilterData));
+
+        getSegmentFilters(userId)
+            .then(res => setSegmentList(res))
     }, [])
 
     return (
@@ -43,40 +50,41 @@ const SegmentList = (props) => {
                     </thead>
                     <tbody>
                             {
-                                segmentListData?.body?.map((td, idx) => {
+                                segmentList?.map((td, idx) => {
+                                    console.log('seg list', segmentList);
                                     return (
-                                        <>
-                                            <tr>
-                                                <td className={msgStyle.Messages__Table__Body} />
-                                                <td className={msgStyle.Messages__Table__Body}>
-                                                    <p className='h7'>{td.name}</p>
-                                                </td>
-                                                <td className={msgStyle.Messages__Table__Body}>
-                                                    <p className='h7'>{td.status}</p>
-                                                </td>
-                                                <td className={msgStyle.Messages__Table__Body}>
-                                                    <p className='h7'>{td.createdDate}</p>
-                                                </td>
-                                                <td className={msgStyle.Messages__Table__Body}>
-                                                    <p className='h7'>
-                                                        <img src='/img/messages/messages-edit.png' width={32} height={32} />
-                                                    </p>
-                                                </td>
-                                                <td className={msgStyle.Messages__Table__Body}>
-                                                    <p className='h7'>
+                                        <tr key={idx}>
+                                            <td className={msgStyle.Messages__Table__Body} />
+                                            <td className={msgStyle.Messages__Table__Body}>
+                                                <p className='h7'>{td.name}</p>
+                                            </td>
+                                            <td className={msgStyle.Messages__Table__Body}>
+                                                <p className='h7'>활성화</p>
+                                            </td>
+                                            <td className={msgStyle.Messages__Table__Body}>
+                                                <p className='h7'>{td.createdTime}</p>
+                                            </td>
+                                            <td className={msgStyle.Messages__Table__Body}>
+                                                <p className='h7'>
+                                                    <img src='/img/messages/messages-edit.png' width={32} height={32} />
+                                                </p>
+                                            </td>
+                                            <td className={msgStyle.Messages__Table__Body}>
+                                                <p className='h7'>
+                                                    <a href={td.csvUrl}>
                                                         <img src='/img/messages/messages-download.png' width={32} height={32} />
-                                                    </p>
-                                                </td>
-                                                <td className={msgStyle.Messages__Table__Body} />
-                                            </tr>
-                                        </>
+                                                    </a>
+                                                </p>
+                                            </td>
+                                            <td className={msgStyle.Messages__Table__Body} />
+                                        </tr>
                                     )
                                 })
                             }
                     </tbody>
                 </table>
                 {
-                    !segmentListData?.body || segmentListData.body.length === 0 &&
+                    segmentList === undefined || segmentList.length === 0 &&
                     <div className={msgStyle.Messages__NodataWrap}>
                         <div className='spacing-56' />
                         <img src='/img/messages/messages-nodata.png' width={64} height={33} />
