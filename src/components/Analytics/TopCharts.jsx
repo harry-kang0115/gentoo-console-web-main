@@ -147,7 +147,7 @@ export const TopCharts = (props) => {
             <div className='spacing-32' />
             <div className={anlStyle.Analytics__TopChart__PieWrap}>
                 {
-                    rateData?.length > 0 ?
+                    rateData?.entity.length > 0 ?
                     <PieChart width={800} height={400}>
                         {
                             clickedCell !== 'unselected' ?
