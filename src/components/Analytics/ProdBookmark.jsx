@@ -6,6 +6,7 @@ import { getBookmark, getBookmarkKeyword, postBookmark, searchProduct } from '..
 export const ProdBookmark = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [bookmarkList, setBookmarkList] = useState();
+    const [keywordList, setKeywordList] = useState([]);
     const [isBookmarkUpdated, setIsBookmarkUpdated] = useState(false);
     const userId = sessionStorage.getItem('user');
 
@@ -80,7 +81,10 @@ export const ProdBookmark = () => {
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
                                                             className='h7 pointer'
-                                                            onClick={() => {getBookmarkKeyword(userId, td.PID)}}
+                                                            onClick={() => {
+                                                                getBookmarkKeyword(userId, td.PID)
+                                                                    .then(res => setKeywordList(res))
+                                                            }}
                                                         >{td.name}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
@@ -140,15 +144,43 @@ export const ProdBookmark = () => {
                                         <th className={anlStyle.Analytics__Table__Head__gray} />
                                     </tr>
                                 </thead>
+                                <tbody>
+                                    {
+                                        keywordList?.map((td, idx) => {
+                                            return (
+                                                <tr key={idx}>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.rank}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.rawKeyword}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.exposedNum}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.clickedNum}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                </tr>
+                                            )
+                                        })
+
+                                    }
+                                </tbody>
                             </table>
-                            <div className={'flex flexcol f-center'}>
-                                <div className='spacing-56' />
-                                <img src='/img/messages/messages-nodata.png' width={64} height={33} />
-                                <div className='spacing-4' />
-                                <p className='h7 fc-gray-500'>No Data</p>
-                                <p className='h7 fc-gray-500'>세그먼트 리스트가 비었어요</p>
-                                <div className='spacing-56' />
-                            </div>
+                            {
+                                keywordList?.length === 0 &&
+                                <div className={'flex flexcol f-center'}>
+                                    <div className='spacing-56' />
+                                    <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                                    <div className='spacing-4' />
+                                    <p className='h7 fc-gray-500'>No Data</p>
+                                    <p className='h7 fc-gray-500'>세그먼트 리스트가 비었어요</p>
+                                    <div className='spacing-56' />
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>
