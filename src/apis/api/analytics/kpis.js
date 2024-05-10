@@ -21,20 +21,18 @@ export const getRate = async (userId, from, to, entity = '') => {
 
 export const getKeyword10 = async (userId, from, to) => {
     try {
-        const response = await axios.post(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword',
-            {
+        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword', {
+            params: {
                 randomId: userId,
                 from: from,
                 to: to,
                 email: '',
                 chatbotId: '',  
             },
-            {
-                headers: {
-                    "Content-Type": "application/json;charset=UTF-8"
-                }
+            headers: {
+                "Content-Type": "application/json;charset=UTF-8"
             }
-        )
+        })
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getKeyword10 API: ${error.message}`);
