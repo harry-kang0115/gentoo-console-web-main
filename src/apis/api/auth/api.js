@@ -13,7 +13,6 @@ export const signup = async () => {
                 headers: {}
             }
         )
-        console.log('signup api res, ', response.data);
         // response exam
         // "data": {
         //     "message": "User created successfully",
@@ -35,8 +34,6 @@ export const login = async (email, password) => {
                 headers: {}
             }
         )
-
-        console.log('login api res, ', response.data.data);
         return response.data.data
     } catch (error) {
         console.error(`Error while calling login api: ${error}`)

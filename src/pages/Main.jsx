@@ -114,15 +114,10 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu10') {
-            setTryLogout(true);
-        } else if (target === 'logout-success') {
-            setTryLogout(false);
-            sessionStorage.removeItem('login');
-            setIsLogin(sessionStorage.getItem('user'));
-        } else if (target === 'logout-fail') {
-            setTryLogout(false);
-        }
+        if (target === 'menu6') {
+            sessionStorage.removeItem('user');
+            navigate('/login')
+        } 
     }
 
     return (
@@ -155,7 +150,7 @@ const Main = () => {
                                                         }}
                                                         checked={!route.child && location === route.path}
                                                     />
-                                                    <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${route.id + 1}`}>
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
                                                         <img src={route.imgSrc} width={24} />
                                                         <div className='spacing-16' />
                                                         <p className='h6 fc-gray-600'>{route.name}</p>
@@ -180,7 +175,7 @@ const Main = () => {
                                                                     onClick={() => handleNavigate(subRoute.path)}
                                                                     checked={location === subRoute.path}
                                                                 />
-                                                                <label className={mainStyle.Main__List__SubLabel__Content} htmlFor={`submenu${subRoute.id}`}>
+                                                                <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
                                                                     <div className='spacing-16' />
                                                                     <p className='h7 fc-gray-600'>{subRoute.name}</p>
                                                                 </label>
@@ -208,7 +203,7 @@ const Main = () => {
                                                 }}
                                                 checked={!routes.bottom[0].child && location === routes.bottom[0].path}
                                             />
-                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${routes.bottom[0].id + 1}`}>
+                                            <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
                                                 <img src={routes.bottom[0].imgSrc} width={24} />
                                                 <div className='spacing-16' />
                                                 <p className='h6 fc-gray-600'>{routes.bottom[0].name}</p>
@@ -225,7 +220,7 @@ const Main = () => {
                                     <div className={mainStyle.Main__List}>
                                         <div className={unitStyle.Flex__HLeft}>
                                             <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
-                                            <label className={mainStyle.Main__List__MenuLabel} htmlFor={`menu${routes.bottom[1].id + 1}`}>
+                                            <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
                                                 <img src={routes.bottom[1].imgSrc} width={24} />
                                                 <div className='spacing-16' />
                                                 <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>

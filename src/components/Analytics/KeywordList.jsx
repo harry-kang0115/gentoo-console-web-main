@@ -143,6 +143,7 @@ export const KeywordModal = (props) => {
                     <p className='h4 fc-gray-600'>키워드 #{modalData.rank}</p>
                     <img 
                         src='/img/units/toast-close.png' width={48} height={48} 
+                        className='pointer'
                         onClick={() => setIsModalOpen(false)}
                     />
                 </div>
