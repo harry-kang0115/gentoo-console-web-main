@@ -2,9 +2,10 @@ import styled from 'styled-components';
 import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
+import { useEffect, useState } from 'react';
 
 export const TopNav = (props) => {
-    const { page, background } = props;
+    const { background } = props;
     const setSelectedDate = props.setSelectedDate;
 
     let date = new Date();
@@ -31,13 +32,53 @@ export const TopNav = (props) => {
         setSelectedDate(new Date(selectedValue));
     }
 
+        const location = window.location.pathname;
+        const [page, setPage] = useState('');
+        const [icon, setIcon] = useState('');
+
+        useEffect(() => {
+            console.log(location);
+            switch(true) {
+                case location.includes('agent/c'):
+                    setPage('젠투 에이전트 생성');
+                    setIcon('/img/main/main-gentoo-agent.png');
+                    break;
+                case location.includes('agent/list'):
+                    setPage('젠투 에이전트 리스트');
+                    setIcon('/img/main/main-gentoo-agent.png');
+                    break;
+                case location.includes('insight'):
+                    setPage('인사이트');
+                    setIcon('/img/main/main-insight.png');
+                    break;
+                case location.includes('analytics'):
+                    setPage('젠투 에이전트 분석');
+                    setIcon('/img/main/main-analytics.png');
+                    break;
+                case location.includes('segment'):
+                    setPage('세그먼트 리스트');
+                    setIcon('/img/main/main-messages.png');
+                    break;
+                case location.includes('usage'):
+                    setPage('요금');
+                    setIcon('/img/main/main-plans.png');
+                    break;
+                default:
+                    setPage('대시보드');
+                    setIcon('/img/main/main-dashboard.png');
+                    break;
+            }
+        }, [location])
+
     return (
         <Container>
             <FlexContainer $width="auto">
                 <MenuIcons $background={background} />
-                <p>{page}</p>
+                <img src={icon} width={24} height={24} />
+                <div className='spacing-8' />
+                <p className='h4'>{page}</p>
             </FlexContainer>
-            {
+            {/* {
                 sessionStorage.getItem('login') === 'demo' ?
                 <StyledSelect id="period" name="period" onChange={handleSelect}>
                     <option value={'2023-09-04'}>2023-09-04 ~ 2023-09-10</option>
@@ -50,7 +91,7 @@ export const TopNav = (props) => {
                     <option value={startDateArr[2]}>{startDateArr[2]} ~ {endDateArr[2]}</option>
                     <option value={startDateArr[3]}>{startDateArr[3]} ~ {endDateArr[3]}</option>
                 </StyledSelect>
-            }
+            } */}
         </Container>
     )
 }
@@ -114,12 +155,17 @@ const Anchor = styled.div`
 `
 
 const Container = styled.div`
-    width: 100%;
+    width: calc(100% - 240px);
+    height: 70px;
+    position: relative;
+    top: 0;
+    left: 240px;
     min-height: 40px;
-    background-color: ${colorSet.scnd300};
+    background-color: ${colorSet.scnd50};
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border: 1px solid #efefef;
 `
 
 const MenuIcons = styled.div`

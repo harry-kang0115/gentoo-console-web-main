@@ -57,7 +57,7 @@ export const Insight = () => {
 
     return (
         <Container>
-            <TopNav page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
+            {/* <TopNav page={"Insight"} background={"url(/img/menu/insight_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} /> */}
             <ChartBox $margin="8px 0 0 0">
                 <Container $padding="0 12px">
                     <FlexContainer $alignItems="center" $justifyContent="flex-start" $margin="4px 0 0 0" >

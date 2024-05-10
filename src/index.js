@@ -1,16 +1,25 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import reportWebVitals from './reportWebVitals';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
-import Main from './pages/Main';
-import Dashboard from './components/Main/Dashboard';
-import Product from './components/Products/Product';
-import Usage from './components/Usage/Usage';
-import { Insight, InsightDLST } from './components/Insight/Insight';
-import MainDLST from './pages/MainDLST';
-import Messages from './components/Messages/Messages';
-import Analytics from './components/Analytics/Analytics';
+// import './index.css';
+import './style/global.css';
+import reportWebVitals from './reportWebVitals.js';
+import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom';
+import Main from './pages/Main.jsx';
+import Dashboard from './components/Main/Dashboard.jsx';
+import Product from './components/Products/Product.jsx';
+import Usage from './components/Usage/Usage.jsx';
+import { Insight, InsightDLST } from './components/Insight/Insight.jsx';
+import MainDLST from './pages/MainDLST.jsx';
+import Messages from './components/Messages/MessagesOld.jsx';
+import Analytics from './components/Analytics/Analytics.jsx';
+import CompTest from './pages/CompTest.jsx';
+import Prep from './components/Prep.jsx';
+import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate.jsx';
+import { Provider } from 'react-redux';
+import store from './redux/store.js'
+import { AgentList } from './components/Agent/AgentList.jsx';
+import Segment from './components/Messages/Segment.jsx';
+import Login from './pages/Login.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -19,22 +28,46 @@ const routes = [
     element: <Main />,
     children: [
       {
-        path: '',
+        path: '/',
         element: <Dashboard />,
+      },
+      {
+        path: '/agent/create/:email',
+        element: <AgentCreate />,
+      },
+      {
+        path: '/agent/custom/:email',
+        element: <AgentCustom />,
+      },
+      {
+        path: '/agent/list/:email',
+        element: <AgentList />,
       },
       {
         path: 'insight',
         element: <Insight />,
       },
       {
+        path: 'analytics',
+        element: <Analytics />,
+      },
+      {
         path: 'products',
         element: <Product />,
+      },
+      {
+        path: '/messages/segment/:email',
+        element: <Segment />,
       },
       {
         path: 'usage',
         element: <Usage />,
       },
     ]
+  },
+  {
+    path: 'login',
+    element: <Login />,
   },
   {
     path: 'dlst',
@@ -61,6 +94,10 @@ const routes = [
         element: <Usage />,
       },
     ]
+  },
+  {
+    path: 'test',
+    element: <CompTest />
   }
 ]
 
@@ -69,7 +106,9 @@ const router = createBrowserRouter(routes, {basename: basename});
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   // <React.StrictMode>
+  <Provider store={store}>
     <RouterProvider router={router} />
+  </Provider>
   // </React.StrictMode>
 );
 

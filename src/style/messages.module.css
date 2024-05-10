@@ -1,0 +1,210 @@
+.Messages__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  position: relative;
+}
+.Messages__Header {
+  width: 100%;
+  display: flex;
+}
+.Messages__Header__Tab, .Messages__Header__Tab__selected {
+  width: -moz-fit-content;
+  width: fit-content;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Messages__Header__Tab__selected {
+  border-bottom: 2px solid #154cca;
+}
+.Messages__Header__Blank {
+  flex: 1;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+}
+.Messages__Contents {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 32px;
+}
+.Messages__Top {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.Messages__NodataWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.Messages__Table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.Messages__Table__Wrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+.Messages__Table__Head {
+  word-break: keep-all;
+  padding: 16px 8px;
+  text-align: left;
+  background: #f6f6f6;
+  border-bottom: 2px solid #e1e1e1;
+}
+.Messages__Table__Body {
+  word-break: break-all;
+  padding: 16px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e1e1e1;
+}
+.Messages__Table__Detail {
+  padding: 16px 8px;
+  text-align: left;
+  background: #f6f6f6;
+}
+.Messages__SegmentSet__NameInput {
+  width: 400px;
+  padding: 12px 16px;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+}
+.Messages__BreakLine {
+  width: 100%;
+  height: 1px;
+  background: #e1e1e1;
+  border: 0;
+  margin: 0;
+}
+.Messages__FilterWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.Messages__FilterWrap__Box {
+  width: 100%;
+  display: flex;
+}
+.Messages__FilterWrap__Box__left {
+  width: 32px;
+  background: #e1e1e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Messages__FilterWrap__Box__right {
+  flex: 1;
+  background: #f6f6f6;
+}
+.Messages__FilterWrap__TopFilter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 16px 32px;
+}
+.Messages__FilterWrap__TopFilter__Select, .Messages__FilterWrap__Select {
+  -o-appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: -moz-fit-content;
+  width: fit-content;
+  min-width: 105px;
+  background: url("/public/img/messages/messages-expand.png") calc(100% - 5px) center no-repeat;
+  background-color: #ffffff;
+  background-size: 18px;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0 16px;
+}
+.Messages__FilterWrap__TopFilter__Select option, .Messages__FilterWrap__Select option {
+  background: #ffffff;
+}
+.Messages__FilterWrap__BottomFilter {
+  width: 100%;
+  padding: 16px 32px;
+}
+.Messages__FilterWrap__Input {
+  width: 100%;
+  min-height: 73px;
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+}
+.Messages__FilterWrap__Input__flex {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+}
+.Messages__FilterWrap__SelectWrap {
+  width: 180px;
+  padding: 0 16px 0 12px;
+  border-right: 1px solid #e1e1e1;
+}
+.Messages__FilterWrap__Select {
+  width: 100%;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.Messages__FilterWrap__Select:focus-visible {
+  outline: none;
+}
+.Messages__FilterWrap__Tag {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  padding: 12px 16px;
+  border: 1px dashed #e1e1e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Messages__FilterWrap__Operator, .Messages__FilterWrap__Operator__clicked {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  padding: 12px 16px;
+  background: #e0e6f3;
+  border-radius: 10px;
+  word-break: keep-all;
+}
+.Messages__FilterWrap__Operator__clicked {
+  background: #e1e1e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Messages__Modal__Wrap {
+  width: 272px;
+  height: -moz-fit-content;
+  height: fit-content;
+  position: absolute;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.15);
+}/*# sourceMappingURL=messages.module.css.map */

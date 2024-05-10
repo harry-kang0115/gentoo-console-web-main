@@ -1,5 +1,5 @@
-import { colorSet, colors } from "../../style/colorVar";
-import { getFormattedDate } from "../api/utils";
+import { colorSet, colors } from "../../style/colorVar.js";
+import { getFormattedDate } from "../api/utils.js";
 
 export const getKeywordsList = (rawKeywordData) => {
     // console.log('rawKeywordData: ', rawKeywordData);

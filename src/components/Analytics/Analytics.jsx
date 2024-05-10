@@ -1,128 +1,79 @@
-import styled from 'styled-components';
-import Prep from '../Prep';
-import { ChartBox, Container, FlexContainer, Spacer, TextDeco } from '../../style/Units';
+import anlStyle from '../../style/analytics.module.css';
+import { KeywordList, KeywordModal } from './KeywordList';
+import { TopCharts } from './TopCharts';
+import '../../../node_modules/pikaday/css/pikaday.css';
+import { Calendar } from '../Units/Calendar';
+import { ProdBookmark } from './ProdBookmark';
 import { useEffect, useState } from 'react';
-import { getAnalytics } from '../../apis/api/kpis';
-import { TopNavDLST } from '../Main/TopNav';
-import { FreqLineChart } from '../Main/Charts';
-import { getFreqList } from '../../apis/services/kpis';
-import { colorSet } from '../../style/colorVar';
+
 
 const Analytics = () => {
-    let [selectedDate, setSelectedDate] = useState('2023-10-02');
-    let [analyticsList, setAnalyticsList] = useState();
-    let [freqList, setFreqList] = useState();
-
-    useEffect(() => {
-        const analyticsCall = () => {
-            getAnalytics(selectedDate)
-                .then((res) => setAnalyticsList(res));
-        };
-        analyticsCall();
-        setFreqList();
-    }, [selectedDate]);
-
-    const handleFreq = (e) => {
-        let data = e.currentTarget.dataset?.freq;
-        let name = e.currentTarget.dataset?.name;
-        data = JSON.parse(data);
-        const res = getFreqList(data);
-        setFreqList({name: name, freq: res});
+    let today = new Date();
+    
+    const formatDate = (m, d, y) => {
+        return `${m+1}월 ${d}일, ${y}`;
     }
     
+    let formattedToday = formatDate(today.getMonth(), today.getDate(), today.getFullYear());
+    
+    const [displayedDate, setDisplayedDate] = useState(formattedToday);
+    const [dateRange, setDateRange] = useState([new Date(), new Date()]);
+    const [startDate, endDate] = dateRange;
+    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth()+1}-${startDate.getDate()}`: null);
+    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${endDate.getMonth()+1}-${endDate.getDate()}` : null);
+
+    const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
+
+    const updateDateRange = (update) => {
+        setDateRange(update);
+    }
+
+    useEffect(() => {
+        const newDate = `${formatDate(startDate.getMonth(), startDate.getDate(), startDate.getFullYear())} ${endDate ? (' ~ ' + formatDate(endDate.getMonth(), endDate.getDate(), endDate.getFullYear())): ''}`;
+        setDisplayedRange(newDate);
+        setDisplayedDate(newDate);
+        setFrom(`${startDate.getFullYear()}-${startDate.getMonth()+1}-${startDate.getDate()}`);
+        setTo(endDate && `${endDate.getFullYear()}-${endDate.getMonth()+1}-${endDate.getDate()}`);
+    } ,[displayedDate, dateRange, startDate, endDate])
+
     return (
-        <FlexContainer $flexDir={"column"} $flexWrap={"nowrap"} $height={"calc(100vh - 22px)"} $justifyContent={"flex-start"}>
-            <TopNavDLST page={"Analytics"} background={"url(/img/menu/analytics_FILL0_wght300_GRAD0_opsz24_scnd900.svg)"} setSelectedDate={setSelectedDate} />
-            <Spacer size={8} />
-            <ChartBox>
-                <FlexContainer $alignItems="flex-start" $justifyContent="space-around">
-                    <FlexContainer 
-                        $flexDir="column" 
-                        $width="48%" 
-                        $padding="16px 32px"
-                        $justifyContent="flex-start" 
-                        $alignItems="flex-start"
-                    >
-                        <TextDeco $fontWeight="700">이번주 상위 키워드</TextDeco>
-                        <Spacer size={16} />
-                        {
-                            analyticsList?.keywords.map((data, idx) => {
-                                return (
-                                    <Container $width="100%" key={idx}>
-                                        <FlexContainer 
-                                            key={idx} 
-                                            data-freq={JSON.stringify(data.frequency)}
-                                            data-name={data.keyword}
-                                            onClick={(e) => {handleFreq(e)}}
-                                            $justifyContent={"space-between"}
-                                            style={{cursor: "pointer"}}
-                                        >
-                                            <TextDeco 
-                                                style={{
-                                                    color: (freqList?.name === data.keyword && colorSet.prim700),
-                                                    fontWeight: (freqList?.name === data.keyword && '800'),
-                                                }}
-                                            >
-                                                {data.keyword}
-                                            </TextDeco>
-                                            <TextDeco>{data.count} / {data.total}</TextDeco>
-                                        </FlexContainer>
-                                        <hr color='#ddd' width="100%" style={{borderWidth: "1px 0 0 0", marginTop: "2px"}}/>
-                                    </Container>
-                                )
-                            })
-                        }
-                    </FlexContainer>
-                    <FlexContainer 
-                        $flexDir="column" 
-                        $width="48%" 
-                        $padding="16px 32px"
-                        $justifyContent="flex-start" 
-                        $alignItems="flex-start"
-                    >
-                        <TextDeco $fontWeight="700">이번주 상위 엔티티</TextDeco>
-                        <Spacer size={16} />
-                        {
-                            analyticsList?.subjects.map((data, idx) => {
-                                return (
-                                    <Container $width="100%" key={idx}>
-                                        <FlexContainer 
-                                            key={idx} 
-                                            data-freq={JSON.stringify(data.frequency)}
-                                            data-name={data.subject}
-                                            onClick={(e) => {handleFreq(e)}}
-                                            $justifyContent={"space-between"}
-                                            style={{cursor: "pointer"}}
-                                        >
-                                            <TextDeco
-                                                style={{
-                                                    color: (freqList?.name === data.subject && colorSet.prim700),
-                                                    fontWeight: (freqList?.name === data.subject && '800'),
-                                                }}
-                                            >
-                                                {data.subject}
-                                            </TextDeco>
-                                            <TextDeco>{data.count} / {data.total}</TextDeco>
-                                        </FlexContainer>
-                                        <hr color='#ddd' width="100%" style={{borderWidth: "1px 0 0 0", marginTop: "2px"}}/>
-                                    </Container>
-                                )
-                            })
-                        }
-                    </FlexContainer>
-                </FlexContainer>
-            </ChartBox>
-            <Spacer size={16} />
-            <ChartBox>
-                <TextDeco $padding="16px 0 0 42px">
-                    <span style={{color: colorSet.prim700, fontWeight: '800'}}>{(freqList?.name || '선택 없음')}</span>의 언급 빈도수
-                </TextDeco>
-                <Container $width="96.5%" $height="300px">
-                    <FreqLineChart freqObj={freqList?.freq}/>
-                </Container>
-                <Spacer size={4} />
-            </ChartBox>
-        </FlexContainer>
+        <div className={anlStyle.Analytics__Container}>
+            <div className={anlStyle.Analytics__Header}>
+                <div className={anlStyle.Analytics__Header__Tab__selected}>
+                    <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
+                </div>
+                <div className={anlStyle.Analytics__Header__Blank} />
+                <Calendar 
+                    type="analytics"
+                    displayedDate={displayedDate}
+                    setDisplayedDate={setDisplayedDate}
+                    displayedRange={displayedRange}
+                    setDisplayedRange={setDisplayedRange}
+                    startDate={startDate}
+                    endDate={endDate}
+                    dateRange={dateRange}
+                    updateDateRange={updateDateRange}
+                />
+            </div>
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__Contents}>
+                <TopCharts
+                    from={from}
+                    to={to}
+                />
+            </div>
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__Contents}>
+                <ProdBookmark />
+            </div>
+            <div className='spacing-32' />
+            <div className={anlStyle.Analytics__Contents}>
+                <KeywordList 
+                    from={from}
+                    to={to}
+                />
+            </div>
+        </div>
     )
 }
 
