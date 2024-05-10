@@ -113,16 +113,12 @@ const Main = () => {
     const handleLogout = (e) => {
         e.preventDefault();
         const target = e.currentTarget.id;
+        console.log('ttt', target);
 
-        if (target === 'menu10') {
-            setTryLogout(true);
-        } else if (target === 'logout-success') {
-            setTryLogout(false);
-            sessionStorage.removeItem('login');
-            setIsLogin(sessionStorage.getItem('user'));
-        } else if (target === 'logout-fail') {
-            setTryLogout(false);
-        }
+        if (target === 'menu6') {
+            sessionStorage.removeItem('user');
+            navigate('/login')
+        } 
     }
 
     return (
