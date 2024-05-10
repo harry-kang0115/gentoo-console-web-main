@@ -96,7 +96,6 @@ export const getModalGraphData = async (userId, from, to, keyword, entity, email
             headers: {},
         })
 
-        console.log('getModalGraphData res', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getModalGraphData API: ${error}`)
@@ -145,7 +144,6 @@ export const getBookmark = async (randomId) => {
             headers: {},
         })
 
-        console.log('getBookmark res, ', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getBookmark API: ${error}`)
@@ -162,7 +160,6 @@ export const getBookmarkKeyword = async (randomId, itemId) => {
             headers: {},
         })
 
-        console.log('getBookmarkKeyword res, ', response.data.data);
         return response.data.data;
     } catch (error) {
         console.error(`Error while calling getBookmarkKeyword API: ${error}`)

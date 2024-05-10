@@ -24,7 +24,6 @@ export const KeywordList = (props) => {
             keyword: newValue.keyword,
             entity: newValue.entity,
         })
-        console.log('Modal update: ', modalData, newValue)
     }
     
     useEffect(() => {

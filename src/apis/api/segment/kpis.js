@@ -28,7 +28,6 @@ export const getSegmentFilters = async (userId) => {
             },
             headers: {}
         })
-        console.log('getSegmentFilters res', response.data.segment);
         return response.data.segment;
     } catch (error) {
         console.error(`Error while calling getSegmentFilters API: ${error}`);

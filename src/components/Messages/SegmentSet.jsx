@@ -34,7 +34,6 @@ const FilterInput = (props) => {
     }
 
     const validateFill = (e) => {
-        console.log('val', e.target.value);
         if (!openCondition) return;
         if (e.target.value.length === 0) return;
         setIsValidate(true);
@@ -49,7 +48,6 @@ const FilterInput = (props) => {
     useEffect(() => {
         getRate(userId)
             .then(res => convertFilterOption(res))
-            .then(res => console.log(res))
     }, [])
 
     return (
@@ -63,7 +61,6 @@ const FilterInput = (props) => {
                                 handleSengmentFilter(e);
                                 segmentFilter.filters[idx][inputIdx].type = +e.currentTarget[e.currentTarget.selectedIndex].dataset.typeidx;
                                 sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                console.log('type test', segmentFilter);
                             }}
                         >
                             <option selected value=''>새 필터 추가하기</option>
@@ -90,7 +87,6 @@ const FilterInput = (props) => {
                                                 updateConditionArr(0, e.target.value);
                                                 segmentFilter.filters[idx][inputIdx].include = (e.target.value === '포함' ? 1 : 0);
                                                 sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                                console.log('include test', segmentFilter);
                                             }}
                                         >
                                             <option value='포함'>포함</option>
@@ -108,7 +104,6 @@ const FilterInput = (props) => {
                                                 validateFill(e);
                                                 segmentFilter.filters[idx][inputIdx].keyword = e.target.value;
                                                 sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                                console.log('keyword test', segmentFilter);
                                             }}
                                         /> :
                                         <div className={msgStyle.Messages__FilterWrap__Input}>
@@ -119,7 +114,6 @@ const FilterInput = (props) => {
                                                     validateFill(e);
                                                     segmentFilter.filters[idx][inputIdx].keyword = e.target.value;
                                                     sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                                    console.log('keyword test', segmentFilter);
                                                 }}
                                             >
                                                 <option value='' selected disabled>선택</option>
@@ -145,7 +139,6 @@ const FilterInput = (props) => {
                                                 segmentFilter.filters[idx][inputIdx].include = 1;
                                                 segmentFilter.filters[idx][inputIdx].keyword = '';
                                                 sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                                console.log('cancel test', segmentFilter);
                                             }}
                                         >
                                             <p className='h6 fc-prim-800 pointer'>취소하기</p>
@@ -181,7 +174,6 @@ const FilterInput = (props) => {
                                             segmentFilter.filters[idx][inputIdx].include = 1;
                                             segmentFilter.filters[idx][inputIdx].keyword = '';
                                             sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                            console.log('cancel test', segmentFilter);
                                         }}
                                     />
                                 </div> :
@@ -210,7 +202,6 @@ const FilterInput = (props) => {
                                 setAddFilter(true);
                                 segmentFilter.filters[idx].push(initFilter);
                                 sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                console.log('or add, ', segmentFilter);
                             }}
                         >
                             <p className='h7 fc-prim-800'>또는</p>
@@ -226,7 +217,6 @@ const FilterInput = (props) => {
                             segmentFilter.filters[idx][inputIdx].include = 1;
                             segmentFilter.filters[idx][inputIdx].keyword = '';
                             sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                            console.log('cancel test', segmentFilter);
                         }}
                     />
                 </div>
@@ -249,7 +239,6 @@ const FilterInput = (props) => {
                                     setAddFilter(false);
                                     segmentFilter.filters[idx].splice(inputIdx, 1);
                                     sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                                    console.log('or delete, ', segmentFilter);
                                 }}
                             />
                         </div>
@@ -314,7 +303,6 @@ const FilterWrap = (props) => {
                             setAddFilter(false);
                             segmentFilter.filters.splice(idx, 1);
                             sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                            console.log('delete and', segmentFilter);
                         }}
                     />
                 </div> :
@@ -326,7 +314,6 @@ const FilterWrap = (props) => {
                         setAddFilter(true);
                         segmentFilter.filters.push([initFilter]);
                         sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));
-                        console.log('add and', segmentFilter);
                     }}
                 >
                     <p className='h7 fc-prim-800'>그리고</p>
@@ -363,7 +350,6 @@ const SegmentSet = (props) => {
     const [displayedDate, setDisplayedDate] = useState(formattedToday);
 
     const updateDateRange = (update) => {
-        console.log('update', update);
         setDateRange(update);
     }
 
@@ -379,7 +365,6 @@ const SegmentSet = (props) => {
                     className={msgStyle.Messages__SegmentSet__NameInput}
                     placeholder='세그먼트 이름'
                     onChange={(e) => {
-                        console.log(lastId, e.target.value);
                         updateBodyList(lastId, 'name', e.target.value);
                         segmentFilter.segName = e.target.value;
                         sessionStorage.setItem('segmentFilter', JSON.stringify(segmentFilter));

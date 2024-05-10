@@ -51,7 +51,6 @@ const SegmentList = (props) => {
                     <tbody>
                             {
                                 segmentList?.map((td, idx) => {
-                                    console.log('seg list', segmentList);
                                     return (
                                         <tr key={idx}>
                                             <td className={msgStyle.Messages__Table__Body} />

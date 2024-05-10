@@ -11,7 +11,6 @@ export const ProdBookmark = () => {
     const userId = sessionStorage.getItem('user');
 
     useEffect(() => {
-        console.log('executed');
         getBookmark(userId)
             .then(res => setBookmarkList(res))
     }, [isModalOpen, isBookmarkUpdated])

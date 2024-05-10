@@ -19,10 +19,8 @@ export const Calendar = (props) => {
 
     const handleClickDate = (e) => {
         e.stopPropagation();
-        console.log(e.currentTarget.dataset.value);
         setDisplayedDate(e.currentTarget.dataset.value);
         setIsSelectionOpen(false);
-        console.log('dateeee, ', new Date(e.currentTarget.dataset.start).getFullYear());
         if (e.currentTarget.dataset.start) updateDateRange([new Date(e.currentTarget.dataset.start), new Date(e.currentTarget.dataset.start)]);
         if (e.currentTarget.dataset.end) updateDateRange([new Date(e.currentTarget.dataset.start), new Date(e.currentTarget.dataset.end)]);
     }
@@ -239,7 +237,6 @@ const CalendarRange = (props) => {
     // const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
 
     // const updateDateRange = (update) => {
-    //     console.log('update', update);
     //     setDateRange(update);
     // }
 
@@ -264,7 +261,6 @@ const CalendarRange = (props) => {
                 startDate={startDate}
                 endDate={endDate}
                 onChange={(update) => {
-                    console.log('rrr');
                     updateDateRange(update)
                 }}
                 showIcon

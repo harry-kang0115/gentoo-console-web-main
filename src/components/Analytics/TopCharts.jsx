@@ -125,9 +125,7 @@ export const TopCharts = (props) => {
     };
 
     const handleClickCell = (name, index) => {
-        console.log('index, ', index);
         setClickedCell(index);
-        console.log('e', name);
         setClickedEntity(name);
     }
 

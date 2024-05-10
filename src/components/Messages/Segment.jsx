@@ -20,7 +20,6 @@ const Segment = () => {
         e.stopPropagation();
         let copy = {...segmentListData};
         copy.body.splice(idx, 1);
-        console.log('copy', copy);
         copy = JSON.stringify(copy);
         sessionStorage.setItem('segmentListData', copy);
         setIsEditorOpen(false);
@@ -29,7 +28,6 @@ const Segment = () => {
 
     const updateBodyList = (bodyId, key, newVal) => {
         let newList = {...segmentListData};
-        console.log('newList', newList);
         newList.body.map((list, idx) => {
             if (list.id === bodyId) {
                 list[key] = newVal;
@@ -47,7 +45,6 @@ const Segment = () => {
         } else {
             newList.body.push({...listBodyInitObj, id: lastId});
         }
-        console.log('addbody', newList);
         setSegmentListData(newList);
         sessionStorage.setItem('segmentListData', JSON.stringify(segmentListData));
         setIsTabSelected(1);
@@ -58,7 +55,6 @@ const Segment = () => {
     // get segmentListData from sessionStorage
     useEffect(() => {
         let newList = JSON.parse(sessionStorage.getItem('segmentListData'));
-        console.log('newList', newList);
         setSegmentListData(newList);
     }, [])
 

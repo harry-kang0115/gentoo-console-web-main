@@ -25,13 +25,11 @@ const Analytics = () => {
     const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
 
     const updateDateRange = (update) => {
-        console.log('update', update);
         setDateRange(update);
     }
 
     useEffect(() => {
         const newDate = `${formatDate(startDate.getMonth(), startDate.getDate(), startDate.getFullYear())} ${endDate ? (' ~ ' + formatDate(endDate.getMonth(), endDate.getDate(), endDate.getFullYear())): ''}`;
-        console.log('effect', newDate);
         setDisplayedRange(newDate);
         setDisplayedDate(newDate);
         setFrom(`${startDate.getFullYear()}-${startDate.getMonth()+1}-${startDate.getDate()}`);
