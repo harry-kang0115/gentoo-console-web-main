@@ -98,7 +98,12 @@ export const KeywordList = (props) => {
             {
                 isModalOpen ?
                 <div className={anlStyle.Analytics__Dimmed}>
-                    <KeywordModal setIsModalOpen={setIsModalOpen} modalData={modalData}/>
+                    <KeywordModal 
+                        setIsModalOpen={setIsModalOpen} 
+                        modalData={modalData}
+                        from={from}
+                        to={to}
+                    />
                 </div> :
                 null
             }
@@ -107,28 +112,27 @@ export const KeywordList = (props) => {
 }
 
 export const KeywordModal = (props) => {
-    const {setIsModalOpen, modalData} = props;
+    const {setIsModalOpen, modalData, from, to} = props;
     const userId = sessionStorage.getItem('user');
     const [productCardData, setProductCardData] = useState(initProductCardData);
     const [keywordCardData, setKeywordCardData] = useState(initKeywordCardData);
     const [graphData, setGraphData] = useState(initKeywordTrendData);
-
     
     useEffect(() => {
-        getModalProduct(userId, '2024-04-01', '2024-04-29', modalData.keyword, modalData.entity)
+        getModalProduct(userId, from, to, modalData.keyword, modalData.entity)
             .then(res => {
                 let copy = [...productCardData];
                 copy[0].body = res.total;
                 copy[1].body = res.clicked;
                 setProductCardData(copy);
             })
-        getModalKeyword(userId, '2024-04-01', '2024-04-29', modalData.keyword, modalData.entity)
+        getModalKeyword(userId, from, to, modalData.keyword, modalData.entity)
             .then(res => {
                 let copy = [...keywordCardData];
                 copy[0].body = res;
                 setKeywordCardData(copy);
             })
-        getModalGraphData(userId, '2024-04-01', '2024-04-29', modalData.keyword, modalData.entity)
+        getModalGraphData(userId, from, to, modalData.keyword, modalData.entity)
             .then(res => convertModalGraphData(res))
             .then(res => setGraphData(res))
     }, [])

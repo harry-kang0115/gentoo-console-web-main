@@ -46,8 +46,8 @@ export const getModalProduct = async (userId, from, to, keyword, entity, email =
         const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword/product', {
             params: {
                 randomId: userId,
-                from: '2024-04-01',
-                to: '2024-04-29',
+                from: from,
+                to: to,
                 keyword: keyword,
                 entity: entity,
                 email: email,
@@ -66,8 +66,8 @@ export const getModalKeyword = async (userId, from, to, keyword, entity, email =
         const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword/related', {
             params: {
                 randomId: userId,
-                from: '2024-04-01',
-                to: '2024-04-29',
+                from: from,
+                to: to,
                 keyword: keyword,
                 entity: entity,
                 email: email,
@@ -86,8 +86,8 @@ export const getModalGraphData = async (userId, from, to, keyword, entity, email
         const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword/count', {
             params: {
                 randomId: userId,
-                from: '2024-04-01',
-                to: '2024-04-29',
+                from: from,
+                to: to,
                 keyword: keyword,
                 entity: entity,
                 email: email,
