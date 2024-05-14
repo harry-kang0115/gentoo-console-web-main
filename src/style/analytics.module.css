@@ -290,6 +290,9 @@
   width: 100%;
   border: none;
 }
+.ProdBookmark__SearchModal__Input:focus-visible {
+  outline: none;
+}
 .ProdBookmark__SearchModal__ListWrap {
   flex-direction: column;
   align-items: flex-start;

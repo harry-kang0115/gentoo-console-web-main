@@ -208,6 +208,13 @@ export const SearchModal = (props) => {
         setDisplayedName(input);
     }
 
+    const handleKeyPress = async (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            getSearchedProduct();
+        }
+    };
+
     return (
         <div className={anlStyle.ProdBookmark__SearchModal__Wrap}>
             <div className={anlStyle.ProdBookmark__SearchModal__Top}>
@@ -227,10 +234,12 @@ export const SearchModal = (props) => {
                         className={anlStyle.ProdBookmark__SearchModal__Input} 
                         placeholder='상품 ID나 상품명으로 검색해 보세요'
                         onChange={(e) => {setInput(e.target.value)}}
+                        onKeyUp={handleKeyPress}
                     />
                     <img 
                         src='/img/analytics/bookmark-search.png' 
                         width={24} height={24} 
+                        className='pointer'
                         onClick={() => getSearchedProduct()}
                     />
                 </div>
@@ -293,10 +302,10 @@ export const SearchModal = (props) => {
                                                             <p className='h7'>{td.name}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>1111</p>
+                                                            <p className='h7'>{td.exposedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>111</p>
+                                                            <p className='h7'>{td.clickedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline} />
                                                     </tr>

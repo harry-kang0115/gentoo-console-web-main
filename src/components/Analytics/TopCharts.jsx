@@ -88,7 +88,7 @@ export const TopCharts = (props) => {
     };
 
     const RADIAN = Math.PI / 180;
-    const renderCustomizedLabel = (props, data) => {  
+    const renderCustomizedLabel = (props, data, type) => {  
         const {cx, cy, midAngle, innerRadius, outerRadius, percent, index} = props;
         const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
         const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -100,7 +100,9 @@ export const TopCharts = (props) => {
                     textAnchor={'middle'} 
                     dominantBaseline="central"
                     className='h14'
-                    onClick={() => handleClickCell(data[index].name, index)}
+                    onClick={() => {
+                        if (type === 'entity') handleClickCell(data[index].name, index)
+                    }}
                     onBlur={() => {
                         setClickedCell('unselected')
                         setClickedEntity('')
@@ -108,13 +110,13 @@ export const TopCharts = (props) => {
                 >
                     <tspan 
                         x={x} 
-                        className='pointer'
+                        className={type === 'entity' && 'pointer'}
                     >
                         {data[index].name}
                     </tspan>
                     <tspan 
                         x={x} dy="1em" 
-                        className='pointer'
+                        className={type === 'entity' && 'pointer'}
                     >
                         {(percent * 100).toFixed(0)}%
                     </tspan>
@@ -157,7 +159,7 @@ export const TopCharts = (props) => {
                                     innerRadius={72}
                                     outerRadius={143}
                                     labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData.entity)}
+                                    label={(props) => renderCustomizedLabel(props, rateData.entity, 'entity')}
                                     fill="#8884d8"
                                     paddingAngle={1}
                                     dataKey="value"
@@ -183,7 +185,7 @@ export const TopCharts = (props) => {
                                     innerRadius={72}
                                     outerRadius={143}
                                     labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, keywordPieData.data)}
+                                    label={(props) => renderCustomizedLabel(props, keywordPieData.data, 'keyword')}
                                     fill="#8884d8"
                                     paddingAngle={1}
                                     dataKey="value"
@@ -207,7 +209,7 @@ export const TopCharts = (props) => {
                                     innerRadius={72}
                                     outerRadius={143}
                                     labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData?.entity)}
+                                    label={(props) => renderCustomizedLabel(props, rateData?.entity, 'entity')}
                                     fill="#8884d8"
                                     paddingAngle={1}
                                     dataKey="value"
@@ -230,7 +232,7 @@ export const TopCharts = (props) => {
                                     innerRadius={72}
                                     outerRadius={143}
                                     labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData?.keyword)}
+                                    label={(props) => renderCustomizedLabel(props, rateData?.keyword, 'keyword')}
                                     fill="#8884d8"
                                     paddingAngle={1}
                                     dataKey="value"
