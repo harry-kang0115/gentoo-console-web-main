@@ -302,10 +302,10 @@ export const SearchModal = (props) => {
                                                             <p className='h7'>{td.name}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>1111</p>
+                                                            <p className='h7'>{td.exposedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                            <p className='h7'>111</p>
+                                                            <p className='h7'>{td.clickedNum}</p>
                                                         </td>
                                                         <td className={anlStyle.Analytics__Table__Body__underline} />
                                                     </tr>

@@ -93,6 +93,17 @@ export const KeywordList = (props) => {
                             }
                     </tbody>
                 </table>
+                {
+                    keywordData?.length === 0 &&
+                    <div className={'flex flexcol f-center'}>
+                        <div className='spacing-56' />
+                        <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                        <div className='spacing-4' />
+                        <p className='h7 fc-gray-500'>No Data</p>
+                        <p className='h7 fc-gray-500'>데이터가 없습니다</p>
+                        <div className='spacing-56' />
+                    </div>
+                }
             </div>
             {
                 isModalOpen ?
