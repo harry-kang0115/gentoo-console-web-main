@@ -34,7 +34,7 @@ export const login = async (email, password) => {
                 headers: {}
             }
         )
-        return response.data.data
+        return response.data
     } catch (error) {
         console.error(`Error while calling login api: ${error}`)
     }
