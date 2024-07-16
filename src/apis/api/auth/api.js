@@ -3,7 +3,7 @@ import axios from "axios";
 export const signup = async () => {
     try {
         const response = await axios.post(
-            'https://9hlewjyif9.execute-api.ap-northeast-2.amazonaws.com/dev/signup',
+            process.env.REACT_APP_SIGNUP,
             {
                 email: 's_test@email.com',
                 password: '1234',
@@ -26,7 +26,7 @@ export const signup = async () => {
 export const login = async (email, password) => {
     try {
         const response = await axios.post(
-            'https://9hlewjyif9.execute-api.ap-northeast-2.amazonaws.com/dev/login',
+            process.env.REACT_APP_LOGIN,
             {
                 email: email,
                 password: password
