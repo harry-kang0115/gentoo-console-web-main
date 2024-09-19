@@ -24,7 +24,7 @@ const Dashboard = () => {
                 .then(getWAUList)
                 .then((res) => setWAUList(res))
         }
-        WAUcall();
+        // WAUcall();
         
         const cardDataCall = () => {
             getCardData(date, userId)
@@ -40,8 +40,13 @@ const Dashboard = () => {
 
     return (
         <Container>
+            <iframe
+                width="100%"
+                height="100%"
+                src="https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo">
+            </iframe>
             {/* <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/> */}
-            <ChartBox $margin="8px 0 0 0">
+            {/* <ChartBox $margin="8px 0 0 0">
                 <GridContainer
                     $gridCol="1fr 2fr"
                 >
@@ -100,7 +105,7 @@ const Dashboard = () => {
                         )
                     })
                 }
-            </FlexContainer>
+            </FlexContainer> */}
         </Container>
     )
 };
