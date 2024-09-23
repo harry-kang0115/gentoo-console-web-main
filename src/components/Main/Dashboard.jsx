@@ -24,7 +24,7 @@ const Dashboard = () => {
                 .then(getWAUList)
                 .then((res) => setWAUList(res))
         }
-        WAUcall();
+        // WAUcall();
         
         const cardDataCall = () => {
             getCardData(date, userId)
@@ -39,9 +39,13 @@ const Dashboard = () => {
 
 
     return (
-        <Container>
+        <div style={{width: '100%', height: '100%'}}>
+            <iframe
+                src={process.env.REACT_APP_QUICKSIGHT}
+                style={{width: '100%', height: '100%', border: 'none'}}
+            />
             {/* <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/> */}
-            <ChartBox $margin="8px 0 0 0">
+            {/* <ChartBox $margin="8px 0 0 0">
                 <GridContainer
                     $gridCol="1fr 2fr"
                 >
@@ -100,8 +104,8 @@ const Dashboard = () => {
                         )
                     })
                 }
-            </FlexContainer>
-        </Container>
+            </FlexContainer> */}
+        </div>
     )
 };
 
