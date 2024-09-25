@@ -131,8 +131,8 @@ export const AgentCustom = () => {
                     />
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />
-                    <div className='spacing-32' />
-                    <ExceptKeyword initKeywords={initSettings.exceptKeyword} updateSetting={updateSetting} />
+                    {/* <div className='spacing-32' />
+                    <ExceptKeyword initKeywords={initSettings.exceptKeyword} updateSetting={updateSetting} /> */}
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button className={agentStyle.AgentCustom__Button} onClick={() => sendQuery()}>

@@ -30,30 +30,30 @@ const Main = () => {
             },
             {
                 id: 1,
-                path: `/agent/create/${encodeURIComponent(email)}`,
+                path: `/agent/chatpre/${encodeURIComponent(email)}`,
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
-                child: [
-                    {
-                        id: 0,
-                        path: `/agent/create/${encodeURIComponent(email)}`,
-                        name: '젠투 에이전트 생성',
-                    },
-                    {
-                        id: 1,
-                        path: `/agent/list/${encodeURIComponent(email)}`,
-                        name: '젠투 에이전트 리스트',
-                    }
-                ]
+                // child: [
+                //     {
+                //         id: 0,
+                //         path: `/agent/create/${encodeURIComponent(email)}`,
+                //         name: '젠투 에이전트 생성',
+                //     },
+                //     {
+                //         id: 1,
+                //         path: `/agent/list/${encodeURIComponent(email)}`,
+                //         name: '젠투 에이전트 리스트',
+                //     }
+                // ]
             },
-            // {
-            //     id: 2,
-            //     path: '/insight',
-            //     name: '인사이트',
-            //     imgSrc: '/img/main/main-insight.png',
-            // },
             {
                 id: 2,
+                path: `/agent/custom/${encodeURIComponent(email)}`,
+                name: '인터페이스',
+                imgSrc: '/img/main/main-insight.png',
+            },
+            {
+                id: 3,
                 path: '/analytics',
                 name: '분석',
                 imgSrc: '/img/main/main-analytics.png',
@@ -65,19 +65,19 @@ const Main = () => {
                     }
                 ]
             },
-            {
-                id: 3,
-                path: `/messages/segment/${encodeURIComponent(email)}`,
-                name: '세그멘테이션',
-                imgSrc: '/img/main/main-messages.png',
-                child: [
-                    {
-                        id: 0,
-                        path: `/messages/segment/${encodeURIComponent(email)}`,
-                        name: '세그먼트 리스트',
-                    }
-                ]
-            },
+            // {
+            //     id: 3,
+            //     path: `/messages/segment/${encodeURIComponent(email)}`,
+            //     name: '세그멘테이션',
+            //     imgSrc: '/img/main/main-messages.png',
+            //     child: [
+            //         {
+            //             id: 0,
+            //             path: `/messages/segment/${encodeURIComponent(email)}`,
+            //             name: '세그먼트 리스트',
+            //         }
+            //     ]
+            // },
         ],
         bottom: [
             {

@@ -20,6 +20,7 @@ import store from './redux/store.js'
 import { AgentList } from './components/Agent/AgentList.jsx';
 import Segment from './components/Messages/Segment.jsx';
 import Login from './pages/Login.jsx';
+import { ChatPreview } from './components/Agent/ChatPreview.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -38,6 +39,10 @@ const routes = [
       {
         path: '/agent/custom/:email',
         element: <AgentCustom />,
+      },
+      {
+        path: '/agent/chatpre/:email',
+        element: <ChatPreview />,
       },
       {
         path: '/agent/list/:email',
