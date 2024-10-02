@@ -64,7 +64,7 @@
         &__Head {
             word-break: keep-all;
             padding: $spacing16 $spacing8;
-            text-align: left;
+            text-align: center;
             background: $color-prim-50;
             border-bottom: 2px solid $color-gray-300;
 
@@ -77,7 +77,7 @@
         &__Body {
             word-break: break-all;
             padding: $spacing24 $spacing8;
-            text-align: left;
+            text-align: center;
 
             &__underline {
                 @extend .Analytics__Table__Body;

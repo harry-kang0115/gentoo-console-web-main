@@ -3,6 +3,8 @@ import anlStyle from '../../style/analytics.module.css';
 import { useEffect, useState } from 'react';
 import { getRate } from '../../apis/api/analytics/kpis';
 import { convertPieData } from '../../apis/api/analytics/utils';
+import { bookmarkList, keywordCardData, relativeKeywordList } from '../../data/analyticsData';
+import { rankChanges } from '../Units/AnalyticsAssets';
 
 export const TopCharts = (props) => {
     const {from, to} = props;
@@ -10,6 +12,10 @@ export const TopCharts = (props) => {
     const userId = sessionStorage.getItem('user');
     const [rateData, setRateData] = useState();
     const [clickedEntity, setClickedEntity] = useState('');
+
+    // const [bookmarkList, setBookmarkList] = useState();
+    const [keywordList, setKeywordList] = useState([]);
+    const [isBookmarkUpdated, setIsBookmarkUpdated] = useState(false);
 
     const ENTITY_COLORS = ['#103b9c', '#154cca', '#0025E4', '#49ade5', '#bbc8e5'];
     const KEYWORDS_COLORS = ['#3c1490', '#6225c6', '#ae95d8', '#8c7dc5', '#cabcd4'];
@@ -141,126 +147,203 @@ export const TopCharts = (props) => {
         <>
             <p className='h4 fc-gray-700'>🚀 기간별 상위 엔티티 & 키워드</p>
             <div className='spacing-4' />
-            <p className='h7 fc-gray-600'>설정한 기간 동안의 사용자 대화를 분석한 그래프로 상위 엔티티와 키워드의 비율을 한 눈에 비교할 수 있어 대화의 트렌드를 쉽게 파악할 수 있습니다.</p>
+            <p className='h7 fc-gray-600'>설정한 기간 동안 사용자의 대화에서 가장 많이 검색된 상위 키워드와 엔티티를 보여줍니다</p>
             <div className='spacing-16' />
             <hr className={anlStyle.Analytics__BreakLine} />
-            <div className='spacing-32' />
-            <div className={anlStyle.Analytics__TopChart__PieWrap}>
-                {
-                    rateData?.entity.length > 0 ?
-                    <PieChart width={800} height={400}>
-                        {
-                            clickedCell !== 'unselected' ?
-                            <>
-                                <Pie
-                                    data={rateData?.entity}
-                                    cx={200}
-                                    cy={200}
-                                    innerRadius={72}
-                                    outerRadius={143}
-                                    labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData.entity, 'entity')}
-                                    fill="#8884d8"
-                                    paddingAngle={1}
-                                    dataKey="value"
-                                    isAnimationActive={false}
-                                >
-                                    <Label value='엔티티' position='center' fill='#444' />
-                                    {rateData.entity.map((entry, index) => (
-                                        <Cell 
-                                            key={`cell-${index}`} 
-                                            fill={clickedCell === index ? entityPieData.colors[index % entityPieData.colors.length] : '#e1e1e1'} 
-                                            onClick={() => handleClickCell(entry.name, index)}
-                                            onBlur={() => {
-                                                setClickedCell('unselected')
-                                                setClickedEntity('')
-                                            }}
-                                        />
-                                    ))}
-                                </Pie>
-                                <Pie
-                                    data={rateData?.keyword}
-                                    cx={600}
-                                    cy={200}
-                                    innerRadius={72}
-                                    outerRadius={143}
-                                    labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, keywordPieData.data, 'keyword')}
-                                    fill="#8884d8"
-                                    paddingAngle={1}
-                                    dataKey="value"
-                                    isAnimationActive={false}
-                                >
-                                    <Label value={rateData?.entity[clickedCell].name} position='center' fill='#444' />
-                                    {rateData?.keyword.map((entry, index) => (
-                                    <Cell 
-                                        key={`cell-${index}`} 
-                                        fill={SELECTED_COLORS[index % SELECTED_COLORS.length]} 
-                                        style={{outline: 'none'}}
-                                    />
-                                    ))}
-                                </Pie> 
-                            </> :
-                            <>
-                                <Pie
-                                    data={rateData?.entity}
-                                    cx={200}
-                                    cy={200}
-                                    innerRadius={72}
-                                    outerRadius={143}
-                                    labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData?.entity, 'entity')}
-                                    fill="#8884d8"
-                                    paddingAngle={1}
-                                    dataKey="value"
-                                    isAnimationActive={false}
-                                >
-                                    <Label value='엔티티' position='center' fill='#444' />
-                                    {rateData?.entity.map((entry, index) => (
-                                        <Cell 
-                                            key={`cell-${index}`} 
-                                            fill={entityPieData.colors[index % entityPieData.colors.length]} 
-                                            onClick={() => handleClickCell(entry.name, index)}
-                                            className='pointer'
-                                        />
-                                    ))}
-                                </Pie>
-                                <Pie
-                                    data={rateData?.keyword}
-                                    cx={600}
-                                    cy={200}
-                                    innerRadius={72}
-                                    outerRadius={143}
-                                    labelLine={false}
-                                    label={(props) => renderCustomizedLabel(props, rateData?.keyword, 'keyword')}
-                                    fill="#8884d8"
-                                    paddingAngle={1}
-                                    dataKey="value"
-                                    isAnimationActive={false}
-                                >
-                                    <Label value='키워드' position='center' fill='#444' />
-                                    {keywordPieData.data.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={keywordPieData.colors[index % keywordPieData.colors.length]} />
-                                    ))}
-                                </Pie>
-                            </>
-                        }
-                    </PieChart> :
-                    <div className={'flex flexcol f-center'}>
-                        <div className='spacing-56' />
-                        <img src='/img/messages/messages-nodata.png' width={64} height={33} />
-                        <div className='spacing-4' />
-                        <p className='h7 fc-gray-500'>No Data</p>
-                        <p className='h7 fc-gray-500'>데이터가 없어요</p>
-                        <div className='spacing-56' />
+            <div className={anlStyle.ProdBookmark__ListContainer}>
+                <div className={anlStyle.ProdBookmark__ListBox__left}>
+                    <div className='spacing-48' />
+                    <div className='flex f-between'>
+                        <p className='h4 fc-gray-700'>엔티티 순위</p>
+                        {/* {
+                            bookmarkList?.length > 0 &&
+                            <button 
+                                className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                // onClick={() => setIsModalOpen(true)}
+                            >
+                                <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                <div className='spacing-4' />
+                                <p className='h6 fc-prim-800'>추가하기</p>
+                            </button>
+                        } */}
                     </div>
-                }
+                    <div className='spacing-24' />
+                    <div className={anlStyle.Analytics__Table__Wrap}>
+                        <table className={anlStyle.Analytics__Table}>
+                            <thead>
+                                <tr>
+                                    <th className={anlStyle.Analytics__Table__Head__gray} />
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>순위</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>엔티티</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>언급량</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>순위등/하락</p>
+                                        </th>
+                                    <th className={anlStyle.Analytics__Table__Head__gray} />
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    {
+                                        bookmarkList.body?.map((td, idx) => {
+                                            return (
+                                                <tr key={idx}>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.rank}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p 
+                                                            className='h7 pointer'
+                                                            // onClick={() => {
+                                                            //     getBookmarkKeyword(userId, td.PID)
+                                                            //         .then(res => setKeywordList(res))
+                                                            // }}
+                                                        >{td.product}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.mentioned}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{rankChanges(td.changes)}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                </tr>
+                                            )
+                                        })
+                                    }
+                            </tbody>
+                        </table>
+                        {
+                            bookmarkList?.length === 0 &&
+                            <div className={'flex flexcol f-center'}>
+                                <div className='spacing-56' />
+                                <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                                <div className='spacing-4' />
+                                <p className='h7 fc-gray-500'>No Data</p>
+                                <p className='h7 fc-gray-500'>핵심 상품 리스트가 비었어요</p>
+                                <div className='spacing-16' />
+                                <button 
+                                    className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                    // onClick={() => setIsModalOpen(true)}
+                                >
+                                    <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                    <div className='spacing-4' />
+                                    <p className='h6 fc-prim-800'>추가하기</p>
+                                </button>
+                                <div className='spacing-56' />
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div className={anlStyle.ProdBookmark__ListBox__right}>
+                    <div className='spacing-48' />
+                    <div className='flex f-between'>
+                        <p className='h4 fc-gray-700'>키워드 순위</p>
+                        {/* {
+                            bookmarkList?.length > 0 &&
+                            <button 
+                                className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                // onClick={() => setIsModalOpen(true)}
+                            >
+                                <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                <div className='spacing-4' />
+                                <p className='h6 fc-prim-800'>추가하기</p>
+                            </button>
+                        } */}
+                    </div>
+                    <div className='spacing-24' />
+                    <div className={anlStyle.Analytics__Table__Wrap}>
+                        <table className={anlStyle.Analytics__Table}>
+                            <thead>
+                                <tr>
+                                    <th className={anlStyle.Analytics__Table__Head__gray} />
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>순위</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>키워드</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>언급량</p>
+                                        </th>
+                                        <th className={anlStyle.Analytics__Table__Head__gray}>
+                                            <p className='h6'>순위등/하락</p>
+                                        </th>
+                                    <th className={anlStyle.Analytics__Table__Head__gray} />
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    {
+                                        bookmarkList.body?.map((td, idx) => {
+                                            return (
+                                                <tr key={idx}>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.rank}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p 
+                                                            className='h7 pointer'
+                                                            // onClick={() => {
+                                                            //     getBookmarkKeyword(userId, td.PID)
+                                                            //         .then(res => setKeywordList(res))
+                                                            // }}
+                                                        >{td.product}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{td.mentioned}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline}>
+                                                        <p className='h7'>{rankChanges(td.changes)}</p>
+                                                    </td>
+                                                    <td className={anlStyle.Analytics__Table__Body__underline} />
+                                                </tr>
+                                            )
+                                        })
+                                    }
+                            </tbody>
+                        </table>
+                        {
+                            bookmarkList?.length === 0 &&
+                            <div className={'flex flexcol f-center'}>
+                                <div className='spacing-56' />
+                                <img src='/img/messages/messages-nodata.png' width={64} height={33} />
+                                <div className='spacing-4' />
+                                <p className='h7 fc-gray-500'>No Data</p>
+                                <p className='h7 fc-gray-500'>핵심 상품 리스트가 비었어요</p>
+                                <div className='spacing-16' />
+                                <button 
+                                    className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
+                                    // onClick={() => setIsModalOpen(true)}
+                                >
+                                    <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
+                                    <div className='spacing-4' />
+                                    <p className='h6 fc-prim-800'>추가하기</p>
+                                </button>
+                                <div className='spacing-56' />
+                            </div>
+                        }
+                    </div>
+                </div>
             </div>
-            <div className={anlStyle.Analytics__TopChart__InfoBox}>
+            {/* {
+                isModalOpen ?
+                <div className={anlStyle.Analytics__Dimmed}>
+                    <SearchModal setIsModalOpen={setIsModalOpen}/>
+                </div> :
+                null
+            } */}
+            {/* <div className={anlStyle.Analytics__TopChart__InfoBox}>
                 <img src='/img/analytics/analytics-info.png' width={24} height={24} />
                 <div className='spacing-16' />
                 <p className='h7'>엔티티 안의 데이터 중 하나를 클릭하면 엔티티와 관련된 키워드가 보여지게 됩니다.</p>
-            </div>
+            </div> */}
         </>
     )
 }

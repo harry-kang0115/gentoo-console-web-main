@@ -12,3 +12,17 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
 
     return formattedDate
 }
+
+export const getRecentMonday = () => {
+    const today = new Date();
+    const dayOfWeek = today.getDay();
+    const diff = (dayOfWeek + 6) % 7;
+    const lastMonday = new Date(today);
+    if (dayOfWeek !== 7) {
+        lastMonday.setDate(today.getDate() - diff - 7);
+    } else {
+        lastMonday.setDate(today.getDate() - diff);
+    }
+    
+    return lastMonday;
+}
