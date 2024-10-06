@@ -1,7 +1,7 @@
 import { Cell, Label, Pie, PieChart, ResponsiveContainer } from 'recharts';
 import anlStyle from '../../style/analytics.module.css';
 import { useEffect, useState } from 'react';
-import { getRate } from '../../apis/api/analytics/kpis';
+import { getAnalyticsEntity, getAnalyticsExample, getAnalyticsKeyword, getRate } from '../../apis/api/analytics/kpis';
 import { convertPieData } from '../../apis/api/analytics/utils';
 import { bookmarkList, keywordCardData, relativeKeywordList } from '../../data/analyticsData';
 import { rankChanges } from '../Units/AnalyticsAssets';
@@ -16,6 +16,8 @@ export const TopCharts = (props) => {
     // const [bookmarkList, setBookmarkList] = useState();
     const [keywordList, setKeywordList] = useState([]);
     const [isBookmarkUpdated, setIsBookmarkUpdated] = useState(false);
+    const [keywordData, setKeywordData] = useState();
+    const [entityData, setEntityData] = useState();
 
     const ENTITY_COLORS = ['#103b9c', '#154cca', '#0025E4', '#49ade5', '#bbc8e5'];
     const KEYWORDS_COLORS = ['#3c1490', '#6225c6', '#ae95d8', '#8c7dc5', '#cabcd4'];
@@ -138,10 +140,14 @@ export const TopCharts = (props) => {
     }
 
     useEffect(() => {
-        getRate(userId, from, to, clickedEntity)
-            .then(res => convertPieData(res))
-            .then(res => setRateData(res)); 
-    }, [clickedEntity, clickedCell, from])
+        // getRate(userId, from, to, clickedEntity)
+        //     .then(res => convertPieData(res))
+        //     .then(res => setRateData(res)); 
+        getAnalyticsKeyword(userId, from, to)
+            .then(res => setKeywordData(res));
+        getAnalyticsEntity(userId, from, to)
+            .then(res => setEntityData(res));
+    }, [from])
 
     return (
         <>
@@ -190,12 +196,12 @@ export const TopCharts = (props) => {
                             </thead>
                             <tbody>
                                     {
-                                        bookmarkList.body?.map((td, idx) => {
+                                        entityData?.map((td, idx) => {
                                             return (
                                                 <tr key={idx}>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{td.rank}</p>
+                                                        <p className='h7'>{td.ranking.rank}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
@@ -204,13 +210,13 @@ export const TopCharts = (props) => {
                                                             //     getBookmarkKeyword(userId, td.PID)
                                                             //         .then(res => setKeywordList(res))
                                                             // }}
-                                                        >{td.product}</p>
+                                                        >{td.entity}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{td.mentioned}</p>
+                                                        <p className='h7'>{td.count}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{rankChanges(td.changes)}</p>
+                                                        <p className='h7'>{rankChanges(td.ranking.changes)}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                 </tr>
@@ -220,7 +226,7 @@ export const TopCharts = (props) => {
                             </tbody>
                         </table>
                         {
-                            bookmarkList?.length === 0 &&
+                            entityData?.length === 0 &&
                             <div className={'flex flexcol f-center'}>
                                 <div className='spacing-56' />
                                 <img src='/img/messages/messages-nodata.png' width={64} height={33} />
@@ -280,12 +286,12 @@ export const TopCharts = (props) => {
                             </thead>
                             <tbody>
                                     {
-                                        bookmarkList.body?.map((td, idx) => {
+                                        keywordData?.map((td, idx) => {
                                             return (
                                                 <tr key={idx}>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{td.rank}</p>
+                                                        <p className='h7'>{td.ranking.rank}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
@@ -294,13 +300,13 @@ export const TopCharts = (props) => {
                                                             //     getBookmarkKeyword(userId, td.PID)
                                                             //         .then(res => setKeywordList(res))
                                                             // }}
-                                                        >{td.product}</p>
+                                                        >{td.keyword}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{td.mentioned}</p>
+                                                        <p className='h7'>{td.count}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{rankChanges(td.changes)}</p>
+                                                        <p className='h7'>{rankChanges(td.ranking.changes)}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                 </tr>
@@ -310,7 +316,7 @@ export const TopCharts = (props) => {
                             </tbody>
                         </table>
                         {
-                            bookmarkList?.length === 0 &&
+                            keywordData?.length === 0 &&
                             <div className={'flex flexcol f-center'}>
                                 <div className='spacing-56' />
                                 <img src='/img/messages/messages-nodata.png' width={64} height={33} />

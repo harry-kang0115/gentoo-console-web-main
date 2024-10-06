@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { cardKeywordData, cardProductData, initKeywordCardData, initKeywordTrendData, initProductCardData, keyword10Data, keywordCardData, keywordTrendData } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { getKeyword10, getKeywordRelated, getModalGraphData, getModalKeyword, getModalProduct } from '../../apis/api/analytics/kpis';
+import { getAnalyticsEntity, getAnalyticsExample, getModalGraphData, getModalKeyword, getModalProduct } from '../../apis/api/analytics/kpis';
 import { convertModalGraphData } from '../../apis/api/analytics/utils';
 
 export const KeywordList = (props) => {
     const {from, to} = props;
     const [isModalOpen, setIsModalOpen] = useState(false);
     const userId = sessionStorage.getItem('user');
-    const [keywordData, setKeywordData] = useState();
+    const [exampleData, setExampleData] = useState();
     const [modalData, setModalData] = useState(
         {
             rank: '',
@@ -27,8 +27,8 @@ export const KeywordList = (props) => {
     }
     
     useEffect(() => {
-        getKeyword10(userId, from, to)
-            .then(res => setKeywordData(res));
+        getAnalyticsExample(userId, from, to)
+            .then(res => setExampleData(res));
     }, [from, to])
 
     return (
@@ -58,7 +58,7 @@ export const KeywordList = (props) => {
                     </thead>
                     <tbody>
                             {
-                                keyword10Data.body?.map((td, idx) => {
+                                exampleData?.map((td, idx) => {
                                     return (
                                         <tr 
                                             key={idx}
@@ -69,19 +69,19 @@ export const KeywordList = (props) => {
                                         >
                                             <td className={anlStyle.Analytics__Table__Body__underline} />
                                             <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '26px'}}>
-                                                <p className='h7'>{td.rank}</p>
+                                                <p className='h7'>{td.ranking.rank}</p>
                                             </td>
                                             <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{minWidth: '338px'}}>
-                                                <p className='h7'>{td.keyword}</p>
+                                                <p className='h7'>{td.name}</p>
                                             </td>
                                             <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{minWidth: '72px', maxWidth: '200px'}}>
-                                                <p className='h7'>{td.clickNum}</p>
+                                                <p className='h7'>{td.count}</p>
                                             </td>
                                             <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '150px'}}>
-                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.exposureMost}</p>
+                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostRecommendedItem}</p>
                                             </td>
                                             <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '150px'}}>
-                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.clickMost}</p>
+                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostClickedItem}</p>
                                             </td>
                                             <td className={anlStyle.Analytics__Table__Body__underline} />
                                         </tr>
@@ -91,7 +91,7 @@ export const KeywordList = (props) => {
                     </tbody>
                 </table>
                 {
-                    keyword10Data?.length === 0 &&
+                    exampleData?.length === 0 &&
                     <div className={'flex flexcol f-center'}>
                         <div className='spacing-56' />
                         <img src='/img/messages/messages-nodata.png' width={64} height={33} />
