@@ -216,7 +216,7 @@ export const TopCharts = (props) => {
                                                         <p className='h7'>{td.count}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{rankChanges(td.ranking.changes)}</p>
+                                                        <p className='h7'>{rankChanges(td.ranking.changes, td.ranking.isNew)}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                 </tr>
@@ -306,7 +306,7 @@ export const TopCharts = (props) => {
                                                         <p className='h7'>{td.count}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
-                                                        <p className='h7'>{rankChanges(td.ranking.changes)}</p>
+                                                        <p className='h7'>{rankChanges(td.ranking.changes, td.ranking.isNew)}</p>
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline} />
                                                 </tr>
