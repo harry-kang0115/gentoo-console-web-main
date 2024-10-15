@@ -25,8 +25,8 @@ const Analytics = () => {
     const [displayedDate, setDisplayedDate] = useState(formatDate(recentMonday.getMonth(), recentMonday.getDate(), recentMonday.getFullYear()));
     const [dateRange, setDateRange] = useState([recentSunday, recentMonday]);
     const [startDate, endDate] = dateRange;
-    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth() < 9 && '0'}${startDate.getMonth()+1}-${startDate.getDate()}`: null);
-    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${startDate.getMonth() < 9 && '0'}${endDate.getMonth()+1}-${endDate.getDate()}` : null);
+    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`: null);
+    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}` : null);
 
     const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
 
@@ -38,8 +38,8 @@ const Analytics = () => {
         const newDate = `${formatDate(startDate.getMonth(), startDate.getDate(), startDate.getFullYear())} ${endDate ? (' ~ ' + formatDate(endDate.getMonth(), endDate.getDate(), endDate.getFullYear())): ''}`;
         setDisplayedRange(newDate);
         setDisplayedDate(newDate);
-        setFrom(`${startDate.getFullYear()}-${startDate.getMonth() < 9 && '0'}${startDate.getMonth()+1}-${startDate.getDate()}`);
-        setTo(endDate && `${endDate.getFullYear()}-${startDate.getMonth() < 9 && '0'}${endDate.getMonth()+1}-${endDate.getDate()}`);
+        setFrom(`${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`);
+        setTo(endDate && `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}`);
     } ,[displayedDate, dateRange, startDate, endDate])
 
     // useEffect(() => {

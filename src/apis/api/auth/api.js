@@ -1,4 +1,5 @@
 import axios from "axios";
+import { convertAccessLevel } from "./utils.js";
 
 export const signup = async () => {
     try {
@@ -24,18 +25,46 @@ export const signup = async () => {
 }
 
 export const login = async (email, password) => {
-    try {
-        const response = await axios.post(
-            process.env.REACT_APP_LOGIN,
-            {
-                email: email,
-                password: password
-            },{
-                headers: {}
+    // temp code before GENT-968
+    if (email === 'selentest@email.com') {
+        return {
+            randomId: 'selentest',
+            clientId: 'test',
+            accessLevel: 4,
+            chatbotList: [
+                {
+                    chatbotName: 'test',
+                    chatbotId: 1,
+                }
+            ]
+        }
+    } else {
+        // og code part for login
+        try {
+            const response = await axios.post(
+                process.env.REACT_APP_LOGIN,
+                {
+                    email: email,
+                    password: password
+                },{
+                    headers: {}
+                }
+            )
+            // return response.data
+            const accessLevel = convertAccessLevel('Pro');
+            return {
+                randomId: response.data.randomId,
+                clientId: 'dlst',
+                accessLevel: accessLevel,
+                chatbotList: [
+                    {
+                        chatbotName: 'test',
+                        chatbotId: 1,
+                    }
+                ]
             }
-        )
-        return response.data
-    } catch (error) {
-        console.error(`Error while calling login api: ${error}`)
+        } catch (error) {
+            console.error(`Error while calling login api: ${error}`)
+        }
     }
 }

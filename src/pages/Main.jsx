@@ -7,7 +7,6 @@ import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
-
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
@@ -17,7 +16,8 @@ const Main = () => {
     const [clientWidth, setClientWidth] = useState(0);
     const [activeSubMenu, setActiveSubMenu] = useState(null);
     const username = 'demo';
-    const email = sessionStorage.getItem('user');
+    const email = sessionStorage.getItem('uId');
+    const userAccessLevel = sessionStorage.getItem('al');
     console.log('email, ', email);
 
     const routes = {
@@ -27,12 +27,14 @@ const Main = () => {
                 path: '/',
                 name: '대시보드',
                 imgSrc: '/img/main/main-dashboard.png',
+                accessLevel: 1,
             },
             {
                 id: 1,
                 path: `/agent/chatpre/${encodeURIComponent(email)}`,
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
+                accessLevel: 1,
                 // child: [
                 //     {
                 //         id: 0,
@@ -51,12 +53,14 @@ const Main = () => {
                 path: `/agent/custom/${encodeURIComponent(email)}`,
                 name: '인터페이스',
                 imgSrc: '/img/main/main-insight.png',
+                accessLevel: 1,
             },
             {
                 id: 3,
                 path: '/analytics',
                 name: '분석',
                 imgSrc: '/img/main/main-analytics.png',
+                accessLevel: 1,
                 child: [
                     {
                         id: 0,
@@ -65,19 +69,20 @@ const Main = () => {
                     }
                 ]
             },
-            // {
-            //     id: 3,
-            //     path: `/messages/segment/${encodeURIComponent(email)}`,
-            //     name: '세그멘테이션',
-            //     imgSrc: '/img/main/main-messages.png',
-            //     child: [
-            //         {
-            //             id: 0,
-            //             path: `/messages/segment/${encodeURIComponent(email)}`,
-            //             name: '세그먼트 리스트',
-            //         }
-            //     ]
-            // },
+            {
+                id: 10,
+                path: `/messages/segment/${encodeURIComponent(email)}`,
+                name: '세그멘테이션',
+                imgSrc: '/img/main/main-messages.png',
+                accessLevel: 4,
+                child: [
+                    {
+                        id: 0,
+                        path: `/messages/segment/${encodeURIComponent(email)}`,
+                        name: '세그먼트 리스트',
+                    }
+                ]
+            },
         ],
         bottom: [
             {
@@ -85,12 +90,14 @@ const Main = () => {
                 path: '/usage',
                 name: '요금',
                 imgSrc: '/img/main/main-plans.png',
+                accessLevel: 1,
             },
             {
                 id: 5,
                 path: '',
                 name: '로그아웃',
                 imgSrc: '/img/main/main-logout.png',
+                accessLevel: 1,
             }
         ]
     };
@@ -135,55 +142,58 @@ const Main = () => {
                                     <div className='spacing-16' />
                                     <div>
                                         {routes.top.map((route, idx) => (
-                                            <div className={mainStyle.Main__List} key={idx}>
-                                                <div className={unitStyle.Flex__HLeft}>
-                                                    <input
-                                                        className={mainStyle.Main__List__MenuInput}
-                                                        id={`menu${route.id + 1}`}
-                                                        type='radio'
-                                                        name='menu'
-                                                        onClick={() => {
-                                                            handleNavigate(route.path);
-                                                            if (route.child) {
-                                                                handleToggleSubMenu(route.id)
-                                                            }
-                                                        }}
-                                                        checked={!route.child && location === route.path}
-                                                    />
-                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
-                                                        <img src={route.imgSrc} width={24} />
-                                                        <div className='spacing-16' />
-                                                        <p className='h6 fc-gray-600'>{route.name}</p>
-                                                        {
-                                                            route.child &&
-                                                            <>
-                                                                <div className='spacing-16' />
-                                                                <img src='/img/main/main-downarrow.png' width={24} height={24} />
-                                                            </>
-                                                        }
-                                                    </label>
-                                                </div>
-                                                {route.child && activeSubMenu === route.id && (
-                                                    <div className={mainStyle.Main__SubMenu}>
-                                                        {route.child.map((subRoute, subIdx) => (
-                                                            <div className={mainStyle.Main__List} key={subIdx}>
-                                                                <input
-                                                                    className={mainStyle.Main__List__MenuInput}
-                                                                    id={`submenu${subRoute.id}`}
-                                                                    type='radio'
-                                                                    name='submenu'
-                                                                    onClick={() => handleNavigate(subRoute.path)}
-                                                                    checked={location === subRoute.path}
-                                                                />
-                                                                <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
+                                            // accesslevel local test
+                                            (route.accessLevel <= Number(userAccessLevel) &&
+                                                <div className={mainStyle.Main__List} key={idx}>
+                                                    <div className={unitStyle.Flex__HLeft}>
+                                                        <input
+                                                            className={mainStyle.Main__List__MenuInput}
+                                                            id={`menu${route.id + 1}`}
+                                                            type='radio'
+                                                            name='menu'
+                                                            onClick={() => {
+                                                                handleNavigate(route.path);
+                                                                if (route.child) {
+                                                                    handleToggleSubMenu(route.id)
+                                                                }
+                                                            }}
+                                                            checked={!route.child && location === route.path}
+                                                        />
+                                                        <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
+                                                            <img src={route.imgSrc} width={24} />
+                                                            <div className='spacing-16' />
+                                                            <p className='h6 fc-gray-600'>{route.name}</p>
+                                                            {
+                                                                route.child &&
+                                                                <>
                                                                     <div className='spacing-16' />
-                                                                    <p className='h7 fc-gray-600'>{subRoute.name}</p>
-                                                                </label>
-                                                            </div>
-                                                        ))}
+                                                                    <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                                </>
+                                                            }
+                                                        </label>
                                                     </div>
-                                                )}
-                                            </div>
+                                                    {route.child && activeSubMenu === route.id && (
+                                                        <div className={mainStyle.Main__SubMenu}>
+                                                            {route.child.map((subRoute, subIdx) => (
+                                                                <div className={mainStyle.Main__List} key={subIdx}>
+                                                                    <input
+                                                                        className={mainStyle.Main__List__MenuInput}
+                                                                        id={`submenu${subRoute.id}`}
+                                                                        type='radio'
+                                                                        name='submenu'
+                                                                        onClick={() => handleNavigate(subRoute.path)}
+                                                                        checked={location === subRoute.path}
+                                                                    />
+                                                                    <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
+                                                                        <div className='spacing-16' />
+                                                                        <p className='h7 fc-gray-600'>{subRoute.name}</p>
+                                                                    </label>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )
                                         ))}
                                     </div>
                                 </div>

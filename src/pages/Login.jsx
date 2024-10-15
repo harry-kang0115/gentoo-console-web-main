@@ -36,9 +36,13 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
+                    console.log('login res, ', res);
                     if(res.randomId === undefined) alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     else {
-                        sessionStorage.setItem('user', res.randomId)
+                        sessionStorage.setItem('uId', res.randomId);
+                        sessionStorage.setItem('cId', res.clientId);
+                        sessionStorage.setItem('al', res.accessLevel);
+                        sessionStorage.setItem('cbId', res.chatbotList[0].chatbotId);
                         navigate('/');
                     }
                 })
