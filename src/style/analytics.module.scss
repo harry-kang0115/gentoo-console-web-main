@@ -16,7 +16,7 @@
             min-height: 70px;
             border-bottom: 1px solid $color-gray-300;
             padding: $spacing24;
-            cursor: pointer;
+            // cursor: pointer;
             
             &__selected {
                 @extend .Analytics__Header__Tab;

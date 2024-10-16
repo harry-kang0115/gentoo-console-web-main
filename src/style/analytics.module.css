@@ -14,7 +14,6 @@
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
   padding: 24px;
-  cursor: pointer;
 }
 .Analytics__Header__Tab__selected {
   border-bottom: 2px solid #154cca;

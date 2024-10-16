@@ -86,7 +86,7 @@ export const AgentCustom = () => {
         recommendSizeInput: 'multi',
         carouselDirInput: 'carousel-vertical',
         exceptKeyword: [],
-        example: example,
+        example: example?.length > 0 ? example : ['','',''],
     });
 
     const updateSetting = (key, newValue) => {
@@ -99,17 +99,18 @@ export const AgentCustom = () => {
 
     const sendQuery = () => {
         const i = initSettings;
-        const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
-        
+        // const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
+        const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}`
+
         // window.location.href = queryURL;
         window.open(queryURL);
-        navigate(`/agent/list/${encodeURIComponent(email)}`)
+        // navigate(`/agent/list/${encodeURIComponent(email)}`)
         //TODO: chatbot query params parsing
     }
 
     return (
         <div className={agentStyle.AgentCustom__Container}>
-            <p className='h4 fc-gray-700'>젠투 에이전트 설정</p>
+            <p className='h4 fc-gray-700'>인터페이스</p>
             <div className='spacing-32' />
             <div className={agentStyle.AgentCustom__Wrap}>
                 <div className={agentStyle.AgentCustom__Left}>

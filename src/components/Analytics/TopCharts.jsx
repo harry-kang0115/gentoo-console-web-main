@@ -118,13 +118,11 @@ export const TopCharts = (props) => {
                 >
                     <tspan 
                         x={x} 
-                        className={type === 'entity' && 'pointer'}
                     >
                         {data[index].name}
                     </tspan>
                     <tspan 
                         x={x} dy="1em" 
-                        className={type === 'entity' && 'pointer'}
                     >
                         {(percent * 100).toFixed(0)}%
                     </tspan>
@@ -205,7 +203,7 @@ export const TopCharts = (props) => {
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
-                                                            className='h7 pointer'
+                                                            className='h7'
                                                             // onClick={() => {
                                                             //     getBookmarkKeyword(userId, td.PID)
                                                             //         .then(res => setKeywordList(res))
@@ -295,7 +293,7 @@ export const TopCharts = (props) => {
                                                     </td>
                                                     <td className={anlStyle.Analytics__Table__Body__underline}>
                                                         <p 
-                                                            className='h7 pointer'
+                                                            className='h7'
                                                             // onClick={() => {
                                                             //     getBookmarkKeyword(userId, td.PID)
                                                             //         .then(res => setKeywordList(res))
