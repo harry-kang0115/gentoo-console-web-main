@@ -265,6 +265,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  cursor: pointer;
 }
 .CustomSet__ColorInput__Wrap {
   display: flex;
