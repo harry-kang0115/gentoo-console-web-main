@@ -204,6 +204,8 @@
   height: 62px;
   padding: 16px;
   border-radius: 10px;
+  display: flex;
+  align-items: center;
 }
 .Calendar__Selection__List:hover {
   background: #bbc8e5;

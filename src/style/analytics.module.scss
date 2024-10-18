@@ -243,6 +243,8 @@
             height: 62px;
             padding: $spacing16;
             border-radius: 10px;
+            display: flex;
+            align-items: center;
             
             &:hover {
                 background: $color-prim-200;
