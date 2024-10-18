@@ -38,6 +38,7 @@ export const AgentCustom = () => {
     example = JSON.parse(example);
 
     const navigate = useNavigate();
+    const userId = sessionStorage.getItem('uId');
     const [carouselVisible, setCarouselVisible] = useState(false);
     const [chatbotId, setChatbotId] = useState();
     const [initSettings, setInitSettings] = useState();
@@ -99,13 +100,13 @@ export const AgentCustom = () => {
         }));
     }
     
-
     const sendQuery = () => {
         updateChatbotList(chatbotId, initSettings);
         const i = initSettings;
         const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
         // window.location.href = queryURL;
-        window.open(queryURL);
+        // window.open(queryURL);
+        navigate(`/agent/chatpre/${userId}`);
         // navigate(`/agent/list/${encodeURIComponent(email)}`)
         //TODO: chatbot query params parsing
     }
@@ -153,7 +154,7 @@ export const AgentCustom = () => {
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button className={agentStyle.AgentCustom__Button} onClick={() => sendQuery()}>
-                            <p className='h4 fc-white'>완료</p>
+                            <p className='h4 fc-white'>배포</p>
                         </button>
                     </div>
                 </div>

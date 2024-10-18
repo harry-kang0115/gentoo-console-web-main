@@ -39,9 +39,13 @@ export const TopNav = (props) => {
         useEffect(() => {
             console.log(location);
             switch(true) {
-                case location.includes('agent/c'):
-                    setPage('젠투 에이전트 생성');
+                case location.includes('agent/chatpre'):
+                    setPage('젠투 에이전트');
                     setIcon('/img/main/main-gentoo-agent.png');
+                    break;
+                case location.includes('agent/custom'):
+                    setPage('젠투 인터페이스 설정');
+                    setIcon('/img/main/main-insight.png');
                     break;
                 case location.includes('agent/list'):
                     setPage('젠투 에이전트 리스트');

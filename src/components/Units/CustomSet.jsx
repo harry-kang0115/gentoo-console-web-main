@@ -93,6 +93,7 @@ export const ColorInput = (props) => {
     
     useEffect(() => {
         setBackground(initColor);
+        setSelected(initColor);
     }, [initColor])
 
     return (
@@ -177,8 +178,8 @@ export const RecommendSizeInput = (props) => {
                 <div style={{textAlign: 'center'}}>
                     <label htmlFor='recommend-multi'>
                         <div 
-                            className={`${customStyle.CustomSet__RecSize__multi} ${false && customStyle.CustomSet__RecSize__activate}`}
-                            style={{border: '2px solid #bbb'}}
+                            className={`${customStyle.CustomSet__RecSize__multi} ${true && customStyle.CustomSet__RecSize__activate}`}
+                            // style={{border: '2px solid #bbb'}}
                         >
                             <img src='/img/units/custom-multicrs.png' width={116} />
                         </div>
@@ -186,7 +187,7 @@ export const RecommendSizeInput = (props) => {
                     <input 
                         type='radio' id='recommend-multi' name='recommend-size' value='multi'
                         className='visually-hidden'
-                        disabled={true}
+                        // disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
