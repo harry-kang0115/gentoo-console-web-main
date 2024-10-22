@@ -16,9 +16,9 @@ const Main = () => {
     const [clientWidth, setClientWidth] = useState(0);
     const [activeSubMenu, setActiveSubMenu] = useState(null);
     const username = 'demo';
-    const email = sessionStorage.getItem('uId');
-    const userAccessLevel = sessionStorage.getItem('al');
-    console.log('email, ', email);
+    const partnerId = sessionStorage.getItem('ptid');
+    const userAccessLevel = sessionStorage.getItem('l');
+    console.log('partnerId, ', partnerId);
 
     const routes = {
         top: [
@@ -31,26 +31,26 @@ const Main = () => {
             },
             {
                 id: 1,
-                path: `/agent/chatpre/${encodeURIComponent(email)}`,
+                path: `/agent/chatpre/${encodeURIComponent(partnerId)}`,
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 accessLevel: 1,
                 // child: [
                 //     {
                 //         id: 0,
-                //         path: `/agent/create/${encodeURIComponent(email)}`,
+                //         path: `/agent/create/${encodeURIComponent(partnerId)}`,
                 //         name: '젠투 에이전트 생성',
                 //     },
                 //     {
                 //         id: 1,
-                //         path: `/agent/list/${encodeURIComponent(email)}`,
+                //         path: `/agent/list/${encodeURIComponent(partnerId)}`,
                 //         name: '젠투 에이전트 리스트',
                 //     }
                 // ]
             },
             {
                 id: 2,
-                path: `/agent/custom/${encodeURIComponent(email)}`,
+                path: `/agent/custom/${encodeURIComponent(partnerId)}`,
                 name: '인터페이스',
                 imgSrc: '/img/main/main-insight.png',
                 accessLevel: 1,
@@ -71,14 +71,14 @@ const Main = () => {
             },
             {
                 id: 10,
-                path: `/messages/segment/${encodeURIComponent(email)}`,
+                path: `/messages/segment/${encodeURIComponent(partnerId)}`,
                 name: '세그멘테이션',
                 imgSrc: '/img/main/main-messages.png',
                 accessLevel: 4,
                 child: [
                     {
                         id: 0,
-                        path: `/messages/segment/${encodeURIComponent(email)}`,
+                        path: `/messages/segment/${encodeURIComponent(partnerId)}`,
                         name: '세그먼트 리스트',
                     }
                 ]
@@ -106,7 +106,7 @@ const Main = () => {
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
-        if (email) setIsLogin(true);
+        if (partnerId) setIsLogin(true);
     }, []);
 
     const handleNavigate = (path) => {
@@ -126,6 +126,7 @@ const Main = () => {
             navigate('/login')
         } 
     }
+    console.log('rta;', routes.top[0].accessLevel, Number(userAccessLevel));
 
     return (
         <>

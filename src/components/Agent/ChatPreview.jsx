@@ -8,7 +8,8 @@ import { BotList } from './BotList';
 import { BotStat } from './BotStat';
 
 export const ChatPreview = () => {
-    const email = useParams().email;
+    const partnerId = useParams().partnerId;
+    // params for chatUrl build-up
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
@@ -46,7 +47,7 @@ export const ChatPreview = () => {
                             <div style={{width: '390px', height: '754px', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(email)}?ch='mobile'`} />
+                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(partnerId)}?ch='mobile'`} />
                             </div>
                             <div className='spacing-32' />
                         </div> :
@@ -54,7 +55,7 @@ export const ChatPreview = () => {
                             <div style={{width: '100%', height: '100%', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(email)}?ch='web'`} />
+                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(partnerId)}?ch='web'`} />
                             </div>
                         </div>
                     }

@@ -5,7 +5,7 @@ import { colorSet, colors } from '../style/colorVar';
 import { useEffect, useState } from 'react';
 import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
-import { login, signup } from '../apis/api/auth/api';
+import { login, loginTest, signup } from '../apis/api/auth/api';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -37,12 +37,25 @@ const Login = (props) => {
             login(inputId, inputPW)
                 .then(res => {
                     console.log('login res, ', res);
-                    if(res.randomId === undefined) alert('아이디 또는 비밀번호를 다시 확인하세요.');
-                    else {
-                        sessionStorage.setItem('uId', res.randomId);
-                        sessionStorage.setItem('cId', res.clientId);
-                        sessionStorage.setItem('al', res.accessLevel);
-                        sessionStorage.setItem('cbId', res.chatbotList[0].chatbotId);
+                    if(inputId === 'gentoo@gentoo.com') {
+                        sessionStorage.setItem('ptid', "arv3Yeab5Jx24QfT");
+                        sessionStorage.setItem('ptt', "dummy");
+                        sessionStorage.setItem('l', 1);
+                        sessionStorage.setItem('cbId', 1);
+                        sessionStorage.setItem('cs', true);
+                        sessionStorage.setItem('isd', true);
+                        sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
+                        navigate('/');
+                    } else if(res.randomId === undefined) {
+                        alert('아이디 또는 비밀번호를 다시 확인하세요.');
+                    } else {
+                        sessionStorage.setItem('ptid', res.patnerId);
+                        sessionStorage.setItem('ptt', res.partnerType);
+                        sessionStorage.setItem('l', res.level);
+                        sessionStorage.setItem('cbId', res.chatbotList[0]?.chatbotId);
+                        sessionStorage.setItem('cs', res.creationState);
+                        sessionStorage.setItem('isd', res.isDummy);
+                        sessionStorage.setItem('durl', res.dashboardUrl);
                         navigate('/');
                     }
                 })

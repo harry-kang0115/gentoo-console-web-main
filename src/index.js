@@ -33,19 +33,19 @@ const routes = [
         element: <Dashboard />,
       },
       {
-        path: '/agent/create/:email',
+        path: '/agent/create/:partnerId',
         element: <AgentCreate />,
       },
       {
-        path: '/agent/custom/:email',
+        path: '/agent/custom/:partnerId',
         element: <AgentCustom />,
       },
       {
-        path: '/agent/chatpre/:email',
+        path: '/agent/chatpre/:partnerId',
         element: <ChatPreview />,
       },
       {
-        path: '/agent/list/:email',
+        path: '/agent/list/:partnerId',
         element: <AgentList />,
       },
       {
@@ -61,7 +61,7 @@ const routes = [
         element: <Product />,
       },
       {
-        path: '/messages/segment/:email',
+        path: '/messages/segment/:partnerId',
         element: <Segment />,
       },
       {

@@ -11,6 +11,7 @@ import { getFormattedDate } from '../../apis/api/utils';
 const Dashboard = () => {
     // For chart1
     const userId = sessionStorage.getItem('user');
+    const dashboardUrl = sessionStorage.getItem('durl');
     const [WAUList, setWAUList] = useState([0]);
     let thisMonday = new Date();
     thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
@@ -41,7 +42,7 @@ const Dashboard = () => {
     return (
         <div style={{width: '100%', height: '100%'}}>
             <iframe
-                src={process.env.REACT_APP_QUICKSIGHT}
+                src={dashboardUrl}
                 style={{width: '100%', height: '100%', border: 'none'}}
             />
             {/* <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/> */}

@@ -7,8 +7,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { fetchChatbotList, updateChatbotList } from '../../apis/services/create/api';
 
 export const AgentCreate = () => {
-    const email = useParams().email;
-    localStorage.setItem('user', email);
+    const partnerId = useParams().partnerId;
+    localStorage.setItem('user', partnerId);
 
     return (
         <div className={agentStyle.AgentCreate__Container}>
@@ -25,7 +25,7 @@ export const AgentCreate = () => {
                 </div>
                 <div className='spacing-16' />
                 <div className={agentStyle.AgentCreate__Bottom}>
-                    <FileUpload acceptable='.xlsx' email={email} />
+                    <FileUpload acceptable='.xlsx' partnerId={partnerId} />
                 </div>
             </div>
         </div>
@@ -33,7 +33,7 @@ export const AgentCreate = () => {
 }
 
 export const AgentCustom = () => {
-    const email = useParams().email;
+    const partnerId = useParams().partnerId;
     let example = localStorage.getItem('example');
     example = JSON.parse(example);
 
@@ -103,7 +103,7 @@ export const AgentCustom = () => {
     const sendQuery = () => {
         updateChatbotList(chatbotId, initSettings);
         const i = initSettings;
-        const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?email=${email}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
+        const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?partnerId=${partnerId}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
         // window.location.href = queryURL;
         // window.open(queryURL);
         navigate(`/agent/chatpre/${userId}`);
@@ -111,7 +111,7 @@ export const AgentCustom = () => {
         //TODO: chatbot query params parsing
     }
     useEffect(() => {
-        fetchChatbotList(email)
+        fetchChatbotList(partnerId)
             .then(res => {
                 setChatbotId(res.chatbotId);
                 updateSetting('logoInput', res.profileImg);
