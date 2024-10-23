@@ -8,7 +8,9 @@ import { BotList } from './BotList';
 import { BotStat } from './BotStat';
 
 export const ChatPreview = () => {
-    const partnerId = useParams().partnerId;
+    const partnerId = sessionStorage.getItem('ptid');
+    const chatbotId = sessionStorage.getItem('cbid');
+    const partnerType = sessionStorage.getItem('ptt');
     // params for chatUrl build-up
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
@@ -47,7 +49,9 @@ export const ChatPreview = () => {
                             <div style={{width: '390px', height: '754px', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(partnerId)}?ch='mobile'`} />
+                                    // src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`} 
+                                    src={`http://localhost:3000/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`}
+                                />
                             </div>
                             <div className='spacing-32' />
                         </div> :
@@ -55,7 +59,7 @@ export const ChatPreview = () => {
                             <div style={{width: '100%', height: '100%', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/test/chat/${encodeURIComponent(partnerId)}?ch='web'`} />
+                                    src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`} />
                             </div>
                         </div>
                     }

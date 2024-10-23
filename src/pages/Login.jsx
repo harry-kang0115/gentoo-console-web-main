@@ -36,30 +36,35 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
-                    console.log('login res, ', res);
-                    if(inputId === 'gentoo@gentoo.com') {
-                        sessionStorage.setItem('ptid', "arv3Yeab5Jx24QfT");
-                        sessionStorage.setItem('ptt', "dummy");
-                        sessionStorage.setItem('l', 1);
-                        sessionStorage.setItem('cbId', 1);
-                        sessionStorage.setItem('cs', true);
-                        sessionStorage.setItem('isd', true);
-                        sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
-                        navigate('/');
-                    } else if(res.randomId === undefined) {
+                    console.log('login res, ', res.partnerId);
+                    // if(inputId === 'gentoo@gentoo.com') {
+                    //     sessionStorage.setItem('ptid', "arv3Yeab5Jx24QfT");
+                    //     sessionStorage.setItem('ptt', "dummy");
+                    //     sessionStorage.setItem('l', 1);
+                    //     sessionStorage.setItem('cbId', 1);
+                    //     sessionStorage.setItem('cs', true);
+                    //     sessionStorage.setItem('isd', true);
+                    //     sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
+                    //     navigate('/');
+                    // } else if(res.randomId === undefined) {
+                    if (res.partnerId === undefined) {
                         alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     } else {
-                        sessionStorage.setItem('ptid', res.patnerId);
+                        console.log('rrr', res.quicksightURL);
+                        sessionStorage.setItem('ptid', res.partnerId);
                         sessionStorage.setItem('ptt', res.partnerType);
-                        sessionStorage.setItem('l', res.level);
-                        sessionStorage.setItem('cbId', res.chatbotList[0]?.chatbotId);
-                        sessionStorage.setItem('cs', res.creationState);
-                        sessionStorage.setItem('isd', res.isDummy);
-                        sessionStorage.setItem('durl', res.dashboardUrl);
+                        // sessionStorage.setItem('ptt', res.accountType);
+                        // sessionStorage.setItem('l', res.partnerPlan);
+                        sessionStorage.setItem('l', 1);
+                        sessionStorage.setItem('cbid', res.chatBotList[0]?.chatBotId);
+                        sessionStorage.setItem('cs', res.initializeState);
+                        sessionStorage.setItem('isd', res.isAnalyticsReady);
+                        // sessionStorage.setItem('durl', res.dashboardUrl);
+                        sessionStorage.setItem('durl', res.quickSightURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo' : res.quicksightURL);
                         navigate('/');
                     }
                 })
-                .catch(error => alert('아이디 또는 비밀번호를 다시 확인하세요.'))
+                .catch(error => alert(error))
         }
     };
 

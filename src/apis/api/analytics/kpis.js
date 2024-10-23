@@ -23,7 +23,7 @@ export const getAnalyticsEntity = async (userId, from, to, email = '', chatBotId
     try {
         const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/entity', {
             params: {
-                userId: userId,
+                partnerId: userId,
                 from: from,
                 to: to,
                 // email,
@@ -45,7 +45,7 @@ export const getAnalyticsKeyword = async (userId, from, to, email = '', chatBotI
     try {
         const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/keyword', {
             params: {
-                userId: userId,
+                partnerId: userId,
                 from: from,
                 to: to,
                 // email,
@@ -67,7 +67,7 @@ export const getAnalyticsExample = async (userId, from, to, email = '', chatBotI
     try {
         const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/example', {
             params: {
-                userId: userId,
+                partnerId: userId,
                 from: from,
                 to: to,
                 // email,

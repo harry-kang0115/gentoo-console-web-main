@@ -9,7 +9,8 @@ import { rankChanges } from '../Units/AnalyticsAssets';
 export const TopCharts = (props) => {
     const {from, to} = props;
     const [clickedCell, setClickedCell] = useState('unselected');
-    const userId = sessionStorage.getItem('uId');
+    const userId = sessionStorage.getItem('ptid');
+    console.log('ptid', userId);
     const [rateData, setRateData] = useState();
     const [clickedEntity, setClickedEntity] = useState('');
 

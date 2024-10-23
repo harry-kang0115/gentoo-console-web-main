@@ -8,7 +8,7 @@ import { convertModalGraphData } from '../../apis/api/analytics/utils';
 export const KeywordList = (props) => {
     const {from, to} = props;
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const userId = sessionStorage.getItem('uId');
+    const userId = sessionStorage.getItem('ptid');
     const [exampleData, setExampleData] = useState();
     const [modalData, setModalData] = useState(
         {
@@ -120,7 +120,7 @@ export const KeywordList = (props) => {
 
 export const KeywordModal = (props) => {
     const {setIsModalOpen, modalData, from, to} = props;
-    const userId = sessionStorage.getItem('uId');
+    const userId = sessionStorage.getItem('ptid');
     const [productCardData, setProductCardData] = useState(initProductCardData);
     const [keywordCardData, setKeywordCardData] = useState(initKeywordCardData);
     const [graphData, setGraphData] = useState(initKeywordTrendData);
