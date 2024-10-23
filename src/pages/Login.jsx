@@ -50,7 +50,6 @@ const Login = (props) => {
                     if (res.partnerId === undefined) {
                         alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     } else {
-                        console.log('rrr', res.quicksightURL);
                         sessionStorage.setItem('ptid', res.partnerId);
                         sessionStorage.setItem('ptt', res.partnerType);
                         // sessionStorage.setItem('ptt', res.accountType);
@@ -60,7 +59,7 @@ const Login = (props) => {
                         sessionStorage.setItem('cs', res.initializeState);
                         sessionStorage.setItem('isd', res.isAnalyticsReady);
                         // sessionStorage.setItem('durl', res.dashboardUrl);
-                        sessionStorage.setItem('durl', res.quickSightURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo' : res.quicksightURL);
+                        sessionStorage.setItem('durl', res.dashboardURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo' : res.quicksightURL);
                         navigate('/');
                     }
                 })
