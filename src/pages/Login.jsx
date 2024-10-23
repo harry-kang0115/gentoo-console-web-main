@@ -36,7 +36,7 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
-                    console.log('login res, ', res.partnerId);
+                    console.log('login res, ', res.partnerId, res.dashboardURL);
                     // if(inputId === 'gentoo@gentoo.com') {
                     //     sessionStorage.setItem('ptid', "arv3Yeab5Jx24QfT");
                     //     sessionStorage.setItem('ptt', "dummy");
@@ -59,7 +59,7 @@ const Login = (props) => {
                         sessionStorage.setItem('cs', res.initializeState);
                         sessionStorage.setItem('isd', res.isAnalyticsReady);
                         // sessionStorage.setItem('durl', res.dashboardUrl);
-                        sessionStorage.setItem('durl', res.dashboardURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo' : res.quicksightURL);
+                        sessionStorage.setItem('durl', res.dashboardURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo' : res.dashboardURL);
                         navigate('/');
                     }
                 })
