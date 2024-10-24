@@ -21,6 +21,7 @@ import { AgentList } from './components/Agent/AgentList.jsx';
 import Segment from './components/Messages/Segment.jsx';
 import Login from './pages/Login.jsx';
 import { ChatPreview } from './components/Agent/ChatPreview.jsx';
+import Signup from './pages/Signup.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -73,6 +74,10 @@ const routes = [
   {
     path: 'login',
     element: <Login />,
+  },
+  {
+    path: 'signup',
+    element: <Signup />,
   },
   {
     path: 'dlst',
