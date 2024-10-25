@@ -1,24 +1,49 @@
 import axios from "axios";
 import { convertAccessLevel } from "./utils.js";
 
-export const signup = async () => {
+// export const signup = async () => {
+//     try {
+//         const response = await axios.post(
+//             process.env.REACT_APP_SIGNUP,
+//             {
+//                 email: 's_test@email.com',
+//                 password: '1234',
+//                 company: '',
+//                 job: '',
+//             },{
+//                 headers: {}
+//             }
+//         )
+//         // response exam
+//         // "data": {
+//         //     "message": "User created successfully",
+//         //     "randomId": "xfSFVHqrCCYcvoma"
+//         // },
+//     } catch (error) {
+//         console.error(`Error while calling signup api: ${error}`)
+//     }
+// }
+
+export const signup = async (inputList) => {
+    let payload = {};
+    for (const [key, val] of Object.entries(inputList)) {
+        payload[val.nameInput] = val.value;
+    }
+
     try {
         const response = await axios.post(
-            process.env.REACT_APP_SIGNUP,
+            process.env.REACT_APP_SIGNUP_URL,
             {
-                email: 's_test@email.com',
-                password: '1234',
-                company: '',
-                job: '',
+                email: payload.email,
+                password: payload.password,
+                partnerCompanyName: payload.partnerCompanyName,
+                mallUrl: payload.mallUrl,
+                manager: payload.manager,
             },{
                 headers: {}
             }
         )
-        // response exam
-        // "data": {
-        //     "message": "User created successfully",
-        //     "randomId": "xfSFVHqrCCYcvoma"
-        // },
+        return response.data;
     } catch (error) {
         console.error(`Error while calling signup api: ${error}`)
     }

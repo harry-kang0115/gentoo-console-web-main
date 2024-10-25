@@ -10,35 +10,7 @@ import { getFormattedDate } from '../../apis/api/utils';
 
 const Dashboard = () => {
     // For chart1
-    const userId = sessionStorage.getItem('user');
     const dashboardUrl = sessionStorage.getItem('durl');
-    console.log('durl', dashboardUrl);
-    const [WAUList, setWAUList] = useState([0]);
-    let thisMonday = new Date();
-    thisMonday.setDate(thisMonday.getDate() - thisMonday.getDay() + 1);
-    let [selectedDate, setSelectedDate] = useState(userId === 'demo' ? '2023-09-04' : (userId === 'dlst' ? '2023-10-02' : thisMonday));
-    let [cardDataList, setCardDataList] = useState(new Array());
-    let cardArr= [{'에러 발생 비율': 0}, {'상품 노출 비율': 0}, {'평균 응답 시간': 0}];
-    useEffect(() => {
-        const date = getFormattedDate(selectedDate);
-        const WAUcall = () => {
-            getWAU(date, userId)
-                .then(getWAUList)
-                .then((res) => setWAUList(res))
-        }
-        // WAUcall();
-        
-        const cardDataCall = () => {
-            getCardData(date, userId)
-                .then((res) => {
-                    cardArr[0]['에러 발생 비율'] = res.errorRate;
-                    cardArr[1]['상품 노출 비율'] = res.impression;
-                    setCardDataList(cardArr);
-                })
-        }
-        cardDataCall();
-    }, [selectedDate]);
-
 
     return (
         <div style={{width: '100%', height: '100%'}}>
@@ -46,67 +18,6 @@ const Dashboard = () => {
                 src={dashboardUrl}
                 style={{width: '100%', height: '100%', border: 'none'}}
             />
-            {/* <TopNavDLST page={"Dashboard"} setSelectedDate={setSelectedDate}/> */}
-            {/* <ChartBox $margin="8px 0 0 0">
-                <GridContainer
-                    $gridCol="1fr 2fr"
-                >
-                    <InfoPannel>
-                        <Content>
-                            <p>주간 클릭 전환율</p>
-                            <h1 style={{ color: colorSet.main }}>{WAUList[0]?.clickRate} <span>%</span></h1>
-                        </Content>
-                        <Content>
-                            <p>주간 사용자 수</p>
-                            <h1>{WAUList[0]?.wau} <span>명</span></h1>
-                        </Content>
-                    </InfoPannel>
-                    <div>
-                        <Container $height="324px">
-                            <FunnelChart WAUList={WAUList} />
-                        </Container>
-                        <FunnelTable>
-                            <tbody>
-                                <tr>
-                                    <td>전체 대화 수</td>
-                                    <td>유효 대화 수</td>
-                                    <td>상품 클릭 수</td>
-                                </tr>
-                                <tr>
-                                    <td>{WAUList[0]?.total} 회</td>
-                                    <td>{WAUList[0]?.served} 회</td>
-                                    <td>{WAUList[0]?.clicked} 회</td>
-                                </tr>
-                            </tbody>
-                        </FunnelTable>
-                    </div>
-                </GridContainer>
-            </ChartBox>
-            <Spacer size={16} />
-            <ChartBox>
-                <ChartTitle $margin="0" $padding="8px 0 16px 40px">주간 사용자 수 및 클릭 전환율(%)</ChartTitle>
-                <Container $height="247px">
-                    <ClickRateChart WAUList={WAUList} />
-                </Container>
-            </ChartBox>
-            <Spacer size={16} />
-            <FlexContainer $justifyContent="flex-start" $gap="14px"> 
-                {
-                    cardDataList?.map((x, i) => {
-                        return (
-                            <KPICard key={i}>
-                                <FlexContainer $height="34px" $flexDir="column" $alignItems="start">
-                                    <TextDeco $margin="4px 0 4px 16px">{Object.keys(x)}</TextDeco>
-                                    <hr style={{ width: "100%", margin: 0 }} />
-                                </FlexContainer>
-                                <FlexContainer $height="96px" $flexDir="column">
-                                    <TextDeco $fontSize="36px" $fontWeight="600">{Object.values(x)} %</TextDeco>
-                                </FlexContainer>
-                            </KPICard>
-                        )
-                    })
-                }
-            </FlexContainer> */}
         </div>
     )
 };

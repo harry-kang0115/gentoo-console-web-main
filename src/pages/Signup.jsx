@@ -1,70 +1,78 @@
 import { useEffect, useState } from "react"
+import { login, signup } from "../apis/api/auth/api";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
     // auto-fill to be updated
     const [enableButton, setEnableButton] = useState(false);
-    const [inputList, setInputList] = useState([
-        {
+    const [inputList, setInputList] = useState({
+        'signup-input-0': {
             id: 'signup-input-0',
-            nameInput: 'email-input',
+            nameInput: 'email',
             type: 'email',
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
             isValid: false,
+            value: '',
         },
-        {
+        'signup-input-1': {
             id: 'signup-input-1',
-            nameInput: 'password-input',
+            nameInput: 'password',
             type: 'password',
             labelText: '비밀번호',
             placeholder: '8~16자 이내 영문, 숫자, 특수문자 사용 가능',
             isValid: false,
+            value: '',
         },
-        {
+        'signup-input-2': {
             id: 'signup-input-2',
-            nameInput: 'password-confirm-input',
+            nameInput: 'passwordConfirm',
             type: 'password',
             labelText: '비밀번호 확인',
             placeholder: '위 비밀번호와 동일하게 입력해 주세요',
             isValid: false,
+            value: '',
         },
-        {
+        'signup-input-3': {
             id: 'signup-input-3',
-            nameInput: 'mall-url-input',
+            nameInput: 'mallUrl',
             type: 'text',
             labelText: '쇼핑몰 주소',
             placeholder: 'www.gentooai.com',
             isValid: false,
+            value: '',
         },
-        {
+        'signup-input-4': {
             id: 'signup-input-4',
-            nameInput: 'company-input',
+            nameInput: 'partnerCompanyName',
             type: 'text',
             labelText: '회사명',
             placeholder: '회사명을 입력해 주세요',
             isValid: false,
         },
-        {
+        'signup-input-5': {
             id: 'signup-input-5',
-            nameInput: 'text',
-            type: 'contact',
+            nameInput: 'manager',
+            type: 'text',
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
             isValid: false,
         },
-    ]);
+    });
 
-    const updateInputValState = (idx, val) => {
-        console.log('updated');
-        let copy = [...inputList];
-        copy[idx].isValid = val;
-        setInputList(copy);
+    const updateInputList = (id, key, val) => {
+        setInputList(prev => ({
+            ...prev,
+            [id]: {
+                ...prev[id],
+                [key]: val,
+            }
+        }));
     }
 
     const validLoop = () => {
-        for (let i=0; i<inputList.length ; i++) {
-            console.log('iii', !inputList[i].isValid);
-            if (!inputList[i].isValid) return false;
+        for (const [key, value] of Object.entries(inputList)) {
+            if (!inputList[key].isValid) return false;
         }
         return true;
     }
@@ -87,24 +95,24 @@ const Signup = () => {
                 <div className="spacing-24" />
                 <div style={{width: '360px', height: '640px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px'}}>
                     {
-                        inputList.map((list, idx) => {
+                        Object.keys(inputList).map((key, idx) => {
                             return (
                                 <div key={idx}>
-                                    <InputComp idx={idx} type={list.type} nameInput={list.nameInput} id={list.id} labelText={list.labelText} placeholder={list.placeholder} updateInputValState={updateInputValState} />
+                                    <InputComp idx={idx} type={inputList[key].type} nameInput={inputList[key].nameInput} id={inputList[key].id} labelText={inputList[key].labelText} placeholder={inputList[key].placeholder} updateInputList={updateInputList} />
                                 </div>
                             )
                         })
                     }
                 </div>
                 <div className="spacing-24" />
-                <SignupButton isActive={enableButton} />
+                <SignupButton isActive={enableButton} signup={signup} inputList={inputList}/>
             </div>
         </div>
     )
 }
 
 const InputComp = (props) => {
-    const {idx, type, nameInput, id, labelText, placeholder, updateInputValState} = props;
+    const {idx, type, nameInput, id, labelText, placeholder, updateInputList} = props;
     const [errorState, setErrorState] = useState();
 
     const getHelpMessage = (helpType) => {
@@ -138,13 +146,12 @@ const InputComp = (props) => {
     }
 
     const getErrorMessages = (nameInput) => {
-        console.log('nameInput', nameInput);
         switch (nameInput) {
-            case 'email-input':
+            case 'email':
                 return '올바른 형식의 이메일 주소를 입력해 주세요';
-            case 'password-input':
+            case 'password':
                 return '8~16자 이내 영문, 숫자, 특수문자만 사용 가능합니다';
-            case 'password-confirm-input':
+            case 'passwordConfirm':
                 return '비밀번호가 일치하지 않습니다';
             default:
                 return '';
@@ -157,24 +164,24 @@ const InputComp = (props) => {
         let exp;
         let res;
         switch (nameInput) {
-            case 'email-input':
+            case 'email':
                 exp = /^[a-zA-Z0-9+-\_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
                 res = new RegExp(exp).test(value);
-                updateInputValState(idx, res);
+                updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');
-            case 'password-input':
+            case 'password':
                 exp = /^[a-zA-Z0-9\{\}\[\]\/?.,;:|\)*~`!^\-_+<>@\#$%&\\\=\(\'\"]{4,10}$/;
                 res = new RegExp(exp).test(value);
-                updateInputValState(idx, res);
+                updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');
-            case 'password-confirm-input':
+            case 'passwordConfirm':
                 const password = document.getElementById('signup-input-1').value;
                 res = password === value;
-                updateInputValState(idx, res);
+                updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');
             default:
                 res = value.length > 0;
-                updateInputValState(idx, res);
+                updateInputList(id, 'isValid', res);
                 return '';
         }
     }
@@ -194,6 +201,7 @@ const InputComp = (props) => {
                     // else {setErrorState(null)}
                     const res = validateInput(e);
                     setErrorState(res);
+                    updateInputList(id, 'value', e.currentTarget.value);
                 }}
             />
             {getHelpMessage(errorState)}
@@ -202,14 +210,44 @@ const InputComp = (props) => {
 }
 
 const SignupButton = (props) => {
-    const {isActive} = props;
+    const {isActive, signup, inputList} = props;
+    const navigate = useNavigate();
+
+    const handleSubmit = () => {
+        signup(inputList)
+            .then(res => {
+                if(res.success) {
+                    sessionStorage.setItem('ptid', res.partnerId);
+                    login(inputList['signup-input-0'].value, inputList['signup-input-1'].value)
+                        .then(res => {
+                            if (res.partnerId === undefined) {
+                                alert('아이디 또는 비밀번호를 다시 확인하세요.');
+                            } else {
+                                sessionStorage.setItem('ptid', res.partnerId);
+                                sessionStorage.setItem('ptt', res.partnerType);
+                                // sessionStorage.setItem('ptt', res.accountType);
+                                // sessionStorage.setItem('l', res.partnerPlan);
+                                sessionStorage.setItem('l', 1);
+                                sessionStorage.setItem('cbid', res.chatBotList[0]?.chatBotId);
+                                sessionStorage.setItem('initializeState', res.initializeState);
+                                sessionStorage.setItem('isAnalyticsReady', res.isAnalyticsReady);
+                                sessionStorage.setItem('durl', res.dashboardURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/656891323933/dashboards/01050b6a-48af-4729-98aa-443af297ecb0?directory_alias=gentoo' : res.dashboardURL);
+                                // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/656891323933/dashboards/01050b6a-48af-4729-98aa-443af297ecb0?directory_alias=gentoo');
+                                // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
+                                navigate('/');
+                            }
+                        })
+                        .catch(error => alert(error))
+                }
+            })
+    }
     
     if (isActive) {
         return (
             <div style={{width: '360px', height: '51px', minHeight: '51px'}}>
                 <button 
                     style={{width: '100%', height: '100%', border: 'none', borderRadius: '10px', background: '#222'}}
-                    onClick={(e) => {alert('rrr')}}
+                    onClick={() => {handleSubmit()}}
                 >
                     <p className="h6 fc-white">가입하기</p>
                 </button>
