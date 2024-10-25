@@ -168,7 +168,7 @@ const InputComp = (props) => {
                 updateInputValState(idx, res);
                 return (res ? '' : 'error');
             case 'password-confirm-input':
-                const password = document.getElementById('signup-input-2').value;
+                const password = document.getElementById('signup-input-1').value;
                 res = password === value;
                 updateInputValState(idx, res);
                 return (res ? '' : 'error');
