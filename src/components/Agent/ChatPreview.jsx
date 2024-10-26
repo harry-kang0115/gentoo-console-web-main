@@ -66,7 +66,7 @@ export const ChatPreview = () => {
                             <div style={{width: '390px', height: '754px', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`} 
+                                    src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch=${false}`} 
                                     // src={`http://localhost:3000/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`}
                                 />
                             </div>
@@ -76,7 +76,7 @@ export const ChatPreview = () => {
                             <div style={{width: '100%', height: '100%', borderRadius: '20px', overflow: 'hidden', boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)'}}>
                                 <iframe 
                                     style={{width: '100%', height: '100%', border: 'none'}}
-                                    src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch='mobile'`} />
+                                    src={`${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&cbid=${chatbotId}&ch=${false}`} />
                             </div>
                         </div>
                     }
