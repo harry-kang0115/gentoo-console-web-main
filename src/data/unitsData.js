@@ -23,3 +23,54 @@ export const SampleContents = {
         '맥켈란 찾아줘',
     ]
 }
+
+export const chatBotInitSettings = {
+    profileImg: '/img/units/gentoo-symbol.png',
+    name: '젠투',
+    colorCode: [
+        {
+            hex: '#154cca',
+            rgb: {
+                r: 21,
+                g: 76,
+                b: 202,
+                a: 1,
+            },
+            red: 21,
+            green: 76,
+            blue: 202,
+            alpha: 1,
+        },
+        {
+            hex: '#bbc8e5',
+            rgb: {
+                r: 187,
+                g: 200,
+                b: 229,
+                a: 1,
+            },
+            red: 187,
+            green: 200,
+            blue: 229,
+            alpha: 1,
+        },
+        {
+            hex: '#e0e6f3',
+            rgb: {
+                r: 224,
+                g: 230,
+                b: 243,
+                a: 1,
+            },
+            red: 224,
+            green: 230,
+            blue: 243,
+            alpha: 1,
+        },
+    ],
+    greetingMessage: '안녕하세요 🧐 어떤 상품을 찾아드릴까요? 젠투가 추천해드릴게요.',
+    recommendSize: 'multi',
+    imageRatio: 'carousel-vertical',
+    exceptKeyword: [],
+    examples: ['예시문구1','예시문구2','예시문구3'],
+};

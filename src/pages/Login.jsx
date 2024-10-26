@@ -44,10 +44,10 @@ const Login = (props) => {
                         // sessionStorage.setItem('ptt', res.accountType);
                         // sessionStorage.setItem('l', res.partnerPlan);
                         sessionStorage.setItem('l', 1);
-                        sessionStorage.setItem('cbid', res.chatBotList[0]?.chatBotId);
-                        sessionStorage.setItem('cs', res.initializeState);
-                        sessionStorage.setItem('isd', res.isAnalyticsReady);
-                        sessionStorage.setItem('durl', res.dashboardURL === '' ? 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/656891323933/dashboards/01050b6a-48af-4729-98aa-443af297ecb0?directory_alias=gentoo' : res.dashboardURL);
+                        sessionStorage.setItem('cbid', res.chatBotList[0]?.chatBotId || 1);
+                        sessionStorage.setItem('initializeState', res.initializeState);
+                        sessionStorage.setItem('isAnalyticsReady', res.isAnalyticsReady);
+                        sessionStorage.setItem('durl', res.dashboardURL);
                         // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/656891323933/dashboards/01050b6a-48af-4729-98aa-443af297ecb0?directory_alias=gentoo');
                         // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
                         navigate('/');

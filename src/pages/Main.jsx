@@ -25,13 +25,6 @@ const Main = () => {
             {
                 id: 0,
                 path: '/',
-                name: '대시보드',
-                imgSrc: '/img/main/main-dashboard.png',
-                accessLevel: 1,
-            },
-            {
-                id: 1,
-                path: `/agent/chatpre/${encodeURIComponent(partnerId)}`,
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 accessLevel: 1,
@@ -49,10 +42,17 @@ const Main = () => {
                 // ]
             },
             {
-                id: 2,
+                id: 1,
                 path: `/agent/custom/${encodeURIComponent(partnerId)}`,
                 name: '인터페이스',
                 imgSrc: '/img/main/main-insight.png',
+                accessLevel: 1,
+            },
+            {
+                id: 2,
+                path: '/dashboard',
+                name: '대시보드',
+                imgSrc: '/img/main/main-dashboard.png',
                 accessLevel: 1,
             },
             {
@@ -61,13 +61,13 @@ const Main = () => {
                 name: '분석',
                 imgSrc: '/img/main/main-analytics.png',
                 accessLevel: 1,
-                child: [
-                    {
-                        id: 0,
-                        path: `/analytics`,
-                        name: '젠투 에이전트 분석',
-                    }
-                ]
+                // child: [
+                //     {
+                //         id: 0,
+                //         path: `/analytics`,
+                //         name: '젠투 에이전트 분석',
+                //     }
+                // ]
             },
             {
                 id: 10,
@@ -122,7 +122,7 @@ const Main = () => {
         const target = e.currentTarget.id;
 
         if (target === 'menu6') {
-            sessionStorage.removeItem('user');
+            sessionStorage.clear();
             navigate('/login')
         } 
     }

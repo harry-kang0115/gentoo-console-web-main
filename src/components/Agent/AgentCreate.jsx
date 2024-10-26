@@ -5,6 +5,7 @@ import { FileDownload, FileUpload } from "../Units/FileTransfer"
 import { Preview } from '../Units/Preview';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchChatbotList, updateChatbotList } from '../../apis/services/create/api';
+import { chatBotInitSettings } from '../../data/unitsData';
 
 export const AgentCreate = () => {
     const partnerId = useParams().partnerId;
@@ -113,15 +114,28 @@ export const AgentCustom = () => {
     useEffect(() => {
         fetchChatbotList(partnerId)
             .then(res => {
-                setChatbotId(res.chatbotId);
-                updateSetting('logoInput', res.profileImg);
-                updateSetting('nameInput', res.name);
-                updateSetting('colorInput', JSON.parse(res.colorCode));
-                updateSetting('greetingInput', res.greetingMessage);
-                updateSetting('recommendSizeInput', res.recommendSize);
-                updateSetting('carouselDirInput', res.imageRatio);
-                updateSetting('exceptKeyword', JSON.parse(res.exceptKeyword));
-                updateSetting('example', JSON.parse(res.examples));
+                if (!res) {
+                    res = chatBotInitSettings;
+                    setChatbotId(res.chatbotId);
+                    updateSetting('logoInput', res.profileImg);
+                    updateSetting('nameInput', res.name);
+                    updateSetting('colorInput', res.colorCode);
+                    updateSetting('greetingInput', res.greetingMessage);
+                    updateSetting('recommendSizeInput', res.recommendSize);
+                    updateSetting('carouselDirInput', res.imageRatio);
+                    updateSetting('exceptKeyword', res.exceptKeyword);
+                    updateSetting('example', res.examples);
+                } else {
+                    setChatbotId(res.chatbotId);
+                    updateSetting('logoInput', res.profileImg);
+                    updateSetting('nameInput', res.name);
+                    updateSetting('colorInput', JSON.parse(res.colorCode));
+                    updateSetting('greetingInput', res.greetingMessage);
+                    updateSetting('recommendSizeInput', res.recommendSize);
+                    updateSetting('carouselDirInput', res.imageRatio);
+                    updateSetting('exceptKeyword', JSON.parse(res.exceptKeyword));
+                    updateSetting('example', JSON.parse(res.examples));
+                }
             })
     }, [])
 

@@ -31,6 +31,10 @@ const routes = [
     children: [
       {
         path: '/',
+        element: <ChatPreview />,
+      },
+      {
+        path: '/dashboard',
         element: <Dashboard />,
       },
       {
@@ -40,10 +44,6 @@ const routes = [
       {
         path: '/agent/custom/:partnerId',
         element: <AgentCustom />,
-      },
-      {
-        path: '/agent/chatpre/:partnerId',
-        element: <ChatPreview />,
       },
       {
         path: '/agent/list/:partnerId',

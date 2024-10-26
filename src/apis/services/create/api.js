@@ -49,7 +49,7 @@ export const fetchChatbotList = async (email) => {
                 headers: {}
             }
         )
-        return response.data.chatbot[0];
+        return response.data.chatbot[0] || false;
     } catch (error) {
         console.error(`Error while calling fetchChatbotList API: ${error}`)
     }

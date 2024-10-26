@@ -3,14 +3,23 @@ import agentStyle from '../../style/agent.module.css';
 import unitsStyle from '../../style/units.module.css';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import { TableLabel } from '../Units/Label';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BotList } from './BotList';
 import { BotStat } from './BotStat';
+import Onboarding from '../Units/Onboarding';
 
 export const ChatPreview = () => {
+    const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
+    console.log('isOnboardingDone', isOnboardingDone);
+    const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
+    if (isOnboardingDone === null) {
+        sessionStorage.setItem('onboard', true)
+        setIsOnboardingEnable(true)
+    }
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const partnerType = sessionStorage.getItem('ptt');
+    const initializeState = sessionStorage.getItem('initializeState');
     // params for chatUrl build-up
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
@@ -22,8 +31,16 @@ export const ChatPreview = () => {
         else {setTabStatus([toggleInactiveStyle, toggleActiveStyle])}
     }
 
+    // useEffect(() => {
+    //     setIsOnboardingEnable(isOnboardingDone)
+    // }, [isOnboardingDone])
+
     return (
         <>
+            {
+                isOnboardingEnable &&
+                <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
+            }
             <div className={agentStyle.AgentList__Container} style={{height: '100%'}}>
                 <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
                     <div style={{width: '100%', height: 'fit-content', flex: '0 0 43px', display: 'flex', justifyContent: 'center'}}>
