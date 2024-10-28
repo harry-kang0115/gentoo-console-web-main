@@ -7,6 +7,7 @@ import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
+import TimeProgress from '../components/Units/TimeProgress';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
@@ -18,7 +19,6 @@ const Main = () => {
     const username = 'demo';
     const partnerId = sessionStorage.getItem('ptid');
     const userAccessLevel = sessionStorage.getItem('l');
-    console.log('partnerId, ', partnerId);
 
     const routes = {
         top: [
@@ -27,7 +27,7 @@ const Main = () => {
                 path: '/',
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
-                accessLevel: 1,
+                accessLevel: 0,
                 // child: [
                 //     {
                 //         id: 0,
@@ -46,21 +46,21 @@ const Main = () => {
                 path: `/agent/custom/${encodeURIComponent(partnerId)}`,
                 name: '인터페이스',
                 imgSrc: '/img/main/main-insight.png',
-                accessLevel: 1,
+                accessLevel: 0,
             },
             {
                 id: 2,
                 path: '/dashboard',
                 name: '대시보드',
                 imgSrc: '/img/main/main-dashboard.png',
-                accessLevel: 1,
+                accessLevel: 0,
             },
             {
                 id: 3,
                 path: '/analytics',
                 name: '분석',
                 imgSrc: '/img/main/main-analytics.png',
-                accessLevel: 1,
+                accessLevel: 0,
                 // child: [
                 //     {
                 //         id: 0,
@@ -90,14 +90,14 @@ const Main = () => {
                 path: '/usage',
                 name: '요금',
                 imgSrc: '/img/main/main-plans.png',
-                accessLevel: 1,
+                accessLevel: 0,
             },
             {
                 id: 5,
                 path: '',
                 name: '로그아웃',
                 imgSrc: '/img/main/main-logout.png',
-                accessLevel: 1,
+                accessLevel: 0,
             }
         ]
     };
@@ -126,7 +126,6 @@ const Main = () => {
             navigate('/login')
         } 
     }
-    console.log('rta;', routes.top[0].accessLevel, Number(userAccessLevel));
 
     return (
         <>
@@ -198,44 +197,68 @@ const Main = () => {
                                         ))}
                                     </div>
                                 </div>
-                                <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                                    <div className={mainStyle.Main__List}>
-                                        <div className={unitStyle.Flex__HLeft}>
-                                            <input
-                                                className={mainStyle.Main__List__MenuInput}
-                                                id={`menu${routes.bottom[0].id + 1}`}
-                                                type='radio'
-                                                name='menu'
-                                                onClick={() => {
-                                                    handleNavigate(routes.bottom[0].path);
-                                                    if (routes.bottom[0].child) {
-                                                        handleToggleSubMenu(routes.bottom[0].id)
-                                                    }
-                                                }}
-                                                checked={!routes.bottom[0].child && location === routes.bottom[0].path}
-                                            />
-                                            <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
-                                                <img src={routes.bottom[0].imgSrc} width={24} />
-                                                <div className='spacing-16' />
-                                                <p className='h6 fc-gray-600'>{routes.bottom[0].name}</p>
-                                                {
-                                                    routes.bottom[0].child &&
-                                                    <>
-                                                        <div className='spacing-16' />
-                                                        <img src='/img/main/main-downarrow.png' width={24} height={24} />
-                                                    </>
-                                                }
-                                            </label>
+                                <div>
+                                    {
+                                        Number(userAccessLevel) === 0 &&
+                                        <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
+                                            <div style={{width: '208px', height: '140px', background: '#f2f4fa', borderRadius: '10px', padding: '12px 16px'}}>
+                                                <div style={{display: 'flex', alignItems: 'center'}}>
+                                                    <img src='/img/units/onboard-trial-badge.png' width={50} height={21} />
+                                                    <div className='spacing-8' />
+                                                    <p className='h8 fc-gray-700'>체험 기간</p>
+                                                </div>
+                                                <div className='spacing-12' />
+                                                <TimeProgress />
+                                                <div className='spacing-12' />
+                                                <button 
+                                                    style={{width: '100%', height: '41px', border: '1px solid #e1e1e1', background: '#fff', borderRadius: '8px'}}
+                                                    onClick={() => {window.location.href='https://whattime.co.kr/waddle/pricing-consult'}}
+                                                >
+                                                    <p className='h8 fc-gray-800'>유료 전환 신청하기</p>
+                                                </button>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className={mainStyle.Main__List}>
-                                        <div className={unitStyle.Flex__HLeft}>
-                                            <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
-                                            <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
-                                                <img src={routes.bottom[1].imgSrc} width={24} />
-                                                <div className='spacing-16' />
-                                                <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>
-                                            </label>
+                                    }
+                                    <div className='spacing-24' />
+                                    <div className={mainStyle.Main__SideBar__BottomMenuBox}>
+                                        <div className={mainStyle.Main__List}>
+                                            <div className={unitStyle.Flex__HLeft}>
+                                                <input
+                                                    className={mainStyle.Main__List__MenuInput}
+                                                    id={`menu${routes.bottom[0].id + 1}`}
+                                                    type='radio'
+                                                    name='menu'
+                                                    onClick={() => {
+                                                        handleNavigate(routes.bottom[0].path);
+                                                        if (routes.bottom[0].child) {
+                                                            handleToggleSubMenu(routes.bottom[0].id)
+                                                        }
+                                                    }}
+                                                    checked={!routes.bottom[0].child && location === routes.bottom[0].path}
+                                                />
+                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
+                                                    <img src={routes.bottom[0].imgSrc} width={24} />
+                                                    <div className='spacing-16' />
+                                                    <p className='h6 fc-gray-600'>{routes.bottom[0].name}</p>
+                                                    {
+                                                        routes.bottom[0].child &&
+                                                        <>
+                                                            <div className='spacing-16' />
+                                                            <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                        </>
+                                                    }
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div className={mainStyle.Main__List}>
+                                            <div className={unitStyle.Flex__HLeft}>
+                                                <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
+                                                    <img src={routes.bottom[1].imgSrc} width={24} />
+                                                    <div className='spacing-16' />
+                                                    <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
 import { login, loginTest, signup } from '../apis/api/auth/api';
+import { getAccessLevel, storeInitData } from '../apis/services/init';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -39,17 +40,7 @@ const Login = (props) => {
                     if (res.partnerId === undefined) {
                         alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     } else {
-                        sessionStorage.setItem('ptid', res.partnerId);
-                        sessionStorage.setItem('ptt', res.partnerType);
-                        // sessionStorage.setItem('ptt', res.accountType);
-                        // sessionStorage.setItem('l', res.partnerPlan);
-                        sessionStorage.setItem('l', 1);
-                        sessionStorage.setItem('cbid', res.chatBotList[0]?.chatBotId || 1);
-                        sessionStorage.setItem('initializeState', res.initializeState);
-                        sessionStorage.setItem('isAnalyticsReady', res.isAnalyticsReady);
-                        sessionStorage.setItem('durl', res.dashboardURL);
-                        // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/656891323933/dashboards/01050b6a-48af-4729-98aa-443af297ecb0?directory_alias=gentoo');
-                        // sessionStorage.setItem('durl', 'https://ap-northeast-2.quicksight.aws.amazon.com/sn/embed/share/accounts/875564080596/dashboards/86ab2b8b-9bd7-4539-be4c-2348bf36579f?directory_alias=waddle-gentoo');
+                        storeInitData(res);
                         navigate('/');
                     }
                 })
