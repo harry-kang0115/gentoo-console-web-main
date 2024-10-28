@@ -4,10 +4,10 @@ import unitStyle from '../../style/units.module.css';
 
 const TimeProgress = () => {
     const [percentage, setPercentage] = useState();
-    // const activatedTime = sessionStorage.getItem('at');
+    const activatedTime = sessionStorage.getItem('at');
 
     useEffect(() => {
-        const time = new Date('2024-10-27T04:30:37.761Z');
+        const time = new Date(activatedTime);
         const now = new Date();
         const elapsedTime = now - time;
         const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
