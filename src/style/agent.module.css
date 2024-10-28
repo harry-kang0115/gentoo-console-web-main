@@ -69,7 +69,7 @@
   display: flex;
   justify-content: flex-end;
 }
-.AgentCustom__Button {
+.AgentCustom__Button, .AgentCustom__Button__Inactive {
   width: -moz-fit-content;
   width: fit-content;
   height: -moz-fit-content;
@@ -78,6 +78,9 @@
   background: #154cca;
   border: none;
   border-radius: 10px;
+}
+.AgentCustom__Button__Inactive {
+  background: #efefef;
 }
 
 .AgentList__Container {
