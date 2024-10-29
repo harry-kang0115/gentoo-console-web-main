@@ -1,14 +1,32 @@
+import { useEffect, useState } from "react";
 
 const Onboarding = (props) => {
     const {setIsOnboardingEnable} = props;
     const initializeState = sessionStorage.getItem('initializeState');
     const isAnalyticsReady = sessionStorage.getItem('isAnalyticsReady');
+    const userAccessLevel = sessionStorage.getItem('l');
+    const [buttonText, setButtonText] = useState();
 
     const imgSrc = (
         initializeState < 2 ?
         '/img/units/onboarding-step1.svg' :
-        '/img/units/onboarding-step2.svg'
+        (
+            userAccessLevel === 0 ?
+            '/img/units/onboarding-step2.svg' :
+            '/img/units/onboarding-step3.svg'
+        )
     )
+
+    useEffect(() => {
+        console.log('i u ', initializeState, userAccessLevel);
+        if (initializeState < 2) {
+            setButtonText('콘솔 둘러보기');
+        } else if (initializeState === 2 && userAccessLevel < 1) {
+            setButtonText('젠투 에이전트 사용하기');
+        } else {
+            setButtonText('젠투 에이전트 배포하기');
+        }
+    }, [])
 
     return (
         <div 
@@ -36,7 +54,7 @@ const Onboarding = (props) => {
                             sessionStorage.setItem('onboard', false);
                         }}
                     >
-                        <p className="h6 fc-white">젠투 에이전트 사용하기</p>
+                        <p className="h6 fc-white">{buttonText}</p>
                         <img src="/img/units/arrow-forward.png" width={20} height={20} />
                     </button>
                 </div>

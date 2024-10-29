@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { login, signup } from "../apis/api/auth/api";
 import { useNavigate } from "react-router-dom";
 import { getAccessLevel, storeInitData } from "../apis/services/init";
+import signupStyle from '../style/login.module.css';
 
 const Signup = () => {
     // auto-fill to be updated
@@ -196,7 +197,7 @@ const InputComp = (props) => {
             <input 
                 type={type} name={nameInput} id={id} 
                 placeholder={placeholder}
-                style={{width: '100%', height: '48px', background: '#f6f6f6', border: 'none', borderRadius: '10px', padding: '14px 16px'}}
+                className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
                 onChange={(e) => {
                     // if (e.currentTarget.value.length < 3) setErrorState('error')
                     // else {setErrorState(null)}
