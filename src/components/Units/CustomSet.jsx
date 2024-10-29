@@ -76,7 +76,7 @@ export const ColorInput = (props) => {
     };
 
     const handleOpenPicker = (e, idx) => {
-        e?.stopPropagation();
+        // e?.stopPropagation();
         let copy = [...openPicker];
         copy = [false, false, false];
         copy[idx] = true;
@@ -105,11 +105,11 @@ export const ColorInput = (props) => {
                     background?.map((data, idx) => {
                         return (
                             <div key={idx}>
-                                <div className={selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput}>
+                                <div className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}  onClick={(e) => handleOpenPicker(e, idx)} >
                                     <div className={customStyle.CustomSet__ColorInput__Circle} style={{background: `rgba(${data.red}, ${data.green}, ${data.blue}, ${data.alpha})`}} />
                                     <img 
                                         src='/img/units/custom-expand.png' width={24} height={24} 
-                                        onClick={(e) => handleOpenPicker(e, idx)} 
+                                        // onClick={(e) => handleOpenPicker(e, idx)} 
                                     />
                                 </div>
                                 <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>

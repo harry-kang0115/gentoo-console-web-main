@@ -33,7 +33,7 @@ export const Calendar = (props) => {
 
     return (
         <>
-            <div className={wrapStyle} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
+            <div className={`${wrapStyle} pointer`} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
                 <img src='/img/analytics/analytics-calendar.png' width={24} height={24} />
                 <span className='h6 fc-gray-600'>{displayedDate}</span>
                 <label htmlFor='datepicker' >

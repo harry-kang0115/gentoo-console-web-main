@@ -302,6 +302,13 @@ ul, ol {
   min-height: 16px;
 }
 
+.spacing-20 {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  min-height: 20px;
+}
+
 .spacing-24 {
   width: 24px;
   min-width: 24px;

@@ -36,6 +36,7 @@ export const AgentCreate = () => {
 export const AgentCustom = () => {
     const partnerId = useParams().partnerId;
     const userAccessLevel = sessionStorage.getItem('l');
+    console.log('userAccessLevel @ AgentCustom', userAccessLevel)
     let example = localStorage.getItem('example');
     example = JSON.parse(example);
 

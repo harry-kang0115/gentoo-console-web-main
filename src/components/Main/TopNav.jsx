@@ -47,16 +47,16 @@ export const TopNav = (props) => {
                     setPage('젠투 인터페이스 설정');
                     setIcon('/img/main/main-insight.png');
                     break;
-                case location.includes('agent/list'):
-                    setPage('젠투 에이전트 리스트');
-                    setIcon('/img/main/main-gentoo-agent.png');
+                case location.includes('dashboard'):
+                    setPage('대시보드');
+                    setIcon('/img/main/main-dashboard.png');
                     break;
                 case location.includes('insight'):
                     setPage('인사이트');
                     setIcon('/img/main/main-insight.png');
                     break;
                 case location.includes('analytics'):
-                    setPage('젠투 에이전트 분석');
+                    setPage('분석');
                     setIcon('/img/main/main-analytics.png');
                     break;
                 case location.includes('segment'):
@@ -68,8 +68,8 @@ export const TopNav = (props) => {
                     setIcon('/img/main/main-plans.png');
                     break;
                 default:
-                    setPage('대시보드');
-                    setIcon('/img/main/main-dashboard.png');
+                    setPage('젠투 에이전트');
+                    setIcon('/img/main/main-gentoo-agent.png');
                     break;
             }
         }, [location])

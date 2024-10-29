@@ -67,7 +67,7 @@ const routes = [
       },
       {
         path: 'usage',
-        element: <Usage />,
+        element: <Prep />,
       },
     ]
   },

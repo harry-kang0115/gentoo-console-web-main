@@ -68,19 +68,19 @@ export const KeywordList = (props) => {
                                             // }}
                                         >
                                             <td className={anlStyle.Analytics__Table__Body__underline} />
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '26px'}}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '26px'}}>
                                                 <p className='h7'>{td.ranking.rank}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{minWidth: '338px'}}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{minWidth: '338px'}}>
                                                 <p className='h7'>{td.name}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{minWidth: '72px', maxWidth: '200px'}}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{minWidth: '72px', maxWidth: '200px'}}>
                                                 <p className='h7'>{td.count}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '150px'}}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '150px'}}>
                                                 <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostRecommendedItem}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`} style={{width: '150px'}}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '150px'}}>
                                                 <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostClickedItem}</p>
                                             </td>
                                             <td className={anlStyle.Analytics__Table__Body__underline} />

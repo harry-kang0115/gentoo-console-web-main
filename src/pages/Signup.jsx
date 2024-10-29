@@ -171,7 +171,7 @@ const InputComp = (props) => {
                 updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');
             case 'password':
-                exp = /^[a-zA-Z0-9\{\}\[\]\/?.,;:|\)*~`!^\-_+<>@\#$%&\\\=\(\'\"]{4,10}$/;
+                exp = /^[a-zA-Z0-9\{\}\[\]\/?.,;:|\)*~`!^\-_+<>@\#$%&\\\=\(\'\"]{8,16}$/;
                 res = new RegExp(exp).test(value);
                 updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');

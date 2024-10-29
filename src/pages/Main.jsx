@@ -8,6 +8,7 @@ import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
 import TimeProgress from '../components/Units/TimeProgress';
+import { TimerBanner } from '../components/Units/TimerBanner';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
@@ -19,6 +20,8 @@ const Main = () => {
     const username = 'demo';
     const partnerId = sessionStorage.getItem('ptid');
     const userAccessLevel = sessionStorage.getItem('l');
+    const initializeState = sessionStorage.getItem('initializeState');
+    console.log('init s', Number(initializeState) < 2, Number(userAccessLevel) === 0);
 
     const routes = {
         top: [
@@ -199,25 +202,8 @@ const Main = () => {
                                 </div>
                                 <div>
                                     {
-                                        Number(userAccessLevel) === 0 &&
-                                        <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
-                                            <div style={{width: '208px', height: '140px', background: '#f2f4fa', borderRadius: '10px', padding: '12px 16px'}}>
-                                                <div style={{display: 'flex', alignItems: 'center'}}>
-                                                    <img src='/img/units/onboard-trial-badge.png' width={50} height={21} />
-                                                    <div className='spacing-8' />
-                                                    <p className='h8 fc-gray-700'>체험 기간</p>
-                                                </div>
-                                                <div className='spacing-12' />
-                                                <TimeProgress />
-                                                <div className='spacing-12' />
-                                                <button 
-                                                    style={{width: '100%', height: '41px', border: '1px solid #e1e1e1', background: '#fff', borderRadius: '8px'}}
-                                                    onClick={() => {window.location.href='https://whattime.co.kr/waddle/pricing-consult'}}
-                                                >
-                                                    <p className='h8 fc-gray-800'>유료 전환 신청하기</p>
-                                                </button>
-                                            </div>
-                                        </div>
+                                        (Number(userAccessLevel) === 0 && Number(initializeState) === 2) &&
+                                        <TimerBanner />
                                     }
                                     <div className='spacing-24' />
                                     <div className={mainStyle.Main__SideBar__BottomMenuBox}>
