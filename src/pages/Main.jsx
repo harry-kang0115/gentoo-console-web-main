@@ -4,7 +4,7 @@ import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
 import { TopNav } from '../components/Main/TopNav';
-import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
 import TimeProgress from '../components/Units/TimeProgress';
@@ -12,6 +12,8 @@ import { TimerBanner } from '../components/Units/TimerBanner';
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
+    const queryString = window.location.search;
+    const [searchParams, setSearchParams] = new useSearchParams(queryString);
     const [isLogin, setIsLogin] = useState(false);
     const [tryLogout, setTryLogout] = useState(false);
     const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
@@ -27,7 +29,7 @@ const Main = () => {
         top: [
             {
                 id: 0,
-                path: '/',
+                path: '/home',
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 accessLevel: 0,
@@ -46,21 +48,21 @@ const Main = () => {
             },
             {
                 id: 1,
-                path: `/agent/custom/${encodeURIComponent(partnerId)}`,
+                path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
                 name: '인터페이스',
                 imgSrc: '/img/main/main-insight.png',
                 accessLevel: 0,
             },
             {
                 id: 2,
-                path: '/dashboard',
+                path: '/home/dashboard',
                 name: '대시보드',
                 imgSrc: '/img/main/main-dashboard.png',
                 accessLevel: 0,
             },
             {
                 id: 3,
-                path: '/analytics',
+                path: '/home/analytics',
                 name: '분석',
                 imgSrc: '/img/main/main-analytics.png',
                 accessLevel: 0,
@@ -74,14 +76,14 @@ const Main = () => {
             },
             {
                 id: 10,
-                path: `/messages/segment/${encodeURIComponent(partnerId)}`,
+                path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
                 name: '세그멘테이션',
                 imgSrc: '/img/main/main-messages.png',
                 accessLevel: 4,
                 child: [
                     {
                         id: 0,
-                        path: `/messages/segment/${encodeURIComponent(partnerId)}`,
+                        path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
                         name: '세그먼트 리스트',
                     }
                 ]
@@ -90,7 +92,7 @@ const Main = () => {
         bottom: [
             {
                 id: 4,
-                path: '/usage',
+                path: '/home/usage',
                 name: '요금',
                 imgSrc: '/img/main/main-plans.png',
                 accessLevel: 0,

@@ -37,11 +37,14 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
-                    if (res.partnerId === undefined) {
+                    console.log('res', res.statusCode, res.statusCode === 302)
+                    if (res.statusCode === 302) {
+                        window.location.href = res.url;
+                    } else if (res.partnerId === undefined) {
                         alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     } else {
                         storeInitData(res);
-                        navigate('/');
+                        navigate('/home');
                     }
                 })
                 .catch(error => alert(error))
