@@ -1,28 +1,4 @@
 import axios from "axios";
-import { convertAccessLevel } from "./utils.js";
-
-// export const signup = async () => {
-//     try {
-//         const response = await axios.post(
-//             process.env.REACT_APP_SIGNUP,
-//             {
-//                 email: 's_test@email.com',
-//                 password: '1234',
-//                 company: '',
-//                 job: '',
-//             },{
-//                 headers: {}
-//             }
-//         )
-//         // response exam
-//         // "data": {
-//         //     "message": "User created successfully",
-//         //     "randomId": "xfSFVHqrCCYcvoma"
-//         // },
-//     } catch (error) {
-//         console.error(`Error while calling signup api: ${error}`)
-//     }
-// }
 
 export const signup = async (inputList, mallId = '', shopUserId = '') => {
     let payload = {};
@@ -96,19 +72,17 @@ export const login = async (email, password) => {
     }
 }
 
-export const loginTest = async () => {
+export const getAccountInfo = async (partnerId) => {
     try {
-        const response = await axios.post(
-            process.env.REACT_APP_AUTH_URL,
+        const response = await axios.get(
+            process.env.REACT_APP_ACCOUNTINFO_URL + `/${partnerId}`,
             {
-                email: 'gentoo@gentoo.com',
-                password: 'gentoo'
-            },{
+                params: {},
                 headers: {}
             }
         )
-        console.log('loginTest api res: ', response.data);
-    } catch(error) {
-        console.error(`Error while calling loginTest API: ${error}`)
+        return response.data
+    } catch (error) {
+        console.error(`Error while calling getAccountInfo api: ${error}`);
     }
 }

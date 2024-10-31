@@ -110,6 +110,7 @@ const Main = () => {
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
+        console.log('is login, ', partnerId);
         if (partnerId) setIsLogin(true);
     }, []);
 

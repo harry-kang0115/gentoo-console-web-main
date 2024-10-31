@@ -15,7 +15,9 @@ export const getAccessLevel = (partnerPlan) => {
 }
 
 export const storeInitData = (obj) => {
-    sessionStorage.setItem('ptid', obj.partnerId);
+    console.log('obj', obj);
+    const partnerId = sessionStorage.getItem('ptid');
+    sessionStorage.setItem('ptid', partnerId || obj.partnerId);
     sessionStorage.setItem('ptt', obj.partnerType);
     sessionStorage.setItem('l', getAccessLevel(obj.partnerPlan));
     sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId || 1);
