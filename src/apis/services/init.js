@@ -1,5 +1,6 @@
 
 export const getAccessLevel = (partnerPlan) => {
+    console.log('partnerPlan, ', partnerPlan);
     switch (partnerPlan) {
         case 'ENTERPRISE':
             return 4;

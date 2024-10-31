@@ -36,7 +36,7 @@ export const TimeProgress = () => {
         const remainingTime = totalDuration - elapsedTime;
 
         if (remainingTime <= 0) {
-            setPercentage(100);
+            setPercentage(0);
             sessionStorage.setItem('isExp', true);
         } else {
             const percent = (remainingTime / totalDuration) * 100;
