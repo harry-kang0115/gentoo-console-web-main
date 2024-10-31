@@ -37,9 +37,11 @@ export const TimeProgress = () => {
 
         if (remainingTime <= 0) {
             setPercentage(100);
+            sessionStorage.setItem('isExp', true);
         } else {
             const percent = (remainingTime / totalDuration) * 100;
             setPercentage(percent.toFixed(2)); // 소수점 두 자리까지 표시
+            sessionStorage.setItem('isExp', false);
         }
     }, [])
 

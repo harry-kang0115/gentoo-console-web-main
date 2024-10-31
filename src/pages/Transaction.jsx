@@ -12,8 +12,13 @@ const Transaction = () => {
         isPartner: Boolean(searchParams.get('isPartner')),
         email: searchParams.get('email'),
         shopName: searchParams.get('shopName'),
-        shopUrl: searchParams.get('shopUrl'),
+        companyName: searchParams.get('companyName'),
+        presidentName: searchParams.get('presidentName'),
+        phone: searchParams.get('phone'),
+        mallUrl: searchParams.get('mallUrl'),
     }
+
+    console.log('accountObj @ transaction', accountObj);
 
     const navigate = useNavigate();
 

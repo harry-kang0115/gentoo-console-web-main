@@ -7,7 +7,6 @@ import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Login from './Login';
-import TimeProgress from '../components/Units/TimeProgress';
 import { TimerBanner } from '../components/Units/TimerBanner';
 const Main = () => {
     const navigate = useNavigate();

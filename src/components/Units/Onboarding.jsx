@@ -8,10 +8,10 @@ const Onboarding = (props) => {
     const [buttonText, setButtonText] = useState();
 
     const imgSrc = (
-        initializeState < 2 ?
+        Number(initializeState) < 2 ?
         '/img/units/onboarding-step1.svg' :
         (
-            userAccessLevel === 0 ?
+            Number(userAccessLevel) === 0 ?
             '/img/units/onboarding-step2.svg' :
             '/img/units/onboarding-step3.svg'
         )
@@ -19,9 +19,9 @@ const Onboarding = (props) => {
 
     useEffect(() => {
         console.log('i u ', initializeState, userAccessLevel);
-        if (initializeState < 2) {
+        if (Number(initializeState) < 2) {
             setButtonText('콘솔 둘러보기');
-        } else if (initializeState === 2 && userAccessLevel < 1) {
+        } else if (Number(initializeState) === 2 && Number(userAccessLevel) < 1) {
             setButtonText('젠투 에이전트 사용하기');
         } else {
             setButtonText('젠투 에이전트 배포하기');
