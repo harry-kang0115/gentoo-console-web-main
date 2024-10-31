@@ -17,7 +17,7 @@ const Signup = () => {
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
             isValid: false,
-            value: (accountObj?.email || ''),
+            value: (accountObj?.email || 'ss'),
         },
         'signup-input-1': {
             id: 'signup-input-1',
@@ -53,7 +53,7 @@ const Signup = () => {
             labelText: '회사명',
             placeholder: '회사명을 입력해 주세요',
             isValid: false,
-            value: (accountObj?.companyName || ''),
+            value: (accountObj?.companyName || 'ss'),
         },
         'signup-input-5': {
             id: 'signup-input-5',
@@ -62,9 +62,10 @@ const Signup = () => {
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
             isValid: false,
-            value: (accountObj?.presidentName || ''),
+            value: (accountObj?.presidentName || 'aa'),
         },
     });
+    console.log('inputList, ', inputList)
 
     const updateInputList = (id, key, val) => {
         setInputList(prev => ({
