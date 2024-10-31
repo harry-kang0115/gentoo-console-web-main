@@ -121,6 +121,8 @@ const InputComp = (props) => {
     const {idx, type, nameInput, id, labelText, placeholder, value, updateInputList} = props;
     const [errorState, setErrorState] = useState();
 
+    console.log('value @ input comp', value);
+
     const getHelpMessage = (helpType) => {
         if (helpType === null) return;
         const helpMessage = getErrorMessages(nameInput);
