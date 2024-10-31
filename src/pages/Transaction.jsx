@@ -9,7 +9,7 @@ const Transaction = () => {
         provider: searchParams.get('provider'),
         mallId: searchParams.get('mallId'),
         shopUserId: searchParams.get('userId'),
-        isPartner: Boolean(searchParams.get('isPartner')),
+        isPartner: JSON.parse(searchParams.get('isPartner')),
         email: searchParams.get('email'),
         shopName: searchParams.get('shopName'),
         companyName: searchParams.get('companyName'),
