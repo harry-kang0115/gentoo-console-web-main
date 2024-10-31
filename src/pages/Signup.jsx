@@ -16,7 +16,7 @@ const Signup = () => {
             type: 'email',
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
-            isValid: false,
+            isValid: (accountObj?.email && true) || false,
             value: (accountObj?.email || ''),
         },
         'signup-input-1': {
@@ -43,7 +43,7 @@ const Signup = () => {
             type: 'text',
             labelText: '쇼핑몰 주소',
             placeholder: 'www.gentooai.com',
-            isValid: false,
+            isValid: (accountObj?.mallUrl && true) || false,
             value: (accountObj?.mallUrl || ''),
         },
         'signup-input-4': {
@@ -52,7 +52,7 @@ const Signup = () => {
             type: 'text',
             labelText: '회사명',
             placeholder: '회사명을 입력해 주세요',
-            isValid: false,
+            isValid: (accountObj?.companyName && true) || false,
             value: (accountObj?.companyName || ''),
         },
         'signup-input-5': {
@@ -61,7 +61,7 @@ const Signup = () => {
             type: 'text',
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
-            isValid: false,
+            isValid: (accountObj?.presidentName && true) || false,
             value: (accountObj?.presidentName || ''),
         },
     });
