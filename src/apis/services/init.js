@@ -1,13 +1,13 @@
 
 export const getAccessLevel = (partnerPlan) => {
     switch (partnerPlan) {
-        case 'Enterprise':
+        case 'ENTERPRISE':
             return 4;
-        case 'Expert':
+        case 'EXPERT':
             return 3;
-        case 'Advanced':
+        case 'ADVANCED':
             return 2;
-        case 'Pro':
+        case 'PRO':
             return 1;
         default:
             return 0;
