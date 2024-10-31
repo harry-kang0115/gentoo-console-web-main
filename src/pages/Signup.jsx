@@ -189,6 +189,7 @@ const InputComp = (props) => {
             default:
                 res = value.length > 0;
                 updateInputList(id, 'isValid', res);
+                console.log('other validation, ', id, res);
                 return '';
         }
     }
