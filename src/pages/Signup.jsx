@@ -166,6 +166,7 @@ const InputComp = (props) => {
 
     const validateInput = (e) => {
         const value = e.currentTarget.value;
+        console.log('validation, ', value);
         // const value = 'test@email.com'
         let exp;
         let res;
