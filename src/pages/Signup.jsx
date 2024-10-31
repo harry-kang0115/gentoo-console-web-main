@@ -17,7 +17,7 @@ const Signup = () => {
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
             isValid: false,
-            value: (accountObj?.email || 'ss'),
+            value: (accountObj?.email || ''),
         },
         'signup-input-1': {
             id: 'signup-input-1',
@@ -53,7 +53,7 @@ const Signup = () => {
             labelText: '회사명',
             placeholder: '회사명을 입력해 주세요',
             isValid: false,
-            value: (accountObj?.companyName || 'ss'),
+            value: (accountObj?.companyName || ''),
         },
         'signup-input-5': {
             id: 'signup-input-5',
@@ -62,10 +62,9 @@ const Signup = () => {
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
             isValid: false,
-            value: (accountObj?.presidentName || 'aa'),
+            value: (accountObj?.presidentName || ''),
         },
     });
-    console.log('inputList, ', inputList)
 
     const updateInputList = (id, key, val) => {
         setInputList(prev => ({
@@ -105,7 +104,7 @@ const Signup = () => {
                         Object.keys(inputList).map((key, idx) => {
                             return (
                                 <div key={idx}>
-                                    <InputComp idx={idx} type={inputList[key].type} nameInput={inputList[key].nameInput} id={inputList[key].id} labelText={inputList[key].labelText} placeholder={inputList[key].placeholder} updateInputList={updateInputList} />
+                                    <InputComp idx={idx} type={inputList[key].type} nameInput={inputList[key].nameInput} id={inputList[key].id} labelText={inputList[key].labelText} placeholder={inputList[key].placeholder} value={inputList[key].value} updateInputList={updateInputList} />
                                 </div>
                             )
                         })
@@ -119,7 +118,7 @@ const Signup = () => {
 }
 
 const InputComp = (props) => {
-    const {idx, type, nameInput, id, labelText, placeholder, updateInputList} = props;
+    const {idx, type, nameInput, id, labelText, placeholder, value, updateInputList} = props;
     const [errorState, setErrorState] = useState();
 
     const getHelpMessage = (helpType) => {
@@ -202,6 +201,7 @@ const InputComp = (props) => {
             <input 
                 type={type} name={nameInput} id={id} 
                 placeholder={placeholder}
+                autoComplete={value}
                 className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
                 onChange={(e) => {
                     // if (e.currentTarget.value.length < 3) setErrorState('error')
