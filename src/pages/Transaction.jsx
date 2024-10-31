@@ -16,7 +16,10 @@ const Transaction = () => {
         presidentName: searchParams.get('presidentName'),
         phone: searchParams.get('phone'),
         mallUrl: searchParams.get('mallUrl'),
+        baseDomain: searchParams.get('baseDomain'),
     }
+
+    sessionStorage.setItem('accountObj', JSON.stringify(accountObj));
 
     console.log('accountObj @ transaction', accountObj);
 

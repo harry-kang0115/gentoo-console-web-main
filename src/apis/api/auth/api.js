@@ -24,7 +24,7 @@ import { convertAccessLevel } from "./utils.js";
 //     }
 // }
 
-export const signup = async (inputList) => {
+export const signup = async (inputList, mallId = '', shopUserId = '') => {
     let payload = {};
     for (const [key, val] of Object.entries(inputList)) {
         payload[val.nameInput] = val.value;
@@ -39,6 +39,8 @@ export const signup = async (inputList) => {
                 partnerCompanyName: payload.partnerCompanyName,
                 mallUrl: payload.mallUrl,
                 manager: payload.manager,
+                cafe24MallId: mallId,
+                cafe24UserId: shopUserId,
             },{
                 headers: {}
             }

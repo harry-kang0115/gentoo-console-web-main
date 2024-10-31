@@ -6,6 +6,8 @@ import signupStyle from '../style/login.module.css';
 
 const Signup = () => {
     // auto-fill to be updated
+    const accountObj = JSON.parse(sessionStorage.getItem('accountObj'));
+    console.log('signup, ', accountObj);
     const [enableButton, setEnableButton] = useState(false);
     const [inputList, setInputList] = useState({
         'signup-input-0': {
@@ -15,7 +17,7 @@ const Signup = () => {
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
             isValid: false,
-            value: '',
+            value: (accountObj?.email || ''),
         },
         'signup-input-1': {
             id: 'signup-input-1',
@@ -42,7 +44,7 @@ const Signup = () => {
             labelText: '쇼핑몰 주소',
             placeholder: 'www.gentooai.com',
             isValid: false,
-            value: '',
+            value: (accountObj?.mallUrl || ''),
         },
         'signup-input-4': {
             id: 'signup-input-4',
@@ -51,6 +53,7 @@ const Signup = () => {
             labelText: '회사명',
             placeholder: '회사명을 입력해 주세요',
             isValid: false,
+            value: (accountObj?.companyName || ''),
         },
         'signup-input-5': {
             id: 'signup-input-5',
@@ -59,6 +62,7 @@ const Signup = () => {
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
             isValid: false,
+            value: (accountObj?.presidentName || ''),
         },
     });
 
@@ -107,7 +111,7 @@ const Signup = () => {
                     }
                 </div>
                 <div className="spacing-24" />
-                <SignupButton isActive={enableButton} signup={signup} inputList={inputList}/>
+                <SignupButton isActive={enableButton} signup={signup} inputList={inputList} accountObj={accountObj} />
             </div>
         </div>
     )
@@ -212,11 +216,11 @@ const InputComp = (props) => {
 }
 
 const SignupButton = (props) => {
-    const {isActive, signup, inputList} = props;
+    const {isActive, signup, inputList, accountObj} = props;
     const navigate = useNavigate();
 
     const handleSubmit = () => {
-        signup(inputList)
+        signup(inputList, accountObj.mallId, accountObj.shopUserId)
             .then(res => {
                 if(res.success) {
                     sessionStorage.setItem('ptid', res.partnerId);
