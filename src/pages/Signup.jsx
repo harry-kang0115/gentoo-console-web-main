@@ -121,8 +121,6 @@ const InputComp = (props) => {
     const {idx, type, nameInput, id, labelText, placeholder, value, updateInputList} = props;
     const [errorState, setErrorState] = useState();
 
-    console.log('value @ input comp', value);
-
     const getHelpMessage = (helpType) => {
         if (helpType === null) return;
         const helpMessage = getErrorMessages(nameInput);
@@ -203,7 +201,7 @@ const InputComp = (props) => {
             <input 
                 type={type} name={nameInput} id={id} 
                 placeholder={placeholder}
-                autoComplete={value}
+                value={value}
                 className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
                 onChange={(e) => {
                     // if (e.currentTarget.value.length < 3) setErrorState('error')
