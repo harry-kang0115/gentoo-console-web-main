@@ -78,6 +78,7 @@ const Signup = () => {
 
     const validLoop = () => {
         for (const [key, value] of Object.entries(inputList)) {
+            console.log('valid loop', inputList[key], inputList[key].isValid);
             if (!inputList[key].isValid) return false;
         }
         return true;
@@ -190,7 +191,7 @@ const InputComp = (props) => {
                 res = value.length > 0;
                 updateInputList(id, 'isValid', res);
                 console.log('other validation, ', id, res);
-                return (res ? '' : 'error');
+                return '';
         }
     }
 
