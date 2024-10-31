@@ -26,6 +26,7 @@ export const TimerBanner = () => {
 
 export const TimeProgress = () => {
     const [percentage, setPercentage] = useState();
+    const [remainingDay, setRemainingDay] = useState();
     const activatedTime = sessionStorage.getItem('at');
 
     useEffect(() => {
@@ -34,6 +35,7 @@ export const TimeProgress = () => {
         const elapsedTime = now - time;
         const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
         const remainingTime = totalDuration - elapsedTime;
+        setRemainingDay(remainingTime < 0 ? 0 : Math.floor((remainingTime) / (24 * 60 * 60 * 1000)));
 
         if (remainingTime <= 0) {
             setPercentage(0);
@@ -51,7 +53,7 @@ export const TimeProgress = () => {
                 <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
             </div>
             <div className='spacing-8' />
-            <p className='h12 fc-prim-800'>체험 기간이 7일 남았습니다</p>
+            <p className='h12 fc-prim-800'>체험 기간이 {remainingDay}일 남았습니다</p>
         </>
     )
 }

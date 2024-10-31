@@ -5,7 +5,7 @@ import { getAccessLevel, storeInitData } from "../apis/services/init";
 import signupStyle from '../style/login.module.css';
 
 const Signup = () => {
-    // auto-fill to be updated
+    // auto-fill
     const accountObj = JSON.parse(sessionStorage.getItem('accountObj'));
     console.log('signup, ', accountObj);
     const [enableButton, setEnableButton] = useState(false);
