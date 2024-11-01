@@ -22,7 +22,6 @@ const Main = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const userAccessLevel = sessionStorage.getItem('l');
     const initializeState = sessionStorage.getItem('initializeState');
-    console.log('init s', Number(initializeState) < 2, Number(userAccessLevel) === 0);
 
     const routes = {
         top: [
@@ -110,7 +109,6 @@ const Main = () => {
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
-        console.log('is login, ', partnerId);
         if (partnerId) setIsLogin(true);
     }, []);
 

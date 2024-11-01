@@ -7,7 +7,6 @@ import signupStyle from '../style/login.module.css';
 const Signup = () => {
     // auto-fill
     const accountObj = JSON.parse(sessionStorage.getItem('accountObj'));
-    console.log('signup, ', accountObj);
     const [enableButton, setEnableButton] = useState(false);
     const [inputList, setInputList] = useState({
         'signup-input-0': {
@@ -78,7 +77,6 @@ const Signup = () => {
 
     const validLoop = () => {
         for (const [key, value] of Object.entries(inputList)) {
-            console.log('valid loop', inputList[key], inputList[key].isValid);
             if (!inputList[key].isValid) return false;
         }
         return true;
@@ -167,7 +165,6 @@ const InputComp = (props) => {
 
     const validateInput = (e) => {
         const value = e.currentTarget.value;
-        console.log('validation, ', value);
         // const value = 'test@email.com'
         let exp;
         let res;
@@ -190,7 +187,6 @@ const InputComp = (props) => {
             default:
                 res = value.length > 0;
                 updateInputList(id, 'isValid', res);
-                console.log('other validation, ', id, res);
                 return '';
         }
     }

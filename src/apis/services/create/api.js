@@ -73,7 +73,6 @@ export const updateChatbotList = async (chatbotId, settingsObj) => {
                 headers: {}
             }
         )
-        console.log('updateChatbotList results: ', response.data.message);
     } catch (error) {
         console.error(`Error while calling updateChatbotList API: ${error}`);
     }

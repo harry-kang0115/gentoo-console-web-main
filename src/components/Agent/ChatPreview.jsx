@@ -10,7 +10,6 @@ import Onboarding from '../Units/Onboarding';
 
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
-    console.log('isOnboardingDone', isOnboardingDone);
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
     if (isOnboardingDone === null) {
         sessionStorage.setItem('onboard', true)

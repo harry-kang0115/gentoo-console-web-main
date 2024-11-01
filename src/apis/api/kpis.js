@@ -199,7 +199,6 @@ export const postMsgLike = async (data) => {
             }
         });
 
-        console.log('postMsgLike on success');
     } catch (error) {
         console.error(`Error while calling post msg like API: ${error.message}`);
         throw error;

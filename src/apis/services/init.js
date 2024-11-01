@@ -1,6 +1,5 @@
 
 export const getAccessLevel = (partnerPlan) => {
-    console.log('partnerPlan, ', partnerPlan);
     switch (partnerPlan) {
         case 'ENTERPRISE':
             return 4;
@@ -16,7 +15,6 @@ export const getAccessLevel = (partnerPlan) => {
 }
 
 export const storeInitData = (obj) => {
-    console.log('obj', obj);
     const partnerId = sessionStorage.getItem('ptid');
     sessionStorage.setItem('ptid', partnerId || obj.partnerId);
     sessionStorage.setItem('ptt', obj.partnerType);

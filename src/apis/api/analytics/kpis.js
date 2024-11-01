@@ -209,21 +209,3 @@ export const getBookmarkKeyword = async (randomId, itemId) => {
         console.error(`Error while calling getBookmarkKeyword API: ${error}`)
     }
 }
-
-export const testApi = async () => {
-    try {
-        const response = await axios.get('https://slch7uufzk.execute-api.ap-northeast-2.amazonaws.com/'+'api/console/analytics/v1/ranking/entity', {
-            params: {
-                userId: 'test',
-                from: '2024-09-23',
-                to: '2024-09-30',
-                email: 'test@test.com',
-                chatBotId: '13',
-            }
-        })
-
-        console.log('testapi res, ', response);
-    } catch (error) {
-        console.error('testapi error, ', error);
-    }
-}

@@ -37,7 +37,6 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
-                    console.log('res', res.statusCode, res.statusCode === 302)
                     if (res.statusCode === 302) {
                         window.location.href = res.url;
                     } else if (res.partnerId === undefined) {

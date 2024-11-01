@@ -14,7 +14,6 @@ export const postSegmentFilters = async (segName, userId, filters, from, to) => 
                 headers: {}
             }
         )
-        console.log('postSegmentFilters res, ', response.data.data);
     } catch (error) {
         console.error(`Error while calling postSegmentFilters API: ${error}`);
     }

@@ -39,7 +39,6 @@ export const TopNav = (props) => {
         const [icon, setIcon] = useState('');
 
         useEffect(() => {
-            console.log(location);
             switch(true) {
                 case location.includes('agent/chatpre'):
                     setPage('젠투 에이전트');
