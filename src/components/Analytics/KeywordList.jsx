@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { cardKeywordData, cardProductData, initKeywordCardData, initKeywordTrendData, initProductCardData, keyword10Data, keywordCardData, keywordTrendData } from '../../data/analyticsData';
 import anlStyle from '../../style/analytics.module.css';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { getKeyword10, getKeywordRelated, getModalGraphData, getModalKeyword, getModalProduct } from '../../apis/api/analytics/kpis';
+import { getAnalyticsEntity, getAnalyticsExample, getModalGraphData, getModalKeyword, getModalProduct } from '../../apis/api/analytics/kpis';
 import { convertModalGraphData } from '../../apis/api/analytics/utils';
 
 export const KeywordList = (props) => {
     const {from, to} = props;
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const userId = sessionStorage.getItem('user');
-    const [keywordData, setKeywordData] = useState();
+    const userId = sessionStorage.getItem('ptid');
+    const [exampleData, setExampleData] = useState();
     const [modalData, setModalData] = useState(
         {
             rank: '',
@@ -27,15 +27,15 @@ export const KeywordList = (props) => {
     }
     
     useEffect(() => {
-        getKeyword10(userId, from, to)
-            .then(res => setKeywordData(res));
+        getAnalyticsExample(userId, from, to)
+            .then(res => setExampleData(res));
     }, [from, to])
 
     return (
         <>
-            <p className='h4 fc-gray-700'>🔥 키워드 TOP 10</p>
+            <p className='h4 fc-gray-700'>🏆 시작 예시 문구 순위</p>
             <div className='spacing-4' />
-            <p className='h7 fc-gray-600'>설정한 기간 동안 사용자의 대화에서 가장 많이 검색된 상위 10개의 키워드를 보여줍니다.</p>
+            <p className='h7 fc-gray-600'>대화 시작 시 제공되는 예시 문구의 선택 빈도를 보여줍니다</p>
             <div className='spacing-16' />
             <hr className={anlStyle.Analytics__BreakLine} />
             <div className='spacing-32' />
@@ -58,33 +58,30 @@ export const KeywordList = (props) => {
                     </thead>
                     <tbody>
                             {
-                                keywordData?.map((td, idx) => {
+                                exampleData?.map((td, idx) => {
                                     return (
                                         <tr 
                                             key={idx}
-                                            onClick={() => {
-                                                updateModalData(td)
-                                                setIsModalOpen(true)
-                                            }}
+                                            // onClick={() => {
+                                            //     updateModalData(td)
+                                            //     setIsModalOpen(true)
+                                            // }}
                                         >
                                             <td className={anlStyle.Analytics__Table__Body__underline} />
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
-                                                <p className='h7'>{td.rank}</p>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '26px'}}>
+                                                <p className='h7'>{td.ranking.rank}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
-                                                <p className='h7'>{td.keyword}</p>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{minWidth: '338px'}}>
+                                                <p className='h7'>{td.name}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
-                                                <p className='h7'>{td.entity}</p>
-                                            </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{minWidth: '72px', maxWidth: '200px'}}>
                                                 <p className='h7'>{td.count}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
-                                                <p className='h7'>{td.mostTotalCountItem}</p>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '150px'}}>
+                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostRecommendedItem}</p>
                                             </td>
-                                            <td className={`${anlStyle.Analytics__Table__Body__underline} pointer`}>
-                                                <p className='h7'>{td.mostClickedCountItem}</p>
+                                            <td className={`${anlStyle.Analytics__Table__Body__underline} `} style={{width: '150px'}}>
+                                                <p className='h7' style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{td.mostClickedItem}</p>
                                             </td>
                                             <td className={anlStyle.Analytics__Table__Body__underline} />
                                         </tr>
@@ -94,7 +91,7 @@ export const KeywordList = (props) => {
                     </tbody>
                 </table>
                 {
-                    keywordData?.length === 0 &&
+                    exampleData?.length === 0 &&
                     <div className={'flex flexcol f-center'}>
                         <div className='spacing-56' />
                         <img src='/img/messages/messages-nodata.png' width={64} height={33} />
@@ -105,7 +102,7 @@ export const KeywordList = (props) => {
                     </div>
                 }
             </div>
-            {
+            {/* {
                 isModalOpen ?
                 <div className={anlStyle.Analytics__Dimmed}>
                     <KeywordModal 
@@ -116,14 +113,14 @@ export const KeywordList = (props) => {
                     />
                 </div> :
                 null
-            }
+            } */}
         </>
     )
 }
 
 export const KeywordModal = (props) => {
     const {setIsModalOpen, modalData, from, to} = props;
-    const userId = sessionStorage.getItem('user');
+    const userId = sessionStorage.getItem('ptid');
     const [productCardData, setProductCardData] = useState(initProductCardData);
     const [keywordCardData, setKeywordCardData] = useState(initKeywordCardData);
     const [graphData, setGraphData] = useState(initKeywordTrendData);

@@ -14,7 +14,6 @@
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
   padding: 24px;
-  cursor: pointer;
 }
 .Analytics__Header__Tab__selected {
   border-bottom: 2px solid #154cca;
@@ -55,7 +54,7 @@
 .Analytics__Table__Head, .Analytics__KeywordModal__TableHead, .Analytics__Table__Head__gray {
   word-break: keep-all;
   padding: 16px 8px;
-  text-align: left;
+  text-align: center;
   background: #f2f4fa;
   border-bottom: 2px solid #e1e1e1;
 }
@@ -65,7 +64,7 @@
 .Analytics__Table__Body, .Analytics__KeywordModal__TableBody, .Analytics__Table__Body__underline {
   word-break: break-all;
   padding: 24px 8px;
-  text-align: left;
+  text-align: center;
 }
 .Analytics__Table__Body__underline {
   border-bottom: 1px solid #e1e1e1;
@@ -205,6 +204,8 @@
   height: 62px;
   padding: 16px;
   border-radius: 10px;
+  display: flex;
+  align-items: center;
 }
 .Calendar__Selection__List:hover {
   background: #bbc8e5;

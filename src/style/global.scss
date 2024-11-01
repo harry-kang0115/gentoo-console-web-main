@@ -104,14 +104,14 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
 .h6 {
   font-family: 'pretendard', sans-serif;
   font-size: 15px;
-  line-height: 18px;
+  line-height: 19px;
   font-weight: $font-weight-bold;
 }
 
 .h7 {
   font-family: 'pretendard', sans-serif;
   font-size: 15px;
-  line-height: 21px;
+  line-height: 19px;
   font-weight: $font-weight-regular;
 }
 
@@ -306,6 +306,13 @@ ul, ol {
   min-width: $spacing16;
   height: $spacing16;
   min-height: $spacing16;
+}
+
+.spacing-20 {
+  width: $spacing20;
+  min-width: $spacing20;
+  height: $spacing20;
+  min-height: $spacing20;
 }
 
 .spacing-24 {

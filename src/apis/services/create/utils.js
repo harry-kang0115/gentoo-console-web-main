@@ -43,7 +43,6 @@ export const convertEmail = (email) => {
     if (match) {
         const id = match[1];
         const domainWithoutTld = match[2];
-        console.log('matched email', id, domainWithoutTld);
         return `${id}_${domainWithoutTld}`;
     } else {
         return email
@@ -51,7 +50,6 @@ export const convertEmail = (email) => {
 }
 
 export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCreating, dispatch) => {
-    console.log('readXLSX func called', file);
     const reader = new FileReader();
 
     reader.onload = (e) => {
@@ -63,7 +61,6 @@ export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCrea
         const res = XLSX.utils.sheet_to_json(sheet, { header: 1 });
         const truncatedRes = res.slice(3, 34);
         let convertedRes = convertKey(truncatedRes);
-        console.log('convertedRes', convertedRes);
         convertedRes = JSON.stringify(convertedRes);
 
         const blob = new Blob([convertedRes], { type: 'application/json' });
@@ -81,7 +78,6 @@ export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCrea
         upsertXLSX(formData, setCheckState)
             .then(
                 (res) => {
-                    console.log('upsert xlsx, ', res);
                     setUploadedState(res?.status);
                     localStorage.setItem('example', JSON.stringify(res?.example));
                     setIsCreating(false);
@@ -93,7 +89,6 @@ export const readXLSX = (file, email, setCheckState, setUploadedState, setIsCrea
 }
 
 export const importXLSX = (uploaded, email, setCheckState, setUploadedState, setIsCreating, dispatch) => {
-    console.log('importXLSX func called', uploaded);
     if (uploaded) {
         setIsCreating(true);
         readXLSX(uploaded, email, setCheckState, setUploadedState, setIsCreating, dispatch);
@@ -101,7 +96,6 @@ export const importXLSX = (uploaded, email, setCheckState, setUploadedState, set
 }
 
 export const uploadImg = (file, updateSetting) => {
-    console.log('uploadImg func called');
     const formData = new FormData();
     formData.append('file', file);
     

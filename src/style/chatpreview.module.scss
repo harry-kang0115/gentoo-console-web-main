@@ -1,0 +1,41 @@
+@import './guideVar.scss';
+
+.AgentToggle {
+    &__wrap {
+        display: inline-flex;
+        padding: 2px;
+        align-items: center;
+        border-radius: 8px;
+        background: $color-gray-200;
+    }
+
+    &__active {
+        display: flex;
+        width: 160px;
+        min-width: 160px;
+        height: 43px;
+        padding: 12px 0;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        background: $color-white;
+        cursor: pointer;
+    }
+
+    &__inactive {
+        display: flex;
+        width: 160px;
+        min-width: 160px;
+        height: 43px;
+        padding: 12px 0;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        background: $color-gray-200;
+        cursor: pointer;
+
+        p {
+            color: $color-gray-500;
+        }
+    }
+}

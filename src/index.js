@@ -20,27 +20,38 @@ import store from './redux/store.js'
 import { AgentList } from './components/Agent/AgentList.jsx';
 import Segment from './components/Messages/Segment.jsx';
 import Login from './pages/Login.jsx';
+import { ChatPreview } from './components/Agent/ChatPreview.jsx';
+import Signup from './pages/Signup.jsx';
+import Transaction from './pages/Transaction.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
   {
     path: '',
+    element: <Transaction />,
+  },
+  {
+    path: 'home',
     element: <Main />,
     children: [
       {
-        path: '/',
+        path: '',
+        element: <ChatPreview />,
+      },
+      {
+        path: 'dashboard',
         element: <Dashboard />,
       },
       {
-        path: '/agent/create/:email',
+        path: 'agent/create/:partnerId',
         element: <AgentCreate />,
       },
       {
-        path: '/agent/custom/:email',
+        path: 'agent/custom/:partnerId',
         element: <AgentCustom />,
       },
       {
-        path: '/agent/list/:email',
+        path: 'agent/list/:partnerId',
         element: <AgentList />,
       },
       {
@@ -56,18 +67,22 @@ const routes = [
         element: <Product />,
       },
       {
-        path: '/messages/segment/:email',
+        path: 'messages/segment/:partnerId',
         element: <Segment />,
       },
       {
         path: 'usage',
-        element: <Usage />,
+        element: <Prep />,
       },
     ]
   },
   {
     path: 'login',
     element: <Login />,
+  },
+  {
+    path: 'signup',
+    element: <Signup />,
   },
   {
     path: 'dlst',
@@ -98,6 +113,10 @@ const routes = [
   {
     path: 'test',
     element: <CompTest />
+  },
+  {
+    path: 'test2',
+    element: <Transaction />
   }
 ]
 

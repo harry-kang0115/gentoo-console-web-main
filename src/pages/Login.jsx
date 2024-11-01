@@ -5,7 +5,8 @@ import { colorSet, colors } from '../style/colorVar';
 import { useEffect, useState } from 'react';
 import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
-import { login, signup } from '../apis/api/auth/api';
+import { login, loginTest, signup } from '../apis/api/auth/api';
+import { getAccessLevel, storeInitData } from '../apis/services/init';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -36,13 +37,16 @@ const Login = (props) => {
         else {
             login(inputId, inputPW)
                 .then(res => {
-                    if(res.randomId === undefined) alert('아이디 또는 비밀번호를 다시 확인하세요.');
-                    else {
-                        sessionStorage.setItem('user', res.randomId)
-                        navigate('/');
+                    if (res.statusCode === 302) {
+                        window.location.href = res.url;
+                    } else if (res.partnerId === undefined) {
+                        alert('아이디 또는 비밀번호를 다시 확인하세요.');
+                    } else {
+                        storeInitData(res);
+                        navigate('/home');
                     }
                 })
-                .catch(error => alert('아이디 또는 비밀번호를 다시 확인하세요.'))
+                .catch(error => alert(error))
         }
     };
 
@@ -55,9 +59,8 @@ const Login = (props) => {
             <div className={loginStyle.Login__Right}>
                 <img src='/img/units/gentoo-symbol.png' width={56} height={56}/>
                 <div className='spacing-24' />
-                <p className='h4 fc-gray-700'>풀퍼널 고객 인게이지먼트 솔루션, 젠투</p>
-                <div className='spacing-8' />
-                <p className='h7 fc-gray-600'>대화부터 데이터 분석, 세그먼트까지</p>
+                <p className='h4 fc-gray-700'>고객과 대화하며 고객을 이해하는</p>
+                <p className='h4 fc-gray-700'>인게이지먼트 솔루션, 젠투</p>
                 <div className='spacing-40' />
                 <div className={loginStyle.Login__InputWrap}>
                     <input
@@ -88,9 +91,6 @@ const Login = (props) => {
                     <p className='h6 fc-gray-500'>로그인</p>
                 </button>
                 <div className='spacing-24' />
-                <div className={loginStyle.Login__InputWrap}>
-                    <p className='h7 fc-gray-500'>문의하기</p>
-                </div>
                 <div className={loginStyle.Login__InputWrap} style={{height: '1px'}}>
                     <div className={unitStyle.Break__Hr} />
                 </div>
@@ -101,7 +101,7 @@ const Login = (props) => {
                     className={loginStyle.Login__DemoButton}
                     onClick={(e) => {
                         e.preventDefault();
-                        window.location.href = 'https://demo.gentooai.com/register'
+                        window.location.href = 'https://demo.gentooai.com/mockup/dlst'
                     }}
                 >
                     <p className='h6 fc-gray-800'>데모 체험으로 바로가기🚀</p>

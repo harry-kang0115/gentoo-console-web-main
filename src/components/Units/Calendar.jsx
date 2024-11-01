@@ -5,6 +5,7 @@ import DatePicker, { registerLocale } from "react-datepicker";
 import { ko } from 'date-fns/locale/ko';
 import "react-datepicker/dist/react-datepicker.css";
 import '../../style/datePicker.css';
+import { getRecentMonday } from '../../apis/api/utils';
 
 registerLocale('ko', ko)
 
@@ -32,7 +33,7 @@ export const Calendar = (props) => {
 
     return (
         <>
-            <div className={wrapStyle} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
+            <div className={`${wrapStyle} pointer`} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
                 <img src='/img/analytics/analytics-calendar.png' width={24} height={24} />
                 <span className='h6 fc-gray-600'>{displayedDate}</span>
                 <label htmlFor='datepicker' >
@@ -95,16 +96,25 @@ export const Calendar = (props) => {
 const Selection = (props) => {
     const { type, handleClickDate, handleCustomDate } = props;
     let today = new Date();
+    let recentMonday = getRecentMonday();
     let yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
     let past3 = new Date();
     past3.setDate(today.getDate() - 3);
-    let past7 = new Date();
-    past7.setDate(today.getDate() - 7);
-    let past14 = new Date();
-    past14.setDate(today.getDate() - 14);
+    let past7 = new Date(recentMonday);
+    past7.setDate(recentMonday.getDate() - 7);
+    console.log('past7', recentMonday.getDate(), past7, past7.getMonth());
+    let past14 = new Date(recentMonday);
+    past14.setDate(recentMonday.getDate() - 14);
+    console.log('past14', recentMonday.getDate(), past14);
+    let past21 = new Date(recentMonday);
+    past21.setDate(recentMonday.getDate() - 21);
+    let past28 = new Date(recentMonday);
+    past28.setDate(recentMonday.getDate() - 28);
     let past30 = new Date(); 
     past30.setDate(today.getDate() - 30);
+    let past35 = new Date(recentMonday);
+    past35.setDate(recentMonday.getDate() - 35);
     let monthStart = new Date();
     monthStart.setDate(1);
     let startDay = new Date('2024-02-21');
@@ -114,11 +124,16 @@ const Selection = (props) => {
     }
     
     let formattedToday = formatDate(today.getMonth(), today.getDate(), today.getFullYear());
+    let formattedRecentMonday = formatDate(recentMonday.getMonth(), recentMonday.getDate(), recentMonday.getFullYear());
     let formattedYesterday = formatDate(yesterday.getMonth(), yesterday.getDate(), yesterday.getFullYear());
     let formattedPast3 = formatDate(past3.getMonth(), past3.getDate(), past3.getFullYear());
     let formattedPast7 = formatDate(past7.getMonth(), past7.getDate(), past7.getFullYear());
+    console.log('fo p7', formattedPast7, past7, past7.getMonth(), past7.getDate(), past7.getFullYear());
     let formattedPast14 = formatDate(past14.getMonth(), past14.getDate(), past14.getFullYear());
+    let formattedPast21 = formatDate(past21.getMonth(), past21.getDate(), past21.getFullYear());
+    let formattedPast28 = formatDate(past28.getMonth(), past28.getDate(), past28.getFullYear());
     let formattedPast30 = formatDate(past30.getMonth(), past30.getDate(), past30.getFullYear());
+    let formattedPast35 = formatDate(past35.getMonth(), past35.getDate(), past35.getFullYear());
     let formattedThisMonth = formatDate(today.getMonth(), 1, today.getFullYear());
     let formattedStartDay = formatDate(startDay.getMonth(), startDay.getDate(), startDay.getFullYear());
 
@@ -127,33 +142,50 @@ const Selection = (props) => {
             <div style={{width: '345px', borderRight: '1px solid #eee'}}>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
-                    data-value={formattedToday} 
-                    data-start={today}
+                    data-value={`${formattedPast7}~${formattedRecentMonday}`} 
+                    data-start={past7}
+                    data-end={recentMonday}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h8'>오늘</p>
-                    <p className='h10'>{formattedToday}</p>
+                    <p className='h10'>{formattedPast7} - {formattedRecentMonday}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
                     data-value={formattedYesterday} 
-                    data-start={yesterday}
+                    data-start={past14}
+                    data-end={past7}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h8'>어제</p>
-                    <p className='h10'>{formattedYesterday}</p>
+                    <p className='h10'>{formattedPast14} - {formattedPast7}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
-                    data-value={`${formattedPast7}~${formattedToday}`} 
-                    data-start={past7}
-                    data-end={today}
+                    data-value={formattedYesterday} 
+                    data-start={past21}
+                    data-end={past14}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h8'>지난 7일</p>
-                    <p className='h10'>{formattedPast7} - {formattedToday}</p>
+                    <p className='h10'>{formattedPast21} - {formattedPast14}</p>
                 </div>
                 <div 
+                    className={anlStyle.Calendar__Selection__List} 
+                    data-value={formattedYesterday} 
+                    data-start={past28}
+                    data-end={past21}
+                    onClick={(e) => handleClickDate(e)}
+                >
+                    <p className='h10'>{formattedPast28} - {formattedPast21}</p>
+                </div>
+                <div 
+                    className={anlStyle.Calendar__Selection__List} 
+                    data-value={formattedYesterday} 
+                    data-start={past35}
+                    data-end={past28}
+                    onClick={(e) => handleClickDate(e)}
+                >
+                    <p className='h10'>{formattedPast35} - {formattedPast28}</p>
+                </div>
+                {/* <div 
                     className={anlStyle.Calendar__Selection__List} 
                     data-value={`${formattedPast30}~${formattedToday}`} 
                     data-start={past30}
@@ -186,7 +218,7 @@ const Selection = (props) => {
                 <div className={anlStyle.Calendar__Selection__List} data-value={`${formattedToday}~`} onClick={(e) => handleCustomDate(e)}>
                     <p className='h8'>기간 설정</p>
                     <p className='h10'>{formattedToday} -</p>
-                </div>
+                </div> */}
             </div>
         )
     } else if (type === 'segment') {

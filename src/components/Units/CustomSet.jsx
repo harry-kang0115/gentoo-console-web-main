@@ -1,6 +1,6 @@
 import customStyle from '../../style/units.module.css';
 import { SampleContents } from '../../data/unitsData';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
 
@@ -23,7 +23,8 @@ export const LogoInput = (props) => {
             <div className='spacing-32' />
             <div>
                 <label htmlFor='profile'>
-                    <img src='/img/units/preview-logoinput.png' width={80} height={80} />
+                    {/* <img src='/img/units/preview-logoinput.png' width={80} height={80} /> */}
+                    <img src={initLogo} width={80} height={80} style={{cursor: 'pointer'}}/>
                 </label>
                 <input 
                     type='file' id='profile' name='profile' accept='.png, .jpg' 
@@ -75,7 +76,7 @@ export const ColorInput = (props) => {
     };
 
     const handleOpenPicker = (e, idx) => {
-        e?.stopPropagation();
+        // e?.stopPropagation();
         let copy = [...openPicker];
         copy = [false, false, false];
         copy[idx] = true;
@@ -89,6 +90,11 @@ export const ColorInput = (props) => {
         setSelected();
         setOpenPicker([false, false, false]);
     }
+    
+    useEffect(() => {
+        setBackground(initColor);
+        setSelected(initColor);
+    }, [initColor])
 
     return (
         <div className={customStyle.CustomSet__Container}>
@@ -96,14 +102,14 @@ export const ColorInput = (props) => {
             <div className='spacing-32' />
             <div className={customStyle.CustomSet__ColorInput__Wrap}>
                 {
-                    background.map((data, idx) => {
+                    background?.map((data, idx) => {
                         return (
                             <div key={idx}>
-                                <div className={selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput}>
+                                <div className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}  onClick={(e) => handleOpenPicker(e, idx)} >
                                     <div className={customStyle.CustomSet__ColorInput__Circle} style={{background: `rgba(${data.red}, ${data.green}, ${data.blue}, ${data.alpha})`}} />
                                     <img 
                                         src='/img/units/custom-expand.png' width={24} height={24} 
-                                        onClick={(e) => handleOpenPicker(e, idx)} 
+                                        // onClick={(e) => handleOpenPicker(e, idx)} 
                                     />
                                 </div>
                                 <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
@@ -160,6 +166,10 @@ export const RecommendSizeInput = (props) => {
         setCarouselVisible(true);
     }
 
+    useEffect(() => {
+        setSelected(initRecommendSize);
+    }, [initRecommendSize])
+
     return (
         <div className={customStyle.CustomSet__Container}>
             <p style={{width: '56px'}} className='h6 fc-gray-600'>상품 추천 개수</p>
@@ -167,17 +177,21 @@ export const RecommendSizeInput = (props) => {
             <div className={customStyle.CustomSet__RecSizeWrap}>
                 <div style={{textAlign: 'center'}}>
                     <label htmlFor='recommend-multi'>
-                        <div className={`${customStyle.CustomSet__RecSize__multi} ${selected === 'multi' && customStyle.CustomSet__RecSize__activate}`}>
+                        <div 
+                            className={`${customStyle.CustomSet__RecSize__multi} ${true && customStyle.CustomSet__RecSize__activate}`}
+                            // style={{border: '2px solid #bbb'}}
+                        >
                             <img src='/img/units/custom-multicrs.png' width={116} />
                         </div>
                     </label>
                     <input 
                         type='radio' id='recommend-multi' name='recommend-size' value='multi'
                         className='visually-hidden'
+                        // disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
-                    <p className={`h7 ${selected === 'multi' ? 'fc-prim-800' : 'fc-gray-600'}`}>여러 개의 상품</p>
+                    <p className={`h7 ${selected === 'multi' ? 'fc-gray-600' : 'fc-gray-600'}`}>여러 개의 상품</p>
                 </div>
                 <div style={{textAlign: 'center'}}>
                     <label htmlFor='recommend-single'>
@@ -188,6 +202,7 @@ export const RecommendSizeInput = (props) => {
                     <input 
                         type='radio' id='recommend-single' name='recommend-size' value='single'
                         className='visually-hidden'
+                        disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
@@ -206,6 +221,11 @@ export const CarouselDirInput = (props) => {
         updateSetting('carouselDirInput', e.target.id);
         setSelected(e.target.id);
     }
+
+    useEffect(() => {
+        setSelected(initCarouselDirInput)
+    }, [initCarouselDirInput])
+
     return (
         <div className={customStyle.CustomSet__Container}>
             <p style={{width: '56px'}} className='h6 fc-gray-600'>이미지 비율</p>
@@ -215,16 +235,18 @@ export const CarouselDirInput = (props) => {
                     <input 
                         type='radio'
                         id='carousel-vertical' 
+                        disabled={true}
                         checked={selected === 'carousel-vertical' ? true : false}
                         onChange={(e) => handleClickRadio(e)}
                     />
                     <div className='spacing-16' />
-                    <label htmlFor='carousel-vertical' className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}>세로형</label>
+                    <label htmlFor='carousel-vertical' className={`h7 ${selected === 'carousel-vertical' ? 'fc-gray-600' : 'fc-gray-600'}`}>세로형</label>
                 </div>
                 <div style={{display: 'flex'}}>
                     <input 
                         type='radio'
                         id='carousel-horizontal' 
+                        disabled={true}
                         checked={selected === 'carousel-horizontal' ? true : false}
                         onChange={(e) => handleClickRadio(e)}
                     />

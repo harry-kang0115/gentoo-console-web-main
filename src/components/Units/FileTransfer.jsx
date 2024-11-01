@@ -24,8 +24,8 @@ export const FileDownload = () => {
 };
 
 export const FileUpload = (props) => {
-    const { acceptable, isLoading = false, email } = props;
-    console.log('email in file upload', email);
+    const { acceptable, isLoading = false, partnerId } = props;
+    console.log('partnerId in file upload', partnerId);
     
     const [uploaded, setUploaded] = useState(null);
     const [checkState, setCheckState] = useState([false, false]);
@@ -43,13 +43,13 @@ export const FileUpload = (props) => {
         const selected = e.target.files[0];
         setUploaded(selected);
         if (!checkState[1]) setCheckState([true, false]);
-        importXLSX(selected, email, setCheckState, setUploadedState, setIsCreating, dispatch);
+        importXLSX(selected, partnerId, setCheckState, setUploadedState, setIsCreating, dispatch);
     }
 
     useEffect(() => {
         if (uploadedState) {
             const handleNavigateToChat = () => {
-                navigate(`/agent/custom/${encodeURIComponent(email)}`);
+                navigate(`/agent/custom/${encodeURIComponent(partnerId)}`);
             }
             handleNavigateToChat();
         }

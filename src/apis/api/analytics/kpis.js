@@ -19,23 +19,69 @@ export const getRate = async (userId, from, to, entity = '') => {
     }
 }
 
-export const getKeyword10 = async (userId, from, to) => {
+export const getAnalyticsEntity = async (userId, from, to, email = '', chatBotId = '', page = 1, pageSize = 10) => {
     try {
-        const response = await axios.get(process.env.REACT_APP_DEMO_CONSOLE_DATA_URL + '/console/keyword', {
+        const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/entity', {
             params: {
-                randomId: userId,
+                partnerId: userId,
                 from: from,
                 to: to,
-                email: '',
-                chatbotId: '',  
+                // email,
+                chatBotId: '',
+                page: 1,
+                size: 10,
             },
             headers: {
-                "Content-Type": "application/json;charset=UTF-8"
+                "Content-Type": "application/json"
             }
         })
         return response.data.data;
     } catch (error) {
-        console.error(`Error while calling getKeyword10 API: ${error.message}`);
+        console.error(`Error while calling getAnalyticsEntity API: ${error.message}`);
+    }
+}
+
+export const getAnalyticsKeyword = async (userId, from, to, email = '', chatBotId = '', page = 1, pageSize = 10) => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/keyword', {
+            params: {
+                partnerId: userId,
+                from: from,
+                to: to,
+                // email,
+                chatBotId: '',
+                page: 1,
+                size: 10,
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getAnalyticsKeyword API: ${error.message}`);
+    }
+}
+
+export const getAnalyticsExample = async (userId, from, to, email = '', chatBotId = '', page = 1, pageSize = 10) => {
+    try {
+        const response = await axios.get(process.env.REACT_APP_ANALYTICS_URL + '/example', {
+            params: {
+                partnerId: userId,
+                from: from,
+                to: to,
+                // email,
+                chatBotId: '',
+                page: 1,
+                size: 10,
+            },
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+        return response.data.data;
+    } catch (error) {
+        console.error(`Error while calling getAnalyticsExample API: ${error.message}`);
     }
 }
 

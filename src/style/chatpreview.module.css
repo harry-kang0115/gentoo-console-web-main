@@ -1,0 +1,34 @@
+.AgentToggle__wrap {
+  display: inline-flex;
+  padding: 2px;
+  align-items: center;
+  border-radius: 8px;
+  background: #efefef;
+}
+.AgentToggle__active {
+  display: flex;
+  width: 160px;
+  min-width: 160px;
+  height: 43px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.AgentToggle__inactive {
+  display: flex;
+  width: 160px;
+  min-width: 160px;
+  height: 43px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #efefef;
+  cursor: pointer;
+}
+.AgentToggle__inactive p {
+  color: #999999;
+}/*# sourceMappingURL=chatpreview.module.css.map */

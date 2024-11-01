@@ -3,6 +3,8 @@ import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 import { useEffect, useState } from 'react';
+import { InfoMessage } from '../Units/Alerts';
+import { getInfoMessage } from '../../apis/services/utils';
 
 export const TopNav = (props) => {
     const { background } = props;
@@ -37,22 +39,25 @@ export const TopNav = (props) => {
         const [icon, setIcon] = useState('');
 
         useEffect(() => {
-            console.log(location);
             switch(true) {
-                case location.includes('agent/c'):
-                    setPage('젠투 에이전트 생성');
+                case location.includes('agent/chatpre'):
+                    setPage('젠투 에이전트');
                     setIcon('/img/main/main-gentoo-agent.png');
                     break;
-                case location.includes('agent/list'):
-                    setPage('젠투 에이전트 리스트');
-                    setIcon('/img/main/main-gentoo-agent.png');
+                case location.includes('agent/custom'):
+                    setPage('젠투 인터페이스 설정');
+                    setIcon('/img/main/main-insight.png');
+                    break;
+                case location.includes('dashboard'):
+                    setPage('대시보드');
+                    setIcon('/img/main/main-dashboard.png');
                     break;
                 case location.includes('insight'):
                     setPage('인사이트');
                     setIcon('/img/main/main-insight.png');
                     break;
                 case location.includes('analytics'):
-                    setPage('젠투 에이전트 분석');
+                    setPage('분석');
                     setIcon('/img/main/main-analytics.png');
                     break;
                 case location.includes('segment'):
@@ -64,8 +69,8 @@ export const TopNav = (props) => {
                     setIcon('/img/main/main-plans.png');
                     break;
                 default:
-                    setPage('대시보드');
-                    setIcon('/img/main/main-dashboard.png');
+                    setPage('젠투 에이전트');
+                    setIcon('/img/main/main-gentoo-agent.png');
                     break;
             }
         }, [location])
@@ -77,21 +82,10 @@ export const TopNav = (props) => {
                 <img src={icon} width={24} height={24} />
                 <div className='spacing-8' />
                 <p className='h4'>{page}</p>
+                <div className='spacing-24' />
+                {getInfoMessage(location)}
+                {/* <InfoMessage /> */}
             </FlexContainer>
-            {/* {
-                sessionStorage.getItem('login') === 'demo' ?
-                <StyledSelect id="period" name="period" onChange={handleSelect}>
-                    <option value={'2023-09-04'}>2023-09-04 ~ 2023-09-10</option>
-                    <option value={'2023-08-28'}>2023-08-28 ~ 2023-09-03</option>
-                </StyledSelect> :
-                <StyledSelect id="period" name="period" onChange={handleSelect}>
-                    <option value={thisMonday}>This week</option>
-                    <option value={startDateArr[0]}>{startDateArr[0]} ~ {endDateArr[0]}</option>
-                    <option value={startDateArr[1]}>{startDateArr[1]} ~ {endDateArr[1]}</option>
-                    <option value={startDateArr[2]}>{startDateArr[2]} ~ {endDateArr[2]}</option>
-                    <option value={startDateArr[3]}>{startDateArr[3]} ~ {endDateArr[3]}</option>
-                </StyledSelect>
-            } */}
         </Container>
     )
 }

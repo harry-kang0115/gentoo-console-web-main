@@ -5,22 +5,28 @@ import '../../../node_modules/pikaday/css/pikaday.css';
 import { Calendar } from '../Units/Calendar';
 import { ProdBookmark } from './ProdBookmark';
 import { useEffect, useState } from 'react';
+import { getRecentMonday } from '../../apis/api/utils';
+import { testApi } from '../../apis/api/analytics/kpis';
 
 
 const Analytics = () => {
     let today = new Date();
+    let recentMonday = getRecentMonday();
+    let recentSunday = new Date(recentMonday);
+    recentSunday.setDate(recentMonday.getDate() - 7);
     
     const formatDate = (m, d, y) => {
-        return `${m+1}월 ${d}일, ${y}`;
+        if (d < 10) {return `${m+1}월 ${d}일, ${y}`}
+        else {return `${m+1}월 ${d}일, ${y}`}
     }
     
     let formattedToday = formatDate(today.getMonth(), today.getDate(), today.getFullYear());
     
-    const [displayedDate, setDisplayedDate] = useState(formattedToday);
-    const [dateRange, setDateRange] = useState([new Date(), new Date()]);
+    const [displayedDate, setDisplayedDate] = useState(formatDate(recentMonday.getMonth(), recentMonday.getDate(), recentMonday.getFullYear()));
+    const [dateRange, setDateRange] = useState([recentSunday, recentMonday]);
     const [startDate, endDate] = dateRange;
-    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth()+1}-${startDate.getDate()}`: null);
-    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${endDate.getMonth()+1}-${endDate.getDate()}` : null);
+    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`: null);
+    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}` : null);
 
     const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
 
@@ -32,10 +38,13 @@ const Analytics = () => {
         const newDate = `${formatDate(startDate.getMonth(), startDate.getDate(), startDate.getFullYear())} ${endDate ? (' ~ ' + formatDate(endDate.getMonth(), endDate.getDate(), endDate.getFullYear())): ''}`;
         setDisplayedRange(newDate);
         setDisplayedDate(newDate);
-        setFrom(`${startDate.getFullYear()}-${startDate.getMonth()+1}-${startDate.getDate()}`);
-        setTo(endDate && `${endDate.getFullYear()}-${endDate.getMonth()+1}-${endDate.getDate()}`);
+        setFrom(`${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`);
+        setTo(endDate && `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}`);
     } ,[displayedDate, dateRange, startDate, endDate])
 
+    // useEffect(() => {
+    //     testApi();
+    // }, [])
     return (
         <div className={anlStyle.Analytics__Container}>
             <div className={anlStyle.Analytics__Header}>
@@ -56,22 +65,25 @@ const Analytics = () => {
                 />
             </div>
             <div className='spacing-32' />
-            <div className={anlStyle.Analytics__Contents}>
-                <TopCharts
-                    from={from}
-                    to={to}
-                />
-            </div>
-            <div className='spacing-32' />
+            <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                <div className={anlStyle.Analytics__Contents} style={{maxWidth: '1280px'}}>
+                    <TopCharts
+                        from={from}
+                        to={to}
+                    />
+                </div>
+            
+            {/* <div className='spacing-32' />
             <div className={anlStyle.Analytics__Contents}>
                 <ProdBookmark />
-            </div>
-            <div className='spacing-32' />
-            <div className={anlStyle.Analytics__Contents}>
-                <KeywordList 
-                    from={from}
-                    to={to}
-                />
+            </div> */}
+                <div className='spacing-32' />
+                <div className={anlStyle.Analytics__Contents} style={{maxWidth: '1280px'}}>
+                    <KeywordList 
+                        from={from}
+                        to={to}
+                    />
+                </div>
             </div>
         </div>
     )
