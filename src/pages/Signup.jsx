@@ -220,7 +220,7 @@ const SignupButton = (props) => {
     const navigate = useNavigate();
 
     const handleSubmit = () => {
-        signup(inputList, accountObj.mallId, accountObj.shopUserId)
+        signup(inputList, (accountObj?.mallId || inputList['signup-input-0'].value), (accountObj?.shopUserId || inputList['signup-input-0'].value))
             .then(res => {
                 if(res.success) {
                     sessionStorage.setItem('ptid', res.partnerId);
