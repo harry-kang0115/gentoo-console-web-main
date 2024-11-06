@@ -6,6 +6,7 @@ import { Preview } from '../Units/Preview';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchChatbotList, updateChatbotList } from '../../apis/services/create/api';
 import { chatBotInitSettings } from '../../data/unitsData';
+import { postScript } from '../../apis/api/auth/api';
 
 export const AgentCreate = () => {
     const partnerId = useParams().partnerId;
@@ -107,9 +108,12 @@ export const AgentCustom = () => {
         const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?partnerId=${partnerId}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
         // window.location.href = queryURL;
         // window.open(queryURL);
-        navigate(`/agent/chatpre/${partnerId}`);
+        postScript(partnerId)
+            .then(() => {navigate('/home')});
         // navigate(`/agent/list/${encodeURIComponent(email)}`)
         //TODO: chatbot query params parsing
+
+        
     }
     useEffect(() => {
         fetchChatbotList(partnerId)
