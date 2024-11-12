@@ -22,7 +22,11 @@ export const LogoInput = (props) => {
             <p style={{width: '56px'}} className='h6 fc-gray-600'>로고</p>
             <div className='spacing-32' />
             <div>
-                <label htmlFor='profile'>
+                <label htmlFor='profile' style={{position: 'relative'}}>
+                    <img 
+                        src='/img/units/preview-logo-selection.png' width={32} height={32}
+                        style={{position: 'absolute', bottom: 2, left: 48, cursor: 'pointer'}}
+                    />
                     {/* <img src='/img/units/preview-logoinput.png' width={80} height={80} /> */}
                     <img src={initLogo} width={80} height={80} style={{cursor: 'pointer'}}/>
                 </label>
@@ -115,8 +119,8 @@ export const ColorInput = (props) => {
                                 <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
                                 {
                                     openPicker[idx] ?
-                                    <div>
-                                        <div style={{position: 'relative', zIndex: 2}}>
+                                    <div style={{position: 'relative'}}>
+                                        <div style={{position: 'absolute', zIndex: 2}}>
                                             <div>
                                             <ChromePicker 
                                                 color={ background[idx].rgb }
