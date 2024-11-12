@@ -31,9 +31,7 @@
   height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
-  border: 1px solid #e1e1e1;
   border-radius: 10px;
-  padding: 32px;
   position: relative;
 }
 .AgentCustom__Wrap {

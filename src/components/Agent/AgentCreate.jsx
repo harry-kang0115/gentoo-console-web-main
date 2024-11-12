@@ -4,7 +4,7 @@ import { CarouselDirInput, ColorInput, ExceptKeyword, GreetingInput, LogoInput, 
 import { FileDownload, FileUpload } from "../Units/FileTransfer"
 import { Preview } from '../Units/Preview';
 import { useNavigate, useParams } from 'react-router-dom';
-import { fetchChatbotList, updateChatbotList } from '../../apis/services/create/api';
+import { fetchChatbotList, updateChatbotInfoTest, updateChatbotList } from '../../apis/services/create/api';
 import { chatBotInitSettings } from '../../data/unitsData';
 import { postScript } from '../../apis/api/auth/api';
 
@@ -34,7 +34,11 @@ export const AgentCreate = () => {
     )
 }
 
-export const AgentCustom = () => {
+export const AgentCustom = (props) => {
+    const {compProps} = props;
+    const initSettings = compProps.initSettings;
+    const updateSetting = compProps.updateSetting;
+    const setIsContentOpen = compProps.setIsContentOpen;
     const partnerId = useParams().partnerId;
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
@@ -43,7 +47,7 @@ export const AgentCustom = () => {
     const navigate = useNavigate();
     const [carouselVisible, setCarouselVisible] = useState(false);
     const [chatbotId, setChatbotId] = useState();
-    const [initSettings, setInitSettings] = useState();
+    // const [initSettings, setInitSettings] = useState();
     // const [initSettings, setInitSettings] = useState({
     //     logoInput: '/img/units/gentoo-symbol.png',
     //     nameInput: '젠투',
@@ -95,75 +99,50 @@ export const AgentCustom = () => {
     //     example: example?.length > 0 ? example : ['','',''],
     // });
 
-    const updateSetting = (key, newValue) => {
-        setInitSettings((prev) => ({
-            ...prev,
-            [key]: newValue,
-        }));
-    }
+    // const updateSetting = (key, newValue) => {
+    //     setInitSettings((prev) => ({
+    //         ...prev,
+    //         [key]: newValue,
+    //     }));
+    // }
     
     const sendQuery = () => {
-        updateChatbotList(chatbotId, initSettings);
-        const i = initSettings;
-        const queryURL = `${process.env.REACT_APP_CHAT_URL}/customset?partnerId=${partnerId}&logo=${i.logoInput}&name=${i.nameInput}&hex0=${encodeURIComponent(i.colorInput[0].hex)}&r0=${i.colorInput[0].red}&g0=${i.colorInput[0].green}&b0=${i.colorInput[0].blue}&a0=${i.colorInput[0].alpha}&hex1=${encodeURIComponent(i.colorInput[1].hex)}&r1=${i.colorInput[1].red}&g1=${i.colorInput[1].green}&b1=${i.colorInput[1].blue}&a1=${i.colorInput[1].alpha}&hex2=${encodeURIComponent(i.colorInput[2].hex)}&r2=${i.colorInput[2].red}&g2=${i.colorInput[2].green}&b2=${i.colorInput[2].blue}&a2=${i.colorInput[2].alpha}&greet=${i.greetingInput}&rs=${i.recommendSizeInput}&cd=${i.carouselDirInput}&ex0=${i.example[0]}&ex1=${i.example[1]}&ex2=${i.example[2]}`
+        // updateChatbotList(chatbotId, initSettings);
+        // updateChatbotInfoTest(partnerId, chatbotId, initSettings)
+        //     .then(() => {setIsContentOpen(false)})
+        sessionStorage.setItem('set', initSettings);
+        setIsContentOpen([false, true]);
         // window.location.href = queryURL;
         // window.open(queryURL);
-        postScript(partnerId)
-            .then(() => {navigate('/home')});
+        // postScript(partnerId)
+            // .then(() => {navigate('/home')});
         // navigate(`/agent/list/${encodeURIComponent(email)}`)
         //TODO: chatbot query params parsing
 
         
     }
-    useEffect(() => {
-        fetchChatbotList(partnerId)
-            .then(res => {
-                if (!res) {
-                    res = chatBotInitSettings;
-                    setChatbotId(res.chatbotId);
-                    updateSetting('logoInput', res.profileImg);
-                    updateSetting('nameInput', res.name);
-                    updateSetting('colorInput', res.colorCode);
-                    updateSetting('greetingInput', res.greetingMessage);
-                    updateSetting('recommendSizeInput', res.recommendSize);
-                    updateSetting('carouselDirInput', res.imageRatio);
-                    updateSetting('exceptKeyword', res.exceptKeyword);
-                    updateSetting('example', res.examples);
-                } else {
-                    setChatbotId(res.chatbotId);
-                    updateSetting('logoInput', res.profileImg);
-                    updateSetting('nameInput', res.name);
-                    updateSetting('colorInput', JSON.parse(res.colorCode));
-                    updateSetting('greetingInput', res.greetingMessage);
-                    updateSetting('recommendSizeInput', res.recommendSize);
-                    updateSetting('carouselDirInput', res.imageRatio);
-                    updateSetting('exceptKeyword', JSON.parse(res.exceptKeyword));
-                    updateSetting('example', JSON.parse(res.examples));
-                }
-            })
-    }, [])
 
     return (
         <div className={agentStyle.AgentCustom__Container}>
-            <p className='h4 fc-gray-700'>인터페이스</p>
-            <div className='spacing-32' />
+            {/* <p className='h4 fc-gray-700'>인터페이스</p>
+            <div className='spacing-32' /> */}
             <div className={agentStyle.AgentCustom__Wrap}>
                 <div className={agentStyle.AgentCustom__Left}>
                     <Preview initSettings={initSettings} carouselVisible={carouselVisible} />
                 </div>
                 <div className={agentStyle.AgentCustom__Right}>
-                    <LogoInput initLogo={initSettings?.logoInput} updateSetting={updateSetting} />
+                    <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} />
                     <div className='spacing-32' />
-                    <NameInput initName={initSettings?.nameInput} updateSetting={updateSetting} />
+                    <NameInput initName={initSettings?.name} updateSetting={updateSetting} />
                     <div className='spacing-32' />
-                    <ColorInput initColor={initSettings?.colorInput} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
+                    <ColorInput initColor={initSettings?.colorCode} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
-                    <GreetingInput initGreeting={initSettings?.greetingInput} updateSetting={updateSetting}/>
+                    <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-32' />
-                    <RecommendSizeInput initRecommendSize={initSettings?.recommendSizeInput} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
+                    <RecommendSizeInput initRecommendSize={initSettings?.recommendSize} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
                     <CarouselDirInput 
-                        initCarouselDirInput={initSettings?.carouselDirInput} updateSetting={updateSetting}
+                        initCarouselDirInput={initSettings?.imageRatio} updateSetting={updateSetting}
                     />
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />
@@ -176,7 +155,7 @@ export const AgentCustom = () => {
                             onClick={() => sendQuery()}
                             disabled={Number(userAccessLevel) === 0}
                         >
-                            <p className='h4 fc-white'>배포</p>
+                            <p className='h4 fc-white'>저장</p>
                         </button>
                     </div>
                 </div>

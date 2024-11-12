@@ -440,3 +440,77 @@
         position: relative;
     }
 }
+
+.Accodian {
+    &__Container {
+        width: 100%; 
+        height: fit-content;
+        background: #fff;
+        border: 1px solid #e1e1e1;
+        border-radius: 20px;
+    }
+
+    &__TopWrapper {
+        width: 100%;
+        padding: 36px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__TopLeft {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    &__BadgeWrapper {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+    }
+
+    &__TopBadge {
+        width: fit-content;
+        height: 33px;
+        padding: 8px 12px;
+        background: #f2f4fa;
+        border-radius: 8px;
+    }
+
+    &__BottomWrapper {
+        width: 100%;
+        height: fit-content;
+        padding: 36px 32px;
+        padding-top: 0;
+    }
+}
+
+.WidgetSet {
+    &__Container {
+        width: fit-content;
+        height: fit-content;
+        display: flex;
+        align-items: center;
+    }
+
+    &__Button {
+        width: fit-content;
+        height: fit-content;
+        padding: 16px 24px;
+        background: #fff;
+        border: 2px solid #e1e1e1;
+        border-radius: 10px;
+
+        &__active {
+            @extend .WidgetSet__Button;
+            border: 2px solid #154cca;
+        }
+
+        &__disabled {
+            @extend .WidgetSet__Button;
+            background: #efefef;
+        }
+    }
+}

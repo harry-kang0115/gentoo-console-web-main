@@ -369,4 +369,72 @@
   width: 0%;
   transition: width 0.5s ease-in-out;
   position: relative;
+}
+
+.Accodian__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #fff;
+  border: 1px solid #e1e1e1;
+  border-radius: 20px;
+}
+.Accodian__TopWrapper {
+  width: 100%;
+  padding: 36px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.Accodian__TopLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.Accodian__BadgeWrapper {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+}
+.Accodian__TopBadge {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 33px;
+  padding: 8px 12px;
+  background: #f2f4fa;
+  border-radius: 8px;
+}
+.Accodian__BottomWrapper {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 36px 32px;
+  padding-top: 0;
+}
+
+.WidgetSet__Container {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+}
+.WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 16px 24px;
+  background: #fff;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+}
+.WidgetSet__Button__active {
+  border: 2px solid #154cca;
+}
+.WidgetSet__Button__disabled {
+  background: #efefef;
 }/*# sourceMappingURL=units.module.css.map */

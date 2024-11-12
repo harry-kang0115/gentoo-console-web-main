@@ -73,4 +73,10 @@ export const chatBotInitSettings = {
     imageRatio: 'carousel-vertical',
     exceptKeyword: [],
     examples: ['예시문구1','예시문구2','예시문구3'],
+    position: {
+        top: null,
+        bottom: 66,
+        left: null,
+        right: 0,
+    },
 };
