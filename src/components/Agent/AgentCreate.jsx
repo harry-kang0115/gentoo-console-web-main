@@ -71,9 +71,8 @@ export const AgentCustom = (props) => {
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button 
-                            className={Number(userAccessLevel) === 0 ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
+                            className={agentStyle.AgentCustom__Button} 
                             onClick={() => setIsContentOpen([false, true])}
-                            disabled={Number(userAccessLevel) === 0}
                         >
                             <p className='h4 fc-white'>다음</p>
                         </button>

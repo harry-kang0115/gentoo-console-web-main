@@ -60,12 +60,17 @@
   width: 100%;
   border: 1px solid #efefef;
 }
-.AgentCustom__ButtonWrap {
+.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__col {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
+}
+.AgentCustom__ButtonWrap__col {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
 }
 .AgentCustom__Button, .AgentCustom__Button__Inactive {
   width: -moz-fit-content;

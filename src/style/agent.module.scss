@@ -78,6 +78,13 @@
         height: fit-content;
         display: flex;
         justify-content: flex-end;
+
+        &__col {
+            @extend .AgentCustom__ButtonWrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
     }
 
     &__Button {

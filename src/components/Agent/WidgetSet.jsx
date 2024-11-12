@@ -137,7 +137,14 @@ export const PosCustom = (props) => {
                     </div>
                 </div>
             </div>
-            <div className={agentStyle.AgentCustom__ButtonWrap}>
+            <div className={agentStyle.AgentCustom__ButtonWrap__col}>
+                {
+                    Number(userAccessLevel) === 0 &&
+                    <button style={{width: '75px', height: '33px', background: '#444', borderRadius: '4px', cursor: 'default'}}>
+                        <p className="h8 fc-white">유료 플랜</p>
+                    </button>
+                }
+                <div className="spacing-8" />
                 <button 
                     className={Number(userAccessLevel) === 0 ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
                     onClick={() => setIsModalVisible(true)}
