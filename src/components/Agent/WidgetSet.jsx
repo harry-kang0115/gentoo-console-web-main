@@ -3,7 +3,6 @@ import widgetStyle from '../../style/units.module.css';
 import agentStyle from '../../style/agent.module.css';
 import { InfoMessage } from "../Units/Alerts";
 import { updateChatbotInfo } from "../../apis/services/create/api";
-
 export const WidgetSet = (props) => {
     const {compProps} = props;
     const [clickedButton, setClickedButton] = useState([false, false]);
@@ -53,8 +52,10 @@ export const WidgetSet = (props) => {
 
 export const PosCustom = (props) => {
     const {compProps} = props;
+    const setIsToastVisible = compProps.setIsToastVisible;
     const initSettings = compProps.initSettings;
     const updateSetting = compProps.updateSetting;
+    const setIsModalVisible = compProps.setIsModalVisible;
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
@@ -66,21 +67,7 @@ export const PosCustom = (props) => {
         right: 0,
     });
 
-    const sendQuery = () => {
-        // updateChatbotList(chatbotId, initSettings);
-        updateChatbotInfo(partnerId, chatbotId, initSettings)
-            .then(() => {alert('배포 완료')})
-        sessionStorage.setItem('set', initSettings);
-        // window.location.href = queryURL;
-        // window.open(queryURL);
-        // postScript(partnerId)
-            // .then(() => {navigate('/home')});
-        // navigate(`/agent/list/${encodeURIComponent(email)}`)
-        //TODO: chatbot query params parsing
-    }
-
     useEffect(() => {
-        console.log('posy @ useEffect', fbPos);
         updateSetting('position', fbPos);
     }, [fbPos])
     
@@ -130,7 +117,7 @@ export const PosCustom = (props) => {
                         </div>
                         <div className="spacing-32" />
                         <div style={{width: '100%', display: 'flex'}}>
-                            <label htmlFor="posy" className="h6 fc-gray-600" style={{minWidth: '26px'}} onChange={(e) => {console.log('pos, ', e.target.value)}}>세로</label>
+                            <label htmlFor="posy" className="h6 fc-gray-600" style={{minWidth: '26px'}}>세로</label>
                             <div className="spacing-16" />
                             <input 
                                 type="range" 
@@ -144,7 +131,6 @@ export const PosCustom = (props) => {
                                             ...res,
                                             bottom: Number(e.target.value),
                                         }))
-                                    console.log('posy', fbPos);
                                 }} 
                             />
                         </div>
@@ -154,7 +140,7 @@ export const PosCustom = (props) => {
             <div className={agentStyle.AgentCustom__ButtonWrap}>
                 <button 
                     className={Number(userAccessLevel) === 0 ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
-                    onClick={() => sendQuery()}
+                    onClick={() => setIsModalVisible(true)}
                     disabled={Number(userAccessLevel) === 0}  
                 >
                     <p className='h4 fc-white'>배포</p>
