@@ -42,6 +42,7 @@ export const ChatPreview = () => {
                     <div style={{
                         width: '390px', 
                         height: '754px', 
+                        minHeight: '754px',
                         borderRadius: '20px', 
                         overflow: 'hidden', 
                         boxShadow: '0px 0px 20px 0px rgba(0, 0, 0, 0.15)', 
