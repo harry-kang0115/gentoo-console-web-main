@@ -24,7 +24,7 @@ const Onboarding = (props) => {
         } else if (Number(initializeState) === 2 && Number(userAccessLevel) < 1) {
             setButtonText('젠투 에이전트 사용하기');
         } else {
-            setButtonText('젠투 에이전트 배포하기');
+            setButtonText('젠투 에이전트 배포하러 가기');
         }
     }, [])
 
