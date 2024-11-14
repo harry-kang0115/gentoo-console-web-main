@@ -52,7 +52,7 @@ export const NameInput = (props) => {
                 type='text' 
                 defaultValue={initName}
                 className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('nameInput', e.target.value)}
+                onChange={(e) => updateSetting('name', e.target.value)}
             />
         </div>
     )
@@ -76,7 +76,7 @@ export const ColorInput = (props) => {
         let newColorInput = initColor;
         newColorInput[idx] = newColor;
 
-        updateSetting('colorInput', newColorInput);
+        updateSetting('colorCode', newColorInput);
     };
 
     const handleOpenPicker = (e, idx) => {
@@ -152,7 +152,7 @@ export const GreetingInput = (props) => {
                 type='text' 
                 defaultValue={initGreeting}
                 className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('greetingInput', e.target.value)}
+                onChange={(e) => updateSetting('greetingMessage', e.target.value)}
             />
         </div>
     )
@@ -165,7 +165,7 @@ export const RecommendSizeInput = (props) => {
     const handleClickInput = (e) => {
         e.stopPropagation();
         const value = e.target.value;
-        updateSetting('recommendSizeInput', value);
+        updateSetting('recommendSize', value);
         setSelected(value);
         setCarouselVisible(true);
     }
@@ -218,17 +218,17 @@ export const RecommendSizeInput = (props) => {
 }
 
 export const CarouselDirInput = (props) => {
-    const {initCarouselDirInput, updateSetting} = props;
-    const [selected, setSelected] = useState(initCarouselDirInput);
+    const {initImageRatio, updateSetting} = props;
+    const [selected, setSelected] = useState(initImageRatio);
 
     const handleClickRadio = (e) => {
-        updateSetting('carouselDirInput', e.target.id);
+        updateSetting('imageRatio', e.target.id);
         setSelected(e.target.id);
     }
 
     useEffect(() => {
-        setSelected(initCarouselDirInput)
-    }, [initCarouselDirInput])
+        setSelected(initImageRatio)
+    }, [initImageRatio])
 
     return (
         <div className={customStyle.CustomSet__Container}>

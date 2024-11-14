@@ -62,7 +62,7 @@ export const AgentCustom = (props) => {
                     <RecommendSizeInput initRecommendSize={initSettings?.recommendSize} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
                     <CarouselDirInput 
-                        initCarouselDirInput={initSettings?.imageRatio} updateSetting={updateSetting}
+                        initImageRatio={initSettings?.imageRatio} updateSetting={updateSetting}
                     />
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />

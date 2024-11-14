@@ -101,5 +101,5 @@ export const uploadImg = (file, updateSetting) => {
     
 
     convertImg(formData)
-        .then((res) => updateSetting('logoInput', res));
+        .then((res) => updateSetting('profileImg', res));
 }
