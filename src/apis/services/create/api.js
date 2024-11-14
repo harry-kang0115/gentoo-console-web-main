@@ -69,7 +69,7 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
                 name: settings.name,
                 profileImg: settings.profileImg,
                 greetingMessage: settings.greetingMessage,
-                colorCode: JSON.stringify(settings.colorCode),
+                colorCode: settings.colorCode,
                 recommendSize: settings.recommendSize,
                 imageRatio: settings.imageRatio,
                 exceptKeyword: settings.exceptKeyword,

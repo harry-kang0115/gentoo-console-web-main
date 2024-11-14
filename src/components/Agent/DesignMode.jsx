@@ -48,7 +48,7 @@ const DesignMode = () => {
                 } else {
                     updateSetting('profileImg', res.profileImg);
                     updateSetting('name', res.name);
-                    updateSetting('colorCode', JSON.parse(res.colorCode));
+                    updateSetting('colorCode', res.colorCode);
                     updateSetting('greetingMessage', res.greetingMessage);
                     updateSetting('recommendSize', res.recommendSize);
                     updateSetting('imageRatio', res.imageRatio);
