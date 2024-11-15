@@ -57,6 +57,7 @@ export const PosCustom = (props) => {
     const updateSetting = compProps.updateSetting;
     const setIsModalVisible = compProps.setIsModalVisible;
     const partnerId = sessionStorage.getItem('ptid');
+    const partnerType = sessionStorage.getItem('ptt');
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
 
@@ -146,9 +147,9 @@ export const PosCustom = (props) => {
                 }
                 <div className="spacing-8" />
                 <button 
-                    className={Number(userAccessLevel) === 0 ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
+                    className={(Number(userAccessLevel) === 0 || partnerType === 'dlst') ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
                     onClick={() => setIsModalVisible(true)}
-                    disabled={Number(userAccessLevel) === 0}  
+                    disabled={Number(userAccessLevel) === 0 || partnerType === 'dlst'}  
                 >
                     <p className='h4 fc-white'>배포</p>
                 </button>
