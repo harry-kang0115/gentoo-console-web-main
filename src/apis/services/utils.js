@@ -1,6 +1,6 @@
-import { InfoMessage } from "../../components/Units/Alerts.jsx";
+import { ErrorMessage } from "../../components/Units/Alerts.jsx";
 
-export const getInfoMessage = (location) => {
+export const getErrorMessage = (location) => {
     let text;
     let state;
     const initializeState = sessionStorage.getItem('initializeState');
@@ -45,5 +45,5 @@ export const getInfoMessage = (location) => {
             break;
     }
 
-    if (text) {return <InfoMessage text={text} />}
+    if (text) {return <ErrorMessage text={text} />}
 }

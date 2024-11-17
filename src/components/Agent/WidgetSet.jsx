@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import widgetStyle from '../../style/units.module.css';
 import agentStyle from '../../style/agent.module.css';
-import { InfoMessage } from "../Units/Alerts";
+import { ErrorMessage } from "../Units/Alerts";
 import { updateChatbotInfo } from "../../apis/services/create/api";
 export const WidgetSet = (props) => {
     const {compProps} = props;
@@ -41,7 +41,6 @@ export const WidgetSet = (props) => {
                         <div className="spacing-32" />
                     </div>
                     <div>
-                        <div className="spacing-32" />
                         <PosCustom compProps={compProps} />
                     </div>
                 </>
@@ -85,7 +84,7 @@ export const PosCustom = (props) => {
                     <div className="spacing-12" />
                     <p className="h4 fc-gray-700">플로팅 버튼</p>
                 </div>
-                <InfoMessage text={'하단의 배포 버튼을 누르면 쇼핑몰에 게시됩니다'} />
+                <ErrorMessage text={`추천 섹션은 아래의 배포 버튼을 통해 자동으로 배포되지 않습니다.\n다음 HTML 코드를 복사하여 원하는 화면의 해당 위치에 직접 삽입 해야 합니다`} />
             </div>
             <div style={{width: '100%', height: 'fit-content', display: 'flex'}}>
                 <div style={{width: '640px', height: '360px', background: '#efefef', borderRadius: '20px', position: 'relative'}}>

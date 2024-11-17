@@ -36,7 +36,7 @@ const Onboarding = (props) => {
                 sessionStorage.setItem('onboard', false);
             }}
         >
-            <div style={{width: '740px', height: '582px', background: '#fff', borderRadius: '20px'}}>
+            <div style={{width: '740px', height: 'fit-content', background: '#fff', borderRadius: '20px'}}>
                 <div style={{width: '100%', height: '72px', padding: '24px', borderBottom: '1px solid #e1e1e1', display: 'flex', justifyContent: 'space-between'}}>
                     <div style={{width: '100%', height: '100%', display: 'flex'}}>
                         <img src="/img/units/onboarding-title.png" width={24} height={24} />
@@ -45,8 +45,8 @@ const Onboarding = (props) => {
                     </div>
                     <img src="/img/units/close.png" width={19} height={19} style={{cursor: 'pointer'}}/>
                 </div>
-                <img src={imgSrc} width={740} height={430} />
-                <div style={{width: '100%', height: '80px', display: 'flex', justifyContent: 'flex-end', padding: '16px 24px'}}>
+                <img src={imgSrc} width={740} height={486} />
+                <div style={{width: '100%', height: '80px', display: 'flex', justifyContent: 'flex-end', padding: '16px', borderTop: '1px solid #e1e1e1'}}>
                     <button 
                         style={{display: 'flex', width: 'fit-content', height: '48px', border: 'none', borderRadius: '10px', alignItems: 'center', background: '#154cca', padding: '14px 16px'}}
                         onClick={()=>{

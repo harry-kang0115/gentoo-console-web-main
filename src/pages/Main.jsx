@@ -201,10 +201,7 @@ const Main = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    {
-                                        (Number(userAccessLevel) === 0 && Number(initializeState) === 2) &&
-                                        <TimerBanner />
-                                    }
+                                    <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)}/>
                                     <div className='spacing-24' />
                                     <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                         <div className={mainStyle.Main__List}>

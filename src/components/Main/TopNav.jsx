@@ -3,8 +3,7 @@ import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 import { useEffect, useState } from 'react';
-import { InfoMessage } from '../Units/Alerts';
-import { getInfoMessage } from '../../apis/services/utils';
+import { getErrorMessage } from '../../apis/services/utils';
 
 export const TopNav = (props) => {
     const { background } = props;
@@ -83,7 +82,7 @@ export const TopNav = (props) => {
                 <div className='spacing-8' />
                 <p className='h4'>{page}</p>
                 <div className='spacing-24' />
-                {getInfoMessage(location)}
+                {getErrorMessage(location)}
                 {/* <InfoMessage /> */}
             </FlexContainer>
         </Container>
