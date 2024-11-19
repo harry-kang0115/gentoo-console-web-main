@@ -3,7 +3,6 @@ import unitStyle from '../../style/units.module.css';
 
 export const TimerBanner = (props) => {
     const {userAccessLevel, initializeState} = props;
-    console.log('timer banner, ', userAccessLevel, initializeState);
     if (userAccessLevel > 0) {
         return;
     } else if (initializeState < 2) {

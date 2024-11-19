@@ -18,7 +18,6 @@ const Onboarding = (props) => {
     )
 
     useEffect(() => {
-        console.log('i u ', initializeState, userAccessLevel);
         if (Number(initializeState) < 2) {
             setButtonText('콘솔 둘러보기');
         } else if (Number(initializeState) === 2 && Number(userAccessLevel) < 1) {

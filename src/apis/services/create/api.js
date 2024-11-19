@@ -53,7 +53,6 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
                 headers: {}
             }
         )
-        console.log('fetchChatbotList res, ', response);
         return response.data || false;
     } catch (error) {
         console.error(`Error while calling fetchChatbotList API: ${error}`)
@@ -105,7 +104,6 @@ export const getChatbotInfoTest = async (partnerId, chatbotId) => {
                 headers: {}
             }
         )
-        console.log('getChatbotInfoTest res: ', response);
     } catch (error) {
         console.error(`Erro while calling getChatbotInfoTest api: ${error}`);
     }

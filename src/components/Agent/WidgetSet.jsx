@@ -57,7 +57,6 @@ export const PosCustom = (props) => {
     const setIsModalVisible = compProps.setIsModalVisible;
     const partnerId = sessionStorage.getItem('ptid');
     const partnerType = sessionStorage.getItem('ptt');
-    console.log('partnerType @PosCustom, ', partnerType);
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
 

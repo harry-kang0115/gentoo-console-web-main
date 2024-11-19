@@ -104,8 +104,6 @@ export const postScript = async (partnerId, chatbotId) => {
                 headers: {}
             }
         )
-
-        console.log('postScriptTest res', response);
     } catch (error) {
         console.error(`Error while calling postScriptTest api: ${error}`);
     }
@@ -123,8 +121,6 @@ export const getScript = async (partnerId) => {
             }
             
         )
-
-        console.log('getScriptTest res', response);
     } catch (error) {
         console.error(`Error while calling postScriptTest api: ${error}`);
     }
@@ -148,8 +144,6 @@ export const postScriptTest = async (partnerId) => {
                 headers: {}
             }
         )
-
-        console.log('postScriptTest res', response);
     } catch (error) {
         console.error(`Error while calling postScriptTest api: ${error}`);
     }
@@ -167,8 +161,6 @@ export const getScriptTest = async (partnerId) => {
             }
             
         )
-
-        console.log('getScriptTest res', response);
     } catch (error) {
         console.error(`Error while calling postScriptTest api: ${error}`);
     }
