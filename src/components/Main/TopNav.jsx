@@ -3,8 +3,7 @@ import { colorSet } from '../../style/colorVar';
 import { FlexContainer } from '../../style/Units';
 import { getFormattedDate } from '../../apis/api/utils';
 import { useEffect, useState } from 'react';
-import { InfoMessage } from '../Units/Alerts';
-import { getInfoMessage } from '../../apis/services/utils';
+import { getErrorMessage } from '../../apis/services/utils';
 
 export const TopNav = (props) => {
     const { background } = props;
@@ -45,8 +44,8 @@ export const TopNav = (props) => {
                     setIcon('/img/main/main-gentoo-agent.png');
                     break;
                 case location.includes('agent/custom'):
-                    setPage('젠투 인터페이스 설정');
-                    setIcon('/img/main/main-insight.png');
+                    setPage('디자인 모드');
+                    setIcon('/img/main/main-designmode.png');
                     break;
                 case location.includes('dashboard'):
                     setPage('대시보드');
@@ -83,7 +82,7 @@ export const TopNav = (props) => {
                 <div className='spacing-8' />
                 <p className='h4'>{page}</p>
                 <div className='spacing-24' />
-                {getInfoMessage(location)}
+                {getErrorMessage(location)}
                 {/* <InfoMessage /> */}
             </FlexContainer>
         </Container>

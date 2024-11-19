@@ -103,10 +103,8 @@ const Selection = (props) => {
     past3.setDate(today.getDate() - 3);
     let past7 = new Date(recentMonday);
     past7.setDate(recentMonday.getDate() - 7);
-    console.log('past7', recentMonday.getDate(), past7, past7.getMonth());
     let past14 = new Date(recentMonday);
     past14.setDate(recentMonday.getDate() - 14);
-    console.log('past14', recentMonday.getDate(), past14);
     let past21 = new Date(recentMonday);
     past21.setDate(recentMonday.getDate() - 21);
     let past28 = new Date(recentMonday);
@@ -128,7 +126,6 @@ const Selection = (props) => {
     let formattedYesterday = formatDate(yesterday.getMonth(), yesterday.getDate(), yesterday.getFullYear());
     let formattedPast3 = formatDate(past3.getMonth(), past3.getDate(), past3.getFullYear());
     let formattedPast7 = formatDate(past7.getMonth(), past7.getDate(), past7.getFullYear());
-    console.log('fo p7', formattedPast7, past7, past7.getMonth(), past7.getDate(), past7.getFullYear());
     let formattedPast14 = formatDate(past14.getMonth(), past14.getDate(), past14.getFullYear());
     let formattedPast21 = formatDate(past21.getMonth(), past21.getDate(), past21.getFullYear());
     let formattedPast28 = formatDate(past28.getMonth(), past28.getDate(), past28.getFullYear());

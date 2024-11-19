@@ -23,6 +23,7 @@ import Login from './pages/Login.jsx';
 import { ChatPreview } from './components/Agent/ChatPreview.jsx';
 import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
+import DesignMode from './components/Agent/DesignMode.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -48,7 +49,7 @@ const routes = [
       },
       {
         path: 'agent/custom/:partnerId',
-        element: <AgentCustom />,
+        element: <DesignMode />,
       },
       {
         path: 'agent/list/:partnerId',

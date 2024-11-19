@@ -86,3 +86,97 @@ export const getAccountInfo = async (partnerId) => {
         console.error(`Error while calling getAccountInfo api: ${error}`);
     }
 }
+
+export const postScript = async (partnerId, chatbotId) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_SCRIPTTAG_URL + `/${partnerId}`,
+            {
+                shopNo: 1,
+                src: `https://d32xcphivq9687.cloudfront.net/sdk-cafe24.js?ptid=${partnerId}&cbid=${chatbotId}`,
+                displayLocation: [
+                  "MAIN",
+                  "PRODUCT_LIST",
+                  "PRODUCT_DETAIL",
+                ],
+                excludePath: [],
+            },{
+                headers: {}
+            }
+        )
+    } catch (error) {
+        console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+}
+
+export const getScript = async (partnerId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_SCRIPTTAG_URL + `/${partnerId}/list`,
+            {
+                params: {
+                    partnerId: partnerId,
+                },
+                headers: {}
+            }
+            
+        )
+    } catch (error) {
+        console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+}
+
+export const postScriptTest = async (partnerId) => {
+    try {
+        const response = await axios.post(
+            'https://slch7uufzk.execute-api.ap-northeast-2.amazonaws.com/api/cafe24/script-tag/67286d4e9cd363ad4ded2195',
+            {
+                shopNo: 1,
+                src: "https://d32xcphivq9687.cloudfront.net/sdk-cafe24.js",
+                displayLocation: [
+                  "all"
+                ],
+                excludePath: [],
+                skinNo: [
+                  2
+                ],
+            },{
+                headers: {}
+            }
+        )
+    } catch (error) {
+        console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+}
+
+export const getScriptTest = async (partnerId) => {
+    try {
+        const response = await axios.get(
+            'https://slch7uufzk.execute-api.ap-northeast-2.amazonaws.com/api/cafe24/script-tag/67286d4e9cd363ad4ded2195/list',
+            {
+                params: {
+                    partnerId: '67286d4e9cd363ad4ded2195',
+                },
+                headers: {}
+            }
+            
+        )
+    } catch (error) {
+        console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+}
+
+export const getAccountInfo = async (partnerId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_ACCOUNTINFO_URL + `/${partnerId}`,
+            {
+                params: {},
+                headers: {}
+            }
+        )
+        return response.data
+    } catch (error) {
+        console.error(`Error while calling getAccountInfo api: ${error}`);
+    }
+}

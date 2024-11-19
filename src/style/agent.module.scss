@@ -38,9 +38,9 @@
         width: 100%;
         height: fit-content;
         background: $color-white;
-        border: 1px solid $color-gray-300;
+        // border: 1px solid $color-gray-300;
         border-radius: 10px;
-        padding: $spacing32;
+        // padding: $spacing32;
         position: relative;
     }
     
@@ -78,6 +78,13 @@
         height: fit-content;
         display: flex;
         justify-content: flex-end;
+
+        &__col {
+            @extend .AgentCustom__ButtonWrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
     }
 
     &__Button {

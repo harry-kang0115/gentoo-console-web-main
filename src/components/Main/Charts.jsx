@@ -237,7 +237,6 @@ export const FunnelChart = (props) => {
     ]
 
     const getIntroOfPage = (name, payload) => {
-        // console.log('payload, ', payload);
         if (name === '전체 대화 수') {
             return;
         }

@@ -22,7 +22,11 @@ export const LogoInput = (props) => {
             <p style={{width: '56px'}} className='h6 fc-gray-600'>로고</p>
             <div className='spacing-32' />
             <div>
-                <label htmlFor='profile'>
+                <label htmlFor='profile' style={{position: 'relative'}}>
+                    <img 
+                        src='/img/units/preview-logo-selection.png' width={32} height={32}
+                        style={{position: 'absolute', bottom: 2, left: 48, cursor: 'pointer'}}
+                    />
                     {/* <img src='/img/units/preview-logoinput.png' width={80} height={80} /> */}
                     <img src={initLogo} width={80} height={80} style={{cursor: 'pointer'}}/>
                 </label>
@@ -48,7 +52,7 @@ export const NameInput = (props) => {
                 type='text' 
                 defaultValue={initName}
                 className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('nameInput', e.target.value)}
+                onChange={(e) => updateSetting('name', e.target.value)}
             />
         </div>
     )
@@ -72,7 +76,7 @@ export const ColorInput = (props) => {
         let newColorInput = initColor;
         newColorInput[idx] = newColor;
 
-        updateSetting('colorInput', newColorInput);
+        updateSetting('colorCode', newColorInput);
     };
 
     const handleOpenPicker = (e, idx) => {
@@ -115,8 +119,8 @@ export const ColorInput = (props) => {
                                 <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
                                 {
                                     openPicker[idx] ?
-                                    <div>
-                                        <div style={{position: 'relative', zIndex: 2}}>
+                                    <div style={{position: 'relative'}}>
+                                        <div style={{position: 'absolute', zIndex: 2}}>
                                             <div>
                                             <ChromePicker 
                                                 color={ background[idx].rgb }
@@ -148,7 +152,7 @@ export const GreetingInput = (props) => {
                 type='text' 
                 defaultValue={initGreeting}
                 className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('greetingInput', e.target.value)}
+                onChange={(e) => updateSetting('greetingMessage', e.target.value)}
             />
         </div>
     )
@@ -161,7 +165,7 @@ export const RecommendSizeInput = (props) => {
     const handleClickInput = (e) => {
         e.stopPropagation();
         const value = e.target.value;
-        updateSetting('recommendSizeInput', value);
+        updateSetting('recommendSize', value);
         setSelected(value);
         setCarouselVisible(true);
     }
@@ -214,17 +218,17 @@ export const RecommendSizeInput = (props) => {
 }
 
 export const CarouselDirInput = (props) => {
-    const {initCarouselDirInput, updateSetting} = props;
-    const [selected, setSelected] = useState(initCarouselDirInput);
+    const {initImageRatio, updateSetting} = props;
+    const [selected, setSelected] = useState(initImageRatio);
 
     const handleClickRadio = (e) => {
-        updateSetting('carouselDirInput', e.target.id);
+        updateSetting('imageRatio', e.target.id);
         setSelected(e.target.id);
     }
 
     useEffect(() => {
-        setSelected(initCarouselDirInput)
-    }, [initCarouselDirInput])
+        setSelected(initImageRatio)
+    }, [initImageRatio])
 
     return (
         <div className={customStyle.CustomSet__Container}>

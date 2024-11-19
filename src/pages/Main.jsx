@@ -47,8 +47,8 @@ const Main = () => {
             {
                 id: 1,
                 path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
-                name: '인터페이스',
-                imgSrc: '/img/main/main-insight.png',
+                name: '디자인 모드',
+                imgSrc: '/img/main/main-designmode.png',
                 accessLevel: 0,
             },
             {
@@ -201,10 +201,7 @@ const Main = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    {
-                                        (Number(userAccessLevel) === 0 && Number(initializeState) === 2) &&
-                                        <TimerBanner />
-                                    }
+                                    <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)}/>
                                     <div className='spacing-24' />
                                     <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                         <div className={mainStyle.Main__List}>

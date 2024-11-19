@@ -16,12 +16,10 @@ const Login = (props) => {
 
     const handleInputId = (e) => {
         setInputId(e.target.value);
-        // console.log(e.target.value);
     };
     
     const handleInputPW = (e) => {
         setInputPW(e.target.value);
-        // console.log(e.target.value);
     };
 
     const handleEnter = (e) => {
