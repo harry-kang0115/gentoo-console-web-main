@@ -44,8 +44,8 @@ export const TopNav = (props) => {
                     setIcon('/img/main/main-gentoo-agent.png');
                     break;
                 case location.includes('agent/custom'):
-                    setPage('젠투 인터페이스 설정');
-                    setIcon('/img/main/main-insight.png');
+                    setPage('디자인 모드');
+                    setIcon('/img/main/main-designmode.png');
                     break;
                 case location.includes('dashboard'):
                     setPage('대시보드');

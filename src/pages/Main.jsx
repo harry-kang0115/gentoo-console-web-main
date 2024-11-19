@@ -47,8 +47,8 @@ const Main = () => {
             {
                 id: 1,
                 path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
-                name: '인터페이스',
-                imgSrc: '/img/main/main-insight.png',
+                name: '디자인 모드',
+                imgSrc: '/img/main/main-designmode.png',
                 accessLevel: 0,
             },
             {
