@@ -1,6 +1,10 @@
 import { ErrorMessage } from "../../components/Units/Alerts.jsx";
 
 export const getErrorMessage = (location) => {
+    // temp exceptional for dlst
+    const partnerType = sessionStorage.getItem('ptt');
+    if (partnerType === 'dlst') return;
+
     let text;
     let state;
     const initializeState = sessionStorage.getItem('initializeState');
