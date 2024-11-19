@@ -165,18 +165,3 @@ export const getScriptTest = async (partnerId) => {
         console.error(`Error while calling postScriptTest api: ${error}`);
     }
 }
-
-export const getAccountInfo = async (partnerId) => {
-    try {
-        const response = await axios.get(
-            process.env.REACT_APP_ACCOUNTINFO_URL + `/${partnerId}`,
-            {
-                params: {},
-                headers: {}
-            }
-        )
-        return response.data
-    } catch (error) {
-        console.error(`Error while calling getAccountInfo api: ${error}`);
-    }
-}
