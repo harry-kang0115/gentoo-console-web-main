@@ -87,13 +87,13 @@ export const getAccountInfo = async (partnerId) => {
     }
 }
 
-export const postScript = async (partnerId) => {
+export const postScript = async (partnerId, chatbotId) => {
     try {
         const response = await axios.post(
             process.env.REACT_APP_SCRIPTTAG_URL + `/${partnerId}`,
             {
                 shopNo: 1,
-                src: "https://d32xcphivq9687.cloudfront.net/sdk-cafe24.js",
+                src: `https://d32xcphivq9687.cloudfront.net/sdk-cafe24.js?ptid=${partnerId}&cbid=${chatbotId}`,
                 displayLocation: [
                   "MAIN",
                   "PRODUCT_LIST",

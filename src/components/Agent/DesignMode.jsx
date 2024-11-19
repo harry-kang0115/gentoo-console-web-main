@@ -6,6 +6,7 @@ import { WidgetSet } from "./WidgetSet";
 import { chatBotInitSettings } from "../../data/unitsData";
 import Toast from "../Units/Toast";
 import { ConfirmModal } from "../Units/Modal";
+import { postScript } from "../../apis/api/auth/api";
 
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
@@ -23,6 +24,7 @@ const DesignMode = () => {
     }
 
     const sendQuery = () => {
+        postScript(partnerId, chatbotId);
         updateChatbotInfo(partnerId, chatbotId, initSettings)
             .then(() => {
                 setIsModalVisible(false);
