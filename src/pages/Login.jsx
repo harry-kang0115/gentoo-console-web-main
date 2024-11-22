@@ -50,7 +50,12 @@ const Login = (props) => {
     return (
         <div className={loginStyle.Login__Container}>
             <div className={loginStyle.Login__Left}>
-                <img src='/img/login/login-background.png' height={'100%'}/>
+                <div className={loginStyle.Login__ImageWrap}>
+                    <img 
+                        src='/img/login/login-graphic.png' width={'100%'}
+                        style={{position: 'absolute', bottom: 0, minWidth: '684px'}}
+                    />
+                </div>
             </div>
             <div className={loginStyle.Login__Right}>
                 <img src='/img/units/gentoo-symbol.png' width={56} height={56}/>
