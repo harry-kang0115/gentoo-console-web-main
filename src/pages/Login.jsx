@@ -39,7 +39,7 @@ const Login = (props) => {
                 .then(res => {
                     if (res.statusCode === 302) {
                         window.location.href = res.url;
-                    } else if (res.partnerId === undefined) {
+                    } else if (res.statusCode === 400) {
                         alert('아이디 또는 비밀번호를 다시 확인하세요.');
                     } else {
                         storeInitData(res);
@@ -76,8 +76,8 @@ const Login = (props) => {
                 <div className={loginStyle.Login__InputWrap}>
                     <InputField 
                         name={'password'} 
-                        type={'text'} 
-                        labelText={'새 비밀번호'} 
+                        type={'password'} 
+                        labelText={'비밀번호'} 
                         placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} 
                         storeFunc={setInputPW} 
                         subText={'비밀번호를 잊어버리셨나요?'}
@@ -102,8 +102,8 @@ const Login = (props) => {
                 <div style={{width: '320px'}}>
                     <DefaultButton 
                         buttonText={'로그인'} disabled={inputId.length === 0 || inputPW.length === 0} 
-                        onClick={() => {
-                            handleLogin()
+                        onClick={(e) => {
+                            handleLogin(e)
                         }}
                     />
                 </div>
