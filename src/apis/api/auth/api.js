@@ -124,7 +124,6 @@ export const getAccessCode = async (email) => {
                 headers: {}
             }
         )
-        console.log('getAccessCode res: ', response);
     } catch (error) {
         console.error(`Error while calling getAccessCode API: ${error}`);
     }

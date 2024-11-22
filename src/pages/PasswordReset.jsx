@@ -11,7 +11,6 @@ const PasswordReset = () => {
     const [email, setEmail] = useState();
 
     const handleNextStep = () => {
-        console.log('handleNextStep called');
         setStep(prev => prev+1);
     }
 
@@ -30,7 +29,6 @@ const PasswordReset = () => {
 
 const TopToggle = (props) => {
     const {step} = props;
-    console.log('step, ', step);
     return (
         <div className={style.PasswordReset__TopWrap}>
             <div className={style.PasswordReset__Toggle__textBox}>
@@ -103,7 +101,6 @@ const InputSection = (props) => {
     }
 
     const handleValState = (bool) => {
-        console.log('handleValState, ', bool);
         setValState(bool);
     }
 
