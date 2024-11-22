@@ -108,3 +108,26 @@ export const getChatbotInfoTest = async (partnerId, chatbotId) => {
         console.error(`Erro while calling getChatbotInfoTest api: ${error}`);
     }
 }
+
+export const updateChatbotList = async (chatbotId, settingsObj) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_DEMO_CHATBOT_URL,
+            {
+                chatbotId: chatbotId,
+                name: settingsObj.nameInput,
+                profileImg: settingsObj.logoInput,
+                greetingMessage: settingsObj.greetingInput,
+                colorCode: settingsObj.colorInput,
+                recommendSize: settingsObj.recommendSizeInput,
+                imageRatio: settingsObj.carouselDirInput,
+                exceptKeyword: settingsObj.exceptKeyword,
+            },
+            {
+                headers: {}
+            }
+        )
+    } catch (error) {
+        console.error(`Error while calling updateChatbotList API: ${error}`);
+    }
+}
