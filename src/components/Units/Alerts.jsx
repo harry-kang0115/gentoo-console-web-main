@@ -22,3 +22,13 @@ export const ErrorMessage = (props) => {
         </div>
     )
 }
+
+export const ErrorText = (props) => {
+    return (
+        <div style={{width: 'fit-content', height: 'fit-content', display: 'flex'}}>
+            <img src="/img/units/toast-error.png" width={16} height={16} />
+            <div className="spacing-4" />
+            <p className="h10 fc-warning" style={{whiteSpace: 'pre-wrap'}}>{props.text}</p>
+        </div>
+    )
+}

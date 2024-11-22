@@ -24,6 +24,7 @@ import { ChatPreview } from './components/Agent/ChatPreview.jsx';
 import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
+import PasswordReset from './pages/PasswordReset.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -116,8 +117,8 @@ const routes = [
     element: <CompTest />
   },
   {
-    path: 'test2',
-    element: <Transaction />
+    path: 'reset',
+    element: <PasswordReset />
   }
 ]
 
