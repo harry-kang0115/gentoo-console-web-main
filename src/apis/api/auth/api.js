@@ -54,18 +54,6 @@ export const login = async (email, password) => {
                 }
             )
             return response.data
-            // const accessLevel = convertAccessLevel('Pro');
-            // return {
-            //     randomId: response.data.randomId,
-            //     clientId: 'dlst',
-            //     accessLevel: accessLevel,
-            //     chatbotList: [
-            //         {
-            //             chatbotName: 'test',
-            //             chatbotId: 1,
-            //         }
-            //     ]
-            // }
         } catch (error) {
             console.error(`Error while calling login api: ${error}`)
         }
@@ -123,6 +111,59 @@ export const getScript = async (partnerId) => {
         )
     } catch (error) {
         console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+}
+
+export const getAccessCode = async (email) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_FETCH_ACCESSCODE_URL,
+            {
+                email: email,
+            }, {
+                headers: {}
+            }
+        )
+        console.log('getAccessCode res: ', response);
+    } catch (error) {
+        console.error(`Error while calling getAccessCode API: ${error}`);
+    }
+}
+
+export const postAccessCode = async (email, accessCode) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_VERIFY_ACCESSCODE_URL,
+            {
+                email: email,
+                authCode: accessCode,
+            }, {
+                headers: {}
+            }
+        )
+        return response.status;
+    } catch (error) {
+        console.error(`Error while calling postAccessCode API: ${error}`);
+        throw error.response.data.message;
+    }
+}
+
+export const postNewPassword = async (email, accessCode, password) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_RESET_PASSWORD_URL,
+            {
+                email: email,
+                authCode: accessCode,
+                password: password,
+            }, {
+                headers: {}
+            }
+        )
+        return response.status;
+    } catch (error) {
+        console.error(`Error while calling postNewPassword API: ${error}`);
+        throw error.response.data.message;
     }
 }
 

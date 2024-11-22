@@ -14,9 +14,11 @@
         display: flex;
         flex-direction: column;
         flex: 1;
-        align-items: flex-start;
+        align-items: flex-end;
         justify-content: center;
-        background: linear-gradient(to right, $color-white, $color-gray-200);
+        padding: 60px;
+        padding-right: 0;
+        background: #fff;
 
         @media screen and (max-width: 400px) {
             display: none;
@@ -27,11 +29,11 @@
         width: 100%;
         height: 100%;
         display: flex;
-        flex: 0 560px;
+        flex: 0 496px;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.1);
+        // box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.1);
 
         @media screen and (max-width: 1240px) {
             flex: 0 400px;
@@ -40,8 +42,8 @@
 
     &__InputWrap {
         width: 100%;
-        max-width: 344px;
-        height: 53px;
+        max-width: 320px;
+        height: fit-content;
 
         @media screen and (max-width: 1240px) {
             max-width: 300px;
@@ -59,8 +61,8 @@
 
     &__Button {
         width: 100%;
-        max-width: 344px;
-        height: 53px;
+        max-width: 320px;
+        height: fit-content;
         border: none;
         border-radius: 10px;
 
@@ -81,9 +83,10 @@
 
     &__DemoButton {
         @extend .Login__Button;
+        height: 51px;
         border: 1px solid $color-gray-300;
         background: $color-white;
-        box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.1);
+        // box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.1);
     }
 }
 

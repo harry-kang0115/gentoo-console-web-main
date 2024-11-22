@@ -7,6 +7,8 @@ import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
 import { login, loginTest, signup } from '../apis/api/auth/api';
 import { getAccessLevel, storeInitData } from '../apis/services/init';
+import { InputField } from '../components/Units/InputField';
+import { DefaultButton } from '../components/Units/Button';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -51,8 +53,7 @@ const Login = (props) => {
     return (
         <div className={loginStyle.Login__Container}>
             <div className={loginStyle.Login__Left}>
-                <div className='spacing-56' />
-                <img src='/img/login/login-background.png' width={'90%'}/>
+                <img src='/img/login/login-background.png' height={'100%'}/>
             </div>
             <div className={loginStyle.Login__Right}>
                 <img src='/img/units/gentoo-symbol.png' width={56} height={56}/>
@@ -61,40 +62,58 @@ const Login = (props) => {
                 <p className='h4 fc-gray-700'>인게이지먼트 솔루션, 젠투</p>
                 <div className='spacing-40' />
                 <div className={loginStyle.Login__InputWrap}>
-                    <input
+                    <InputField name={'email'} type={'email'} labelText={'이메일(ID)'} placeholderText={'이메일을 입력해 주세요'} storeFunc={setInputId} />
+                    {/* <input
                         className={loginStyle.Login__Input} 
                         name='login-id' 
                         type='text' 
                         onChange={(e) => handleInputId(e)} 
                         onKeyDown={(e) => {handleEnter(e)}}
                         placeholder='아이디'
-                    ></input>
+                    ></input> */}
                 </div>
-                <div className='spacing-8' />
+                <div className='spacing-20' />
                 <div className={loginStyle.Login__InputWrap}>
-                    <input
+                    <InputField 
+                        name={'password'} 
+                        type={'text'} 
+                        labelText={'새 비밀번호'} 
+                        placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} 
+                        storeFunc={setInputPW} 
+                        subText={'비밀번호를 잊어버리셨나요?'}
+                        subFunc={() => navigate('/reset')}
+                    />
+                    {/* <input
                         className={loginStyle.Login__Input} 
                         name='login-pw' 
                         type='password' 
                         onChange={(e) => {handleInputPW(e)}} 
                         onKeyDown={(e) => {handleEnter(e)}}
                         placeholder='비밀번호'
-                    ></input>
+                    ></input> */}
                 </div>
                 <div className='spacing-24' />
-                <button 
+                {/* <button 
                     className={(inputId && inputPW) ? loginStyle.Login__Button__active : loginStyle.Login__Button__inactive}
                     onClick={(e) => {handleLogin(e)}}
                 >
                     <p className='h6 fc-gray-500'>로그인</p>
-                </button>
-                <div className='spacing-24' />
-                <div className={loginStyle.Login__InputWrap} style={{height: '1px'}}>
-                    <div className={unitStyle.Break__Hr} />
+                </button> */}
+                <div style={{width: '320px'}}>
+                    <DefaultButton 
+                        buttonText={'로그인'} disabled={inputId.length === 0 || inputPW.length === 0} 
+                        onClick={() => {
+                            handleLogin()
+                        }}
+                    />
                 </div>
+                <div className='spacing-24' />
+                {/* <div className={loginStyle.Login__InputWrap} style={{height: '1px'}}>
+                    <div className={unitStyle.Break__Hr} />
+                </div> */}
                 <div className='spacing-16' />
                 <p className='h7 fc-gray-500'>기업 회원이 아니신가요?</p>
-                <div className='spacing-16' />
+                <div className='spacing-8' />
                 <button
                     className={loginStyle.Login__DemoButton}
                     onClick={(e) => {
