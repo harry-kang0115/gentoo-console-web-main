@@ -3,16 +3,16 @@ import { validateInput } from "./Validation";
 import signupStyle from '../../style/login.module.css';
 
 export const InputField = (props) => {
-    const {name, type, labelText, placeholderText, callbackFunc = () => {}, storeFunc = false, password = null, subText = '', subFunc = () => {}} = props;
+    const {name, type, labelText, placeholderText, callbackFunc = () => {}, storeFunc = false, password = null, subText = '', subFunc = () => {}, validation = true} = props;
     const [valRes, setValRes] = useState('');
     const [inputValue, setInputValue] = useState('');
 
     const handleInputChange = (e) => {
         const res = validateInput(name, e.currentTarget.value, password);
         setInputValue(e.currentTarget.value);
-        setValRes(res);
+        if (validation) setValRes(res);
         if (storeFunc) storeFunc(e.currentTarget.value);
-        if (callbackFunc) callbackFunc(res);
+        if (callbackFunc && validation) callbackFunc(res);
     }
 
     useEffect(() => {
@@ -43,8 +43,9 @@ export const InputField = (props) => {
             <div className="spacing-8" />
             <input 
                 id={name} name={name} type={type} placeholder={placeholderText}
-                className={valRes ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
+                className={valRes || valRes === '' ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
                 onChange={(e) => handleInputChange(e)}
+                onKeyDown={(e) => {if(!validation) callbackFunc(e.key)}}
                 value={inputValue}
             />
             {

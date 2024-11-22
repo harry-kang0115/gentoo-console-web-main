@@ -24,30 +24,27 @@ const Login = (props) => {
         setInputPW(e.target.value);
     };
 
-    const handleEnter = (e) => {
-        if (e.keyCode === 13) {
-            handleLogin(e);
+    const handleEnter = (key) => {
+        if (key === 'Enter') {
+            if (inputId === '') {alert('아이디를 입력하세요.')}
+            else if (inputPW === '') {alert('비밀번호를 입력하세요.')}
+            else {handleLogin();}
         }
     }
 
-    const handleLogin = (e) => {
-        e.preventDefault();
-        if (inputId === '') {alert('아이디를 입력하세요.')}
-        else if (inputPW === '') {alert('비밀번호를 입력하세요.')}
-        else {
-            login(inputId, inputPW)
-                .then(res => {
-                    if (res.statusCode === 302) {
-                        window.location.href = res.url;
-                    } else if (res.statusCode === 400) {
-                        alert('아이디 또는 비밀번호를 다시 확인하세요.');
-                    } else {
-                        storeInitData(res);
-                        navigate('/home');
-                    }
-                })
-                .catch(error => alert(error))
-        }
+    const handleLogin = () => {
+        login(inputId, inputPW)
+            .then(res => {
+                if (res.statusCode === 302) {
+                    window.location.href = res.url;
+                } else if (res.statusCode === 400) {
+                    alert('아이디 또는 비밀번호를 다시 확인하세요.');
+                } else {
+                    storeInitData(res);
+                    navigate('/home');
+                }
+            })
+            .catch(error => alert(error))
     };
 
     return (
@@ -62,7 +59,15 @@ const Login = (props) => {
                 <p className='h4 fc-gray-700'>인게이지먼트 솔루션, 젠투</p>
                 <div className='spacing-40' />
                 <div className={loginStyle.Login__InputWrap}>
-                    <InputField name={'email'} type={'email'} labelText={'이메일(ID)'} placeholderText={'이메일을 입력해 주세요'} storeFunc={setInputId} />
+                    <InputField 
+                        name={'email'} 
+                        type={'email'} 
+                        labelText={'이메일(ID)'} 
+                        placeholderText={'이메일을 입력해 주세요'} 
+                        callbackFunc={handleEnter}
+                        storeFunc={setInputId}
+                        validation={false} 
+                    />
                     {/* <input
                         className={loginStyle.Login__Input} 
                         name='login-id' 
@@ -79,9 +84,11 @@ const Login = (props) => {
                         type={'password'} 
                         labelText={'비밀번호'} 
                         placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} 
+                        callbackFunc={handleEnter}
                         storeFunc={setInputPW} 
                         subText={'비밀번호를 잊어버리셨나요?'}
                         subFunc={() => navigate('/reset')}
+                        validation={false}
                     />
                     {/* <input
                         className={loginStyle.Login__Input} 
