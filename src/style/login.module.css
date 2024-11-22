@@ -4,11 +4,10 @@
   display: flex;
 }
 .Login__Left {
-  width: 100%;
+  width: 60%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  flex: 1;
   align-items: flex-end;
   justify-content: center;
   padding: 60px;
@@ -20,11 +19,18 @@
     display: none;
   }
 }
-.Login__Right {
+.Login__ImageWrap {
   width: 100%;
   height: 100%;
+  background: #1d1d1d;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.Login__Right {
+  width: 40%;
+  height: 100%;
   display: flex;
-  flex: 0 496px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
