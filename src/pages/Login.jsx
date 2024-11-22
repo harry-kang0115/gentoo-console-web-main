@@ -88,7 +88,7 @@ const Login = (props) => {
                         name={'password'} 
                         type={'password'} 
                         labelText={'비밀번호'} 
-                        placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} 
+                        placeholderText={'비밀번호를 입력해 주세요'} 
                         callbackFunc={handleEnter}
                         storeFunc={setInputPW} 
                         subText={'비밀번호를 잊어버리셨나요?'}
