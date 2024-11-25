@@ -1,16 +1,82 @@
-.AgentToggle__wrap {
-  display: inline-flex;
-  padding: 2px;
+.ChatPreview__Container {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+}
+.ChatPreview__Block {
+  width: 390px;
+  height: 754px;
+  min-height: 754px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.15);
+  background-image: url("/public/img/chatPreview/preview-block.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.ChatPreview__Block__button {
+  width: 262px;
+  height: 52px;
+  border: none;
+  background: #e0e6f3;
   border-radius: 8px;
+}
+.ChatPreview__Block__textWrap {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+.ChatPreview__Block__iframeWrap, .ChatPreview__Block__iframeWrap__mobile {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.15);
+}
+.ChatPreview__Block__iframeWrap__mobile {
+  width: 390px;
+  height: 754px;
+}
+.ChatPreview__Block__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.AgentToggle__Container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.AgentToggle__Wrap {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 37px;
   background: #efefef;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
 }
 .AgentToggle__active {
   display: flex;
-  width: 160px;
-  min-width: 160px;
-  height: 43px;
-  padding: 12px 0;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  padding: 8px;
   justify-content: center;
   align-items: center;
   border-radius: 8px;
@@ -19,10 +85,10 @@
 }
 .AgentToggle__inactive {
   display: flex;
-  width: 160px;
-  min-width: 160px;
-  height: 43px;
-  padding: 12px 0;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  padding: 8px;
   justify-content: center;
   align-items: center;
   border-radius: 8px;
