@@ -25,7 +25,6 @@ export const FileDownload = () => {
 
 export const FileUpload = (props) => {
     const { acceptable, isLoading = false, partnerId } = props;
-    console.log('partnerId in file upload', partnerId);
     
     const [uploaded, setUploaded] = useState(null);
     const [checkState, setCheckState] = useState([false, false]);
