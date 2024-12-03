@@ -230,16 +230,7 @@ export const TopCharts = (props) => {
                                 <img src='/img/messages/messages-nodata.png' width={64} height={33} />
                                 <div className='spacing-4' />
                                 <p className='h7 fc-gray-500'>No Data</p>
-                                <p className='h7 fc-gray-500'>핵심 상품 리스트가 비었어요</p>
-                                <div className='spacing-16' />
-                                <button 
-                                    className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
-                                    // onClick={() => setIsModalOpen(true)}
-                                >
-                                    <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
-                                    <div className='spacing-4' />
-                                    <p className='h6 fc-prim-800'>추가하기</p>
-                                </button>
+                                <p className='h7 fc-gray-500'>데이터가 없습니다</p>
                                 <div className='spacing-56' />
                             </div>
                         }
@@ -320,16 +311,7 @@ export const TopCharts = (props) => {
                                 <img src='/img/messages/messages-nodata.png' width={64} height={33} />
                                 <div className='spacing-4' />
                                 <p className='h7 fc-gray-500'>No Data</p>
-                                <p className='h7 fc-gray-500'>핵심 상품 리스트가 비었어요</p>
-                                <div className='spacing-16' />
-                                <button 
-                                    className={`${anlStyle.ProdBookmark__Button__Add} flex f-center`}
-                                    // onClick={() => setIsModalOpen(true)}
-                                >
-                                    <img src='/img/analytics/bookmark-addblue.png' width={18} height={18} />
-                                    <div className='spacing-4' />
-                                    <p className='h6 fc-prim-800'>추가하기</p>
-                                </button>
+                                <p className='h7 fc-gray-500'>데이터가 없습니다</p>
                                 <div className='spacing-56' />
                             </div>
                         }
