@@ -3,18 +3,17 @@ import ReactDOM from 'react-dom/client';
 // import './index.css';
 import './style/global.css';
 import reportWebVitals from './reportWebVitals.js';
-import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './pages/Main.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
 import Product from './components/Products/Product.jsx';
 import Usage from './components/Usage/Usage.jsx';
 import { Insight, InsightDLST } from './components/Insight/Insight.jsx';
 import MainDLST from './pages/MainDLST.jsx';
-import Messages from './components/Messages/MessagesOld.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
 import CompTest from './pages/CompTest.jsx';
 import Prep from './components/Prep.jsx';
-import { AgentCreate, AgentCustom } from './components/Agent/AgentCreate.jsx';
+import { AgentCreate } from './components/Agent/AgentCreate.jsx';
 import { Provider } from 'react-redux';
 import store from './redux/store.js'
 import { AgentList } from './components/Agent/AgentList.jsx';
@@ -101,10 +100,6 @@ const routes = [
       {
         path: 'analytics',
         element: <Analytics />,
-      },
-      {
-        path: 'messages',
-        element: <Messages />,
       },
       {
         path: 'usage',

@@ -1,11 +1,10 @@
 import styled from 'styled-components';
 import { colorSet } from '../../style/colorVar';
-import { getFeed, getFeedContent, getInsight, getPushMessages, postPushMessages } from '../../apis/api/kpis';
+import { getFeed, getFeedContent, getInsight, postPushMessages } from '../../apis/api/kpis';
 import { getFeedList, getInsightList } from '../../apis/services/kpis';
 import { useEffect, useState } from 'react';
 import { UserScatterChart } from '../Main/Charts';
 import { ChartBox, Container, ContentsBox, FadeChartBox, FlexContainer, IconWrap, Spacer, TextDeco, fadeIn } from '../../style/Units';
-import { getFormattedDate } from '../../apis/api/utils';
 import { TopNav, TopNavDLST } from '../Main/TopNav';
 import { Link, useNavigate } from 'react-router-dom';
 
