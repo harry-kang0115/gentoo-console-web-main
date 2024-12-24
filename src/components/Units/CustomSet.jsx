@@ -19,8 +19,8 @@ export const LogoInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>로고</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>프로필</p>
+            <div className='spacing-8' />
             <div>
                 <label htmlFor='profile' style={{position: 'relative'}}>
                     <img 
@@ -35,7 +35,7 @@ export const LogoInput = (props) => {
                     className='visually-hidden' 
                     onChange={(e) => checkFileSize(e)}
                 />
-                <p>.png .jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
+                <p>png, jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
             </div>
         </div>
     )
@@ -46,8 +46,8 @@ export const NameInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>에이전트 이름</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>에이전트 이름</p>
+            <div className='spacing-8' />
             <input 
                 type='text' 
                 defaultValue={initName}
@@ -102,8 +102,8 @@ export const ColorInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>테마 색상</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>테마 색상</p>
+            <div className='spacing-8' />
             <div className={customStyle.CustomSet__ColorInput__Wrap}>
                 {
                     background?.map((data, idx) => {
@@ -146,8 +146,8 @@ export const GreetingInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>시작 문구</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>시작 문구</p>
+            <div className='spacing-8' />
             <input 
                 type='text' 
                 defaultValue={initGreeting}
@@ -176,8 +176,8 @@ export const RecommendSizeInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>상품 추천 개수</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>상품 표시 유형</p>
+            <div className='spacing-8' />
             <div className={customStyle.CustomSet__RecSizeWrap}>
                 <div style={{textAlign: 'center'}}>
                     <label htmlFor='recommend-multi'>
@@ -232,8 +232,8 @@ export const CarouselDirInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: '56px'}} className='h6 fc-gray-600'>이미지 비율</p>
-            <div className='spacing-32' />
+            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>이미지 비율</p>
+            <div className='spacing-8' />
             <div className={customStyle.CustomSet__RadioWrapVert}>
                 <div style={{display: 'flex'}}>
                     <input 
