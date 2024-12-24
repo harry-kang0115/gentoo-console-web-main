@@ -55,6 +55,7 @@ export const TimeProgress = () => {
     useEffect(() => {
         const time = new Date(expirationTime);
         const now = new Date();
+        const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
         const remainingTime = time - now;
         setRemainingDay(remainingTime < 0 ? 0 : Math.floor((remainingTime) / (24 * 60 * 60 * 1000)));
 
