@@ -50,14 +50,12 @@ export const TimerBanner = (props) => {
 export const TimeProgress = () => {
     const [percentage, setPercentage] = useState();
     const [remainingDay, setRemainingDay] = useState();
-    const activatedTime = sessionStorage.getItem('at');
+    const expirationTime = sessionStorage.getItem('at');
 
     useEffect(() => {
-        const time = new Date(activatedTime);
+        const time = new Date(expirationTime);
         const now = new Date();
-        const elapsedTime = now - time;
-        const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
-        const remainingTime = totalDuration - elapsedTime;
+        const remainingTime = time - now;
         setRemainingDay(remainingTime < 0 ? 0 : Math.floor((remainingTime) / (24 * 60 * 60 * 1000)));
 
         if (remainingTime <= 0) {

@@ -23,5 +23,5 @@ export const storeInitData = (obj) => {
     sessionStorage.setItem('initializeState', obj.initializeState);
     sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
     sessionStorage.setItem('durl', obj.dashboardURL);
-    sessionStorage.setItem('at', obj.activatedTime);
+    sessionStorage.setItem('expirationTime', obj.expirationTime);
 }
