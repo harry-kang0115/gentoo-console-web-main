@@ -1,3 +1,4 @@
+import designModeStyle from '../../style/designMode.module.css';
 import { useEffect, useState } from "react";
 import { fetchChatbotInfo, updateChatbotInfo } from "../../apis/services/create/api";
 import { TopAccodian } from "../Units/Accodian"
@@ -81,34 +82,22 @@ const DesignMode = () => {
         <>
             {
                 isModalVisible &&
-                <div style={{width: '100%', height: '100%', background: 'rgba(0, 0, 0, 0.4)', position: 'fixed', top: 0, left: 0, zIndex: 999}}>
-                    <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <div className={designModeStyle.Modal__Background}>
+                    <div className={designModeStyle.Modal__Wrap}>
                         <ConfirmModal title={'변경 사항을 쇼핑몰에 적용하시겠습니까?'} subText={'변경 사항을 적용하지 않을 시, 작업 내용이 저장되지 않습니다.'} submitFunc={sendQuery} setIsModalVisible={setIsModalVisible}/>
                     </div>
                 </div>
             }
-            <div
-                style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                }}
-            >
+            <div className={designModeStyle.DesignMode__Container}>
                 {
                     isToastVisible &&
-                    <div style={{width: '100%', height: 'fit-content', position: 'fixed', bottom: 48, left: 0, zIndex: 999}}>
-                        <div style={{width: '100%', height: 'fit-content', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                    <div className={designModeStyle.Toast__Container}>
+                        <div className={designModeStyle.Toast__Block}>
                             <Toast status={'success'} message={'변경 사항이 반영되었습니다'} isLinkable={false} />
                         </div>
                     </div>
                 }
-                <div
-                    style={{
-                        width: '100%',
-                        maxWidth: '1044px',
-                    }}
-                >
+                <div className={designModeStyle.DesignMode__InterfaceSetting}>
                     <TopAccodian 
                         title={"채팅창 설정"}
                         badgeText={"Step 1"}

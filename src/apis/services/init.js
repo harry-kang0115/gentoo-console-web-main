@@ -18,10 +18,10 @@ export const storeInitData = (obj) => {
     const partnerId = sessionStorage.getItem('ptid');
     sessionStorage.setItem('ptid', partnerId || obj.partnerId);
     sessionStorage.setItem('ptt', obj.partnerType);
-    sessionStorage.setItem('l', getAccessLevel(obj.partnerPlan));
+    sessionStorage.setItem('l', getAccessLevel(obj.planType));
     sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId || 1);
     sessionStorage.setItem('initializeState', obj.initializeState);
     sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
     sessionStorage.setItem('durl', obj.dashboardURL);
-    sessionStorage.setItem('at', obj.activatedTime);
+    sessionStorage.setItem('expirationTime', obj.planExpirationTime);
 }

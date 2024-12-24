@@ -52,15 +52,15 @@ export const AgentCustom = (props) => {
                 </div>
                 <div className={agentStyle.AgentCustom__Right}>
                     <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} />
-                    <div className='spacing-32' />
+                    <div className='spacing-24' />
                     <NameInput initName={initSettings?.name} updateSetting={updateSetting} />
-                    <div className='spacing-32' />
+                    <div className='spacing-24' />
                     <ColorInput initColor={initSettings?.colorCode} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
-                    <div className='spacing-32' />
+                    <div className='spacing-24' />
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
-                    <div className='spacing-32' />
+                    <div className='spacing-24' />
                     <RecommendSizeInput initRecommendSize={initSettings?.recommendSize} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
-                    <div className='spacing-32' />
+                    <div className='spacing-24' />
                     <CarouselDirInput 
                         initImageRatio={initSettings?.imageRatio} updateSetting={updateSetting}
                     />
