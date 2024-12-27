@@ -2,11 +2,14 @@ import { useEffect, useState } from "react"
 import { login, signup } from "../apis/api/auth/api";
 import { useNavigate } from "react-router-dom";
 import { getAccessLevel, storeInitData } from "../apis/services/init";
-import signupStyle from '../style/login.module.css';
+import signupStyle from '../style/signup.module.css';
+
 
 const Signup = () => {
     // auto-fill
     const accountObj = JSON.parse(sessionStorage.getItem('accountObj'));
+    const [enableCheck, setEnableCheck] = useState(false);
+    const [checkStatus, setCheckStatus] = useState(false);
     const [enableButton, setEnableButton] = useState(false);
     const [inputList, setInputList] = useState({
         'signup-input-0': {
@@ -63,6 +66,15 @@ const Signup = () => {
             isValid: (accountObj?.presidentName && true) || false,
             value: (accountObj?.presidentName || ''),
         },
+        'signup-input-6': {
+            id: 'signup-input-6',
+            nameInput: 'phoneNumber',
+            type: 'text',
+            labelText: '연락처(-제외)',
+            placeholder: '01012341234',
+            isValid: (accountObj?.phone && true) || false,
+            value: (accountObj?.phone.split("-").join("") || ''),
+        },
     });
 
     const updateInputList = (id, key, val) => {
@@ -83,8 +95,16 @@ const Signup = () => {
     }
 
     useEffect(() => {
-        setEnableButton(validLoop());
-    }, [inputList])
+        const res = validLoop();
+        setEnableCheck(res);
+        setEnableButton(res && checkStatus);
+    }, [inputList, checkStatus])
+
+    const handleClickCheck = () => {
+        if (enableCheck) {
+            setCheckStatus(!checkStatus);
+        }
+    }
     
     return (
         <div style={{width: '100%', height: 'fit-content', background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around', padding: '56px'}}>
@@ -108,6 +128,25 @@ const Signup = () => {
                             )
                         })
                     }
+                </div>
+                <div className="spacing-24" />
+                <div style={{width: '360px', height: 'fit-content', display: 'flex', alignItems: 'center', gap: '4px'}}>
+                    <div style={{width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                        <img src={enableCheck ? (checkStatus ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png') : '/img/units/checkcircle-disabled.png'} width={20} height={20} onClick={handleClickCheck}/>
+                    </div>
+                    <p className={enableCheck ? "h10 fc-gray-700" : "h10 fc-gray-400"}>
+                        상담을 위한{' '}
+                        <a 
+                            href="https://www.gentooai.com/?mode=privacy" 
+                            className={enableCheck ? "h9 fc-gray-700" : "h9 fc-gray-400"}
+                            style={{textDecoration: 'underline'}} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                        >
+                            개인정보처리방침
+                        </a>{' '}
+                        동의 (필수)
+                    </p>
                 </div>
                 <div className="spacing-24" />
                 <SignupButton isActive={enableButton} signup={signup} inputList={inputList} accountObj={accountObj} />
@@ -158,6 +197,8 @@ const InputComp = (props) => {
                 return '8~16자 이내 영문, 숫자, 특수문자만 사용 가능합니다';
             case 'passwordConfirm':
                 return '비밀번호가 일치하지 않습니다';
+            case 'phoneNumber':
+                return '-를 제외하고 숫자만 입력해 주세요';
             default:
                 return '';
         }
@@ -182,6 +223,11 @@ const InputComp = (props) => {
             case 'passwordConfirm':
                 const password = document.getElementById('signup-input-1').value;
                 res = password === value;
+                updateInputList(id, 'isValid', res);
+                return (res ? '' : 'error');
+            case 'phoneNumber':
+                exp = /^01(0|1|[6-9])[0-9]{3,4}[0-9]{4}$/;
+                res = new RegExp(exp).test(value);
                 updateInputList(id, 'isValid', res);
                 return (res ? '' : 'error');
             default:

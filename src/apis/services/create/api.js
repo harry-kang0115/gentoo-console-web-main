@@ -69,8 +69,7 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
                 profileImg: settings.profileImg,
                 greetingMessage: settings.greetingMessage,
                 colorCode: settings.colorCode,
-                recommendSize: settings.recommendSize,
-                imageRatio: settings.imageRatio,
+                carouselType: settings.carouselType,
                 exceptKeyword: settings.exceptKeyword,
                 examples: [
                     "싱글몰트 위스키 추천해 줄 수 있어?",

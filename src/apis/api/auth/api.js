@@ -1,4 +1,5 @@
 import axios from "axios";
+import { version } from "react";
 
 export const signup = async (inputList, mallId = '', shopUserId = '') => {
     let payload = {};
@@ -6,7 +7,18 @@ export const signup = async (inputList, mallId = '', shopUserId = '') => {
         payload[val.nameInput] = val.value;
     }
 
-    try {
+    try {   
+        const versionResponse = await axios.get(
+            process.env.REACT_APP_TOS_VERSION_URL,
+            {
+                params: {},
+                headers: {}
+            }
+        )
+        const versionData = versionResponse.data
+
+        //console.log("GET TOS Version: ", versionData);
+
         const response = await axios.post(
             process.env.REACT_APP_SIGNUP_URL,
             {
@@ -15,8 +27,13 @@ export const signup = async (inputList, mallId = '', shopUserId = '') => {
                 partnerCompanyName: payload.partnerCompanyName,
                 mallUrl: payload.mallUrl,
                 manager: payload.manager,
+                phoneNumber: payload.phoneNumber,
+                tosVersion: versionData.version,
+                tosAgree: true,
                 cafe24MallId: mallId,
                 cafe24UserId: shopUserId,
+                cafe24DefaultShopNo: 1,
+                
             },{
                 headers: {}
             }

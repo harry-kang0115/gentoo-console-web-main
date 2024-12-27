@@ -3,6 +3,7 @@ import { SampleContents } from '../../data/unitsData';
 import { useEffect, useState } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
+import CustomTooltip from './CustomTooltip';
 
 export const LogoInput = (props) => {
     const {initLogo, updateSetting} = props;
@@ -35,7 +36,8 @@ export const LogoInput = (props) => {
                     className='visually-hidden' 
                     onChange={(e) => checkFileSize(e)}
                 />
-                <p>png, jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
+                <div className='spacing-8' />
+                <p className='h12 fc-gray-500' >png, jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
             </div>
         </div>
     )
@@ -108,7 +110,7 @@ export const ColorInput = (props) => {
                 {
                     background?.map((data, idx) => {
                         return (
-                            <div key={idx}>
+                            <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '2px'}}>
                                 <div className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}  onClick={(e) => handleOpenPicker(e, idx)} >
                                     <div className={customStyle.CustomSet__ColorInput__Circle} style={{background: `rgba(${data.red}, ${data.green}, ${data.blue}, ${data.alpha})`}} />
                                     <img 
@@ -116,7 +118,10 @@ export const ColorInput = (props) => {
                                         // onClick={(e) => handleOpenPicker(e, idx)} 
                                     />
                                 </div>
-                                <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
+                                    <CustomTooltip tipText={"ipsum lorem"}/>
+                                </div>
                                 {
                                     openPicker[idx] ?
                                     <div style={{position: 'relative'}}>
@@ -158,66 +163,75 @@ export const GreetingInput = (props) => {
     )
 }
 
-export const RecommendSizeInput = (props) => {
-    const {initRecommendSize, updateSetting, setCarouselVisible} = props;
-    const [selected, setSelected] = useState(initRecommendSize);
+export const CarouselTypeInput = (props) => {
+    const {initCarouselType, updateSetting, setCarouselVisible} = props;
+    const [selected, setSelected] = useState(initCarouselType);
 
     const handleClickInput = (e) => {
         e.stopPropagation();
         const value = e.target.value;
-        updateSetting('recommendSize', value);
+        updateSetting('carouselType', value);
         setSelected(value);
         setCarouselVisible(true);
     }
 
     useEffect(() => {
-        setSelected(initRecommendSize);
-    }, [initRecommendSize])
+        setSelected(initCarouselType);
+    }, [initCarouselType])
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>상품 표시 유형</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
+                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>상품 표시 유형</p>
+                <CustomTooltip tipText={"고객이 상품 추천을 요청했을 때 사용되는 답변 형태입니다"} />
+            </div>
             <div className='spacing-8' />
-            <div className={customStyle.CustomSet__RecSizeWrap}>
+            <div className={customStyle.CustomSet__CrsTypeWrap}>
                 <div style={{textAlign: 'center'}}>
-                    <label htmlFor='recommend-multi'>
+                    <label htmlFor='single'>
                         <div 
-                            className={`${customStyle.CustomSet__RecSize__multi} ${true && customStyle.CustomSet__RecSize__activate}`}
+                            className={`${customStyle.CustomSet__CrsType__single} ${selected === 'single' && customStyle.CustomSet__CrsType__activate}`}
                             // style={{border: '2px solid #bbb'}}
                         >
-                            <img src='/img/units/custom-multicrs.png' width={116} />
+                            <img src='/img/units/custom-carousel-single.png' width={114} />
                         </div>
                     </label>
                     <input 
-                        type='radio' id='recommend-multi' name='recommend-size' value='multi'
+                        type='radio' id='single' name='carousel-type' value='single'
                         className='visually-hidden'
                         // disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
-                    <p className={`h7 ${selected === 'multi' ? 'fc-gray-600' : 'fc-gray-600'}`}>여러 개의 상품</p>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                        <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>기본형</p>
+                        <CustomTooltip tipText={"상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다."} />
+                    </div>
                 </div>
                 <div style={{textAlign: 'center'}}>
-                    <label htmlFor='recommend-single'>
-                    <div className={`${customStyle.CustomSet__RecSize__single} ${selected === 'single' && customStyle.CustomSet__RecSize__activate}`}>
-                            <img src='/img/units/custom-singlecrs.png' width={68} />
+                    <label htmlFor='horizontal'>
+                    <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'horizontal' && customStyle.CustomSet__CrsType__activate}`}>
+                            <img src='/img/units/custom-carousel-horizontal.png' width={117} />
                         </div>
                     </label>
                     <input 
-                        type='radio' id='recommend-single' name='recommend-size' value='single'
+                        type='radio' id='horizontal' name='carousel-type' value='horizontal'
                         className='visually-hidden'
-                        disabled={true}
+                        //disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
-                    <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>단일 상품</p>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                        <p className={`h7 ${selected === 'horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>목록형</p>
+                        <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 다양한 상품을 한눈에 볼 수 있습니다"} />
+                    </div>
                 </div>
             </div>
         </div>
     )
 }
 
-export const CarouselDirInput = (props) => {
+/* export const CarouselDirInput = (props) => {
     const {initImageRatio, updateSetting} = props;
     const [selected, setSelected] = useState(initImageRatio);
 
@@ -260,7 +274,7 @@ export const CarouselDirInput = (props) => {
             </div>
         </div>
     )
-}
+} */
 
 export const ExceptKeyword = (props) => {
     const {initKeywords, updateSetting} = props;

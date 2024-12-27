@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
-import { CarouselDirInput, ColorInput, ExceptKeyword, GreetingInput, LogoInput, NameInput, RecommendSizeInput } from '../Units/CustomSet';
+import { ColorInput, ExceptKeyword, GreetingInput, LogoInput, NameInput, CarouselTypeInput } from '../Units/CustomSet';
 import { FileDownload, FileUpload } from "../Units/FileTransfer"
 import { Preview } from '../Units/Preview';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -59,11 +59,7 @@ export const AgentCustom = (props) => {
                     <div className='spacing-24' />
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-24' />
-                    <RecommendSizeInput initRecommendSize={initSettings?.recommendSize} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
-                    <div className='spacing-24' />
-                    <CarouselDirInput 
-                        initImageRatio={initSettings?.imageRatio} updateSetting={updateSetting}
-                    />
+                    <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-32' />
                     <hr className={agentStyle.AgentCustom__Hr} />
                     {/* <div className='spacing-32' />
