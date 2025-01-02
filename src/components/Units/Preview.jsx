@@ -39,7 +39,7 @@ export const Preview = (props) => {
                     <div className='spacing-16' />
                     {
                         carouselVisible ?
-                        <Carousel size={initSettings?.recommendSize} dir={initSettings?.imageRatio} /> :
+                        <Carousel type={initSettings?.carouselType} /> :
                         <div className={previewStyle.Preview__ExampleWrap}>
                             {
                                 initSettings?.examples?.map((exam, idx) => {
