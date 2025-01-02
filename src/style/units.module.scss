@@ -361,7 +361,7 @@
 
         &__active {
             @extend .CustomSet__ColorInput;
-            border: 1px solid $color-prim-800;
+            border: 2px solid $color-prim-800;
         }
     }
 
@@ -541,6 +541,7 @@
         &__disabled {
             @extend .WidgetSet__Button;
             background: #efefef;
+            cursor: default;
         }
     }
 }

@@ -295,7 +295,7 @@
   border-radius: 50%;
 }
 .CustomSet__ColorInput__active {
-  border: 1px solid #154cca;
+  border: 2px solid #154cca;
 }
 .CustomSet__ExKeywords__KeywordsWrap {
   width: 100%;
@@ -444,6 +444,7 @@
 }
 .WidgetSet__Button__disabled {
   background: #efefef;
+  cursor: default;
 }
 
 /*# sourceMappingURL=units.module.css.map */

@@ -60,8 +60,6 @@ export const AgentCustom = (props) => {
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-24' />
                     <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
-                    <div className='spacing-32' />
-                    <hr className={agentStyle.AgentCustom__Hr} />
                     {/* <div className='spacing-32' />
                     <ExceptKeyword initKeywords={initSettings.exceptKeyword} updateSetting={updateSetting} /> */}
                     <div className='spacing-48' />

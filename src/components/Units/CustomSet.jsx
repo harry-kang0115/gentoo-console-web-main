@@ -66,6 +66,9 @@ export const ColorInput = (props) => {
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
 
+    const colorTooltipText = ["채팅창의 대표 색상으로 활용되며, 배경과 텍스트 등 다양한 요소에 사용됩니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다", "채팅창에서 보조 색상으로 활용되며, 시작 문구 버튼의 hover 배경색으로 사용됩니다", "채팅창에서 보조 색상으로 활용되며, 예시 문구 버튼의 배경색으로 사용됩니다"];
+    const colorName = ["Primary", "Secondary", "Tertiary"]
+
     const handleChangeComplete = (e, idx) => {
         const newColor = {
             hex: e.hex,
@@ -114,13 +117,13 @@ export const ColorInput = (props) => {
                                 <div className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}  onClick={(e) => handleOpenPicker(e, idx)} >
                                     <div className={customStyle.CustomSet__ColorInput__Circle} style={{background: `rgba(${data.red}, ${data.green}, ${data.blue}, ${data.alpha})`}} />
                                     <img 
-                                        src='/img/units/custom-expand.png' width={24} height={24} 
+                                        src={`${selected === idx ? '/img/units/custom-expanded.png' : '/img/units/custom-expand.png'}`} width={24} height={24} 
                                         // onClick={(e) => handleOpenPicker(e, idx)} 
                                     />
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                                    <p className='h12 fc-gray-500' style={{padding: '4px'}}>Color 0{idx+1}</p>
-                                    <CustomTooltip tipText={"ipsum lorem"}/>
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'start'}}>
+                                    <p className='h12 fc-gray-500' style={{padding: '4px'}}>{colorName[idx]}</p>
+                                    <CustomTooltip tipText={colorTooltipText[idx]}/>
                                 </div>
                                 {
                                     openPicker[idx] ?
