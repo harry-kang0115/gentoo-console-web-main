@@ -24,7 +24,7 @@ export const TopAccodian = (props) => {
             className={unitsStyle.Accodian__Container}
         >
             <div
-                className={unitsStyle.Accodian__TopWrapper}
+                className={`${unitsStyle.Accodian__TopWrapper} pointer`}
                 onClick={() => {openContents()}}
             >
                 <div
