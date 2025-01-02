@@ -28,6 +28,7 @@
 
 .AgentCustom__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 10px;
@@ -49,6 +50,7 @@
 .AgentCustom__Right {
   width: 100%;
   max-width: 529px;
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -60,6 +62,7 @@
 }
 .AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__col {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
@@ -70,7 +73,9 @@
   align-items: flex-end;
 }
 .AgentCustom__Button, .AgentCustom__Button__Inactive {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -83,6 +88,7 @@
 
 .AgentList__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   position: relative;
 }
@@ -91,6 +97,7 @@
   display: flex;
 }
 .AgentList__Header__Tab, .AgentList__Header__Tab__selected {
+  width: -moz-fit-content;
   width: fit-content;
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
@@ -121,6 +128,7 @@
 }
 .AgentList__Table__Wrap {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
@@ -186,10 +194,9 @@
 }
 .AgentList__BotStat__Title {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-}
-
-/*# sourceMappingURL=agent.module.css.map */
+}/*# sourceMappingURL=agent.module.css.map */

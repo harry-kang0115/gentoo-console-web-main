@@ -17,6 +17,7 @@
 
 .Toast__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   position: fixed;
   bottom: 48;
@@ -25,6 +26,7 @@
 }
 .Toast__Block {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -44,6 +46,4 @@
   margin-left: auto;
   margin-right: auto;
   position: relative;
-}
-
-/*# sourceMappingURL=designMode.module.css.map */
+}/*# sourceMappingURL=designMode.module.css.map */
