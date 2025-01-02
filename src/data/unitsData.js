@@ -69,8 +69,7 @@ export const chatBotInitSettings = {
         },
     ],
     greetingMessage: '안녕하세요 🧐 어떤 상품을 찾아드릴까요? 젠투가 추천해드릴게요.',
-    recommendSize: 'multi',
-    imageRatio: 'carousel-vertical',
+    carouselType: 'single',
     exceptKeyword: [],
     examples: ['예시문구1','예시문구2','예시문구3'],
     position: {

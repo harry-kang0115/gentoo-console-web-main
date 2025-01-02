@@ -19,6 +19,31 @@
   border-radius: 10px;
 }
 
+.CustomTooltip__Wrap {
+  position: relative;
+}
+.CustomTooltip__Icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomTooltip__TipBox {
+  width: -moz-max-content;
+  width: max-content;
+  height: auto;
+  max-width: 208px;
+  padding: 14px;
+  background: #222222;
+  position: absolute;
+  top: 24px;
+  transform: translateX(calc(-50% + 12px));
+  z-index: 9999;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+}
+
 .Button, .Button__cancel, .Button__secondary, .Button__primary {
   display: flex;
   justify-content: center;
@@ -214,33 +239,33 @@
   border-radius: 10px;
   padding: 0 16px;
 }
-.CustomSet__RecSizeWrap {
+.CustomSet__CrsTypeWrap {
   width: 100%;
   max-width: 436px;
   display: flex;
   gap: 16px;
 }
-.CustomSet__RecSize, .CustomSet__RecSize__single, .CustomSet__RecSize__multi {
-  width: 134px;
-  height: 160px;
+.CustomSet__CrsType, .CustomSet__CrsType__horizontal, .CustomSet__CrsType__single {
+  width: 146px;
+  height: 162px;
   background: #f6f6f6;
   border: 1px solid #e1e1e1;
   border-radius: 10px;
   cursor: pointer;
 }
-.CustomSet__RecSize__multi {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-.CustomSet__RecSize__single {
+.CustomSet__CrsType__single {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.CustomSet__RecSize__activate {
+.CustomSet__CrsType__horizontal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__CrsType__activate {
   background: #e0e6f3;
-  border: 1px solid #154cca;
+  border: 2px solid #154cca;
 }
 .CustomSet__RadioWrapVert {
   width: 100%;
@@ -271,7 +296,7 @@
   border-radius: 50%;
 }
 .CustomSet__ColorInput__active {
-  border: 1px solid #154cca;
+  border: 2px solid #154cca;
 }
 .CustomSet__ExKeywords__KeywordsWrap {
   width: 100%;
@@ -420,6 +445,5 @@
 }
 .WidgetSet__Button__disabled {
   background: #efefef;
-}
-
-/*# sourceMappingURL=units.module.css.map */
+  cursor: default;
+}/*# sourceMappingURL=units.module.css.map */

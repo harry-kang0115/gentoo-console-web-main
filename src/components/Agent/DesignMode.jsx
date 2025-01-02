@@ -43,8 +43,8 @@ const DesignMode = () => {
                     updateSetting('name', res.name);
                     updateSetting('colorCode', res.colorCode);
                     updateSetting('greetingMessage', res.greetingMessage);
-                    updateSetting('recommendSize', res.recommendSize);
-                    updateSetting('imageRatio', res.imageRatio);
+                    updateSetting('carouselType', res.carouselType);
+                    //updateSetting('imageRatio', res.imageRatio);
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
@@ -53,8 +53,8 @@ const DesignMode = () => {
                     updateSetting('name', res.name);
                     updateSetting('colorCode', res.colorCode);
                     updateSetting('greetingMessage', res.greetingMessage);
-                    updateSetting('recommendSize', res.recommendSize);
-                    updateSetting('imageRatio', res.imageRatio);
+                    updateSetting('carouselType', res.carouselType);
+                    //updateSetting('imageRatio', res.imageRatio);
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);

@@ -53,7 +53,7 @@
   height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
 }
 .AgentCustom__Hr {

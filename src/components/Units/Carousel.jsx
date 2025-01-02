@@ -1,14 +1,14 @@
 import crsStyle from '../../style/units.module.css';
 
 export const Carousel = (props) => {
-    const { size, dir } = props;
-    const mapArr = new Array(size === 'multi' ? 3 : 1).fill(0);
+    const { type } = props;
+    const mapArr = new Array(type === 'horizontal' ? 3 : 1).fill(0);
     return (
         <div className={crsStyle.Carousel__Container}>
             {
                 mapArr.map((data, idx) => {
                     return (
-                        dir === 'carousel-vertical' ?
+                        type === 'single' ?
                         <CarouselVertical /> :
                         <CarouselHorizontal />
                     )

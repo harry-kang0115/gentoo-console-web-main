@@ -25,6 +25,7 @@ export const TopAccodian = (props) => {
         >
             <div
                 className={unitsStyle.Accodian__TopWrapper}
+                onClick={() => {openContents()}}
             >
                 <div
                     className={unitsStyle.Accodian__TopLeft}
@@ -47,7 +48,7 @@ export const TopAccodian = (props) => {
                     }
                 </div>
                 <img 
-                    onClick={() => {openContents()}}
+                    //onClick={() => {openContents()}}
                     src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24} 
                     className='pointer'
                 />

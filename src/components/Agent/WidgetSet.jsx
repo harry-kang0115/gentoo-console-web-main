@@ -3,12 +3,20 @@ import widgetStyle from '../../style/units.module.css';
 import agentStyle from '../../style/agent.module.css';
 import { ErrorMessage } from "../Units/Alerts";
 import { updateChatbotInfo } from "../../apis/services/create/api";
+
 export const WidgetSet = (props) => {
     const {compProps} = props;
     const [clickedButton, setClickedButton] = useState([false, false]);
 
-    const handleButtonClick = (e) => {
+    /* const handleButtonClick = (e) => {
         const buttonId = e.target.dataset.buttonid;
+        let clickedButtonCopy = [...clickedButton];
+        clickedButtonCopy[buttonId] = !clickedButtonCopy[buttonId];
+        setClickedButton(clickedButtonCopy);
+    } */
+
+    const handleButtonClick = (id) => {
+        const buttonId = id;
         let clickedButtonCopy = [...clickedButton];
         clickedButtonCopy[buttonId] = !clickedButtonCopy[buttonId];
         setClickedButton(clickedButtonCopy);
@@ -22,9 +30,9 @@ export const WidgetSet = (props) => {
                 <button
                     data-buttonid={0}
                     className={clickedButton[0] ? widgetStyle.WidgetSet__Button__active : widgetStyle.WidgetSet__Button}
-                    onClick={(e) => {handleButtonClick(e)}}
+                    onClick={() => {handleButtonClick(0)}}  // 텍스트 clickable 하도록 하기 위해 id 직접 넘기는 방식으로 수정했습니다
                 >
-                    <p className={`h6 ${clickedButton[0] ? 'fc-prim-800': 'fc-gray-700'}`}>플로팅 버튼</p>
+                    <p className={`h6 ${clickedButton[0] ? 'fc-prim-800': 'fc-gray-700'}`} >플로팅 버튼</p>
                 </button>
                 <div className="spacing-8" />
                 <button
@@ -84,7 +92,9 @@ export const PosCustom = (props) => {
                     <div className="spacing-12" />
                     <p className="h4 fc-gray-700">플로팅 버튼</p>
                 </div>
-                <ErrorMessage text={`추천 섹션은 아래의 배포 버튼을 통해 자동으로 배포되지 않습니다.\n다음 HTML 코드를 복사하여 원하는 화면의 해당 위치에 직접 삽입 해야 합니다`} />
+                <div style={{ visibility: 'hidden' }}>
+                    <ErrorMessage text={`추천 섹션은 아래의 배포 버튼을 통해 자동으로 배포되지 않습니다.\n다음 HTML 코드를 복사하여 원하는 화면의 해당 위치에 직접 삽입 해야 합니다`} />
+                </div>
             </div>
             <div style={{width: '100%', height: 'fit-content', display: 'flex'}}>
                 <div style={{width: '640px', height: '360px', background: '#efefef', borderRadius: '20px', position: 'relative'}}>
