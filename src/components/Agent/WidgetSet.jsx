@@ -156,9 +156,9 @@ export const PosCustom = (props) => {
                 }
                 <div className="spacing-8" />
                 <button 
-                    className={(Number(userAccessLevel) === 0 || partnerId === '6737041bcf517dbd2b8b6458') ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
+                    className={(Number(userAccessLevel) === 0) ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
                     onClick={() => setIsModalVisible(true)}
-                    disabled={Number(userAccessLevel) === 0 || partnerId === '6737041bcf517dbd2b8b6458'}  
+                    disabled={Number(userAccessLevel) === 0}  
                 >
                     <p className='h4 fc-white'>배포</p>
                 </button>
