@@ -280,6 +280,13 @@ ul, ol {
   color: #222222; 
 }
 
+.spacing-2 {
+  width: $spacing2;
+  min-width: $spacing2;
+  height: $spacing2;
+  min-height: $spacing2;
+}
+
 .spacing-4 {
   width: $spacing4;
   min-width: $spacing4;

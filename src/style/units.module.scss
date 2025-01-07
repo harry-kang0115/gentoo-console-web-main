@@ -200,6 +200,8 @@
         background: $color-white;
         border-radius: 10px 10px 0 0;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
     }
 
     &__Header {
@@ -208,12 +210,49 @@
         background: $color-white;
     }
 
+    &__Display {
+        width: 100%;
+        height: 182px;
+        background: $color-white;
+        box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        position: relative;
+        z-index: 5;
+
+        &__Contents {
+            width: 100%;
+            height: 142px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__Bottom {
+            width: 100%;
+            height: 40px;
+            position: relative;
+        }
+
+        &__Indicator {
+            position: absolute;
+            bottom: 17px;
+            left: calc(50% - 33px);
+        }
+
+        &__Toggle {
+            position: absolute;
+            bottom: 10px;
+            right: 16px;
+        }
+    }
+
     &__Contents {
         width: 100%;
-        height: 491px;
-        background: $color-gray-100;
+        height: auto;
+        flex-grow: 1;
+        background: $color-white;
         padding: $spacing16;
         padding-bottom: 0;
+        position: relative;
     }
 
     &__Bottom {
@@ -241,16 +280,20 @@
     &__Bubble {
         &__bot {
             width: fit-content;
-            background: $color-white;
+            background: $color-gray-200;
             border-radius: 10px;
-            padding: $spacing16;
+            padding: $spacing12 $spacing14;
         }
 
         &__user {
             width: fit-content;
             background: $color-prim-100;
             border-radius: 10px;
-            padding: $spacing16;
+            padding: $spacing12 $spacing14;
+
+            p {
+                color: $color-prim-800;
+            }
         }
     }
 
@@ -414,20 +457,44 @@
 .Carousel {
     &__Container {
         width: 100%;
-        height: fit-content;
+        height: 100%;
         display: flex;
-        padding-left: $spacing40;
-        overflow-x: scroll;
-        gap: $spacing8;
+        // padding-left: $spacing40;
+        // overflow-x: scroll;
+        // gap: $spacing8;
     }
 
     &__Wrap {
-        width: 166px;
-        height: 315px;
-        background: $color-white;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        padding: $spacing14 $spacing16 $spacing6 $spacing14;
+    }
+
+    &__ImageWrap {
+        width: 122px;
+        height: 122px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    &__ContentsWrap {
+        flex-grow: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+    }
+
+    &__SingleButton {
+        width: 100%;
+        height: 34px;
         border: 1px solid $color-gray-300;
         border-radius: 10px;
-        padding: $spacing8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     &__Label {
@@ -442,13 +509,21 @@
 
     &__Horizontal {
         &__Wrap {
-            min-width: 274px;
-            height: 156px;
-            background: $color-white;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            padding: $spacing8;
+            width: 100%;
+            height: 100%;
             display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-around;
+        }
+
+        &__ItemWrap {
+            width: 100%;
+            height: fit-content;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: $spacing6 $spacing16;
         }
     }
 }

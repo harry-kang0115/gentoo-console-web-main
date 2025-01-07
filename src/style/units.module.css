@@ -165,18 +165,52 @@
   background: #ffffff;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 .Preview__Header {
   width: 100%;
   height: 56px;
   background: #ffffff;
 }
+.Preview__Display {
+  width: 100%;
+  height: 182px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 5;
+}
+.Preview__Display__Contents {
+  width: 100%;
+  height: 142px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Preview__Display__Bottom {
+  width: 100%;
+  height: 40px;
+  position: relative;
+}
+.Preview__Display__Indicator {
+  position: absolute;
+  bottom: 17px;
+  left: calc(50% - 33px);
+}
+.Preview__Display__Toggle {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+}
 .Preview__Contents {
   width: 100%;
-  height: 491px;
-  background: #f6f6f6;
+  height: auto;
+  flex-grow: 1;
+  background: #ffffff;
   padding: 16px;
   padding-bottom: 0;
+  position: relative;
 }
 .Preview__Bottom {
   width: 100%;
@@ -200,16 +234,19 @@
 .Preview__Bubble__bot {
   width: -moz-fit-content;
   width: fit-content;
-  background: #ffffff;
+  background: #efefef;
   border-radius: 10px;
-  padding: 16px;
+  padding: 12px 14px;
 }
 .Preview__Bubble__user {
   width: -moz-fit-content;
   width: fit-content;
   background: #e0e6f3;
   border-radius: 10px;
-  padding: 16px;
+  padding: 12px 14px;
+}
+.Preview__Bubble__user p {
+  color: #154cca;
 }
 .Preview__InputWrap {
   min-width: 100%;
@@ -348,20 +385,37 @@
 
 .Carousel__Container {
   width: 100%;
-  height: -moz-fit-content;
-  height: fit-content;
+  height: 100%;
   display: flex;
-  padding-left: 40px;
-  overflow-x: scroll;
-  gap: 8px;
 }
 .Carousel__Wrap {
-  width: 166px;
-  height: 315px;
-  background: #ffffff;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  padding: 14px 16px 6px 14px;
+}
+.Carousel__ImageWrap {
+  width: 122px;
+  height: 122px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.Carousel__ContentsWrap {
+  flex-grow: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+.Carousel__SingleButton {
+  width: 100%;
+  height: 34px;
   border: 1px solid #e1e1e1;
   border-radius: 10px;
-  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .Carousel__Label {
   width: 36px;
@@ -373,13 +427,21 @@
   justify-content: center;
 }
 .Carousel__Horizontal__Wrap {
-  min-width: 274px;
-  height: 156px;
-  background: #ffffff;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 8px;
+  width: 100%;
+  height: 100%;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+.Carousel__Horizontal__ItemWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 16px;
 }
 
 .TimeProgress__Container {
