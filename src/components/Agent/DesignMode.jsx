@@ -84,7 +84,15 @@ const DesignMode = () => {
                 isModalVisible &&
                 <div className={designModeStyle.Modal__Background}>
                     <div className={designModeStyle.Modal__Wrap}>
-                        <ConfirmModal title={'변경 사항을 쇼핑몰에 적용하시겠습니까?'} subText={'변경 사항을 적용하지 않을 시, 작업 내용이 저장되지 않습니다.'} submitFunc={sendQuery} setIsModalVisible={setIsModalVisible}/>
+                        <ConfirmModal 
+                            title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'} 
+                            subText={'변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'} 
+                            submitFunc={sendQuery} 
+                            cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
+                            setIsModalVisible={setIsModalVisible}
+                            confirmText={'네, 배포하기'}
+                            cancelText={'아니요, 설치 가이드로 이동'}
+                        />
                     </div>
                 </div>
             }

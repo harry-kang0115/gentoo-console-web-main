@@ -619,4 +619,16 @@
             cursor: default;
         }
     }
+
+    &__PreviewButton {
+        width: fit-content;
+        height: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: $color-prim-50;
+    }
 }

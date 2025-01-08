@@ -526,4 +526,17 @@
 .WidgetSet__Button__disabled {
   background: #efefef;
   cursor: default;
+}
+.WidgetSet__PreviewButton {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #f2f4fa;
 }/*# sourceMappingURL=units.module.css.map */

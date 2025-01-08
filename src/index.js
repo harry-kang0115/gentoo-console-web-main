@@ -24,6 +24,7 @@ import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
+import DeployPreview from './pages/DeployPreview.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -114,6 +115,10 @@ const routes = [
   {
     path: 'reset',
     element: <PasswordReset />
+  },
+  {
+    path: 'deploy-preview',
+    element: <DeployPreview />
   }
 ]
 
