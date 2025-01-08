@@ -1,0 +1,55 @@
+.DBLineGraphS__Container {
+  display: flex;
+  flex-direction: column;
+}
+.DBLineGraphS__TextWrap {
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+.DBLineGraphS__Category {
+  display: flex;
+  align-items: center;
+}
+.DBLineGraphS__GraphWrap {
+  display: flex;
+  flex-direction: column;
+}
+.DBLineGraphS__XAxis {
+  width: 100%;
+  color: #e1e1e1;
+  height: 1px;
+  background-color: #e1e1e1;
+  border-width: 0px;
+  margin-block: 0;
+}
+.DBLineGraphS__Dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+}
+
+.DBLineGraphL__Container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.DBLineGraphL__Date, .DBLineGraphL__Date__right, .DBLineGraphL__Date__left {
+  position: absolute;
+  top: 313px;
+  cursor: default;
+}
+.DBLineGraphL__Date__left {
+  left: 53px;
+}
+.DBLineGraphL__Date__right {
+  right: 0px;
+}
+
+.DBBarGraphL__Container {
+  display: flex;
+  flex-direction: column;
+}
+
+/*# sourceMappingURL=dashboardCharts.module.css.map */

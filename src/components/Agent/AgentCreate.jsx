@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
-import { ColorInput, ExceptKeyword, GreetingInput, LogoInput, NameInput, CarouselTypeInput } from '../Units/CustomSet';
+import { ColorInput, ExceptKeyword, GreetingInput, LogoInput, NameInput, CarouselTypeInput, ExamplesInput } from '../Units/CustomSet';
 import { FileDownload, FileUpload } from "../Units/FileTransfer"
 import { Preview } from '../Units/Preview';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -59,16 +59,17 @@ export const AgentCustom = (props) => {
                     <div className='spacing-24' />
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-24' />
+                    {/* <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} />
+                    <div className='spacing-24' /> 
+                    입력 예시 디자인 및 디스크립션 끝나면 추가할 것 */}
                     <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
-                    {/* <div className='spacing-32' />
-                    <ExceptKeyword initKeywords={initSettings.exceptKeyword} updateSetting={updateSetting} /> */}
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button 
                             className={agentStyle.AgentCustom__Button} 
                             onClick={() => setIsContentOpen([false, true])}
                         >
-                            <p className='h4 fc-white'>다음</p>
+                            <p className='h4 fc-white'>저장</p>
                         </button>
                     </div>
                 </div>

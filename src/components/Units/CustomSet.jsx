@@ -166,6 +166,90 @@ export const GreetingInput = (props) => {
     )
 }
 
+// 디자인 및 디스크립션이 아직 완성되지 않았음
+export const ExamplesInput = (props) => {
+    const {initExamples, updateSetting} = props;
+    const [examples, setExamples] = useState(initExamples);
+    const [count, setCount] = useState('min');  // min, max, mid
+    const [selected, setSelected] = useState();
+
+    useEffect(() => {
+        setExamples(initExamples);
+    }, [initExamples])
+
+    useEffect(() => {
+        if (examples?.length === 3) {
+            setCount('min');
+        } else if (examples?.length === 7) {
+            setCount('max');
+        } else {
+            setCount('mid')
+        }
+    }, [examples])
+
+    const handleAddExample = () => {
+        if (count !== 'max') {
+            setExamples(prevExamples => [...prevExamples, "새 예시"])
+        }
+    }
+
+    const handleDeleteExample = (idx) => {
+        if (count !== 'min') {
+            setExamples(prevExamples => prevExamples.filter((_, index) => index !== idx));
+        }
+    }
+
+    return (
+        <div className={customStyle.CustomSet__Container}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
+                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>예시 입력 버튼</p>
+                <CustomTooltip tipText={"텍스트를 변경할 경우, ‘분석’ 탭의 ‘시작 예시 문구 순위’에 영향이 있을 수 있습니다\n\n예시 입력 버튼의 순서는 텍스트 길이에 따라 자동으로 변동되며 임의로 순서를 바꿀 수 없습니다."} />
+            </div>
+            <div className='spacing-8' />
+            <div style={{ display: 'flex', flexDirection: 'column'}}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
+                    {
+                        examples?.map((data, idx) => {
+                            return (
+                                <div key={idx} style={{ display: 'flex', width: '300px', height: '48px', borderRadius: '10px', background: '#F6F6F6', padding: '14px 16px', gap: '8px', justifyContent: 'start' }}>
+                                    <div style={{ display: 'flex', width: '20px', height: '20px', borderRadius: '4px', borderWidth: '1px', background: 'white', borderColor: '#E1E1E1', justifyContent: 'center', alignItems: 'center'}}>
+                                        <p className='h9 fc-gray-500'>
+                                            {idx + 1}
+                                        </p>
+                                    </div>
+                                    <input 
+                                        type='text' 
+                                        value={data}
+                                        onChange={(e) => {
+                                            const updatedExamples = [...examples];
+                                            updatedExamples[idx] = e.target.value;
+                                            setExamples(updatedExamples);
+                                            updateSetting('examples', updatedExamples);
+                                        }}
+                                        style={{ width: '212px', background: 'transparent', border: 'transparent' }}
+                                    />
+                                    { count !== 'min' ? 
+                                        <div style={{ display: 'flex', width: '20px', height: '20px', justifyContent: 'center', alignItems: 'center'}} onClick={() => {handleDeleteExample(idx)}}>
+                                            <img src='/img/units/close.png' width={12} height={12} alt=''/> 
+                                        </div>
+                                        : null
+                                    }
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+                <div className='spacing-12' />
+                <div style={{ display: 'flex', width: '300px', height: '43px', background: 'white', borderColor: '#E1E1E1', borderWidth: '1px', justifyContent: 'center', alignItems: 'center'}} onClick={handleAddExample}>
+                    <p className='h7 fc-gray-800'>
+                        항목 추가
+                    </p>
+                </div>
+            </div>
+        </div>
+    )
+}
+
 export const CarouselTypeInput = (props) => {
     const {initCarouselType, updateSetting, setCarouselVisible} = props;
     const [selected, setSelected] = useState(initCarouselType);
@@ -207,7 +291,7 @@ export const CarouselTypeInput = (props) => {
                     />
                     <div className='spacing-8' />
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
-                        <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>기본형</p>
+                        <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>단독형</p>
                         <CustomTooltip tipText={"상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다."} />
                     </div>
                 </div>
@@ -225,7 +309,7 @@ export const CarouselTypeInput = (props) => {
                     />
                     <div className='spacing-8' />
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
-                        <p className={`h7 ${selected === 'horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>목록형</p>
+                        <p className={`h7 ${selected === 'horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
                         <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 다양한 상품을 한눈에 볼 수 있습니다"} />
                     </div>
                 </div>

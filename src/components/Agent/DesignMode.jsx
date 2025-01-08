@@ -8,6 +8,7 @@ import { chatBotInitSettings } from "../../data/unitsData";
 import Toast from "../Units/Toast";
 import { ConfirmModal } from "../Units/Modal";
 import { postScript } from "../../apis/api/auth/api";
+import { useFetcher } from 'react-router-dom';
 
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');

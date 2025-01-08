@@ -21,7 +21,7 @@ const CustomTooltip = (props) => {
             {
                 tipVisible ?
                 <div className={unitsStyle.CustomTooltip__TipBox}>
-                    <p className='h10 fc-gray-300' style={{ textAlign: 'start'}}>
+                    <p className='h10 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
                         {tipText}
                     </p>
                 </div> :
