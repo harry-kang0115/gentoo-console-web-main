@@ -107,7 +107,7 @@ export const Preview = (props) => {
                         </div>
                     </div>
                     <div className='spacing-8' />
-                    <p className='h13 fc-gray-400'>powered by Waddle</p>
+                    <p className='h13 fc-gray-400'>powered by GENTOO</p>
                 </div>
             </div>
         </div>

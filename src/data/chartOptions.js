@@ -1,9 +1,11 @@
+import ApexCharts from "apexcharts";
 
-export const DBLineGraphSOption = {
+export const debug_DBLineGraphSOption = {
     chart: {
+        id: 'sales-chart',
         type: 'area',
         height: 100,
-        width: 295,
+        width: '100%',
         sparkline: {
           enabled: true
         },
@@ -15,7 +17,39 @@ export const DBLineGraphSOption = {
         },
         parentHeightOffset: 0,
         redrawOnWindowResize: true,
-        redrawOnParentResize: true
+        redrawOnParentResize: true,
+        animations: {
+            enabled: true,
+            speed: 800,
+            animateGradually: {
+                enabled: true,
+                delay: 150
+            },
+            dynamicAnimation: {
+                enabled: true,
+                speed: 350
+            }
+        },
+        events: {
+            mounted: (chart) => {
+                chart.windowResizeHandler();
+            }
+            /* mounted: (chart) => {
+                setTimeout(() => {
+                    console.log("mounted: ", chart);
+                    chart.windowResizeHandler();
+                    chart.parentResizeHandler();
+                    chart.w.config.chart.width = '100%'
+                  },800);
+            },
+            updated: (chart) => {
+                setTimeout(() => {
+                    console.log("updated: ", chart);
+                    //chart.windowResizeHandler();
+                    chart.w.config.chart.width = '100%'
+                  },800);
+            }, */
+        }
     },
     dataLabels: {
         enabled: false,
@@ -60,6 +94,103 @@ export const DBLineGraphSOption = {
         show: false,
         //min: function (min) { return min },
         //max: function (max) { return max },
+    },
+    stroke: {
+        width: 2,
+        curve: 'straight'
+    },
+    grid: {
+        show: false,
+        padding: {
+            top: 8,
+            right: 0,
+            bottom: 0,
+            left: 0
+        },
+    },
+}
+
+export const DBLineGraphSOption = {
+    chart: {
+        type: 'area',
+        height: 100,
+        width: '100%',
+        sparkline: {
+          enabled: true
+        },
+        zoom: {
+            enabled: false,
+        },
+        toolbar: {
+            show: false
+        },
+        parentHeightOffset: 0,
+        redrawOnWindowResize: true,
+        redrawOnParentResize: true,
+        animations: {
+            enabled: true,
+            speed: 800,
+            animateGradually: {
+                enabled: true,
+                delay: 150
+            },
+            dynamicAnimation: {
+                enabled: true,
+                speed: 350
+            }
+        },
+        events: {
+            mounted: (chart) => {
+                chart.windowResizeHandler();
+            }
+        }
+    },
+    dataLabels: {
+        enabled: false,
+    },
+    fill: {
+        type: 'gradient',
+        gradient: {
+            type: 'vertical',
+            shadeIntensity: 1,
+            opacityFrom: 0.5,
+            opacityTo: 0.5,
+            inverseColor: false,
+            stops: [0, 100]
+        }
+    },
+    xaxis: {
+        tickAmount: 0,
+        labels: {
+            show: false
+        },
+        axisBorder: {
+            show: false,
+            color: '#E1E1E1',
+            height: 2,
+            width: '100%',
+            offsetY: 0
+        },
+        axisTicks: {
+            show: false
+        },
+        crosshairs: {
+            show: false,
+            width: 1,
+            stroke: {
+                color: '#999',
+                width: 1,
+                dashArray: 0,
+            }
+        },
+        tooltip: {
+            enabled: false
+        }
+    },
+    yaxis: {
+        show: false,
+        min: function (min) { return min },
+        max: function (max) { return max },
     },
     stroke: {
         width: 2,

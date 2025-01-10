@@ -20,7 +20,7 @@ const DateRangePicker = (props) => {
         const [start, end] = dates;
         setStartDate(start);
         setEndDate(end);
-        console.log("start, end: ", [start, end])
+        //console.log("start, end: ", [start, end])
       };
 
     const CustomPicker = forwardRef(
@@ -49,6 +49,7 @@ const DateRangePicker = (props) => {
                     startDate={startDate}
                     endDate={endDate}
                     selectsRange
+                    maxDate={new Date()}
                     customInput={<CustomPicker className='custom-picker'/>}
                     onCalendarClose={handleCalendarClose}
                     onCalendarOpen={handleCalendarOpen}

@@ -13,29 +13,36 @@ const Dropdown = (props) => {
 
     const handleOptionClick = (idx) => {
         const count = optionValues.filter(val => val).length;
-        if ((count > 1) || !optionValues[idx]) {
-            setSelected(idx);
-            setOptionValues((prevOptionValues) => {
-                const newOptionValues = prevOptionValues.map((value, key) =>
-                    key === idx ? !value : value
-                );
-        
-                // "전체" 선택 시
-                if (((idx === 0) && !prevOptionValues[0])) {
-                    setVisibleText(options[0]); 
-                    return [true, true, true]; 
-                } else if ((idx !== 0) && prevOptionValues[0]) {
-                    newOptionValues[0] = false;
-                    const selectedOptions = options.filter((_, idx) => newOptionValues[idx]);
-                    setVisibleText(selectedOptions.join(', '));
-                    return newOptionValues;
-                } else {
-                    const selectedOptions = options.filter((_, idx) => newOptionValues[idx]);
-                    setVisibleText(selectedOptions.join(', '));
-                    return newOptionValues;
-                }
-            });
-        }
+        setSelected(idx);
+        setOptionValues((prevOptionValues) => {
+            const newOptionValues = prevOptionValues.map((value, key) =>
+                key === idx ? !value : value
+            );
+    
+            // unchecked "전체" 선택 시 -> 전체
+            if (((idx === 0) && !prevOptionValues[0])) {
+                setVisibleText(options[0]); 
+                return [true, true, true]; 
+            } //  "전체" 제외 unchecked 항목 선택 && unchecked "전체" && "전체" 제외 모두 선택 -> 전체
+            else if ((idx !== 0) && !prevOptionValues[idx] && !prevOptionValues[0] && (count === options.length - 2)) {
+                setVisibleText(options[0]); 
+                return [true, true, true]; 
+            } // checked "전체" 선택 시 -> no option
+            else if ((idx === 0) && prevOptionValues[0]) {
+                setVisibleText('');
+                return [false, false, false];
+            } // "전체" 이외의 항목 선택 && "전체" checked -> "전체" uncheck
+            else if ((idx !== 0) && prevOptionValues[0]) {
+                newOptionValues[0] = false;
+                const selectedOptions = options.filter((_, idx) => newOptionValues[idx]);
+                setVisibleText(selectedOptions.join(', '));
+                return newOptionValues;
+            } else {
+                const selectedOptions = options.filter((_, idx) => newOptionValues[idx]);
+                setVisibleText(selectedOptions.join(', '));
+                return newOptionValues;
+            }
+        });
     };
 
     useEffect(() => {

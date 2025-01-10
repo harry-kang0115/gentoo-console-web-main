@@ -2,7 +2,7 @@ import Chart from 'react-apexcharts'
 import ApexCharts from 'apexcharts';
 import React, { useRef, useState, useEffect } from 'react'
 import CustomTooltip from '../Units/CustomTooltip';
-import { DBBarGraphLOption, DBLineGraphLOption, DBLineGraphSOption } from '../../data/chartOptions';
+import { DBBarGraphLOption, debug_DBLineGraphSOption, DBLineGraphLOption, DBLineGraphSOption } from '../../data/chartOptions';
 import dbChartsStyle from '../../style/dashboardCharts.module.css';
 import '../../style/apexcharts.css'
 import { getFormattedNumberValue, getFormattedNumberWithSuffix } from '../../apis/api/utils';
@@ -13,13 +13,20 @@ const createDBLineSmallOptions = ({ colors, tooltip }) => ({
     tooltip,
 })
 
+const debug_createDBLineSmallOptions = ({ colors, tooltip }) => ({
+    ...debug_DBLineGraphSOption,
+    colors,
+    tooltip,
+})
+
 export const SalesChart = (props) => {
-    const { isLoading, noData, data, startDate, endDate } = props;
+    const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    const series = [{...data?.series, name: '결제액'}];
+    //const series = [{...data?.series, name: '결제액'}];
 
     const salesChartOptions = createDBLineSmallOptions({
         colors: ['#0025E4'],
@@ -27,26 +34,83 @@ export const SalesChart = (props) => {
             enabled: true,
             custom: function({series, seriesIndex, dataPointIndex, w}) {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
-                const formattedMoney = formatMoney(w, seriesIndex, dataPointIndex);
+                const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedMoney, '#103B9C');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#0025E4', '₩', 'prefix');
               },
         },
-        chart: {
-            id: 'sales-chart'
-        }
     });
 
     useEffect(() => {
-        setGraphValue((_) => {
-            const newVal = data?.textData.value;
-            const formattedNewVal = getFormattedNumberValue(newVal);
-            return formattedNewVal;
-        });
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            setGraphValue((_) => {
+                const newVal = data[dbLineGraphSIdx].textData.value;
+                if (newVal === null) return null;
+                const formattedNewVal = getFormattedNumberValue(newVal);
+                return formattedNewVal;
+            });
+            //window.dispatchEvent(new Event('resize'))
+            setSeries([{...data[dbLineGraphSIdx].series, name: '결제액'}])
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
     }, [data])
 
+    /* useEffect(() => {
+        console.log("series set: ", series);
+        if (series) {
+            ApexCharts.exec('sales-chart', 'updateSeries', [{
+                data: series[0]?.data
+            }])
+        }
+    }, [series]); */
+
+    /* useEffect(() => {
+        if (series)
+        {const timeOut = setTimeout(() => {
+          const chartInstance = ApexCharts.getChartByID("sales-chart")
+          if (chartInstance) chartInstance.updateSeries(series, true)
+        }, 1000)
+        return () => clearTimeout(timeOut)}
+      }, [series]) */
+
+    /* useEffect(() => {
+    const timeout = setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+    }, 500)    
+    return () => {
+        clearTimeout(timeout)      
+    }
+    }, [series]) */
+
+    /* useEffect(() => {
+        if (series && !isLoading && !noData) {
+            const timeOut = setTimeout(() => {
+                const chartElement = document.querySelector("#sales-chart-render");
+            
+                // Check if the container has proper dimensions
+                if (chartElement) {
+                    chartElement.style.width = "100%";
+                    chartElement.style.height = "140px"; // Or any desired height
+                }
+
+                const chart = new ApexCharts(
+                    chartElement,
+                    {
+                        ...salesChartOptions,
+                        series: series,
+                    }
+                );
+                chart.render();
+            }, 500);
+            return () => clearTimeout(timeOut)
+        }
+    }, [series, salesChartOptions, isLoading, noData]); */
+
     return (
-        <div className={dbChartsStyle.DBLineGraphS__Container}>
+        <div className={dbChartsStyle.DBLineGraphS__Container} style={{ width: '100%'}}>
             <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
                     <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>결제액</p>
@@ -58,27 +122,44 @@ export const SalesChart = (props) => {
                     isLoading ? (
                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                     ) : (
-                        <p className='h3 fc-gray-800'>{data?.textData.unit}{graphValue}</p>
+                            <p className='h3 fc-gray-800'>
+                                {
+                                    (noData || !series || !series[0]?.data?.length) ? `No data` :
+                                        (data[dbLineGraphSIdx]?.textData.unitPosition === 'prefix' 
+                                        ? `${data[dbLineGraphSIdx]?.textData.unit}${graphValue}` 
+                                        : `${graphValue}${data[dbLineGraphSIdx]?.textData.unit}`)
+                                }
+                            </p>
                     )
                 }
             </div>
-            <div className={dbChartsStyle.DBLineGraphS__GraphWrap}>
+            <div className={dbChartsStyle.DBLineGraphS__GraphWrap} style={{ width: '100%',}}>
                 {
                     isLoading ? (
                         <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                             <img src='/img/units/loading-ani-L.gif' width={261} height={121} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <>
-                            <Chart options={salesChartOptions} series={series} type="area" height='140px' width='295px' />
-                            <div className='spacing-16'/>
-                            <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
-                            <div className='spacing-8'/>
-                            <div className={dbChartsStyle.DBLineGraphS__Dates}>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
-                            </div>
-                        </>
+                            (noData || !series || !series[0]?.data?.length) ? ( 
+                                <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h6 fc-gray-600'>no data</p>
+                                </div>
+                            ) :
+                            <>
+                                {/* <div style={{ width: '100%', display: 'block'}}>
+                                    <div id="sales-chart-render" style={{ width: '100%', height: '140px' }} />
+                                </div> */}
+                                <div style={{ width: '100%', minWidth: '0', overflow: 'hidden', display: 'block'}}>
+                                    <Chart key={JSON.stringify(salesChartOptions)} options={salesChartOptions} series={series} type="area" height='140px' width='100%' />
+                                </div>
+                                <div className='spacing-16'/>
+                                <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
+                                <div className='spacing-8'/>
+                                <div className={dbChartsStyle.DBLineGraphS__Dates}>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
+                                </div>
+                            </>
                     )
                 }
             </div>
@@ -87,13 +168,13 @@ export const SalesChart = (props) => {
 }
 
 export const UsersChart = (props) => {
-    const { isLoading, data, startDate, endDate } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    const series = [{...data?.series, name: '구매자 수'}];
+    //const series = [{...data?.series, name: '구매자 수'}];
 
     const usersChartOptions = createDBLineSmallOptions({
         colors: ['#6225C6'],
@@ -103,17 +184,25 @@ export const UsersChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
                 const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#6225C6');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#6225C6', '', '');
               }
         }
     });
 
     useEffect(() => {
-        setGraphValue((_) => {
-            const newVal = data?.textData.value;
-            const formattedNewVal = getFormattedNumberValue(newVal);
-            return formattedNewVal;
-        });
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            setGraphValue((_) => {
+                const newVal = data[dbLineGraphSIdx].textData.value;
+                if (newVal === null) return null;
+                const formattedNewVal = getFormattedNumberValue(newVal);
+                return formattedNewVal;
+            });
+            setSeries([{...data[dbLineGraphSIdx].series, name: '구매자 수'}])
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
     }, [data])
 
     return (
@@ -129,7 +218,14 @@ export const UsersChart = (props) => {
                     isLoading ? (
                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                     ) : (
-                        <p className='h3 fc-gray-800'>{graphValue}</p>
+                            <p className='h3 fc-gray-800'>
+                                {
+                                    (noData || !series || !series[0]?.data?.length) ? `No data` :
+                                        (data[dbLineGraphSIdx]?.textData.unitPosition === 'prefix' 
+                                        ? `${data[dbLineGraphSIdx]?.textData.unit}${graphValue}` 
+                                        : `${graphValue}${data[dbLineGraphSIdx]?.textData.unit}`)
+                                }
+                            </p>
                     )
                 }
             </div>
@@ -140,16 +236,21 @@ export const UsersChart = (props) => {
                             <img src='/img/units/loading-ani-L.gif' width={261} height={121} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <>
-                            <Chart options={usersChartOptions} series={series} type="area" height='140px' />
-                            <div className='spacing-16'/>
-                            <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
-                            <div className='spacing-8'/>
-                            <div className={dbChartsStyle.DBLineGraphS__Dates}>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
-                            </div>
-                        </>
+                            (noData || !series || !series[0]?.data?.length) ? ( 
+                                <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h6 fc-gray-600'>no data</p>
+                                </div>
+                            ) :
+                            <>
+                                <Chart options={usersChartOptions} series={series} type="area" height='140px' />
+                                <div className='spacing-16'/>
+                                <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
+                                <div className='spacing-8'/>
+                                <div className={dbChartsStyle.DBLineGraphS__Dates}>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
+                                </div>
+                            </>
                     )
                 }
             </div>
@@ -158,24 +259,13 @@ export const UsersChart = (props) => {
 }
 
 export const ConversionRateChart = (props) => {
-    const { isLoading, data, startDate, endDate } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    // dummy data
-    const _series = [{ name: '노출 대비 구매 전환율',
-        data: [
-        { x: '05/06/2024', y: 154 }, 
-        { x: '05/08/2024', y: 110 },
-        { x: '05/10/2024', y: 140 },
-        { x: '05/12/2024', y: 134 },
-        { x: '05/14/2024', y: 149 },
-        { x: '05/16/2024', y: 138 },
-    ] }];
-
-    const series = [{...data?.series, name: '노출 대비 구매 전환율'}];
+    //const series = [{...data?.series, name: '노출 대비 구매 전환율'}];
 
     const conversionRateChartOptions = createDBLineSmallOptions({
         colors: ['#49ADE5'],
@@ -183,18 +273,27 @@ export const ConversionRateChart = (props) => {
             enabled: true,
             custom: function({series, seriesIndex, dataPointIndex, w}) {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
+                const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, w.config.series[seriesIndex].data[dataPointIndex].y, '#49ADE5');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#49ADE5', '%', 'suffix');
               }
         }
     });
 
     useEffect(() => {
-        setGraphValue((_) => {
-            const newVal = data?.textData.value;
-            const formattedNewVal = getFormattedNumberValue(newVal);
-            return formattedNewVal;
-        });
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            setGraphValue((_) => {
+                const newVal = data[dbLineGraphSIdx].textData.value;
+                if (newVal === null) return null;
+                const formattedNewVal = getFormattedNumberValue(newVal);
+                return formattedNewVal;
+            });
+            setSeries([{...data[dbLineGraphSIdx].series, name: '노출 대비 구매 전환율'}])
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
     }, [data])
 
     return (
@@ -210,7 +309,14 @@ export const ConversionRateChart = (props) => {
                     isLoading ? (
                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                     ) : (
-                        <p className='h3 fc-gray-800'>{data?.textData.unit}{graphValue}</p>
+                            <p className='h3 fc-gray-800'>
+                                {
+                                    (noData || !series || !series[0]?.data?.length) ? `No data` :
+                                        (data[dbLineGraphSIdx]?.textData.unitPosition === 'prefix' 
+                                        ? `${data[dbLineGraphSIdx]?.textData.unit}${graphValue}` 
+                                        : `${graphValue}${data[dbLineGraphSIdx]?.textData.unit}`)
+                                }
+                            </p>
                     )
                 }
             </div>
@@ -221,16 +327,21 @@ export const ConversionRateChart = (props) => {
                             <img src='/img/units/loading-ani-L.gif' width={261} height={121} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <>
-                            <Chart options={conversionRateChartOptions} series={series} type="area" height='140px' />
-                            <div className='spacing-16'/>
-                            <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
-                            <div className='spacing-8'/>
-                            <div className={dbChartsStyle.DBLineGraphS__Dates}>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
-                            </div>
-                        </>
+                            (noData || !series || !series[0]?.data?.length) ? ( 
+                                <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h6 fc-gray-600'>no data</p>
+                                </div>
+                            ) :
+                            <>
+                                <Chart options={conversionRateChartOptions} series={series} type="area" height='140px' />
+                                <div className='spacing-16'/>
+                                <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
+                                <div className='spacing-8'/>
+                                <div className={dbChartsStyle.DBLineGraphS__Dates}>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
+                                </div>
+                            </>
                     )
                 }
             </div>
@@ -240,13 +351,13 @@ export const ConversionRateChart = (props) => {
 
 
 export const ConversationChart = (props) => {
-    const { isLoading, data, startDate, endDate } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    const series = [{...data?.series, name: '대화쌍 수'}];
+    //const series = [{...data?.series, name: '대화쌍 수'}];
 
     const conversationChartOptions = createDBLineSmallOptions({
         colors: ['#103B9C'],
@@ -256,17 +367,25 @@ export const ConversationChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
                 const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#103B9C');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#103B9C', '', '');
               },
         }
     });
 
     useEffect(() => {
-        setGraphValue((_) => {
-            const newVal = data?.textData.value;
-            const formattedNewVal = getFormattedNumberValue(newVal);
-            return formattedNewVal;
-        });
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            setGraphValue((_) => {
+                const newVal = data[dbLineGraphSIdx].textData.value;
+                if (newVal === null) return null;
+                const formattedNewVal = getFormattedNumberValue(newVal);
+                return formattedNewVal;
+            });
+            setSeries([{...data[dbLineGraphSIdx].series, name: '대화쌍 수'}])
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
     }, [data])
 
     return (
@@ -282,7 +401,14 @@ export const ConversationChart = (props) => {
                         isLoading ? (
                             <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                         ) : (
-                            <p className='h3 fc-gray-800'>{graphValue}</p>
+                                <p className='h3 fc-gray-800'>
+                                    {
+                                        (noData || !series || !series[0]?.data?.length) ? `No data` :
+                                            (data[dbLineGraphSIdx]?.textData.unitPosition === 'prefix' 
+                                            ? `${data[dbLineGraphSIdx]?.textData.unit}${graphValue}` 
+                                            : `${graphValue}${data[dbLineGraphSIdx]?.textData.unit}`)
+                                    }
+                                </p>
                         )
                     }
                 </div>
@@ -293,16 +419,21 @@ export const ConversationChart = (props) => {
                                 <img src='/img/units/loading-ani-L.gif' width={261} height={121} style={{ objectFit: 'cover' }}/>
                             </div>
                         ) : (
-                            <>
-                                <Chart options={conversationChartOptions} series={series} type="area" height='140px' />
-                                <div className='spacing-16'/>
-                                <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
-                                <div className='spacing-8'/>
-                                <div className={dbChartsStyle.DBLineGraphS__Dates}>
-                                    <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
-                                    <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
-                                </div>
-                            </>
+                                (noData || !series || !series[0]?.data?.length) ? ( 
+                                    <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                        <p className='h6 fc-gray-600'>no data</p>
+                                    </div>
+                                ) :
+                                <>
+                                    <Chart options={conversationChartOptions} series={series} type="area" height='140px' />
+                                    <div className='spacing-16'/>
+                                    <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
+                                    <div className='spacing-8'/>
+                                    <div className={dbChartsStyle.DBLineGraphS__Dates}>
+                                        <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
+                                        <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
+                                    </div>
+                                </>
                         )
                     }
                 </div>
@@ -311,13 +442,13 @@ export const ConversationChart = (props) => {
 }
 
 export const ARPPUChart = (props) => {
-    const { isLoading, data, startDate, endDate } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    const series = [{...data?.series, name: 'ARPPU'}];
+    //const series = [{...data?.series, name: 'ARPPU'}];
 
     const ARPPUChartOptions = createDBLineSmallOptions({
         colors: ['#1C89A1'],
@@ -325,19 +456,27 @@ export const ARPPUChart = (props) => {
             enabled: true,
             custom: function({series, seriesIndex, dataPointIndex, w}) {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
-                const formattedMoney = formatMoney(w, seriesIndex, dataPointIndex);
+                const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedMoney, '#1C89A1');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, '#1C89A1', '₩', 'prefix');
               },
         }
     });
 
     useEffect(() => {
-        setGraphValue((_) => {
-            const newVal = data?.textData.value;
-            const formattedNewVal = getFormattedNumberValue(newVal);
-            return formattedNewVal;
-        });
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            setGraphValue((_) => {
+                const newVal = data[dbLineGraphSIdx].textData.value;
+                if (newVal === null) return null;
+                const formattedNewVal = getFormattedNumberValue(newVal);
+                return formattedNewVal;
+            });
+            setSeries([{...data[dbLineGraphSIdx].series, name: 'ARPPU'}])
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
     }, [data])
 
     return (
@@ -353,7 +492,14 @@ export const ARPPUChart = (props) => {
                     isLoading ? (
                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                     ) : (
-                        <p className='h3 fc-gray-800'>{data?.textData.unit}{graphValue}</p>
+                            <p className='h3 fc-gray-800'>
+                                {
+                                    (noData || !series || !series[0]?.data?.length) ? `No data` :
+                                        (data[dbLineGraphSIdx]?.textData.unitPosition === 'prefix' 
+                                        ? `${data[dbLineGraphSIdx]?.textData.unit}${graphValue}` 
+                                        : `${graphValue}${data[dbLineGraphSIdx]?.textData.unit}`)
+                                }
+                            </p>
                     )
                 }
             </div>
@@ -364,16 +510,21 @@ export const ARPPUChart = (props) => {
                             <img src='/img/units/loading-ani-L.gif' width={261} height={121} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <>
-                            <Chart options={ARPPUChartOptions} series={series} type="area" height='140px' />
-                            <div className='spacing-16'/>
-                            <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
-                            <div className='spacing-8'/>
-                            <div className={dbChartsStyle.DBLineGraphS__Dates}>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
-                                <p className='h9 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
-                            </div>
-                        </>
+                            (noData || !series || !series[0]?.data?.length) ? ( 
+                                <div style={{ width: '100%', height: '182px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h6 fc-gray-600'>no data</p>
+                                </div>
+                            ) :
+                            <>
+                                <Chart options={ARPPUChartOptions} series={series} type="area" height='140px' />
+                                <div className='spacing-16'/>
+                                <hr className={dbChartsStyle.DBLineGraphS__XAxis}/>
+                                <div className='spacing-8'/>
+                                <div className={dbChartsStyle.DBLineGraphS__Dates}>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedStartDate}</p>
+                                    <p className='h10 fc-gray-400' style={{ cursor: 'default'}}>{formattedEndDate}</p>
+                                </div>
+                            </>
                     )
                 }
             </div>
@@ -382,12 +533,12 @@ export const ARPPUChart = (props) => {
 }
 
 export const CartNPurchaseChart = (props) => {
-    const { isLoading, data, startDate, endDate } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data, startDate, endDate } = props;
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
+    const [series, setSeries] = useState(null);
 
-    const series = data?.multiSeries;
+    //const series = data?.multiSeries;
 
     const options = {
         ...DBLineGraphLOption,
@@ -398,15 +549,26 @@ export const CartNPurchaseChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
 
                 const rawValueCart = w.config.series[0].data[dataPointIndex].y; 
-                const formattedValueCart = !rawValueCart ? null : getFormattedNumberValue(rawValueCart);
+                const formattedValueCart = !rawValueCart ? ( rawValueCart === null ? null : 0) : getFormattedNumberValue(rawValueCart);
 
                 const rawValuePurchase = w.config.series[1].data[dataPointIndex].y; 
-                const formattedValuePurchase = !rawValuePurchase ? null : getFormattedNumberValue(rawValuePurchase);
+                const formattedValuePurchase = !rawValuePurchase ? (rawValuePurchase === null ? null : 0) : getFormattedNumberValue(rawValuePurchase);
 
                 return DBLineGraphL_CustomTooltip(w, seriesIndex, formattedDate, [formattedValueCart, formattedValuePurchase], ['#BBC8E5', '#154CCA']);
               },
         },
     };
+
+    useEffect(() => {
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[0].multiSeries)) {
+            setSeries(data[0].multiSeries)
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
+    }, [data])
+
 
     return (
             <div className={dbChartsStyle.DBLineGraphL__Container}>
@@ -416,11 +578,16 @@ export const CartNPurchaseChart = (props) => {
                             <img src='/img/units/loading-ani-L.gif' width={572} height={322} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <>
-                            <Chart options={options} series={series} type="line" height={320}/>
-                            <p className={`${dbChartsStyle.DBLineGraphL__Date__left} h9 fc-gray-600`}>{formattedStartDate}</p>
-                            <p className={`${dbChartsStyle.DBLineGraphL__Date__right} h9 fc-gray-600`}>{formattedEndDate}</p>
-                        </>
+                            (noData || !series) ? ( 
+                                <div style={{ width: '100%', height: '335px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h3 fc-gray-600'>No data</p>
+                                </div>
+                            ) :
+                            <>
+                                <Chart options={options} series={series} type="line" height={320}/>
+                                <p className={`${dbChartsStyle.DBLineGraphL__Date__left} h9 fc-gray-600`}>{formattedStartDate}</p>
+                                <p className={`${dbChartsStyle.DBLineGraphL__Date__right} h9 fc-gray-600`}>{formattedEndDate}</p>
+                            </>
                     )
                 }
             </div>
@@ -428,10 +595,10 @@ export const CartNPurchaseChart = (props) => {
 }
 
 export const FunnelChart = (props) => {
-    const { isLoading, data } = props;
-    const [noData, setNoData] = useState();
+    const { isLoading, noData, data } = props;
+    const [series, setSeries] = useState(null);
 
-    const series = [{...data?.series, name: '상품 탐색 퍼널'}];
+    //const series = [{...data?.series, name: '상품 탐색 퍼널'}];
 
     const options = {
         ...DBBarGraphLOption,
@@ -446,6 +613,16 @@ export const FunnelChart = (props) => {
         },
     };
 
+    useEffect(() => {
+        if (noData) {
+            console.log("no data");
+        } else if (data && Array.isArray(data[0].series.data)) {
+            setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);
+        } else {
+            console.log("Invalid or missing series data:", data);
+        }
+    }, [data])
+
     return (
             <div className={dbChartsStyle.DBBarGraphL__Container}>
                 {
@@ -454,7 +631,12 @@ export const FunnelChart = (props) => {
                             <img src='/img/units/loading-ani-L.gif' width={839} height={472} style={{ objectFit: 'cover' }}/>
                         </div>
                     ) : (
-                        <Chart options={options} series={series} type="bar" height={480} />
+                            (noData || !series) ? ( 
+                                <div style={{ width: '100%', height: '495px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                                    <p className='h3 fc-gray-600'>No data</p>
+                                </div>
+                            ) :
+                            <Chart options={options} series={series} type="bar" height={480} />
                     )
                 }
             </div>
@@ -472,23 +654,18 @@ const formatStartEndDate = (dateStr) => {
     return formattedDate;
 }
 
-const formatMoney = (w, seriesIndex, dataPointIndex) => {
-    const moneyValue = w.config.series[seriesIndex].data[dataPointIndex].y; 
-    const formattedMoney = new Intl.NumberFormat('ko-KR', {
-        style: 'currency',
-        currency: 'KRW',
-        minimumFractionDigits: 0 
-    }).format(moneyValue);
-    return formattedMoney;
-}
-
 const formatValue = (w, seriesIndex, dataPointIndex) => {
     const rawValue = w.config.series[seriesIndex].data[dataPointIndex].y; 
+    if (rawValue === null) return null;
     const formattedValue = new Intl.NumberFormat('en-US').format(rawValue);
     return formattedValue;
 }
 
-const DBLineGraphS_CustomTooltip = (w, seriesIndex, formattedX, formattedY, color) => {
+const DBLineGraphS_CustomTooltip = (w, seriesIndex, formattedX, formattedY, color, unit, unitPosition) => {
+    const formattedYwithUnit = unitPosition === 'prefix' 
+        ? `${unit}${formattedY}` 
+        : `${formattedY}${unit}`;
+    
     return (
         '<div class="custom-tooltip" style="display: flex; flex-direction: column; width: fit-content; padding: 8px 12px; background: #FFF; gap: 8px; ">' +
             '<p style="font-size: 12px; color: #666666; font-weight: 400;">' + formattedX + '</p>' +
@@ -497,7 +674,7 @@ const DBLineGraphS_CustomTooltip = (w, seriesIndex, formattedX, formattedY, colo
                     '<div style="width: 14px; height: 14px; border-radius: 4px; background:' + color + ';"></div>' +
                     '<p style="font-size: 12px; color: #666666; font-weight: 600">' + w.config.series[seriesIndex].name + '</p>' +
                 '</div>' +
-                '<p style="font-size: 12px; color: #222222; font-weight: 600">' + formattedY + '</p>' +
+                '<p style="font-size: 12px; color: #222222; font-weight: 600">' + formattedYwithUnit + '</p>' +
             '</div>' +
         '</div>'
     );

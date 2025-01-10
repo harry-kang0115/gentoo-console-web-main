@@ -15,6 +15,7 @@ import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } f
 
 const Dashboard = () => {
     const partnerId = sessionStorage.getItem('ptid');
+    //const partnerId = '6737041bcf517dbd2b8b6458'; // 더미 데이터 테스트 아이디
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
     const [endDate, setEndDate] = useState(getFormattedDate());
     const channels = ['전체', '앱', '웹'];
@@ -28,11 +29,17 @@ const Dashboard = () => {
     const dbBarGraphLTextContents = ['유입률', '클릭률', '구매율'];
 
     const updateDashboardData = (key, newData) => {
+        const deepCopiedData = structuredClone(newData);
+
         setDashboardData((prev) => ({
             ...prev,
-            [key]: newData,
+            [key]: deepCopiedData,
         }));
     }
+
+    useEffect(() => {
+        fetchNewSettingData(startDate, endDate, selectedChannels, partnerId);
+    }, []);
 
     useEffect(() => {
         fetchNewSettingData(startDate, endDate, selectedChannels, partnerId);
@@ -44,6 +51,11 @@ const Dashboard = () => {
 
     const fetchNewSettingData = (startDate, endDate, channel, partnerId) => {
         setIsLoading(true);
+        if (channel.length === 0) {     // 채널 선택 없음
+            setNoData(() => [true, true, true]);
+            setIsLoading(false);
+            return;
+        }
         const formattedStartDate = getFormattedDate(startDate);
         if (!endDate) return;
         const formattedEndDate = getFormattedDate(endDate);
@@ -52,19 +64,22 @@ const Dashboard = () => {
                 if (!res) {
                     console.log("No data fetched");
                 } else {
+                    const newNoData = [false, false, false];
+                    if ((res[0].length===0) || (res[0][0].series.data.length === 0)) newNoData[0] = true;
                     updateDashboardData('lineS', res[0]);
-                    if (res[1].length !== 0) {
+                    if ((res[1].length === 0) || (res[1][0].multiSeries[0].data.length === 0)) {
+                        newNoData[1] = true;
+                        updateDashboardData('lineL', res[1]);
+                    } else {
+                        newNoData[1] = false;
                         // check missing dates first
-                        const filledMultiseries = fillMultiSeriesMissingDates(res[1][0].multiSeries.series);
+                        const filledMultiseries = fillMultiSeriesMissingDates(res[1][0].multiSeries);
                         const filledLineL = [{ ...res[1][0], multiSeries: filledMultiseries}]
                         updateDashboardData('lineL', filledLineL);
-                    } else {
-                        updateDashboardData('lineL', res[1]);
                     }
+                    if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) newNoData[2] = true;
                     updateDashboardData('barL', res[2]);
-                    res.forEach((array, key) => {
-                        if (array.length === 0) noData[key] = true;
-                    })
+                    setNoData(newNoData);
                     setIsLoading(false);
                 }
             })
@@ -101,25 +116,25 @@ const Dashboard = () => {
             {/* db line graph small block */}
             <div className={dashboardStyle.DBLineGraphS__Container}>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
-                    <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <SalesChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS[0]} startDate={startDate} endDate={endDate}/>
+                    <div className={dashboardStyle.DBLineGraphS__Body} style={{width: '342px'}}>
+                        <SalesChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={0} startDate={startDate} endDate={endDate}/>
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <UsersChart isLoading={isLoading} data={dashboardData?.lineS[1]} startDate={startDate} endDate={endDate}/>
+                        <UsersChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={1} startDate={startDate} endDate={endDate}/>
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversionRateChart isLoading={isLoading} data={dashboardData?.lineS[2]} startDate={startDate} endDate={endDate}/>
+                        <ConversionRateChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={2} startDate={startDate} endDate={endDate}/>
                     </div>
                 </div>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversationChart isLoading={isLoading} data={dashboardData?.lineS[3]} startDate={startDate} endDate={endDate}/>
+                        <ConversationChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={3} startDate={startDate} endDate={endDate}/>
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ARPPUChart isLoading={isLoading} data={dashboardData?.lineS[4]} startDate={startDate} endDate={endDate}/>
+                        <ARPPUChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={4} startDate={startDate} endDate={endDate}/>
                     </div>
                 </div>
             </div>
@@ -141,9 +156,10 @@ const Dashboard = () => {
                                     ) : (
                                         <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
                                             {
-                                                dashboardData?.lineL[0].textDatas[key].unitPosition === 'prefix' 
-                                                ? `${dashboardData?.lineL[0].textDatas[key].unit}${getFormattedNumberValue(dashboardData?.lineL[0].textDatas[key].value)}` 
-                                                : `${getFormattedNumberValue(dashboardData?.lineL[0].textDatas[key].value)}${dashboardData?.lineL[0].textDatas[key].unit}` 
+                                                noData[1] ? `No data` :
+                                                    (dashboardData?.lineL[0].textDatas[key].unitPosition === 'prefix' 
+                                                    ? `${dashboardData?.lineL[0].textDatas[key].unit}${getFormattedNumberValue(dashboardData?.lineL[0].textDatas[key].value)}` 
+                                                    : `${getFormattedNumberValue(dashboardData?.lineL[0].textDatas[key].value)}${dashboardData?.lineL[0].textDatas[key].unit}` )
                                             }
                                         </p>
                                     )
@@ -153,7 +169,7 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__line}>
-                    <CartNPurchaseChart isLoading={isLoading} data={dashboardData?.lineL[0]} startDate={startDate} endDate={endDate} />
+                    <CartNPurchaseChart isLoading={isLoading} noData={noData[1]} data={dashboardData?.lineL} startDate={startDate} endDate={endDate} />
                 </div>
                 <div className={dashboardStyle.DBGraphL__Footer}>
                     <div className={dashboardStyle.DBGraphL__Legend}>
@@ -187,9 +203,10 @@ const Dashboard = () => {
                                     ) : (
                                         <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
                                             {
-                                                dashboardData?.barL[0].textDatas[key].unitPosition === 'prefix' 
-                                                ? `${dashboardData?.barL[0].textDatas[key].unit}${getFormattedDecimalValue(dashboardData?.barL[0].textDatas[key].value, dashboardData?.barL[0].textDatas[key].decimalPlaces)}` 
-                                                : `${getFormattedDecimalValue(dashboardData?.barL[0].textDatas[key].value, dashboardData?.barL[0].textDatas[key].decimalPlaces)}${dashboardData?.barL[0].textDatas[key].unit}` 
+                                                noData[2] ? `No data` :
+                                                    (dashboardData?.barL[0].textDatas[key].unitPosition === 'prefix' 
+                                                    ? `${dashboardData?.barL[0].textDatas[key].unit}${getFormattedDecimalValue(dashboardData?.barL[0].textDatas[key].value, dashboardData?.barL[0].textDatas[key].decimalPlaces)}` 
+                                                    : `${getFormattedDecimalValue(dashboardData?.barL[0].textDatas[key].value, dashboardData?.barL[0].textDatas[key].decimalPlaces)}${dashboardData?.barL[0].textDatas[key].unit}` )
                                             }
                                         </p>
                                     )
@@ -199,7 +216,7 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__bar}>
-                    <FunnelChart isLoading={isLoading} data={dashboardData?.barL[0]}/>
+                    <FunnelChart isLoading={isLoading} noData={noData[2]} data={dashboardData?.barL}/>
                 </div>
             </div>
         </div>
@@ -208,7 +225,7 @@ const Dashboard = () => {
 
 const fillMultiSeriesMissingDates = (multiSeries) => {
     if (!multiSeries) return [];
-    console.log("multiseries: ", multiSeries);
+    //console.log("multiseries: ", multiSeries);
 
     const allDates = new Set();
     multiSeries.forEach(series => {
