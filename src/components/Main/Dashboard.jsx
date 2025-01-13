@@ -139,7 +139,7 @@ const Dashboard = () => {
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {
                         dbLineGraphLTextContents.map((title, key) => (
-                            <div className={dashboardStyle.DBGraphL__TextWrap}>
+                            <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
                                 <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
                                 <div className='spacing-16'/>
                                 {
@@ -186,7 +186,7 @@ const Dashboard = () => {
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {
                         dbBarGraphLTextContents.map((title, key) => (
-                            <div className={dashboardStyle.DBGraphL__TextWrap}>
+                            <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
                                 <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
                                 <div className='spacing-16'/>
                                 {

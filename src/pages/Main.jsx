@@ -131,7 +131,7 @@ const Main = () => {
         e.preventDefault();
         const target = e.currentTarget.id;
 
-        if (target === 'menu6') {
+        if (target === 'menu7') {
             sessionStorage.clear();
             navigate('/login')
         } 
