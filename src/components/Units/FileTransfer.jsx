@@ -38,7 +38,6 @@ export const FileUpload = (props) => {
 
     const handleXLSXupload = (e) => {
         e.preventDefault();
-        console.log('handleXLSXupload func called');
         const selected = e.target.files[0];
         setUploaded(selected);
         if (!checkState[1]) setCheckState([true, false]);

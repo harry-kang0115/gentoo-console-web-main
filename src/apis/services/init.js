@@ -19,7 +19,7 @@ export const storeInitData = (obj) => {
     sessionStorage.setItem('ptid', partnerId || obj.partnerId);
     sessionStorage.setItem('ptt', obj.partnerType);
     sessionStorage.setItem('l', getAccessLevel(obj.partnerPlan));
-    sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId || 1);
+    sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId);
     sessionStorage.setItem('initializeState', obj.initializeState);
     sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
     sessionStorage.setItem('isDeployed', obj.isDeployed);

@@ -1,7 +1,6 @@
 import axios from "axios";
 
 export const upsertXLSX = async (formData, setCheckState) => {
-    console.log('upsertXLSX func called');
     try {
         const response = await axios.post(
             process.env.REACT_APP_DEMO_UPLOAD_DATA_URL, 
@@ -24,7 +23,6 @@ export const upsertXLSX = async (formData, setCheckState) => {
 }
 
 export const convertImg = async (formData) => {
-    console.log('convertImg func called');
     try {
         const response = await axios.post(
             process.env.REACT_APP_DEMO_CONVERT_IMG_URL,
@@ -88,5 +86,22 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
         )
     } catch (error) {
         console.error(`Erro while calling updateChatbotInfo api: ${error}`);
+    }
+}
+
+export const generateStartExample = async (partnerId, count = '3') => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_CHATBOT_URL + `/start-example/${partnerId}`,
+            {  
+                count
+            },
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling start-example api: ${error}`);
     }
 }

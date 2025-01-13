@@ -26,3 +26,25 @@ export const getRecentMonday = () => {
     
     return lastMonday;
 }
+
+export const getFormattedNumberValue = (valNum) => {
+    // 숫자를 000,000 형식으로
+    if (typeof valNum !== 'number') return 'Invalid number';
+    const formattedValue = new Intl.NumberFormat('en-US').format(valNum);
+    return formattedValue;
+}
+
+export const getFormattedDecimalValue = (valNum, decPlace) => {
+    if (typeof valNum !== 'number') return 'Invalid number';
+    const valStr = valNum.toFixed(decPlace);
+    return valStr;
+}
+
+export const getFormattedNumberWithSuffix = (valNum) => {
+    if (typeof valNum !== 'number') return 'Invalid number';
+    if (valNum >= 1_000_000) {
+        return `${(valNum / 1_000_000).toFixed(2)}M`;
+    } else {
+        return `${(valNum / 1_000).toFixed(2)}k`;
+    }
+}
