@@ -1,5 +1,7 @@
 .Toast__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Toast__Background {
@@ -43,6 +45,20 @@
   border-radius: 10px;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
 }
+.CustomTooltip__RefreshTipBox {
+  width: -moz-max-content;
+  width: max-content;
+  height: auto;
+  max-width: 208px;
+  padding: 8px 10px;
+  background: #222222;
+  position: absolute;
+  bottom: 36px;
+  transform: translateX(calc(-50% + 12px));
+  z-index: 9999;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+}
 
 .Button, .Button__cancel, .Button__secondary, .Button__primary {
   display: flex;
@@ -75,6 +91,7 @@
 
 .Flex, .Flex__VCenter, .Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -119,6 +136,7 @@
   align-items: center;
 }
 .FileTransfer__Download__Button {
+  width: -moz-fit-content;
   width: fit-content;
   height: 50px;
   padding: 16px;
@@ -161,18 +179,52 @@
   background: #ffffff;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 .Preview__Header {
   width: 100%;
   height: 56px;
   background: #ffffff;
 }
+.Preview__Display {
+  width: 100%;
+  height: 182px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 5;
+}
+.Preview__Display__Contents {
+  width: 100%;
+  height: 142px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Preview__Display__Bottom {
+  width: 100%;
+  height: 40px;
+  position: relative;
+}
+.Preview__Display__Indicator {
+  position: absolute;
+  bottom: 17px;
+  left: calc(50% - 33px);
+}
+.Preview__Display__Toggle {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+}
 .Preview__Contents {
   width: 100%;
-  height: 491px;
-  background: #f6f6f6;
+  height: auto;
+  flex-grow: 1;
+  background: #ffffff;
   padding: 16px;
   padding-bottom: 0;
+  position: relative;
 }
 .Preview__Bottom {
   width: 100%;
@@ -194,16 +246,24 @@
   gap: 8px;
 }
 .Preview__Bubble__bot {
+  width: -moz-fit-content;
   width: fit-content;
-  background: #ffffff;
+  background: #efefef;
   border-radius: 10px;
-  padding: 16px;
+  padding: 12px 14px;
 }
 .Preview__Bubble__user {
+  width: -moz-fit-content;
   width: fit-content;
   background: #e0e6f3;
   border-radius: 10px;
-  padding: 16px;
+  padding: 12px 14px;
+}
+.Preview__Bubble__user p {
+  color: #154cca;
+}
+.Preview__Bubble__user:hover {
+  background: #bbc8e5;
 }
 .Preview__InputWrap {
   min-width: 100%;
@@ -223,6 +283,7 @@
 
 .CustomSet__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -230,12 +291,15 @@
   justify-content: flex-start;
   position: relative;
 }
+.CustomSet__TextInputWrap {
+  width: 100%;
+  padding-right: 36px;
+}
 .CustomSet__TextInput {
   width: 100%;
-  max-width: 436px;
   height: 49px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   padding: 0 16px;
 }
@@ -249,7 +313,7 @@
   width: 146px;
   height: 162px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   cursor: pointer;
 }
@@ -278,7 +342,7 @@
   width: 90px;
   height: 54px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -298,6 +362,91 @@
 .CustomSet__ColorInput__active {
   border: 2px solid #154cca;
 }
+.CustomSet__ExInput__Wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__ExList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__ExWrap {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex: 1 0 0;
+}
+.CustomSet__ExInput__ExBox, .CustomSet__ExInput__ExBox__error, .CustomSet__ExInput__ExBox__default {
+  display: flex;
+  width: 100%;
+  padding: 10px 16px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 10px;
+  background: #f6f6f6;
+  gap: 8px;
+}
+.CustomSet__ExInput__ExBox__default {
+  border: 2px solid #e1e1e1;
+}
+.CustomSet__ExInput__ExBox__default:hover {
+  border: 2px solid #154cca;
+}
+.CustomSet__ExInput__ExBox__error {
+  border: 2px solid #ff5555;
+}
+.CustomSet__ExInput__ExIndex {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #e1e1e1;
+  justify-content: center;
+  align-items: center;
+}
+.CustomSet__ExInput__ExRemove {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+}
+.CustomSet__ExInput__AddBtnWrap {
+  display: flex;
+  padding-right: 36px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__AddBtn, .CustomSet__ExInput__AddBtn__disabled, .CustomSet__ExInput__AddBtn__default {
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  cursor: pointer;
+}
+.CustomSet__ExInput__AddBtn__default {
+  background: #ffffff;
+}
+.CustomSet__ExInput__AddBtn__disabled {
+  cursor: default;
+  background: #e1e1e1;
+}
+.CustomSet__ExInput__ErrorWrap {
+  display: flex;
+  width: 300px;
+  height: 14px;
+  align-items: flex-start;
+}
 .CustomSet__ExKeywords__KeywordsWrap {
   width: 100%;
   max-width: 436px;
@@ -306,7 +455,9 @@
   flex-wrap: wrap;
 }
 .CustomSet__ExKeywords__Keyword {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 14px 16px;
   background: #f6f6f6;
@@ -339,19 +490,37 @@
 
 .Carousel__Container {
   width: 100%;
-  height: fit-content;
+  height: 100%;
   display: flex;
-  padding-left: 40px;
-  overflow-x: scroll;
-  gap: 8px;
 }
 .Carousel__Wrap {
-  width: 166px;
-  height: 315px;
-  background: #ffffff;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  padding: 14px 16px 6px 14px;
+}
+.Carousel__ImageWrap {
+  width: 122px;
+  height: 122px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.Carousel__ContentsWrap {
+  flex-grow: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+.Carousel__SingleButton {
+  width: 100%;
+  height: 34px;
   border: 1px solid #e1e1e1;
   border-radius: 10px;
-  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .Carousel__Label {
   width: 36px;
@@ -363,13 +532,21 @@
   justify-content: center;
 }
 .Carousel__Horizontal__Wrap {
-  min-width: 274px;
-  height: 156px;
-  background: #ffffff;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 8px;
+  width: 100%;
+  height: 100%;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+.Carousel__Horizontal__ItemWrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 16px;
 }
 
 .TimeProgress__Container {
@@ -389,6 +566,7 @@
 
 .Accodian__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #fff;
   border: 1px solid #e1e1e1;
@@ -408,11 +586,13 @@
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
 }
 .Accodian__TopBadge {
+  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -421,19 +601,24 @@
 }
 .Accodian__BottomWrapper {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 36px 32px;
   padding-top: 0;
 }
 
 .WidgetSet__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
 .WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -446,4 +631,65 @@
 .WidgetSet__Button__disabled {
   background: #efefef;
   cursor: default;
+}
+.WidgetSet__PreviewButton {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #f2f4fa;
+}
+
+.Dropdown__Container {
+  position: relative;
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.Dropdown__Input {
+  display: flex;
+  height: 42px;
+  width: 100%;
+  padding: 0 16px;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #e1e1e1;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Dropdown__ItemList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
+  position: absolute;
+  top: 46px;
+  z-index: 99;
+}
+.Dropdown__Item, .Dropdown__Item__selected, .Dropdown__Item__default {
+  display: flex;
+  height: 42px;
+  padding: 0 16px;
+  align-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.Dropdown__Item__default {
+  background: #ffffff;
+}
+.Dropdown__Item__default:hover {
+  background: #f6f6f6;
+  border: 1px solid #999999;
+}
+.Dropdown__Item__selected {
+  background: #999999;
 }/*# sourceMappingURL=units.module.css.map */

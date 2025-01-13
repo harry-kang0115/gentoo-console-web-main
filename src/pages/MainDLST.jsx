@@ -16,12 +16,7 @@ const MainDLST = () => {
     
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout').clientWidth);
-        // console.log(clientWidth);   
     },[])
-
-    useEffect(() => {
-        console.log('location updated');
-    }, [location]);
 
     const handleNavigate = (e) => {
         // e.preventDefault();

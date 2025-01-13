@@ -6,73 +6,117 @@ export const Carousel = (props) => {
     return (
         <div className={crsStyle.Carousel__Container}>
             {
-                mapArr.map((data, idx) => {
-                    return (
-                        type === 'single' ?
-                        <CarouselVertical /> :
-                        <CarouselHorizontal />
-                    )
-                })
+                type === 'single' ?
+                <CarouselSingle /> :
+                <CarouselListHorizontal />
             }
         </div>
     )
 }
 
-export const CarouselVertical = () => {
+export const CarouselSingle = () => {
     return (
         <div className={crsStyle.Carousel__Wrap}>
-            <img src='/img/units/carousel-image.png' width={150} height={150} />
-            <div className='spacing-8' />
-            <div>
-                <div className={crsStyle.Carousel__Label}>
-                    <p className='h14 fc-prim-800'>추천</p>
-                </div>
+            <div className={crsStyle.Carousel__ImageWrap}>
+                <img src='/img/units/carousel-single-image.png' width='100%' height='100%' />
+            </div>
+            <div className='spacing-16' />
+            <div className={crsStyle.Carousel__ContentsWrap}>
+                <p className='h14 fc-gray-500'>카테고리</p>
                 <div className='spacing-4' />
-                <p className='h9 fc-gray-800'>탄테로 소리 그라엘라 모스카토 다스티 파리엔테 탄..</p>
+                <p className='h10 fc-gray-800'>A 상품명 예시 텍스트</p>
                 <div className='spacing-8' />
-                <p className='h13 fc-gray-400' style={{ textDecoration: 'line-through' }}>99,999,999</p>
                 <div style={{ display: 'flex' }}>
                     <span className='h6 fc-warning'>22%</span>
-                    <div className='spacing-4' />
-                    <span className='h6 fc-gray-800'>99,999,999원</span>
+                    <div className='spacing-2' />
+                    <span className='h6 fc-gray-800'>26,800원</span>
                 </div>
                 <div className='spacing-4' />
                 <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <img src='/img/units/carousel-star.png' width={14} height={14} />
-                    <span className='h13 fc-gray-500'>4.8 (999)</span>
+                    <img src='/img/units/carousel-star-gray.png' width={14} height={14} />
+                    <div className='spacing-2' />
+                    <span className='h13 fc-gray-500'>4.9</span>
+                    <div className='spacing-4' />
+                    <span className='h13 fc-gray-500'>리뷰 14</span>
                 </div>
                 <div className='spacing-8' />
-                <p className='h12 fc-gray-400'>스파이시 · 부드러운</p>
+                <div className={crsStyle.Carousel__SingleButton}>
+                    <p className='h12 fc-gray-600'>자세히 보기</p>
+                </div>
             </div>
         </div>
     )
 }
 
-export const CarouselHorizontal = () => {
+export const CarouselListHorizontal = () => {
     return (
         <div className={crsStyle.Carousel__Horizontal__Wrap}>
-            <img src='/img/units/carousel-image.png' width={105} height={140} />
-            <div className='spacing-8' />
-            <div>
-                <div className={crsStyle.Carousel__Label}>
-                    <p className='h14 fc-prim-800'>추천</p>
-                </div>
-                <div className='spacing-4' />
-                <p className='h9 fc-gray-800'>탄테로 소리 그라엘라 모스카토 다스티 파리엔테..</p>
-                <div className='spacing-8' />
-                <p className='h13 fc-gray-400' style={{ textDecoration: 'line-through' }}>99,999,999</p>
-                <div style={{ display: 'flex' }}>
-                    <span className='h6 fc-warning'>22%</span>
+            <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
+                <img src='/img/units/carousel-list-image1.png' width={34} height={34} />
+                <div className='spacing-12' />
+                <div>
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <p className='h12 fc-gray-500'>카테고리</p>
+                        <div className='spacing-4' />
+                        <p className='h13 fc-gray-800'>A 상품명 예시 텍스트</p>
+                    </div>
                     <div className='spacing-4' />
-                    <span className='h6 fc-gray-800'>99,999,999원</span>
+                    <div style={{ display: 'flex' }}>
+                        <span className='h12 fc-warning'>22%</span>
+                        <div className='spacing-2' />
+                        <span className='h12 fc-gray-800'>26,800원</span>
+                        <div className='spacing-8' />
+                        <img src='/img/units/carousel-star-gray.png' width={14} height={14} />
+                        <div className='spacing-2' />
+                        <span className='h13 fc-gray-500'>4.9</span>
+                        <div className='spacing-4' />
+                        <span className='h13 fc-gray-500'>리뷰 14</span>
+                    </div>
                 </div>
-                <div className='spacing-4' />
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <img src='/img/units/carousel-star.png' width={14} height={14} />
-                    <span className='h13 fc-gray-500'>4.8 (999)</span>
+            </div>
+            <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
+                <img src='/img/units/carousel-list-image2.png' width={34} height={34} />
+                <div className='spacing-12' />
+                <div>
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <p className='h12 fc-gray-500'>카테고리</p>
+                        <div className='spacing-4' />
+                        <p className='h13 fc-gray-800'>B 상품명 예시 텍스트</p>
+                    </div>
+                    <div className='spacing-4' />
+                    <div style={{ display: 'flex' }}>
+                        <span className='h12 fc-gray-800'>15,300원</span>
+                        <div className='spacing-8' />
+                        <img src='/img/units/carousel-star-gray.png' width={14} height={14} />
+                        <div className='spacing-2' />
+                        <span className='h13 fc-gray-500'>4.2</span>
+                        <div className='spacing-4' />
+                        <span className='h13 fc-gray-500'>리뷰 226</span>
+                    </div>
                 </div>
-                <div className='spacing-8' />
-                <p className='h12 fc-gray-400'>스파이시 · 부드러운</p>
+            </div>
+            <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
+                <img src='/img/units/carousel-list-image3.png' width={34} height={34} />
+                <div className='spacing-12' />
+                <div>
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <p className='h12 fc-gray-500'>카테고리</p>
+                        <div className='spacing-4' />
+                        <p className='h13 fc-gray-800'>C 상품명 예시 텍스트</p>
+                    </div>
+                    <div className='spacing-4' />
+                    <div style={{ display: 'flex' }}>
+                        <span className='h12 fc-warning'>26%</span>
+                        <div className='spacing-2' />
+                        <span className='h12 fc-gray-800'>8,100원</span>
+                        <div className='spacing-8' />
+                        <img src='/img/units/carousel-star-gray.png' width={14} height={14} />
+                        <div className='spacing-2' />
+                        <span className='h13 fc-gray-500'>4.7</span>
+                        <div className='spacing-4' />
+                        <span className='h13 fc-gray-500'>리뷰 85</span>
+                    </div>
+                </div>
             </div>
         </div>
     )

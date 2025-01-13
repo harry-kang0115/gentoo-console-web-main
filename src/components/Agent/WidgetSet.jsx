@@ -147,22 +147,35 @@ export const PosCustom = (props) => {
                     </div>
                 </div>
             </div>
-            <div className={agentStyle.AgentCustom__ButtonWrap__col}>
+            <div className="spacing-48" />
+            <div className={agentStyle.AgentCustom__ButtonWrap}>
+                <button 
+                    className={widgetStyle.WidgetSet__PreviewButton}
+                    onClick={() => {
+                        window.open(`/deploy-preview?posY=${fbPos.bottom}`, '_blank');
+                    }}
+                >
+                    <p className="h4 fc-prim-800">미리보기</p>
+                    <img src='/img/deployPreview/preview-open.png' width={24} height={24} />
+                </button>
+                <div className="spacing-8" />
                 {
-                    Number(userAccessLevel) === 0 &&
-                    <button style={{width: '75px', height: '33px', background: '#444', borderRadius: '4px', cursor: 'default'}}>
-                        <p className="h8 fc-white">유료 플랜</p>
+                    Number(userAccessLevel) === 0 ?
+                    <button 
+                        className={agentStyle.AgentCustom__Button} 
+                        onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}  
+                    >
+                        <p className='h4 fc-white'>유료 전환하고 배포하기</p>
+                    </button> :
+                    <button 
+                        className={agentStyle.AgentCustom__Button} 
+                        onClick={() => setIsModalVisible(true)}
+                    >
+                        <p className='h4 fc-white'>배포</p>
                     </button>
                 }
-                <div className="spacing-8" />
-                <button 
-                    className={(Number(userAccessLevel) === 0 || partnerId === '6737041bcf517dbd2b8b6458') ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
-                    onClick={() => setIsModalVisible(true)}
-                    disabled={Number(userAccessLevel) === 0 || partnerId === '6737041bcf517dbd2b8b6458'}  
-                >
-                    <p className='h4 fc-white'>배포</p>
-                </button>
             </div>
+            <div className="spacing-24" />
         </div>
     )
 }
