@@ -69,11 +69,7 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
                 colorCode: settings.colorCode,
                 carouselType: settings.carouselType,
                 exceptKeyword: settings.exceptKeyword,
-                examples: [
-                    "싱글몰트 위스키 추천해 줄 수 있어?",
-                    "스파클링 와인과 페어링하기 좋은 음식은 무엇일까?",
-                    "재고할인 중인 제품 리스트를 알려줘."
-                ],
+                examples: settings.examples,
                 position: settings.position
             },
             {
