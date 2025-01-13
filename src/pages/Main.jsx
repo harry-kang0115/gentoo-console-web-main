@@ -97,6 +97,13 @@ const Main = () => {
             },
             {
                 id: 5,
+                path: 'https://waddlelab.notion.site/16d1f2d71bda80e09127d9198078dbb0?pvs=4',
+                name: '개발 가이드',
+                imgSrc: '/img/main/main-guide.png',
+                accessLevel: 0,
+            },
+            {
+                id: 6,
                 path: '',
                 name: '로그아웃',
                 imgSrc: '/img/main/main-logout.png',
@@ -235,11 +242,29 @@ const Main = () => {
                                         </div>
                                         <div className={mainStyle.Main__List}>
                                             <div className={unitStyle.Flex__HLeft}>
-                                                <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                                <input 
+                                                    className={mainStyle.Main__List__MenuInput} 
+                                                    id={`menu${routes.bottom[1].id + 1}`} 
+                                                    type='radio' 
+                                                    name='menu' 
+                                                    onClick={() => {
+                                                        window.open(`${routes.bottom[1].path}`, '_blank');
+                                                    }}
+                                                />
                                                 <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
                                                     <img src={routes.bottom[1].imgSrc} width={24} />
                                                     <div className='spacing-16' />
                                                     <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div className={mainStyle.Main__List}>
+                                            <div className={unitStyle.Flex__HLeft}>
+                                                <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[2].id + 1}`}>
+                                                    <img src={routes.bottom[2].imgSrc} width={24} />
+                                                    <div className='spacing-16' />
+                                                    <p className='h6 fc-gray-600'>{routes.bottom[2].name}</p>
                                                 </label>
                                             </div>
                                         </div>
