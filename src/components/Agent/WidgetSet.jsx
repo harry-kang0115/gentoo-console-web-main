@@ -6,7 +6,8 @@ import { updateChatbotInfo } from "../../apis/services/create/api";
 
 export const WidgetSet = (props) => {
     const {compProps} = props;
-    const [clickedButton, setClickedButton] = useState([false, false]);
+    const clickedButton = compProps.clickedButton;
+    const setClickedButton = compProps.setClickedButton;
 
     /* const handleButtonClick = (e) => {
         const buttonId = e.target.dataset.buttonid;

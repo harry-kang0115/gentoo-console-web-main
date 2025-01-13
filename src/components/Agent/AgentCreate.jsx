@@ -36,6 +36,7 @@ export const AgentCustom = (props) => {
     const initSettings = compProps.initSettings;
     const updateSetting = compProps.updateSetting;
     const setIsContentOpen = compProps.setIsContentOpen;
+    const setClickedButton = compProps.setClickedButton;
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
     const partnerId = sessionStorage.getItem('ptid');
@@ -67,7 +68,10 @@ export const AgentCustom = (props) => {
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button 
                             className={agentStyle.AgentCustom__Button} 
-                            onClick={() => setIsContentOpen([false, true])}
+                            onClick={() => {
+                                setIsContentOpen([false, true]);
+                                setClickedButton([true, false]);
+                            }}
                         >
                             <p className='h4 fc-white'>저장</p>
                         </button>

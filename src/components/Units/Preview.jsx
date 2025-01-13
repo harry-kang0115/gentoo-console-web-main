@@ -86,7 +86,7 @@ export const Preview = (props) => {
                             </div> :
                             <div className={previewStyle.Preview__ExampleWrap}>
                                 {
-                                    initSettings?.examples?.map((exam, idx) => {
+                                    initSettings?.examples?.slice(0, 3).map((exam, idx) => {
                                         return (
                                             <div 
                                                 key={idx} className={previewStyle.Preview__Bubble__user}

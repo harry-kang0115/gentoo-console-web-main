@@ -69,7 +69,7 @@ export const ColorInput = (props) => {
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
 
-    const colorTooltipText = ["채팅창의 대표 색상으로 활용되며, 배경과 텍스트 등 다양한 요소에 사용됩니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다", "채팅창에서 보조 색상으로 활용되며, 시작 문구 버튼의 hover 배경색으로 사용됩니다", "채팅창에서 보조 색상으로 활용되며, 예시 문구 버튼의 배경색으로 사용됩니다"];
+    const colorTooltipText = ["채팅창의 대표 색상으로 활용되며, 배경과 텍스트 등 다양한 요소에 사용됩니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다", "채팅창에서 보조색상으로 활용되며, 시작 예시 버튼의 hover 배경색으로 사용됩니다", "채팅창에서 보조색상으로 활용되며, 시작 예시 버튼의 배경색으로 사용됩니다"];
     const colorName = ["Primary", "Secondary", "Tertiary"]
 
     const handleChangeComplete = (e, idx) => {
@@ -314,16 +314,18 @@ export const ExamplesInput = (props) => {
                                         </div>
                                         {
                                             ex.generating ?
-                                            null :
                                             <div onClick={() => handleGenerate(ex.id)}>
-                                                <CustomRefreshTooltip tipText="예시 문구 재생성"/>
+                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={true}/>
+                                            </div> :
+                                            <div onClick={() => handleGenerate(ex.id)} >
+                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={false}/>
                                             </div>
                                         }
                                     </div>
                                     <div className='spacing-8'/>
                                     { examples?.length !== 3 ? 
                                         <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
-                                            <img src='/img/units/close.png' width={12} height={12} alt=''/> 
+                                            <img src='/img/units/close.png' width={12} height={12} alt='' style={{cursor: 'pointer'}}/> 
                                         </div>
                                         : 
                                         <div style={{ width: '28px'}}/>

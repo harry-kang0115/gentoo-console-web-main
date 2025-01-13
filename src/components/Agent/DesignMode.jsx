@@ -17,6 +17,7 @@ const DesignMode = () => {
     const [isContentOpen, setIsContentOpen] = useState([true, false]);
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [isToastVisible, setIsToastVisible] = useState(false);
+    const [clickedButton, setClickedButton] = useState([false, false]);
 
     const updateSetting = (key, newValue) => {
         setInitSettings((prev) => ({
@@ -68,6 +69,7 @@ const DesignMode = () => {
         updateSetting: updateSetting,
         isContentOpen: isContentOpen[0],
         setIsContentOpen: setIsContentOpen,
+        setClickedButton: setClickedButton,
     }
 
     const widgetProps = {
@@ -77,6 +79,8 @@ const DesignMode = () => {
         setIsContentOpen: setIsContentOpen,
         setIsToastVisible: setIsToastVisible,
         setIsModalVisible: setIsModalVisible,
+        clickedButton: clickedButton,
+        setClickedButton: setClickedButton,
     }
 
     return (

@@ -32,7 +32,7 @@ export const CustomTooltip = (props) => {
 }
 
 export const CustomRefreshTooltip = (props) => {
-    const { tipText } = props;
+    const { tipText, isGenerating } = props;
     const [tipVisible, setTipVisible] = useState(false);
 
     const handleMouseEnter = () => {
@@ -45,7 +45,11 @@ export const CustomRefreshTooltip = (props) => {
 
     return (
         <div className={unitsStyle.CustomTooltip__Wrap} style={{width: '28px', height: '28px'}}>
-            <img src='/img/units/refresh-default.png' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}/>
+            {
+                isGenerating ?
+                <img src='/img/units/spinner_28px.gif' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{cursor: 'default'}}/> :
+                <img src='/img/units/refresh-default.png' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{cursor: 'pointer'}}/>
+            }
             {
                 tipVisible ?
                 <div className={unitsStyle.CustomTooltip__RefreshTipBox}>
