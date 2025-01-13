@@ -84,14 +84,28 @@ export const Preview = (props) => {
                                     <p className='h7 fc-gray-800'><b>A,B,C 제품</b>에 관해 더 자세한 설명이 필요하신가요?</p>
                                 </div>
                             </div> :
-                            <div 
-                                className={previewStyle.Preview__Bubble__user}
-                                style={{backgroundColor: `rgba(${initSettings?.colorCode[2].red}, ${initSettings?.colorCode[2].green}, ${initSettings?.colorCode[2].blue}, ${initSettings?.colorCode[2].alpha})`}}
-                            >
-                                <p 
-                                    className='h7'
-                                    style={{color: `rgba(${initSettings?.colorCode[0].red}, ${initSettings?.colorCode[0].green}, ${initSettings?.colorCode[0].blue}, ${initSettings?.colorCode[0].alpha})`}}
-                                >사용자 발화 문구</p>
+                            <div className={previewStyle.Preview__ExampleWrap}>
+                                {
+                                    initSettings?.examples?.map((exam, idx) => {
+                                        return (
+                                            <div 
+                                                key={idx} className={previewStyle.Preview__Bubble__user}
+                                                style={{background: isHovered[idx] ? 
+                                                    `rgba(${initSettings?.colorCode[1].red}, ${initSettings?.colorCode[1].green}, ${initSettings?.colorCode[1].blue}, ${initSettings?.colorCode[1].alpha})` :
+                                                    `rgba(${initSettings?.colorCode[2].red}, ${initSettings?.colorCode[2].green}, ${initSettings?.colorCode[2].blue}, ${initSettings?.colorCode[2].alpha})`}}
+                                                onMouseEnter={() => handleMouseOver(idx)}
+                                                onMouseLeave={() => handleMouseLeave()}
+                                            >
+                                                <p 
+                                                    className='h7 fc-prim-800' 
+                                                    style={{color: `rgba(${initSettings?.colorCode[0].red}, ${initSettings?.colorCode[0].green}, ${initSettings?.colorCode[0].blue}, ${initSettings?.colorCode[0].alpha})`}}
+                                                >
+                                                    {exam}
+                                                </p>
+                                            </div>
+                                        )
+                                    })
+                                }
                             </div>
 
                         }

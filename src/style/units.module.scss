@@ -308,6 +308,10 @@
             p {
                 color: $color-prim-800;
             }
+
+            &:hover {
+                background: $color-prim-200;
+            }
         }
     }
 
