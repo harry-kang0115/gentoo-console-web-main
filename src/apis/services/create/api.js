@@ -90,3 +90,20 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
         console.error(`Erro while calling updateChatbotInfo api: ${error}`);
     }
 }
+
+export const generateStartExample = async (partnerId, count = '3') => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_CHATBOT_URL + `/start-example/${partnerId}`,
+            {  
+                count
+            },
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling start-example api: ${error}`);
+    }
+}

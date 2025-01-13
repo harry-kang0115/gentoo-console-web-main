@@ -42,6 +42,19 @@
   border-radius: 10px;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
 }
+.CustomTooltip__RefreshTipBox {
+  width: max-content;
+  height: auto;
+  max-width: 208px;
+  padding: 8px 10px;
+  background: #222222;
+  position: absolute;
+  bottom: 36px;
+  transform: translateX(calc(-50% + 12px));
+  z-index: 9999;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+}
 
 .Button, .Button__cancel, .Button__secondary, .Button__primary {
   display: flex;
@@ -266,12 +279,15 @@
   justify-content: flex-start;
   position: relative;
 }
+.CustomSet__TextInputWrap {
+  width: 100%;
+  padding-right: 36px;
+}
 .CustomSet__TextInput {
   width: 100%;
-  max-width: 436px;
   height: 49px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   padding: 0 16px;
 }
@@ -285,7 +301,7 @@
   width: 146px;
   height: 162px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   cursor: pointer;
 }
@@ -314,7 +330,7 @@
   width: 90px;
   height: 54px;
   background: #f6f6f6;
-  border: 1px solid #e1e1e1;
+  border: 2px solid #e1e1e1;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -333,6 +349,91 @@
 }
 .CustomSet__ColorInput__active {
   border: 2px solid #154cca;
+}
+.CustomSet__ExInput__Wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__ExList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__ExWrap {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex: 1 0 0;
+}
+.CustomSet__ExInput__ExBox, .CustomSet__ExInput__ExBox__error, .CustomSet__ExInput__ExBox__default {
+  display: flex;
+  width: 100%;
+  padding: 10px 16px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 10px;
+  background: #f6f6f6;
+  gap: 8px;
+}
+.CustomSet__ExInput__ExBox__default {
+  border: 2px solid #e1e1e1;
+}
+.CustomSet__ExInput__ExBox__default:hover {
+  border: 2px solid #154cca;
+}
+.CustomSet__ExInput__ExBox__error {
+  border: 2px solid #ff5555;
+}
+.CustomSet__ExInput__ExIndex {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #e1e1e1;
+  justify-content: center;
+  align-items: center;
+}
+.CustomSet__ExInput__ExRemove {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+}
+.CustomSet__ExInput__AddBtnWrap {
+  display: flex;
+  padding-right: 36px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__AddBtn, .CustomSet__ExInput__AddBtn__disabled, .CustomSet__ExInput__AddBtn__default {
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  cursor: pointer;
+}
+.CustomSet__ExInput__AddBtn__default {
+  background: #ffffff;
+}
+.CustomSet__ExInput__AddBtn__disabled {
+  cursor: default;
+  background: #e1e1e1;
+}
+.CustomSet__ExInput__ErrorWrap {
+  display: flex;
+  width: 300px;
+  height: 14px;
+  align-items: flex-start;
 }
 .CustomSet__ExKeywords__KeywordsWrap {
   width: 100%;
@@ -426,7 +527,6 @@
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -510,9 +610,7 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;

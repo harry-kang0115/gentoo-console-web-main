@@ -3,7 +3,8 @@ import { SampleContents } from '../../data/unitsData';
 import { useEffect, useState } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
-import CustomTooltip from './CustomTooltip';
+import { CustomTooltip, CustomRefreshTooltip } from './CustomTooltip';
+import { generateStartExample } from '../../apis/services/create/api';
 
 export const LogoInput = (props) => {
     const {initLogo, updateSetting} = props;
@@ -50,12 +51,14 @@ export const NameInput = (props) => {
         <div className={customStyle.CustomSet__Container}>
             <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>에이전트 이름</p>
             <div className='spacing-8' />
-            <input 
-                type='text' 
-                defaultValue={initName}
-                className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('name', e.target.value)}
-            />
+            <div className={customStyle.CustomSet__TextInputWrap}>
+                <input 
+                    type='text' 
+                    defaultValue={initName}
+                    className={customStyle.CustomSet__TextInput}
+                    onChange={(e) => updateSetting('name', e.target.value)}
+                />
+            </div>
         </div>
     )
 }
@@ -156,83 +159,177 @@ export const GreetingInput = (props) => {
         <div className={customStyle.CustomSet__Container}>
             <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>시작 문구</p>
             <div className='spacing-8' />
-            <input 
-                type='text' 
-                defaultValue={initGreeting}
-                className={customStyle.CustomSet__TextInput}
-                onChange={(e) => updateSetting('greetingMessage', e.target.value)}
-            />
+            <div className={customStyle.CustomSet__TextInputWrap}>
+                <input 
+                    type='text' 
+                    defaultValue={initGreeting}
+                    className={customStyle.CustomSet__TextInput}
+                    onChange={(e) => updateSetting('greetingMessage', e.target.value)}
+                />
+            </div>
         </div>
     )
 }
 
-// 디자인 및 디스크립션이 아직 완성되지 않았음
 export const ExamplesInput = (props) => {
-    const {initExamples, updateSetting} = props;
-    const [examples, setExamples] = useState(initExamples);
-    const [count, setCount] = useState('min');  // min, max, mid
-    const [selected, setSelected] = useState();
+    const {initExamples, updateSetting, partnerId} = props;
+    const [examples, setExamples] = useState(
+        initExamples?.map((text, idx) => ({
+            id: idx + 1,
+            text,
+            generating: false,
+            error: false,
+        })) || []
+    );
+    const generatingText = "문장을 조립하고 있습니다...";
+    const [isError, setIsError] = useState(false);
 
     useEffect(() => {
-        setExamples(initExamples);
+        const newExamples = initExamples?.map((text, idx) => ({
+            id: idx + 1,
+            text,
+            generating: false,
+            error: false,
+        })) || [];
+
+        setExamples((prevExamples) => {
+            const isIdentical =
+                prevExamples.length === newExamples.length &&
+                prevExamples.every((ex, index) => ex.text === newExamples[index].text);
+            
+            return isIdentical ? prevExamples : newExamples;
+        });
     }, [initExamples])
 
     useEffect(() => {
-        if (examples?.length === 3) {
-            setCount('min');
-        } else if (examples?.length === 7) {
-            setCount('max');
-        } else {
-            setCount('mid')
+        if (examples && examples.length > 0) {
+            const errorExamples = examples.filter(ex => ex.error);
+            setIsError(errorExamples.length !== 0);
+            updateSetting('examples', examples.map((ex) => ex.text));
+            console.log("examples: ", examples);
         }
-    }, [examples])
+    }, [examples]);
 
     const handleAddExample = () => {
-        if (count !== 'max') {
-            setExamples(prevExamples => [...prevExamples, "새 예시"])
+        if (examples.length < 7) {
+            const newExample = {
+                id: Date.now(), // unique ID
+                text: generatingText,
+                generating: true,
+                error: false,
+            };
+
+            setExamples(prevExamples => [...prevExamples, newExample]);
+            generateStartExample(partnerId, 1)
+                .then(res => {
+                    const newExampleText = res?.examples?.[0] || null;
+                    console.log("start-example response: ", res);   //debug
+                    setExamples((prev) =>
+                        prev.map((ex) =>
+                            ex.id === newExample.id
+                                ? (
+                                    newExampleText ?
+                                    { ...ex, text: newExampleText, generating: false } :
+                                    { ...ex, text: newExampleText, generating: false, error: true }
+                                )
+                                : ex
+                        )
+                    );             
+                })
+                .finally(() => {
+                    setExamples((prev) =>
+                        prev.map((ex) =>
+                            ex.id === newExample.id ? { ...ex, generating: false } : ex
+                        )
+                    );
+                })
         }
     }
 
-    const handleDeleteExample = (idx) => {
-        if (count !== 'min') {
-            setExamples(prevExamples => prevExamples.filter((_, index) => index !== idx));
+    const handleGenerate = (id) => {
+        setExamples((prev) =>
+            prev.map((ex) =>
+                ex.id === id
+                    ? { ...ex, text: generatingText, generating: true }
+                    : ex
+            )
+        );
+        generateStartExample(partnerId, 1)
+            .then(res => {
+                const newExampleText = res?.examples?.[0] || null;
+                console.log("start-example response: ", res);   //debug
+                setExamples((prev) => 
+                    prev.map((ex) =>
+                        ex.id === id
+                        ? (
+                            newExampleText ?
+                            { ...ex, text: newExampleText, generating: false } : 
+                            { ...ex, text: newExampleText, generating: false, error: true }
+                        )
+                        : ex
+                    )
+                );  
+            })
+            .finally(() => {
+                setExamples((prev) =>
+                    prev.map((ex) =>
+                        ex.id === id ? { ...ex, generating: false } : ex
+                    )
+                );
+            })
+    }
+
+    const handleDeleteExample = (id) => {
+        if (examples?.length > 3) {
+            setExamples(prevExamples => prevExamples.filter((ex) => ex.id !== id));
         }
     }
 
     return (
         <div className={customStyle.CustomSet__Container}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
-                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>예시 입력 버튼</p>
-                <CustomTooltip tipText={"텍스트를 변경할 경우, ‘분석’ 탭의 ‘시작 예시 문구 순위’에 영향이 있을 수 있습니다\n\n예시 입력 버튼의 순서는 텍스트 길이에 따라 자동으로 변동되며 임의로 순서를 바꿀 수 없습니다."} />
+                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>시작 예시 버튼</p>
+                <CustomTooltip tipText={"문구 변경 시 콘솔 ‘분석’ 탭 순위에 영향을 줄 수 있으며, 예시 버튼은 랜덤하게 3개만 표시됩니다."} />
             </div>
             <div className='spacing-8' />
-            <div style={{ display: 'flex', flexDirection: 'column'}}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
+            <div className={customStyle.CustomSet__ExInput__Wrap}>
+                <div className={customStyle.CustomSet__ExInput__ExList}>
                     {
-                        examples?.map((data, idx) => {
+                        examples?.map((ex, idx) => {
                             return (
-                                <div key={idx} style={{ display: 'flex', width: '300px', height: '48px', borderRadius: '10px', background: '#F6F6F6', padding: '14px 16px', gap: '8px', justifyContent: 'start' }}>
-                                    <div style={{ display: 'flex', width: '20px', height: '20px', borderRadius: '4px', borderWidth: '1px', background: 'white', borderColor: '#E1E1E1', justifyContent: 'center', alignItems: 'center'}}>
-                                        <p className='h9 fc-gray-500'>
-                                            {idx + 1}
-                                        </p>
+                                <div key={ex.id} className={customStyle.CustomSet__ExInput__ExWrap}>
+                                    <div key={ex.id} className={`${ex.error ? customStyle.CustomSet__ExInput__ExBox__error : customStyle.CustomSet__ExInput__ExBox__default}`}>
+                                        <div className={customStyle.CustomSet__ExInput__ExIndex}>
+                                            <p className='h9 fc-gray-500'>
+                                                {idx + 1}
+                                            </p>
+                                        </div>
+                                        <div style={{display: 'flex', alignItems: 'center', flex: '1 0 0', cursor: 'default'}}>
+                                            {
+                                                ex.generating ?
+                                                <p className='h7 fc-gray-400' style={{flex: '1 0 0', alignSelf: 'stretch', overflow: 'visible', whiteSpace: 'normal'}}>
+                                                    {ex.text}
+                                                </p> :
+                                                <p className='h7 fc-gray-800' style={{flex: '1 0 0', alignSelf: 'stretch', overflow: 'visible', whiteSpace: 'normal'}}>
+                                                    {ex.text}
+                                                </p>   
+                                            } 
+                                        </div>
+                                        {
+                                            ex.generating ?
+                                            null :
+                                            <div onClick={() => handleGenerate(ex.id)}>
+                                                <CustomRefreshTooltip tipText="예시 문구 재생성"/>
+                                            </div>
+                                        }
                                     </div>
-                                    <input 
-                                        type='text' 
-                                        value={data}
-                                        onChange={(e) => {
-                                            const updatedExamples = [...examples];
-                                            updatedExamples[idx] = e.target.value;
-                                            setExamples(updatedExamples);
-                                            updateSetting('examples', updatedExamples);
-                                        }}
-                                        style={{ width: '212px', background: 'transparent', border: 'transparent' }}
-                                    />
-                                    { count !== 'min' ? 
-                                        <div style={{ display: 'flex', width: '20px', height: '20px', justifyContent: 'center', alignItems: 'center'}} onClick={() => {handleDeleteExample(idx)}}>
+                                    <div className='spacing-8'/>
+                                    { examples?.length !== 3 ? 
+                                        <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
                                             <img src='/img/units/close.png' width={12} height={12} alt=''/> 
                                         </div>
-                                        : null
+                                        : 
+                                        <div style={{ width: '28px'}}/>
                                     }
                                 </div>
                             )
@@ -240,11 +337,24 @@ export const ExamplesInput = (props) => {
                     }
                 </div>
                 <div className='spacing-12' />
-                <div style={{ display: 'flex', width: '300px', height: '43px', background: 'white', borderColor: '#E1E1E1', borderWidth: '1px', justifyContent: 'center', alignItems: 'center'}} onClick={handleAddExample}>
-                    <p className='h7 fc-gray-800'>
-                        항목 추가
-                    </p>
+                <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
+                    {
+                        examples?.length < 7 ?
+                        <div className={customStyle.CustomSet__ExInput__AddBtn__default} onClick={handleAddExample}>
+                            <p className='h7 fc-gray-800'>항목 추가</p>
+                        </div> :
+                        <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
+                            <p className='h7 fc-gray-500'>항목 추가</p>
+                        </div>
+                    }
                 </div>
+                <div className='spacing-12' />
+                {
+                    isError ?
+                    <div className={customStyle.CustomSet__ExInput__ErrorWrap}>
+                        <p className='h13 fc-warning'>• 생성에 실패했습니다. 다시 시도해 주세요.</p>
+                    </div> : null
+                }
             </div>
         </div>
     )

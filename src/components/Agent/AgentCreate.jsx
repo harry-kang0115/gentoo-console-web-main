@@ -38,6 +38,7 @@ export const AgentCustom = (props) => {
     const setIsContentOpen = compProps.setIsContentOpen;
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
+    const partnerId = sessionStorage.getItem('ptid');
     example = JSON.parse(example);
 
     const [carouselVisible, setCarouselVisible] = useState(false);
@@ -59,9 +60,8 @@ export const AgentCustom = (props) => {
                     <div className='spacing-24' />
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-24' />
-                    {/* <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} />
+                    <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} partnerId={partnerId}/>
                     <div className='spacing-24' /> 
-                    입력 예시 디자인 및 디스크립션 끝나면 추가할 것 */}
                     <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>

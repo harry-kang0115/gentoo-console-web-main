@@ -1,7 +1,7 @@
 import { useState } from "react";
 import unitsStyle from '../../style/units.module.css';
 
-const CustomTooltip = (props) => {
+export const CustomTooltip = (props) => {
     const { tipText } = props;
     const [tipVisible, setTipVisible] = useState(false);
 
@@ -31,4 +31,30 @@ const CustomTooltip = (props) => {
     )
 }
 
-export default CustomTooltip;
+export const CustomRefreshTooltip = (props) => {
+    const { tipText } = props;
+    const [tipVisible, setTipVisible] = useState(false);
+
+    const handleMouseEnter = () => {
+        setTipVisible(true);
+    }
+
+    const handleMouseLeave = () => {
+        setTipVisible(false);
+    }
+
+    return (
+        <div className={unitsStyle.CustomTooltip__Wrap} style={{width: '28px', height: '28px'}}>
+            <img src='/img/units/refresh-default.png' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}/>
+            {
+                tipVisible ?
+                <div className={unitsStyle.CustomTooltip__RefreshTipBox}>
+                    <p className='h12 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
+                        {tipText}
+                    </p>
+                </div> :
+                null
+            }
+        </div>
+    )
+}

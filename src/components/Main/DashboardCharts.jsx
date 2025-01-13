@@ -1,7 +1,7 @@
 import Chart from 'react-apexcharts'
 import ApexCharts from 'apexcharts';
 import React, { useRef, useState, useEffect } from 'react'
-import CustomTooltip from '../Units/CustomTooltip';
+import {CustomTooltip} from '../Units/CustomTooltip';
 import { DBBarGraphLOption, debug_DBLineGraphSOption, DBLineGraphLOption, DBLineGraphSOption } from '../../data/chartOptions';
 import dbChartsStyle from '../../style/dashboardCharts.module.css';
 import '../../style/apexcharts.css'
