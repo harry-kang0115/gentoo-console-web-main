@@ -143,7 +143,7 @@ const InputSection = (props) => {
                             onClick={() => {
                                 getAccessCode(email)
                                     .then(res => setReset(prev => prev + 1))
-                                    .catch(res => console.log('postaccesscode error, ', res));
+                                    .catch(error => console.error('postaccesscode error, ', error));
                             }}
                         >
                             <p className="h7 fc-gray-600">인증코드 재전송</p>
@@ -163,7 +163,7 @@ const InputSection = (props) => {
                     onClick={() => {
                         postAccessCode(email, accessCode)
                             .then(res => handleNextStep())
-                            .catch(res => console.log('postaccesscode error, ', res));
+                            .catch(error => console.error('postaccesscode error, ', error));
                     }}
                 />
                 <div className="spacing-16" />
@@ -186,7 +186,7 @@ const InputSection = (props) => {
                     onClick={() => {
                         postNewPassword(email, accessCode, password)
                             .then(res => handleRedirect('/login'))
-                            .catch(res => console.log('postNewPassword error, ', res));
+                            .catch(error => console.error('postNewPassword error, ', error));
                     }}
                 />
             </div>

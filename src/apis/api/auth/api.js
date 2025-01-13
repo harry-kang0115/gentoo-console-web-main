@@ -17,8 +17,6 @@ export const signup = async (inputList, mallId = '', shopUserId = '') => {
         )
         const versionData = versionResponse.data
 
-        //console.log("GET TOS Version: ", versionData);
-
         const response = await axios.post(
             process.env.REACT_APP_SIGNUP_URL,
             {

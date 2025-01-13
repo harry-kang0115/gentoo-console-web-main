@@ -206,7 +206,6 @@ export const ExamplesInput = (props) => {
             const errorExamples = examples.filter(ex => ex.error);
             setIsError(errorExamples.length !== 0);
             updateSetting('examples', examples.map((ex) => ex.text));
-            console.log("examples: ", examples);
         }
     }, [examples]);
 
@@ -223,7 +222,6 @@ export const ExamplesInput = (props) => {
             generateStartExample(partnerId, 1)
                 .then(res => {
                     const newExampleText = res?.examples?.[0] || null;
-                    console.log("start-example response: ", res);   //debug
                     setExamples((prev) =>
                         prev.map((ex) =>
                             ex.id === newExample.id
@@ -257,7 +255,6 @@ export const ExamplesInput = (props) => {
         generateStartExample(partnerId, 1)
             .then(res => {
                 const newExampleText = res?.examples?.[0] || null;
-                console.log("start-example response: ", res);   //debug
                 setExamples((prev) => 
                     prev.map((ex) =>
                         ex.id === id
@@ -492,7 +489,6 @@ export const ExceptKeyword = (props) => {
     }
 
     const handleClickAdd = (e) => {
-        console.log('handleClickAdd called');
         if (input.length === 0) return;
         let arr = [...inputArr];
         arr.push(input);

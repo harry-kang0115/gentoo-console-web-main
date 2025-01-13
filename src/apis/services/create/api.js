@@ -1,7 +1,6 @@
 import axios from "axios";
 
 export const upsertXLSX = async (formData, setCheckState) => {
-    console.log('upsertXLSX func called');
     try {
         const response = await axios.post(
             process.env.REACT_APP_DEMO_UPLOAD_DATA_URL, 
@@ -24,7 +23,6 @@ export const upsertXLSX = async (formData, setCheckState) => {
 }
 
 export const convertImg = async (formData) => {
-    console.log('convertImg func called');
     try {
         const response = await axios.post(
             process.env.REACT_APP_DEMO_CONVERT_IMG_URL,

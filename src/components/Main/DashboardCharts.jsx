@@ -42,9 +42,7 @@ export const SalesChart = (props) => {
     });
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+        if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -53,61 +51,8 @@ export const SalesChart = (props) => {
             });
             //window.dispatchEvent(new Event('resize'))
             setSeries([{...data[dbLineGraphSIdx].series, name: '결제액'}])
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
-
-    /* useEffect(() => {
-        console.log("series set: ", series);
-        if (series) {
-            ApexCharts.exec('sales-chart', 'updateSeries', [{
-                data: series[0]?.data
-            }])
-        }
-    }, [series]); */
-
-    /* useEffect(() => {
-        if (series)
-        {const timeOut = setTimeout(() => {
-          const chartInstance = ApexCharts.getChartByID("sales-chart")
-          if (chartInstance) chartInstance.updateSeries(series, true)
-        }, 1000)
-        return () => clearTimeout(timeOut)}
-      }, [series]) */
-
-    /* useEffect(() => {
-    const timeout = setTimeout(() => {
-        window.dispatchEvent(new Event('resize'));
-    }, 500)    
-    return () => {
-        clearTimeout(timeout)      
-    }
-    }, [series]) */
-
-    /* useEffect(() => {
-        if (series && !isLoading && !noData) {
-            const timeOut = setTimeout(() => {
-                const chartElement = document.querySelector("#sales-chart-render");
-            
-                // Check if the container has proper dimensions
-                if (chartElement) {
-                    chartElement.style.width = "100%";
-                    chartElement.style.height = "140px"; // Or any desired height
-                }
-
-                const chart = new ApexCharts(
-                    chartElement,
-                    {
-                        ...salesChartOptions,
-                        series: series,
-                    }
-                );
-                chart.render();
-            }, 500);
-            return () => clearTimeout(timeOut)
-        }
-    }, [series, salesChartOptions, isLoading, noData]); */
 
     return (
         <div className={dbChartsStyle.DBLineGraphS__Container} style={{ width: '100%'}}>
@@ -190,9 +135,7 @@ export const UsersChart = (props) => {
     });
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+        if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -200,8 +143,6 @@ export const UsersChart = (props) => {
                 return formattedNewVal;
             });
             setSeries([{...data[dbLineGraphSIdx].series, name: '구매자 수'}])
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 
@@ -281,9 +222,7 @@ export const ConversionRateChart = (props) => {
     });
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+        if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -291,8 +230,6 @@ export const ConversionRateChart = (props) => {
                 return formattedNewVal;
             });
             setSeries([{...data[dbLineGraphSIdx].series, name: '노출 대비 구매 전환율'}])
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 
@@ -373,9 +310,7 @@ export const ConversationChart = (props) => {
     });
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+        if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -383,8 +318,6 @@ export const ConversationChart = (props) => {
                 return formattedNewVal;
             });
             setSeries([{...data[dbLineGraphSIdx].series, name: '대화쌍 수'}])
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 
@@ -464,9 +397,7 @@ export const ARPPUChart = (props) => {
     });
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+        if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -474,8 +405,6 @@ export const ARPPUChart = (props) => {
                 return formattedNewVal;
             });
             setSeries([{...data[dbLineGraphSIdx].series, name: 'ARPPU'}])
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 
@@ -560,12 +489,8 @@ export const CartNPurchaseChart = (props) => {
     };
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[0].multiSeries)) {
+        if (data && Array.isArray(data[0].multiSeries)) {
             setSeries(data[0].multiSeries)
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 
@@ -614,12 +539,8 @@ export const FunnelChart = (props) => {
     };
 
     useEffect(() => {
-        if (noData) {
-            console.log("no data");
-        } else if (data && Array.isArray(data[0].series.data)) {
+        if (data && Array.isArray(data[0].series.data)) {
             setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);
-        } else {
-            console.log("Invalid or missing series data:", data);
         }
     }, [data])
 

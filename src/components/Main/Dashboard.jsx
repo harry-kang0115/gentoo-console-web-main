@@ -45,10 +45,6 @@ const Dashboard = () => {
         fetchNewSettingData(startDate, endDate, selectedChannels, partnerId);
     }, [startDate, endDate, selectedChannels]);
 
-    useEffect(() => {
-        console.log('dashboardData: ', dashboardData);
-    }, [dashboardData]);    // debug
-
     const fetchNewSettingData = (startDate, endDate, channel, partnerId) => {
         setIsLoading(true);
         if (channel.length === 0) {     // 채널 선택 없음
@@ -61,27 +57,23 @@ const Dashboard = () => {
         const formattedEndDate = getFormattedDate(endDate);
         fetchDashboardData(formattedStartDate, formattedEndDate, channel, partnerId)
             .then(res => {
-                if (!res) {
-                    console.log("No data fetched");
+                const newNoData = [false, false, false];
+                if ((res[0].length===0) || (res[0][0].series.data.length === 0)) newNoData[0] = true;
+                updateDashboardData('lineS', res[0]);
+                if ((res[1].length === 0) || (res[1][0].multiSeries[0].data.length === 0)) {
+                    newNoData[1] = true;
+                    updateDashboardData('lineL', res[1]);
                 } else {
-                    const newNoData = [false, false, false];
-                    if ((res[0].length===0) || (res[0][0].series.data.length === 0)) newNoData[0] = true;
-                    updateDashboardData('lineS', res[0]);
-                    if ((res[1].length === 0) || (res[1][0].multiSeries[0].data.length === 0)) {
-                        newNoData[1] = true;
-                        updateDashboardData('lineL', res[1]);
-                    } else {
-                        newNoData[1] = false;
-                        // check missing dates first
-                        const filledMultiseries = fillMultiSeriesMissingDates(res[1][0].multiSeries);
-                        const filledLineL = [{ ...res[1][0], multiSeries: filledMultiseries}]
-                        updateDashboardData('lineL', filledLineL);
-                    }
-                    if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) newNoData[2] = true;
-                    updateDashboardData('barL', res[2]);
-                    setNoData(newNoData);
-                    setIsLoading(false);
+                    newNoData[1] = false;
+                    // check missing dates first
+                    const filledMultiseries = fillMultiSeriesMissingDates(res[1][0].multiSeries);
+                    const filledLineL = [{ ...res[1][0], multiSeries: filledMultiseries}]
+                    updateDashboardData('lineL', filledLineL);
                 }
+                if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) newNoData[2] = true;
+                updateDashboardData('barL', res[2]);
+                setNoData(newNoData);
+                setIsLoading(false);
             })
     }
  
@@ -225,7 +217,6 @@ const Dashboard = () => {
 
 const fillMultiSeriesMissingDates = (multiSeries) => {
     if (!multiSeries) return [];
-    //console.log("multiseries: ", multiSeries);
 
     const allDates = new Set();
     multiSeries.forEach(series => {

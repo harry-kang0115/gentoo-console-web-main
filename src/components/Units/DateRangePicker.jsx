@@ -20,7 +20,6 @@ const DateRangePicker = (props) => {
         const [start, end] = dates;
         setStartDate(start);
         setEndDate(end);
-        //console.log("start, end: ", [start, end])
       };
 
     const CustomPicker = forwardRef(
