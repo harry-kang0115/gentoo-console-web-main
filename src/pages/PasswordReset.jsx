@@ -7,7 +7,7 @@ import style from '../style/passwordReset.module.css';
 import { ErrorText } from "../components/Units/Alerts";
 
 const PasswordReset = () => {
-    const [step, setStep] = useState(1);
+    const [step, setStep] = useState(1);    // 1: 이메일인증, 2: 인증코드 입력, 3: 비밀번호 재설정
     const [email, setEmail] = useState();
 
     const handleNextStep = () => {
@@ -177,9 +177,9 @@ const InputSection = (props) => {
     } else {
         return (
             <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'column'}}>
-                <InputField name={'password'} type={'text'} labelText={'새 비밀번호'} placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} callbackFunc={handleValState} storeFunc={setPassword} />
+                <InputField name={'password'} type={'password'} labelText={'새 비밀번호'} placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} callbackFunc={handleValState} storeFunc={setPassword} />
                 <div className="spacing-20" />
-                <InputField name={'passwordConfirm'} type={'text'} labelText={'새 비밀번호 확인'} placeholderText={'새 비밀번호를 재입력 해주세요'} callbackFunc={handleValState} password={password} />
+                <InputField name={'passwordConfirm'} type={'password'} labelText={'새 비밀번호 확인'} placeholderText={'새 비밀번호를 재입력 해주세요'} callbackFunc={handleValState} password={password} />
                 <div className="spacing-24" />
                 <DefaultButton
                     buttonText={'확인'} disabled={!valState}

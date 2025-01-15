@@ -175,7 +175,7 @@ export const DBLineGraphSOption = {
             show: false
         },
         crosshairs: {
-            show: false,
+            show: true,
             width: 1,
             stroke: {
                 color: '#999',
@@ -291,6 +291,17 @@ export const DBBarGraphLOption = {
         },
         zoom: {
             enabled: false
+        },
+        events: {
+            updated: function(chartContext, config) {
+                const svg = chartContext.el.querySelector('svg');
+                const gridBorders = svg.querySelector('.apexcharts-grid-borders');
+                const barSeries = svg.querySelector('.apexcharts-bar-series.apexcharts-plot-series');
+                
+                if (gridBorders && barSeries) {
+                    gridBorders.parentNode.insertBefore(gridBorders, barSeries.nextSibling);
+                }
+            }
         }
     },
     colors: ['#EFEFEF'],

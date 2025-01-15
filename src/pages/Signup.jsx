@@ -18,8 +18,10 @@ const Signup = () => {
             type: 'email',
             labelText: '이메일(ID)',
             placeholder: 'abc@email.com',
-            isValid: (accountObj?.email && true) || false,
-            value: (accountObj?.email || ''),
+            isValid: false,
+            value: '',
+            needGuideMsg: true,
+            guideMsg: '안내를 위해 담당자 이메일을 정확히 입력해 주세요',
         },
         'signup-input-1': {
             id: 'signup-input-1',
@@ -29,6 +31,7 @@ const Signup = () => {
             placeholder: '8~16자 이내 영문, 숫자, 특수문자 사용 가능',
             isValid: false,
             value: '',
+            visibility: false,
         },
         'signup-input-2': {
             id: 'signup-input-2',
@@ -38,6 +41,7 @@ const Signup = () => {
             placeholder: '위 비밀번호와 동일하게 입력해 주세요',
             isValid: false,
             value: '',
+            visibility: false,
         },
         'signup-input-3': {
             id: 'signup-input-3',
@@ -63,8 +67,30 @@ const Signup = () => {
             type: 'text',
             labelText: '담당자명',
             placeholder: '담당자명을 입력해 주세요',
-            isValid: (accountObj?.presidentName && true) || false,
-            value: (accountObj?.presidentName || ''),
+            isValid: false,
+            value: '',
+            needGuideMsg: true,
+            guideMsg: '안내를 위해 담당자 성함을 정확히 입력해 주세요',
+        },
+        'signup-input-6': {
+            id: 'signup-input-6',
+            nameInput: 'phoneNumber',
+            type: 'text',
+            labelText: '연락처(-제외)',
+            placeholder: '01012341234',
+            isValid: false,
+            value: '',
+            needGuideMsg: true,
+            guideMsg: '안내를 위해 담당자 번호를 정확히 입력해 주세요',
+        },
+        'signup-input-6': {
+            id: 'signup-input-6',
+            nameInput: 'phoneNumber',
+            type: 'text',
+            labelText: '연락처(-제외)',
+            placeholder: '01012341234',
+            isValid: (accountObj?.phone && true) || false,
+            value: (accountObj?.phone.split("-").join("") || ''),
         },
         'signup-input-6': {
             id: 'signup-input-6',
@@ -108,7 +134,7 @@ const Signup = () => {
     
     return (
         <div style={{width: '100%', height: 'fit-content', background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around', padding: '56px'}}>
-            <div style={{width: '472px', height: '891px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+            <div style={{width: '472px', height: 'fit-content', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
                 <div style={{width: '360px', minHeight: '152px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
                     <img src="/img/units/gentoo-symbol.png" width={56} height={56} />
                     <div className="spacing-24" />
@@ -118,12 +144,24 @@ const Signup = () => {
                     <p className="h7 fc-gray-600">인공지능 점원 젠투가 생성됩니다</p>
                 </div>
                 <div className="spacing-24" />
-                <div style={{width: '360px', height: '640px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px'}}>
+                <div style={{width: '360px', height: 'fit-content', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px'}}>
                     {
                         Object.keys(inputList).map((key, idx) => {
                             return (
                                 <div key={idx}>
-                                    <InputComp idx={idx} type={inputList[key].type} nameInput={inputList[key].nameInput} id={inputList[key].id} labelText={inputList[key].labelText} placeholder={inputList[key].placeholder} value={inputList[key].value} updateInputList={updateInputList} />
+                                    <InputComp 
+                                        idx={idx} 
+                                        type={inputList[key].type} 
+                                        nameInput={inputList[key].nameInput} 
+                                        id={inputList[key].id} 
+                                        labelText={inputList[key].labelText} 
+                                        placeholder={inputList[key].placeholder} 
+                                        value={inputList[key].value} 
+                                        updateInputList={updateInputList}
+                                        needGuideMsg={inputList[key].needGuideMsg || false}
+                                        guideMsg={inputList[key].guideMsg || ''}
+                                        visibility={inputList[key].visibility || false}
+                                    />
                                 </div>
                             )
                         })
@@ -156,7 +194,7 @@ const Signup = () => {
 }
 
 const InputComp = (props) => {
-    const {idx, type, nameInput, id, labelText, placeholder, value, updateInputList} = props;
+    const {idx, type, nameInput, id, labelText, placeholder, value, updateInputList, needGuideMsg, guideMsg, visibility} = props;
     const [errorState, setErrorState] = useState();
 
     const getHelpMessage = (helpType) => {
@@ -164,23 +202,30 @@ const InputComp = (props) => {
         const helpMessage = getErrorMessages(nameInput);
         if (helpType === 'error') {
             return (
-                <div style={{width: '100%', display: 'flex', marginTop: '6px'}}>
-                    <img src='/img/units/input-error.png' width={13} height={13} />
-                    <div className="spacing-4" />
-                    <p className="h13 fc-warning">{helpMessage}</p>
+                <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <div style={{ height: '6px'}}/>
+                    <div style={{width: '100%', display: 'flex'}}>
+                        <img src='/img/units/input-error.png' width={13} height={13} />
+                        <div className="spacing-4" />
+                        <p className="h13 fc-warning">{helpMessage}</p>
+                    </div>
                 </div>
             )
         } else if (helpType === 'success') {
             return (
-                <div style={{width: '100%', display: 'flex', marginTop: '6px'}}>
-                    <img src='/img/units/input-success.png' width={13} height={13} />
-                    <div className="spacing-4" />
-                    <p className="h13 fc-positive-900">{helpMessage}</p>
+                <div>
+                    <div style={{ height: '6px'}}/>
+                    <div style={{width: '100%', display: 'flex'}}>
+                        <img src='/img/units/input-success.png' width={13} height={13} />
+                        <div className="spacing-4" />
+                        <p className="h13 fc-positive-900">{helpMessage}</p>
+                    </div>
                 </div>
             )
         } else if (helpType === 'default') {
             return (
-                <div style={{width: '100%', display: 'flex', marginTop: '6px'}}>
+                <div>
+                    <div style={{ height: '6px'}}/>
                     <p className="h13 fc-gray-500">{helpMessage}</p>
                 </div>
             )
@@ -243,20 +288,52 @@ const InputComp = (props) => {
                 {labelText}
                 <span className="h11 fc-warning">*</span>
             </label>
-            <input 
-                type={type} name={nameInput} id={id} 
-                placeholder={placeholder}
-                value={value}
-                className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
-                onChange={(e) => {
-                    // if (e.currentTarget.value.length < 3) setErrorState('error')
-                    // else {setErrorState(null)}
-                    const res = validateInput(e);
-                    setErrorState(res);
-                    updateInputList(id, 'value', e.currentTarget.value);
-                }}
-            />
-            {getHelpMessage(errorState)}
+            {
+                (id === 'signup-input-1' || id === 'signup-input-2') ?
+                <div style={{ width: '100%', height: '48px', display: 'flex', alignItems: 'center', position: 'relative'}}>
+                    <input 
+                        type={visibility ? 'text' : 'password'} name={nameInput} id={id} 
+                        placeholder={placeholder}
+                        value={value}
+                        className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
+                        onChange={(e) => {
+                            const res = validateInput(e);
+                            setErrorState(res);
+                            updateInputList(id, 'value', e.currentTarget.value);
+                        }}
+                    />
+                    <img 
+                        src={visibility ? '/img/units/visibility-visible.png' : '/img/units/visibility-not-visible.png'} 
+                        width={20} height={20} 
+                        style={{position: 'absolute', right: '16px', cursor: 'pointer'}} 
+                        onClick={() => {updateInputList(id, 'visibility', !visibility)}}
+                        alt='visibility'
+                    />
+                </div> :
+                <input 
+                    type={type} name={nameInput} id={id} 
+                    placeholder={placeholder}
+                    value={value}
+                    className={errorState === 'error' ? signupStyle.Signup__Input__error : signupStyle.Signup__Input}
+                    onChange={(e) => {
+                        const res = validateInput(e);
+                        setErrorState(res);
+                        updateInputList(id, 'value', e.currentTarget.value);
+                    }}
+                />
+            }
+            {
+                errorState === 'error' ?
+                    getHelpMessage(errorState)
+                :
+                    needGuideMsg ?
+                        <div>
+                            <div style={{ height: '6px'}}/>
+                            <p className="h13 fc-gray-500">{guideMsg}</p>
+                        </div>
+                    :
+                        null
+            }
         </div>
     )
 }
