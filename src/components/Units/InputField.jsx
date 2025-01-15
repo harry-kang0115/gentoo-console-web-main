@@ -6,6 +6,7 @@ export const InputField = (props) => {
     const {name, type, labelText, placeholderText, callbackFunc = () => {}, storeFunc = false, password = null, subText = '', subFunc = () => {}, validation = true} = props;
     const [valRes, setValRes] = useState('');
     const [inputValue, setInputValue] = useState('');
+    const [visibility, setVisibility] = useState(false);
 
     const handleInputChange = (e) => {
         const res = validateInput(name, e.currentTarget.value, password);
@@ -41,13 +42,32 @@ export const InputField = (props) => {
                 </div>
             }
             <div className="spacing-8" />
-            <input 
-                id={name} name={name} type={type} placeholder={placeholderText}
-                className={valRes || valRes === '' ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
-                onChange={(e) => handleInputChange(e)}
-                onKeyDown={(e) => {if(!validation) callbackFunc(e.key)}}
-                value={inputValue}
-            />
+            {
+                (name === 'password' || name === 'passwordConfirm') ?
+                <div style={{ width: '100%', height: '48px', display: 'flex', alignItems: 'center', position: 'relative'}}>
+                    <input 
+                        id={name} name={name} type={visibility ? 'text' : 'password'} placeholder={placeholderText}
+                        className={valRes || valRes === '' ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
+                        onChange={(e) => handleInputChange(e)}
+                        onKeyDown={(e) => {if(!validation) callbackFunc(e.key)}}
+                        value={inputValue}
+                    />
+                    <img 
+                        src={visibility ? '/img/units/visibility-visible.png' : '/img/units/visibility-not-visible.png'} 
+                        width={20} height={20} 
+                        style={{position: 'absolute', right: '16px', cursor: 'pointer'}} 
+                        onClick={() => setVisibility(!visibility)}
+                        alt='visibility'
+                    />
+                </div> :
+                <input 
+                    id={name} name={name} type={type} placeholder={placeholderText}
+                    className={valRes || valRes === '' ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
+                    onChange={(e) => handleInputChange(e)}
+                    onKeyDown={(e) => {if(!validation) callbackFunc(e.key)}}
+                    value={inputValue}
+                />
+            }
             {
                 (valRes !== '' && !valRes) &&
                 getErrorMessages(name)
