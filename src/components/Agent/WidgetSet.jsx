@@ -109,41 +109,71 @@ export const PosCustom = (props) => {
                         <div style={{width: '100%', display: 'flex'}}>
                             <label htmlFor="posx" className="h6 fc-gray-600" style={{minWidth: '26px'}}>가로</label>
                             <div className="spacing-16" />
-                            <input 
-                                type="range" 
-                                name="posx"
-                                style={{width: '100%'}} 
-                                min={0}
-                                max={1495}
-                                value={fbPos.right}
-                                onChange={(e) => {
-                                    setFbPos(res => 
-                                        ({
-                                            ...res,
-                                            right: Number(e.target.value),
-                                        }))
-                                }} 
-                                disabled={true}
-                            />
+                            <div style={{width: '100%', position: 'relative'}}>
+                                <input 
+                                    type="range" 
+                                    name="posx"
+                                    style={{width: '100%'}} 
+                                    min={0}
+                                    max={200}
+                                    step={1}
+                                    value={fbPos.right}
+                                    onChange={(e) => {
+                                        setFbPos(res => 
+                                            ({
+                                                ...res,
+                                                right: Number(e.target.value),
+                                            }))
+                                    }} 
+                                    // disabled={true}
+                                />
+                                <div style={{
+                                    width: 'fit-content', 
+                                    height: 'fit-content', 
+                                    position: 'absolute', 
+                                    top: -12, 
+                                    left: (fbPos.right/200)*170,
+                                    background: '#444',
+                                    borderRadius: '4px',
+                                    padding: '4px'
+                                }}>
+                                    <p className="h12 fc-white">{fbPos.right}</p>
+                                </div>
+                            </div>
                         </div>
                         <div className="spacing-32" />
                         <div style={{width: '100%', display: 'flex'}}>
                             <label htmlFor="posy" className="h6 fc-gray-600" style={{minWidth: '26px'}}>세로</label>
                             <div className="spacing-16" />
-                            <input 
-                                type="range" 
-                                name="posy"
-                                style={{width: '100%'}} 
-                                min={0}
-                                max={200}
-                                onChange={(e) => {
-                                    setFbPos(res => 
-                                        ({
-                                            ...res,
-                                            bottom: Number(e.target.value),
-                                        }))
-                                }} 
-                            />
+                            <div style={{width: '100%', position: 'relative'}}>
+                                <input 
+                                    type="range" 
+                                    name="posy"
+                                    style={{width: '100%'}} 
+                                    min={0}
+                                    max={200}
+                                    step={1}
+                                    onChange={(e) => {
+                                        setFbPos(res => 
+                                            ({
+                                                ...res,
+                                                bottom: Number(e.target.value),
+                                            }))
+                                    }} 
+                                />
+                                <div style={{
+                                    width: 'fit-content', 
+                                    height: 'fit-content', 
+                                    position: 'absolute', 
+                                    top: -12, 
+                                    left: (fbPos.bottom/200)*170,
+                                    background: '#444',
+                                    borderRadius: '4px',
+                                    padding: '4px'
+                                }}>
+                                    <p className="h12 fc-white">{fbPos.bottom}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -153,7 +183,7 @@ export const PosCustom = (props) => {
                 <button 
                     className={widgetStyle.WidgetSet__PreviewButton}
                     onClick={() => {
-                        window.open(`/deploy-preview?posY=${fbPos.bottom}`, '_blank');
+                        window.open(`/deploy-preview?posX=${fbPos.right}&posY=${fbPos.bottom}`, '_blank');
                     }}
                 >
                     <p className="h4 fc-prim-800">미리보기</p>
