@@ -401,7 +401,8 @@ export const ARPPUChart = (props) => {
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
-                const formattedNewVal = getFormattedNumberValue(newVal);
+                const formattedDecimalVal = Math.floor(newVal);
+                const formattedNewVal = getFormattedNumberValue(formattedDecimalVal);
                 return formattedNewVal;
             });
             setSeries([{...data[dbLineGraphSIdx].series, name: 'ARPPU'}])

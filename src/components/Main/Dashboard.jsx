@@ -18,8 +18,8 @@ const Dashboard = () => {
     //const partnerId = '6737041bcf517dbd2b8b6458'; // 더미 데이터 테스트 아이디
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
     const [endDate, setEndDate] = useState(getFormattedDate());
-    const channels = ['전체', '앱', '웹'];
-    const [selectedChannels, setSelectedChannels] = useState(channels[0]);
+    const channels = [{ title: '전체', value: 'all' }, { title: '모바일', value: 'mobile' }, { title: '웹', value: 'web' }];
+    const [selectedChannels, setSelectedChannels] = useState([channels[0]]);
     const [channelValues, setChannelValues] = useState([true, true, true]);
     const [isLoading, setIsLoading] = useState(true);
     const [dashboardData, setDashboardData] = useState();
@@ -38,11 +38,13 @@ const Dashboard = () => {
     }
 
     useEffect(() => {
-        fetchNewSettingData(startDate, endDate, selectedChannels, partnerId);
+        const channelConcat = selectedChannels.map(channel => channel.value).join(',');
+        fetchNewSettingData(startDate, endDate, channelConcat, partnerId);
     }, []);
 
     useEffect(() => {
-        fetchNewSettingData(startDate, endDate, selectedChannels, partnerId);
+        const channelConcat = selectedChannels.map(channel => channel.value).join(',');
+        fetchNewSettingData(startDate, endDate, channelConcat, partnerId);
     }, [startDate, endDate, selectedChannels]);
 
     const fetchNewSettingData = (startDate, endDate, channel, partnerId) => {
@@ -99,8 +101,8 @@ const Dashboard = () => {
                         options={channels} 
                         optionValues={channelValues} 
                         setOptionValues={setChannelValues} 
-                        visibleText={selectedChannels} 
-                        setVisibleText={setSelectedChannels} 
+                        selectedChannels={selectedChannels} 
+                        setSelectedChannels={setSelectedChannels} 
                     />
                 </div>
             </div>
