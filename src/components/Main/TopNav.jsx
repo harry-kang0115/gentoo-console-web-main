@@ -77,10 +77,10 @@ export const TopNav = (props) => {
     return (
         <Container>
             <FlexContainer $width="auto">
-                <MenuIcons $background={background} />
-                <img src={icon} width={24} height={24} />
+                {/* <MenuIcons $background={background} /> */}
+                <img src={icon} width={20} height={20} />
                 <div className='spacing-8' />
-                <p className='h4'>{page}</p>
+                <p className='h6 fc-gray-700'>{page}</p>
                 <div className='spacing-24' />
                 {getErrorMessage(location)}
                 {/* <InfoMessage /> */}
@@ -148,22 +148,24 @@ const Anchor = styled.div`
 `
 
 const Container = styled.div`
-    width: calc(100% - 240px);
-    height: 70px;
+    width: calc(100% - 230px);
+    height: 50px;
     position: relative;
     top: 0;
-    left: 240px;
+    left: 230px;
     min-height: 40px;
+    min-width: 1010px;
     background-color: ${colorSet.scnd50};
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #efefef;
+    border-bottom: 1px solid #efefef;
+    padding: 15px 32px;
 `
 
 const MenuIcons = styled.div`
-    width: 30px;
-    height: 30px;
+    width: 20px;
+    height: 20px;
     background: ${props => props.$background || "url(/img/menu/menu_overview_w300_scnd900.svg)"};
     margin-right: 8px;
 `

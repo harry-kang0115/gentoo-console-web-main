@@ -562,8 +562,9 @@
   width: 100%;
   height: fit-content;
   background: #fff;
-  border: 1px solid #e1e1e1;
+  border: 1px solid #efefef;
   border-radius: 20px;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
 }
 .Accodian__TopWrapper {
   width: 100%;

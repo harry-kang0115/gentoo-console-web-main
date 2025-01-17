@@ -108,7 +108,14 @@ const Main = () => {
                 name: '로그아웃',
                 imgSrc: '/img/main/main-logout.png',
                 accessLevel: 0,
-            }
+            },
+            {
+                id: 7,
+                path: '',
+                name: '실험실',
+                imgSrc: '/img/main/main-experiment.png',
+                accessLevel: 0,
+            },
         ]
     };
 
@@ -144,128 +151,140 @@ const Main = () => {
                     !isLogin ?
                         navigate('/login') :
                         <div className={mainStyle.Main__Wrap}>
-                            <div className={mainStyle.Main__SideBar}>
-                                <div className={mainStyle.Main__SideBar__TopMenuBox}>
-                                    <div className={mainStyle.Main__SideBar__LogoBox}>
-                                        <img src='/img/main/main-logo.png' width={145} />
-                                    </div>
-                                    <div className='spacing-16' />
-                                    <div>
-                                        {routes.top.map((route, idx) => (
-                                            // accesslevel local test
-                                            (route.accessLevel <= Number(userAccessLevel) &&
-                                                <div className={mainStyle.Main__List} key={idx}>
-                                                    <div className={unitStyle.Flex__HLeft}>
-                                                        <input
-                                                            className={mainStyle.Main__List__MenuInput}
-                                                            id={`menu${route.id + 1}`}
-                                                            type='radio'
-                                                            name='menu'
-                                                            onClick={() => {
-                                                                handleNavigate(route.path);
-                                                                if (route.child) {
-                                                                    handleToggleSubMenu(route.id)
-                                                                }
-                                                            }}
-                                                            checked={!route.child && location === route.path}
-                                                        />
-                                                        <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
-                                                            <img src={route.imgSrc} width={24} />
-                                                            <div className='spacing-16' />
-                                                            <p className='h6 fc-gray-600'>{route.name}</p>
-                                                            {
-                                                                route.child &&
-                                                                <>
-                                                                    <div className='spacing-16' />
-                                                                    <img src='/img/main/main-downarrow.png' width={24} height={24} />
-                                                                </>
-                                                            }
-                                                        </label>
-                                                    </div>
-                                                    {route.child && activeSubMenu === route.id && (
-                                                        <div className={mainStyle.Main__SubMenu}>
-                                                            {route.child.map((subRoute, subIdx) => (
-                                                                <div className={mainStyle.Main__List} key={subIdx}>
-                                                                    <input
-                                                                        className={mainStyle.Main__List__MenuInput}
-                                                                        id={`submenu${subRoute.id}`}
-                                                                        type='radio'
-                                                                        name='submenu'
-                                                                        onClick={() => handleNavigate(subRoute.path)}
-                                                                        checked={location === subRoute.path}
-                                                                    />
-                                                                    <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
+                            <div className={mainStyle.Main__SideBar__Wrap}>
+                                <div className={mainStyle.Main__SideBar}>
+                                    <div className={mainStyle.Main__SideBar__TopMenuBox}>
+                                        <div className={mainStyle.Main__SideBar__LogoBox}>
+                                            <img src='/img/main/main-logo.png' width={115} />
+                                        </div>
+                                        <div className='spacing-16' />
+                                        <div>
+                                            {routes.top.map((route, idx) => (
+                                                // accesslevel local test
+                                                (route.accessLevel <= Number(userAccessLevel) &&
+                                                    <div className={mainStyle.Main__List} key={idx}>
+                                                        <div className={unitStyle.Flex__HLeft}>
+                                                            <input
+                                                                className={mainStyle.Main__List__MenuInput}
+                                                                id={`menu${route.id + 1}`}
+                                                                type='radio'
+                                                                name='menu'
+                                                                onClick={() => {
+                                                                    handleNavigate(route.path);
+                                                                    if (route.child) {
+                                                                        handleToggleSubMenu(route.id)
+                                                                    }
+                                                                }}
+                                                                checked={!route.child && location === route.path}
+                                                            />
+                                                            <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
+                                                                <img src={route.imgSrc} width={18} />
+                                                                <div className='spacing-16' />
+                                                                <p className='h9 fc-gray-600'>{route.name}</p>
+                                                                {
+                                                                    route.child &&
+                                                                    <>
                                                                         <div className='spacing-16' />
-                                                                        <p className='h7 fc-gray-600'>{subRoute.name}</p>
-                                                                    </label>
-                                                                </div>
-                                                            ))}
+                                                                        <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                                    </>
+                                                                }
+                                                            </label>
                                                         </div>
-                                                    )}
-                                                </div>
-                                            )
-                                        ))}
+                                                        {route.child && activeSubMenu === route.id && (
+                                                            <div className={mainStyle.Main__SubMenu}>
+                                                                {route.child.map((subRoute, subIdx) => (
+                                                                    <div className={mainStyle.Main__List} key={subIdx}>
+                                                                        <input
+                                                                            className={mainStyle.Main__List__MenuInput}
+                                                                            id={`submenu${subRoute.id}`}
+                                                                            type='radio'
+                                                                            name='submenu'
+                                                                            onClick={() => handleNavigate(subRoute.path)}
+                                                                            checked={location === subRoute.path}
+                                                                        />
+                                                                        <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
+                                                                            <div className='spacing-16' />
+                                                                            <p className='h7 fc-gray-600'>{subRoute.name}</p>
+                                                                        </label>
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )
+                                            ))}
+                                        </div>
                                     </div>
-                                </div>
-                                <div>
-                                    <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)}/>
-                                    <div className='spacing-24' />
-                                    <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                                        <div className={mainStyle.Main__List}>
-                                            <div className={unitStyle.Flex__HLeft}>
-                                                <input
-                                                    className={mainStyle.Main__List__MenuInput}
-                                                    id={`menu${routes.bottom[0].id + 1}`}
-                                                    type='radio'
-                                                    name='menu'
-                                                    onClick={() => {
-                                                        handleNavigate(routes.bottom[0].path);
-                                                        if (routes.bottom[0].child) {
-                                                            handleToggleSubMenu(routes.bottom[0].id)
+                                    <div>
+                                        <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)}/>
+                                        <div className='spacing-24' />
+                                        <div className={mainStyle.Main__SideBar__BottomMenuBox}>
+                                            <div className={mainStyle.Main__List}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input
+                                                        className={mainStyle.Main__List__MenuInput}
+                                                        id={`menu${routes.bottom[0].id + 1}`}
+                                                        type='radio'
+                                                        name='menu'
+                                                        onClick={() => {
+                                                            handleNavigate(routes.bottom[0].path);
+                                                            if (routes.bottom[0].child) {
+                                                                handleToggleSubMenu(routes.bottom[0].id)
+                                                            }
+                                                        }}
+                                                        checked={!routes.bottom[0].child && location === routes.bottom[0].path}
+                                                    />
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
+                                                        <img src={routes.bottom[0].imgSrc} width={18} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
+                                                        {
+                                                            routes.bottom[0].child &&
+                                                            <>
+                                                                <div className='spacing-16' />
+                                                                <img src='/img/main/main-downarrow.png' width={24} height={24} />
+                                                            </>
                                                         }
-                                                    }}
-                                                    checked={!routes.bottom[0].child && location === routes.bottom[0].path}
-                                                />
-                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
-                                                    <img src={routes.bottom[0].imgSrc} width={24} />
-                                                    <div className='spacing-16' />
-                                                    <p className='h6 fc-gray-600'>{routes.bottom[0].name}</p>
-                                                    {
-                                                        routes.bottom[0].child &&
-                                                        <>
-                                                            <div className='spacing-16' />
-                                                            <img src='/img/main/main-downarrow.png' width={24} height={24} />
-                                                        </>
-                                                    }
-                                                </label>
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className={mainStyle.Main__List}>
-                                            <div className={unitStyle.Flex__HLeft}>
-                                                <input 
-                                                    className={mainStyle.Main__List__MenuInput} 
-                                                    id={`menu${routes.bottom[1].id + 1}`} 
-                                                    type='radio' 
-                                                    name='menu' 
-                                                    onClick={() => {
-                                                        window.open(`${routes.bottom[1].path}`, '_blank');
-                                                    }}
-                                                />
-                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
-                                                    <img src={routes.bottom[1].imgSrc} width={24} />
-                                                    <div className='spacing-16' />
-                                                    <p className='h6 fc-gray-600'>{routes.bottom[1].name}</p>
-                                                </label>
+                                            <div className={mainStyle.Main__List}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input 
+                                                        className={mainStyle.Main__List__MenuInput} 
+                                                        id={`menu${routes.bottom[1].id + 1}`} 
+                                                        type='radio' 
+                                                        name='menu' 
+                                                        onClick={() => {
+                                                            window.open(`${routes.bottom[1].path}`, '_blank');
+                                                        }}
+                                                    />
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
+                                                        <img src={routes.bottom[1].imgSrc} width={18} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[1].name}</p>
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className={mainStyle.Main__List}>
-                                            <div className={unitStyle.Flex__HLeft}>
-                                                <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
-                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[2].id + 1}`}>
-                                                    <img src={routes.bottom[2].imgSrc} width={24} />
-                                                    <div className='spacing-16' />
-                                                    <p className='h6 fc-gray-600'>{routes.bottom[2].name}</p>
-                                                </label>
+                                            <div className={mainStyle.Main__List}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => {}} disabled/>
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[3].id + 1}`}>
+                                                        <img src={routes.bottom[3].imgSrc} width={18} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[3].name}</p>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div className={mainStyle.Main__List}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[2].id + 1}`}>
+                                                        <img src={routes.bottom[2].imgSrc} width={18} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[2].name}</p>
+                                                    </label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -286,14 +305,14 @@ const Main = () => {
 
 
 const OutletWrap = styled.div`
-    width: calc(100% - 240px);
+    width: calc(100% - 230px);
     // height: calc(100vh - 60px - 16px);
     height: calc(100% - 70px);
     padding: 32px;
     overflow-y: scroll;
     position: relative;
     top: 0;
-    left: 240px;
+    left: 230px;
 `
 
 const LogoutModal = styled.div`

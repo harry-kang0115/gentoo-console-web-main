@@ -7,6 +7,7 @@ import { ProdBookmark } from './ProdBookmark';
 import { useEffect, useState } from 'react';
 import { getRecentMonday } from '../../apis/api/utils';
 import { testApi } from '../../apis/api/analytics/kpis';
+import Prep from '../Prep';
 
 
 const Analytics = () => {
@@ -52,31 +53,44 @@ const Analytics = () => {
                     <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
                 </div>
                 <div className={anlStyle.Analytics__Header__Blank} />
-                <Calendar 
-                    type="analytics"
-                    displayedDate={displayedDate}
-                    setDisplayedDate={setDisplayedDate}
-                    displayedRange={displayedRange}
-                    setDisplayedRange={setDisplayedRange}
-                    startDate={startDate}
-                    endDate={endDate}
-                    dateRange={dateRange}
-                    updateDateRange={updateDateRange}
-                />
+                {/* 공사 중 
+                <div className={anlStyle.Analytics__Header__RightSection}>
+                    <div className={anlStyle.Analytics__Download}>
+                        <div className={anlStyle.Analytics__Download__Btn}>
+                            <img src='/img/analytics/download.png' width={24} height={24}/>
+                            <div className='spacing-4'/>
+                            <p className='h6 fc-gray-600'>통계 다운로드</p>
+                        </div>
+                    </div>
+                    <div className='spacing-16'/>
+                    <Calendar 
+                        type="analytics"
+                        displayedDate={displayedDate}
+                        setDisplayedDate={setDisplayedDate}
+                        displayedRange={displayedRange}
+                        setDisplayedRange={setDisplayedRange}
+                        startDate={startDate}
+                        endDate={endDate}
+                        dateRange={dateRange}
+                        updateDateRange={updateDateRange}
+                    />
+                </div> */}
             </div>
-            <div className='spacing-32' />
-            <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            {/* 공사 중
+            <div className='spacing-32' /> */}
+            <Prep 
+                smallText={`더 나은 서비스를 위해 준비 중입니다.\n현재 준비 중인 기능은 하단의 버튼을 통해\n먼저 체험해 보실 수 있습니다.`}
+                betaBtn={true} 
+                betaBtnLink={'http://3.38.253.160:8502/'} 
+            />
+            {/* 공사 중
+                <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
                 <div className={anlStyle.Analytics__Contents} style={{maxWidth: '1280px'}}>
                     <TopCharts
                         from={from}
                         to={to}
                     />
                 </div>
-            
-            {/* <div className='spacing-32' />
-            <div className={anlStyle.Analytics__Contents}>
-                <ProdBookmark />
-            </div> */}
                 <div className='spacing-32' />
                 <div className={anlStyle.Analytics__Contents} style={{maxWidth: '1280px'}}>
                     <KeywordList 
@@ -84,7 +98,7 @@ const Analytics = () => {
                         to={to}
                     />
                 </div>
-            </div>
+            </div> */}
         </div>
     )
 }

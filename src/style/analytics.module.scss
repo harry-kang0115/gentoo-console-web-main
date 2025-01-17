@@ -3,24 +3,30 @@
 .Analytics {
     &__Container {
         width: 100%;
-        height: fit-content;
-        position: relative;      
+        //height: fit-content;
+        height: 100%;
+        min-width: 954px;
+        max-width: 1280px;
+        position: relative;  
+        margin-left: auto;
+        margin-right: auto;
     }
 
     &__Header {
         width: 100%;
         display: flex;
+        align-items: center;
 
         &__Tab {
             width: fit-content;
             min-height: 70px;
             border-bottom: 1px solid $color-gray-300;
             padding: $spacing24;
-            // cursor: pointer;
+            cursor: default;
             
             &__selected {
                 @extend .Analytics__Header__Tab;
-                border-bottom: 2px solid $color-prim-800;
+                border-bottom: 4px solid $color-prim-800;
             }
         }
 
@@ -28,6 +34,43 @@
             flex: 1;
             min-height: 70px;
             border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__RightSection {
+            display: flex;
+            position: relative;
+            width: fit-content;
+            min-width: 443px;
+            height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+        }
+    }
+
+    &__Download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: fit-content;
+        height: 100%;
+        
+        &__Btn {
+            display: flex;
+            width: fit-content;
+            height: fit-content;
+            align-items: center;
+            padding: 11px 10px;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
+            cursor: default;
+
+            &:hover {
+                background: $color-gray-100;
+            }
         }
     }
 
@@ -37,7 +80,8 @@
         flex-direction: column;
         justify-content: flex-start;
         background: $color-white;
-        border: 1px solid $color-gray-300;
+        border: 1px solid $color-gray-200;
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
         border-radius: 10px;
         padding: $spacing32;
     }
@@ -205,35 +249,35 @@
 
 .Calendar {
     &__Wrap {
-        width: 345px;
-        min-height: 70px;
+        width: fit-content;
+        //min-height: 70px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         background: $color-white;
-        border: 1px solid $color-gray-300;
+        //border: 1px solid $color-gray-300;
         border-radius: 10px;
-        padding: $spacing16;
+        padding: 21px $spacing16 21px $spacing24;
     }
 
     &__WrapAbs {
         @extend .Calendar__Wrap;
         border: none;
-        border-bottom: 1px solid $color-gray-300;
+        //border-bottom: 1px solid $color-gray-300;
         background: none;
-
         position: absolute;
         top: 0;
         right: 0;
     }
 
     &__Selection {
-        width: fit-content;
-        min-width: 345px;
+        //width: 297px;
+        min-width: 297px;
         height: fit-content;
         background: $color-white;
         border-radius: 10px;
-        box-shadow: 0 4px 20px 0 rgba($color: $color-gray-900, $alpha: 0.05);
+        border: 1px solid $color-gray-300;
+        box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
         z-index: 3;
         
         display: flex;
@@ -249,7 +293,11 @@
             &:hover {
                 background: $color-prim-200;
                 p {
-                    color: $color-prim-800;
+                    font-size: 15px;
+                    font-weight: 700;
+                    line-height: 19px;
+                    font-style: normal;
+                    color: $color-prim-900;
                 }
             }
         }
@@ -258,7 +306,7 @@
     &__SelectionAbs {
         @extend .Calendar__Selection;
         position: absolute;
-        top: 70px;
+        top: 74px;
         right: 0;
         
     }
