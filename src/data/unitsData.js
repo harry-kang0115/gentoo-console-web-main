@@ -79,3 +79,10 @@ export const chatBotInitSettings = {
         right: 0,
     },
 };
+
+export const experimentInitSettings = {
+    detailedResponse: {
+        value: null,
+        activated: false,
+    },
+}

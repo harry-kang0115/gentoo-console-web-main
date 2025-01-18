@@ -25,6 +25,7 @@ import Transaction from './pages/Transaction.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
+import Experiment from './components/Experiment/Experiment.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -78,6 +79,10 @@ const routes = [
           smallText={`보다 나은 서비스를 제공하기 위하여\n페이지 준비중에 있습니다.\n빠른 시일 내에 준비하여 찾아뵙겠습니다.`}
           betaBtn={false} 
           betaBtnLink={''} />,
+      },
+      {
+        path: 'experiment',
+        element: <Experiment />,
       },
     ]
   },

@@ -101,3 +101,41 @@ export const generateStartExample = async (partnerId, count = '3') => {
         console.error(`Error while calling start-example api: ${error}`);
     }
 }
+
+export const fetchExperimentInfo = async (partnerId, chatbotId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_EXPERIMENT_URL + `/${partnerId}/${chatbotId}`,
+            {
+                params: {
+                    partnerId: partnerId,
+                    chatbotId: chatbotId,
+                },
+                headers: {}
+            }
+        )
+        return response.data.dataList || false;
+    } catch (error) {
+        console.error(`Error while calling fetchExperimentInfo api: ${error}`);
+    }
+}
+
+export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
+    try {
+        const response = await axios.put(
+            process.env.REACT_APP_EXPERIMENT_URL + `/${partnerId}/${chatbotId}`,
+            {
+                detailedResponse: settings.detailedResponse,
+            },
+            {
+                params: {
+                    partnerId: partnerId,
+                    chatbotId: chatbotId,
+                },
+                headers: {}
+            }
+        )
+    } catch (error) {
+        console.error(`Error while calling updateExperimentInfo api: ${error}`);
+    }
+}

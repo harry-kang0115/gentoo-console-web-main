@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
 import { AgentCustom } from '../Agent/AgentCreate';
+import { WidgetSet } from '../Agent/WidgetSet';
 
 export const TopAccodian = (props) => {
     const {title, badgeText, ContentComp, subText, compProps} = props;
@@ -13,8 +14,10 @@ export const TopAccodian = (props) => {
         setIsContentOpen(res => {
             if (ContentComp === AgentCustom) {
                 return [!res[0], res[1]];
-            } else {
+            } else if (ContentComp === WidgetSet) {
                 return [res[0], !res[1]];
+            } else {
+                return !res;
             }
         })
     }

@@ -111,7 +111,7 @@ const Main = () => {
             },
             {
                 id: 7,
-                path: '',
+                path: '/home/experiment',
                 name: '실험실',
                 imgSrc: '/img/main/main-experiment.png',
                 accessLevel: 0,
@@ -268,7 +268,7 @@ const Main = () => {
                                             </div>
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
-                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => {}} disabled/>
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => {handleNavigate(routes.bottom[3].path);}}/>
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[3].id + 1}`}>
                                                         <img src={routes.bottom[3].imgSrc} width={18} />
                                                         <div className='spacing-16' />
