@@ -83,15 +83,6 @@ const Signup = () => {
             needGuideMsg: true,
             guideMsg: '안내를 위해 담당자 번호를 정확히 입력해 주세요',
         },
-        'signup-input-6': {
-            id: 'signup-input-6',
-            nameInput: 'phoneNumber',
-            type: 'text',
-            labelText: '연락처(-제외)',
-            placeholder: '01012341234',
-            isValid: (accountObj?.phone && true) || false,
-            value: (accountObj?.phone.split("-").join("") || ''),
-        },
     });
 
     const updateInputList = (id, key, val) => {

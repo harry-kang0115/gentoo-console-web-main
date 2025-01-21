@@ -533,7 +533,7 @@ export const FunnelChart = (props) => {
             custom: function({series, seriesIndex, dataPointIndex, w}) {
                 const rawValue = w.config.series[seriesIndex].data[dataPointIndex].y; 
                 const formattedValue = getFormattedNumberWithSuffix(rawValue)
-
+                
                 return DBBarGraphL_CustomTooltip(w, seriesIndex, dataPointIndex, formattedValue, '#154CCA');
               },
         },
