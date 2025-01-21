@@ -287,16 +287,6 @@ const Main = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className={mainStyle.Main__List}>
-                                            <div className={unitStyle.Flex__HLeft}>
-                                                <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
-                                                <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[2].id + 1}`}>
-                                                    <img src={routes.bottom[2].imgSrc} width={24} />
-                                                    <div className='spacing-16' />
-                                                    <p className='h6 fc-gray-600'>{routes.bottom[2].name}</p>
-                                                </label>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
