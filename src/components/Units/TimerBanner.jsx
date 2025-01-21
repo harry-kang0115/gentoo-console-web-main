@@ -7,15 +7,15 @@ export const TimerBanner = (props) => {
         return;
     } else if (initializeState < 2) {
         return (
-            <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
-                <div style={{width: '208px', height: '147px', background: '#f6f6f6', borderRadius: '10px', padding: '16px'}}>
-                    <div style={{display: 'flex', alignItems: 'center'}}>
+            <div style={{width: '198px', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
+                <div style={{width: '198px', height: '147px', background: '#fff', borderRadius: '10px', padding: '16px 0px'}}>
+                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                         <img src='/img/units/onboard-modeling-badge.png' width={78} height={21} />
                         <div className='spacing-8' />
-                        <p className='h8 fc-gray-700'>데이터 학습중</p>
+                        <p className='h8 fc-gray-700' style={{textAlign: 'center'}}>데이터 학습중</p>
                     </div>
                     <div className='spacing-8' />
-                    <p className='h12 fc-gray-600'>학습에는 1~2영업일이 소요됩니다</p>
+                    <p className='h12 fc-gray-600' style={{textAlign: 'center'}}>학습에는 1~2영업일이 소요됩니다</p>
                     <div className='spacing-12' />
                     <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
                         <img src='/img/units/gentoo-preparing.gif' width={112} height={60} />
@@ -25,8 +25,8 @@ export const TimerBanner = (props) => {
         )
     } else if (userAccessLevel === 0 && initializeState > 1) {
         return (
-            <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
-                <div style={{width: '208px', height: '140px', background: '#f2f4fa', borderRadius: '10px', padding: '12px 16px'}}>
+            <div style={{width: '198px', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
+                <div style={{width: '198px', height: '140px', background: '#E0E6F3', borderRadius: '10px', padding: '12px 16px'}}>
                     <div style={{display: 'flex', alignItems: 'center'}}>
                         <img src='/img/units/onboard-trial-badge.png' width={50} height={21} />
                         <div className='spacing-8' />

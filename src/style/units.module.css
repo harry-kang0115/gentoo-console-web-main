@@ -32,7 +32,6 @@
   justify-content: center;
 }
 .CustomTooltip__TipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -46,7 +45,6 @@
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
 }
 .CustomTooltip__RefreshTipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -547,7 +545,6 @@
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -575,8 +572,9 @@
   height: -moz-fit-content;
   height: fit-content;
   background: #fff;
-  border: 1px solid #e1e1e1;
+  border: 1px solid #efefef;
   border-radius: 20px;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
 }
 .Accodian__TopWrapper {
   width: 100%;
@@ -639,9 +637,7 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -655,7 +651,6 @@
 .Dropdown__Container {
   position: relative;
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .Dropdown__Input {
@@ -698,4 +693,6 @@
 }
 .Dropdown__Item__selected {
   background: #999999;
-}/*# sourceMappingURL=units.module.css.map */
+}
+
+/*# sourceMappingURL=units.module.css.map */

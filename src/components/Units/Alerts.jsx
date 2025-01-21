@@ -13,11 +13,11 @@ export const InfoMessage = (props) => {
 
 export const ErrorMessage = (props) => {
     return (
-        <div style={{width: 'fit-content', height: 'fit-content', padding: '10px 16px', background: '#FDF1E7', borderRadius: '8px' }}>
-            <div style={{display: 'flex'}}>
+        <div style={{width: 'fit-content', height: 'fit-content', padding: '8px 16px', background: '#FDF1E7', borderRadius: '8px' }}>
+            <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
                 <img src="/img/units/error.png" width={16} height={16} />
                 <div className="spacing-4" />
-                <p className="h10" style={{color: '#C85824', whiteSpace: 'pre-wrap'}}>{props.text}</p>
+                <p className="h12" style={{color: '#C85824', whiteSpace: 'pre-wrap'}}>{props.text}</p>
             </div>
         </div>
     )

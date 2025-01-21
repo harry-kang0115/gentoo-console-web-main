@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState, useRef } from 'react';
 import anlStyle from '../../style/analytics.module.css';
 import unitStyle from '../../style/units.module.css';
 import DatePicker, { registerLocale } from "react-datepicker";
@@ -14,7 +14,7 @@ export const Calendar = (props) => {
 
     const [openCalendar, setOpenCalendar] = useState(false);
     const [isSelectionOpen, setIsSelectionOpen] = useState(false);
-
+    const calendarRef = useRef(null);
     const wrapStyle = (type === 'segment') ? anlStyle.Calendar__Wrap : anlStyle.Calendar__WrapAbs;
     const selectionStyle = (type === 'segment') ? anlStyle.Calendar__Selection : anlStyle.Calendar__SelectionAbs;
 
@@ -31,13 +31,27 @@ export const Calendar = (props) => {
         setOpenCalendar(true);
     }
 
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (calendarRef.current && !calendarRef.current.contains(event.target)) {
+                setIsSelectionOpen(false);
+            }
+        };
+        
+        document.addEventListener('mousedown', handleOutsideClick);
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+        }
+    }, []);
+
     return (
         <>
-            <div className={`${wrapStyle} pointer`} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
-                <img src='/img/analytics/analytics-calendar.png' width={24} height={24} />
+            <div ref={calendarRef} className={`${wrapStyle} pointer`} onClick={() => setIsSelectionOpen(!isSelectionOpen)}>
+                {/* <img src='/img/analytics/analytics-calendar.png' width={24} height={24} /> */}
                 <span className='h6 fc-gray-600'>{displayedDate}</span>
+                <div className='spacing-20'/>
                 <label htmlFor='datepicker' >
-                    <img src='/img/analytics/analytics-expand.png' width={24} height={24} className='pointer' />
+                    <img src={isSelectionOpen ? '/img/units/custom-expanded.png' : '/img/units/custom-expand.png'} width={24} height={24} className='pointer' />
                 </label>
             </div>
             {
@@ -136,7 +150,7 @@ const Selection = (props) => {
 
     if (type === 'analytics') {
         return (
-            <div style={{width: '345px', borderRight: '1px solid #eee'}}>
+            <div style={{width: '297px', padding: '4px', gap: '4px'}}>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
                     data-value={`${formattedPast7}~${formattedRecentMonday}`} 
@@ -144,7 +158,7 @@ const Selection = (props) => {
                     data-end={recentMonday}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h10'>{formattedPast7} - {formattedRecentMonday}</p>
+                    <p className='h7 fc-gray-800'>{formattedPast7} - {formattedRecentMonday}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
@@ -153,7 +167,7 @@ const Selection = (props) => {
                     data-end={past7}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h10'>{formattedPast14} - {formattedPast7}</p>
+                    <p className='h7 fc-gray-800'>{formattedPast14} - {formattedPast7}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
@@ -162,7 +176,7 @@ const Selection = (props) => {
                     data-end={past14}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h10'>{formattedPast21} - {formattedPast14}</p>
+                    <p className='h7 fc-gray-800'>{formattedPast21} - {formattedPast14}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
@@ -171,7 +185,7 @@ const Selection = (props) => {
                     data-end={past21}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h10'>{formattedPast28} - {formattedPast21}</p>
+                    <p className='h7 fc-gray-800'>{formattedPast28} - {formattedPast21}</p>
                 </div>
                 <div 
                     className={anlStyle.Calendar__Selection__List} 
@@ -180,7 +194,7 @@ const Selection = (props) => {
                     data-end={past28}
                     onClick={(e) => handleClickDate(e)}
                 >
-                    <p className='h10'>{formattedPast35} - {formattedPast28}</p>
+                    <p className='h7 fc-gray-800'>{formattedPast35} - {formattedPast28}</p>
                 </div>
                 {/* <div 
                     className={anlStyle.Calendar__Selection__List} 

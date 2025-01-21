@@ -15,7 +15,6 @@ import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } f
 
 const Dashboard = () => {
     const partnerId = sessionStorage.getItem('ptid');
-    //const partnerId = '6737041bcf517dbd2b8b6458'; // 더미 데이터 테스트 아이디
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
     const [endDate, setEndDate] = useState(getFormattedDate());
     const channels = [{ title: '전체', value: 'all' }, { title: '모바일', value: 'mobile' }, { title: '웹', value: 'web' }];
@@ -72,7 +71,13 @@ const Dashboard = () => {
                     const filledLineL = [{ ...res[1][0], multiSeries: filledMultiseries}]
                     updateDashboardData('lineL', filledLineL);
                 }
-                if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) newNoData[2] = true;
+                if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) {
+                    newNoData[2] = true;
+                }
+                const tooSmallValues = res[2][0].series.data.filter(data => data.y < 6);
+                if (tooSmallValues.length === 5) {
+                    newNoData[2] = true;
+                }
                 updateDashboardData('barL', res[2]);
                 setNoData(newNoData);
                 setIsLoading(false);
