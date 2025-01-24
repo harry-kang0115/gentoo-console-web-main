@@ -116,7 +116,7 @@ export const Preview = (props) => {
                         <img src='/img/units/preview-reset.png' width={36} height={36} />
                         <div className='spacing-8' />
                         <div className={previewStyle.Preview__Input}>
-                            <p className='h7 fc-gray-500'>{initSettings?.name}에게 무엇이든 물어보세요</p>
+                            <p className='h7 fc-gray-500'>무엇이든 물어보세요</p>
                             <img src='/img/units/preview-send.png' width={24} height={24}/>
                         </div>
                     </div>
