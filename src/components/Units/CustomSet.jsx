@@ -405,20 +405,20 @@ export const CarouselTypeInput = (props) => {
                     </div>
                 </div>
                 <div style={{textAlign: 'center'}}>
-                    <label htmlFor='horizontal'>
-                    <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'horizontal' && customStyle.CustomSet__CrsType__activate}`}>
+                    <label htmlFor='carousel-horizontal'>
+                        <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'carousel-horizontal' && customStyle.CustomSet__CrsType__activate}`}>
                             <img src='/img/units/custom-carousel-horizontal.png' width={117} />
                         </div>
                     </label>
                     <input 
-                        type='radio' id='horizontal' name='carousel-type' value='horizontal'
+                        type='radio' id='carousel-horizontal' name='carousel-type' value='carousel-horizontal'
                         className='visually-hidden'
                         //disabled={true}
                         onClick={(e) => {handleClickInput(e)}}
                     />
                     <div className='spacing-8' />
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
-                        <p className={`h7 ${selected === 'horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
+                        <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
                         <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 다양한 상품을 한눈에 볼 수 있습니다"} />
                     </div>
                 </div>
