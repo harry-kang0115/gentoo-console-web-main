@@ -20,6 +20,7 @@ const DesignMode = () => {
     const [clickedButton, setClickedButton] = useState([false, false]);
 
     const updateSetting = (key, newValue) => {
+        console.log(key, newValue);
         setInitSettings((prev) => ({
             ...prev,
             [key]: newValue,
@@ -28,6 +29,7 @@ const DesignMode = () => {
 
     const sendQuery = () => {
         postScript(partnerId, chatbotId);
+        console.log(initSettings);
         updateChatbotInfo(partnerId, chatbotId, initSettings)
             .then(() => {
                 setIsModalVisible(false);
