@@ -37,6 +37,7 @@ export const AgentCustom = (props) => {
     const updateSetting = compProps.updateSetting;
     const setIsContentOpen = compProps.setIsContentOpen;
     const setClickedButton = compProps.setClickedButton;
+    const setUnsavedChanges = compProps.setUnsavedChanges;
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
     const partnerId = sessionStorage.getItem('ptid');
@@ -73,7 +74,7 @@ export const AgentCustom = (props) => {
                                 setClickedButton([true, false]);
                             }}
                         >
-                            <p className='h4 fc-white'>저장</p>
+                            <p className='h4 fc-white'>다음</p>
                         </button>
                     </div>
                 </div>

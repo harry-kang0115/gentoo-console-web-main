@@ -84,5 +84,7 @@ export const experimentInitSettings = {
     detailedResponse: {
         value: null,
         activated: false,
+        title: '더 자세히 답변하기',
+        description: '젠투의 기본 답변 길이를 3문장에서 최대 5문장으로 늘려, 더 풍부하고 자세한 답변을 제공하도록 하는 기능입니다',
     },
 }

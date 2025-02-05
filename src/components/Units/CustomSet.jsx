@@ -81,7 +81,7 @@ export const ColorInput = (props) => {
             blue: e.rgb.b,
             alpha: e.rgb.a,
         }
-        let newColorInput = initColor;
+        let newColorInput = [...initColor];
         newColorInput[idx] = newColor;
 
         updateSetting('colorCode', newColorInput);

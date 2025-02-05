@@ -8,7 +8,8 @@ import { chatBotInitSettings } from "../../data/unitsData";
 import Toast from "../Units/Toast";
 import { ConfirmModal } from "../Units/Modal";
 import { postScript } from "../../apis/api/auth/api";
-import { useFetcher } from 'react-router-dom';
+import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { usePreventClose } from '../../hooks/usePreventClose.js';
 
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
@@ -18,13 +19,45 @@ const DesignMode = () => {
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
+    const [unsavedChanges, setUnsavedChanges] = useState(false);
+
+    // 창 닫기 (document navigation) 감지 blocker
+    usePreventClose({ unsavedChanges });
+
+    // 라우팅 네비게이션 blocker
+    const blocker = useBlocker(
+        ({ currentLocation, nextLocation }) => 
+            unsavedChanges &&
+            currentLocation.pathname !== nextLocation.pathname
+    )
+
+    const handleConfirm = () => {
+        blocker.proceed();
+        setUnsavedChanges(false);
+    }
 
     const updateSetting = (key, newValue) => {
-        console.log(key, newValue);
-        setInitSettings((prev) => ({
-            ...prev,
-            [key]: newValue,
-        }));
+        //console.log(key, newValue);
+        setInitSettings((prev) => {
+            if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
+
+            let isChanged;
+            if (Array.isArray(prev[key]) && Array.isArray(newValue)) {
+                isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
+            } else if (typeof prev[key] === 'object' && prev[key] !== null) {
+                isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
+            } else {
+                isChanged = prev[key] !== newValue;
+            }
+
+            if (isChanged) {
+                setUnsavedChanges(true);
+            }
+            return {
+                ...prev,
+                [key]: newValue,
+            };
+        });
     }
 
     const sendQuery = () => {
@@ -34,6 +67,7 @@ const DesignMode = () => {
             .then(() => {
                 setIsModalVisible(false);
                 setIsToastVisible(true);
+                setUnsavedChanges(false);
             })
         sessionStorage.setItem('set', initSettings);
     }
@@ -70,6 +104,7 @@ const DesignMode = () => {
         isContentOpen: isContentOpen[0],
         setIsContentOpen: setIsContentOpen,
         setClickedButton: setClickedButton,
+        setUnsavedChanges: setUnsavedChanges,
     }
 
     const widgetProps = {
@@ -81,10 +116,27 @@ const DesignMode = () => {
         setIsModalVisible: setIsModalVisible,
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
+        setUnsavedChanges: setUnsavedChanges,
     }
 
     return (
         <>
+            {
+                blocker.state === "blocked" &&
+                <div className={designModeStyle.Modal__Background}>
+                    <div className={designModeStyle.Modal__Wrap}>
+                        <ConfirmModal 
+                            title={'페이지를 나가시겠습니까?'} 
+                            subText={'변경사항이 저장되지 않을 수 있습니다'} 
+                            submitFunc={handleConfirm} 
+                            cancelFunc={() => blocker.reset()}
+                            setIsModalVisible={() => {}}
+                            confirmText={'나가기'}
+                            cancelText={'취소'}
+                        />
+                    </div>
+                </div>
+            }
             {
                 isModalVisible &&
                 <div className={designModeStyle.Modal__Background}>
