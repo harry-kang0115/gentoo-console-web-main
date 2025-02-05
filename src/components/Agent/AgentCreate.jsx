@@ -53,6 +53,7 @@ export const AgentCustom = (props) => {
                 <div className={agentStyle.AgentCustom__Left}>
                     <Preview initSettings={initSettings} carouselVisible={carouselVisible} />
                 </div>
+                <div className='spacing-48' />
                 <div className={agentStyle.AgentCustom__Right}>
                     <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} />
                     <div className='spacing-24' />
