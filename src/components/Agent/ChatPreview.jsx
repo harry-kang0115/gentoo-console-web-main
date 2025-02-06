@@ -14,6 +14,8 @@ export const ChatPreview = () => {
     const partnerType = sessionStorage.getItem('ptt');
     const initializeState = sessionStorage.getItem('initializeState');
     const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
+    const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
+    
     // params for chatUrl build-up
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
@@ -75,7 +77,7 @@ export const ChatPreview = () => {
     return (
         <>
             {
-                isOnboardingEnable &&
+                isOnboardingEnable && !isDeployed &&
                 <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
             }
             <div className={chatPreviewStyle.AgentToggle__Container}>
