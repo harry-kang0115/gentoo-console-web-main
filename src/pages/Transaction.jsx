@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { getAccountInfo } from "../apis/api/auth/api";
+import { getAccountInfo, postAdminRedirect } from "../apis/api/auth/api";
 import { storeInitData } from "../apis/services/init";
 
 const Transaction = () => {
