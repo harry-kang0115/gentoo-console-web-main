@@ -55,7 +55,7 @@ export const ChatPreview = () => {
                     <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
                         <iframe 
                             className={chatPreviewStyle.ChatPreview__Block__iframe}
-                            src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} 
+                            src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}&isConsole=true` : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`} 
                             // src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} 
                         />
                     </div>
@@ -67,7 +67,7 @@ export const ChatPreview = () => {
                     <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap}>
                         <iframe 
                             className={chatPreviewStyle.ChatPreview__Block__iframe}
-                            src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${false}` : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} />
+                            src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${false}&isConsole=true` : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`} />
                     </div>
                 </div>
             )
