@@ -37,6 +37,7 @@ export const AgentCustom = (props) => {
     const updateSetting = compProps.updateSetting;
     const setIsContentOpen = compProps.setIsContentOpen;
     const setClickedButton = compProps.setClickedButton;
+    const setUnsavedChanges = compProps.setUnsavedChanges;
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
     const partnerId = sessionStorage.getItem('ptid');
@@ -52,6 +53,7 @@ export const AgentCustom = (props) => {
                 <div className={agentStyle.AgentCustom__Left}>
                     <Preview initSettings={initSettings} carouselVisible={carouselVisible} />
                 </div>
+                <div className='spacing-48' />
                 <div className={agentStyle.AgentCustom__Right}>
                     <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} />
                     <div className='spacing-24' />

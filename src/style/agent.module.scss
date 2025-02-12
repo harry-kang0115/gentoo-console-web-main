@@ -47,7 +47,7 @@
     &__Wrap {
         width: 100%;
         display: flex;
-        gap: $spacing32;
+        //gap: $spacing32;
         justify-content: center;
     }
 
@@ -62,6 +62,7 @@
     &__Right {
         width: 100%;
         max-width: 529px;
+        min-width: 0;
         height: fit-content;
         border-radius: 10px;
         overflow: visible;

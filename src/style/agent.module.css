@@ -37,7 +37,6 @@
 .AgentCustom__Wrap {
   width: 100%;
   display: flex;
-  gap: 32px;
   justify-content: center;
 }
 .AgentCustom__Left {
@@ -50,6 +49,7 @@
 .AgentCustom__Right {
   width: 100%;
   max-width: 529px;
+  min-width: 0;
   height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;

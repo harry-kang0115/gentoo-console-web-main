@@ -51,6 +51,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
+input::-moz-placeholder {
+  margin: 0;
+  font-family: "pretendard", sans-serif;
+}
+
 h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
@@ -60,6 +65,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 40px;
   line-height: 48px;
+  letter-spacing: -1px;
   font-weight: 700;
 }
 
@@ -67,6 +73,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 30px;
   line-height: 36px;
+  letter-spacing: -0.75px;
   font-weight: 700;
 }
 
@@ -74,6 +81,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 25px;
   line-height: 30px;
+  letter-spacing: -0.625px;
   font-weight: 700;
 }
 
@@ -81,6 +89,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 20px;
   line-height: 26px;
+  letter-spacing: -0.5px;
   font-weight: 700;
 }
 
@@ -88,6 +97,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 20px;
   line-height: 26px;
+  letter-spacing: -0.5px;
   font-weight: 400;
 }
 
@@ -95,6 +105,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 15px;
   line-height: 19px;
+  letter-spacing: -0.375px;
   font-weight: 700;
 }
 
@@ -102,6 +113,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 15px;
   line-height: 19px;
+  letter-spacing: -0.375px;
   font-weight: 400;
 }
 
@@ -109,6 +121,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 14px;
   line-height: 17px;
+  letter-spacing: -0.35px;
   font-weight: 700;
 }
 
@@ -116,6 +129,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 14px;
   line-height: 17px;
+  letter-spacing: -0.35px;
   font-weight: 600;
 }
 
@@ -123,6 +137,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 14px;
   line-height: 17px;
+  letter-spacing: -0.35px;
   font-weight: 400;
 }
 
@@ -130,6 +145,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 13px;
   line-height: 16px;
+  letter-spacing: -0.325px;
   font-weight: 700;
 }
 
@@ -137,6 +153,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 12px;
   line-height: 14px;
+  letter-spacing: -0.3px;
   font-weight: 600;
 }
 
@@ -144,6 +161,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 12px;
   line-height: 14px;
+  letter-spacing: -0.3px;
   font-weight: 400;
 }
 
@@ -151,6 +169,7 @@ h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   font-family: "pretendard", sans-serif;
   font-size: 11px;
   line-height: 13px;
+  letter-spacing: -0.275px;
   font-weight: 600;
 }
 
@@ -437,6 +456,4 @@ ul, ol {
 g:focus,
 path:focus {
   outline: none !important;
-}
-
-/*# sourceMappingURL=global.css.map */
+}/*# sourceMappingURL=global.css.map */

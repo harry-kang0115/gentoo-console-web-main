@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import unitsStyle from '../../style/units.module.css';
+import ReactDOM from 'react-dom';
 
 export const CustomTooltip = (props) => {
     const { tipText } = props;
     const [tipVisible, setTipVisible] = useState(false);
+    const iconRef = useRef(null);
 
     const handleMouseEnter = () => {
         setTipVisible(true);
@@ -13,20 +15,51 @@ export const CustomTooltip = (props) => {
         setTipVisible(false);
     }
 
+    useEffect(() => {
+        const handleScroll = () => {
+            setTipVisible(false);
+        };
+
+        window.addEventListener('scroll', handleScroll, true);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll, true);
+        };
+    }, []);
+
+    const TipBox = () => {
+        if (!iconRef.current) return null;
+        
+        const rect = iconRef.current.getBoundingClientRect();
+        return ReactDOM.createPortal(
+            <div 
+                className={unitsStyle.CustomTooltip__TipBox}
+                style={{
+                    position: 'fixed',
+                    top: `${rect.bottom}px`,
+                    left: `${rect.left + rect.width/2}px`,
+                    transform: 'translateX(calc(-50% + 12px))'
+                }}
+            >
+                <p className='h10 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
+                    {tipText}
+                </p>
+            </div>,
+            document.body
+        );
+    };
+
     return (
         <div className={unitsStyle.CustomTooltip__Wrap}>
-            <div className={unitsStyle.CustomTooltip__Icon} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+            <div 
+                ref={iconRef}
+                className={unitsStyle.CustomTooltip__Icon} 
+                onMouseEnter={handleMouseEnter} 
+                onMouseLeave={handleMouseLeave}
+            >
                 <img src="/img/units/tooltip-question-mark.png" width={20} height={20} padding={4} />
             </div>
-            {
-                tipVisible ?
-                <div className={unitsStyle.CustomTooltip__TipBox}>
-                    <p className='h10 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
-                        {tipText}
-                    </p>
-                </div> :
-                null
-            }
+            {tipVisible && <TipBox />}
         </div>
     )
 }

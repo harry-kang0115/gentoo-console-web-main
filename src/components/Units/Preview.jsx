@@ -36,9 +36,9 @@ export const Preview = (props) => {
                         {
                             carouselVisible &&
                             <img 
-                                src='/img/units/carousel-indicator.png' 
-                                width={66} 
-                                height={6} 
+                                src='/img/units/carousel-indicator-line.png' 
+                                width={115} 
+                                height={4} 
                                 className={previewStyle.Preview__Display__Indicator}
                             />
                         }

@@ -68,6 +68,8 @@ export const PosCustom = (props) => {
     const partnerType = sessionStorage.getItem('ptt');
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
+    const setUnsavedChanges = compProps.setUnsavedChanges;
+    //const userAccessLevel = 1;   // debug
 
     const [fbPos, setFbPos] = useState({
         top: null,

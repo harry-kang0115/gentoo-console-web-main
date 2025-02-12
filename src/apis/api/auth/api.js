@@ -181,3 +181,19 @@ export const postNewPassword = async (email, accessCode, password) => {
         throw error.response.data.message;
     }
 }
+
+export const postAdminRedirect = async (token) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_ADMIN_REDIRECT_URL,
+            {
+                adminRedirectKey: token,
+            }, {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling postAdminRedirect API: ${error}`);
+    }
+}

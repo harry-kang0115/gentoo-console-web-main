@@ -121,11 +121,12 @@ export const fetchExperimentInfo = async (partnerId, chatbotId) => {
 }
 
 export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
+    const detailedResponse = { value: settings.detailedResponse.value, activated: settings.detailedResponse.activated };
     try {
         const response = await axios.put(
             process.env.REACT_APP_EXPERIMENT_URL + `/${partnerId}/${chatbotId}`,
             {
-                detailedResponse: settings.detailedResponse,
+                detailedResponse,
             },
             {
                 params: {

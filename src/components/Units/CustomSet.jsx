@@ -81,7 +81,7 @@ export const ColorInput = (props) => {
             blue: e.rgb.b,
             alpha: e.rgb.a,
         }
-        let newColorInput = initColor;
+        let newColorInput = [...initColor];
         newColorInput[idx] = newColor;
 
         updateSetting('colorCode', newColorInput);
@@ -382,45 +382,70 @@ export const CarouselTypeInput = (props) => {
                 <CustomTooltip tipText={"고객이 상품 추천을 요청했을 때 사용되는 답변 형태입니다"} />
             </div>
             <div className='spacing-8' />
-            <div className={customStyle.CustomSet__CrsTypeWrap}>
-                <div style={{textAlign: 'center'}}>
-                    <label htmlFor='single'>
-                        <div 
-                            className={`${customStyle.CustomSet__CrsType__single} ${selected === 'single' && customStyle.CustomSet__CrsType__activate}`}
-                            // style={{border: '2px solid #bbb'}}
-                        >
-                            <img src='/img/units/custom-carousel-single.png' width={114} />
+            <div className={customStyle.CustomSet__CrsTypeScrollWrap}>
+                <div className={customStyle.CustomSet__CrsTypeScroll}>
+                    <div className={customStyle.CustomSet__CrsTypeItems}>
+                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                            <label htmlFor='single'>
+                                <div 
+                                    className={`${customStyle.CustomSet__CrsType__single} ${selected === 'single' && customStyle.CustomSet__CrsType__activate}`}
+                                    // style={{border: '2px solid #bbb'}}
+                                >
+                                    <img src='/img/units/custom-carousel-single.png' width={114} />
+                                </div>
+                            </label>
+                            <input 
+                                type='radio' id='single' name='carousel-type' value='single'
+                                className='visually-hidden'
+                                // disabled={true}
+                                onClick={(e) => {handleClickInput(e)}}
+                            />
+                            <div className='spacing-8' />
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                                <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>단독형</p>
+                                <CustomTooltip tipText={"상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다."} />
+                            </div>
                         </div>
-                    </label>
-                    <input 
-                        type='radio' id='single' name='carousel-type' value='single'
-                        className='visually-hidden'
-                        // disabled={true}
-                        onClick={(e) => {handleClickInput(e)}}
-                    />
-                    <div className='spacing-8' />
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
-                        <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>단독형</p>
-                        <CustomTooltip tipText={"상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다."} />
-                    </div>
-                </div>
-                <div style={{textAlign: 'center'}}>
-                    <label htmlFor='carousel-horizontal'>
-                        <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'carousel-horizontal' && customStyle.CustomSet__CrsType__activate}`}>
-                            <img src='/img/units/custom-carousel-horizontal.png' width={117} />
+                        <div className='spacing-8'/>
+                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                            <label htmlFor='carousel-horizontal'>
+                                <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'carousel-horizontal' && customStyle.CustomSet__CrsType__activate}`}>
+                                    <img src='/img/units/custom-carousel-horizontal.png' width={114} />
+                                </div>
+                            </label>
+                            <input 
+                                type='radio' id='carousel-horizontal' name='carousel-type' value='carousel-horizontal'
+                                className='visually-hidden'
+                                //disabled={true}
+                                onClick={(e) => {handleClickInput(e)}}
+                            />
+                            <div className='spacing-8' />
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                                <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
+                                <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 텍스트 위주로 상품을 보여주고자 할 때 적합합니다"} />
+                            </div>
                         </div>
-                    </label>
-                    <input 
-                        type='radio' id='carousel-horizontal' name='carousel-type' value='carousel-horizontal'
-                        className='visually-hidden'
-                        //disabled={true}
-                        onClick={(e) => {handleClickInput(e)}}
-                    />
-                    <div className='spacing-8' />
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
-                        <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
-                        <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 다양한 상품을 한눈에 볼 수 있습니다"} />
+                        <div className='spacing-8'/>
+                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                            <label htmlFor='carousel-vertical'>
+                                <div className={`${customStyle.CustomSet__CrsType__vertical} ${selected === 'carousel-vertical' && customStyle.CustomSet__CrsType__activate}`}>
+                                    <img src='/img/units/custom-carousel-vertical.png' width={114} />
+                                </div>
+                            </label>
+                            <input 
+                                type='radio' id='carousel-vertical' name='carousel-type' value='carousel-vertical'
+                                className='visually-hidden'
+                                //disabled={true}
+                                onClick={(e) => {handleClickInput(e)}}
+                            />
+                            <div className='spacing-8' />
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                                <p className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}>세로형</p>
+                                <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 세로 형태로 표시합니다. 이미지 위주로 상품을 보여주고자 할 때 적합합니다"} />
+                            </div>
+                        </div>
                     </div>
+                    <div className='spacing-8'/>
                 </div>
             </div>
         </div>
