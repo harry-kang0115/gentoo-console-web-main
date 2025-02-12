@@ -27,6 +27,12 @@ export const ChatPreview = () => {
         else {setTabStatus([toggleInactiveStyle, toggleActiveStyle])}
     }
 
+    useEffect(() => {
+        window.addEventListener('message', (e) => {
+            console.log(e.data);
+        })
+    }, [])
+
     const getChatPreview = () => {
         if (isExpired) {
             return (
@@ -59,6 +65,39 @@ export const ChatPreview = () => {
                             // src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} 
                         />
                     </div>
+                    <div className='spacing-16' />
+                    <div style={{width: '390px', height: '754px', background: 'lightgray', borderRadius: '25px', padding: '16px'}}>
+                        <p className='h4 fc-gray-800'>Configuration</p>
+                        <ul style={{listStyle: 'inside', paddingLeft: '4px'}}>
+                            <li className='h9 fc-gray-600'>partnerId: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ptid')}</span>
+                            </li>
+                            <li className='h9 fc-gray-600'>chatbotId: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('cbid')}</span>
+                            </li>
+                            <li className='h9 fc-gray-600'>partnerType: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ptt')}</span>
+                            </li>
+                            <li className='h9 fc-gray-600'>chatAgent: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ca')}</span>
+                            </li>
+                            <li className='h9 fc-gray-600'>initializeState: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('initializeState')}</span>
+                            </li>
+                            <li className='h9 fc-gray-600'>isDeployed: 
+                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('isDeployed')}</span>
+                            </li>
+                        </ul>
+                        <hr />
+                        <p className='h4 fc-gray-800'>Network Log</p>
+                        <ul>
+                            <li className='h9 fc-gray-600'>dskfjldskj</li>
+                            <li className='h9 fc-gray-600'>dskfjldskj</li>
+                            <li className='h9 fc-gray-600'>dskfjldskj</li>
+                            <li className='h9 fc-gray-600'>dskfjldskj</li>
+                            <li className='h9 fc-gray-600'>dskfjldskj</li>
+                        </ul>
+                    </div>
                 </div>
             )
         } else {
@@ -73,6 +112,13 @@ export const ChatPreview = () => {
             )
         }
     }
+
+    useEffect(() => {
+        const networkLog = sessionStorage.getItem('networkLog');
+        if (networkLog) {
+            sessionStorage.removeItem('networkLog');
+        }
+    }, [])
 
     return (
         <>
