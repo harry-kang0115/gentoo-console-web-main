@@ -1,10 +1,13 @@
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Onboarding from '../Units/Onboarding';
+import { LogMonitor } from '../Units/LogMonitor';
 
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
+    const [networkLog, setNetworkLog] = useState([]);
+    
     if (isOnboardingDone === null) {
         sessionStorage.setItem('onboard', true)
         setIsOnboardingEnable(true)
@@ -21,6 +24,9 @@ export const ChatPreview = () => {
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
 
+    const logRef = useRef(null);
+    const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage.gentooai.com';
+
     const handleClickToggle = (e) => {
         const selectedId = e.target.className;
         if (selectedId.includes('toggle-mobile')) {setTabStatus([toggleActiveStyle, toggleInactiveStyle])}
@@ -29,9 +35,20 @@ export const ChatPreview = () => {
 
     useEffect(() => {
         window.addEventListener('message', (e) => {
-            console.log(e.data);
+            if (e.data.type === 'chatLog') {
+                setNetworkLog(prev => [...prev, e.data.chatLog]);
+            }
         })
     }, [])
+
+    useEffect(() => {
+        if (logRef.current) {
+            logRef.current.scrollTo({
+                top: logRef.current.scrollHeight,
+                behavior: 'smooth'
+            })
+        }
+    }, [networkLog])
 
     const getChatPreview = () => {
         if (isExpired) {
@@ -65,39 +82,10 @@ export const ChatPreview = () => {
                             // src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} 
                         />
                     </div>
-                    <div className='spacing-16' />
-                    <div style={{width: '390px', height: '754px', background: 'lightgray', borderRadius: '25px', padding: '16px'}}>
-                        <p className='h4 fc-gray-800'>Configuration</p>
-                        <ul style={{listStyle: 'inside', paddingLeft: '4px'}}>
-                            <li className='h9 fc-gray-600'>partnerId: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ptid')}</span>
-                            </li>
-                            <li className='h9 fc-gray-600'>chatbotId: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('cbid')}</span>
-                            </li>
-                            <li className='h9 fc-gray-600'>partnerType: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ptt')}</span>
-                            </li>
-                            <li className='h9 fc-gray-600'>chatAgent: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('ca')}</span>
-                            </li>
-                            <li className='h9 fc-gray-600'>initializeState: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('initializeState')}</span>
-                            </li>
-                            <li className='h9 fc-gray-600'>isDeployed: 
-                                <span style={{color: '#154cca', marginLeft: '4px'}}>{sessionStorage.getItem('isDeployed')}</span>
-                            </li>
-                        </ul>
-                        <hr />
-                        <p className='h4 fc-gray-800'>Network Log</p>
-                        <ul>
-                            <li className='h9 fc-gray-600'>dskfjldskj</li>
-                            <li className='h9 fc-gray-600'>dskfjldskj</li>
-                            <li className='h9 fc-gray-600'>dskfjldskj</li>
-                            <li className='h9 fc-gray-600'>dskfjldskj</li>
-                            <li className='h9 fc-gray-600'>dskfjldskj</li>
-                        </ul>
-                    </div>
+                    {
+                        isDev &&
+                        <LogMonitor logRef={logRef} networkLog={networkLog} />
+                    }
                 </div>
             )
         } else {
@@ -112,13 +100,6 @@ export const ChatPreview = () => {
             )
         }
     }
-
-    useEffect(() => {
-        const networkLog = sessionStorage.getItem('networkLog');
-        if (networkLog) {
-            sessionStorage.removeItem('networkLog');
-        }
-    }, [])
 
     return (
         <>
