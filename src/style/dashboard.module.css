@@ -77,7 +77,6 @@
 .DBGraphL__TextWrap {
   display: flex;
   width: 35%;
-  min-width: -moz-fit-content;
   min-width: fit-content;
   flex-direction: column;
   align-items: center;
@@ -102,7 +101,6 @@
 }
 .DBGraphL__Legend {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   padding: 12px;
@@ -120,4 +118,6 @@
 }
 .DBGraphL__Marker__purchase {
   background: #0025E4;
-}/*# sourceMappingURL=dashboard.module.css.map */
+}
+
+/*# sourceMappingURL=dashboard.module.css.map */

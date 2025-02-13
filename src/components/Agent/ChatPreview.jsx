@@ -1,10 +1,13 @@
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Onboarding from '../Units/Onboarding';
+import { LogMonitor } from '../Units/LogMonitor';
 
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
+    const [networkLog, setNetworkLog] = useState([]);
+    
     if (isOnboardingDone === null) {
         sessionStorage.setItem('onboard', true)
         setIsOnboardingEnable(true)
@@ -21,11 +24,31 @@ export const ChatPreview = () => {
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
 
+    const logRef = useRef(null);
+    const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage.gentooai.com';
+
     const handleClickToggle = (e) => {
         const selectedId = e.target.className;
         if (selectedId.includes('toggle-mobile')) {setTabStatus([toggleActiveStyle, toggleInactiveStyle])}
         else {setTabStatus([toggleInactiveStyle, toggleActiveStyle])}
     }
+
+    useEffect(() => {
+        window.addEventListener('message', (e) => {
+            if (e.data.type === 'chatLog') {
+                setNetworkLog(prev => [...prev, e.data.chatLog]);
+            }
+        })
+    }, [])
+
+    useEffect(() => {
+        if (logRef.current) {
+            logRef.current.scrollTo({
+                top: logRef.current.scrollHeight,
+                behavior: 'smooth'
+            })
+        }
+    }, [networkLog])
 
     const getChatPreview = () => {
         if (isExpired) {
@@ -59,6 +82,10 @@ export const ChatPreview = () => {
                             // src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`} 
                         />
                     </div>
+                    {
+                        isDev &&
+                        <LogMonitor logRef={logRef} networkLog={networkLog} />
+                    }
                 </div>
             )
         } else {

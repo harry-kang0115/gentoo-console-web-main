@@ -1,7 +1,5 @@
 .Toast__Container {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .Toast__Background {
@@ -32,7 +30,6 @@
   justify-content: center;
 }
 .CustomTooltip__TipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -46,7 +43,6 @@
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
 }
 .CustomTooltip__RefreshTipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -91,7 +87,6 @@
 
 .Flex, .Flex__VCenter, .Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -136,7 +131,6 @@
   align-items: center;
 }
 .FileTransfer__Download__Button {
-  width: -moz-fit-content;
   width: fit-content;
   height: 50px;
   padding: 16px;
@@ -248,14 +242,12 @@
   gap: 8px;
 }
 .Preview__Bubble__bot {
-  width: -moz-fit-content;
   width: fit-content;
   background: #efefef;
   border-radius: 10px;
   padding: 12px 14px;
 }
 .Preview__Bubble__user {
-  width: -moz-fit-content;
   width: fit-content;
   background: #e0e6f3;
   border-radius: 10px;
@@ -286,7 +278,6 @@
 .CustomSet__Container {
   width: 100%;
   min-width: 0;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -315,7 +306,6 @@
 .CustomSet__CrsTypeScrollWrap {
   width: 100%;
   overflow: hidden;
-  height: -moz-fit-content;
   height: fit-content;
   padding-right: 36px;
 }
@@ -338,7 +328,6 @@
   background: transparent;
 }
 .CustomSet__CrsTypeItems {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-direction: row;
@@ -495,9 +484,7 @@
   flex-wrap: wrap;
 }
 .CustomSet__ExKeywords__Keyword {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 14px 16px;
   background: #f6f6f6;
@@ -581,7 +568,6 @@
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -598,7 +584,6 @@
   gap: 8px;
 }
 .Carousel__Vertical__ItemWrap {
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: flex-start;
@@ -624,7 +609,6 @@
 
 .Accodian__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   background: #fff;
   border: 1px solid #efefef;
@@ -645,13 +629,11 @@
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
 }
 .Accodian__TopBadge {
-  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -660,24 +642,19 @@
 }
 .Accodian__BottomWrapper {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 36px 32px;
   padding-top: 0;
 }
 
 .WidgetSet__Container {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
 .WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -692,9 +669,7 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -708,7 +683,6 @@
 .Dropdown__Container {
   position: relative;
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .Dropdown__Input {
@@ -751,4 +725,6 @@
 }
 .Dropdown__Item__selected {
   background: #999999;
-}/*# sourceMappingURL=units.module.css.map */
+}
+
+/*# sourceMappingURL=units.module.css.map */
