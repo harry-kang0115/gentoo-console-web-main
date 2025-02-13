@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
 import { updateExperimentInfo } from '../../apis/services/create/api';
+
 export const BetaFeatures = (props) => {
     const {compProps} = props;
     const setIsContentOpen = compProps.setIsContentOpen;
@@ -38,9 +39,9 @@ export const BetaFeatures = (props) => {
             <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'stretch'}}>
                 <div style={{display: 'flex', padding: '24px 0', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch'}}>
                     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
-                        <p className='h6 fc-gray-600'>더 자세히 답변하기</p>
+                        <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
                         <div className='spacing-12'/>
-                        <p className='h10 fc-gray-500'>젠투의 기본 답변 길이를 3문장에서 최대 5문장으로 늘려, 더 풍부하고 자세한 답변을 제공하도록 하는 기능입니다</p>
+                        <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
                     </div>
                     {
                         userAccessLevel > 0 ? (

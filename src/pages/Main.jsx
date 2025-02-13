@@ -8,6 +8,9 @@ import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-rou
 import { useEffect, useState } from 'react';
 import Login from './Login';
 import { TimerBanner } from '../components/Units/TimerBanner';
+import { postAdminRedirect } from "../apis/api/auth/api";
+import { storeInitData } from "../apis/services/init";
+
 const Main = () => {
     const navigate = useNavigate();
     const location = window.location.pathname;
@@ -22,6 +25,7 @@ const Main = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const userAccessLevel = sessionStorage.getItem('l');
     const initializeState = sessionStorage.getItem('initializeState');
+    const adminRedirect = searchParams.get('adminRedirect');
 
     const routes = {
         top: [
@@ -123,7 +127,16 @@ const Main = () => {
 
     useEffect(() => {
         setClientWidth(document.getElementById('main-layout')?.clientWidth);
-        if (partnerId) setIsLogin(true);
+        if (adminRedirect) {
+            postAdminRedirect(adminRedirect)
+                .then(res => {
+                    storeInitData(res);
+                    navigate('/home');
+                })
+                .catch(error => alert(error))
+        } else if (partnerId) {
+            setIsLogin(true);
+        }
     }, []);
 
     const handleNavigate = (path) => {
@@ -141,7 +154,7 @@ const Main = () => {
         if (target === 'menu7') {
             sessionStorage.clear();
             navigate('/login')
-        } 
+        }
     }
 
     return (
@@ -216,7 +229,7 @@ const Main = () => {
                                         </div>
                                     </div>
                                     <div>
-                                        <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)}/>
+                                        <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)} />
                                         <div className='spacing-24' />
                                         <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                                             <div className={mainStyle.Main__List}>
@@ -250,11 +263,11 @@ const Main = () => {
                                             </div>
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
-                                                    <input 
-                                                        className={mainStyle.Main__List__MenuInput} 
-                                                        id={`menu${routes.bottom[1].id + 1}`} 
-                                                        type='radio' 
-                                                        name='menu' 
+                                                    <input
+                                                        className={mainStyle.Main__List__MenuInput}
+                                                        id={`menu${routes.bottom[1].id + 1}`}
+                                                        type='radio'
+                                                        name='menu'
                                                         onClick={() => {
                                                             window.open(`${routes.bottom[1].path}`, '_blank');
                                                         }}
@@ -268,7 +281,7 @@ const Main = () => {
                                             </div>
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
-                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => {handleNavigate(routes.bottom[3].path);}}/>
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => { handleNavigate(routes.bottom[3].path); }} />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[3].id + 1}`}>
                                                         <img src={routes.bottom[3].imgSrc} width={18} />
                                                         <div className='spacing-16' />

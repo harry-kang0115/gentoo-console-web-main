@@ -206,21 +206,23 @@
         display: flex;
         align-items: end;
         justify-content: center;
+        border-radius: 20px;
     }
 
     &__Wrap {
         width: 375px;
         height: 633px;
         background: $color-white;
-        border-radius: 10px 10px 0 0;
+        border-radius: 30px 30px 0 0;
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.15);
     }
 
     &__Header {
         width: 100%;
-        height: 56px;
+        height: 48px;
         background: $color-white;
     }
 
@@ -249,7 +251,7 @@
         &__Indicator {
             position: absolute;
             bottom: 17px;
-            left: calc(50% - 33px);
+            left: calc(50% - 57.5px);
         }
 
         &__Toggle {
@@ -336,6 +338,7 @@
 .CustomSet {
     &__Container {
         width: 100%;
+        min-width: 0;
         height: fit-content;
         display: flex;
         flex-direction: column;
@@ -364,11 +367,40 @@
         line-height: 19px;
     }
 
-    &__CrsTypeWrap {
+    &__CrsTypeScrollWrap {
         width: 100%;
-        max-width: 436px;
+        overflow: hidden;
+        height: fit-content;
+        padding-right: 36px;
+    }
+
+    &__CrsTypeScroll {
+        width: 100%;
         display: flex;
-        gap: $spacing16;
+        flex-direction: column;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        &::-webkit-scrollbar {
+            height: 11px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border: 2px solid $color-white;
+            background: $color-gray-300;
+            border-radius: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    }
+
+    &__CrsTypeItems {
+        width: fit-content;
+        display: flex;
+        flex-direction: row;
+        flex-shrink: 0;
     }
 
     &__CrsType {
@@ -387,6 +419,13 @@
         }
 
         &__horizontal {
+            @extend .CustomSet__CrsType;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__vertical {
             @extend .CustomSet__CrsType;
             display: flex;
             align-items: center;
@@ -657,6 +696,27 @@
             align-items: center;
             justify-content: flex-start;
             padding: $spacing6 $spacing16;
+        }
+    }
+
+    &__Vertical {
+        &__Wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            padding: 8px $spacing16 0 $spacing16;
+            gap: $spacing8;
+        }
+
+        &__ItemWrap {
+            height: fit-content;
+            display: flex;
+            align-items: flex-start;
+            flex: 1 0 0;
+            height: 134px;
+            flex-direction: column;
         }
     }
 }
