@@ -1,4 +1,5 @@
 import anlStyle from '../../style/analytics.module.css';
+import unitsStyle from '../../style/units.module.scss';
 import { KeywordList, KeywordModal } from './KeywordList';
 import { TopCharts } from './TopCharts';
 import '../../../node_modules/pikaday/css/pikaday.css';
@@ -48,14 +49,14 @@ const Analytics = () => {
     // }, [])
     return (
         <div className={anlStyle.Analytics__Container}>
-            <div className={anlStyle.Analytics__Header}>
-                <div className={anlStyle.Analytics__Header__Tab__selected}>
+            <div className={unitsStyle.TabBar__Header}>
+                <div className={unitsStyle.TabBar__Header__Tab__selected}>
                     <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
                 </div>
-                <div className={anlStyle.Analytics__Header__Blank} />
+                <div className={unitsStyle.TabBar__Header__Blank} />
                 {/* 공사 중 
-                <div className={anlStyle.Analytics__Header__RightSection}>
-                    <div className={anlStyle.Analytics__Download}>
+                <div className={unitsStyle.TabBar__Header__RightSection}>
+                    <div className={unitsStyle.TabBar__Download}>
                         <div className={anlStyle.Analytics__Download__Btn}>
                             <img src='/img/analytics/download.png' width={24} height={24}/>
                             <div className='spacing-4'/>

@@ -885,3 +885,39 @@
 
     }
 }
+
+.TabBar {
+    &__Header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        &__Tab {
+            width: fit-content;
+            min-height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+            padding: $spacing24;
+            cursor: default;
+            
+            &__selected {
+                @extend .TabBar__Header__Tab;
+                border-bottom: 4px solid $color-prim-800;
+            }
+        }
+
+        &__Blank {
+            flex: 1;
+            min-height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__RightSection {
+            display: flex;
+            position: relative;
+            width: fit-content;
+            min-width: 443px;
+            height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+        }
+    }
+}

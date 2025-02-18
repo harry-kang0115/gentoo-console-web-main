@@ -1,6 +1,6 @@
 
-export const getAccessLevel = (partnerPlan) => {
-    switch (partnerPlan) {
+export const getAccessLevel = (planType) => {
+    switch (planType) {
         case 'ENTERPRISE':
             return 4;
         case 'EXPERT':
@@ -18,7 +18,7 @@ export const storeInitData = (obj) => {
     const partnerId = sessionStorage.getItem('ptid');
     sessionStorage.setItem('ptid', partnerId || obj.partnerId);
     sessionStorage.setItem('ptt', obj.partnerType);
-    sessionStorage.setItem('l', getAccessLevel(obj.partnerPlan));
+    sessionStorage.setItem('l', getAccessLevel(obj.planType));
     sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId);
     sessionStorage.setItem('initializeState', obj.initializeState);
     sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
@@ -26,4 +26,5 @@ export const storeInitData = (obj) => {
     sessionStorage.setItem('durl', obj.dashboardURL);
     sessionStorage.setItem('expirationTime', obj.planExpirationTime);
     sessionStorage.setItem('ca', obj.chatBotList[0].chatAgent);
+    sessionStorage.setItem('planBillingType', obj.planBillingType || (getAccessLevel(obj.planType) > 0 ? 'MONTHLY' : null));    // 결제고객인데 null 일 때 기본값은 일단 월결제
 }

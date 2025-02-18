@@ -75,10 +75,11 @@ const routes = [
       },
       {
         path: 'usage',
-        element: <Prep 
+        /* element: <Prep 
           smallText={`보다 나은 서비스를 제공하기 위하여\n페이지 준비중에 있습니다.\n빠른 시일 내에 준비하여 찾아뵙겠습니다.`}
           betaBtn={false} 
-          betaBtnLink={''} />,
+          betaBtnLink={''} />, */
+        element: <Usage />
       },
       {
         path: 'experiment',

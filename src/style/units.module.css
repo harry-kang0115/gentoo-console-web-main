@@ -727,4 +727,33 @@
   background: #999999;
 }
 
+.TabBar__Header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.TabBar__Header__Tab, .TabBar__Header__Tab__selected {
+  width: fit-content;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+  padding: 24px;
+  cursor: default;
+}
+.TabBar__Header__Tab__selected {
+  border-bottom: 4px solid #154cca;
+}
+.TabBar__Header__Blank {
+  flex: 1;
+  min-height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+}
+.TabBar__Header__RightSection {
+  display: flex;
+  position: relative;
+  width: fit-content;
+  min-width: 443px;
+  height: 70px;
+  border-bottom: 1px solid #e1e1e1;
+}
+
 /*# sourceMappingURL=units.module.css.map */

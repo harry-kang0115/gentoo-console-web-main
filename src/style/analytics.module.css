@@ -7,34 +7,6 @@
   margin-left: auto;
   margin-right: auto;
 }
-.Analytics__Header {
-  width: 100%;
-  display: flex;
-  align-items: center;
-}
-.Analytics__Header__Tab, .Analytics__Header__Tab__selected {
-  width: fit-content;
-  min-height: 70px;
-  border-bottom: 1px solid #e1e1e1;
-  padding: 24px;
-  cursor: default;
-}
-.Analytics__Header__Tab__selected {
-  border-bottom: 4px solid #154cca;
-}
-.Analytics__Header__Blank {
-  flex: 1;
-  min-height: 70px;
-  border-bottom: 1px solid #e1e1e1;
-}
-.Analytics__Header__RightSection {
-  display: flex;
-  position: relative;
-  width: fit-content;
-  min-width: 443px;
-  height: 70px;
-  border-bottom: 1px solid #e1e1e1;
-}
 .Analytics__Download {
   display: flex;
   align-items: center;

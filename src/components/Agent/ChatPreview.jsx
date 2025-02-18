@@ -25,7 +25,7 @@ export const ChatPreview = () => {
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
 
     const logRef = useRef(null);
-    const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage.gentooai.com';
+    const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage-console.gentooai.com';
 
     const handleClickToggle = (e) => {
         const selectedId = e.target.className;
