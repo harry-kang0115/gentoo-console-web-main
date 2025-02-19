@@ -85,6 +85,7 @@ const DesignMode = () => {
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
+                    updateSetting('mobilePosition', res.mobilePosition);
                 } else {
                     updateSetting('profileImg', res.profileImg);
                     updateSetting('name', res.name);
@@ -94,6 +95,7 @@ const DesignMode = () => {
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
+                    updateSetting('mobilePosition', res.mobilePosition);
                 }
             })
     }, [])

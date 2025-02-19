@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import widgetStyle from '../../style/units.module.css';
 import agentStyle from '../../style/agent.module.css';
 import { ErrorMessage } from "../Units/Alerts";
-import { updateChatbotInfo } from "../../apis/services/create/api";
+import { PositionRangeInput } from "../Units/CustomSet";
 
 export const WidgetSet = (props) => {
     const {compProps} = props;
@@ -69,28 +69,58 @@ export const PosCustom = (props) => {
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
     const setUnsavedChanges = compProps.setUnsavedChanges;
-    //const userAccessLevel = 1;   // debug
 
-    const [fbPos, setFbPos] = useState({
-        top: null,
-        bottom: 66,
-        left: null,
-        right: 0,
-    });
+    const [isMobile, setIsMobile] = useState(false);
+    const [fbPos, setFbPos] = useState(
+        (initSettings?.position && Object.keys(initSettings.position).length > 0) 
+            ? initSettings.position 
+            : {
+                top: null,
+                bottom: 66,
+                left: null,
+                right: 0,
+            }
+    );
+    const [mobileFbPos, setMobileFbPos] = useState(
+        (initSettings?.mobilePosition && Object.keys(initSettings.mobilePosition).length > 0) 
+            ? initSettings.mobilePosition 
+            : {
+                top: null,
+                bottom: 66,
+                left: null,
+                right: 0,
+            }
+    );
+    const [deployedPositions, setDeployedPositions] = useState([fbPos, mobileFbPos]);
 
     useEffect(() => {
         updateSetting('position', fbPos);
     }, [fbPos])
-    
+
+    useEffect(() => {
+        updateSetting('mobilePosition', mobileFbPos);
+    }, [mobileFbPos])
+
+    const handleDtTabClick = () => {
+        if (isMobile) {
+            setIsMobile(false);
+        }
+    }
+
+    const handleMoTabClick = () => {
+        if (!isMobile) {
+            setIsMobile(true);
+        }
+    }
 
     return (
         <div>
             <div className={widgetStyle.Accodian__TopWrapper} style={{paddingLeft: 0, paddingRight: 0}}>
                 <div className={widgetStyle.Accodian__BadgeWrapper}>
                     <div
-                        className={widgetStyle.Accodian__TopBadge}
+                        className={widgetStyle.Accodian__TopBadge__secondary}
                     >
-                        <p className="h8 fc-prim-800">위젯설정</p>
+                        <p className="h8 fc-gray-500">위젯설정</p>
                     </div>
                     <div className="spacing-12" />
                     <p className="h4 fc-gray-700">플로팅 버튼</p>
@@ -99,84 +129,58 @@ export const PosCustom = (props) => {
                     <ErrorMessage text={`추천 섹션은 아래의 배포 버튼을 통해 자동으로 배포되지 않습니다.\n다음 HTML 코드를 복사하여 원하는 화면의 해당 위치에 직접 삽입 해야 합니다`} />
                 </div>
             </div>
-            <div style={{width: '100%', height: 'fit-content', display: 'flex'}}>
-                <div style={{width: '640px', height: '360px', background: '#efefef', borderRadius: '20px', position: 'relative'}}>
-                    <img src="/img/units/designmode-fb.png" width={105} height={32} style={{position: 'absolute', bottom: fbPos.bottom/2.5, right: fbPos.right/2.5}}/>
-                </div>
-                <div className="spacing-32" />
-                <div style={{flex: 1, height: '360px', display: 'flex'}}>
-                    <p className="h6 fc-gray-600" style={{minWidth: '70px'}}>위치 조정</p>
-                    <div className="spacing-24" />
-                    <div style={{width: '100%'}}>
-                        <div style={{width: '100%', display: 'flex'}}>
-                            <label htmlFor="posx" className="h6 fc-gray-600" style={{minWidth: '26px'}}>가로</label>
-                            <div className="spacing-16" />
-                            <div style={{width: '100%', position: 'relative'}}>
-                                <input 
-                                    type="range" 
-                                    name="posx"
-                                    style={{width: '100%'}} 
-                                    min={0}
-                                    max={200}
-                                    step={1}
-                                    value={fbPos.right}
-                                    onChange={(e) => {
-                                        setFbPos(res => 
-                                            ({
-                                                ...res,
-                                                right: Number(e.target.value),
-                                            }))
-                                    }} 
-                                    // disabled={true}
-                                />
-                                <div style={{
-                                    width: 'fit-content', 
-                                    height: 'fit-content', 
-                                    position: 'absolute', 
-                                    top: -12, 
-                                    left: (fbPos.right/200)*170,
-                                    background: '#444',
-                                    borderRadius: '4px',
-                                    padding: '4px'
-                                }}>
-                                    <p className="h12 fc-white">{fbPos.right}</p>
-                                </div>
+            <div className={widgetStyle.WidgetSet__FbPos__Container}>
+                {
+                    isMobile ?
+                    <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__mo}>
+                        <div className={widgetStyle.WidgetSet__FbPos__AppScreen__mo}>
+                            <img src="/img/units/designmode-fb-mobile.png" width={156} height={45} style={{position: 'absolute', bottom: mobileFbPos.bottom * 0.75, right: mobileFbPos.right * 0.75}}/>
+                        </div>
+                    </div>
+                    :
+                    <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__dt}>
+                        <div className={widgetStyle.WidgetSet__FbPos__AppScreen__dt}>
+                            <img src="/img/units/designmode-fb-desktop.png" width={200} height={60} style={{position: 'absolute', bottom: fbPos.bottom * 0.75, right: fbPos.right * 0.75}}/>
+                        </div>
+                    </div>
+                }
+                <div className="spacing-48" />
+                <div className={widgetStyle.WidgetSet__FbPos__ButtonSettingWrap}>
+                    <div className={widgetStyle.WidgetSet__FbPos__TabGroup}>
+                        <div className={isMobile ? widgetStyle.WidgetSet__FbPos__TabWrap__unselected : widgetStyle.WidgetSet__FbPos__TabWrap__selected} onClick={handleDtTabClick}>
+                            <div className={isMobile ? widgetStyle.WidgetSet__FbPos__Tab__unselected : widgetStyle.WidgetSet__FbPos__Tab__selected}>
+                                <p className={isMobile ? "h9 fc-gray-500" : "h8 fc-prim-800"} style={{textAlign: 'center'}}>데스크탑</p>
                             </div>
                         </div>
-                        <div className="spacing-32" />
-                        <div style={{width: '100%', display: 'flex'}}>
-                            <label htmlFor="posy" className="h6 fc-gray-600" style={{minWidth: '26px'}}>세로</label>
-                            <div className="spacing-16" />
-                            <div style={{width: '100%', position: 'relative'}}>
-                                <input 
-                                    type="range" 
-                                    name="posy"
-                                    style={{width: '100%'}} 
-                                    min={0}
-                                    max={200}
-                                    step={1}
-                                    onChange={(e) => {
-                                        setFbPos(res => 
-                                            ({
-                                                ...res,
-                                                bottom: Number(e.target.value),
-                                            }))
-                                    }} 
-                                />
-                                <div style={{
-                                    width: 'fit-content', 
-                                    height: 'fit-content', 
-                                    position: 'absolute', 
-                                    top: -12, 
-                                    left: (fbPos.bottom/200)*170,
-                                    background: '#444',
-                                    borderRadius: '4px',
-                                    padding: '4px'
-                                }}>
-                                    <p className="h12 fc-white">{fbPos.bottom}</p>
-                                </div>
+                        <div className={isMobile ? widgetStyle.WidgetSet__FbPos__TabWrap__selected : widgetStyle.WidgetSet__FbPos__TabWrap__unselected} onClick={handleMoTabClick}>
+                            <div className={isMobile ? widgetStyle.WidgetSet__FbPos__Tab__selected : widgetStyle.WidgetSet__FbPos__Tab__unselected}>
+                                <p className={isMobile ? "h8 fc-prim-800" : "h9 fc-gray-500"} style={{textAlign: 'center'}}>모바일</p>
                             </div>
                         </div>
+                    </div>
+                    <div className="spacing-40" />
+                    <div className={widgetStyle.WidgetSet__FbPos__ControlWrap}>
+                        <p className="h6 fc-gray-600">위치 조정</p>
+                        <div className="spacing-20" />
+                        <PositionRangeInput 
+                            label="가로"
+                            axis="right"
+                            positions={isMobile ? mobileFbPos : fbPos}
+                            deployedPositions={isMobile ? deployedPositions[1] : deployedPositions[0]}
+                            setPositions={isMobile ? setMobileFbPos : setFbPos}
+                            //disabled={isMobile ? true : false}
+                            disabled={false}
+                            max={isMobile ? 96 : 200}
+                        />
+                        <div className="spacing-24" />
+                        <PositionRangeInput 
+                            label="세로"
+                            axis="bottom"
+                            positions={isMobile ? mobileFbPos : fbPos}
+                            deployedPositions={isMobile ? deployedPositions[1] : deployedPositions[0]}
+                            setPositions={isMobile ? setMobileFbPos : setFbPos}
+                            max={200}
+                        />
                     </div>
                 </div>
             </div>
@@ -185,7 +189,11 @@ export const PosCustom = (props) => {
                 <button 
                     className={widgetStyle.WidgetSet__PreviewButton}
                     onClick={() => {
-                        window.open(`/deploy-preview?posX=${fbPos.right}&posY=${fbPos.bottom}`, '_blank');
+                        if (isMobile) {
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${mobileFbPos.right}&posY=${mobileFbPos.bottom}`, '_blank');
+                        } else {
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${fbPos.right}&posY=${fbPos.bottom}`, '_blank');
+                        }
                     }}
                 >
                     <p className="h4 fc-prim-800">미리보기</p>

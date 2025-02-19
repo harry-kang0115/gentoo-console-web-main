@@ -633,12 +633,17 @@
   display: flex;
   align-items: center;
 }
-.Accodian__TopBadge {
+.Accodian__TopBadge, .Accodian__TopBadge__secondary, .Accodian__TopBadge__primary {
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
-  background: #f2f4fa;
   border-radius: 8px;
+}
+.Accodian__TopBadge__primary {
+  background: #f6f6f6;
+}
+.Accodian__TopBadge__secondary {
+  border: 1px solid #e1e1e1;
 }
 .Accodian__BottomWrapper {
   width: 100%;
@@ -678,6 +683,181 @@
   border: none;
   border-radius: 10px;
   background: #f2f4fa;
+}
+.WidgetSet__FbPos__Container {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+}
+.WidgetSet__FbPos__ScreenBg, .WidgetSet__FbPos__ScreenBg__mo, .WidgetSet__FbPos__ScreenBg__dt {
+  width: 600px;
+  height: 540px;
+  background: #efefef;
+  border: 1px solid #e1e1e1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.WidgetSet__FbPos__ScreenBg__dt {
+  padding: 0px 36px 45px 0px;
+}
+.WidgetSet__FbPos__ScreenBg__mo {
+  padding: 60px 180px 0px 180px;
+}
+.WidgetSet__FbPos__AppScreen, .WidgetSet__FbPos__AppScreen__mo, .WidgetSet__FbPos__AppScreen__dt {
+  border-radius: 0 0 30px 0;
+  background: #ffffff;
+  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+.WidgetSet__FbPos__AppScreen__dt {
+  width: 564px;
+  height: 495px;
+}
+.WidgetSet__FbPos__AppScreen__mo {
+  width: 240px;
+  height: 480px;
+  border-radius: 30px 30px 0 0;
+}
+.WidgetSet__FbPos__ButtonSettingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
+.WidgetSet__FbPos__TabGroup {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  border-bottom: 1px solid #e1e1e1;
+}
+.WidgetSet__FbPos__TabWrap, .WidgetSet__FbPos__TabWrap__unselected, .WidgetSet__FbPos__TabWrap__selected {
+  display: flex;
+  width: 50%;
+  padding-bottom: 2px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.WidgetSet__FbPos__TabWrap__selected {
+  border-bottom: 4px solid #154cca;
+  cursor: default;
+}
+.WidgetSet__FbPos__TabWrap__unselected {
+  border-bottom: 4px solid transparent;
+  cursor: pointer;
+}
+.WidgetSet__FbPos__Tab, .WidgetSet__FbPos__Tab__unselected, .WidgetSet__FbPos__Tab__selected {
+  display: flex;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 6px;
+  background: transparent;
+}
+.WidgetSet__FbPos__Tab__unselected:hover {
+  background: #f6f6f6;
+}
+.WidgetSet__FbPos__ControlWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.CustomRange__Container {
+  width: 100%;
+  display: flex;
+  height: 29px;
+  align-items: center;
+}
+.CustomRange__Input {
+  width: 100%;
+  height: 10px;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  z-index: 10;
+}
+.CustomRange__Input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
+  border-radius: 10px;
+}
+.CustomRange__Input::-moz-range-track {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
+  border-radius: 10px;
+}
+.CustomRange__Input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -7px;
+  transition: transform 0.3s ease;
+}
+.CustomRange__Input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.CustomRange__Input:disabled {
+  cursor: not-allowed;
+}
+.CustomRange__Input:disabled::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
+}
+.CustomRange__Input:disabled::-moz-range-track {
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
+}
+.CustomRange__Input:disabled::-webkit-slider-thumb {
+  background: #efefef;
+  cursor: not-allowed;
+}
+.CustomRange__Input:disabled::-moz-range-thumb {
+  background: #efefef;
+  cursor: not-allowed;
+}
+.CustomRange__Tooltip {
+  width: fit-content;
+  height: 22px;
+  position: absolute;
+  top: -30px;
+  left: calc(var(--position-value) / var(--max) * (var(--input-width) - 24px) + 12px);
+  transform: translateX(-50%);
+  background: #444444;
+  border-radius: 4px;
+  padding: 4px 6px;
+  z-index: 20;
+}
+.CustomRange__MarkerContainer {
+  position: absolute;
+  top: -6px;
+  left: 2px;
+  width: 100%;
+  height: 8px;
+  padding: 0px 12px;
+  z-index: 1;
+}
+.CustomRange__Marker {
+  width: 0px;
+  height: 8px;
+  border: 1px solid #e1e1e1;
+  position: absolute;
+  top: 0px;
+  left: var(--deployed-position);
 }
 
 .Dropdown__Container {

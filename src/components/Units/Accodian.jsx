@@ -35,9 +35,9 @@ export const TopAccodian = (props) => {
                 >
                     <div className={unitsStyle.Accodian__BadgeWrapper}>
                         <div
-                            className={unitsStyle.Accodian__TopBadge}
+                            className={unitsStyle.Accodian__TopBadge__primary}
                         >
-                            <p className="h8 fc-prim-800">{badgeText}</p>
+                            <p className="h8 fc-gray-600">{badgeText}</p>
                         </div>
                         <div className="spacing-12" />
                         <p className="h4 fc-gray-700">{title}</p>

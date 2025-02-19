@@ -78,6 +78,12 @@ export const chatBotInitSettings = {
         left: null,
         right: 0,
     },
+    mobilePosition: {
+        top: null,
+        bottom: 66,
+        left: null,
+        right: 0,
+    },
 };
 
 export const experimentInitSettings = {

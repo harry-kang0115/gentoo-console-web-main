@@ -1,6 +1,6 @@
 import customStyle from '../../style/units.module.css';
 import { SampleContents } from '../../data/unitsData';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
 import { CustomTooltip, CustomRefreshTooltip } from './CustomTooltip';
@@ -577,4 +577,90 @@ export const ExceptKeyword = (props) => {
     )
 }
 
+export const PositionRangeInput = (props) => {
+    const { label, axis, positions, deployedPositions, setPositions, disabled, max } = props;
+    const value = positions[axis];
+    const deployedValue = deployedPositions[axis];
+    const [inputWidth, setInputWidth] = useState(0);
+    const [isThumbHovered, setIsThumbHovered] = useState(false);
+    const inputRef = useRef(null);
 
+    useEffect(() => {
+        const updateWidth = () => {
+            if (inputRef.current) {
+                setInputWidth(inputRef.current.offsetWidth);
+            }
+        };
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+        return () => window.removeEventListener('resize', updateWidth);
+    }, []);
+
+    const handleMouseMove = (e) => {
+        if (!inputRef.current) return;
+
+        const rect = inputRef.current.getBoundingClientRect();
+        const thumbPosition = ((value/max) * (inputWidth - 24) + 12);
+        const mouseX = e.clientX - rect.left;
+        
+        const thumbWidth = 24;
+        const isHoveringThumb = Math.abs(mouseX - thumbPosition) <= thumbWidth / 2;
+        
+        setIsThumbHovered(isHoveringThumb);
+    };
+
+    const handleMouseLeave = () => {
+        setIsThumbHovered(false);
+    };
+
+    return (
+        <div className={customStyle.CustomRange__Container}>
+            <label htmlFor={`pos${axis}`} className="h6 fc-gray-500" style={{minWidth: '26px'}}>
+                {label}
+            </label>
+            <div className="spacing-16" />
+            <div style={{width: '100%', position: 'relative'}}>
+                <div className={customStyle.CustomRange__MarkerContainer}>
+                    <div 
+                        className={customStyle.CustomRange__Marker}
+                        style={{ '--deployed-position': `${(deployedValue/max) * (inputWidth - 24) + 12}px`}}
+                    />
+                </div>
+                <input 
+                    ref={inputRef}
+                    type="range" 
+                    name={`pos${axis}`}
+                    className={customStyle.CustomRange__Input}
+                    min={0}
+                    max={max}
+                    step={1}
+                    value={value}
+                    style={{
+                        '--range-progress': `${(value / max) * 100}%`,
+                    }}
+                    onChange={(e) => {
+                        setPositions(res => ({
+                            ...res,
+                            [axis]: Number(e.target.value),
+                        }))
+                    }}
+                    onMouseMove={handleMouseMove}
+                    onMouseLeave={handleMouseLeave} 
+                    disabled={disabled}
+                />
+                {isThumbHovered && 
+                    <div 
+                        className={customStyle.CustomRange__Tooltip}
+                        style={{
+                            '--position-value': value,
+                            '--input-width': `${inputWidth}px`,
+                            '--max': max,
+                        }}
+                    >
+                        <p className="h12 fc-white">{value}</p>
+                    </div>
+                }
+            </div>
+        </div>
+    );
+}
