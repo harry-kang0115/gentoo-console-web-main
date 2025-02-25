@@ -227,20 +227,22 @@ export const ExamplesInput = (props) => {
                             ex.id === newExample.id
                                 ? (
                                     newExampleText ?
-                                    { ...ex, text: newExampleText, generating: false } :
+                                    { ...ex, text: newExampleText, generating: false, error: false } :
                                     { ...ex, text: newExampleText, generating: false, error: true }
                                 )
                                 : ex
                         )
                     );             
                 })
-                .finally(() => {
+                .catch(() => {
                     setExamples((prev) =>
                         prev.map((ex) =>
-                            ex.id === newExample.id ? { ...ex, generating: false } : ex
+                            ex.id === newExample.id
+                                ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                                : ex
                         )
                     );
-                })
+                });
         }
     }
 
@@ -248,7 +250,7 @@ export const ExamplesInput = (props) => {
         setExamples((prev) =>
             prev.map((ex) =>
                 ex.id === id
-                    ? { ...ex, text: generatingText, generating: true }
+                    ? { ...ex, text: generatingText, generating: true, error: false }
                     : ex
             )
         );
@@ -260,20 +262,22 @@ export const ExamplesInput = (props) => {
                         ex.id === id
                         ? (
                             newExampleText ?
-                            { ...ex, text: newExampleText, generating: false } : 
+                            { ...ex, text: newExampleText, generating: false, error: false } : 
                             { ...ex, text: newExampleText, generating: false, error: true }
                         )
                         : ex
                     )
                 );  
             })
-            .finally(() => {
+            .catch(() => {
                 setExamples((prev) =>
                     prev.map((ex) =>
-                        ex.id === id ? { ...ex, generating: false } : ex
+                        ex.id === id
+                            ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                            : ex
                     )
                 );
-            })
+            });
     }
 
     const handleDeleteExample = (id) => {
