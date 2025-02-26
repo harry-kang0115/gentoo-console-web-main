@@ -2,7 +2,7 @@ import unitsStyle from '../../style/units.module.css';
 import usageStyle from '../../style/usage.module.css';
 import { useState, useEffect } from 'react';
 import { usagePlans, dataSubTables, consoleItems } from '../../data/usagePlans.js';
-
+import CheckoutPage from './Checkout.jsx';
 const Usage = () => {
     const userAccessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
@@ -49,14 +49,18 @@ const Usage = () => {
                         className={usageStyle.CtaModal__Content} 
                         onClick={e => e.stopPropagation()}
                     >
-                        <iframe 
+                        {/* <iframe 
                             src={modalState.ctaLink}
                             className={usageStyle.CtaModal__Iframe}
                             title="CTA Content"
-                        />
+                        /> */}
+                        <div className={usageStyle.CtaModal__Iframe}>
+                            <CheckoutPage />
+                        </div>
                     </div>
                 </div>
-            )}
+            )
+        }
         <div className={usageStyle.Usage__Container}>
             <div className={unitsStyle.TabBar__Header}>
                 <div className={unitsStyle.TabBar__Header__Tab__selected}>
@@ -119,7 +123,7 @@ const Usage = () => {
                                         onClick={() => handleCtaClick(((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.ctaLink)}
                                     >
                                         <p className={((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? 'h6 fc-gray-500' : 'h6 fc-white'}>
-                                            {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : '문의하기'}
+                                            {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : '결제하기'}
                                         </p>
                                     </div>
                                 </div>
