@@ -1,10 +1,10 @@
 import { useSearchParams } from "react-router-dom";
 import styles from "../../style/usage.module.css";
 
-export const FailPage = () => {
-    const [searchParams] = useSearchParams();
-    const errorCode = searchParams.get("code");
-    const errorMessage = searchParams.get("message");
+export const FailPage = ({paymentInfo, setPaymentInfo}) => {
+
+    const errorCode = paymentInfo.paymentStatus.params.code;
+    const errorMessage = paymentInfo.paymentStatus.params.message;
 
     return (
         <div className={styles.Checkout__Wrap}>

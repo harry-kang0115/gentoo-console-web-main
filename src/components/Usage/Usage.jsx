@@ -3,15 +3,27 @@ import usageStyle from '../../style/usage.module.css';
 import { useState, useEffect } from 'react';
 import { usagePlans, dataSubTables, consoleItems } from '../../data/usagePlans.js';
 import CheckoutPage from './Checkout.jsx';
+import { SuccessPage } from './Success.jsx';
+import { FailPage } from './Fail.jsx';
+import { requestPayment } from '../../apis/api/payment/api.js';
+
 const Usage = () => {
     const userAccessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
+    const ptid = sessionStorage.getItem('ptid');
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
-    const [modalState, setModalState] = useState({
-        isVisible: false,
-        ctaLink: null
-    });
+    const [modalState, setModalState] = useState(false);
     const [selectedPlanId, setSelectedPlanId] = useState(0);
+    const [paymentStatus, setPaymentStatus] = useState(null); // 'success', 'fail', or null (e.g. { status: 'success', params: res })
+    const [paymentInfo, setPaymentInfo] = useState({
+        amount: 50000,
+        shopId: ptid,
+        itemName: '요금제 결제',
+        orderId: null,
+        paymentStatus: paymentStatus,
+        setPaymentStatus: setPaymentStatus,
+        paymentKey: null,
+    });
 
     useEffect(() => {
         if (Number(userAccessLevel) > 3) {
@@ -25,25 +37,27 @@ const Usage = () => {
         setIsMonthly(!isMonthly);
     }
 
-    const handleCtaClick = (ctaLink) => {
-        if (ctaLink) {
-            setModalState({
-                isVisible: true,
-                ctaLink: ctaLink
-            });
+    const handleCtaClick = (planId) => {
+        if (planId) {
+            const plan = usagePlans.find(plan => plan.id === planId);
+            const newAmount = isMonthly ? plan.monthlyPrice * 10_000 : plan.yearlyPrice * 10_000;
+            const newItemName = isMonthly ? plan.name + ' 월 결제' : plan.name + ' 연 결제';
+            requestPayment(newAmount, paymentInfo.shopId, newItemName)
+                .then(res => {
+                    setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});
+                    setModalState(true);
+                })
         }
     }
 
     const handleCloseModal = () => {
-        setModalState({
-            isVisible: false,
-            ctaLink: null
-        });
+        setModalState(false);
+        setPaymentStatus(null); // Reset payment status when closing modal
     }
 
     return (
         <>
-        {   modalState.isVisible && (
+        {   modalState && (
                 <div className={usageStyle.CtaModal__Overlay} onClick={handleCloseModal}>
                     <div 
                         className={usageStyle.CtaModal__Content} 
@@ -55,7 +69,17 @@ const Usage = () => {
                             title="CTA Content"
                         /> */}
                         <div className={usageStyle.CtaModal__Iframe}>
-                            <CheckoutPage />
+                        {
+                            paymentStatus ? (
+                                paymentStatus.status === 'success' ? (
+                                    <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                ) : (
+                                    <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                )
+                            )
+                            :
+                            <CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                        }
                         </div>
                     </div>
                 </div>
@@ -120,7 +144,7 @@ const Usage = () => {
                                     </div>
                                     <div 
                                         className={`${usageStyle.PlanCards__PlanCta} ${((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? usageStyle.selectedPlan__cta : ''}`}
-                                        onClick={() => handleCtaClick(((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.ctaLink)}
+                                        onClick={() => handleCtaClick(((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.id)}
                                     >
                                         <p className={((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? 'h6 fc-gray-500' : 'h6 fc-white'}>
                                             {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : '결제하기'}

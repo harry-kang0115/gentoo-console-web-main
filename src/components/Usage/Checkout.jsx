@@ -3,16 +3,17 @@ import { useEffect, useState } from "react";
 import styles from "../../style/usage.module.css";
 
 const clientKey = "test_gck_PBal2vxj81gwjkADM5XkV5RQgOAN";
-const customerKey = sessionStorage.getItem('ptid');
 const generateRandomString = () => window.btoa(Math.random()).slice(0, 20);
 
-const CheckoutPage = () => {
+const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
+
+    const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
     const [ready, setReady] = useState(false);
     const [widgets, setWidgets] = useState(null);
-    const [amount, setAmount] = useState({
+    const [amountCurrency, setAmountCurrency] = useState({
         currency: "KRW",
-        value: 50_000,
+        value: amount,
     });
 
 
@@ -22,7 +23,7 @@ const CheckoutPage = () => {
             const tossPayments = await loadTossPayments(clientKey);
             // 회원 결제
             const widgets = tossPayments.widgets({
-                customerKey,
+                customerKey: shopId,
             });
             // 비회원 결제
             //const widgets = tossPayments.widgets({ customerKey: ANONYMOUS });
@@ -30,7 +31,7 @@ const CheckoutPage = () => {
         }
 
         fetchPaymentWidgets();
-    }, [clientKey, customerKey]);
+    }, [clientKey, shopId]);
 
     useEffect(() => {
         async function renderPaymentWidgets() {
@@ -42,7 +43,7 @@ const CheckoutPage = () => {
              * renderPaymentMethods, renderAgreement, requestPayment 보다 반드시 선행되어야 합니다.
              * @docs https://docs.tosspayments.com/sdk/v2/js#widgetssetamount
              */
-            await widgets.setAmount(amount);
+            await widgets.setAmount(amountCurrency);
 
             await Promise.all([
                 /**
@@ -77,8 +78,8 @@ const CheckoutPage = () => {
             return;
         }
       
-        widgets.setAmount(amount);
-    }, [widgets, amount]);
+        widgets.setAmount(amountCurrency);
+    }, [widgets, amountCurrency]);
 
     return (
     <div className={styles.Checkout__Wrap}>
@@ -100,14 +101,25 @@ const CheckoutPage = () => {
                              * 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
                              * @docs https://docs.tosspayments.com/sdk/v2/js#widgetsrequestpayment
                              */
-                            await widgets?.requestPayment({
-                                orderId: generateRandomString(),
-                                orderName: "토스 티셔츠 외 2건",
-                                customerName: "김토스",
-                                customerEmail: "customer123@gmail.com",
-                                customerMobilePhone: "01012341234",
-                                successUrl: window.location.origin + "/sandbox/success" + window.location.search,
-                                failUrl: window.location.origin + "/sandbox/fail" + window.location.search
+                            // Redirect 방식이 아니라 Promise 방식으로 처리 (mobile 불가)
+                            widgets?.requestPayment({
+                                orderId: orderId,
+                                orderName: itemName,
+                                /* customerName: "김토스",
+                                customerEmail: "customer123@gmail.com", */
+                            })
+                            .then(res => {
+                                console.log("tosspayments requestPayment response", res);
+                                const newPaymentStatus = { status: 'success', params: res };
+                                setPaymentStatus(newPaymentStatus);
+                                setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: res.paymentKey });
+                            })
+                            .catch(err => {
+                                console.error("tosspayments requestPayment error", err);
+                                const newPaymentStatus = { status: 'fail', params: err };
+                                console.log("newPaymentStatus", newPaymentStatus);
+                                setPaymentStatus(newPaymentStatus);
+                                setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: null });
                             });
                         } catch (error) {
                             // TODO: 에러 처리

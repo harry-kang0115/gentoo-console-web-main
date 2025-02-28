@@ -1,33 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import styles from "../../style/usage.module.css";
+import { postPaymentConfirm } from "../../apis/api/payment/api";
 
-export const SuccessPage = () => {
+export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
     const [isConfirmed, setIsConfirmed] = useState(false);
-    const [searchParams] = useSearchParams();
-    const paymentKey = searchParams.get("paymentKey");
-    const orderId = searchParams.get("orderId");
-    const amount = searchParams.get("amount");
+    const paymentKey = paymentInfo.paymentKey;
+    const orderId = paymentInfo.orderId;
+    const amount = paymentInfo.amount;
 
     const confirmPayment = async () => {
         // TODO: API를 호출해서 서버에게 paymentKey, orderId, amount를 넘겨주세요.
         // 서버에선 해당 데이터를 가지고 승인 API를 호출하면 결제가 완료됩니다.
         // https://docs.tosspayments.com/reference#%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8
-        const response = await fetch("/sandbox-dev/api/v1/payments/confirm", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                paymentKey,
-                orderId,
-                amount
+        postPaymentConfirm(paymentInfo.shopId, paymentKey, orderId, amount)
+            .then(res => {
+                console.log("postPaymentConfirm response", res);
+                setIsConfirmed(true);
             })
-        });
-
-        if (response.ok) {
-            setIsConfirmed(true);
-        }
+            .catch(err => {
+                console.log("postPaymentConfirm error", err);
+            })
     }
 
     return (

@@ -203,6 +203,7 @@
   background-color: #ffffff;
   border-radius: 10px;
   overflow: hidden;
+  min-width: 480px;
 }
 .CtaModal__Iframe {
   width: 100%;
@@ -210,6 +211,7 @@
   border: none;
   background-color: #ffffff;
   display: block;
+  min-width: 480px;
 }
 
 .selectedPlan__title {

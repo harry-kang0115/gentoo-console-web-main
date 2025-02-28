@@ -251,6 +251,7 @@
         background-color: $color-white;
         border-radius: 10px;
         overflow: hidden;
+        min-width: 480px;
     }
     
     &__Iframe {
@@ -259,6 +260,7 @@
         border: none;
         background-color: $color-white;
         display: block;
+        min-width: 480px;
     }
 }
 
