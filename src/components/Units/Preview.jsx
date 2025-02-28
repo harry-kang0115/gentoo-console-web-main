@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { SampleContents } from '../../data/unitsData';
 import previewStyle from '../../style/units.module.css';
 import { Carousel } from './Carousel';
 
