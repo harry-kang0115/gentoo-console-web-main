@@ -641,6 +641,9 @@
   border-radius: 10px;
   background: #f2f4fa;
 }
+.WidgetSet__Divider {
+  border-bottom: 2px dashed #e1e1e1;
+}
 .WidgetSet__FbPos__Container {
   width: 100%;
   height: fit-content;
@@ -674,6 +677,19 @@
   width: 240px;
   height: 480px;
   border-radius: 30px 30px 0 0;
+}
+.WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__mo, .WidgetSet__FbPos__FbImg__dt {
+  position: absolute;
+  bottom: calc(var(--fb-pos-bottom) * 0.75px);
+  right: calc(var(--fb-pos-right) * 0.75px);
+}
+.WidgetSet__FbPos__FbImg__dt {
+  width: 200px;
+  height: 60px;
+}
+.WidgetSet__FbPos__FbImg__mo {
+  width: 156px;
+  height: 45px;
 }
 .WidgetSet__FbPos__ButtonSettingWrap {
   display: flex;

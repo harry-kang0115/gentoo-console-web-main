@@ -9,13 +9,6 @@ export const WidgetSet = (props) => {
     const clickedButton = compProps.clickedButton;
     const setClickedButton = compProps.setClickedButton;
 
-    /* const handleButtonClick = (e) => {
-        const buttonId = e.target.dataset.buttonid;
-        let clickedButtonCopy = [...clickedButton];
-        clickedButtonCopy[buttonId] = !clickedButtonCopy[buttonId];
-        setClickedButton(clickedButtonCopy);
-    } */
-
     const handleButtonClick = (id) => {
         const buttonId = id;
         let clickedButtonCopy = [...clickedButton];
@@ -46,7 +39,7 @@ export const WidgetSet = (props) => {
             {
                 clickedButton[0] &&
                 <>
-                    <div style={{borderBottom: '2px dashed #e1e1e1'}}>
+                    <div className={widgetStyle.WidgetSet__Divider} >
                         <div className="spacing-32" />
                     </div>
                     <div>
@@ -64,9 +57,6 @@ export const PosCustom = (props) => {
     const initSettings = compProps.initSettings;
     const updateSetting = compProps.updateSetting;
     const setIsModalVisible = compProps.setIsModalVisible;
-    const partnerId = sessionStorage.getItem('ptid');
-    const partnerType = sessionStorage.getItem('ptt');
-    const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
     const setUnsavedChanges = compProps.setUnsavedChanges;
 
@@ -134,13 +124,23 @@ export const PosCustom = (props) => {
                     isMobile ?
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__mo}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__mo}>
-                            <img src="/img/units/designmode-fb-mobile.png" width={156} height={45} style={{position: 'absolute', bottom: mobileFbPos.bottom * 0.75, right: mobileFbPos.right * 0.75}}/>
+                            <img 
+                                src="/img/units/designmode-fb-mobile.png"
+                                className={widgetStyle.WidgetSet__FbPos__FbImg__mo}
+                                style={{ '--fb-pos-bottom': mobileFbPos.bottom, '--fb-pos-right': mobileFbPos.right }}
+                                alt='mobile floating button'
+                            />
                         </div>
                     </div>
                     :
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__dt}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__dt}>
-                            <img src="/img/units/designmode-fb-desktop.png" width={200} height={60} style={{position: 'absolute', bottom: fbPos.bottom * 0.75, right: fbPos.right * 0.75}}/>
+                            <img 
+                                src="/img/units/designmode-fb-desktop.png" 
+                                className={widgetStyle.WidgetSet__FbPos__FbImg__dt}
+                                style={{ '--fb-pos-bottom': fbPos.bottom, '--fb-pos-right': fbPos.right }}
+                                alt='desktop floating button'
+                            />
                         </div>
                     </div>
                 }

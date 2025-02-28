@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
 import { updateExperimentInfo } from '../../apis/services/create/api';
+import expStyle from '../../style/experiment.module.css';
 
 export const BetaFeatures = (props) => {
     const {compProps} = props;
