@@ -1,7 +1,10 @@
 
 .react-datepicker-wrapper {
-    width: 240px;
-    height: 42px;
+    align-items: center;
+    display: flex;
+    height: 70px;
+    justify-content: center;
+    width: 265px;
 }
 
 .react-datepicker__input-container {
@@ -28,6 +31,7 @@
 .react-datepicker__header {
     border-bottom: none;
     padding-bottom: 0;
+    background: #fff;
 }
 
 .react-datepicker__current-month {

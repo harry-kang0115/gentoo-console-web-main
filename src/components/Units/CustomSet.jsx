@@ -1,5 +1,4 @@
 import customStyle from '../../style/units.module.css';
-import { SampleContents } from '../../data/unitsData';
 import { useEffect, useState, useRef } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
@@ -455,51 +454,6 @@ export const CarouselTypeInput = (props) => {
         </div>
     )
 }
-
-/* export const CarouselDirInput = (props) => {
-    const {initImageRatio, updateSetting} = props;
-    const [selected, setSelected] = useState(initImageRatio);
-
-    const handleClickRadio = (e) => {
-        updateSetting('imageRatio', e.target.id);
-        setSelected(e.target.id);
-    }
-
-    useEffect(() => {
-        setSelected(initImageRatio)
-    }, [initImageRatio])
-
-    return (
-        <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>이미지 비율</p>
-            <div className='spacing-8' />
-            <div className={customStyle.CustomSet__RadioWrapVert}>
-                <div style={{display: 'flex'}}>
-                    <input 
-                        type='radio'
-                        id='carousel-vertical' 
-                        disabled={true}
-                        checked={selected === 'carousel-vertical' ? true : false}
-                        onChange={(e) => handleClickRadio(e)}
-                    />
-                    <div className='spacing-16' />
-                    <label htmlFor='carousel-vertical' className={`h7 ${selected === 'carousel-vertical' ? 'fc-gray-600' : 'fc-gray-600'}`}>세로형</label>
-                </div>
-                <div style={{display: 'flex'}}>
-                    <input 
-                        type='radio'
-                        id='carousel-horizontal' 
-                        disabled={true}
-                        checked={selected === 'carousel-horizontal' ? true : false}
-                        onChange={(e) => handleClickRadio(e)}
-                    />
-                    <div className='spacing-16' />
-                    <label htmlFor='carousel-horizontal' className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</label>
-                </div>
-            </div>
-        </div>
-    )
-} */
 
 export const ExceptKeyword = (props) => {
     const {initKeywords, updateSetting} = props;

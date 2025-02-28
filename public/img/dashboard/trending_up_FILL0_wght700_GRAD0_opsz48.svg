@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 -960 960 960" width="40">
-    <style>
-        .dashboard-up {
-            fill: #24cc93;
-        }
-    </style>
-    <path class="dashboard-up" d="m127-223-68-67 317-315 167 167 199-200H623v-94h278v277h-93v-115L542-304 375-471 127-223Z"/>
-</svg>

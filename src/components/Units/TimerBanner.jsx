@@ -47,7 +47,7 @@ export const TimerBanner = (props) => {
     }
 }
 
-export const TimeProgress = () => {
+const TimeProgress = () => {
     const [percentage, setPercentage] = useState();
     const [remainingDay, setRemainingDay] = useState();
     const expirationTime = sessionStorage.getItem('expirationTime');

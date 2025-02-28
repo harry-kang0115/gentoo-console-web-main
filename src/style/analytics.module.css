@@ -60,7 +60,7 @@
   border-radius: 10px 10px 0 0;
   overflow: hidden;
 }
-.Analytics__Table__Head, .Analytics__KeywordModal__TableHead, .Analytics__Table__Head__gray {
+.Analytics__Table__Head, .Analytics__Table__Head__gray {
   word-break: keep-all;
   padding: 16px 8px;
   text-align: center;
@@ -70,7 +70,7 @@
 .Analytics__Table__Head__gray {
   background: #f6f6f6;
 }
-.Analytics__Table__Body, .Analytics__KeywordModal__TableBody, .Analytics__Table__Body__underline {
+.Analytics__Table__Body, .Analytics__Table__Body__underline {
   word-break: break-all;
   padding: 24px 8px;
   text-align: center;
@@ -94,69 +94,6 @@
   align-items: flex-end;
   justify-content: flex-end;
 }
-.Analytics__KeywordModal__Wrap, .ProdBookmark__SearchModal__Wrap {
-  width: 100%;
-  max-width: 1008px;
-  height: 100%;
-  background: #ffffff;
-  overflow-y: scroll;
-}
-.Analytics__KeywordModal__Header {
-  width: 100%;
-  height: fit-content;
-  background: #f2f4fa;
-  padding: 32px;
-}
-.Analytics__KeywordModal__Header__top {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-.Analytics__KeywordModal__Header__title {
-  width: 100%;
-  display: flex;
-  align-items: center;
-}
-.Analytics__KeywordModal__RankingWrap {
-  width: 100%;
-  height: fit-content;
-  display: flex;
-  padding: 0 32px;
-  gap: 32px;
-  justify-content: space-between;
-}
-.Analytics__KeywordModal__RankingCard {
-  width: 30%;
-  max-width: 293px;
-  height: 512px;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 24px;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
-}
-.Analytics__KeywordModal__TableHead {
-  background: #f6f6f6;
-}
-.Analytics__KeywordModal__TableBody {
-  border-bottom: 1px solid #e1e1e1;
-}
-.Analytics__KeywordModal__TrendWrap {
-  width: 100%;
-  height: fit-content;
-  padding: 32px;
-}
-.Analytics__KeywordModal__TrendCard {
-  width: 100%;
-  height: 444px;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 32px;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
-}
-.Analytics__KeywordModal__TrendChartWrap {
-  width: 100%;
-  height: fit-content;
-}
 .Analytics__TopChart__PieWrap {
   width: 100%;
   display: flex;
@@ -171,136 +108,6 @@
   display: flex;
   padding: 16px;
   align-items: center;
-}
-
-.Calendar__Wrap, .Calendar__WrapAbs {
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 21px 16px 21px 24px;
-}
-.Calendar__WrapAbs {
-  border: none;
-  background: none;
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-.Calendar__Selection, .Calendar__SelectionAbs {
-  min-width: 297px;
-  height: fit-content;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e1e1e1;
-  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
-  z-index: 3;
-  display: flex;
-}
-.Calendar__Selection__List {
-  width: 100%;
-  height: 62px;
-  padding: 16px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-}
-.Calendar__Selection__List:hover {
-  background: #bbc8e5;
-}
-.Calendar__Selection__List:hover p {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 19px;
-  font-style: normal;
-  color: #103b9c;
-}
-.Calendar__SelectionAbs {
-  position: absolute;
-  top: 74px;
-  right: 0;
-}
-.Calendar__DatePicker__Wrap {
-  min-width: 522px;
-  height: 100%;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.Calendar__DatePicker__Display {
-  width: 294px;
-  height: 42px;
-  background: #ffffff;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-}
-
-.ProdBookmark__ListContainer {
-  width: 100%;
-  height: 100%;
-  display: flex;
-}
-.ProdBookmark__ListBox, .ProdBookmark__ListBox__right, .ProdBookmark__ListBox__left {
-  width: 100%;
-  height: 100%;
-}
-.ProdBookmark__ListBox__left {
-  border-right: 1px solid #e1e1e1;
-  padding-left: 8px;
-  padding-right: 40px;
-}
-.ProdBookmark__ListBox__right {
-  padding-left: 40px;
-  padding-right: 8px;
-}
-.ProdBookmark__Button__Add {
-  width: 90px;
-  height: 34px;
-  background: #E0E5F8;
-  border: none;
-  border-radius: 10px;
-}
-.ProdBookmark__SearchModal__Wrap {
-  padding: 32px;
-}
-.ProdBookmark__SearchModal__Top {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-.ProdBookmark__SearchModal__SearchWrap, .ProdBookmark__SearchModal__ListWrap {
-  width: 100%;
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  border: 1px solid #e1e1e1;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
-}
-.ProdBookmark__SearchModal__InputWrap {
-  width: 80%;
-  border-bottom: 2px solid #444444;
-  display: flex;
-  padding: 4px;
-}
-.ProdBookmark__SearchModal__Input {
-  width: 100%;
-  border: none;
-}
-.ProdBookmark__SearchModal__Input:focus-visible {
-  outline: none;
-}
-.ProdBookmark__SearchModal__ListWrap {
-  flex-direction: column;
-  align-items: flex-start;
 }
 
 /*# sourceMappingURL=analytics.module.css.map */

@@ -143,60 +143,6 @@
     }
 }
 
-.FileTransfer {
-    &__Download {
-        &__Background {
-            width: 100%;
-            height: 100%;
-            background: $color-white;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            padding: $spacing16;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        &__Left {
-            display: flex;
-            align-items: center;
-        }
-
-        &__Button {
-            width: fit-content;
-            height: 50px;
-            padding: $spacing16;
-            background: $color-white;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-        }
-    }
-
-    &__Upload {
-        &__Container {
-            width: 100%;
-            height: 100%;
-        }
-
-        &__Background {
-            width: 100%;
-            height: 100%;
-            background: $color-white;
-            border: 2px dashed $color-prim-200;
-            border-radius: 10px;
-            padding: $spacing40;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        &__UploadButton {
-            width: 100%;
-        }
-    }
-}
-
 .Preview {
     &__Container {
         width: 455px;

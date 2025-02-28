@@ -2,19 +2,13 @@ import Chart from 'react-apexcharts'
 import ApexCharts from 'apexcharts';
 import React, { useRef, useState, useEffect } from 'react'
 import {CustomTooltip} from '../Units/CustomTooltip';
-import { DBBarGraphLOption, debug_DBLineGraphSOption, DBLineGraphLOption, DBLineGraphSOption } from '../../data/chartOptions';
+import { DBBarGraphLOption, DBLineGraphLOption, DBLineGraphSOption } from '../../data/chartOptions';
 import dbChartsStyle from '../../style/dashboardCharts.module.css';
 import '../../style/apexcharts.css'
 import { getFormattedNumberValue, getFormattedNumberWithSuffix } from '../../apis/api/utils';
 
 const createDBLineSmallOptions = ({ colors, tooltip }) => ({
     ...DBLineGraphSOption,
-    colors,
-    tooltip,
-})
-
-const debug_createDBLineSmallOptions = ({ colors, tooltip }) => ({
-    ...debug_DBLineGraphSOption,
     colors,
     tooltip,
 })
@@ -582,6 +576,7 @@ const formatValue = (w, seriesIndex, dataPointIndex) => {
     const formattedValue = new Intl.NumberFormat('en-US').format(rawValue);
     return formattedValue;
 }
+
 
 const DBLineGraphS_CustomTooltip = (w, seriesIndex, formattedX, formattedY, color, unit, unitPosition) => {
     const formattedYwithUnit = unitPosition === 'prefix' 

@@ -1,9 +1,5 @@
-import styled from 'styled-components';
 import loginStyle from '../style/login.module.css';
-import unitStyle from '../style/units.module.css';
-import { colorSet, colors } from '../style/colorVar';
 import { useEffect, useState } from 'react';
-import { accounts } from '../data/accounts';
 import { useNavigate } from 'react-router-dom';
 import { login, loginTest, signup } from '../apis/api/auth/api';
 import { getAccessLevel, storeInitData } from '../apis/services/init';

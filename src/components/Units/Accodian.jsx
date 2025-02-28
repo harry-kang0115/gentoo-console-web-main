@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
-import { AgentCustom } from '../Agent/AgentCreate';
+import { AgentCustom } from '../Agent/AgentCustom';
 import { WidgetSet } from '../Agent/WidgetSet';
 
 export const TopAccodian = (props) => {
