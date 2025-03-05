@@ -127,4 +127,29 @@
   color: #154cca;
 }
 
+.TopNav__Container {
+  width: calc(100% - 230px);
+  height: 50px;
+  position: relative;
+  top: 0;
+  left: 230px;
+  min-height: 40px;
+  min-width: 1010px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #efefef;
+  padding: 15px 32px;
+}
+.TopNav__Wrap {
+  width: auto;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
 /*# sourceMappingURL=main.module.css.map */

@@ -32,3 +32,42 @@
         justify-content: center;
     }
 }
+
+.BetaFeatures {
+
+    &__Container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    &__Wrap {
+        display: flex;
+        padding: 24px 0;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    &__TextWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__SwitchImg {
+        width: 50px;
+        height: 30px;
+        
+        &__active {
+            @extend .BetaFeatures__SwitchImg;
+            cursor: pointer;
+        }
+
+        &__disabled {
+            @extend .BetaFeatures__SwitchImg;
+            cursor: default;
+        }
+    }
+}

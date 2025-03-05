@@ -25,4 +25,33 @@
   justify-content: center;
 }
 
+.BetaFeatures__Container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+}
+.BetaFeatures__Wrap {
+  display: flex;
+  padding: 24px 0;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+.BetaFeatures__TextWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.BetaFeatures__SwitchImg, .BetaFeatures__SwitchImg__disabled, .BetaFeatures__SwitchImg__active {
+  width: 50px;
+  height: 30px;
+}
+.BetaFeatures__SwitchImg__active {
+  cursor: pointer;
+}
+.BetaFeatures__SwitchImg__disabled {
+  cursor: default;
+}
+
 /*# sourceMappingURL=experiment.module.css.map */

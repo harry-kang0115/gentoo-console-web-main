@@ -36,10 +36,10 @@ export const BetaFeatures = (props) => {
     }, [initExpSettings]);
 
     return (
-        <div>
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'stretch'}}>
-                <div style={{display: 'flex', padding: '24px 0', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch'}}>
-                    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+        <>
+            <div className={expStyle.BetaFeatures__Container}>
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
                         <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
                         <div className='spacing-12'/>
                         <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
@@ -48,19 +48,21 @@ export const BetaFeatures = (props) => {
                         userAccessLevel > 0 ? (
                             <img 
                                 src={tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                                width={50} 
-                                height={30} 
-                                style={{cursor: 'pointer'}}
+                                className={expStyle.BetaFeatures__SwitchImg__active}
                                 onClick={handleSwitchClick}
                                 alt=''
                             />
                         ) : (
-                            <img src='/img/units/switch-disabled-off.png' width={50} height={30} style={{cursor: 'default'}}/>
+                            <img 
+                                src='/img/units/switch-disabled-off.png' 
+                                className={expStyle.BetaFeatures__SwitchImg__disabled}
+                                alt=''
+                            />
                         )
                     }
                 </div>
             </div>
-            <div className={agentStyle.AgentCustom__ButtonWrap} style={{padding: '48px 0 12px 0'}}>
+            <div className={agentStyle.AgentCustom__ButtonWrap__betaFeatures}>
                 {
                     userAccessLevel > 0 ? (
                         <button 
@@ -84,6 +86,6 @@ export const BetaFeatures = (props) => {
                     )
                 }
             </div>
-        </div>
+        </>
     );
 };
