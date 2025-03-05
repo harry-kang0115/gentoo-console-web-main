@@ -70,7 +70,8 @@ export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) =
                 carouselType: settings.carouselType,
                 exceptKeyword: settings.exceptKeyword,
                 examples: settings.examples,
-                position: settings.position
+                position: settings.position,
+                mobilePosition: settings.mobilePosition
             },
             {
                 params: {

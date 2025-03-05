@@ -12,28 +12,31 @@
         margin-right: auto;
     }
 
-    &__Header {
-        width: 100%;
+    &__Download {
         display: flex;
         align-items: center;
-
-        &__Tab {
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: fit-content;
+        height: 100%;
+        
+        &__Btn {
+            display: flex;
             width: fit-content;
-            min-height: 70px;
-            border-bottom: 1px solid $color-gray-300;
-            padding: $spacing24;
+            height: fit-content;
+            align-items: center;
+            padding: 11px 10px;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
             cursor: default;
-            
-            &__selected {
-                @extend .Analytics__Header__Tab;
-                border-bottom: 4px solid $color-prim-800;
-            }
-        }
 
-        &__Blank {
-            flex: 1;
-            min-height: 70px;
-            border-bottom: 1px solid $color-gray-300;
+            &:hover {
+                background: $color-gray-100;
+            }
         }
 
         &__RightSection {
@@ -149,84 +152,6 @@
         justify-content: flex-end;
     }
 
-    &__KeywordModal {
-        &__Wrap {
-            width: 100%;
-            max-width: 1008px;
-            height: 100%;
-            background: $color-white;
-            overflow-y: scroll;
-        }
-
-        &__Header {
-            width: 100%;
-            height: fit-content;
-            background: $color-prim-50;
-            padding: $spacing32;
-
-            &__top {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-            }
-
-            &__title {
-                width: 100%;
-                display: flex;
-                align-items: center;
-            }
-        }
-
-        &__RankingWrap {
-            width: 100%;
-            height: fit-content;
-            display: flex;
-            padding: 0 $spacing32;
-            gap: $spacing32;
-            justify-content: space-between;
-        }
-
-        &__RankingCard {
-            width: 30%;
-            max-width: 293px;
-            height: 512px;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            padding: $spacing24;
-            box-shadow: 0 4px 20px 0 rgba($color: $color-gray-900, $alpha: 0.05);
-        }
-
-        &__TableHead {
-            @extend .Analytics__Table__Head;
-            background: $color-gray-100;
-        }
-
-        &__TableBody {
-            @extend .Analytics__Table__Body;
-            border-bottom: 1px solid $color-gray-300;
-        }
-
-        &__TrendWrap {
-            width: 100%;
-            height: fit-content;
-            padding: $spacing32;
-        }
-
-        &__TrendCard {
-            width: 100%;
-            height: 444px;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            padding: $spacing32;
-            box-shadow: 0 4px 20px 0 rgba($color: $color-gray-900, $alpha: 0.05);
-        }
-
-        &__TrendChartWrap {
-            width: 100%;
-            height: fit-content;
-        }
-    }
-
     &__TopChart {
         &__PieWrap {
             width: 100%;
@@ -243,176 +168,6 @@
             display: flex;
             padding: $spacing16;
             align-items: center;
-        }
-    }
-}
-
-.Calendar {
-    &__Wrap {
-        width: fit-content;
-        //min-height: 70px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: $color-white;
-        //border: 1px solid $color-gray-300;
-        border-radius: 10px;
-        padding: 21px $spacing16 21px $spacing24;
-    }
-
-    &__WrapAbs {
-        @extend .Calendar__Wrap;
-        border: none;
-        //border-bottom: 1px solid $color-gray-300;
-        background: none;
-        position: absolute;
-        top: 0;
-        right: 0;
-    }
-
-    &__Selection {
-        //width: 297px;
-        min-width: 297px;
-        height: fit-content;
-        background: $color-white;
-        border-radius: 10px;
-        border: 1px solid $color-gray-300;
-        box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
-        z-index: 3;
-        
-        display: flex;
-        
-        &__List {
-            width: 100%;
-            height: 62px;
-            padding: $spacing16;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            
-            &:hover {
-                background: $color-prim-200;
-                p {
-                    font-size: 15px;
-                    font-weight: 700;
-                    line-height: 19px;
-                    font-style: normal;
-                    color: $color-prim-900;
-                }
-            }
-        }
-    }
-    
-    &__SelectionAbs {
-        @extend .Calendar__Selection;
-        position: absolute;
-        top: 74px;
-        right: 0;
-        
-    }
-
-    &__DatePicker {
-        &__Wrap {
-            min-width: 522px;
-            height: 100%;
-            padding: $spacing32;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        &__Display {
-            width: 294px;
-            height: 42px;
-            background: $color-white;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            padding: 0 $spacing16;
-            display: flex;
-            align-items: center;
-        }
-    }
-}
-
-.ProdBookmark {
-    &__ListContainer {
-        width: 100%;
-        height: 100%;
-        display: flex;
-    }
-
-    &__ListBox {
-        width: 100%;
-        height: 100%;
-        
-        &__left {
-            @extend .ProdBookmark__ListBox;
-            border-right: 1px solid $color-gray-300;
-            padding-left: $spacing8;
-            padding-right: $spacing40;
-        }
-
-        &__right {
-            @extend .ProdBookmark__ListBox;
-            padding-left: $spacing40;
-            padding-right: $spacing8;
-        }
-    }
-
-    &__Button {
-        &__Add {
-            width: 90px;
-            height: 34px;
-            background: $color-prim-150;
-            border: none;
-            border-radius: 10px;
-        }
-    }
-
-    &__SearchModal {
-        &__Wrap {
-            @extend .Analytics__KeywordModal__Wrap;
-            padding: $spacing32;
-        }
-
-        &__Top {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        &__SearchWrap {
-            width: 100%;
-            padding: $spacing32;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: $color-white;
-            border: 1px solid $color-gray-300;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px 0 rgba($color: #000000, $alpha: 0.05);
-        }
-
-        &__InputWrap {
-            width: 80%;
-            border-bottom: 2px solid $color-gray-700;
-            display: flex;
-            padding: $spacing4;
-        }
-
-        &__Input {
-            width: 100%;
-            border: none;
-
-            &:focus-visible {
-                outline: none;
-            }
-        }
-
-        &__ListWrap {
-            @extend .ProdBookmark__SearchModal__SearchWrap;
-            flex-direction: column;
-            align-items: flex-start;
         }
     }
 }

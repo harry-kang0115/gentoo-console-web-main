@@ -51,17 +51,9 @@ export const TopNav = (props) => {
                     setPage('대시보드');
                     setIcon('/img/main/main-dashboard.png');
                     break;
-                case location.includes('insight'):
-                    setPage('인사이트');
-                    setIcon('/img/main/main-insight.png');
-                    break;
                 case location.includes('analytics'):
                     setPage('분석');
                     setIcon('/img/main/main-analytics.png');
-                    break;
-                case location.includes('segment'):
-                    setPage('세그먼트 리스트');
-                    setIcon('/img/main/main-messages.png');
                     break;
                 case location.includes('usage'):
                     setPage('요금');
@@ -89,48 +81,6 @@ export const TopNav = (props) => {
                 {getErrorMessage(location)}
                 {/* <InfoMessage /> */}
             </FlexContainer>
-        </Container>
-    )
-}
-
-export const TopNavDLST = (props) => {
-    const { page, background } = props;
-    const setSelectedDate = props.setSelectedDate;
-
-    let date = new Date();
-    const maxWeek = 4;
-    let thisMonday = new Date();
-    thisMonday.setDate(thisMonday.getDate() - date.getDay() + 1);
-    thisMonday = getFormattedDate(thisMonday);
-    let lastMonday = new Date(date);
-    lastMonday.setDate(date.getDate() - date.getDay() - 6);
-    let startDateArr = new Array(maxWeek);
-    let endDateArr = new Array(maxWeek);
-
-    for (var i=0; i<maxWeek; i++) {
-        const endDate = new Date(lastMonday);
-        endDate.setDate(lastMonday.getDate() + 6);
-        startDateArr[i] = getFormattedDate(lastMonday);
-        endDateArr[i] = getFormattedDate(endDate);
-        lastMonday.setDate(lastMonday.getDate() - 7);
-    }
-
-    const handleSelect = () => {
-        const selected = document.getElementById('period');
-        const selectedValue = selected.value;
-        setSelectedDate(new Date(selectedValue));
-    }
-
-    return (
-        <Container>
-            <FlexContainer $width="auto">
-                <MenuIcons $background={background} />
-                <p>{page}</p>
-            </FlexContainer>
-            <StyledSelect id="period" name="period" onChange={handleSelect}>
-                <option value={'2023-10-02'}>2023-10-02 ~ 2023-10-08</option>
-                <option value={'2023-09-25'}>2023-09-25 ~ 2023-10-01</option>
-            </StyledSelect>
         </Container>
     )
 }
@@ -174,13 +124,6 @@ const MenuIcons = styled.div`
     margin-right: 8px;
 `
 
-const Logo = styled.div`
-    width: 60px;
-    height: 60px;
-    background-image: url("/img/topnav/accio-logo.png");
-    background-size: cover;
-`
-
 const Profile = styled.div`
     display: flex;
     align-items: center;
@@ -189,18 +132,4 @@ const Profile = styled.div`
         margin-bottom: 4px;
         font-size: 14px;
     }
-`
-
-const ProfileImg = styled.div`
-    width: 16px;
-    height: 16px;
-    background-image: url("/img/topnav/account_circle_FILL0_wght400_GRAD0_opsz48.svg");
-    margin-right: 4px;
-`
-
-const DropImg = styled.div`
-    width: 16px;
-    height: 16px;
-    background-image: url("/img/topnav/arrow_drop_down_FILL0_wght700_GRAD0_opsz48.svg");
-    margin-bottom: 4px;
 `

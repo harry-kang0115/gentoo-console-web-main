@@ -1,5 +1,4 @@
 import { forwardRef, useState } from "react";
-import { FileDownload, FileUpload } from "../components/Units/FileTransfer"
 import Toast from "../components/Units/Toast"
 import DatePicker, { registerLocale } from "react-datepicker";
 import { ko } from 'date-fns/locale/ko';

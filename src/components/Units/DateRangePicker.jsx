@@ -3,7 +3,6 @@ import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import '../../style/react-datepicker.css';
 
-// Calendar.jsx 파일에 합치거나, 레거시를 정리할 필요가 있을 듯함. 
 const DateRangePicker = (props) => {
     const { startDate, endDate, setStartDate, setEndDate } = props;
     const [isCalendarOpen, setIsCalendarOpen] = useState(false);

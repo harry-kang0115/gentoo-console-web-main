@@ -1,12 +1,11 @@
 import styled from 'styled-components';
-import { colorSet, colors } from '../style/colorVar';
+import { colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
 import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Login from './Login';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
 import { storeInitData } from "../apis/services/init";
@@ -35,18 +34,6 @@ const Main = () => {
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 accessLevel: 0,
-                // child: [
-                //     {
-                //         id: 0,
-                //         path: `/agent/create/${encodeURIComponent(partnerId)}`,
-                //         name: '젠투 에이전트 생성',
-                //     },
-                //     {
-                //         id: 1,
-                //         path: `/agent/list/${encodeURIComponent(partnerId)}`,
-                //         name: '젠투 에이전트 리스트',
-                //     }
-                // ]
             },
             {
                 id: 1,
@@ -75,20 +62,6 @@ const Main = () => {
                 //         name: '젠투 에이전트 분석',
                 //     }
                 // ]
-            },
-            {
-                id: 10,
-                path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
-                name: '세그멘테이션',
-                imgSrc: '/img/main/main-messages.png',
-                accessLevel: 4,
-                child: [
-                    {
-                        id: 0,
-                        path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
-                        name: '세그먼트 리스트',
-                    }
-                ]
             },
         ],
         bottom: [

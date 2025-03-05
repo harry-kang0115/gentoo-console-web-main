@@ -15,15 +15,6 @@ export const TipContents = {
     5: '️방금 만든 에이전트를 바로 사용해보세요!',
 }
 
-export const SampleContents = {
-    greeting: '안녕하세요 🧐 어떤 상품을 찾아드릴까요? 젠투가 추천해드릴게요.',
-    examples: [
-        '맛이 부드러운 데일리 위스키 추천해줘',
-        '달달한 스파클링 와인 찾아줘',
-        '맥켈란 찾아줘',
-    ]
-}
-
 export const chatBotInitSettings = {
     profileImg: '/img/units/gentoo-symbol.png',
     name: '젠투',
@@ -73,6 +64,12 @@ export const chatBotInitSettings = {
     exceptKeyword: [],
     examples: ['예시문구1','예시문구2','예시문구3'],
     position: {
+        top: null,
+        bottom: 66,
+        left: null,
+        right: 0,
+    },
+    mobilePosition: {
         top: null,
         bottom: 66,
         left: null,

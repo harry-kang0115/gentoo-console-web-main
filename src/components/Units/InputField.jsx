@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { validateInput } from "./Validation";
+import { validateInput } from '../../apis/services/utils';
 import signupStyle from '../../style/login.module.css';
 
 export const InputField = (props) => {

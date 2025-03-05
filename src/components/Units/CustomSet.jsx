@@ -1,6 +1,5 @@
 import customStyle from '../../style/units.module.css';
-import { SampleContents } from '../../data/unitsData';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
 import { CustomTooltip, CustomRefreshTooltip } from './CustomTooltip';
@@ -227,20 +226,22 @@ export const ExamplesInput = (props) => {
                             ex.id === newExample.id
                                 ? (
                                     newExampleText ?
-                                    { ...ex, text: newExampleText, generating: false } :
+                                    { ...ex, text: newExampleText, generating: false, error: false } :
                                     { ...ex, text: newExampleText, generating: false, error: true }
                                 )
                                 : ex
                         )
                     );             
                 })
-                .finally(() => {
+                .catch(() => {
                     setExamples((prev) =>
                         prev.map((ex) =>
-                            ex.id === newExample.id ? { ...ex, generating: false } : ex
+                            ex.id === newExample.id
+                                ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                                : ex
                         )
                     );
-                })
+                });
         }
     }
 
@@ -248,7 +249,7 @@ export const ExamplesInput = (props) => {
         setExamples((prev) =>
             prev.map((ex) =>
                 ex.id === id
-                    ? { ...ex, text: generatingText, generating: true }
+                    ? { ...ex, text: generatingText, generating: true, error: false }
                     : ex
             )
         );
@@ -260,20 +261,22 @@ export const ExamplesInput = (props) => {
                         ex.id === id
                         ? (
                             newExampleText ?
-                            { ...ex, text: newExampleText, generating: false } : 
+                            { ...ex, text: newExampleText, generating: false, error: false } : 
                             { ...ex, text: newExampleText, generating: false, error: true }
                         )
                         : ex
                     )
                 );  
             })
-            .finally(() => {
+            .catch(() => {
                 setExamples((prev) =>
                     prev.map((ex) =>
-                        ex.id === id ? { ...ex, generating: false } : ex
+                        ex.id === id
+                            ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                            : ex
                     )
                 );
-            })
+            });
     }
 
     const handleDeleteExample = (id) => {
@@ -450,51 +453,6 @@ export const CarouselTypeInput = (props) => {
             </div>
         </div>
     )
-}
-
-/* export const CarouselDirInput = (props) => {
-    const {initImageRatio, updateSetting} = props;
-    const [selected, setSelected] = useState(initImageRatio);
-
-    const handleClickRadio = (e) => {
-        updateSetting('imageRatio', e.target.id);
-        setSelected(e.target.id);
-    }
-
-    useEffect(() => {
-        setSelected(initImageRatio)
-    }, [initImageRatio])
-
-    return (
-        <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>이미지 비율</p>
-            <div className='spacing-8' />
-            <div className={customStyle.CustomSet__RadioWrapVert}>
-                <div style={{display: 'flex'}}>
-                    <input 
-                        type='radio'
-                        id='carousel-vertical' 
-                        disabled={true}
-                        checked={selected === 'carousel-vertical' ? true : false}
-                        onChange={(e) => handleClickRadio(e)}
-                    />
-                    <div className='spacing-16' />
-                    <label htmlFor='carousel-vertical' className={`h7 ${selected === 'carousel-vertical' ? 'fc-gray-600' : 'fc-gray-600'}`}>세로형</label>
-                </div>
-                <div style={{display: 'flex'}}>
-                    <input 
-                        type='radio'
-                        id='carousel-horizontal' 
-                        disabled={true}
-                        checked={selected === 'carousel-horizontal' ? true : false}
-                        onChange={(e) => handleClickRadio(e)}
-                    />
-                    <div className='spacing-16' />
-                    <label htmlFor='carousel-horizontal' className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</label>
-                </div>
-            </div>
-        </div>
-    )
 } */
 
 export const ExceptKeyword = (props) => {
@@ -577,4 +535,90 @@ export const ExceptKeyword = (props) => {
     )
 }
 
+export const PositionRangeInput = (props) => {
+    const { label, axis, positions, deployedPositions, setPositions, disabled, max } = props;
+    const value = positions[axis];
+    const deployedValue = deployedPositions[axis];
+    const [inputWidth, setInputWidth] = useState(0);
+    const [isThumbHovered, setIsThumbHovered] = useState(false);
+    const inputRef = useRef(null);
 
+    useEffect(() => {
+        const updateWidth = () => {
+            if (inputRef.current) {
+                setInputWidth(inputRef.current.offsetWidth);
+            }
+        };
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+        return () => window.removeEventListener('resize', updateWidth);
+    }, []);
+
+    const handleMouseMove = (e) => {
+        if (!inputRef.current) return;
+
+        const rect = inputRef.current.getBoundingClientRect();
+        const thumbPosition = ((value/max) * (inputWidth - 24) + 12);
+        const mouseX = e.clientX - rect.left;
+        
+        const thumbWidth = 24;
+        const isHoveringThumb = Math.abs(mouseX - thumbPosition) <= thumbWidth / 2;
+        
+        setIsThumbHovered(isHoveringThumb);
+    };
+
+    const handleMouseLeave = () => {
+        setIsThumbHovered(false);
+    };
+
+    return (
+        <div className={customStyle.CustomRange__Container}>
+            <label htmlFor={`pos${axis}`} className="h6 fc-gray-500" style={{minWidth: '26px'}}>
+                {label}
+            </label>
+            <div className="spacing-16" />
+            <div style={{width: '100%', position: 'relative'}}>
+                <div className={customStyle.CustomRange__MarkerContainer}>
+                    <div 
+                        className={customStyle.CustomRange__Marker}
+                        style={{ '--deployed-position': `${(deployedValue/max) * (inputWidth - 24) + 12}px`}}
+                    />
+                </div>
+                <input 
+                    ref={inputRef}
+                    type="range" 
+                    name={`pos${axis}`}
+                    className={customStyle.CustomRange__Input}
+                    min={0}
+                    max={max}
+                    step={1}
+                    value={value}
+                    style={{
+                        '--range-progress': `${(value / max) * 100}%`,
+                    }}
+                    onChange={(e) => {
+                        setPositions(res => ({
+                            ...res,
+                            [axis]: Number(e.target.value),
+                        }))
+                    }}
+                    onMouseMove={handleMouseMove}
+                    onMouseLeave={handleMouseLeave} 
+                    disabled={disabled}
+                />
+                {isThumbHovered && 
+                    <div 
+                        className={customStyle.CustomRange__Tooltip}
+                        style={{
+                            '--position-value': value,
+                            '--input-width': `${inputWidth}px`,
+                            '--max': max,
+                        }}
+                    >
+                        <p className="h12 fc-white">{value}</p>
+                    </div>
+                }
+            </div>
+        </div>
+    );
+}
