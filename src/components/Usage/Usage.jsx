@@ -10,14 +10,14 @@ import { requestPayment } from '../../apis/api/payment/api.js';
 const Usage = () => {
     const userAccessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
-    const ptid = sessionStorage.getItem('ptid');
+    const shopId = sessionStorage.getItem('sid');
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
     const [modalState, setModalState] = useState(false);
     const [selectedPlanId, setSelectedPlanId] = useState(0);
     const [paymentStatus, setPaymentStatus] = useState(null); // 'success', 'fail', or null (e.g. { status: 'success', params: res })
     const [paymentInfo, setPaymentInfo] = useState({
         amount: 50000,
-        shopId: ptid,
+        shopId: shopId,
         itemName: '요금제 결제',
         orderId: null,
         paymentStatus: paymentStatus,
