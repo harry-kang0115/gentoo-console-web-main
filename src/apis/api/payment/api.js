@@ -22,6 +22,12 @@ export const requestPayment = async (amount, shopId, itemName) => {
 
 export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) => {
     try {
+        console.log("postPaymentConfirm call request body: ", {
+            shopId: shopId,
+            paymentKey: paymentKey,
+            orderId: orderId,
+            amount: amount,
+        })
         const response = await axios.post(
             process.env.REACT_APP_PAYMENT_URL + '/confirm',
             {
