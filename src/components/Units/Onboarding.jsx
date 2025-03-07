@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import unitsStyle from '../../style/units.module.css';
 
 const Onboarding = (props) => {
     const {setIsOnboardingEnable} = props;
@@ -29,13 +30,13 @@ const Onboarding = (props) => {
 
     return (
         <div 
-            style={{position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.4)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center'}}
+            className={unitsStyle.Onboarding__DimBg}
             onClick={()=>{
                 setIsOnboardingEnable(false)
                 sessionStorage.setItem('onboard', false);
             }}
         >
-            <div style={{width: '740px', height: 'fit-content', background: '#fff', borderRadius: '20px'}}>
+            <div className={unitsStyle.Onboarding__Container}>
                 <div style={{width: '100%', height: '72px', padding: '24px', borderBottom: '1px solid #e1e1e1', display: 'flex', justifyContent: 'space-between'}}>
                     <div style={{width: '100%', height: '100%', display: 'flex'}}>
                         <img src="/img/units/onboarding-title.png" width={24} height={24} />

@@ -1,16 +1,17 @@
+import buttonStyle from '../../style/units.module.css';
 
 export const DefaultButton = (props) => {
     const {buttonText, disabled, onClick} = props;
     return (
         disabled ?
         <button 
-            style={{width: '100%', height: '51px', background: '#e1e1e1', borderRadius: '10px', border: 'none', cursor: 'default'}}
+            className={buttonStyle.DefaultButton__Disabled}
             disabled={true}
         >
             <p className="h7 fc-gray-500">{buttonText}</p>
         </button> :
         <button 
-            style={{width: '100%', height: '51px', background: '#222', borderRadius: '10px', border: 'none'}}
+            className={buttonStyle.DefaultButton__Active}
             onClick={onClick}
         >
             <p className="h7 fc-white">{buttonText}</p>

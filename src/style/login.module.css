@@ -43,7 +43,6 @@
 .Login__InputWrap {
   width: 100%;
   max-width: 320px;
-  height: -moz-fit-content;
   height: fit-content;
 }
 @media screen and (max-width: 1240px) {
@@ -62,7 +61,6 @@
 .Login__Button, .Login__DemoButton, .Login__Button__active, .Login__Button__inactive {
   width: 100%;
   max-width: 320px;
-  height: -moz-fit-content;
   height: fit-content;
   border: none;
   border-radius: 10px;
@@ -94,4 +92,36 @@
 }
 .Signup__Input__error:focus-visible {
   outline: 2px solid #ff5555;
-}/*# sourceMappingURL=login.module.css.map */
+}
+
+.InputField__LabelWrap {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.InputField__SubFunc {
+  width: fit-content;
+  background: none;
+  border: none;
+}
+.InputField__PwInputWrap {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.InputField__VisibilityIcon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 16px;
+  cursor: pointer;
+}
+.InputField__ErrorWrap {
+  width: 100%;
+  display: flex;
+  margin-top: 6px;
+}
+
+/*# sourceMappingURL=login.module.css.map */

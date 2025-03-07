@@ -29,12 +29,12 @@ export const InputField = (props) => {
                 <label htmlFor={name} className="h11 fc-gray-600">
                         {labelText}
                 </label> :
-                <div style={{width: '100%', display: 'flex', justifyContent: 'space-between'}}>
+                <div className={signupStyle.InputField__LabelWrap}>
                     <label htmlFor={name} className="h11 fc-gray-600">
                         {labelText}
                     </label>
                     <button
-                        style={{width: 'fit-content', background: 'none', border: 'none'}} 
+                        className={signupStyle.InputField__SubFunc} 
                         onClick={subFunc}
                     >
                         <p className="h12 fc-prim-800">{subText}</p>
@@ -44,7 +44,7 @@ export const InputField = (props) => {
             <div className="spacing-8" />
             {
                 (name === 'password' || name === 'passwordConfirm') ?
-                <div style={{ width: '100%', height: '48px', display: 'flex', alignItems: 'center', position: 'relative'}}>
+                <div className={signupStyle.InputField__PwInputWrap}>
                     <input 
                         id={name} name={name} type={visibility ? 'text' : 'password'} placeholder={placeholderText}
                         className={valRes || valRes === '' ? signupStyle.Signup__Input : signupStyle.Signup__Input__error}
@@ -54,8 +54,7 @@ export const InputField = (props) => {
                     />
                     <img 
                         src={visibility ? '/img/units/visibility-visible.png' : '/img/units/visibility-not-visible.png'} 
-                        width={20} height={20} 
-                        style={{position: 'absolute', right: '16px', cursor: 'pointer'}} 
+                        className={signupStyle.InputField__VisibilityIcon}
                         onClick={() => setVisibility(!visibility)}
                         alt='visibility'
                     />
@@ -93,7 +92,7 @@ const getErrorMessages = (type) => {
     }
 
     return (
-        <div style={{width: '100%', display: 'flex', marginTop: '6px'}}>
+        <div className={signupStyle.InputField__ErrorWrap}>
             <img src='/img/units/input-error.png' width={13} height={13} />
             <div className="spacing-4" />
             <p className="h13 fc-warning">{message}</p>

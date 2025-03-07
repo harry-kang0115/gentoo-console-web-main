@@ -20,16 +20,15 @@ export const LogoInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>프로필</p>
+            <p className='h6 fc-gray-600 w-fit-content'>프로필</p>
             <div className='spacing-8' />
             <div>
                 <label htmlFor='profile' style={{position: 'relative'}}>
                     <img 
-                        src='/img/units/preview-logo-selection.png' width={32} height={32}
-                        style={{position: 'absolute', bottom: 2, left: 48, cursor: 'pointer'}}
+                        src='/img/units/preview-logo-selection.png'
+                        className={customStyle.CustomSet__LogoInput__Img}
                     />
-                    {/* <img src='/img/units/preview-logoinput.png' width={80} height={80} /> */}
-                    <img src={initLogo} width={80} height={80} style={{cursor: 'pointer'}}/>
+                    <img src={initLogo} width={80} height={80} className='pointer'/>
                 </label>
                 <input 
                     type='file' id='profile' name='profile' accept='.png, .jpg' 
@@ -48,7 +47,7 @@ export const NameInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>에이전트 이름</p>
+            <p className='h6 fc-gray-600 w-fit-content'>에이전트 이름</p>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__TextInputWrap}>
                 <input 
@@ -109,28 +108,27 @@ export const ColorInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>테마 색상</p>
+            <p className='h6 fc-gray-600 w-fit-content'>테마 색상</p>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__ColorInput__Wrap}>
                 {
                     background?.map((data, idx) => {
                         return (
-                            <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '2px'}}>
+                            <div key={idx} className={customStyle.CustomSet__ColorInput__Block}>
                                 <div className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}  onClick={(e) => handleOpenPicker(e, idx)} >
                                     <div className={customStyle.CustomSet__ColorInput__Circle} style={{background: `rgba(${data.red}, ${data.green}, ${data.blue}, ${data.alpha})`}} />
                                     <img 
                                         src={`${selected === idx ? '/img/units/custom-expanded.png' : '/img/units/custom-expand.png'}`} width={24} height={24} 
-                                        // onClick={(e) => handleOpenPicker(e, idx)} 
                                     />
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'start'}}>
+                                <div className={customStyle.CustomSet__ColorInput__NameWrap}>
                                     <p className='h12 fc-gray-500' style={{padding: '4px'}}>{colorName[idx]}</p>
                                     <CustomTooltip tipText={colorTooltipText[idx]}/>
                                 </div>
                                 {
                                     openPicker[idx] ?
-                                    <div style={{position: 'relative'}}>
-                                        <div style={{position: 'absolute', zIndex: 2}}>
+                                    <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
+                                        <div className={customStyle.CustomSet__ColorInput__Picker}>
                                             <div>
                                             <ChromePicker 
                                                 color={ background[idx].rgb }
@@ -138,7 +136,7 @@ export const ColorInput = (props) => {
                                             />
                                             </div>
                                         </div>
-                                        <div style={{position: 'fixed', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1}} onClick={(e) => {handleClosePicker(e)}} />
+                                        <div className={customStyle.CustomSet__ColorInput__PickerClose} onClick={(e) => {handleClosePicker(e)}} />
                                     </div> : 
                                     null
                                 }
@@ -156,7 +154,7 @@ export const GreetingInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>시작 문구</p>
+            <p className='h6 fc-gray-600 w-fit-content'>시작 문구</p>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__TextInputWrap}>
                 <input 
@@ -287,8 +285,8 @@ export const ExamplesInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
-                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>시작 예시 버튼</p>
+            <div className={customStyle.CustomSet__Title}>
+                <p className='h6 fc-gray-600 w-fit-content'>시작 예시 버튼</p>
                 <CustomTooltip tipText={"문구 변경 시 콘솔 ‘분석’ 탭 순위에 영향을 줄 수 있으며, 예시 버튼은 랜덤하게 3개만 표시됩니다."} />
             </div>
             <div className='spacing-8' />
@@ -304,34 +302,22 @@ export const ExamplesInput = (props) => {
                                                 {idx + 1}
                                             </p>
                                         </div>
-                                        <div style={{display: 'flex', alignItems: 'center', flex: '1 0 0', cursor: 'default'}}>
-                                            {
-                                                ex.generating ?
-                                                <p className='h7 fc-gray-400' style={{flex: '1 0 0', alignSelf: 'stretch', overflow: 'visible', whiteSpace: 'normal'}}>
-                                                    {ex.text}
-                                                </p> :
-                                                <p className='h7 fc-gray-800' style={{flex: '1 0 0', alignSelf: 'stretch', overflow: 'visible', whiteSpace: 'normal'}}>
-                                                    {ex.text}
-                                                </p>   
-                                            } 
+                                        <div className={customStyle.CustomSet__ExInput__ExTextWrap}>
+                                            <p className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}>
+                                                {ex.text}
+                                            </p>
                                         </div>
-                                        {
-                                            ex.generating ?
-                                            <div onClick={() => handleGenerate(ex.id)}>
-                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={true}/>
-                                            </div> :
-                                            <div onClick={() => handleGenerate(ex.id)} >
-                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={false}/>
-                                            </div>
-                                        }
+                                        <div onClick={() => handleGenerate(ex.id)}>
+                                            <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
+                                        </div> 
                                     </div>
                                     <div className='spacing-8'/>
-                                    { examples?.length !== 3 ? 
+                                    { examples?.length > 3 ? 
                                         <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
-                                            <img src='/img/units/close.png' width={12} height={12} alt='' style={{cursor: 'pointer'}}/> 
+                                            <img src='/img/units/close.png' width={12} height={12} alt='' className='pointer'/> 
                                         </div>
                                         : 
-                                        <div style={{ width: '28px'}}/>
+                                        <div className={customStyle.CustomSet__ExInput__padding}/>
                                     }
                                 </div>
                             )
@@ -380,37 +366,33 @@ export const CarouselTypeInput = (props) => {
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px'}}>
-                <p style={{width: 'fit-content'}} className='h6 fc-gray-600'>상품 표시 유형</p>
+            <div className={customStyle.CustomSet__Title}>
+                <p className='h6 fc-gray-600 w-fit-content'>상품 표시 유형</p>
                 <CustomTooltip tipText={"고객이 상품 추천을 요청했을 때 사용되는 답변 형태입니다"} />
             </div>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__CrsTypeScrollWrap}>
                 <div className={customStyle.CustomSet__CrsTypeScroll}>
                     <div className={customStyle.CustomSet__CrsTypeItems}>
-                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                        <div className={customStyle.CustomSet__CrsTypeItem}>
                             <label htmlFor='single'>
-                                <div 
-                                    className={`${customStyle.CustomSet__CrsType__single} ${selected === 'single' && customStyle.CustomSet__CrsType__activate}`}
-                                    // style={{border: '2px solid #bbb'}}
-                                >
+                                <div className={`${customStyle.CustomSet__CrsType__single} ${selected === 'single' && customStyle.CustomSet__CrsType__activate}`}>
                                     <img src='/img/units/custom-carousel-single.png' width={114} />
                                 </div>
                             </label>
                             <input 
                                 type='radio' id='single' name='carousel-type' value='single'
                                 className='visually-hidden'
-                                // disabled={true}
                                 onClick={(e) => {handleClickInput(e)}}
                             />
                             <div className='spacing-8' />
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                            <div className={customStyle.CustomSet__CrsType__NameWrap}>
                                 <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>단독형</p>
                                 <CustomTooltip tipText={"상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다."} />
                             </div>
                         </div>
                         <div className='spacing-8'/>
-                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                        <div className={customStyle.CustomSet__CrsTypeItem}>
                             <label htmlFor='carousel-horizontal'>
                                 <div className={`${customStyle.CustomSet__CrsType__horizontal} ${selected === 'carousel-horizontal' && customStyle.CustomSet__CrsType__activate}`}>
                                     <img src='/img/units/custom-carousel-horizontal.png' width={114} />
@@ -419,17 +401,16 @@ export const CarouselTypeInput = (props) => {
                             <input 
                                 type='radio' id='carousel-horizontal' name='carousel-type' value='carousel-horizontal'
                                 className='visually-hidden'
-                                //disabled={true}
                                 onClick={(e) => {handleClickInput(e)}}
                             />
                             <div className='spacing-8' />
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                            <div className={customStyle.CustomSet__CrsType__NameWrap}>
                                 <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
                                 <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 텍스트 위주로 상품을 보여주고자 할 때 적합합니다"} />
                             </div>
                         </div>
                         <div className='spacing-8'/>
-                        <div style={{textAlign: 'center', flexShrink: 0}}>
+                        <div className={customStyle.CustomSet__CrsTypeItem}>
                             <label htmlFor='carousel-vertical'>
                                 <div className={`${customStyle.CustomSet__CrsType__vertical} ${selected === 'carousel-vertical' && customStyle.CustomSet__CrsType__activate}`}>
                                     <img src='/img/units/custom-carousel-vertical.png' width={114} />
@@ -438,11 +419,10 @@ export const CarouselTypeInput = (props) => {
                             <input 
                                 type='radio' id='carousel-vertical' name='carousel-type' value='carousel-vertical'
                                 className='visually-hidden'
-                                //disabled={true}
                                 onClick={(e) => {handleClickInput(e)}}
                             />
                             <div className='spacing-8' />
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px'}}>
+                            <div className={customStyle.CustomSet__CrsType__NameWrap}>
                                 <p className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}>세로형</p>
                                 <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 세로 형태로 표시합니다. 이미지 위주로 상품을 보여주고자 할 때 적합합니다"} />
                             </div>
@@ -573,11 +553,11 @@ export const PositionRangeInput = (props) => {
 
     return (
         <div className={customStyle.CustomRange__Container}>
-            <label htmlFor={`pos${axis}`} className="h6 fc-gray-500" style={{minWidth: '26px'}}>
+            <label htmlFor={`pos${axis}`} className={`h6 fc-gray-500 ${customStyle.CustomRange__Label}`}>
                 {label}
             </label>
             <div className="spacing-16" />
-            <div style={{width: '100%', position: 'relative'}}>
+            <div className={customStyle.CustomRange__RangeWrap}>
                 <div className={customStyle.CustomRange__MarkerContainer}>
                     <div 
                         className={customStyle.CustomRange__Marker}

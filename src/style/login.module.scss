@@ -116,3 +116,39 @@
         }
     }
 }
+
+.InputField {
+    &__LabelWrap {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__SubFunc {
+        width: fit-content;
+        background: none;
+        border: none;
+    }
+
+    &__PwInputWrap {
+        width: 100%;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    &__VisibilityIcon {
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        right: 16px;
+        cursor: pointer;
+    }
+
+    &__ErrorWrap {
+        width: 100%;
+        display: flex;
+        margin-top: 6px;
+    }
+}
