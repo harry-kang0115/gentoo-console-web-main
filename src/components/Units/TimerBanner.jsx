@@ -7,9 +7,9 @@ export const TimerBanner = (props) => {
         return;
     } else if (initializeState < 2) {
         return (
-            <div style={{width: '198px', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
-                <div style={{width: '198px', height: '147px', background: '#fff', borderRadius: '10px', padding: '16px 0px'}}>
-                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <div className={unitStyle.TimerBanner__Container}>
+                <div className={unitStyle.TimerBanner__Training__Box}>
+                    <div className={unitStyle.TimerBanner__Training__Title}>
                         <img src='/img/units/onboard-modeling-badge.png' width={78} height={21} />
                         <div className='spacing-8' />
                         <p className='h8 fc-gray-700' style={{textAlign: 'center'}}>데이터 학습중</p>
@@ -17,7 +17,7 @@ export const TimerBanner = (props) => {
                     <div className='spacing-8' />
                     <p className='h12 fc-gray-600' style={{textAlign: 'center'}}>학습에는 1~2영업일이 소요됩니다</p>
                     <div className='spacing-12' />
-                    <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
+                    <div className={unitStyle.TimerBanner__Training__Gif}>
                         <img src='/img/units/gentoo-preparing.gif' width={112} height={60} />
                     </div>
                 </div>
@@ -25,9 +25,9 @@ export const TimerBanner = (props) => {
         )
     } else if (userAccessLevel === 0 && initializeState > 1) {
         return (
-            <div style={{width: '198px', height: 'fit-content', display: 'flex', justifyContent: 'center'}}>
-                <div style={{width: '198px', height: '140px', background: '#E0E6F3', borderRadius: '10px', padding: '12px 16px'}}>
-                    <div style={{display: 'flex', alignItems: 'center'}}>
+            <div className={unitStyle.TimerBanner__Container}>
+                <div className={unitStyle.TimerBanner__Trial__Box}>
+                    <div className={unitStyle.TimerBanner__Trial__Title}>
                         <img src='/img/units/onboard-trial-badge.png' width={50} height={21} />
                         <div className='spacing-8' />
                         <p className='h8 fc-gray-700'>체험 기간</p>
@@ -36,7 +36,7 @@ export const TimerBanner = (props) => {
                     <TimeProgress />
                     <div className='spacing-12' />
                     <button 
-                        style={{width: '100%', height: '41px', border: '1px solid #e1e1e1', background: '#fff', borderRadius: '8px'}}
+                        className={unitStyle.TimerBanner__Trial__CtaBtn}
                         onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}
                     >
                         <p className='h8 fc-gray-800'>유료 전환 신청하기</p>

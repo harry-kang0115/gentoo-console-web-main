@@ -126,6 +126,23 @@
 .Main__List__SubLabel__Content__selected p {
   color: #154cca;
 }
+.Main__Container {
+  width: 100%;
+  position: relative;
+}
+.Main__OutletWrap {
+  width: calc(100% - 230px);
+  height: calc(100% - 70px);
+  padding: 32px;
+  overflow-y: scroll;
+  position: relative;
+  top: 0;
+  left: 230px;
+}
+.Main__Outlet {
+  width: calc(100% - 272px);
+  overflow-y: scroll;
+}
 
 .TopNav__Container {
   width: calc(100% - 230px);

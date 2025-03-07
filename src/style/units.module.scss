@@ -757,6 +757,65 @@
     }
 }
 
+.TimerBanner {
+    &__Container {
+        width: 198px;
+        height: fit-content;
+        display: flex;
+        justify-content: center;
+    }
+
+    &__Training {
+
+        &__Box {
+            width: 198px;
+            border-radius: 10px;
+            height: 147px;
+            background: $color-white;
+            padding: $spacing16 0;
+        }
+
+        &__Title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__Gif {
+            width: 100%;
+            height: fit-content;
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    &__Trial {
+
+        &__Box {
+            width: 198px;
+            border-radius: 10px;
+            height: 140px;
+            background: $color-prim-100;
+            padding: $spacing12 $spacing16;
+        }
+
+        &__Title {
+            display: flex;
+            align-items: center;
+        }
+
+        &__CtaBtn {
+            width: 100%;
+            height: 41px;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
+            border-radius: 8px;
+        }
+    }
+    
+}
+
+
 .TimeProgress {
     &__Container {
         width: 100%;
@@ -1401,5 +1460,86 @@
         height: fit-content;
         background: $color-white;
         border-radius: 20px;
+    }
+
+    &__Header {
+        width: 100%;
+        height: 72px;
+        padding: 24px;
+        border-bottom: 1px solid $color-gray-300;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__Title {
+        width: 100%;
+        height: 100%;
+        display: flex;
+    }
+
+    &__Footer {
+        width: 100%;
+        height: 80px;
+        display: flex;
+        justify-content: flex-end;
+        padding: 16px;
+        border-top: 1px solid $color-gray-300;
+    }
+
+    &__Btn {
+        display: flex;
+        width: fit-content;
+        height: 48px;
+        border: none;
+        border-radius: 10px;
+        align-items: center;
+        background: $color-prim-800;
+        padding: 14px 16px;
+    }
+    
+}
+
+.Prep {
+
+    &__Container {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    &__Wrap {
+        width: 250px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    &__TextWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        cursor: default;
+    }
+
+    &__SmallText {
+        width: 250px;
+        text-align: center;
+        white-space: pre-line;
+    }
+
+    &__BetaCta {
+        display: flex;
+        width: fit-content;
+        height: 50px;
+        padding: 12px 20px;
+        align-items: center;
+        border-radius: 10px;
+        background: $color-gray-800;
+        cursor: pointer;
     }
 }

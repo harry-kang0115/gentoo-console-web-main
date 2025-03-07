@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import deployPreviewStyle from '../style/deployPreview.module.css';
 
 const DeployPreview = () => {
     const [searchParams] = useSearchParams();
@@ -11,35 +12,35 @@ const DeployPreview = () => {
         <>
             {
                 isMobile ?
-                <div style={{ width: '100%', overflowY: 'scroll', display: 'flex', justifyContent: 'center', position: 'relative'}}>
+                <div className={deployPreviewStyle.Mobile__Container}>
                     <img 
                         src='/img/deployPreview/background-mobile.png' 
-                        style={{width: '320px', height: 'auto'}} 
+                        className={deployPreviewStyle.Mobile__Background} 
                         alt="background"
                     />
                     <img 
                         src='/img/units/designmode-fb-mobile.png' 
-                        style={{
-                            width: '208px', 
-                            height: '60px', 
-                            position: 'fixed', 
-                            bottom: posY + 'px', 
-                            left: `calc(50% + (320px/2) - ${posX}px)`, 
-                            transform: 'translateX(-100%)',
-                            zIndex: 5
-                    }} 
+                        className={deployPreviewStyle.Mobile__Fb}
+                        style ={{
+                            '--posX': posX,
+                            '--posY': posY
+                        }} 
                         alt="gentoo-floating-preview"
                     />
                 </div> :
-                <div style={{ width: '100%', height: '100%', overflowY: 'scroll'}}>
+                <div className={deployPreviewStyle.Desktop__Container}>
                     <img 
                         src='/img/deployPreview/background.svg' 
-                        style={{width: '100%', height: 'auto'}} 
+                        className={deployPreviewStyle.Desktop__Background} 
                         alt="background"
                     />
                     <img 
                         src='/img/units/designmode-fb-desktop.png' 
-                        style={{width: '266px', height: '80px', position: 'absolute', bottom: posY + 'px', right: posX + 'px', zIndex: 5}} 
+                        className={deployPreviewStyle.Desktop__Fb}
+                        style={{
+                            '--posX': posX,
+                            '--posY': posY
+                        }} 
                         alt="gentoo-floating-preview"
                     />
                 </div>

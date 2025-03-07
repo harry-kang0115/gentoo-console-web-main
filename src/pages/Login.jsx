@@ -48,8 +48,8 @@ const Login = (props) => {
             <div className={loginStyle.Login__Left}>
                 <div className={loginStyle.Login__ImageWrap}>
                     <img 
-                        src='/img/login/login-graphic.png' width={'100%'}
-                        style={{position: 'absolute', bottom: 0, minWidth: '684px'}}
+                        src='/img/login/login-graphic.png'
+                        className={loginStyle.Login__Image}
                     />
                 </div>
             </div>
@@ -69,14 +69,6 @@ const Login = (props) => {
                         storeFunc={setInputId}
                         validation={false} 
                     />
-                    {/* <input
-                        className={loginStyle.Login__Input} 
-                        name='login-id' 
-                        type='text' 
-                        onChange={(e) => handleInputId(e)} 
-                        onKeyDown={(e) => {handleEnter(e)}}
-                        placeholder='아이디'
-                    ></input> */}
                 </div>
                 <div className='spacing-20' />
                 <div className={loginStyle.Login__InputWrap}>
@@ -91,23 +83,9 @@ const Login = (props) => {
                         subFunc={() => navigate('/reset')}
                         validation={false}
                     />
-                    {/* <input
-                        className={loginStyle.Login__Input} 
-                        name='login-pw' 
-                        type='password' 
-                        onChange={(e) => {handleInputPW(e)}} 
-                        onKeyDown={(e) => {handleEnter(e)}}
-                        placeholder='비밀번호'
-                    ></input> */}
                 </div>
                 <div className='spacing-24' />
-                {/* <button 
-                    className={(inputId && inputPW) ? loginStyle.Login__Button__active : loginStyle.Login__Button__inactive}
-                    onClick={(e) => {handleLogin(e)}}
-                >
-                    <p className='h6 fc-gray-500'>로그인</p>
-                </button> */}
-                <div style={{width: '320px'}}>
+                <div className={loginStyle.Login__BtnWrap}>
                     <DefaultButton 
                         buttonText={'로그인'} disabled={inputId.length === 0 || inputPW.length === 0} 
                         onClick={(e) => {
@@ -116,9 +94,6 @@ const Login = (props) => {
                     />
                 </div>
                 <div className='spacing-24' />
-                {/* <div className={loginStyle.Login__InputWrap} style={{height: '1px'}}>
-                    <div className={unitStyle.Break__Hr} />
-                </div> */}
                 <div className='spacing-16' />
                 <p className='h7 fc-gray-500'>기업 회원이 아니신가요?</p>
                 <div className='spacing-8' />

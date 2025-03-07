@@ -33,6 +33,13 @@
         overflow: hidden;
     }
 
+    &__Image {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        min-width: 684px;
+    }
+
     &__Right {
         width: 40%;
         height: 100%;
@@ -66,30 +73,16 @@
         padding: $spacing16;
     }
 
-    &__Button {
+    &__BtnWrap {
+        width: 320px;
+    }
+
+    &__DemoButton {
         width: 100%;
         max-width: 320px;
         height: fit-content;
         border: none;
         border-radius: 10px;
-
-        @media screen and (max-width: 1240px) {
-            max-width: 300px;
-        }
-
-        &__inactive {
-            @extend .Login__Button;
-            background: $color-gray-300;
-        }
-
-        &__active {
-            @extend .Login__Button;
-            background: $color-gray-800;
-        }
-    }
-
-    &__DemoButton {
-        @extend .Login__Button;
         height: 51px;
         border: 1px solid $color-gray-300;
         background: $color-white;

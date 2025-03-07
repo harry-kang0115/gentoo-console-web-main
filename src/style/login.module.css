@@ -27,6 +27,12 @@
   position: relative;
   overflow: hidden;
 }
+.Login__Image {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  min-width: 684px;
+}
 .Login__Right {
   width: 40%;
   height: 100%;
@@ -58,25 +64,15 @@
   border-radius: 10px;
   padding: 16px;
 }
-.Login__Button, .Login__DemoButton, .Login__Button__active, .Login__Button__inactive {
+.Login__BtnWrap {
+  width: 320px;
+}
+.Login__DemoButton {
   width: 100%;
   max-width: 320px;
   height: fit-content;
   border: none;
   border-radius: 10px;
-}
-@media screen and (max-width: 1240px) {
-  .Login__Button, .Login__DemoButton, .Login__Button__active, .Login__Button__inactive {
-    max-width: 300px;
-  }
-}
-.Login__Button__inactive {
-  background: #e1e1e1;
-}
-.Login__Button__active {
-  background: #222222;
-}
-.Login__DemoButton {
   height: 51px;
   border: 1px solid #e1e1e1;
   background: #ffffff;
