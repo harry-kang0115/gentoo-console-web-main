@@ -111,12 +111,15 @@ const Login = (props) => {
                 >
                     <p className='h6 fc-gray-500'>로그인</p>
                 </button> */}
-                <div style={{width: '320px'}}>
+                <div style={{width: '320px', height: '51px'}}>
                     <DefaultButton 
                         buttonText={'로그인'} disabled={inputId.length === 0 || inputPW.length === 0} 
                         onClick={(e) => {
                             handleLogin(e)
                         }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
                     />
                 </div>
                 <div className='spacing-24' />
