@@ -16,7 +16,6 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
 
 
     useEffect(() => {
-        console.log("clientKey", clientKey);
         async function fetchPaymentWidgets() {
             // ------  결제위젯 초기화 ------
             const tossPayments = await loadTossPayments(clientKey);
