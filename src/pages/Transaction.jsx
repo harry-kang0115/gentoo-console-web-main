@@ -36,17 +36,19 @@ const Transaction = () => {
             getAccountInfo(partnerId)
                 .then(res => storeInitData(res))
                 .then(navigate('/home'));
-        } else if (!accountObj.isPartner) {
-            // sign up if not partner yet
-            navigate('/signup');
-        } else if (accountObj.isPartner) {
-            navigate('/login');
-            // TODO: 자동 로그인 추가
-        } else if (accountObj.mallId === null) {
-            navigate('/login');
+        } else if (accountObj.isRedirect) {
+            if (accountObj.isPartner) {
+                navigate('/login');
+            } else {
+                navigate('/signup');
+            }
         } else {
-            // default
-            navigate('/login');
+            if (accountObj.isPartner) {
+                navigate('/login');
+                // TODO: 자동 로그인 추가
+            } else {
+                navigate('/login');
+            }
         }
     }, [])
 }
