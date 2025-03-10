@@ -40,8 +40,8 @@ export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) =>
                 headers: {}
             }
         )
-        console.log("postPaymentConfirm response", response.data);
-        return response.data;
+        console.log("postPaymentConfirm response", response);
+        return response;
     } catch (error) {
         console.error(`Error while calling postPaymentConfirm api: ${error}`);
     }

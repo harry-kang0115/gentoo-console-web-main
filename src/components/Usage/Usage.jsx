@@ -72,9 +72,9 @@ const Usage = () => {
                         {
                             paymentStatus ? (
                                 paymentStatus.status === 'success' ? (
-                                    <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                    <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
                                 ) : (
-                                    <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                    <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
                                 )
                             )
                             :

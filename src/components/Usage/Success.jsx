@@ -8,6 +8,7 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
     const paymentKey = paymentInfo.paymentKey;
     const orderId = paymentInfo.orderId;
     const amount = paymentInfo.amount;
+    const setPaymentStatus = paymentInfo.setPaymentStatus;
 
     const confirmPayment = async () => {
         // TODO: API를 호출해서 서버에게 paymentKey, orderId, amount를 넘겨주세요.
@@ -16,10 +17,15 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
         postPaymentConfirm(paymentInfo.shopId, paymentKey, orderId, amount)
             .then(res => {
                 console.log("postPaymentConfirm response", res);
-                setIsConfirmed(true);
+                if (res.status === 200) {
+                    setIsConfirmed(true);
+                } else {
+                    setPaymentStatus({ status: 'fail', params: res });
+                }
             })
             .catch(err => {
                 console.log("postPaymentConfirm error", err);
+                setPaymentStatus({ status: 'fail', params: err });
             })
     }
 
@@ -32,7 +38,6 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
-                        display: "none",
                         marginTop: "72px",
                         width: "100%",
                         maxWidth: "540px",
