@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import styles from "../../style/usage.module.css";
 
 const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
-    const clientKey = process.env.REACT_APP_TOSS_PAYMENT_CLIENT_KEY;
+    const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;
 
     const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
