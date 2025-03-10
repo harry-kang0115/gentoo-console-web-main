@@ -9,14 +9,18 @@ const Transaction = () => {
 
     const accountObj = {
         provider: searchParams.get('provider'),
-        mallId: searchParams.get('mallId'),
-        shopUserId: searchParams.get('userId'),
         isPartner: JSON.parse(searchParams.get('isPartner')),
+        isRedirect: JSON.parse(searchParams.get('isRedirect')),
+        partnerId: searchParams.get('partnerId'),
+        shopId: searchParams.get('shopId'),
+        mallId: searchParams.get('mallId'),
+        godomallMallId: searchParams.get('godomallMallId'),
         email: searchParams.get('email'),
+        phone: searchParams.get('phone'),
+        shopUserId: searchParams.get('userId'),
         shopName: searchParams.get('shopName'),
         companyName: searchParams.get('companyName'),
         presidentName: searchParams.get('presidentName'),
-        phone: searchParams.get('phone'),
         mallUrl: searchParams.get('mallUrl'),
         baseDomain: searchParams.get('baseDomain'),
     }

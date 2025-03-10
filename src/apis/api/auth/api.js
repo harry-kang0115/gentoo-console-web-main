@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const signup = async (inputList, mallId = '', shopUserId = '') => {
+export const signup = async (inputList, provider = '', mallId = '', shopUserId = '', godomallMallId = '') => {
     let payload = {};
     for (const [key, val] of Object.entries(inputList)) {
         payload[val.nameInput] = val.value;
@@ -17,8 +17,10 @@ export const signup = async (inputList, mallId = '', shopUserId = '') => {
         const versionData = versionResponse.data
 
         const response = await axios.post(
-            process.env.REACT_APP_SIGNUP_URL,
+            /* new signup api for all providers including 고도몰 (signup/email/cafe24 deprecated) */
+            process.env.REACT_APP_SIGNUP_ALL_URL,
             {
+                provider: provider,
                 email: payload.email,
                 password: payload.password,
                 partnerCompanyName: payload.partnerCompanyName,
@@ -30,6 +32,7 @@ export const signup = async (inputList, mallId = '', shopUserId = '') => {
                 cafe24MallId: mallId,
                 cafe24UserId: shopUserId,
                 cafe24DefaultShopNo: 1,
+                godomallMallId: godomallMallId,
                 
             },{
                 headers: {}
