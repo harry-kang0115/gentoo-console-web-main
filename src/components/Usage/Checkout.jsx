@@ -2,10 +2,8 @@ import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
 import styles from "../../style/usage.module.css";
 
-const clientKey = "test_gck_PBal2vxj81gwjkADM5XkV5RQgOAN";
-const generateRandomString = () => window.btoa(Math.random()).slice(0, 20);
-
 const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
+    const clientKey = process.env.REACT_APP_TOSS_PAYMENT_CLIENT_KEY;
 
     const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
@@ -18,6 +16,7 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
 
 
     useEffect(() => {
+        console.log("clientKey", clientKey);
         async function fetchPaymentWidgets() {
             // ------  결제위젯 초기화 ------
             const tossPayments = await loadTossPayments(clientKey);
