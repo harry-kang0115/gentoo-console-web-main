@@ -893,4 +893,10 @@
   border-bottom: 1px solid #e1e1e1;
 }
 
+.Divider {
+  width: 100%;
+  height: 1px;
+  background: #efefef;
+}
+
 /*# sourceMappingURL=units.module.css.map */

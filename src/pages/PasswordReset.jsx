@@ -109,13 +109,18 @@ const InputSection = (props) => {
             <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'column'}}>
                 <InputField name={'email'} type={'email'} labelText={'이메일(ID)'} placeholderText={'이메일을 입력해 주세요'} callbackFunc={handleValState} storeFunc={setEmail} />
                 <div className="spacing-24" />
-                <DefaultButton 
-                    buttonText={'인증메일 보내기'} disabled={!valState} 
-                    onClick={() => {
-                        getAccessCode(email)
-                            .then(handleNextStep)
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton 
+                        buttonText={'인증메일 보내기'} disabled={!valState} 
+                        onClick={() => {
+                            getAccessCode(email)
+                                .then(handleNextStep)
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
                 <div className="spacing-16" />
                 <p 
                     style={{width: '100', textAlign: 'center', cursor: 'pointer'}} 
@@ -158,14 +163,19 @@ const InputSection = (props) => {
                     </>
                 }
                 <div className="spacing-24" />
-                <DefaultButton 
-                    buttonText={'다음으로'} disabled={!valState} 
-                    onClick={() => {
-                        postAccessCode(email, accessCode)
-                            .then(res => handleNextStep())
-                            .catch(error => console.error('postaccesscode error, ', error));
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton 
+                        buttonText={'다음으로'} disabled={!valState} 
+                        onClick={() => {
+                            postAccessCode(email, accessCode)
+                                .then(res => handleNextStep())
+                                .catch(error => console.error('postaccesscode error, ', error));
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
                 <div className="spacing-16" />
                 <p 
                     style={{width: '100', textAlign: 'center', cursor: 'pointer'}} 
@@ -181,14 +191,19 @@ const InputSection = (props) => {
                 <div className="spacing-20" />
                 <InputField name={'passwordConfirm'} type={'password'} labelText={'새 비밀번호 확인'} placeholderText={'새 비밀번호를 재입력 해주세요'} callbackFunc={handleValState} password={password} />
                 <div className="spacing-24" />
-                <DefaultButton
-                    buttonText={'확인'} disabled={!valState}
-                    onClick={() => {
-                        postNewPassword(email, accessCode, password)
-                            .then(res => handleRedirect('/login'))
-                            .catch(error => console.error('postNewPassword error, ', error));
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton
+                        buttonText={'확인'} disabled={!valState}
+                        onClick={() => {
+                            postNewPassword(email, accessCode, password)
+                                .then(res => handleRedirect('/login'))
+                                .catch(error => console.error('postNewPassword error, ', error));
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
             </div>
         )
     }
