@@ -38,15 +38,6 @@
                 background: $color-gray-100;
             }
         }
-
-        &__RightSection {
-            display: flex;
-            position: relative;
-            width: fit-content;
-            min-width: 443px;
-            height: 70px;
-            border-bottom: 1px solid $color-gray-300;
-        }
     }
 
     &__Download {

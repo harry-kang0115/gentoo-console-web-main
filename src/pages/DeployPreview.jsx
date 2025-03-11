@@ -18,7 +18,7 @@ const DeployPreview = () => {
                         alt="background"
                     />
                     <img 
-                        src='/img/units/designmode-fb-mobile.png' 
+                        src='/img/units/deploypreview-fb-mobile.gif' 
                         style={{
                             width: '208px', 
                             height: '60px', 
@@ -38,8 +38,8 @@ const DeployPreview = () => {
                         alt="background"
                     />
                     <img 
-                        src='/img/units/designmode-fb-desktop.png' 
-                        style={{width: '266px', height: '80px', position: 'absolute', bottom: posY + 'px', right: posX + 'px', zIndex: 5}} 
+                        src='/img/units/deploypreview-fb-desktop.gif' 
+                        style={{width: '380px', height: '80px', position: 'absolute', bottom: posY + 'px', right: posX + 'px', zIndex: 5}} 
                         alt="gentoo-floating-preview"
                     />
                 </div>
