@@ -203,6 +203,7 @@
   background-color: #ffffff;
   border-radius: 10px;
   overflow: hidden;
+  min-width: 480px;
 }
 .CtaModal__Iframe {
   width: 100%;
@@ -210,6 +211,7 @@
   border: none;
   background-color: #ffffff;
   display: block;
+  min-width: 480px;
 }
 
 .selectedPlan__title {
@@ -226,6 +228,80 @@
 }
 .selectedPlan__cta:hover {
   background: #e1e1e1;
+}
+
+.Checkout__Wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  overflow: auto;
+}
+.Checkout__Container {
+  width: 100%;
+  max-width: 540px;
+}
+.Checkout__BtnWrap {
+  width: 100%;
+  padding: 0 24px;
+}
+.Checkout__Btn, .Checkout__Btn__primary {
+  width: 100%;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f2f4f6;
+  color: #4e5968;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+.Checkout__Btn__primary {
+  background-color: #3282f6;
+  color: #f9fcff;
+}
+.Checkout__Title {
+  margin-top: 32px;
+  margin-bottom: 0;
+  color: #191f28;
+  font-weight: bold;
+  font-size: 24px;
+}
+.Checkout__Description {
+  margin-top: 8px;
+  color: #4e5968;
+  font-size: 17px;
+  font-weight: 500;
+}
+.Checkout__ResponseSection {
+  width: 100%;
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 20px;
+}
+.Checkout__ResponseLabel {
+  font-weight: 600;
+  color: #333d48;
+  font-size: 17px;
+}
+.Checkout__ResponseText {
+  font-weight: 500;
+  color: #4e5968;
+  font-size: 17px;
+  padding-left: 16px;
+  word-break: break-word;
+  text-align: right;
+}
+.Checkout__ButtonGroup {
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
 }
 
 /*# sourceMappingURL=usage.module.css.map */
