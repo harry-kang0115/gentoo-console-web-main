@@ -1,4 +1,5 @@
 import axios from "axios";
+import { version } from "react";
 
 export const signup = async (inputList, provider = '', mallId = '', shopUserId = '', godomallMallId = '') => {
     let payload = {};
