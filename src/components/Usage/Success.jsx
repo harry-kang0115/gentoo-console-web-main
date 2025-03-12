@@ -33,16 +33,7 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
         <div className={styles.Checkout__Wrap}>
         {
             isConfirmed ? (
-                <div
-                    style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        marginTop: "72px",
-                        width: "100%",
-                        maxWidth: "540px",
-                    }}
-                >
+                <div className={styles.Success__Confirmed__Wrap}>
                     <img
                         src="https://static.toss.im/illusts/check-blue-spot-ending-frame.png"
                         width="120"
@@ -91,18 +82,7 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
                     </div>
                 </div>
             ) : (
-                <div 
-                    style = {{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        marginTop: "72px",
-                        height: "400px",
-                        justifyContent: "space-between",
-                        width: "100%",
-                        maxWidth: "540px",
-                    }}
-                >
+                <div className={styles.Success__Loading__Wrap}>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
                         <img
                             src="https://static.toss.im/lotties/loading-spot-apng.png"

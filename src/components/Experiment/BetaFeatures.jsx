@@ -65,13 +65,13 @@ export const BetaFeatures = (props) => {
                 </div>
                 <div className={unitsStyle.Divider} />
                 {/* 커스텀 프롬프트 타입폼으로 받기 */}
-                <div style={{display: 'flex', padding: '24px 0', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch'}}>
-                    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
                         <p className='h6 fc-gray-600'>커스텀 프롬프트 설정하기</p>
                         <div className='spacing-12'/>
                         <p className='h10 fc-gray-500'>고객 요청을 반영한 맞춤형 응답 설정 기능으로, 입력한 커스텀 프롬프트는 즉시 적용되지 않으며 검토 후 반영됩니다</p>
                     </div>
-                    <div style={{ display: 'flex', width: '169px', height: '44px'}}>
+                    <div className={expStyle.BetaFeatures__BtnWrap}>
                         <DefaultButton 
                             buttonText={'프롬프트 설정하기'} 
                             disabled={Number(userAccessLevel) === 0} 

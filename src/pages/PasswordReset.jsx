@@ -116,7 +116,7 @@ const InputSection = (props) => {
                     storeFunc={setEmail} 
                 />
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton 
                         buttonText={'인증메일 보내기'} disabled={!valState} 
                         onClick={() => {
@@ -176,7 +176,7 @@ const InputSection = (props) => {
                     </>
                 }
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton 
                         buttonText={'다음으로'} disabled={!valState} 
                         onClick={() => {
@@ -217,7 +217,7 @@ const InputSection = (props) => {
                     password={password} 
                 />
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton
                         buttonText={'확인'} disabled={!valState}
                         onClick={() => {

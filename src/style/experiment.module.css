@@ -53,5 +53,10 @@
 .BetaFeatures__SwitchImg__disabled {
   cursor: default;
 }
+.BetaFeatures__BtnWrap {
+  display: flex;
+  width: 169px;
+  height: 44px;
+}
 
 /*# sourceMappingURL=experiment.module.css.map */

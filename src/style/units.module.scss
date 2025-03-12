@@ -1381,8 +1381,11 @@
 
 .DefaultButton {
     &__Disabled {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
-        height: 51px;
+        height: 100%;
         background: $color-gray-300;
         border-radius: 10px;
         border: none;
@@ -1390,8 +1393,11 @@
     }
     
     &__Active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
-        height: 51px;
+        height: 100%;
         background: $color-gray-800;
         border-radius: 10px;
         border: none;

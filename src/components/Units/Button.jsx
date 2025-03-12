@@ -5,7 +5,7 @@ export const DefaultButton = (props) => {
     return (
         disabled ?
         <button 
-            style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: '#e1e1e1', borderRadius: '10px', border: 'none', cursor: 'default'}}
+            className={buttonStyle.DefaultButton__Disabled}
             disabled={true}
         >
             <p className={disabledTextClassName}>{buttonText}</p>
@@ -17,7 +17,7 @@ export const DefaultButton = (props) => {
             )}
         </button> :
         <button 
-            style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: '#222', borderRadius: '10px', border: 'none'}}
+            className={buttonStyle.DefaultButton__Active}
             onClick={onClick}
         >
             <p className={activeTextClassName}>{buttonText}</p>

@@ -41,7 +41,7 @@ const Usage = () => {
         if (planId) {
             const plan = usagePlans.find(plan => plan.id === planId);
             const newAmount = isMonthly ? plan.monthlyPrice * 10_000 : plan.yearlyPrice * 10_000;
-            const newItemName = isMonthly ? plan.name + ' 월 결제' : plan.name + ' 연 결제';
+            const newItemName = '젠투 ' + plan.name + (isMonthly ? ' 월 결제' : ' 연 결제');
             requestPayment(newAmount, paymentInfo.shopId, newItemName)
                 .then(res => {
                     setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});

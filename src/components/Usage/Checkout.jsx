@@ -83,9 +83,9 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
     <div className={styles.Checkout__Wrap}>
         <div className={styles.Checkout__Container}>
             {/* 결제 UI */}
-            <div id="payment-method" style={{ width: "100%" }} />
+            <div id="payment-method" className='w-100' />
             {/* 이용약관 UI */}
-            <div id="agreement" style={{ width: "100%" }} />
+            <div id="agreement" className='w-100' />
             <div className={styles.Checkout__BtnWrap}>
                 {/* 결제하기 버튼 */}
                 <button
