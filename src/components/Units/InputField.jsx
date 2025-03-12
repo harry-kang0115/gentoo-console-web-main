@@ -76,6 +76,38 @@ export const InputField = (props) => {
     )
 }
 
+export const CopyField = (props) => {
+
+    const {name, type, labelText, value, subText = '', subFunc = () => {}} = props;
+
+    return (
+        <>
+            {
+                subText.length === 0 ?
+                <label htmlFor={name} className="h11 fc-gray-600">
+                        {labelText}
+                </label> :
+                <div style={{width: '100%', display: 'flex', justifyContent: 'space-between'}}>
+                    <label htmlFor={name} className="h11 fc-gray-600">
+                        {labelText}
+                    </label>
+                    <button
+                        style={{width: 'fit-content', background: 'none', border: 'none'}} 
+                        onClick={subFunc}
+                    >
+                        <p className="h12 fc-prim-800">{subText}</p>
+                    </button>
+                </div>
+            }
+            <div className="spacing-8" />
+            <div style={{display: 'flex', height: '48px', padding: '14px 16px', alignItems: 'center', width: '100%', borderRadius: '10px', background: '#efefef', justifyContent: 'space-between'}}>
+                <p className="h7 fc-gray-800">{value}</p>
+                <img src='/img/units/copy.png' width={20} height={20} />
+            </div>
+        </>
+    )
+}
+
 const getErrorMessages = (type) => {
     let message;
     switch (type) {

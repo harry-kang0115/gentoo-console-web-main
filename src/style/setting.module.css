@@ -1,0 +1,16 @@
+.General__Container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.General__GeneralSetting {
+  width: 100%;
+  max-width: 1044px;
+  min-width: 954px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+/*# sourceMappingURL=setting.module.css.map */

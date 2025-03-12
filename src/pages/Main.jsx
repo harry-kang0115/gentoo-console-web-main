@@ -79,11 +79,18 @@ const Main = () => {
                 imgSrc: '/img/main/main-guide.png',
                 accessLevel: 0,
             },
-            {
+            /* {
                 id: 6,
                 path: '',
                 name: '로그아웃',
                 imgSrc: '/img/main/main-logout.png',
+                accessLevel: 0,
+            }, */
+            {
+                id: 6,
+                path: '/setting',
+                name: '설정',
+                imgSrc: '/img/main/main-setting.png',
                 accessLevel: 0,
             },
             {
@@ -162,6 +169,7 @@ const Main = () => {
                                                                     }
                                                                 }}
                                                                 checked={!route.child && location === route.path}
+                                                                onChange={() => {}}
                                                             />
                                                             <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
                                                                 <img src={route.imgSrc} width={18} />
@@ -187,6 +195,7 @@ const Main = () => {
                                                                             name='submenu'
                                                                             onClick={() => handleNavigate(subRoute.path)}
                                                                             checked={location === subRoute.path}
+                                                                            onChange={() => {}}
                                                                         />
                                                                         <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
                                                                             <div className='spacing-16' />
@@ -219,6 +228,7 @@ const Main = () => {
                                                             }
                                                         }}
                                                         checked={!routes.bottom[0].child && location === routes.bottom[0].path}
+                                                        onChange={() => {}}
                                                     />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
                                                         <img src={routes.bottom[0].imgSrc} width={18} />
@@ -264,7 +274,7 @@ const Main = () => {
                                             </div>
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
-                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={handleLogout} />
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[2].id + 1}`} type='radio' name='menu' onClick={() => { handleNavigate(routes.bottom[2].path); }} />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[2].id + 1}`}>
                                                         <img src={routes.bottom[2].imgSrc} width={18} />
                                                         <div className='spacing-16' />

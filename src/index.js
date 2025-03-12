@@ -19,6 +19,8 @@ import DesignMode from './components/Agent/DesignMode.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
+import Setting from './components/Setting/Setting.jsx';
+import General from './components/Setting/General.jsx';
 
 const basename = process.env.PUBLIC_URL;
 const routes = [
@@ -54,6 +56,24 @@ const routes = [
         path: 'experiment',
         element: <Experiment />,
       },
+    ]
+  },
+  {
+    path: 'setting',
+    element: <Setting />,
+    children: [
+      {
+        path: '',
+        element: <General />,
+      },
+      /* {
+        path: 'plans',
+        element: <Plans />,
+      }, */
+      /* { 현재의 Usage 를 Plans 으로 변경한 후, 새로운 Usage 페이지를 구현해야 함
+        path: 'usage',
+        element: <Usage />,
+      }, */
     ]
   },
   {

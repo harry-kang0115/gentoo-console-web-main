@@ -63,6 +63,10 @@ export const TopNav = (props) => {
                     setPage('실험실');
                     setIcon('/img/main/main-experiment.png');
                     break;
+                case location.includes('setting'):
+                    setPage('일반');
+                    setIcon('/img/main/main-general.png');
+                    break;
                 default:
                     setPage('젠투 에이전트');
                     setIcon('/img/main/main-gentoo-agent.png');
