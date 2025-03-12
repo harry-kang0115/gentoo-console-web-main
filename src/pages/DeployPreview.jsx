@@ -19,7 +19,7 @@ const DeployPreview = () => {
                         alt="background"
                     />
                     <img 
-                        src='/img/units/designmode-fb-mobile.png' 
+                        src='/img/units/deploypreview-fb-mobile.gif' 
                         className={deployPreviewStyle.Mobile__Fb}
                         style ={{
                             '--posX': posX,
@@ -35,7 +35,7 @@ const DeployPreview = () => {
                         alt="background"
                     />
                     <img 
-                        src='/img/units/designmode-fb-desktop.png' 
+                        src='/img/units/deploypreview-fb-desktop.gif' 
                         className={deployPreviewStyle.Desktop__Fb}
                         style={{
                             '--posX': posX,

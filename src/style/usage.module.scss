@@ -251,6 +251,7 @@
         background-color: $color-white;
         border-radius: 10px;
         overflow: hidden;
+        min-width: 480px;
     }
     
     &__Iframe {
@@ -259,6 +260,7 @@
         border: none;
         background-color: $color-white;
         display: block;
+        min-width: 480px;
     }
 }
 
@@ -279,5 +281,93 @@
             background: $color-gray-300;
         }
 
+    }
+}
+
+.Checkout {
+
+    &__Wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px;
+        overflow: auto;
+    }
+
+    &__Container {
+        width: 100%;
+        max-width: 540px;
+    }
+    
+    &__BtnWrap {
+        width: 100%;
+        padding: 0 24px;
+    }
+
+    &__Btn {
+        width: 100%;
+        padding: 11px 22px;
+        border: none;
+        border-radius:  8px;
+        background-color: #f2f4f6;
+        color: #4e5968;
+        font-weight: 600;
+        font-size: 17px;
+        cursor: pointer;
+
+        &__primary {
+            @extend .Checkout__Btn;
+            background-color: #3282f6;
+            color: #f9fcff;
+        }
+    }
+
+    &__Title {
+        margin-top: 32px;
+        margin-bottom: 0;
+        color: #191f28;
+        font-weight: bold;
+        font-size: 24px;
+    }
+
+    &__Description {
+        margin-top: 8px;
+        color: #4e5968;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    &__ResponseSection {
+        width: 100%;
+        margin-top: 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        font-size: 20px;
+    }
+
+    &__ResponseLabel {
+        font-weight: 600;
+        color: #333d48;
+        font-size: 17px;
+    }
+
+    &__ResponseText {
+        font-weight: 500;
+        color: #4e5968;
+        font-size: 17px;
+        padding-left: 16px;
+        word-break: break-word;
+        text-align: right;
+    }
+
+    &__ButtonGroup {
+        width: 100%;
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
     }
 }

@@ -137,6 +137,7 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
                 headers: {}
             }
         )
+        return response.data;
     } catch (error) {
         console.error(`Error while calling updateExperimentInfo api: ${error}`);
     }

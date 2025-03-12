@@ -792,7 +792,20 @@
 .WidgetSet__FbPos__AppScreen__mo {
   width: 240px;
   height: 480px;
-  border-radius: 30px 30px 0 0;
+  border-radius: 20px 20px 0 0;
+}
+.WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__mo, .WidgetSet__FbPos__FbImg__dt {
+  position: absolute;
+  bottom: calc(var(--fb-pos-bottom) * 0.75px);
+  right: calc(var(--fb-pos-right) * 0.75px);
+}
+.WidgetSet__FbPos__FbImg__dt {
+  width: 200px;
+  height: 60px;
+}
+.WidgetSet__FbPos__FbImg__mo {
+  width: 156px;
+  height: 45px;
 }
 .WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__mo, .WidgetSet__FbPos__FbImg__dt {
   position: absolute;
@@ -1030,6 +1043,12 @@
   min-width: 443px;
   height: 70px;
   border-bottom: 1px solid #e1e1e1;
+}
+
+.Divider {
+  width: 100%;
+  height: 1px;
+  background: #efefef;
 }
 
 .Alerts__InfoMsg__Container {

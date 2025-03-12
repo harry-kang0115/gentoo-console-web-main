@@ -116,13 +116,18 @@ const InputSection = (props) => {
                     storeFunc={setEmail} 
                 />
                 <div className="spacing-24" />
-                <DefaultButton 
-                    buttonText={'인증메일 보내기'} disabled={!valState} 
-                    onClick={() => {
-                        getAccessCode(email)
-                            .then(handleNextStep)
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton 
+                        buttonText={'인증메일 보내기'} disabled={!valState} 
+                        onClick={() => {
+                            getAccessCode(email)
+                                .then(handleNextStep)
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
                 <div className="spacing-16" />
                 <p 
                     className="h6 fc-prim-800 t-center-w100 pointer"
@@ -171,14 +176,19 @@ const InputSection = (props) => {
                     </>
                 }
                 <div className="spacing-24" />
-                <DefaultButton 
-                    buttonText={'다음으로'} disabled={!valState} 
-                    onClick={() => {
-                        postAccessCode(email, accessCode)
-                            .then(res => handleNextStep())
-                            .catch(error => console.error('postaccesscode error, ', error));
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton 
+                        buttonText={'다음으로'} disabled={!valState} 
+                        onClick={() => {
+                            postAccessCode(email, accessCode)
+                                .then(res => handleNextStep())
+                                .catch(error => console.error('postaccesscode error, ', error));
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
                 <div className="spacing-16" />
                 <p 
                     className="h6 fc-prim-800 t-center-w100 pointer"
@@ -207,14 +217,19 @@ const InputSection = (props) => {
                     password={password} 
                 />
                 <div className="spacing-24" />
-                <DefaultButton
-                    buttonText={'확인'} disabled={!valState}
-                    onClick={() => {
-                        postNewPassword(email, accessCode, password)
-                            .then(res => handleRedirect('/login'))
-                            .catch(error => console.error('postNewPassword error, ', error));
-                    }}
-                />
+                <div style={{height: '51px'}}>
+                    <DefaultButton
+                        buttonText={'확인'} disabled={!valState}
+                        onClick={() => {
+                            postNewPassword(email, accessCode, password)
+                                .then(res => handleRedirect('/login'))
+                                .catch(error => console.error('postNewPassword error, ', error));
+                            }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
+                    />
+                </div>
             </div>
         )
     }

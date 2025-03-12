@@ -91,6 +91,9 @@ const Login = (props) => {
                         onClick={(e) => {
                             handleLogin(e)
                         }}
+                        hasIcon={false}
+                        disabledTextClassName={'h7 fc-gray-500'}
+                        activeTextClassName={'h7 fc-white'}
                     />
                 </div>
                 <div className='spacing-24' />
