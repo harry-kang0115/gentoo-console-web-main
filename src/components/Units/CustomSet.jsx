@@ -433,7 +433,7 @@ export const CarouselTypeInput = (props) => {
             </div>
         </div>
     )
-} */
+}
 
 export const ExceptKeyword = (props) => {
     const {initKeywords, updateSetting} = props;
