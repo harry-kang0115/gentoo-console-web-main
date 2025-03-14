@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import unitsStyle from '../../style/units.module.css';
 
 const Onboarding = (props) => {
     const {setIsOnboardingEnable} = props;
@@ -29,25 +30,25 @@ const Onboarding = (props) => {
 
     return (
         <div 
-            style={{position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.4)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center'}}
+            className={unitsStyle.Onboarding__DimBg}
             onClick={()=>{
                 setIsOnboardingEnable(false)
                 sessionStorage.setItem('onboard', false);
             }}
         >
-            <div style={{width: '740px', height: 'fit-content', background: '#fff', borderRadius: '20px'}}>
-                <div style={{width: '100%', height: '72px', padding: '24px', borderBottom: '1px solid #e1e1e1', display: 'flex', justifyContent: 'space-between'}}>
-                    <div style={{width: '100%', height: '100%', display: 'flex'}}>
+            <div className={unitsStyle.Onboarding__Container}>
+                <div className={unitsStyle.Onboarding__Header}>
+                    <div className={unitsStyle.Onboarding__Title}>
                         <img src="/img/units/onboarding-title.png" width={24} height={24} />
                         <div className="spacing-8" />
                         <p className="h4 fc-gray-700">젠투 도입 절차 안내</p>
                     </div>
-                    <img src="/img/units/close.png" width={19} height={19} style={{cursor: 'pointer'}}/>
+                    <img src="/img/units/close.png" width={19} height={19} className='pointer'/>
                 </div>
                 <img src={imgSrc} width={740} height={486} />
-                <div style={{width: '100%', height: '80px', display: 'flex', justifyContent: 'flex-end', padding: '16px', borderTop: '1px solid #e1e1e1'}}>
+                <div className={unitsStyle.Onboarding__Footer}>
                     <button 
-                        style={{display: 'flex', width: 'fit-content', height: '48px', border: 'none', borderRadius: '10px', alignItems: 'center', background: '#154cca', padding: '14px 16px'}}
+                        className={unitsStyle.Onboarding__Btn}
                         onClick={()=>{
                             setIsOnboardingEnable(false)
                             sessionStorage.setItem('onboard', false);

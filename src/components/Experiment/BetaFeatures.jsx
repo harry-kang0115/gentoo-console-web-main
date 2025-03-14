@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
 import unitsStyle from '../../style/units.module.css';
 import { updateExperimentInfo } from '../../apis/services/create/api';
+import expStyle from '../../style/experiment.module.css';
 import { DefaultButton } from '../Units/Button';
+
 export const BetaFeatures = (props) => {
     const {compProps} = props;
     const setIsContentOpen = compProps.setIsContentOpen;
@@ -36,10 +38,10 @@ export const BetaFeatures = (props) => {
     }, [initExpSettings]);
 
     return (
-        <div>
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'stretch'}}>
-                <div style={{display: 'flex', padding: '24px 0', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch'}}>
-                    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+        <>
+            <div className={expStyle.BetaFeatures__Container}>
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
                         <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
                         <div className='spacing-12'/>
                         <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
@@ -48,26 +50,28 @@ export const BetaFeatures = (props) => {
                         Number(userAccessLevel) > 0 ? (
                             <img 
                                 src={tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                                width={50} 
-                                height={30} 
-                                style={{cursor: 'pointer'}}
+                                className={expStyle.BetaFeatures__SwitchImg__active}
                                 onClick={handleSwitchClick}
                                 alt=''
                             />
                         ) : (
-                            <img src='/img/units/switch-disabled-off.png' width={50} height={30} style={{cursor: 'default'}}/>
+                            <img 
+                                src='/img/units/switch-disabled-off.png' 
+                                className={expStyle.BetaFeatures__SwitchImg__disabled}
+                                alt=''
+                            />
                         )
                     }
                 </div>
                 <div className={unitsStyle.Divider} />
                 {/* 커스텀 프롬프트 타입폼으로 받기 */}
-                <div style={{display: 'flex', padding: '24px 0', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch'}}>
-                    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
                         <p className='h6 fc-gray-600'>커스텀 프롬프트 설정하기</p>
                         <div className='spacing-12'/>
                         <p className='h10 fc-gray-500'>고객 요청을 반영한 맞춤형 응답 설정 기능으로, 입력한 커스텀 프롬프트는 즉시 적용되지 않으며 검토 후 반영됩니다</p>
                     </div>
-                    <div style={{ display: 'flex', width: '169px', height: '44px'}}>
+                    <div className={expStyle.BetaFeatures__BtnWrap}>
                         <DefaultButton 
                             buttonText={'프롬프트 설정하기'} 
                             disabled={Number(userAccessLevel) === 0} 
@@ -82,7 +86,7 @@ export const BetaFeatures = (props) => {
                     </div>
                 </div>
             </div>
-            <div className={agentStyle.AgentCustom__ButtonWrap} style={{padding: '48px 0 12px 0'}}>
+            <div className={agentStyle.AgentCustom__ButtonWrap__betaFeatures}>
                 {
                     userAccessLevel > 0 ? (
                         <button 
@@ -106,6 +110,6 @@ export const BetaFeatures = (props) => {
                     )
                 }
             </div>
-        </div>
+        </>
     );
 };

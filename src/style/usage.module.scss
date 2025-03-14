@@ -271,8 +271,6 @@
 
     &__item {
         background: $color-gray-100;
-        border-left: 1px solid $color-gray-300;
-        border-right: 1px solid $color-gray-300;
     }
 
     &__cta {
@@ -371,5 +369,42 @@
         flex-direction: column;
         justify-content: center;
         gap: 16px;
+    }
+}
+
+.Success {
+    &__Confirmed {
+        
+        &__Wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 72px;
+            width: 100%;
+            max-width: 540px;
+        }
+    }
+
+    &__Loading {
+        &__Wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 72px;
+            height: 400px;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 540px;
+        }
+    }
+}
+
+.Fail {
+    &__Wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 540px;
     }
 }

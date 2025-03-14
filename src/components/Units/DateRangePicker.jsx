@@ -2,6 +2,7 @@ import React, {useState, forwardRef} from "react";
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import '../../style/react-datepicker.css';
+import unitsStyle from '../../style/units.module.css';
 
 const DateRangePicker = (props) => {
     const { startDate, endDate, setStartDate, setEndDate } = props;
@@ -27,7 +28,6 @@ const DateRangePicker = (props) => {
                 className={className} 
                 onClick={onClick} 
                 ref={ref} 
-                style={{ display: 'flex', width: '265px', height: '42px', padding: '0 16px', background: 'white', border: '1px solid #E1E1E1', borderRadius: '8px', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer'}}
             >
                 <p className='h10 fc-gray-700'>
                 {value}
@@ -38,8 +38,8 @@ const DateRangePicker = (props) => {
     );
 
     return (
-        <div style={{ display: 'flex', width: '265px', alignItems: 'center'}}>
-            <div className='react-datepicker-wrapper' style={{width: '265px', height: '42px'}}>
+        <div className={unitsStyle.DateRangePicker__Container}>
+            <div className={unitsStyle.DateRangePicker__Wrap}>
                 <DatePicker
                     selected={startDate}
                     dateFormat="yyyy/MM/dd"
@@ -48,7 +48,7 @@ const DateRangePicker = (props) => {
                     endDate={endDate}
                     selectsRange
                     maxDate={new Date()}
-                    customInput={<CustomPicker className='custom-picker'/>}
+                    customInput={<CustomPicker className={unitsStyle.DateRangePicker__CustomPicker}/>}
                     onCalendarClose={handleCalendarClose}
                     onCalendarOpen={handleCalendarOpen}
                 />

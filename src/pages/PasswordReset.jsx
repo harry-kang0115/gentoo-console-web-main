@@ -106,10 +106,17 @@ const InputSection = (props) => {
 
     if (step === 1) {
         return (
-            <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'column'}}>
-                <InputField name={'email'} type={'email'} labelText={'이메일(ID)'} placeholderText={'이메일을 입력해 주세요'} callbackFunc={handleValState} storeFunc={setEmail} />
+            <div className={style.PasswordReset__InputSection__Container}>
+                <InputField 
+                    name={'email'} 
+                    type={'email'} 
+                    labelText={'이메일(ID)'} 
+                    placeholderText={'이메일을 입력해 주세요'} 
+                    callbackFunc={handleValState} 
+                    storeFunc={setEmail} 
+                />
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton 
                         buttonText={'인증메일 보내기'} disabled={!valState} 
                         onClick={() => {
@@ -123,20 +130,26 @@ const InputSection = (props) => {
                 </div>
                 <div className="spacing-16" />
                 <p 
-                    style={{width: '100', textAlign: 'center', cursor: 'pointer'}} 
-                    className="h6 fc-prim-800"
+                    className="h6 fc-prim-800 t-center-w100 pointer"
                     onClick={() => handleRedirect('/login')}
                 >로그인 페이지로 돌아가기</p>
             </div>
         )
     } else if (step === 2) {
         return (
-            <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'column'}}>
-                <InputField name={'accessCode'} type={'text'} labelText={'인증코드'} placeholderText={'인증코드를 입력해 주세요'} callbackFunc={handleValState} storeFunc={setAccessCode} />
+            <div className={style.PasswordReset__InputSection__Container}>
+                <InputField 
+                    name={'accessCode'} 
+                    type={'text'} 
+                    labelText={'인증코드'} 
+                    placeholderText={'인증코드를 입력해 주세요'} 
+                    callbackFunc={handleValState} 
+                    storeFunc={setAccessCode} 
+                />
                 <div className="spacing-8" />
-                <div style={{width: '100%', height: '60px', padding: '12px 16px', border: '1px solid #e1e1e1', borderRadius: '10px'}}>
-                    <div style={{width: '100%', height: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                        <div style={{width:'fit-content', display: 'flex', alignItems: 'center'}}>
+                <div className={style.PasswordReset__InputSection__TimerContainer}>
+                    <div className={style.PasswordReset__InputSection__TimerWrap}>
+                        <div className={style.PasswordReset__InputSection__TimerText}>
                             <img src="/img/units/clock.png" width={20} height={20} />
                             <div className="spacing-4" />
                             <p className="h8 fc-gray-600">남은 시간</p>
@@ -144,7 +157,7 @@ const InputSection = (props) => {
                             <FiveMinuteTimer setTimeoutState={setTimeoutState} period={300} reset={reset}/>
                         </div>
                         <button 
-                            style={{width: '119px', height: '35px', background: '#f6f6f6', border: 'none', borderRadius: '6px'}}
+                            className={style.PasswordReset__InputSection__TimerBtn}
                             onClick={() => {
                                 getAccessCode(email)
                                     .then(res => setReset(prev => prev + 1))
@@ -163,7 +176,7 @@ const InputSection = (props) => {
                     </>
                 }
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton 
                         buttonText={'다음으로'} disabled={!valState} 
                         onClick={() => {
@@ -178,20 +191,33 @@ const InputSection = (props) => {
                 </div>
                 <div className="spacing-16" />
                 <p 
-                    style={{width: '100', textAlign: 'center', cursor: 'pointer'}} 
-                    className="h6 fc-prim-800"
+                    className="h6 fc-prim-800 t-center-w100 pointer"
                     onClick={() => handleRedirect('/login')}
                 >로그인 페이지로 돌아가기</p>
             </div>
         )
     } else {
         return (
-            <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'column'}}>
-                <InputField name={'password'} type={'password'} labelText={'새 비밀번호'} placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} callbackFunc={handleValState} storeFunc={setPassword} />
+            <div className={style.PasswordReset__InputSection__Container}>
+                <InputField 
+                    name={'password'} 
+                    type={'password'} 
+                    labelText={'새 비밀번호'} 
+                    placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'} 
+                    callbackFunc={handleValState} 
+                    storeFunc={setPassword} 
+                />
                 <div className="spacing-20" />
-                <InputField name={'passwordConfirm'} type={'password'} labelText={'새 비밀번호 확인'} placeholderText={'새 비밀번호를 재입력 해주세요'} callbackFunc={handleValState} password={password} />
+                <InputField 
+                    name={'passwordConfirm'} 
+                    type={'password'} 
+                    labelText={'새 비밀번호 확인'} 
+                    placeholderText={'새 비밀번호를 재입력 해주세요'} 
+                    callbackFunc={handleValState} 
+                    password={password} 
+                />
                 <div className="spacing-24" />
-                <div style={{height: '51px'}}>
+                <div className={style.PasswordReset__BtnWrap}>
                     <DefaultButton
                         buttonText={'확인'} disabled={!valState}
                         onClick={() => {

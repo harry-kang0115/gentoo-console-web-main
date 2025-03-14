@@ -8,15 +8,7 @@ export const FailPage = ({paymentInfo, setPaymentInfo}) => {
 
     return (
         <div className={styles.Checkout__Wrap}>
-            <div 
-                style = {{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    width: "100%",
-                    maxWidth: "540px",
-                }}
-            >
+            <div className={styles.Fail__Wrap}>
                 <img
                     src="https://static.toss.im/lotties/error-spot-apng.png"
                     width="120"
