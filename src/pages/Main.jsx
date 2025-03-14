@@ -1,5 +1,3 @@
-import styled from 'styled-components';
-import { colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
@@ -286,11 +284,11 @@ const Main = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div style={{ width: '100%', position: 'relative' }}>
+                            <div className={mainStyle.Main__Container}>
                                 <TopNav />
-                                <OutletWrap>
-                                    <Outlet style={{ width: 'calc(100% - 272px)', overflowY: 'scroll' }} />
-                                </OutletWrap>
+                                <div className={mainStyle.Main__OutletWrap}>
+                                    <Outlet className={mainStyle.Main__Outlet}/>
+                                </div>
                             </div>
                         </div>
                 }
@@ -298,57 +296,5 @@ const Main = () => {
         </>
     )
 };
-
-
-const OutletWrap = styled.div`
-    width: calc(100% - 230px);
-    // height: calc(100vh - 60px - 16px);
-    height: calc(100% - 70px);
-    padding: 32px;
-    overflow-y: scroll;
-    position: relative;
-    top: 0;
-    left: 230px;
-`
-
-const LogoutModal = styled.div`
-    position: absolute;
-    top: 40%;
-    left: 40%;
-    width: 300px;
-    height: 150px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 1px 1px 3px ${colors.fontGray};
-    z-index: 10;
-
-    span {
-        position: relative;
-        top: 5%;
-        left: 90%;
-        cursor: pointer;
-    }
-
-    p {
-        text-align: center;
-        position: relative;
-        top: 16%;
-    }
-
-    button {
-        position: relative;
-        top: 22%;
-        left: 17%;
-        width: 30%;
-        margin: 4px;
-        background-color: ${colors.backDark};
-        border: none;
-        padding: 4px 8px;
-        border-radius: 5px;
-        font-size: 12px;
-    }
-
-`
-
 
 export default Main

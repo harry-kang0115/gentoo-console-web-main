@@ -19,8 +19,8 @@ export const usagePlans = [
     {
         id: 3,
         name: 'Expert',
-        monthlyPrice: 288,
-        yearlyPrice: 360,
+        monthlyPrice: 360,
+        yearlyPrice: 288,
         discount: 20,
         ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/H8dwMulP',
     },

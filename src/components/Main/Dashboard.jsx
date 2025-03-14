@@ -1,4 +1,4 @@
-import { useEffect, useState, forwardRef } from 'react';
+import { useEffect, useState } from 'react';
 import { ARPPUChart, CartNPurchaseChart, ConversationChart, ConversionRateChart, SalesChart, UsersChart, FunnelChart } from './DashboardCharts';
 import dashboardStyle from '../../style/dashboard.module.css';
 import Dropdown from '../Units/Dropdown';
@@ -67,6 +67,7 @@ const Dashboard = () => {
                 if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) {
                     newNoData[2] = true;
                 }
+                /* 퍼널 차트 에러 대비: 모든 데이터가 5 이하인 경우 로그 처리 모듈 에러 발생, 임시로 No Data 처리 */
                 const tooSmallValues = res[2][0].series.data.filter(data => data.y < 6);
                 if (tooSmallValues.length === 5) {
                     newNoData[2] = true;
@@ -109,24 +110,59 @@ const Dashboard = () => {
             <div className={dashboardStyle.DBLineGraphS__Container}>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body} style={{width: '342px'}}>
-                        <SalesChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={0} startDate={startDate} endDate={endDate}/>
+                        <SalesChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={0} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <UsersChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={1} startDate={startDate} endDate={endDate}/>
+                        <UsersChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={1} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversionRateChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={2} startDate={startDate} endDate={endDate}/>
+                        <ConversionRateChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={2} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                 </div>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversationChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={3} startDate={startDate} endDate={endDate}/>
+                        <ConversationChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={3} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ARPPUChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={4} startDate={startDate} endDate={endDate}/>
+                        <ARPPUChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={4} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                 </div>
             </div>
@@ -140,13 +176,13 @@ const Dashboard = () => {
                     {
                         dbLineGraphLTextContents.map((title, key) => (
                             <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
-                                <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
+                                <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
                                 <div className='spacing-16'/>
                                 {
                                     isLoading ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
-                                        <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
+                                        <p className='h3 fc-gray-800 t-center-w100'>
                                             {
                                                 noData[1] ? `No data` :
                                                     (dashboardData?.lineL[0].textDatas[key].unitPosition === 'prefix' 
@@ -161,7 +197,13 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__line}>
-                    <CartNPurchaseChart isLoading={isLoading} noData={noData[1]} data={dashboardData?.lineL} startDate={startDate} endDate={endDate} />
+                    <CartNPurchaseChart 
+                        isLoading={isLoading} 
+                        noData={noData[1]} 
+                        data={dashboardData?.lineL} 
+                        startDate={startDate} 
+                        endDate={endDate}
+                    />
                 </div>
                 <div className={dashboardStyle.DBGraphL__Footer}>
                     <div className={dashboardStyle.DBGraphL__Legend}>
@@ -187,13 +229,13 @@ const Dashboard = () => {
                     {
                         dbBarGraphLTextContents.map((title, key) => (
                             <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
-                                <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
+                                <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
                                 <div className='spacing-16'/>
                                 {
                                     isLoading ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
-                                        <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
+                                        <p className='h3 fc-gray-800 t-center-w100'>
                                             {
                                                 noData[2] ? `No data` :
                                                     (dashboardData?.barL[0].textDatas[key].unitPosition === 'prefix' 
@@ -208,7 +250,11 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__bar}>
-                    <FunnelChart isLoading={isLoading} noData={noData[2]} data={dashboardData?.barL}/>
+                    <FunnelChart 
+                        isLoading={isLoading} 
+                        noData={noData[2]} 
+                        data={dashboardData?.barL}
+                    />
                 </div>
             </div>
         </div>

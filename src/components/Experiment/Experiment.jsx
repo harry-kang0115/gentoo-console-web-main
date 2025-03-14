@@ -8,6 +8,7 @@ import { ConfirmModal } from '../Units/Modal';
 import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import designModeStyle from '../../style/designMode.module.css';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
+import expStyle from '../../style/experiment.module.css';
 
 const Experiment = () => {
     const partnerId = sessionStorage.getItem('ptid');
@@ -85,8 +86,8 @@ const Experiment = () => {
                     </div>
                 </div>
             }
-            <div style={{width: '100%', height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                <div style={{width: '100%', maxWidth: '1044px', minWidth: '954px', marginLeft: 'auto', marginRight: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative'}}>
+            <div className={expStyle.Experiment__Container}>
+                <div className={expStyle.Experiment__Wrap}>
                     <TopAccodian 
                         title={'기능 설정'} 
                         badgeText={'Beta'} 
@@ -97,7 +98,7 @@ const Experiment = () => {
                 </div>
                 {
                     isToastVisible &&
-                    <div style={{position: 'absolute', bottom: '80px', display: 'flex', width: '100%', justifyContent: 'center'}}>
+                    <div className={expStyle.Toast__Block}>
                         <Toast status={'success'} message={'변경 사항이 반영되었습니다'} isLinkable={false} />
                     </div>
                 }

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
 import { AgentCustom } from '../Agent/AgentCustom';
 import { WidgetSet } from '../Agent/WidgetSet';
@@ -52,7 +51,6 @@ export const TopAccodian = (props) => {
                     }
                 </div>
                 <img 
-                    //onClick={() => {openContents()}}
                     src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24} 
                     className='pointer'
                 />

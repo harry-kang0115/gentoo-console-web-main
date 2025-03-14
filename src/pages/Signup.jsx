@@ -115,9 +115,9 @@ const Signup = () => {
     }
     
     return (
-        <div style={{width: '100%', height: 'fit-content', background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around', padding: '56px'}}>
-            <div style={{width: '472px', height: 'fit-content', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
-                <div style={{width: '360px', minHeight: '152px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+        <div className={signupStyle.Signup__Container}>
+            <div className={signupStyle.Signup__Wrap}>
+                <div className={signupStyle.Signup__Header}>
                     <img src="/img/units/gentoo-symbol.png" width={56} height={56} />
                     <div className="spacing-24" />
                     <p className="h4 fc-gray-700">회원 정보를 입력해주세요</p>
@@ -126,7 +126,7 @@ const Signup = () => {
                     <p className="h7 fc-gray-600">인공지능 점원 젠투가 생성됩니다</p>
                 </div>
                 <div className="spacing-24" />
-                <div style={{width: '360px', height: 'fit-content', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px'}}>
+                <div className={signupStyle.Signup__InputSection}>
                     {
                         Object.keys(inputList).map((key, idx) => {
                             return (
@@ -150,8 +150,8 @@ const Signup = () => {
                     }
                 </div>
                 <div className="spacing-24" />
-                <div style={{width: '360px', height: 'fit-content', display: 'flex', alignItems: 'center', gap: '4px'}}>
-                    <div style={{width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <div className={signupStyle.Signup__Privacy}>
+                    <div className={signupStyle.Signup__PrivacyCheck}>
                         <img src={enableCheck ? (checkStatus ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png') : '/img/units/checkcircle-disabled.png'} width={20} height={20} onClick={handleClickCheck}/>
                     </div>
                     <p className={enableCheck ? "h10 fc-gray-700" : "h10 fc-gray-400"}>
@@ -184,9 +184,8 @@ const InputComp = (props) => {
         const helpMessage = getErrorMessages(nameInput);
         if (helpType === 'error') {
             return (
-                <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <div style={{ height: '6px'}}/>
-                    <div style={{width: '100%', display: 'flex'}}>
+                <div className={signupStyle.Signup__ErrorMsg}>
+                    <div className={signupStyle.Signup__IconMsg}>
                         <img src='/img/units/input-error.png' width={13} height={13} />
                         <div className="spacing-4" />
                         <p className="h13 fc-warning">{helpMessage}</p>
@@ -195,9 +194,8 @@ const InputComp = (props) => {
             )
         } else if (helpType === 'success') {
             return (
-                <div>
-                    <div style={{ height: '6px'}}/>
-                    <div style={{width: '100%', display: 'flex'}}>
+                <div className={signupStyle.Signup__GuideMsg}>
+                    <div className={signupStyle.Signup__IconMsg}>
                         <img src='/img/units/input-success.png' width={13} height={13} />
                         <div className="spacing-4" />
                         <p className="h13 fc-positive-900">{helpMessage}</p>
@@ -206,8 +204,7 @@ const InputComp = (props) => {
             )
         } else if (helpType === 'default') {
             return (
-                <div>
-                    <div style={{ height: '6px'}}/>
+                <div className={signupStyle.Signup__GuideMsg}>
                     <p className="h13 fc-gray-500">{helpMessage}</p>
                 </div>
             )
@@ -265,14 +262,14 @@ const InputComp = (props) => {
     }
 
     return (
-        <div style={{width: '360px', height: 'fit-content', minHeight: '70px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between'}}>
+        <div className={signupStyle.Signup__InputComp}>
             <label htmlFor={id} className="h11 fc-gray-600" style={{marginBottom: '6px'}}>
                 {labelText}
                 <span className="h11 fc-warning">*</span>
             </label>
             {
                 (id === 'signup-input-1' || id === 'signup-input-2') ?
-                <div style={{ width: '100%', height: '48px', display: 'flex', alignItems: 'center', position: 'relative'}}>
+                <div className={signupStyle.Signup__PwInputWrap}>
                     <input 
                         type={visibility ? 'text' : 'password'} name={nameInput} id={id} 
                         placeholder={placeholder}
@@ -309,8 +306,7 @@ const InputComp = (props) => {
                     getHelpMessage(errorState)
                 :
                     needGuideMsg ?
-                        <div>
-                            <div style={{ height: '6px'}}/>
+                        <div className={signupStyle.Signup__GuideMsg}>
                             <p className="h13 fc-gray-500">{guideMsg}</p>
                         </div>
                     :
@@ -345,9 +341,9 @@ const SignupButton = (props) => {
     
     if (isActive) {
         return (
-            <div style={{width: '360px', height: '51px', minHeight: '51px'}}>
+            <div className={signupStyle.Signup__Button__Wrap}>
                 <button 
-                    style={{width: '100%', height: '100%', border: 'none', borderRadius: '10px', background: '#222'}}
+                    className={signupStyle.Signup__Button__active}
                     onClick={() => {handleSubmit()}}
                 >
                     <p className="h6 fc-white">가입하기</p>
@@ -356,9 +352,9 @@ const SignupButton = (props) => {
         )
     } else {
         return (
-            <div style={{width: '360px', height: '51px', minHeight: '51px'}}>
+            <div className={signupStyle.Signup__Button__Wrap}>
                 <button 
-                    style={{width: '100%', height: '100%', border: 'none', borderRadius: '10px', background: '#e1e1e1'}}
+                    className={signupStyle.Signup__Button__disabled}
                     disabled={true}
                     onClick={(e) => {alert('rrr')}}
                 >
