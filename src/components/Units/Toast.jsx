@@ -2,8 +2,7 @@ import { useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
 
 const Toast = (props) => {
-    const { status, message, isLinkable } = props;
-    const [ isVisible, setIsVisible ] = useState(true);
+    const { status, message, isLinkable, isVisible, setIsVisible } = props;
     let statusImg = '';
 
     switch (status) {

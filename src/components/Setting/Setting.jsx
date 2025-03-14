@@ -29,13 +29,13 @@ const Setting = () => {
                 imgSrc: '/img/main/main-plans.png',
                 accessLevel: 0,
             },
-            {
+            /* {
                 id: 2,
                 path: '/setting/usage',
                 name: '사용량',
                 imgSrc: '/img/main/main-usage.png',
                 accessLevel: 0,
-            },
+            }, */
         ],
         bottom: [
             {
@@ -154,9 +154,9 @@ const Setting = () => {
                             </div>
                         </div>
                     </div>
-                    <div style={{ width: '100%', position: 'relative' }}>
+                    <div className={mainStyle.Main__Container}>
                         <TopNav />
-                        <div style={{ width: 'calc(100% - 230px)', height: 'calc(100% - 70px)', padding: '32px', overflowY: 'scroll', position: 'relative', top: '0px', left: '230px' }}>
+                        <div className={mainStyle.Main__OutletWrap}>
                             <Outlet />
                         </div>
                     </div>

@@ -1,12 +1,18 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import settingStyle from '../../style/setting.module.css';
 import agentStyle from '../../style/agent.module.css';
 import { TopAccodian } from '../Units/Accodian';
 import { InputField, CopyField } from '../Units/InputField';
+import Toast from '../Units/Toast';
 
 const General = () => {
 
     const [isContentOpen, setIsContentOpen] = useState([true, true]);
+    const [isCopyToastVisible, setIsCopyToastVisible] = useState(false);
+
+    useEffect(() => {
+        console.log("isCopyToastVisible", isCopyToastVisible);
+    }, [isCopyToastVisible])
 
     const defaultInfoProps = {
         isContentOpen: isContentOpen[0],
@@ -16,6 +22,7 @@ const General = () => {
     const externalKeyProps = {
         isContentOpen: isContentOpen[1],
         setIsContentOpen: setIsContentOpen,
+        setIsCopyToastVisible: setIsCopyToastVisible,
     }
 
     return (
@@ -37,6 +44,12 @@ const General = () => {
                     compProps={externalKeyProps}
                 />
             </div>
+            {
+                isCopyToastVisible &&
+                <div className={settingStyle.Toast__Block}>
+                    <Toast status={'copy'} message={'클립보드에 복사되었습니다'} isLinkable={false} isVisible={isCopyToastVisible} setIsVisible={setIsCopyToastVisible} />
+                </div>
+            }
         </div>
     )
 }
@@ -105,7 +118,19 @@ export const DefaultInfo = () => {
     )
 }
 
-export const ExternalKey = () => {
+export const ExternalKey = (props) => {
+
+    const {compProps} = props;
+    const setIsCopyToastVisible = compProps.setIsCopyToastVisible;
+
+    // external key = shopId ?
+    const externalKey = sessionStorage.getItem('sid');
+
+    const handleCopy = () => {
+        navigator.clipboard.writeText(externalKey);
+        setIsCopyToastVisible(true);
+    }
+
     return (
         <>
             <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
@@ -113,7 +138,8 @@ export const ExternalKey = () => {
                     name='external-key'
                     type='text' 
                     labelText='External Key' 
-                    value='1234567890'
+                    value={externalKey}
+                    handleCopy={handleCopy}
                 />
             </div>
             <div className='spacing-12'/>
