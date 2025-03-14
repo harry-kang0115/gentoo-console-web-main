@@ -14,13 +14,6 @@ export const WidgetSet = (props) => {
         let clickedButtonCopy = [...clickedButton];
         clickedButtonCopy[buttonId] = !clickedButtonCopy[buttonId];
         setClickedButton(clickedButtonCopy);
-    } */
-
-    const handleButtonClick = (id) => {
-        const buttonId = id;
-        let clickedButtonCopy = [...clickedButton];
-        clickedButtonCopy[buttonId] = !clickedButtonCopy[buttonId];
-        setClickedButton(clickedButtonCopy);
     }
 
     return (
