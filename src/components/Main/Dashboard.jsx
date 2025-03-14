@@ -1,11 +1,4 @@
-import styled from 'styled-components';
-import { colorSet, colors } from '../../style/colorVar';
-import { getCardData, getWAU } from '../../apis/api/kpis';
-import { getCardDataList, getWAUList } from '../../apis/services/kpis';
-import { useEffect, useState, forwardRef } from 'react';
-//import { ClickRateChart, FunnelChart } from './Charts';
-import { TopNav, TopNavDLST } from './TopNav';
-import { ChartBox, ChartTitle, Container, FlexContainer, GridContainer, Spacer, TextDeco } from '../../style/Units';
+import { useEffect, useState } from 'react';
 import { ARPPUChart, CartNPurchaseChart, ConversationChart, ConversionRateChart, SalesChart, UsersChart, FunnelChart } from './DashboardCharts';
 import dashboardStyle from '../../style/dashboard.module.css';
 import Dropdown from '../Units/Dropdown';
@@ -74,6 +67,7 @@ const Dashboard = () => {
                 if ((res[2].length === 0) || (res[2][0].series.data.length === 0) || (res[2][0].textDatas[0].value === null)) {
                     newNoData[2] = true;
                 }
+                /* 퍼널 차트 에러 대비: 모든 데이터가 5 이하인 경우 로그 처리 모듈 에러 발생, 임시로 No Data 처리 */
                 const tooSmallValues = res[2][0].series.data.filter(data => data.y < 6);
                 if (tooSmallValues.length === 5) {
                     newNoData[2] = true;
@@ -116,24 +110,59 @@ const Dashboard = () => {
             <div className={dashboardStyle.DBLineGraphS__Container}>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body} style={{width: '342px'}}>
-                        <SalesChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={0} startDate={startDate} endDate={endDate}/>
+                        <SalesChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={0} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <UsersChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={1} startDate={startDate} endDate={endDate}/>
+                        <UsersChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={1} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversionRateChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={2} startDate={startDate} endDate={endDate}/>
+                        <ConversionRateChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={2} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                 </div>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversationChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={3} startDate={startDate} endDate={endDate}/>
+                        <ConversationChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={3} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ARPPUChart isLoading={isLoading} noData={noData[0]} data={dashboardData?.lineS} dbLineGraphSIdx={4} startDate={startDate} endDate={endDate}/>
+                        <ARPPUChart 
+                            isLoading={isLoading} 
+                            noData={noData[0]} 
+                            data={dashboardData?.lineS} 
+                            dbLineGraphSIdx={4} 
+                            startDate={startDate} 
+                            endDate={endDate}
+                        />
                     </div>
                 </div>
             </div>
@@ -147,13 +176,13 @@ const Dashboard = () => {
                     {
                         dbLineGraphLTextContents.map((title, key) => (
                             <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
-                                <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
+                                <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
                                 <div className='spacing-16'/>
                                 {
                                     isLoading ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
-                                        <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
+                                        <p className='h3 fc-gray-800 t-center-w100'>
                                             {
                                                 noData[1] ? `No data` :
                                                     (dashboardData?.lineL[0].textDatas[key].unitPosition === 'prefix' 
@@ -168,7 +197,13 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__line}>
-                    <CartNPurchaseChart isLoading={isLoading} noData={noData[1]} data={dashboardData?.lineL} startDate={startDate} endDate={endDate} />
+                    <CartNPurchaseChart 
+                        isLoading={isLoading} 
+                        noData={noData[1]} 
+                        data={dashboardData?.lineL} 
+                        startDate={startDate} 
+                        endDate={endDate}
+                    />
                 </div>
                 <div className={dashboardStyle.DBGraphL__Footer}>
                     <div className={dashboardStyle.DBGraphL__Legend}>
@@ -194,13 +229,13 @@ const Dashboard = () => {
                     {
                         dbBarGraphLTextContents.map((title, key) => (
                             <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
-                                <p className='h6 fc-gray-600' style={{ width: '100%', textAlign: 'center' }}>{title}</p>
+                                <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
                                 <div className='spacing-16'/>
                                 {
                                     isLoading ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
-                                        <p className='h3 fc-gray-800' style={{ width: '100%', textAlign: 'center' }} >
+                                        <p className='h3 fc-gray-800 t-center-w100'>
                                             {
                                                 noData[2] ? `No data` :
                                                     (dashboardData?.barL[0].textDatas[key].unitPosition === 'prefix' 
@@ -215,7 +250,11 @@ const Dashboard = () => {
                     }
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__bar}>
-                    <FunnelChart isLoading={isLoading} noData={noData[2]} data={dashboardData?.barL}/>
+                    <FunnelChart 
+                        isLoading={isLoading} 
+                        noData={noData[2]} 
+                        data={dashboardData?.barL}
+                    />
                 </div>
             </div>
         </div>
@@ -243,101 +282,5 @@ const fillMultiSeriesMissingDates = (multiSeries) => {
 
     return filledSeries;
 }
-
-
-
-/* 이하 레거시 */
-
-const KPICard = styled.div`
-    width: 310px;
-    height: 132px;
-    background: ${colorSet.prim50};
-    border-radius: 5px;
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.25);
-`
-
-
-const Board = styled.div`
-    background-color: ${colors.base};
-    margin: 8px;
-    border-radius: 10px;
-`
-
-const GridBoard = styled(Board)`
-    display: grid;
-    grid-template-columns: ${props => props.$gridCol || ""};
-    grid-template-rows: ${props => props.$gridRow || ""};
-    grid-column-start: ${props => props.$gridColStart || ""};
-    grid-column-end: ${props => props.$gridColEnd || ""};
-`
-
-const InfoPannel = styled.div`
-    width: 100%;
-    padding: 48px 40px;
-`
-
-const Content = styled.div`
-    width: 100%;
-    margin-bottom: 48px;
-
-    h1 {
-        font-size: 40px;
-        font-weight: 900;
-
-        span {
-            font-size: 24px;
-        }
-    }
-`
-
-const FunnelTable = styled.table`
-    width: calc(100% - 100px);
-    height: 80px;
-    margin-left: 80px;
-    margin-right: 20px;
-    text-align: center;
-    font-size: 16px;
-`
-
-const SubBoard = styled.div`
-    width: 100%;
-    // background-color: green;
-    // margin: 4px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-`
-
-const KPILabel = styled.p`
-    font-size: ${props => props.$fontSize || "0.8rem"};
-    font-weight: ${props => props.$fontWeight || 800};
-    line-height: 1.5;
-`
-
-const InfoIcon = styled.img`
-    width: 16px;
-    margin: 0 4px;
-`
-
-const InfoModal = styled.span`
-    position: absolute;
-    width: ${props => props.$width || "140px"};
-    padding: 8px;
-    border-radius: 5px;
-    background-color: ${colors.backDark};
-    color: ${colors.fontGray};
-    font-size: 12px;
-    word-break: keep-all;
-    z-index: 10;
-`
-
-const HeadIcon = styled.div`
-    width: 40px;
-    height: 40px;
-    margin-top: 8px;
-    background: url("/img/dashboard/trending_up_FILL0_wght700_GRAD0_opsz48.svg");
-`
 
 export default Dashboard

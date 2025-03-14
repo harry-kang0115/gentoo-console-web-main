@@ -1,12 +1,9 @@
-import styled from 'styled-components';
-import { colorSet, colors } from '../style/colorVar';
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
 import { TopNav } from '../components/Main/TopNav';
 import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Login from './Login';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
 import { storeInitData } from "../apis/services/init";
@@ -35,18 +32,6 @@ const Main = () => {
                 name: '젠투 에이전트',
                 imgSrc: '/img/main/main-gentoo-agent.png',
                 accessLevel: 0,
-                // child: [
-                //     {
-                //         id: 0,
-                //         path: `/agent/create/${encodeURIComponent(partnerId)}`,
-                //         name: '젠투 에이전트 생성',
-                //     },
-                //     {
-                //         id: 1,
-                //         path: `/agent/list/${encodeURIComponent(partnerId)}`,
-                //         name: '젠투 에이전트 리스트',
-                //     }
-                // ]
             },
             {
                 id: 1,
@@ -75,20 +60,6 @@ const Main = () => {
                 //         name: '젠투 에이전트 분석',
                 //     }
                 // ]
-            },
-            {
-                id: 10,
-                path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
-                name: '세그멘테이션',
-                imgSrc: '/img/main/main-messages.png',
-                accessLevel: 4,
-                child: [
-                    {
-                        id: 0,
-                        path: `/home/messages/segment/${encodeURIComponent(partnerId)}`,
-                        name: '세그먼트 리스트',
-                    }
-                ]
             },
         ],
         bottom: [
@@ -303,11 +274,11 @@ const Main = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div style={{ width: '100%', position: 'relative' }}>
+                            <div className={mainStyle.Main__Container}>
                                 <TopNav />
-                                <OutletWrap>
-                                    <Outlet style={{ width: 'calc(100% - 272px)', overflowY: 'scroll' }} />
-                                </OutletWrap>
+                                <div className={mainStyle.Main__OutletWrap}>
+                                    <Outlet className={mainStyle.Main__Outlet}/>
+                                </div>
                             </div>
                         </div>
                 }
@@ -315,57 +286,5 @@ const Main = () => {
         </>
     )
 };
-
-
-const OutletWrap = styled.div`
-    width: calc(100% - 230px);
-    // height: calc(100vh - 60px - 16px);
-    height: calc(100% - 70px);
-    padding: 32px;
-    overflow-y: scroll;
-    position: relative;
-    top: 0;
-    left: 230px;
-`
-
-const LogoutModal = styled.div`
-    position: absolute;
-    top: 40%;
-    left: 40%;
-    width: 300px;
-    height: 150px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 1px 1px 3px ${colors.fontGray};
-    z-index: 10;
-
-    span {
-        position: relative;
-        top: 5%;
-        left: 90%;
-        cursor: pointer;
-    }
-
-    p {
-        text-align: center;
-        position: relative;
-        top: 16%;
-    }
-
-    button {
-        position: relative;
-        top: 22%;
-        left: 17%;
-        width: 30%;
-        margin: 4px;
-        background-color: ${colors.backDark};
-        border: none;
-        padding: 4px 8px;
-        border-radius: 5px;
-        font-size: 12px;
-    }
-
-`
-
 
 export default Main

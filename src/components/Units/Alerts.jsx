@@ -1,7 +1,8 @@
+import alertsStyle from '../../style/units.module.css';
 
 export const InfoMessage = (props) => {
     return (
-        <div style={{width: 'fit-content', height: 'fit-content', padding: '10px 16px', background: '#efefef', borderRadius: '8px'}}>
+        <div className={alertsStyle.Alerts__InfoMsg__Container}>
             <div style={{display: 'flex'}}>
                 <img src="/img/units/info.png" width={16} height={16} />
                 <div className="spacing-4" />
@@ -13,11 +14,11 @@ export const InfoMessage = (props) => {
 
 export const ErrorMessage = (props) => {
     return (
-        <div style={{width: 'fit-content', height: 'fit-content', padding: '8px 16px', background: '#FDF1E7', borderRadius: '8px' }}>
-            <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+        <div className={alertsStyle.Alerts__ErrorMsg__Container}>
+            <div className={alertsStyle.Alerts__ErrorMsg__Wrap}>
                 <img src="/img/units/error.png" width={16} height={16} />
                 <div className="spacing-4" />
-                <p className="h12" style={{color: '#C85824', whiteSpace: 'pre-wrap'}}>{props.text}</p>
+                <p className={`h12 ${alertsStyle.Alerts__ErrorMsg__Text}`}>{props.text}</p>
             </div>
         </div>
     )
@@ -25,10 +26,10 @@ export const ErrorMessage = (props) => {
 
 export const ErrorText = (props) => {
     return (
-        <div style={{width: 'fit-content', height: 'fit-content', display: 'flex'}}>
+        <div className={alertsStyle.Alerts__ErrorText__Wrap}>
             <img src="/img/units/toast-error.png" width={16} height={16} />
             <div className="spacing-4" />
-            <p className="h10 fc-warning" style={{whiteSpace: 'pre-wrap'}}>{props.text}</p>
+            <p className={`h10 fc-warning ${alertsStyle.Alerts__ErrorText__Text}`}>{props.text}</p>
         </div>
     )
 }

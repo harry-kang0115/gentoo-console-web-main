@@ -2,7 +2,7 @@ import designModeStyle from '../../style/designMode.module.css';
 import { useEffect, useState } from "react";
 import { fetchChatbotInfo, updateChatbotInfo } from "../../apis/services/create/api";
 import { TopAccodian } from "../Units/Accodian"
-import { AgentCustom } from "./AgentCreate";
+import { AgentCustom } from "./AgentCustom.jsx";
 import { WidgetSet } from "./WidgetSet";
 import { chatBotInitSettings } from "../../data/unitsData";
 import Toast from "../Units/Toast";
@@ -37,7 +37,6 @@ const DesignMode = () => {
     }
 
     const updateSetting = (key, newValue) => {
-        //console.log(key, newValue);
         setInitSettings((prev) => {
             if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
 
@@ -85,6 +84,7 @@ const DesignMode = () => {
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
+                    updateSetting('mobilePosition', res.mobilePosition);
                 } else {
                     updateSetting('profileImg', res.profileImg);
                     updateSetting('name', res.name);
@@ -94,6 +94,7 @@ const DesignMode = () => {
                     updateSetting('exceptKeyword', res.exceptKeyword);
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
+                    updateSetting('mobilePosition', res.mobilePosition);
                 }
             })
     }, [])

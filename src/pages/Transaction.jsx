@@ -9,14 +9,18 @@ const Transaction = () => {
 
     const accountObj = {
         provider: searchParams.get('provider'),
-        mallId: searchParams.get('mallId'),
-        shopUserId: searchParams.get('userId'),
         isPartner: JSON.parse(searchParams.get('isPartner')),
+        isRedirect: JSON.parse(searchParams.get('isRedirect')),
+        partnerId: searchParams.get('partnerId'),
+        shopId: searchParams.get('shopId'),
+        mallId: searchParams.get('mallId'),
+        godomallMallId: searchParams.get('godomallMallId'),
         email: searchParams.get('email'),
+        phone: searchParams.get('phone'),
+        shopUserId: searchParams.get('userId'),
         shopName: searchParams.get('shopName'),
         companyName: searchParams.get('companyName'),
         presidentName: searchParams.get('presidentName'),
-        phone: searchParams.get('phone'),
         mallUrl: searchParams.get('mallUrl'),
         baseDomain: searchParams.get('baseDomain'),
     }
@@ -32,13 +36,19 @@ const Transaction = () => {
             getAccountInfo(partnerId)
                 .then(res => storeInitData(res))
                 .then(navigate('/home'));
-        } else if (accountObj.mallId === null) {
-            navigate('/login');
-        } else if (accountObj.isPartner) {
-            navigate('/login');
-            // TODO: 자동 로그인 추가
-        } else if (!accountObj.isPartner) {
-            navigate('/signup');
+        } else if (accountObj.isRedirect) {
+            if (accountObj.isPartner) {
+                navigate('/login');
+            } else {
+                navigate('/signup');
+            }
+        } else {
+            if (accountObj.isPartner) {
+                navigate('/login');
+                // TODO: 자동 로그인 추가
+            } else {
+                navigate('/login');
+            }
         }
     }, [])
 }
