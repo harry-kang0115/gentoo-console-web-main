@@ -1,5 +1,6 @@
 .Signup__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   display: flex;
@@ -10,6 +11,7 @@
 }
 .Signup__Wrap {
   width: 472px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -26,6 +28,7 @@
 }
 .Signup__InputSection {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -35,6 +38,7 @@
 }
 .Signup__Privacy {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -49,6 +53,7 @@
 }
 .Signup__InputComp {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   min-height: 70px;
   display: flex;
@@ -111,6 +116,4 @@
 }
 .Signup__Button__active {
   background: #222222;
-}
-
-/*# sourceMappingURL=signup.module.css.map */
+}/*# sourceMappingURL=signup.module.css.map */

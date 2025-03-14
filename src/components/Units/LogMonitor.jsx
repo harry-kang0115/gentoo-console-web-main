@@ -1,7 +1,7 @@
 export const LogMonitor = (props) => {
     const { logRef, networkLog } = props;
     return (
-        <div style={{ width: '390px', height: '754px', background: 'lightgray', borderRadius: '25px', marginLeft: '16px', padding: '16px', overflow: 'hidden' }}>
+        <div style={{ width: '390px', height: '700px', background: 'lightgray', borderRadius: '25px', marginLeft: '16px', padding: '16px', overflow: 'hidden' }}>
             <p className='h4 fc-gray-800'>Configuration</p>
             <ul style={{ listStyle: 'inside', paddingLeft: '4px' }}>
                 <li className='h9 fc-gray-800'>partnerId:

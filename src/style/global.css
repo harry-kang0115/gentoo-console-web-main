@@ -51,6 +51,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
+input::-moz-placeholder {
+  margin: 0;
+  font-family: "pretendard", sans-serif;
+}
+
 h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
@@ -431,6 +436,7 @@ ul, ol {
 }
 
 .w-fit-content {
+  width: -moz-fit-content;
   width: fit-content;
 }
 
@@ -468,6 +474,4 @@ ul, ol {
 g:focus,
 path:focus {
   outline: none !important;
-}
-
-/*# sourceMappingURL=global.css.map */
+}/*# sourceMappingURL=global.css.map */
