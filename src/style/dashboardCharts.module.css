@@ -11,6 +11,19 @@
   display: flex;
   align-items: center;
 }
+.DBLineGraphS__NoChartWrap {
+  width: 100%;
+  height: 182px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.DBLineGraphS__ChartWrap {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: block;
+}
 .DBLineGraphS__GraphWrap {
   display: flex;
   flex-direction: column;
@@ -35,6 +48,13 @@
   flex-direction: column;
   position: relative;
 }
+.DBLineGraphL__NoChartWrap {
+  width: 100%;
+  height: 335px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .DBLineGraphL__Date, .DBLineGraphL__Date__right, .DBLineGraphL__Date__left {
   position: absolute;
   top: 313px;
@@ -50,4 +70,13 @@
 .DBBarGraphL__Container {
   display: flex;
   flex-direction: column;
-}/*# sourceMappingURL=dashboardCharts.module.css.map */
+}
+.DBBarGraphL__NoChartWrap {
+  width: 100%;
+  height: 495px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*# sourceMappingURL=dashboardCharts.module.css.map */

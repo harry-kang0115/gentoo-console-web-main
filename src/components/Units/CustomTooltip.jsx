@@ -35,13 +35,12 @@ export const CustomTooltip = (props) => {
             <div 
                 className={unitsStyle.CustomTooltip__TipBox}
                 style={{
-                    position: 'fixed',
-                    top: `${rect.bottom}px`,
-                    left: `${rect.left + rect.width/2}px`,
-                    transform: 'translateX(calc(-50% + 12px))'
+                    '--rect-bottom': rect.bottom,
+                    '--rect-left': rect.left,
+                    '--rect-width': rect.width,
                 }}
             >
-                <p className='h10 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
+                <p className={`${unitsStyle.CustomTooltip__TipText} h10 fc-gray-300`}>
                     {tipText}
                 </p>
             </div>,
@@ -76,17 +75,23 @@ export const CustomRefreshTooltip = (props) => {
         setTipVisible(false);
     }
 
+    useEffect(() => {
+        if (isGenerating) {
+            setTipVisible(false);
+        }
+    }, [isGenerating]);
+
     return (
-        <div className={unitsStyle.CustomTooltip__Wrap} style={{width: '28px', height: '28px'}}>
+        <div className={unitsStyle.CustomTooltip__RefreshWrap}>
             {
                 isGenerating ?
-                <img src='/img/units/spinner_28px.gif' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{cursor: 'default'}}/> :
-                <img src='/img/units/refresh-default.png' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{cursor: 'pointer'}}/>
+                <img src='/img/units/spinner_28px.gif' width={28} height={28} className='default-cursor'/> :
+                <img src='/img/units/refresh-default.png' width={28} height={28} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className='pointer'/>
             }
             {
                 tipVisible ?
                 <div className={unitsStyle.CustomTooltip__RefreshTipBox}>
-                    <p className='h12 fc-gray-300' style={{ textAlign: 'start', whiteSpace: 'pre-wrap'}}>
+                    <p className={`${unitsStyle.CustomTooltip__RefreshTipText} h12 fc-gray-300`}>
                         {tipText}
                     </p>
                 </div> :
