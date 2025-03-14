@@ -10,9 +10,10 @@ import { requestPayment } from '../../apis/api/payment/api.js';
 const Usage = () => {
     const userAccessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
+    const ptid = sessionStorage.getItem('ptid');
     const shopId = sessionStorage.getItem('sid');
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
-    const [modalState, setModalState] = useState(false);
+    const [modalState, setModalState] = useState({status: false, ctaLink: ''});
     const [selectedPlanId, setSelectedPlanId] = useState(0);
     const [paymentStatus, setPaymentStatus] = useState(null); // 'success', 'fail', or null (e.g. { status: 'success', params: res })
     const [paymentInfo, setPaymentInfo] = useState({
@@ -24,6 +25,8 @@ const Usage = () => {
         setPaymentStatus: setPaymentStatus,
         paymentKey: null,
     });
+    const isProd = window.location.hostname === 'console.gentooai.com';
+    const isGentoo = ptid === '6718be2310310e41ab5276ef';
 
     useEffect(() => {
         if (Number(userAccessLevel) > 3) {
@@ -45,42 +48,45 @@ const Usage = () => {
             requestPayment(newAmount, paymentInfo.shopId, newItemName)
                 .then(res => {
                     setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});
-                    setModalState(true);
+                    setModalState({status: true, ctaLink: plan.ctaLink});
                 })
         }
     }
 
     const handleCloseModal = () => {
-        setModalState(false);
+        setModalState({status: false, ctaLink: ''});
         setPaymentStatus(null); // Reset payment status when closing modal
     }
 
     return (
         <>
-        {   modalState && (
+        {   modalState.status && (
                 <div className={usageStyle.CtaModal__Overlay} onClick={handleCloseModal}>
                     <div 
                         className={usageStyle.CtaModal__Content} 
                         onClick={e => e.stopPropagation()}
                     >
-                        {/* <iframe 
-                            src={modalState.ctaLink}
-                            className={usageStyle.CtaModal__Iframe}
-                            title="CTA Content"
-                        /> */}
-                        <div className={usageStyle.CtaModal__Iframe}>
                         {
-                            paymentStatus ? (
-                                paymentStatus.status === 'success' ? (
-                                    <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
-                                ) : (
-                                    <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
+                            isProd && !isGentoo ?
+                            <iframe 
+                                src={modalState.ctaLink}
+                                className={usageStyle.CtaModal__Iframe}
+                                title="CTA Content"
+                            /> :
+                            <div className={usageStyle.CtaModal__Iframe}>
+                            {
+                                paymentStatus ? (
+                                    paymentStatus.status === 'success' ? (
+                                        <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
+                                    ) : (
+                                        <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
+                                    )
                                 )
-                            )
-                            :
-                            <CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                :
+                                <CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                            }
+                            </div>
                         }
-                        </div>
                     </div>
                 </div>
             )
@@ -147,7 +153,7 @@ const Usage = () => {
                                         onClick={() => handleCtaClick(((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.id)}
                                     >
                                         <p className={((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? 'h6 fc-gray-500' : 'h6 fc-white'}>
-                                            {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : '결제하기'}
+                                            {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : (isProd && !isGentoo ? '문의하기' : '결제하기')}
                                         </p>
                                     </div>
                                 </div>
