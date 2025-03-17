@@ -279,7 +279,7 @@ const Main = () => {
                             <div className={mainStyle.Main__Container}>
                                 <TopNav />
                                 <div className={mainStyle.Main__OutletWrap} id="outlet-wrap">
-                                    {/* <ScrollToTop containerId="outlet-wrap"/> */}
+                                    <ScrollToTop containerId="outlet-wrap"/>
                                     <Outlet className={mainStyle.Main__Outlet}/>
                                 </div>
                             </div>
