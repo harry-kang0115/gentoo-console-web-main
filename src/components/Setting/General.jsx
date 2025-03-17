@@ -10,10 +10,6 @@ const General = () => {
     const [isContentOpen, setIsContentOpen] = useState([true, true]);
     const [isCopyToastVisible, setIsCopyToastVisible] = useState(false);
 
-    useEffect(() => {
-        console.log("isCopyToastVisible", isCopyToastVisible);
-    }, [isCopyToastVisible])
-
     const defaultInfoProps = {
         isContentOpen: isContentOpen[0],
         setIsContentOpen: setIsContentOpen,
@@ -25,6 +21,10 @@ const General = () => {
         setIsCopyToastVisible: setIsCopyToastVisible,
     }
 
+    useEffect(() => {
+        console.log("is content open", isContentOpen);
+    }, [isContentOpen]);
+
     return (
         <div className={settingStyle.General__Container}>
             <div className={settingStyle.General__GeneralSetting}>
@@ -32,7 +32,7 @@ const General = () => {
                     title={"기본 정보"}
                     badgeText={"Step 1"}
                     ContentComp={DefaultInfo}
-                    subText={"쇼핑몰의 기본 정보를 입력하고 관리할 수 있습니다"}
+                    subText={"쇼핑몰의 기본 정보를 관리할 수 있습니다"}
                     compProps={defaultInfoProps}
                 />
                 <div className="spacing-32" />
@@ -57,63 +57,30 @@ const General = () => {
 export const DefaultInfo = () => {
 
     // 기본 accountinfo를 여기서 다시 get 부르거나, 미리 저장을 해 둔다
-    const [inputShopUrl, setInputShopUrl] = useState('');
-    const [inputCompanyName, setInputCompanyName] = useState('');
-    const [inputManagerName, setInputManagerName] = useState('');
-    const [inputPhoneNumber, setInputPhoneNumber] = useState('');
+    const email = sessionStorage.getItem('email');
 
     return (
         <>
             <div style={{display: 'flex', flexDirection: 'column', width: '100%', padding: '0px', gap: '20px'}}>
                 <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
-                    <InputField 
-                        name='shop-url'
+                    <CopyField 
+                        name='email'
                         type='text' 
-                        labelText='쇼핑몰 주소' 
-                        placeholderText='쇼핑몰 주소를 입력해 주세요' 
-                        storeFunc={setInputShopUrl}
-                        validation={false} 
-                    />
-                </div>
-                <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
-                    <InputField 
-                        name='company-name'
-                        type='text' 
-                        labelText='회사명' 
-                        placeholderText='회사명을 입력해 주세요' 
-                        storeFunc={setInputCompanyName}
-                        validation={false} 
-                    />
-                </div>
-                <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
-                    <InputField 
-                        name='manager-name'
-                        type='text' 
-                        labelText='담당자명' 
-                        placeholderText='담당자명을 입력해 주세요' 
-                        storeFunc={setInputManagerName}
-                        validation={false} 
-                    />
-                </div>
-                <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
-                    <InputField 
-                        name='phone-number'
-                        type='text' 
-                        labelText='연락처(-제외)' 
-                        placeholderText='연락처를 입력해 주세요' 
-                        storeFunc={setInputPhoneNumber}
-                        validation={false} 
+                        labelText='이메일(ID)' 
+                        value={email}
+                        copyIcon={false}
                     />
                 </div>
             </div>
-            <div className={agentStyle.AgentCustom__ButtonWrap} style={{padding: '48px 0 12px 0'}}>
+            {/* <div className={agentStyle.AgentCustom__ButtonWrap} style={{padding: '48px 0 12px 0'}}>
                 <button 
                     className={agentStyle.AgentCustom__Button} 
                     onClick={() => {}}
                 >
                     <p className='h4 fc-white'>저장</p>
                 </button>
-            </div>
+            </div> */}
+            <div className='spacing-12'/>
         </>
     )
 }
@@ -123,7 +90,7 @@ export const ExternalKey = (props) => {
     const {compProps} = props;
     const setIsCopyToastVisible = compProps.setIsCopyToastVisible;
 
-    // external key = shopId ?
+    // external key = shopId
     const externalKey = sessionStorage.getItem('sid');
 
     const handleCopy = () => {

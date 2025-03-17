@@ -77,7 +77,7 @@ export const InputField = (props) => {
 
 export const CopyField = (props) => {
 
-    const {name, type, labelText, value, subText = '', subFunc = () => {}, handleCopy = () => {}} = props;
+    const {name, type, labelText, value, subText = '', subFunc = () => {}, copyIcon = true, handleCopy = () => {}} = props;
 
     return (
         <>
@@ -101,7 +101,7 @@ export const CopyField = (props) => {
             <div className="spacing-6" />
             <div className={signupStyle.InputField__CopyField}>
                 <p className="h7 fc-gray-800 default-cursor">{value}</p>
-                <img src='/img/units/copy.png' width={20} height={20} className="pointer" onClick={handleCopy} />
+                {copyIcon && <img src='/img/units/copy.png' width={20} height={20} className="pointer" onClick={handleCopy} />}
             </div>
         </>
     )

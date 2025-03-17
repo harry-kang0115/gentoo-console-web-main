@@ -4,6 +4,7 @@ import { TopNav } from '../Main/TopNav';
 import settingStyle from '../../style/setting.module.css';
 import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
+import ScrollToTop from '../Units/ScrollToTop';
 
 const Setting = () => {
     const navigate = useNavigate();
@@ -156,7 +157,8 @@ const Setting = () => {
                     </div>
                     <div className={mainStyle.Main__Container}>
                         <TopNav />
-                        <div className={mainStyle.Main__OutletWrap}>
+                        <div className={mainStyle.Main__OutletWrap} id="outlet-wrap">
+                            <ScrollToTop containerId="outlet-wrap"/>
                             <Outlet />
                         </div>
                     </div>
