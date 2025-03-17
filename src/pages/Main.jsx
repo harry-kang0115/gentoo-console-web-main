@@ -2,14 +2,16 @@ import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
 import { TopNav } from '../components/Main/TopNav';
-import { Link, Outlet, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
 import { storeInitData } from "../apis/services/init";
+import ScrollToTop from '../components/Units/ScrollToTop';
 
 const Main = () => {
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const location = window.location.pathname;
     const queryString = window.location.search;
     const [searchParams, setSearchParams] = new useSearchParams(queryString);
@@ -276,7 +278,8 @@ const Main = () => {
                             </div>
                             <div className={mainStyle.Main__Container}>
                                 <TopNav />
-                                <div className={mainStyle.Main__OutletWrap}>
+                                <div className={mainStyle.Main__OutletWrap} id="outlet-wrap">
+                                    {/* <ScrollToTop containerId="outlet-wrap"/> */}
                                     <Outlet className={mainStyle.Main__Outlet}/>
                                 </div>
                             </div>
