@@ -159,7 +159,7 @@ const Setting = () => {
                         <TopNav />
                         <div className={mainStyle.Main__OutletWrap} id="outlet-wrap">
                             <ScrollToTop containerId="outlet-wrap"/>
-                            <Outlet />
+                            <Outlet className={mainStyle.Main__Outlet}/>
                         </div>
                     </div>
                 </div>
