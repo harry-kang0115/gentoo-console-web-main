@@ -4,7 +4,7 @@ import { WidgetSet } from '../Agent/WidgetSet';
 import { DefaultInfo, ExternalKey } from '../Setting/General';
 
 export const TopAccodian = (props) => {
-    const {title, badgeText, ContentComp, subText, compProps} = props;
+    const {title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, compProps} = props;
     const arrowRightUrl = "/img/units/accodian_arrow_right.png";
     const arrowDownUrl = "/img/units/accodian_arrow_down.png";
     const isContentOpen = compProps.isContentOpen;
@@ -12,9 +12,11 @@ export const TopAccodian = (props) => {
 
     const openContents = () => {
         setIsContentOpen(res => {
-            if (ContentComp === AgentCustom || ContentComp === DefaultInfo) {
+            const componentName = ContentComp?.name || '';
+            
+            if (['AgentCustom', 'DefaultInfo'].includes(componentName)) {
                 return [!res[0], res[1]];
-            } else if (ContentComp === WidgetSet || ContentComp === ExternalKey) {
+            } else if (['WidgetSet', 'ExternalKey'].includes(componentName)) {
                 return [res[0], !res[1]];
             } else {
                 return !res;
@@ -30,15 +32,16 @@ export const TopAccodian = (props) => {
                 className={`${unitsStyle.Accodian__TopWrapper} pointer`}
                 onClick={() => {openContents()}}
             >
-                <div
-                    className={unitsStyle.Accodian__TopLeft}
-                >
+                <div className={unitsStyle.Accodian__TopLeft}>
                     <div className={unitsStyle.Accodian__BadgeWrapper}>
-                        <div
-                            className={unitsStyle.Accodian__TopBadge__primary}
-                        >
-                            <p className="h8 fc-gray-600">{badgeText}</p>
-                        </div>
+                        {
+                            isBadgeText ?
+                            <div className={unitsStyle.Accodian__TopBadge__primary}>
+                                <p className="h8 fc-gray-600">{badgeText}</p>
+                            </div>
+                            :
+                            <img src={badgeIcon} width={33} height={33} />
+                        }
                         <div className="spacing-12" />
                         <p className="h4 fc-gray-700">{title}</p>
                     </div>

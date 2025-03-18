@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import styles from "../../style/usage.module.css";
+import styles from "../../style/plans.module.css";
 
 export const FailPage = ({paymentInfo, setPaymentInfo}) => {
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import styles from "../../style/usage.module.css";
+import styles from "../../style/plans.module.css";
 import { postPaymentConfirm } from "../../apis/api/payment/api";
 
 export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {

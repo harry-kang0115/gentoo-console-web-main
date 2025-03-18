@@ -21,16 +21,13 @@ const General = () => {
         setIsCopyToastVisible: setIsCopyToastVisible,
     }
 
-    useEffect(() => {
-        console.log("is content open", isContentOpen);
-    }, [isContentOpen]);
-
     return (
         <div className={settingStyle.General__Container}>
             <div className={settingStyle.General__GeneralSetting}>
                 <TopAccodian 
                     title={"기본 정보"}
-                    badgeText={"Step 1"}
+                    isBadgeText={false}
+                    badgeIcon={"/img/units/icon-default-info.png"}
                     ContentComp={DefaultInfo}
                     subText={"쇼핑몰의 기본 정보를 관리할 수 있습니다"}
                     compProps={defaultInfoProps}
@@ -38,7 +35,8 @@ const General = () => {
                 <div className="spacing-32" />
                 <TopAccodian
                     title={"External Key"}
-                    badgeText={"Step 2"}
+                    isBadgeText={false}
+                    badgeIcon={"/img/units/icon-external-key.png"}
                     ContentComp={ExternalKey}
                     subText={"SDK 연동 및 데이터 업로드를 위한 External key를 확인할 수 있습니다"}
                     compProps={externalKeyProps}
@@ -56,7 +54,6 @@ const General = () => {
 
 export const DefaultInfo = () => {
 
-    // 기본 accountinfo를 여기서 다시 get 부르거나, 미리 저장을 해 둔다
     const email = sessionStorage.getItem('email');
 
     return (

@@ -26,7 +26,7 @@ export const TopNav = () => {
                 setPage('분석');
                 setIcon('/img/main/main-analytics.png');
                 break;
-            case location.includes('usage'):
+            case location.includes('plans'):
                 setPage('요금');
                 setIcon('/img/main/main-plans.png');
                 break;

@@ -66,26 +66,12 @@ const Main = () => {
         ],
         bottom: [
             {
-                id: 4,
-                path: '/home/usage',
-                name: '요금',
-                imgSrc: '/img/main/main-plans.png',
-                accessLevel: 0,
-            },
-            {
                 id: 5,
                 path: 'https://waddlelab.notion.site/16d1f2d71bda80e09127d9198078dbb0?pvs=4',
                 name: '개발 가이드',
                 imgSrc: '/img/main/main-guide.png',
                 accessLevel: 0,
             },
-            /* {
-                id: 6,
-                path: '',
-                name: '로그아웃',
-                imgSrc: '/img/main/main-logout.png',
-                accessLevel: 0,
-            }, */
             {
                 id: 6,
                 path: '/setting',
@@ -214,7 +200,7 @@ const Main = () => {
                                         <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)} />
                                         <div className='spacing-24' />
                                         <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                                            <div className={mainStyle.Main__List}>
+                                            {/* <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
                                                     <input
                                                         className={mainStyle.Main__List__MenuInput}
@@ -243,32 +229,22 @@ const Main = () => {
                                                         }
                                                     </label>
                                                 </div>
-                                            </div>
+                                            </div> */}
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
                                                     <input
                                                         className={mainStyle.Main__List__MenuInput}
-                                                        id={`menu${routes.bottom[1].id + 1}`}
+                                                        id={`menu${routes.bottom[0].id + 1}`}
                                                         type='radio'
                                                         name='menu'
                                                         onClick={() => {
-                                                            window.open(`${routes.bottom[1].path}`, '_blank');
+                                                            window.open(`${routes.bottom[0].path}`, '_blank');
                                                         }}
                                                     />
-                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
-                                                        <img src={routes.bottom[1].imgSrc} width={18} />
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
+                                                        <img src={routes.bottom[0].imgSrc} width={18} />
                                                         <div className='spacing-16' />
-                                                        <p className='h9 fc-gray-600'>{routes.bottom[1].name}</p>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                            <div className={mainStyle.Main__List}>
-                                                <div className={unitStyle.Flex__HLeft}>
-                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[3].id + 1}`} type='radio' name='menu' onClick={() => { handleNavigate(routes.bottom[3].path); }} />
-                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[3].id + 1}`}>
-                                                        <img src={routes.bottom[3].imgSrc} width={18} />
-                                                        <div className='spacing-16' />
-                                                        <p className='h9 fc-gray-600'>{routes.bottom[3].name}</p>
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
                                                     </label>
                                                 </div>
                                             </div>
@@ -279,6 +255,16 @@ const Main = () => {
                                                         <img src={routes.bottom[2].imgSrc} width={18} />
                                                         <div className='spacing-16' />
                                                         <p className='h9 fc-gray-600'>{routes.bottom[2].name}</p>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div className={mainStyle.Main__List}>
+                                                <div className={unitStyle.Flex__HLeft}>
+                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={() => { handleNavigate(routes.bottom[1].path); }} />
+                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
+                                                        <img src={routes.bottom[1].imgSrc} width={18} />
+                                                        <div className='spacing-16' />
+                                                        <p className='h9 fc-gray-600'>{routes.bottom[1].name}</p>
                                                     </label>
                                                 </div>
                                             </div>
