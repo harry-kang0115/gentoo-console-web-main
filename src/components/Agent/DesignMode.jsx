@@ -15,7 +15,9 @@ const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const [initSettings, setInitSettings] = useState();
-    const [isContentOpen, setIsContentOpen] = useState([true, false]);
+    //const [isContentOpen, setIsContentOpen] = useState([true, false]);
+    const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
+    const [isWidgetSetOpen, setIsWidgetSetOpen] = useState(false);
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
@@ -102,8 +104,9 @@ const DesignMode = () => {
     const chatProps = {
         initSettings: initSettings,
         updateSetting: updateSetting,
-        isContentOpen: isContentOpen[0],
-        setIsContentOpen: setIsContentOpen,
+        isContentOpen: isAgentCustomOpen,
+        setIsContentOpen: setIsAgentCustomOpen,
+        setIsWidgetSetOpen: setIsWidgetSetOpen,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
     }
@@ -111,8 +114,8 @@ const DesignMode = () => {
     const widgetProps = {
         initSettings: initSettings,
         updateSetting: updateSetting,
-        isContentOpen: isContentOpen[1],
-        setIsContentOpen: setIsContentOpen,
+        isContentOpen: isWidgetSetOpen,
+        setIsContentOpen: setIsWidgetSetOpen,
         setIsToastVisible: setIsToastVisible,
         setIsModalVisible: setIsModalVisible,
         clickedButton: clickedButton,

@@ -7,17 +7,18 @@ import Toast from '../Units/Toast';
 
 const General = () => {
 
-    const [isContentOpen, setIsContentOpen] = useState([true, true]);
+    const [isDefaultInfoOpen, setIsDefaultInfoOpen] = useState(true);
+    const [isExternalKeyOpen, setIsExternalKeyOpen] = useState(true);
     const [isCopyToastVisible, setIsCopyToastVisible] = useState(false);
 
     const defaultInfoProps = {
-        isContentOpen: isContentOpen[0],
-        setIsContentOpen: setIsContentOpen,
+        isContentOpen: isDefaultInfoOpen,
+        setIsContentOpen: setIsDefaultInfoOpen,
     }
 
     const externalKeyProps = {
-        isContentOpen: isContentOpen[1],
-        setIsContentOpen: setIsContentOpen,
+        isContentOpen: isExternalKeyOpen,
+        setIsContentOpen: setIsExternalKeyOpen,
         setIsCopyToastVisible: setIsCopyToastVisible,
     }
 
