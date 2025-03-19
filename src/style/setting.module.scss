@@ -1,0 +1,31 @@
+@import './guideVar.scss';
+
+.General {
+
+    &__Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__GeneralSetting {
+        width: 100%;
+        max-width: 1044px;
+        min-width: 954px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+    }
+}
+
+.Toast {
+    &__Block {
+        position: fixed;
+        bottom: 80px;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        z-index: 1000;
+    }
+}

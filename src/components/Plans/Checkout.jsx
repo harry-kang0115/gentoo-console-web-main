@@ -1,6 +1,6 @@
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
-import styles from "../../style/usage.module.css";
+import styles from "../../style/plans.module.css";
 
 const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
     const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;
