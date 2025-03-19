@@ -13,12 +13,16 @@ export const TopAccodian = (props) => {
     const openContents = () => {
         setIsContentOpen(res => {
             const componentName = ContentComp?.name || '';
-            
+            console.log("componentName", componentName);
+            console.log("prior isContentOpen", res);
             if (['AgentCustom', 'DefaultInfo'].includes(componentName)) {
+                console.log("new isContentOpen", [!res[0], res[1]]);
                 return [!res[0], res[1]];
             } else if (['WidgetSet', 'ExternalKey'].includes(componentName)) {
+                console.log("new isContentOpen", [res[0], !res[1]]);
                 return [res[0], !res[1]];
             } else {
+                console.log("new isContentOpen", !res);
                 return !res;
             }
         })
