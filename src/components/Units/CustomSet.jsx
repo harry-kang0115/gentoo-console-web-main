@@ -288,7 +288,7 @@ export const ExamplesInput = (props) => {
         <div className={customStyle.CustomSet__Container}>
             <div className={customStyle.CustomSet__Title}>
                 <p className='h6 fc-gray-600 w-fit-content'>시작 예시 버튼</p>
-                <CustomTooltip tipText={"문구 변경 시 콘솔 ‘분석’ 탭 순위에 영향을 줄 수 있으며, 예시 버튼은 랜덤하게 3개만 표시됩니다."} />
+                <CustomTooltip tipText={"예시 버튼은 콘솔에 표시되는 순서와 관계없이 무작위로 보여집니다"} />
             </div>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__ExInput__Wrap}>
