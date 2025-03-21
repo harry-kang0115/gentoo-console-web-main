@@ -134,7 +134,6 @@ export const ColorInput = (props) => {
                                         <div className={customStyle.CustomSet__ColorInput__Picker}>
                                             <CustomColorPicker 
                                                 hex={ background[idx].hex }
-                                                rgb={ background[idx].rgb }
                                                 onChange={ (e) => handleChangeComplete(e, idx) }
                                             />
                                         </div>

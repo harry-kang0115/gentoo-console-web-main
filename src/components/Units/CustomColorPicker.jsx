@@ -1,26 +1,91 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { CustomPicker } from 'react-color'
 import { EditableInput, Hue, Saturation } from 'react-color/lib/components/common'
 import tinycolor2 from 'tinycolor2';
+import customStyle from '../../style/units.module.css';
 
 export const CustomColorPicker = (props) => {
   
-    const { hex, rgb, onChange } = props;
+    const { hex, onChange } = props;
+    const [colorProps, setColorProps] = useState({
+        hsl: tinycolor2(hex).toHsl(),
+        hsv: tinycolor2(hex).toHsv(),
+        hex: hex,
+    });
+    const [inputValue, setInputValue] = useState(hex);
 
     const handleSaturationChange = (hsv) => {
-        console.log("handleSaturationChange: hsv", hsv);
         const color = tinycolor2(hsv);
-        onChange(color);
+        setColorProps({
+            ...colorProps,
+            hsv: color.toHsv(),
+            hsl: color.toHsl(),
+            hex: color.toHexString(),
+        });
+        setInputValue(color.toHexString());
+        const newColor = {
+            hex: color.toHexString(),
+            rgb: color.toRgb(),
+            red: color.toRgb().r,
+            green: color.toRgb().g,
+            blue: color.toRgb().b,
+            alpha: color.getAlpha(),
+        }
+        onChange(newColor);
+    }
+
+    const handleHueChange = (hsl) => {
+        const newHsl = { h: hsl.h, s: colorProps.hsl.s, l: colorProps.hsl.l }
+        const newHsv = { h: hsl.h, s: colorProps.hsv.s, v: colorProps.hsv.v }
+        const color = tinycolor2(newHsv);
+        setColorProps({
+            ...colorProps,
+            hsl: newHsl,
+            hsv: newHsv,
+            hex: color.toHexString(),
+        });
+        setInputValue(color.toHexString());
+        const newColor = {
+            hex: color.toHexString(),
+            rgb: color.toRgb(),
+            red: color.toRgb().r,
+            green: color.toRgb().g,
+            blue: color.toRgb().b,
+            alpha: color.getAlpha(),
+        }
+        onChange(newColor);
+    }
+
+    const handleHexChange = (e) => {
+        const color = tinycolor2(e);
+        setColorProps({
+            ...colorProps,
+            hex: color.toHexString(),
+            hsv: color.toHsv(),
+            hsl: color.toHsl(),
+        });
+        setInputValue(color.toHexString());
+        const newColor = {
+            hex: color.toHexString(),
+            rgb: color.toRgb(),
+            red: color.toRgb().r,
+            green: color.toRgb().g,
+            blue: color.toRgb().b,
+            alpha: color.getAlpha(),
+        }
+        onChange(newColor);
+    }
+
+    const CustomSlider = () => {
+        return (
+            <div 
+                className={customStyle.CustomColorPicker__CustomSlider} 
+                style={{ '--hsl-h': colorProps.hsl.h }}
+            />
+        )
     }
 
     const styles = {
-        hue: {
-            width: 252,
-            height: 16,
-            position: 'relative',
-            borderRadius: '3px',
-            overflow: 'hidden',
-        },
         input: {
             width: 215,
             height: 37,
@@ -35,36 +100,35 @@ export const CustomColorPicker = (props) => {
             lineHeight: '19px',
             letterSpacing: '-0.375px',
         },
-        swatch: {
-            width: 37,
-            height: 37,
-            background: hex,
-            borderRadius: '5px 0 0 5px',
-        },
     }
+    
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', width: '300px', height: '292px', flexShrink: 0, borderRadius: '0 0 10px 10px', border: '1px solid #E1E1E1', background: '#FFF', boxShadow: '0px 4px 20px 0px rgba(0, 0, 0, 0.25)', alignItems: 'center' }}>
-            <div style={{ display: 'flex', width: '100%', height: '183px', position: 'relative' }}>
+        <div className={customStyle.CustomColorPicker__Container}>
+            <div className={customStyle.CustomColorPicker__Saturation}>
                 <Saturation 
-                    hsl={ {h: 0, s: 0, l: 0} } 
-                    hsv={ {h: 0, s: 0, v: 0} }
+                    hsl={colorProps.hsl}
+                    hsv={colorProps.hsv}
                     onChange={handleSaturationChange}
                 />
             </div>
             <div className='spacing-24'/>
-            <div style={ styles.hue }>
+            <div className={customStyle.CustomColorPicker__Hue}>
                 <Hue 
-                    hsl={ {h: 0, s: 0, l: 0} } 
-                    onChange={ onChange } 
+                    hsl={colorProps.hsl} 
+                    onChange={handleHueChange} 
+                    pointer={CustomSlider}
                 />
             </div>
             <div className='spacing-16'/>
-            <div style={{ display: 'flex' }}>
-                <div style={ styles.swatch } />
+            <div className={customStyle.CustomColorPicker__Hex}>
+                <div 
+                    className={customStyle.CustomColorPicker__Swatch} 
+                    style={{ '--hex': hex }}
+                />
                 <EditableInput
                     style={{ input: styles.input }}
-                    value={ hex }
-                    onChange={ onChange }
+                    value={inputValue}
+                    onChange={(e) => handleHexChange(e)}
                 />
             </div>
         </div>

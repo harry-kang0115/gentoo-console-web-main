@@ -1575,3 +1575,55 @@
         cursor: pointer;
     }
 }
+
+.CustomColorPicker {
+    &__Container {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        height: 292px;
+        flex-shrink: 0;
+        border-radius: 0 0 10px 10px;
+        border: 1px solid $color-gray-300;
+        background: $color-white;
+        align-items: center;
+    }
+
+    &__Saturation {
+        display: flex;
+        width: 100%;
+        height: 183px;
+        position: relative;
+    }
+
+    &__Hue {
+        width: 252px;
+        height: 16px;
+        position: relative;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    &__Hex {
+        display: flex;
+    }
+
+    &__Swatch {
+        width: 37px;
+        height: 37px;
+        background: var(--hex);
+        border-radius: 5px 0 0 5px;
+    }
+
+    &__CustomSlider {
+        width: 16px;
+        height: 16px;
+        z-index: 10;
+        background: hsl(var(--hsl-h), 100%, 50%);
+        border-radius: 50%;
+        outline: 2px solid $color-white;
+        outline-offset: -1px;
+        position: absolute;
+        transform: translateX(-50%);
+    }
+}
