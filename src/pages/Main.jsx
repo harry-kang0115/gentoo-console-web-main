@@ -11,8 +11,8 @@ import ScrollToTop from '../components/Units/ScrollToTop';
 
 const Main = () => {
     const navigate = useNavigate();
-    const { pathname } = useLocation();
-    const location = window.location.pathname;
+    const location = useLocation();
+    const pathname = window.location.pathname;
     const queryString = window.location.search;
     const [searchParams, setSearchParams] = new useSearchParams(queryString);
     const [isLogin, setIsLogin] = useState(false);
@@ -105,8 +105,8 @@ const Main = () => {
         }
     }, []);
 
-    const handleNavigate = (path) => {
-        navigate(path);
+    const handleNavigate = (path, state) => {
+        navigate(path, state);
     }
 
     const handleToggleSubMenu = (id) => {
@@ -154,7 +154,7 @@ const Main = () => {
                                                                         handleToggleSubMenu(route.id)
                                                                     }
                                                                 }}
-                                                                checked={!route.child && location === route.path}
+                                                                checked={!route.child && pathname === route.path}
                                                                 onChange={() => {}}
                                                             />
                                                             <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${route.id + 1}`}>
@@ -180,7 +180,7 @@ const Main = () => {
                                                                             type='radio'
                                                                             name='submenu'
                                                                             onClick={() => handleNavigate(subRoute.path)}
-                                                                            checked={location === subRoute.path}
+                                                                            checked={pathname === subRoute.path}
                                                                             onChange={() => {}}
                                                                         />
                                                                         <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>
@@ -213,7 +213,7 @@ const Main = () => {
                                                                 handleToggleSubMenu(routes.bottom[0].id)
                                                             }
                                                         }}
-                                                        checked={!routes.bottom[0].child && location === routes.bottom[0].path}
+                                                        checked={!routes.bottom[0].child && pathname === routes.bottom[0].path}
                                                         onChange={() => {}}
                                                     />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
@@ -260,7 +260,16 @@ const Main = () => {
                                             </div>
                                             <div className={mainStyle.Main__List}>
                                                 <div className={unitStyle.Flex__HLeft}>
-                                                    <input className={mainStyle.Main__List__MenuInput} id={`menu${routes.bottom[1].id + 1}`} type='radio' name='menu' onClick={() => { handleNavigate(routes.bottom[1].path); }} />
+                                                    <input 
+                                                        className={mainStyle.Main__List__MenuInput} 
+                                                        id={`menu${routes.bottom[1].id + 1}`} 
+                                                        type='radio' 
+                                                        name='menu' 
+                                                        onClick={() => { 
+                                                            sessionStorage.setItem('previousPath', location.pathname);
+                                                            handleNavigate(routes.bottom[1].path);
+                                                        }} 
+                                                    />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[1].id + 1}`}>
                                                         <img src={routes.bottom[1].imgSrc} width={18} />
                                                         <div className='spacing-16' />
