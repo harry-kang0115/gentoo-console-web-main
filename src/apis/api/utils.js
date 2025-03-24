@@ -44,7 +44,9 @@ export const getFormattedNumberWithSuffix = (valNum) => {
     if (typeof valNum !== 'number') return 'Invalid number';
     if (valNum >= 1_000_000) {
         return `${(valNum / 1_000_000).toFixed(2)}M`;
-    } else {
+    } else if (valNum >= 1_000) {
         return `${(valNum / 1_000).toFixed(2)}k`;
+    } else {
+        return `${valNum}`;
     }
 }
