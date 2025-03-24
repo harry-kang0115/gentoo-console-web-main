@@ -130,15 +130,16 @@ export const ColorInput = (props) => {
                                 </div>
                                 {
                                     openPicker[idx] ?
-                                    <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
-                                        <div className={customStyle.CustomSet__ColorInput__Picker}>
+                                    <>
+                                        <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
                                             <CustomColorPicker 
                                                 hex={ background[idx].hex }
-                                                onChange={ (e) => handleChangeComplete(e, idx) }
-                                            />
-                                        </div>
-                                        <div className={customStyle.CustomSet__ColorInput__PickerClose} onClick={(e) => {handleClosePicker(e)}} />
-                                    </div> : 
+                                            onChange={ (e) => handleChangeComplete(e, idx) }
+                                        />
+                                    </div>
+                                    <div className={customStyle.CustomSet__ColorInput__PickerClose} onClick={(e) => {handleClosePicker(e)}} />
+                                    </>
+                                    : 
                                     null
                                 }
                             </div>
