@@ -26,7 +26,7 @@ export const TopNav = () => {
                 setPage('분석');
                 setIcon('/img/main/main-analytics.png');
                 break;
-            case location.includes('usage'):
+            case location.includes('plans'):
                 setPage('요금');
                 setIcon('/img/main/main-plans.png');
                 break;
@@ -34,6 +34,10 @@ export const TopNav = () => {
                 setPage('실험실');
                 setIcon('/img/main/main-experiment.png');
                 break;
+                case location.includes('setting'):
+                    setPage('일반');
+                    setIcon('/img/main/main-general.png');
+                    break;
             default:
                 setPage('젠투 에이전트');
                 setIcon('/img/main/main-gentoo-agent.png');

@@ -132,7 +132,7 @@
 }
 .Main__OutletWrap {
   width: calc(100% - 230px);
-  height: calc(100% - 70px);
+  height: calc(100% - 50px);
   padding: 32px;
   overflow-y: scroll;
   position: relative;
@@ -161,11 +161,12 @@
 }
 .TopNav__Wrap {
   width: auto;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-}/*# sourceMappingURL=main.module.css.map */
+}
+
+/*# sourceMappingURL=main.module.css.map */

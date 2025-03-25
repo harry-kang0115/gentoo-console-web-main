@@ -297,6 +297,13 @@ ul, ol {
   min-height: 4px;
 }
 
+.spacing-6 {
+  width: 6px;
+  min-width: 6px;
+  height: 6px;
+  min-height: 6px;
+}
+
 .spacing-8 {
   width: 8px;
   min-width: 8px;
@@ -431,7 +438,6 @@ ul, ol {
 }
 
 .w-fit-content {
-  width: -moz-fit-content;
   width: fit-content;
 }
 

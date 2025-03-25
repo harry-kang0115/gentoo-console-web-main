@@ -23,10 +23,9 @@ export const CarouselSingle = () => {
             </div>
             <div className='spacing-16' />
             <div className={crsStyle.Carousel__ContentsWrap}>
-                <p className='h12 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                <div className='spacing-4' />
-                <p className='h10 fc-gray-800'>A 상품명 예시 텍스트</p>
-                <div className='spacing-8' />
+                <div className='spacing-20'/>
+                <p className='h10 fc-gray-800'>A 상품명 텍스트 상품명 텍스트 상품명 텍스트 상품명 텍스트</p>
+                <div style={{ height: '5px' }} />
                 <div style={{ display: 'flex' }}>
                     <span className='h8 fc-warning'>26%</span>
                     <div className='spacing-2' />
@@ -40,7 +39,7 @@ export const CarouselSingle = () => {
                     <div className='spacing-4' />
                     <span className='h13 fc-gray-500'>리뷰 14</span>
                 </div>
-                <div className='spacing-8' />
+                <div className='spacing-4' />
                 <div className={crsStyle.Carousel__SingleButton}>
                     <p className='h12 fc-gray-600'>자세히 보기</p>
                 </div>
@@ -53,13 +52,13 @@ export const CarouselListHorizontal = () => {
     return (
         <div className={crsStyle.Carousel__Horizontal__Wrap}>
             <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
-                <img src='/img/units/carousel-list-image1.png' width={34} height={34} />
+                <div className={crsStyle.Carousel__Horizontal__ImageWrap}>
+                    <img src='/img/units/carousel-list-image1.png' width={34} height={34} />
+                </div>
                 <div className='spacing-12' />
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center' }}>
-                        <p className='h12 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                        <div className='spacing-4' />
-                        <p className='h13 fc-gray-800'>A 상품명 예시 텍스트</p>
+                        <p className='h13 fc-gray-800'>A 상품명 예시 텍스트 예시 텍스트 예시 텍스트</p>
                     </div>
                     <div className='spacing-4' />
                     <div style={{ display: 'flex' }}>
@@ -76,12 +75,12 @@ export const CarouselListHorizontal = () => {
                 </div>
             </div>
             <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
-                <img src='/img/units/carousel-list-image2.png' width={34} height={34} />
+                <div className={crsStyle.Carousel__Horizontal__ImageWrap}>
+                    <img src='/img/units/carousel-list-image2.png' width={34} height={34} />
+                </div>
                 <div className='spacing-12' />
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center' }}>
-                        <p className='h12 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                        <div className='spacing-4' />
                         <p className='h13 fc-gray-800'>B 상품명 예시 텍스트</p>
                     </div>
                     <div className='spacing-4' />
@@ -97,13 +96,13 @@ export const CarouselListHorizontal = () => {
                 </div>
             </div>
             <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
-                <img src='/img/units/carousel-list-image3.png' width={34} height={34} />
+                <div className={crsStyle.Carousel__Horizontal__ImageWrap}>
+                    <img src='/img/units/carousel-list-image3.png' width={34} height={34} />
+                </div>
                 <div className='spacing-12' />
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center' }}>
-                        <p className='h12 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                        <div className='spacing-4' />
-                        <p className='h13 fc-gray-800'>C 상품명 예시 텍스트</p>
+                        <p className='h13 fc-gray-800'>C 상품명 예시 텍스트 예시 텍스트</p>
                     </div>
                     <div className='spacing-4' />
                     <div style={{ display: 'flex' }}>
@@ -127,37 +126,52 @@ export const CarouselListVertical = () => {
     return (
         <div className={crsStyle.Carousel__Vertical__Wrap}>
             <div className={crsStyle.Carousel__Vertical__ItemWrap}>
-                <img src='/img/units/carousel-list-image1-large.png' width={109} height={87} />
+                <div className={crsStyle.Carousel__Vertical__ImageWrap}>
+                    <img src='/img/units/carousel-list-image1-large.png' width={109} height={91} />
+                </div>
                 <div className='spacing-2'/>
-                <p className='h14 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                <p className='h13 fc-gray-800'>A 상품명 예시 텍스트</p>
-                <div className='spacing-2' />
-                <div style={{ display: 'flex' }}>
-                    <span className='h12 fc-warning'>26%</span>
+                <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
+                    <div className={crsStyle.Carousel__Vertical__NameWrap}>
+                        <p className='h13 fc-gray-800'>A 상품명 텍스트 상품명 텍스트 상품명 텍스트 상품명 텍스트</p>
+                    </div>
                     <div className='spacing-2' />
-                    <span className='h12 fc-gray-800'>26,800원</span>
+                    <div style={{ display: 'flex' }}>
+                        <span className='h12 fc-warning'>26%</span>
+                        <div className='spacing-2' />
+                        <span className='h12 fc-gray-800'>26,800원</span>
+                    </div>
                 </div>
             </div>
             <div className={crsStyle.Carousel__Vertical__ItemWrap}>
-                <img src='/img/units/carousel-list-image2-large.png' width={109} height={87} />
+                <div className={crsStyle.Carousel__Vertical__ImageWrap}>
+                    <img src='/img/units/carousel-list-image2-large.png' width={109} height={91} />
+                </div>
                 <div className='spacing-2'/>
-                <p className='h14 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                <p className='h13 fc-gray-800'>B 상품명 예시 텍스트</p>
-                <div className='spacing-2' />
-                <div style={{ display: 'flex' }}>
-                    <span className='h12 fc-gray-800'>15,300원</span>
+                <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
+                    <div className={crsStyle.Carousel__Vertical__NameWrap}>
+                        <p className='h13 fc-gray-800'>B 상품명 예시 텍스트 예시 텍스트</p>
+                    </div>
+                    <div className='spacing-2' />
+                    <div style={{ display: 'flex' }}>
+                        <span className='h12 fc-gray-800'>15,300원</span>
+                    </div>
                 </div>
             </div>
             <div className={crsStyle.Carousel__Vertical__ItemWrap}>
-                <img src='/img/units/carousel-list-image3-large.png' width={109} height={87} />
+                <div className={crsStyle.Carousel__Vertical__ImageWrap}>
+                    <img src='/img/units/carousel-list-image3-large.png' width={109} height={91} />
+                </div>
                 <div className='spacing-2'/>
-                <p className='h14 fc-gray-500' style={{ padding: '1px 0px'}}>카테고리</p>
-                <p className='h13 fc-gray-800'>C 상품명 예시 텍스트</p>
-                <div className='spacing-2' />
-                <div style={{ display: 'flex' }}>
+                <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
+                    <div className={crsStyle.Carousel__Vertical__NameWrap}>
+                        <p className='h13 fc-gray-800'>C 상품명 예시 텍스트 예시 텍스트</p>
+                    </div>
+                    <div className='spacing-2' />
+                    <div style={{ display: 'flex' }}>
                     <span className='h12 fc-warning'>26%</span>
                     <div className='spacing-2' />
-                    <span className='h12 fc-gray-800'>8,100원</span>
+                        <span className='h12 fc-gray-800'>8,100원</span>
+                    </div>
                 </div>
             </div>
         </div>
