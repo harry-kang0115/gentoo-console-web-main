@@ -2,7 +2,7 @@ import chatPreviewStyle from '../../style/chatpreview.module.css';
 import { useEffect, useRef, useState } from 'react';
 import Onboarding from '../Units/Onboarding';
 import { LogMonitor } from '../Units/LogMonitor';
-
+import CustomPrompt from '../Units/CustomPrompt';
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -23,6 +23,7 @@ export const ChatPreview = () => {
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
+    const [isToggleVisible, setIsToggleVisible] = useState(false);
 
     const logRef = useRef(null);
     const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage-console.gentooai.com';
@@ -84,8 +85,8 @@ export const ChatPreview = () => {
                         />
                     </div>
                     {
-                        isDev &&
-                        <LogMonitor logRef={logRef} networkLog={networkLog} />
+                        // isDev &&
+                        // <LogMonitor logRef={logRef} networkLog={networkLog} />
                     }
                 </div>
             )
@@ -104,32 +105,36 @@ export const ChatPreview = () => {
     }
 
     return (
-        <>
+        <div style={{width: '100%', maxWidth: '100%', height: '100%', display: 'flex', flexDirection: 'row'}}>
             {
                 isOnboardingEnable && !isDeployed &&
                 <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
             }
             <div className={chatPreviewStyle.AgentToggle__Container}>
-                <div className={chatPreviewStyle.AgentToggle__Wrap}>
-                    <div 
-                        className={`${tabStatus[0]} toggle-mobile`} 
-                        onClick={handleClickToggle}
-                    >
-                        <img src={tabStatus[0] === toggleActiveStyle ? '/img/units/icon-mobile.png' : '/img/units/icon-mobile-gray400.png'} width={12} height={12} />
-                        <div className='spacing-4' />
-                        <p className='h14 toggle-mobile'>모바일</p>
-                    </div>
-                    <div 
-                        className={`${tabStatus[1]} toggle-desktop`} 
-                        onClick={handleClickToggle}
-                    >
-                        <img src={tabStatus[1] === toggleActiveStyle ? '/img/units/icon-desktop.png' : '/img/units/icon-desktop-gray400.png'} width={12} height={12} />
-                        <div className='spacing-4' />
-                        <p className='h14 toggle-desktop'>데스크탑</p>
-                    </div>
-                </div>
+                {
+                        isToggleVisible &&    
+                        <div className={chatPreviewStyle.AgentToggle__Wrap}>
+                            <div 
+                                className={`${tabStatus[0]} toggle-mobile`} 
+                                onClick={handleClickToggle}
+                            >
+                                <img src={tabStatus[0] === toggleActiveStyle ? '/img/units/icon-mobile.png' : '/img/units/icon-mobile-gray400.png'} width={12} height={12} />
+                                <div className='spacing-4' />
+                                <p className='h14 toggle-mobile'>모바일</p>
+                            </div>
+                            <div 
+                                className={`${tabStatus[1]} toggle-desktop`} 
+                                onClick={handleClickToggle}
+                            >
+                                <img src={tabStatus[1] === toggleActiveStyle ? '/img/units/icon-desktop.png' : '/img/units/icon-desktop-gray400.png'} width={12} height={12} />
+                                <div className='spacing-4' />
+                                <p className='h14 toggle-desktop'>데스크탑</p>
+                            </div>
+                        </div>
+                }
                 {getChatPreview()}
             </div>
-        </>
+            <CustomPrompt />
+        </div>
     )
 }

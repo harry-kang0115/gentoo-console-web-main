@@ -1,1 +1,1 @@
-{"version":3,"sourceRoot":"","sources":["setting.module.scss"],"names":[],"mappings":"AAII;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAKJ;EACI;EACA;EACA;EACA;EACA;EACA","file":"setting.module.css"}
+{"version":3,"sources":["setting.module.scss","setting.module.css"],"names":[],"mappings":"AAII;EACI,WAAA;EACA,aAAA;EACA,sBAAA;EACA,mBAAA;ACHR;ADMI;EACI,WAAA;EACA,iBAAA;EACA,gBAAA;EACA,iBAAA;EACA,kBAAA;EACA,kBAAA;ACJR;;ADSI;EACI,eAAA;EACA,YAAA;EACA,aAAA;EACA,WAAA;EACA,uBAAA;EACA,aAAA;ACNR","file":"setting.module.css"}

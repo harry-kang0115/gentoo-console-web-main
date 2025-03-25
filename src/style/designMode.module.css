@@ -33,6 +33,12 @@
   justify-content: center;
 }
 
+.DesignMode__Wrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 32px;
+}
 .DesignMode__Container {
   width: 100%;
   display: flex;

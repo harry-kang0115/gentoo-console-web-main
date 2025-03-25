@@ -1,5 +1,7 @@
 .Toast__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Toast__Background {
@@ -30,6 +32,7 @@
   justify-content: center;
 }
 .CustomTooltip__TipBox {
+  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -53,6 +56,7 @@
   height: 28px;
 }
 .CustomTooltip__RefreshTipBox {
+  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -97,6 +101,7 @@
 
 .Flex, .Flex__VCenter, .Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -217,6 +222,7 @@
   flex-direction: column;
 }
 .Preview__Bubble__bot, .Preview__Bubble__bot__followUp {
+  width: -moz-fit-content;
   width: fit-content;
   background: #efefef;
   border-radius: 10px;
@@ -231,6 +237,7 @@
   justify-content: flex-end;
 }
 .Preview__Bubble__user {
+  width: -moz-fit-content;
   width: fit-content;
   background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
   border-radius: 10px;
@@ -248,12 +255,14 @@
   height: 0px;
 }
 .Preview__ExampleWrap {
+  width: -moz-fit-content;
   width: fit-content;
   padding: 0 16px 15px 16px;
   gap: 8px;
   display: flex;
 }
 .Preview__Example {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
@@ -293,6 +302,7 @@
 .CustomSet__Container {
   width: 100%;
   min-width: 0;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -334,6 +344,7 @@
 .CustomSet__CrsTypeScrollWrap {
   width: 100%;
   overflow: hidden;
+  height: -moz-fit-content;
   height: fit-content;
   padding-right: 36px;
 }
@@ -356,6 +367,7 @@
   background: transparent;
 }
 .CustomSet__CrsTypeItems {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-direction: row;
@@ -565,7 +577,9 @@
   flex-wrap: wrap;
 }
 .CustomSet__ExKeywords__Keyword {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 14px 16px;
   background: #f6f6f6;
@@ -656,10 +670,12 @@
   border-radius: 4px;
   border: 1px solid #efefef;
   overflow: hidden;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -701,6 +717,7 @@
   -webkit-box-orient: vertical;
 }
 .Carousel__Vertical__ItemWrap {
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: flex-start;
@@ -711,6 +728,7 @@
 
 .TimerBanner__Container {
   width: 198px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -729,6 +747,7 @@
 }
 .TimerBanner__Training__Gif {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -769,6 +788,7 @@
 
 .Accodian__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #fff;
   border: 1px solid #efefef;
@@ -789,11 +809,13 @@
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
 }
-.Accodian__TopBadge, .Accodian__TopBadge__secondary, .Accodian__TopBadge__primary {
+.Accodian__TopBadge, .SquaredAccodianList__TopBadge__secondary, .SquaredAccodianList__TopBadge__primary, .Accodian__TopBadge__secondary, .Accodian__TopBadge__primary {
+  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -807,19 +829,130 @@
 }
 .Accodian__BottomWrapper {
   width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 36px 32px;
+  padding-top: 0;
+}
+
+.SquaredAccodianList__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.SquaredAccodianList__ListContainer {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.SquaredAccodianList__ListWrapper {
+  width: 100%;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f6f6f6;
+  border: 1px solid #efefef;
+}
+.SquaredAccodianList__ContentWrapper {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.SquaredAccodianList__Textarea {
+  width: 100%;
+  height: 122px;
+  background: #f6f6f6;
+  border: 1px solid #222222;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.SquaredAccodianList__Textarea::-moz-placeholder {
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 19px;
+  letter-spacing: -0.025em;
+}
+.SquaredAccodianList__Textarea::placeholder {
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 19px;
+  letter-spacing: -0.025em;
+}
+.SquaredAccodianList__Input {
+  width: 100%;
+  background: #f6f6f6;
+  border: 1px solid #222222;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.SquaredAccodianList__Input::-moz-placeholder {
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 19px;
+  letter-spacing: -0.025em;
+}
+.SquaredAccodianList__Input::placeholder {
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 19px;
+  letter-spacing: -0.025em;
+}
+.SquaredAccodianList__Title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.SquaredAccodianList__TopBadge {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 33px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.SquaredAccodianList__TopBadge__primary {
+  background: #f6f6f6;
+}
+.SquaredAccodianList__TopBadge__secondary {
+  border: 1px solid #e1e1e1;
+}
+.SquaredAccodianList__BottomWrapper {
+  width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 36px 32px;
   padding-top: 0;
 }
 
 .WidgetSet__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
 .WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -834,7 +967,9 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -849,6 +984,7 @@
 }
 .WidgetSet__FbPos__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -971,7 +1107,8 @@
   width: 100%;
   height: 10px;
   background: transparent;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   position: relative;
   z-index: 10;
@@ -998,6 +1135,7 @@
   border-radius: 50%;
   cursor: pointer;
   margin-top: -7px;
+  -webkit-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input::-moz-range-thumb {
@@ -1007,6 +1145,7 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
+  -moz-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input:disabled {
@@ -1027,6 +1166,7 @@
   cursor: not-allowed;
 }
 .CustomRange__Tooltip {
+  width: -moz-fit-content;
   width: fit-content;
   height: 22px;
   position: absolute;
@@ -1059,6 +1199,7 @@
 .Dropdown__Container {
   position: relative;
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Dropdown__Input {
@@ -1109,6 +1250,7 @@
   align-items: center;
 }
 .TabBar__Header__Tab, .TabBar__Header__Tab__selected {
+  width: -moz-fit-content;
   width: fit-content;
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
@@ -1126,6 +1268,7 @@
 .TabBar__Header__RightSection {
   display: flex;
   position: relative;
+  width: -moz-fit-content;
   width: fit-content;
   min-width: 443px;
   height: 70px;
@@ -1139,14 +1282,18 @@
 }
 
 .Alerts__InfoMsg__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 10px 16px;
   background: #efefef;
   border-radius: 8px;
 }
 .Alerts__ErrorMsg__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 8px 16px;
   background: #FDF1E7;
@@ -1162,7 +1309,9 @@
   white-space: pre-wrap;
 }
 .Alerts__ErrorText__Wrap {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -1219,6 +1368,7 @@
 
 .ConfirmModal__Container {
   width: 450px;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1232,7 +1382,9 @@
   justify-content: flex-end;
 }
 .ConfirmModal__CancelBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
@@ -1240,7 +1392,9 @@
   padding: 14px 16px;
 }
 .ConfirmModal__ConfirmBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
   border: 1px solid #154cca;
@@ -1262,6 +1416,7 @@
 }
 .Onboarding__Container {
   width: 740px;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1289,6 +1444,7 @@
 }
 .Onboarding__Btn {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 48px;
   border: none;
@@ -1327,6 +1483,7 @@
 }
 .Prep__BetaCta {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 50px;
   padding: 12px 20px;
@@ -1379,6 +1536,4 @@
   outline-offset: -1px;
   position: absolute;
   transform: translateX(-50%);
-}
-
-/*# sourceMappingURL=units.module.css.map */
+}/*# sourceMappingURL=units.module.css.map */

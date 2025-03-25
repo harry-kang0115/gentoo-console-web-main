@@ -222,10 +222,6 @@
             align-items: center;
             justify-content: center;
         }
-
-        &__Toggle {
-            
-        }
     }
 
     &__Contents {
@@ -968,6 +964,110 @@
         width: fit-content;
         display: flex;
         align-items: center;
+    }
+
+    &__TopBadge {
+        width: fit-content;
+        height: 33px;
+        padding: 8px 12px;
+        border-radius: 8px;
+
+        &__primary {
+            @extend .Accodian__TopBadge;
+            background: $color-gray-100;
+        }
+
+        &__secondary {
+            @extend .Accodian__TopBadge;
+            border: 1px solid $color-gray-300;
+        }
+    }
+
+    &__BottomWrapper {
+        width: 100%;
+        height: fit-content;
+        padding: 36px 32px;
+        padding-top: 0;
+    }
+}
+
+.SquaredAccodianList {
+    &__Container {
+        width: 100%; 
+        height: fit-content;
+    }
+    
+    
+    &__ListContainer {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+    
+    &__ListWrapper {
+        width: 100%;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: $color-gray-100;
+        border: 1px solid $color-gray-200;
+    }
+
+    &__ContentWrapper {
+        width: 100%;
+        height: fit-content;
+        // display: flex;
+        // flex-direction: column;
+        // align-items: flex-start;
+        // justify-content: center;
+    }
+
+    &__Textarea {
+        width: 100%;
+        height: 122px;
+        background: $color-gray-100;
+        border: 1px solid $color-gray-800;
+        border-radius: 10px;
+        padding: 14px 16px;
+
+        &::placeholder {
+            width: 100%;
+            height: 100%;
+            font-size: 15px;
+            font-weight: 400;
+            color: $color-gray-500;
+            line-height: 19px;
+            letter-spacing: -0.025em;
+        }
+    }
+
+    &__Input {
+        width: 100%;
+        background: $color-gray-100;
+        border: 1px solid $color-gray-800;
+        border-radius: 10px;
+        padding: 14px 16px;
+
+        &::placeholder {
+            width: 100%;
+            height: 100%;
+            font-size: 15px;
+            font-weight: 400;
+            color: $color-gray-500;
+            line-height: 19px;
+            letter-spacing: -0.025em;
+        }
+    }
+
+    &__Title {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
     }
 
     &__TopBadge {

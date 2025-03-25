@@ -6,6 +6,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  padding: 42px 58px;
 }
 .ChatPreview__Block {
   width: 390px;
@@ -63,6 +64,7 @@
   position: absolute;
   top: 8px;
   right: 8px;
+  width: -moz-fit-content;
   width: fit-content;
   height: 37px;
   background: #efefef;
@@ -73,6 +75,7 @@
 }
 .AgentToggle__active {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
   padding: 8px;
@@ -84,6 +87,7 @@
 }
 .AgentToggle__inactive {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
   padding: 8px;
@@ -95,6 +99,4 @@
 }
 .AgentToggle__inactive p {
   color: #999999;
-}
-
-/*# sourceMappingURL=chatpreview.module.css.map */
+}/*# sourceMappingURL=chatpreview.module.css.map */

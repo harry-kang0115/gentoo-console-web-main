@@ -49,6 +49,7 @@
 .Login__InputWrap {
   width: 100%;
   max-width: 320px;
+  height: -moz-fit-content;
   height: fit-content;
 }
 @media screen and (max-width: 1240px) {
@@ -71,6 +72,7 @@
 .Login__DemoButton {
   width: 100%;
   max-width: 320px;
+  height: -moz-fit-content;
   height: fit-content;
   border: none;
   border-radius: 10px;
@@ -97,6 +99,7 @@
   justify-content: space-between;
 }
 .InputField__SubFunc {
+  width: -moz-fit-content;
   width: fit-content;
   background: none;
   border: none;
@@ -129,6 +132,4 @@
   width: 100%;
   display: flex;
   margin-top: 6px;
-}
-
-/*# sourceMappingURL=login.module.css.map */
+}/*# sourceMappingURL=login.module.css.map */
