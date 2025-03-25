@@ -41,7 +41,7 @@ export const InputField = (props) => {
                     </button>
                 </div>
             }
-            <div className="spacing-8" />
+            <div className="spacing-6" />
             {
                 (name === 'password' || name === 'passwordConfirm') ?
                 <div className={signupStyle.InputField__PwInputWrap}>
@@ -71,6 +71,38 @@ export const InputField = (props) => {
                 (valRes !== '' && !valRes) &&
                 getErrorMessages(name)
             }
+        </>
+    )
+}
+
+export const CopyField = (props) => {
+
+    const {name, type, labelText, value, subText = '', subFunc = () => {}, copyIcon = true, handleCopy = () => {}} = props;
+
+    return (
+        <>
+            {
+                subText.length === 0 ?
+                <label htmlFor={name} className="h11 fc-gray-600">
+                        {labelText}
+                </label> :
+                <div className={signupStyle.InputField__LabelWrap}>
+                    <label htmlFor={name} className="h11 fc-gray-600">
+                        {labelText}
+                    </label>
+                    <button
+                        className={signupStyle.InputField__SubFunc} 
+                        onClick={subFunc}
+                    >
+                        <p className="h12 fc-prim-800">{subText}</p>
+                    </button>
+                </div>
+            }
+            <div className="spacing-6" />
+            <div className={signupStyle.InputField__CopyField}>
+                <p className="h7 fc-gray-800 default-cursor">{value}</p>
+                {copyIcon && <img src='/img/units/copy.png' width={20} height={20} className="pointer" onClick={handleCopy} />}
+            </div>
         </>
     )
 }

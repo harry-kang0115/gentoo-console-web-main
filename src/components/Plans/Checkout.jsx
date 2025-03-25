@@ -1,6 +1,6 @@
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
-import styles from "../../style/usage.module.css";
+import styles from "../../style/plans.module.css";
 
 const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
     const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;
@@ -107,7 +107,6 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
                                 customerEmail: "customer123@gmail.com", */
                             })
                             .then(res => {
-                                console.log("tosspayments requestPayment response", res);
                                 const newPaymentStatus = { status: 'success', params: res };
                                 setPaymentStatus(newPaymentStatus);
                                 setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: res.paymentKey });
@@ -115,7 +114,6 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
                             .catch(err => {
                                 console.error("tosspayments requestPayment error", err);
                                 const newPaymentStatus = { status: 'fail', params: err };
-                                console.log("newPaymentStatus", newPaymentStatus);
                                 setPaymentStatus(newPaymentStatus);
                                 setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: null });
                             });

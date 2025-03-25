@@ -8,6 +8,7 @@ export const AgentCustom = (props) => {
     const initSettings = compProps.initSettings;
     const updateSetting = compProps.updateSetting;
     const setIsContentOpen = compProps.setIsContentOpen;
+    const setIsWidgetSetOpen = compProps.setIsWidgetSetOpen;
     const setClickedButton = compProps.setClickedButton;
     const setUnsavedChanges = compProps.setUnsavedChanges;
     const userAccessLevel = sessionStorage.getItem('l');
@@ -41,7 +42,8 @@ export const AgentCustom = (props) => {
                         <button 
                             className={agentStyle.AgentCustom__Button} 
                             onClick={() => {
-                                setIsContentOpen([false, true]);
+                                setIsContentOpen(false);
+                                setIsWidgetSetOpen(true);
                                 setClickedButton([true, false]);
                             }}
                         >

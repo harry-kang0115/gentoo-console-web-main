@@ -5,7 +5,6 @@ import reportWebVitals from './reportWebVitals.js';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Main from './pages/Main.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
-import Usage from './components/Usage/Usage.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
 import CompTest from './pages/CompTest.jsx';
 import Prep from './components/Prep.jsx';
@@ -19,7 +18,9 @@ import DesignMode from './components/Agent/DesignMode.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
-
+import Setting from './components/Setting/Setting.jsx';
+import General from './components/Setting/General.jsx';
+import Plans from './components/Plans/Plans.jsx';
 const basename = process.env.PUBLIC_URL;
 const routes = [
   {
@@ -46,14 +47,32 @@ const routes = [
         path: 'analytics',
         element: <Analytics />,
       },
-      {
+      /* {
         path: 'usage',
         element: <Usage />
-      },
+      }, */
       {
         path: 'experiment',
         element: <Experiment />,
       },
+    ]
+  },
+  {
+    path: 'setting',
+    element: <Setting />,
+    children: [
+      {
+        path: '',
+        element: <General />,
+      },
+      {
+        path: 'plans',
+        element: <Plans />,
+      },
+      /* { 현재의 Usage 를 Plans 으로 변경한 후, 새로운 Usage 페이지를 구현해야 함
+        path: 'usage',
+        element: <Usage />,
+      }, */
     ]
   },
   {

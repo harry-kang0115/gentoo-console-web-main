@@ -37,6 +37,7 @@ const Login = (props) => {
                     alert('아이디 또는 비밀번호를 다시 확인하세요.');
                 } else {
                     storeInitData(res);
+                    sessionStorage.setItem('email', inputId);
                     navigate('/home');
                 }
             })

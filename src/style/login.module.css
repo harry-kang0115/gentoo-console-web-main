@@ -49,7 +49,6 @@
 .Login__InputWrap {
   width: 100%;
   max-width: 320px;
-  height: -moz-fit-content;
   height: fit-content;
 }
 @media screen and (max-width: 1240px) {
@@ -72,7 +71,6 @@
 .Login__DemoButton {
   width: 100%;
   max-width: 320px;
-  height: -moz-fit-content;
   height: fit-content;
   border: none;
   border-radius: 10px;
@@ -99,7 +97,6 @@
   justify-content: space-between;
 }
 .InputField__SubFunc {
-  width: -moz-fit-content;
   width: fit-content;
   background: none;
   border: none;
@@ -118,8 +115,20 @@
   right: 16px;
   cursor: pointer;
 }
+.InputField__CopyField {
+  display: flex;
+  height: 48px;
+  padding: 14px 16px;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
+  background: #efefef;
+  justify-content: space-between;
+}
 .InputField__ErrorWrap {
   width: 100%;
   display: flex;
   margin-top: 6px;
-}/*# sourceMappingURL=login.module.css.map */
+}
+
+/*# sourceMappingURL=login.module.css.map */

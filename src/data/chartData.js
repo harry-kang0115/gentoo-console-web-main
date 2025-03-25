@@ -242,8 +242,10 @@ export const DBBarGraphLOption = {
         formatter: function (val) {
             if (val >= 1_000_000) {
                 return `${(val / 1_000_000).toFixed(2)}M`;
-            } else {
+            } else if (val >= 1_000) {
                 return `${(val / 1_000).toFixed(2)}k`;
+            } else {
+                return `${val}`;
             }
         },
         offsetY: -22,
@@ -298,7 +300,7 @@ export const DBBarGraphLOption = {
                 } else if (val >= 1_000) {
                     return `${(val / 1_000).toFixed(0)}k`;
                 } else {
-                    return `${(val / 1_000).toFixed(2)}k`;
+                    return `${val}`;
                 }
             },
             style: {

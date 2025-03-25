@@ -52,7 +52,8 @@
             &__mobile{
                 @extend .ChatPreview__Block__iframeWrap;
                 width: 390px;
-                height: 700px;
+                min-height: 560px;
+                max-height: 754px;
             }
         }
 

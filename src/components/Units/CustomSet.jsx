@@ -4,6 +4,7 @@ import { ChromePicker, SketchPicker } from 'react-color';
 import { uploadImg } from '../../apis/services/create/utils';
 import { CustomTooltip, CustomRefreshTooltip } from './CustomTooltip';
 import { generateStartExample } from '../../apis/services/create/api';
+import { CustomColorPicker } from './CustomColorPicker';
 
 export const LogoInput = (props) => {
     const {initLogo, updateSetting} = props;
@@ -67,8 +68,10 @@ export const ColorInput = (props) => {
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
 
-    const colorTooltipText = ["채팅창의 대표 색상으로 활용되며, 배경과 텍스트 등 다양한 요소에 사용됩니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다", "채팅창에서 보조색상으로 활용되며, 시작 예시 버튼의 hover 배경색으로 사용됩니다", "채팅창에서 보조색상으로 활용되며, 시작 예시 버튼의 배경색으로 사용됩니다"];
-    const colorName = ["Primary", "Secondary", "Tertiary"]
+    const colorTooltipText = ["사용자 발화 말풍선의 배경색과 예시 버튼의 텍스트 색 등 다양한 요소에 사용되는 대표 색상입니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다", 
+        "예시 버튼에 마우스를 올렸을 때 변경되는 배경색으로 사용됩니다", 
+        "예시 버튼의 배경색으로 사용됩니다"];
+    const colorName = ["대표색", "버튼 호버색", "버튼 배경색"]
 
     const handleChangeComplete = (e, idx) => {
         const newColor = {
@@ -127,17 +130,16 @@ export const ColorInput = (props) => {
                                 </div>
                                 {
                                     openPicker[idx] ?
-                                    <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
-                                        <div className={customStyle.CustomSet__ColorInput__Picker}>
-                                            <div>
-                                            <ChromePicker 
-                                                color={ background[idx].rgb }
-                                                onChange={ (e) => handleChangeComplete(e, idx) }
-                                            />
-                                            </div>
-                                        </div>
-                                        <div className={customStyle.CustomSet__ColorInput__PickerClose} onClick={(e) => {handleClosePicker(e)}} />
-                                    </div> : 
+                                    <>
+                                        <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
+                                            <CustomColorPicker 
+                                                hex={ background[idx].hex }
+                                            onChange={ (e) => handleChangeComplete(e, idx) }
+                                        />
+                                    </div>
+                                    <div className={customStyle.CustomSet__ColorInput__PickerClose} onClick={(e) => {handleClosePicker(e)}} />
+                                    </>
+                                    : 
                                     null
                                 }
                             </div>
@@ -287,7 +289,7 @@ export const ExamplesInput = (props) => {
         <div className={customStyle.CustomSet__Container}>
             <div className={customStyle.CustomSet__Title}>
                 <p className='h6 fc-gray-600 w-fit-content'>시작 예시 버튼</p>
-                <CustomTooltip tipText={"문구 변경 시 콘솔 ‘분석’ 탭 순위에 영향을 줄 수 있으며, 예시 버튼은 랜덤하게 3개만 표시됩니다."} />
+                <CustomTooltip tipText={"예시 버튼은 콘솔에 표시되는 순서와 관계없이 무작위로 보여집니다"} />
             </div>
             <div className='spacing-8' />
             <div className={customStyle.CustomSet__ExInput__Wrap}>
