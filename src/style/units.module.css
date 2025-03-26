@@ -867,13 +867,14 @@
   width: 100%;
   height: 122px;
   background: #f6f6f6;
-  border: 1px solid #222222;
+  border: none;
   border-radius: 10px;
   padding: 14px 16px;
 }
 .SquaredAccodianList__Textarea::-moz-placeholder {
   width: 100%;
-  height: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
   font-size: 15px;
   font-weight: 400;
   color: #999999;
@@ -882,32 +883,8 @@
 }
 .SquaredAccodianList__Textarea::placeholder {
   width: 100%;
-  height: 100%;
-  font-size: 15px;
-  font-weight: 400;
-  color: #999999;
-  line-height: 19px;
-  letter-spacing: -0.025em;
-}
-.SquaredAccodianList__Input {
-  width: 100%;
-  background: #f6f6f6;
-  border: 1px solid #222222;
-  border-radius: 10px;
-  padding: 14px 16px;
-}
-.SquaredAccodianList__Input::-moz-placeholder {
-  width: 100%;
-  height: 100%;
-  font-size: 15px;
-  font-weight: 400;
-  color: #999999;
-  line-height: 19px;
-  letter-spacing: -0.025em;
-}
-.SquaredAccodianList__Input::placeholder {
-  width: 100%;
-  height: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
   font-size: 15px;
   font-weight: 400;
   color: #999999;
@@ -916,8 +893,8 @@
 }
 .SquaredAccodianList__Title {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
 }
 .SquaredAccodianList__TopBadge {
@@ -937,8 +914,82 @@
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
-  padding: 36px 32px;
-  padding-top: 0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.SquaredAccodianList__ListSwitch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+.SquaredAccodianList__ListSwitch__input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.SquaredAccodianList__ListSwitch__input:checked + .SquaredAccodianList__ListSwitch__slider {
+  background-color: #28a745;
+}
+.SquaredAccodianList__ListSwitch__input:checked + .SquaredAccodianList__ListSwitch__slider::before {
+  transform: translateX(22px);
+}
+.SquaredAccodianList__ListSwitch__slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+.SquaredAccodianList__ListSwitch__slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+.SquaredAccodianList__Button__applied, .SquaredAccodianList__Button__applied__disabled {
+  width: 72px;
+  height: 37px;
+  background-color: #E0E5F8;
+  border-radius: 10px;
+  border: none;
+}
+.SquaredAccodianList__Button__applied__disabled {
+  background-color: #e1e1e1;
+  cursor: default;
+}
+.SquaredAccodianList__Button__cancel {
+  width: 72px;
+  height: 37px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e1e1e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.SquaredAccodianList__Button__add {
+  width: 142px;
+  height: 37px;
+  background-color: #222222;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .WidgetSet__Container {
