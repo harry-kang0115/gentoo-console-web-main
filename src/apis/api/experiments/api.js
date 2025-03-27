@@ -33,7 +33,7 @@ export const updateCustomPrompt = async (type, payload) => {
     //     persona: "일목요연하게 설명을 잘 해주는 점원"
           
     // }
-    const url = process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}${type === 'basicSetting' ? '/basic' : ''}`;
+    const url = process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
     try {
         const response = await axios.put(
             url,

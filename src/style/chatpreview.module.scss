@@ -70,7 +70,8 @@
     &__Container {
         width: 100%;
         height: 100%;
-        position: relative;  
+        position: relative;
+        flex-grow: 1;
     }
 
     &__Wrap {

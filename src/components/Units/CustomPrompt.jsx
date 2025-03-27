@@ -1,12 +1,13 @@
 
 import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
-import { fetchCustomPrompt } from '../../apis/api/experiments/api';
+import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
 import { accodianConfig, customPromptDataInitial } from '../../data/promptData';
-
+import customPromptStyle from '../../style/customPrompt.module.scss';
 const CustomPrompt = () => {
   const [isDockOpen, setIsDockOpen] = useState(false);
   const [promptData, setPromptData] = useState();
+  const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
     basicSettingData: 'editor',
     productSettingData: 'editor',
@@ -16,6 +17,7 @@ const CustomPrompt = () => {
 
   const updatePromptData = (key, contentIndex = 0, newValue) => {
     setPromptData((prev) => {
+        console.log('updatePromptDataaaa', key, contentIndex, newValue, prev);
         if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
 
         let isChanged;
@@ -30,6 +32,11 @@ const CustomPrompt = () => {
         if (isChanged) {
             setUnsavedChanges(true);
         }
+
+        console.log('update result', {
+            ...prev,
+            [key]: newValue,
+        });
 
         return {
             ...prev,
@@ -59,6 +66,7 @@ const CustomPrompt = () => {
         newMode.basicSettingData = 'editor';
       }
       if (data.productSettingData.length > 0) {
+        console.log('data.productSettingData', data.productSettingData);
           updatePromptData('productSettingData', 0, data.productSettingData); // array
           newMode.productSettingData = 'list';
       } else if (data.productSettingData === null) {
@@ -89,10 +97,18 @@ const CustomPrompt = () => {
     // })
 }, [isDockOpen]);
 
+useEffect(() => {
+  if (promptData?.basicSettingData?.activated) {
+    setEnabledDeploy(true);
+  } else {
+    setEnabledDeploy(false);
+  }
+}, [promptData]);
+
   return (
-    <>
+    <div style={{width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1}}>
       <div
-        style={{ position: 'fixed', top: '12px', right: '32px', width: '24px', height: '24px', borderRadius: '4px', overflow: 'hidden' }}
+        className={customPromptStyle.CustomPrompt__Container}
         onMouseOver={(e) => {
           e.target.style.backgroundColor = '#efefef';
         }}
@@ -105,7 +121,10 @@ const CustomPrompt = () => {
       >
         <img src={isDockOpen ? '/img/chatPreview/dock-open.png' : '/img/chatPreview/dock-close.png'} width={24} height={24} />
       </div>
-      <div style={{ width: isDockOpen ? '50%' : '0px', minWidth: isDockOpen ? '505px' : '0px', height: '100%', transition: 'width 0.3s ease-in-out', borderLeft: '1px solid #e1e1e1' }}>
+      <div 
+        className={customPromptStyle.CustomPrompt__DockContainer}
+        style={{ transform: isDockOpen ? 'translateX(0%)' : 'translateX(100%)', transition: 'all 0.3s ease-in-out' }}
+      >
         <div style={{width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'space-between', padding: '12px 32px'}}>
           <div>
             <div style={{width: '100%', height: 'fit-content', display: 'flex', alignItems: 'center'}}>
@@ -116,16 +135,28 @@ const CustomPrompt = () => {
             <p className='h12 fc-gray-500'>0/15</p>
           </div>
           <div>
-            <button style={{width: '92px', height: '37px', borderRadius: '10px', background: '#e1e1e1', border: 'none'}}>
-              <p className='h8 fc-gray-500'>배포하기 ▶︎</p>
+            <button 
+              className={enabledDeploy ? customPromptStyle.CustomPrompt__Button__deploy : customPromptStyle.CustomPrompt__Button__deploy__disabled}
+              onClick={() => {
+                console.log("promptData @CustomPrompt", promptData);
+                if (enabledDeploy) {
+                  deployCustomPrompt().then(data => {
+                    console.log("deployCustomPrompt data", data);
+                  });
+                }
+              }}
+            >
+              <p className={enabledDeploy ? 'h8 fc-white' : 'h8 fc-gray-500'}>배포하기 ▶︎</p>
             </button>
           </div>
         </div>
-        <div style={{width: '100%', height: 'fit-content', padding: '0px 32px'}}>
+        <div 
+          style={{width: '100%', height: 'fit-content', padding: '0px 32px'}}
+        >
           <SquaredAccodianList headerTitle='Custom Prompt' accodianConfig={accodianConfig} promptData={promptData} mode={mode} setMode={setMode} updatePromptData={updatePromptData} />
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

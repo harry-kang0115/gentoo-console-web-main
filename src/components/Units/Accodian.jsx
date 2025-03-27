@@ -69,6 +69,7 @@ export const SquaredAccodianList = (props) => {
     const arrowDownUrl = "/img/units/chevron-down.png";
     console.log('promptData', promptData, mode);
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianConfig.length).fill(false));
+    const [applyPromptData, setApplyPromptData] = useState(null);
     const [accodianContentArray, setAccodianContentArray] = useState(Array.from({length: accodianConfig.length}, () => Array(accodianConfig.length).fill(0)));
     const [currentContentConfig, setCurrentContentConfig] = useState({type: 'basicSettingData', index: 0});
     const openContents = (index) => {
@@ -93,6 +94,7 @@ export const SquaredAccodianList = (props) => {
                 ...copy[currentContentConfig.index],
                 [item.accodianContent[contentIndex].inputType]: e.target.value,
             };
+            console.log('copy @ productSettingData', copy, currentContentConfig.index, item.accodianContent[contentIndex].inputType);
             updatePromptData('productSettingData', currentContentConfig.index, copy);
         } else if (item.type === 'customerServiceSettingData') {
             const copy = promptData.customerServiceSettingData ? [...promptData.customerServiceSettingData] : [];
@@ -100,27 +102,27 @@ export const SquaredAccodianList = (props) => {
                 ...copy[currentContentConfig.index],
                 [item.accodianContent[contentIndex].inputType]: e.target.value,
             };
-            console.log('copy', copy, currentContentConfig.index, item.accodianContent[contentIndex].inputType);
+            console.log('copy @ customerServiceSettingData', copy, currentContentConfig.index, item.accodianContent[contentIndex].inputType);
             updatePromptData('customerServiceSettingData', currentContentConfig.index, copy);
         }
     }
 
-    const handleApplyAccodian = (item) => {
-        console.log('handleApplyAccodian', item, currentContentConfig.index, promptData);
-        let payload = item.type === 'basicSettingData' ? promptData.basicSettingData : promptData[item.type][currentContentConfig.index];
-        if (currentContentConfig.isNew && item.type === 'basicSettingData') {
+    const handleApplyAccodian = (type) => {
+        console.log('handleApplyAccodian', type, currentContentConfig.index, promptData);
+        let payload = type === 'basicSettingData' ? promptData.basicSettingData : promptData[type][currentContentConfig.index];
+        if (currentContentConfig.isNew && type === 'basicSettingData') {
             const initPayload = customPromptDataInitial.basicSettingData;
             initPayload.introduction = promptData.basicSettingData?.introduction;
             initPayload.persona = promptData.basicSettingData?.persona;
             payload = initPayload;
-        } else if ((currentContentConfig.isNew || !promptData[item.type][0].id) && item.type !== 'basicSettingData') {
-            const initPayload = customPromptDataInitial[item.type];
-            initPayload.condition = promptData[item.type][currentContentConfig.index || 0]?.condition;
-            initPayload.answer = promptData[item.type][currentContentConfig.index || 0]?.answer;
+        } else if (type !== 'basicSettingData' && (currentContentConfig.isNew || !promptData[type][0].id)) {
+            const initPayload = customPromptDataInitial[type];
+            initPayload.condition = promptData[type][currentContentConfig.index || 0]?.condition;
+            initPayload.answer = promptData[type][currentContentConfig.index || 0]?.answer;
             payload = initPayload;
         }
         console.log('payload @ handleApplyAccodian', payload);
-        updateCustomPrompt(item.type, payload)
+        updateCustomPrompt(type, payload)
             .then(res => {
                 console.log('res', res);
             })
@@ -133,6 +135,14 @@ export const SquaredAccodianList = (props) => {
         console.log("handleDeleteAccodian", id);
         deleteCustomPrompt(id);
     }
+
+    useEffect(() => {
+        if (applyPromptData) {
+            console.log('applyPromptData', applyPromptData);
+            handleApplyAccodian(applyPromptData);
+            setApplyPromptData(null);
+        }
+    }, [applyPromptData]);
 
     const getAccodianEditor = (item) => {        
         console.log('getAccodianEditor', item, currentContentConfig, promptData);
@@ -148,6 +158,15 @@ export const SquaredAccodianList = (props) => {
                 return promptData.customerServiceSettingData[currentIndex][item.accodianContent[contentIndex].inputType];
             }
         }
+
+        const textAreaElements = document.getElementsByClassName('textarea');
+        console.log('textAreaElements', textAreaElements);
+        console.log('textAreaElements', document.getElementsByClassName('textarea'));
+        const enabledApply = 
+                item.type === 'basicSettingData' && (textAreaElements[0]?.value.length > 0 || textAreaElements[1]?.value.length > 0) ||
+                item.type === 'productSettingData' && (textAreaElements[2]?.value.length > 0 && textAreaElements[3]?.value.length > 0) ||
+                item.type === 'customerServiceSettingData' && (textAreaElements[4]?.value.length > 0 && textAreaElements[5]?.value.length > 0);
+        console.log('enabledApply textAreaElements', enabledApply);
 
         // console.log('textarea', document.getElementsByClassName('textarea')[0].value.length);
         // const isApplied = document.getElementsByClassName('textarea')[0].value.length > 0;
@@ -186,29 +205,35 @@ export const SquaredAccodianList = (props) => {
                     })
                 }
                 <div style={{width: '100%', display: 'flex', justifyContent: 'flex-end'}}>
+                    {
+                        item.type !== 'basicSettingData' &&
+                        <>
+                            <button 
+                                className={unitsStyle.SquaredAccodianList__Button__cancel}
+                                onClick={() => {
+                                    setMode({
+                                    ...mode,
+                                    [item.type]: 'list',
+                                    });
+                                }}
+                            >
+                                <p className='h8 pointer fc-gray-500'>취소하기</p>
+                            </button>
+                            <div className="spacing-8" />
+                        </>
+                    }
                     <button 
-                        className={unitsStyle.SquaredAccodianList__Button__cancel}
+                        className={enabledApply ? unitsStyle.SquaredAccodianList__Button__applied : unitsStyle.SquaredAccodianList__Button__applied__disabled}
                         onClick={() => {
+                            if (!enabledApply) return;
                             setMode({
                                 ...mode,
                                 [item.type]: 'list',
                             });
+                            handleApplyAccodian(item.type);
                         }}
                     >
-                        <p className='h8 pointer fc-gray-500'>취소하기</p>
-                    </button>
-                    <div className="spacing-8" />
-                    <button 
-                        className={true ? unitsStyle.SquaredAccodianList__Button__applied : unitsStyle.SquaredAccodianList__Button__applied__disabled}
-                        onClick={() => {
-                            setMode({
-                                ...mode,
-                                [item.type]: 'list',
-                            });
-                            handleApplyAccodian(item);
-                        }}
-                    >
-                        <p className={`h8 pointer ${true ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
+                        <p className={`h8 pointer ${enabledApply ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
                     </button>
                 </div>
             </>
@@ -230,7 +255,7 @@ export const SquaredAccodianList = (props) => {
                         setCurrentContentConfig({type: 'basicSettingData', index: 0});
                     }}
                 >
-                    <p className='h8 fc-gray-700'>'회사 소개, 페르소나 설정'</p>
+                    <p className='h8 fc-gray-700'>회사 소개, 페르소나 설정</p>
                     <div className="spacing-8" />
                     <p className='h10 fc-gray-500'>
                         {promptData?.basicSettingData?.introduction}
@@ -238,28 +263,45 @@ export const SquaredAccodianList = (props) => {
                 </div>
                 <div style={{width: 'fit-content', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                     <label className={unitsStyle.SquaredAccodianList__ListSwitch}>
-                        <input className={unitsStyle.SquaredAccodianList__ListSwitch__input} type="checkbox" />
+                        <input 
+                            className={unitsStyle.SquaredAccodianList__ListSwitch__input} 
+                            type="checkbox" 
+                            checked={promptData?.basicSettingData?.activated} 
+                            onChange={(e) => {
+                                e.stopPropagation();
+                                updatePromptData('basicSettingData', 0, {
+                                    ...promptData.basicSettingData,
+                                    activated: Boolean(e.target.checked),
+                                });
+                                setApplyPromptData('basicSettingData');
+                            }}
+                        />
                         <span className={unitsStyle.SquaredAccodianList__ListSwitch__slider}></span>
                     </label>
                     <div className="spacing-16" />
-                    <img src='/img/units/trashcan-icon-g500.png' width={20} height={20} />
+                    <img 
+                        src='/img/units/trashcan-icon-g500.png' 
+                        width={20} height={20} 
+                        className='pointer'
+                        onClick={() => {handleDeleteAccodian(promptData.basicSettingData.id)}}
+                    />
                 </div>
             </div> : 
             <>
                 {
                     accodianList?.map((content, contentIndex) => {
                         return (
-                            <div 
-                                style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'row', alignItems: 'center'}}
-                                onClick={() => {
-                                    setMode({
-                                        ...mode,
-                                        [item.type]: 'editor',
-                                    });
-                                    setCurrentContentConfig({type: item.type, index: contentIndex});
-                                }}
-                            >
-                                <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', cursor: 'pointer'}}>
+                            <div style={{width: '100%', height: 'fit-content', display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+                                <div 
+                                    style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', cursor: 'pointer'}}
+                                    onClick={() => {
+                                        setMode({
+                                            ...mode,
+                                            [item.type]: 'editor',
+                                        });
+                                        setCurrentContentConfig({type: item.type, index: contentIndex});
+                                    }}
+                                >
                                     <p className='h8 fc-gray-700'>{content.condition}</p>
                                     <div className="spacing-8" />
                                     <p className='h10 fc-gray-500'>
@@ -268,7 +310,23 @@ export const SquaredAccodianList = (props) => {
                                 </div>
                                 <div style={{width: 'fit-content', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                                     <label className={unitsStyle.SquaredAccodianList__ListSwitch}>
-                                        <input className={unitsStyle.SquaredAccodianList__ListSwitch__input} type="checkbox" />
+                                        <input 
+                                            className={unitsStyle.SquaredAccodianList__ListSwitch__input} 
+                                            type="checkbox" 
+                                            checked={content.activated} 
+                                            onChange={(e) => {
+                                                e.stopPropagation();
+                                                setCurrentContentConfig({type: item.type, index: contentIndex});
+                                                const copy = promptData[item.type] ? [...promptData[item.type]] : [];
+                                                copy[contentIndex] = {
+                                                    ...copy[contentIndex],
+                                                    activated: Boolean(e.target.checked),
+                                                };
+                                                console.log('copy @ handleChangeSwitch', copy, content, contentIndex, item.type);
+                                                updatePromptData(item.type, contentIndex, copy);
+                                                setApplyPromptData(item.type);
+                                            }}
+                                        />
                                         <span className={unitsStyle.SquaredAccodianList__ListSwitch__slider}></span>
                                     </label>
                                     <div className="spacing-16" />
