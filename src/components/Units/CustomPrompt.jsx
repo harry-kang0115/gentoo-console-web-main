@@ -14,52 +14,14 @@ const CustomPrompt = () => {
     customerServiceSettingData: 'list',
     isEditing: false,
   });
-  const [unsavedChanges, setUnsavedChanges] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-  const totalPromptAmount = 1 + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
-  // const updatePromptData = (key, contentIndex = 0, newValue) => {
-  //   setPromptData((prev) => {
-  //       console.log('updatePromptDataaaa', key, contentIndex, newValue, prev);
-  //       if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
-
-  //       let isChanged;
-  //       if (Array.isArray(prev[key]) && Array.isArray(newValue)) {
-  //           isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
-  //       } else if (typeof prev[key] === 'object' && prev[key] !== null) {
-  //           isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
-  //       } else {
-  //           isChanged = prev[key] !== newValue;
-  //       }
-
-  //       if (isChanged) {
-  //           setUnsavedChanges(true);
-  //       }
-
-  //       console.log('update result', {
-  //           ...prev,
-  //           [key]: newValue,
-  //       });
-
-  //       return {
-  //           ...prev,
-  //           [key]: newValue,
-  //       };
-  //   });
-  // }
+  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0].condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1].condition.length > 0);
+  const totalPromptAmount = basicPromptAmount + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
 
   useEffect(() => {
-    // updateCustomPrompt('basic').then(data => {
-    //     console.log("updateCustomPrompt data", data);
-    // });
-    // deployCustomPrompt().then(data => {
-    //     console.log("deployCustomPrompt data", data);
-    // });
-    // deleteCustomPrompt(7).then(data => {
-    //     console.log("deleteCustomPrompt data", data);
-    // });
     fetchCustomPrompt().then(data => {
       const promptDataDeployed = {
         basicSettingData: data?.basicSettingData ?
@@ -185,6 +147,7 @@ const CustomPrompt = () => {
             mode={mode}
             setMode={setMode}
             setPromptDataUpdateState={setPromptDataUpdateState}
+            totalPromptAmount={totalPromptAmount}
           />
         </div>
       </div>

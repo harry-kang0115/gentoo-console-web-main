@@ -66,7 +66,7 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
@@ -406,30 +406,33 @@ export const SquaredAccodianList = (props) => {
                             )
                         })
                     }
-                    <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
-                        <button
-                            className={unitsStyle.SquaredAccodianList__Button__add}
-                            onClick={() => {
-                                if (mode.isEditing) {
-                                    setIsModalVisible(true);
-                                    return;
-                                };
-                                setClickedListInfo({
-                                    configType: configType,
-                                    configList: configLists[0],
-                                    listIndex: promptDataDeployed[configType].length,
-                                });
-                                setMode({
-                                    ...mode,
-                                    [configType]: 'editor',
-                                    isEditing: true,
-                                });
-                            }}
-                        >
-                            <p className='h8 fc-white'>프롬프트 추가하기</p>
-                            <img src='/img/units/add-icon-white.png' width={16} height={16} />
-                        </button>
-                    </div>
+                    {
+                        totalPromptAmount < 15 &&
+                        <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+                            <button
+                                className={unitsStyle.SquaredAccodianList__Button__add}
+                                onClick={() => {
+                                    if (mode.isEditing) {
+                                        setIsModalVisible(true);
+                                        return;
+                                    };
+                                    setClickedListInfo({
+                                        configType: configType,
+                                        configList: configLists[0],
+                                        listIndex: promptDataDeployed[configType].length,
+                                    });
+                                    setMode({
+                                        ...mode,
+                                        [configType]: 'editor',
+                                        isEditing: true,
+                                    });
+                                }}
+                            >
+                                <p className='h8 fc-white'>프롬프트 추가하기</p>
+                                <img src='/img/units/add-icon-white.png' width={16} height={16} />
+                            </button>
+                        </div>
+                    }
                 </>
         )
     }
@@ -515,7 +518,7 @@ export const SquaredAccodianList = (props) => {
                                     {
                                         mode[config.type] === 'editor' ?
                                             <AccodianEditor clickedListInfo={clickedListInfo} setPromptDataUpdateState={setPromptDataUpdateState} /> :
-                                            <AccodianList configType={config.type} configLists={config.lists} setClickedListInfo={setClickedListInfo} mode={mode} setMode={setMode} setIsModalVisible={setIsModalVisible} />
+                                            <AccodianList configType={config.type} configLists={config.lists} setClickedListInfo={setClickedListInfo} mode={mode} setMode={setMode} setIsModalVisible={setIsModalVisible} totalPromptAmount={totalPromptAmount} />
                                     }
                                 </div>
                             }
