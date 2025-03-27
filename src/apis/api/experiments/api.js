@@ -19,6 +19,8 @@ export const fetchCustomPrompt = async () => {
 export const updateCustomPrompt = async (type, payload) => {
     console.log('updateCustomPrompt', type, payload);
     const shopId = sessionStorage.getItem('sid');
+    const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+    let basicPayload = {};
     // const payload = {
     //     id: null,
     //     type: 'cs',
@@ -33,11 +35,22 @@ export const updateCustomPrompt = async (type, payload) => {
     //     persona: "일목요연하게 설명을 잘 해주는 점원"
           
     // }
+
+    if (type === 'basicSettingData') {
+        basicPayload = {
+            id: payload.id,
+            activated: payload.activated,
+            introduction: payload.type === 'company' ? payload.condition : promptDataDeployed?.basicSettingData[0].condition,
+            persona: payload.type === 'persona' ? payload.condition : promptDataDeployed?.basicSettingData[1].condition
+        };
+        console.log('basicPayload @ updateCustomPrompt', basicPayload);
+    }
+    console.log('basicPayload2 @ updateCustomPrompt', basicPayload);
     const url = process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
     try {
         const response = await axios.put(
             url,
-            payload,
+            type === 'basicSettingData' ? basicPayload : payload,
             {
                 headers: {}
             }
@@ -54,7 +67,11 @@ export const deleteCustomPrompt = async (id) => {
         const response = await axios.delete(
             process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${id}`,
             {
-                headers: {}
+                headers : {
+                    'Cache-Control' : 'no-cache, no-store, must-revalidate' ,
+                    'Pragma' : 'no-cache' ,
+                    'Expires' : '0'
+                }     
             }
         )
         return response.data;

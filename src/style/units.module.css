@@ -981,15 +981,33 @@
   gap: 8px;
 }
 .SquaredAccodianList__Button__add {
-  width: 142px;
+  width: -moz-fit-content;
+  width: fit-content;
   height: 37px;
   background-color: #222222;
   border-radius: 10px;
   border: none;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+.SquaredAccodianList__AccodianList__Container {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.SquaredAccodianList__AccodianList__TitleWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .WidgetSet__Container {
@@ -1443,6 +1461,42 @@
   padding: 14px 16px;
 }
 .ConfirmModal__ConfirmBtn {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #154cca;
+  border: 1px solid #154cca;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.InfoModal__Container {
+  width: 450px;
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+  padding: 24px;
+}
+.InfoModal__BtnWrap {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.InfoModal__CancelBtn {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.InfoModal__ConfirmBtn {
   width: -moz-fit-content;
   width: fit-content;
   height: -moz-fit-content;
