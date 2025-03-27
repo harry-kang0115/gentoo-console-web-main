@@ -134,7 +134,7 @@ export const SquaredAccodianList = (props) => {
                 setPromptDataUpdateState(true);
             }, 100);
         } else {
-            deleteCustomPrompt(configType, id)
+            deleteCustomPrompt(id)
                 .then(res => {
                     console.log('res', res);
                     setTimeout(() => {
@@ -340,7 +340,25 @@ export const SquaredAccodianList = (props) => {
                             configLists.map((list, index) => {
                                 if (promptDataDeployed[configType][index].condition.length > 0) return null;
                                 return (
-                                    <button className={unitsStyle.SquaredAccodianList__Button__add}>
+                                    <button 
+                                        className={unitsStyle.SquaredAccodianList__Button__add}
+                                        onClick={() => {
+                                            if (mode.isEditing) {
+                                                setIsModalVisible(true);
+                                                return;
+                                            };
+                                            setClickedListInfo({
+                                                configType: configType,
+                                                configList: list,
+                                                listIndex: index,
+                                            });
+                                            setMode({
+                                                ...mode,
+                                                [configType]: 'editor',
+                                                isEditing: true,
+                                            });
+                                        }}
+                                    >
                                         <p className='h8 fc-white'>{list.condition.inputLabel} 추가하기</p>
                                         <img src='/img/units/add-icon-white.png' width={16} height={16} />
                                     </button>
