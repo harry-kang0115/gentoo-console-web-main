@@ -43,7 +43,14 @@ export const accodianConfig = [
       type: 'basicSettingData',
       accodianText: '기본 설정',
       tooltip: true,
-      tooltipText: '기본 설정 tooltip',
+      tooltipText: [
+        '1) 회사 소개',
+        '✅ 회사 개요 (비전, 미션 등)',
+        '✅ 제공 제품·서비스 안내',
+        '2) 페르소나 설정',
+        '✅ 응답 스타일 (친절한, 전문적인 등)',
+        '✅ 특정 캐릭터·브랜드 톤 설정',
+      ],
       accodianContent: [
         {
           inputType: 'introduction',
@@ -51,8 +58,8 @@ export const accodianConfig = [
           recommended: true,
           recommendedText: '권장',
           inputPlaceholder: '젠투몰은 남극을 비롯한 전세계 펭귄들을 위한 온라인 패션 플랫폼입니다. 다양한 펭귄 종들이 필요로 하는 필수 아이템을 한곳에서 편리하게 만나볼 수 있으며, 인공지능 기반의 스타일 추천 시스템과 맞춤형 커스터마이징 서비스를 통해 고객들에게 차별화된 쇼핑 경험을 제공합니다.',
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: '',
           height: '122px',
         },
         {
@@ -61,8 +68,8 @@ export const accodianConfig = [
           recommended: false,
           recommendedText: '선택',
           inputPlaceholder: '너는 젠투몰의 친근하고 전문적인 퍼스널 쇼퍼야. 우리 고객들은 주로 20대 패션에 관심이 많은 펭귄이야. 답변할 때는 친근하지만 세련된 톤으로 이야기해 줘.',
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: ``,
           height: '122px',
         },
       ]
@@ -71,7 +78,12 @@ export const accodianConfig = [
       type: 'productSettingData',
       accodianText: '상품 관련',
       tooltip: true,
-      tooltipText: '상품 관련 tooltip',
+      tooltipText: [
+        '✅ 카테고리별 특정 정보 안내',
+        '✅ 작성한 프로모션 안내',
+        '✅ 추천 기준 변경 (인기순 등)',
+        '🚫 실시간 재고·프로모션 반영',
+      ],
       accodianContent: [
         {
           inputType: 'condition',
@@ -79,8 +91,8 @@ export const accodianConfig = [
           recommended: false,
           recommendedText: '',
           inputPlaceholder: '질문 또는 조건을 한 문장으로 입력해 주세요',
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: ``,
           height: '45px',
         },
         {
@@ -95,8 +107,8 @@ export const accodianConfig = [
 ∙ 답변 :  펭귄 스위치는 다양한 게임을 즐길 수 있어 어린이뿐만 아니라 성인들에게도 적합한 제품입니다.  
   ∙ ✔️ 성인들에게 추천하는 이유: 펭귄 달리기, 펭귄 점프 같은 인기 게임뿐만 아니라 피트니스 게임도 가능해요   
   ∙ 모든 연령대에서 유용하게 사용할 수 있는 제품이에요! 😊`,
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: '',
           height: '220px',
         },
       ]
@@ -105,7 +117,12 @@ export const accodianConfig = [
       type: 'customerServiceSettingData',
       accodianText: 'CS 관련',
       tooltip: true,
-      tooltipText: 'CS 관련 tooltip',
+      tooltipText: [
+        '✅ 배송·반품 정책, 운영시간 안내',
+        '✅ FAQ 및 일반 문의 대응 안내',
+        '🚫 개인 정보(구매·결제 내역) 처리',
+        '🚫 주문건 환불·교환 개별 처리',
+      ],
       accodianContent: [
         {
           inputType: 'condition',
@@ -113,8 +130,8 @@ export const accodianConfig = [
           recommended: false,
           recommendedText: '',
           inputPlaceholder: '질문 또는 조건을 한 문장으로 입력해 주세요',
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: '',
           height: '45px',
         },
         {
@@ -127,8 +144,8 @@ export const accodianConfig = [
 
 ∙ 질문 / 조건 : 배송 출고일에 대한 문의를 하는 경우
 ∙ 답변 :  오후 1시 이전 주문하셨나요? ​오후 1시 이전 주문 시, 당일 출고 됩니다. 금요일 17시 이후와 주말 주문건은 월요일에 일괄 출고되니 참고해주세요 ! 😊`,
-          tooltip: true,
-          tooltipText: 'Custom Prompt tooltip',
+          tooltip: false,
+          tooltipText: '',
           height: '220px',
         },
       ]

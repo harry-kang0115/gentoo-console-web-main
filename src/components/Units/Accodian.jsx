@@ -72,6 +72,7 @@ export const SquaredAccodianList = (props) => {
     const [applyPromptData, setApplyPromptData] = useState(null);
     const [accodianContentArray, setAccodianContentArray] = useState(Array.from({length: accodianConfig.length}, () => Array(accodianConfig.length).fill(0)));
     const [currentContentConfig, setCurrentContentConfig] = useState({type: 'basicSettingData', index: 0});
+    const [showTooltip, setShowTooltip] = useState(new Array(accodianConfig.length).fill(false));
     const openContents = (index) => {
         setIsContentOpen(prev => {
             const newArray = [...prev];
@@ -143,6 +144,16 @@ export const SquaredAccodianList = (props) => {
             setApplyPromptData(null);
         }
     }, [applyPromptData]);
+
+    useEffect(() => {
+        if (!promptData?.basicSettingData?.activated) {
+            setIsContentOpen(prev => {
+                const newArray = [...prev];
+                newArray[0] = true;
+                return newArray;
+            });
+        }
+    }, []);
 
     const getAccodianEditor = (item) => {        
         console.log('getAccodianEditor', item, currentContentConfig, promptData);
@@ -375,7 +386,38 @@ export const SquaredAccodianList = (props) => {
                                 <div className={unitsStyle.SquaredAccodianList__Title}>
                                     <p className="h11 fc-gray-600">{item.accodianText}</p>
                                     <div className="spacing-4" />
-                                    <img src='/img/units/tooltip-icon-g400.png' width={20} height={20} />
+                                    <div style={{position: 'relative'}}>
+                                        <img 
+                                            src='/img/units/tooltip-icon-g400.png' 
+                                            width={20} height={20} 
+                                            className='pointer'
+                                            onMouseOver={() => {setShowTooltip(prev => {
+                                                const newArray = [...prev];
+                                                newArray[index] = true;
+                                                return newArray;
+                                            })}}
+                                            onMouseLeave={() => {setShowTooltip(prev => {
+                                                const newArray = [...prev];
+                                                newArray[index] = false;
+                                                return newArray;
+                                            })}}
+                                        />
+                                        {
+                                            showTooltip[index] &&
+                                            <div style={{position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', width: 'fit-content', backgroundColor: '#222', padding: '14px', borderRadius: '10px', boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)', zIndex: 5}}>
+                                                {
+                                                    item.tooltipText.map((text, index) => {
+                                                        return (
+                                                            <p 
+                                                                className='h10 fc-gray-400'
+                                                                style={{width: '100%', wordBreak: 'keep-all', whiteSpace: 'nowrap'}}
+                                                            >{text}</p>
+                                                        )
+                                                    })
+                                                }
+                                            </div>
+                                        }
+                                    </div>
                                 </div>
                                 <img 
                                     src={isContentOpen[index] ? arrowUpUrl : arrowDownUrl} width={20} height={20} 

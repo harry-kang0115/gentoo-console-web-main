@@ -14,7 +14,7 @@ const CustomPrompt = () => {
     customerServiceSettingData: 'editor',
   });
   const [unsavedChanges, setUnsavedChanges] = useState(false);
-
+  const [showTooltip, setShowTooltip] = useState(false);
   const updatePromptData = (key, contentIndex = 0, newValue) => {
     setPromptData((prev) => {
         console.log('updatePromptDataaaa', key, contentIndex, newValue, prev);
@@ -130,9 +130,24 @@ useEffect(() => {
             <div style={{width: '100%', height: 'fit-content', display: 'flex', alignItems: 'center'}}>
               <p className='h6 fc-gray-700'>커스텀 프롬프트 설정하기</p>
               <div className='spacing-4' />
-              <img src='/img/units/tooltip-icon-g300.png' width={24} height={24} />
+              <div style={{position: 'relative'}}>
+                <img 
+                  src='/img/units/tooltip-icon-g300.png' width={24} height={24} 
+                  onMouseOver={() => {setShowTooltip(true)}}
+                  onMouseLeave={() => {setShowTooltip(false)}}
+                />
+                {
+                  showTooltip &&
+                  <div style={{position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', width: 'fit-content', backgroundColor: '#222', padding: '14px', borderRadius: '10px', boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)', zIndex: 5}}>
+                    <p 
+                      className='h10 fc-gray-400'
+                      style={{width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap'}}
+                    >‘배포하기’를 눌러야 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
+                  </div>
+                }
+              </div>
             </div>
-            <p className='h12 fc-gray-500'>0/15</p>
+            <p className='h12 fc-gray-500'>{1 + promptData?.productSettingData?.length + promptData?.customerServiceSettingData?.length || 0}/15</p>
           </div>
           <div>
             <button 
