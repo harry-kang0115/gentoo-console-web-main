@@ -1148,11 +1148,12 @@
         }
 
         &__add {
-            width: 142px;
+            width: fit-content;
             height: 37px;
             background-color: $color-gray-800;
             border-radius: 10px;
             border: none;
+            padding: 10px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1160,7 +1161,24 @@
         }
     }
 
+    &__AccodianList {
+        &__Container {
+            width: 100%;
+            height: fit-content;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
 
+        &__TitleWrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            cursor: pointer;
+        }
+    }
 }
 
 .WidgetSet {
@@ -1707,6 +1725,44 @@
 }
 
 .ConfirmModal {
+
+    &__Container {
+        width: 450px;
+        height: fit-content;
+        background: $color-white;
+        border-radius: 20px;
+        border: 1px solid $color-gray-300;
+        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+        padding: 24px;
+    }
+
+    &__BtnWrap {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__CancelBtn {
+        width: fit-content;
+        height: fit-content;
+        background: $color-white;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+
+    &__ConfirmBtn {
+        width: fit-content;
+        height: fit-content;
+        background: $color-prim-800;
+        border: 1px solid $color-prim-800;
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+    
+}
+
+.InfoModal {
 
     &__Container {
         width: 450px;
