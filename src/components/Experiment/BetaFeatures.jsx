@@ -4,9 +4,11 @@ import unitsStyle from '../../style/units.module.css';
 import { updateExperimentInfo } from '../../apis/services/create/api';
 import expStyle from '../../style/experiment.module.css';
 import { DefaultButton } from '../Units/Button';
+import { useNavigate } from 'react-router-dom';
 
 export const BetaFeatures = (props) => {
     const {compProps} = props;
+    const navigate = useNavigate();
     const setIsContentOpen = compProps.setIsContentOpen;
     const userAccessLevel = compProps.userAccessLevel;
     const initExpSettings = compProps.initExpSettings;
@@ -17,24 +19,30 @@ export const BetaFeatures = (props) => {
     const chatbotId = sessionStorage.getItem('cbid');
     const [tempExpSettings, setTempExpSettings] = useState(initExpSettings);    // 저장 버튼을 누르면 update
 
-    const handleSwitchClick = () => {
-        const newDetailedResponse = { ...tempExpSettings?.detailedResponse, activated: !tempExpSettings?.detailedResponse?.activated};
-        const newExpSettings = { ...tempExpSettings, detailedResponse: newDetailedResponse };
+    const handleSwitchClick = (key) => {
+        const newExpSettings = { ...tempExpSettings, [key]: { ...tempExpSettings[key], activated: !tempExpSettings[key].activated } };
         setTempExpSettings(newExpSettings);
         setUnsavedChanges(true);
     }
 
     const handleSaveButtonClick = () => {
+        console.log('tempExpSettings @handleSaveButtonClick', tempExpSettings);
         updateExperimentInfo(partnerId, chatbotId, tempExpSettings)
             .then(res => {
                 updateExpSetting('detailedResponse', tempExpSettings.detailedResponse);
+                updateExpSetting('customPrompt', tempExpSettings.customPrompt);
                 setIsToastVisible(true);
                 setUnsavedChanges(false);
+                sessionStorage.setItem('customPrompt', tempExpSettings.customPrompt.activated);
             })
     }
 
     useEffect(() => {
         setTempExpSettings(initExpSettings);
+        console.log(initExpSettings);
+        if (initExpSettings) {
+            sessionStorage.setItem('customPrompt', initExpSettings.customPrompt.activated);
+        }
     }, [initExpSettings]);
 
     return (
@@ -46,69 +54,53 @@ export const BetaFeatures = (props) => {
                         <div className='spacing-12'/>
                         <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
                     </div>
-                    {
-                        Number(userAccessLevel) > 0 ? (
-                            <img 
-                                src={tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                                className={expStyle.BetaFeatures__SwitchImg__active}
-                                onClick={handleSwitchClick}
-                                alt=''
-                            />
-                        ) : (
-                            <img 
-                                src='/img/units/switch-disabled-off.png' 
-                                className={expStyle.BetaFeatures__SwitchImg__disabled}
-                                alt=''
-                            />
-                        )
-                    }
+                    <img 
+                        src={tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
+                        className={expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {handleSwitchClick('detailedResponse')}}
+                        alt=''
+                    />
                 </div>
                 <div className={unitsStyle.Divider} />
-                {/* 커스텀 프롬프트 타입폼으로 받기 */}
+                {/* 커스텀 프롬프트*/}
                 <div className={expStyle.BetaFeatures__Wrap}>
                     <div className={expStyle.BetaFeatures__TextWrap}>
-                        <p className='h6 fc-gray-600'>커스텀 프롬프트 설정하기</p>
+                        <p className='h6 fc-gray-600'>{tempExpSettings?.customPrompt?.title}</p>
                         <div className='spacing-12'/>
-                        <p className='h10 fc-gray-500'>고객 요청을 반영한 맞춤형 응답 설정 기능으로, 입력한 커스텀 프롬프트는 즉시 적용되지 않으며 검토 후 반영됩니다</p>
+                        <p className='h10 fc-gray-500'>{tempExpSettings?.customPrompt?.description}</p>
+                        {
+                            tempExpSettings?.customPrompt?.activated &&
+                            <>
+                                <div className='spacing-12'/>
+                                <div 
+                                    style={{display: 'flex', cursor: 'pointer'}}
+                                    onClick={() => {navigate('/home')}}
+                                >
+                                    <p className='h6 fc-prim-800'>커스텀 프롬프트 설정</p>
+                                    <div className='spacing-4'/>
+                                    <img src='/img/units/export-icon-p800.png' width={20} height={20}/>
+                                </div>
+                            </>
+                        }
                     </div>
-                    <div className={expStyle.BetaFeatures__BtnWrap}>
-                        <DefaultButton 
-                            buttonText={'프롬프트 설정하기'} 
-                            disabled={Number(userAccessLevel) === 0} 
-                            onClick={() => window.open('https://g2vp5qyhsnt.typeform.com/to/BsS9cvit', "_blank")}
-                            hasIcon={true}
-                            iconSrc={'/img/units/arrow-forward.png'}
-                            iconWidth={20}
-                            iconHeight={20}
-                            disabledTextClassName={'h6 fc-gray-500'}
-                            activeTextClassName={'h6 fc-white'}
-                        />
-                    </div>
+                    <img 
+                        src={tempExpSettings?.customPrompt?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
+                        className={expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {handleSwitchClick('customPrompt')}}
+                        alt=''
+                    />
                 </div>
             </div>
             <div className={agentStyle.AgentCustom__ButtonWrap__betaFeatures}>
-                {
-                    userAccessLevel > 0 ? (
-                        <button 
-                            className={agentStyle.AgentCustom__Button} 
-                            onClick={() => {
-                                handleSaveButtonClick();
-                                setIsContentOpen(false);
-                            }}
-                        >
-                            <p className='h4 fc-white'>저장</p>
-                        </button>
-                    ) : (
-                        <button 
-                            className={agentStyle.AgentCustom__Button} 
-                            onClick={() => {
-                                window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank");
-                            }}
-                        >
-                            <p className='h4 fc-white'>유료 전환하고 활성화하기</p>
-                        </button>
-                    )
-                }
+                <button 
+                    className={agentStyle.AgentCustom__Button} 
+                    onClick={() => {
+                        handleSaveButtonClick();
+                        setIsContentOpen(false);
+                    }}
+                >
+                    <p className='h4 fc-white'>저장</p>
+                </button>
             </div>
         </>
     );

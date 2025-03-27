@@ -23,8 +23,7 @@ export const ChatPreview = () => {
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
-    const [isToggleVisible, setIsToggleVisible] = useState(false);
-
+    const isPromptVisible = JSON.parse(sessionStorage.getItem('customPrompt'));
     const logRef = useRef(null);
     const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage-console.gentooai.com';
 
@@ -50,6 +49,10 @@ export const ChatPreview = () => {
             })
         }
     }, [networkLog])
+
+    useEffect(() => {
+        console.log('cp', isPromptVisible);
+    }, []);
 
     const getChatPreview = () => {
         if (isExpired) {
@@ -112,7 +115,7 @@ export const ChatPreview = () => {
             }
             <div className={chatPreviewStyle.AgentToggle__Container}>
                 {
-                        isToggleVisible &&    
+                        !isPromptVisible &&    
                         <div className={chatPreviewStyle.AgentToggle__Wrap}>
                             <div 
                                 className={`${tabStatus[0]} toggle-mobile`} 
@@ -134,7 +137,10 @@ export const ChatPreview = () => {
                 }
                 {getChatPreview()}
             </div>
-            <CustomPrompt />
+            {
+                isPromptVisible &&
+                <CustomPrompt />
+            }
         </div>
     )
 }
