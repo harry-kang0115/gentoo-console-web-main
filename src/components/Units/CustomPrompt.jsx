@@ -124,7 +124,7 @@ const CustomPrompt = () => {
                 }
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{totalPromptAmount}/15</p>
+            <p className='h12 fc-gray-500'>{totalPromptAmount}/16</p>
           </div>
           <div>
             <button

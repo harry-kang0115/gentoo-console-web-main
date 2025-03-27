@@ -407,7 +407,7 @@ export const SquaredAccodianList = (props) => {
                         })
                     }
                     {
-                        totalPromptAmount < 15 &&
+                        totalPromptAmount < 17 &&
                         <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                             <button
                                 className={unitsStyle.SquaredAccodianList__Button__add}
