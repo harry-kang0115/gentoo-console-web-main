@@ -53,15 +53,18 @@
   align-items: center;
   justify-content: flex-start;
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 16px;
 }
 .Main__SideBar__TopMenuBox {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Main__SideBar__BottomMenuBox {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   border-top: 1px solid #e1e1e1;
   padding-top: 16px;
@@ -79,7 +82,9 @@
   align-items: center;
 }
 .Main__List__MenuInput[type=radio] {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
 }
 .Main__List__MenuInput[type=radio]:checked + label {
   background: #e1e1e1;
@@ -133,7 +138,6 @@
 .Main__OutletWrap {
   width: calc(100% - 230px);
   height: calc(100% - 50px);
-  padding: 32px;
   overflow-y: scroll;
   position: relative;
   top: 0;
@@ -161,12 +165,11 @@
 }
 .TopNav__Wrap {
   width: auto;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-}
-
-/*# sourceMappingURL=main.module.css.map */
+}/*# sourceMappingURL=main.module.css.map */

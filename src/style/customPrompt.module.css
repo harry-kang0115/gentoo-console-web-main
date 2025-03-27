@@ -1,0 +1,27 @@
+.CustomPrompt__Container {
+  width: 100%;
+  position: fixed;
+  top: 12px;
+  right: 32px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.CustomPrompt__DockContainer {
+  width: 100%;
+  min-width: 505px;
+  height: 100%;
+  border-left: 1px solid #efefef;
+}
+.CustomPrompt__Button__deploy, .CustomPrompt__Button__deploy__disabled {
+  width: 92px;
+  height: 37px;
+  border-radius: 10px;
+  background: #154cca;
+  border: none;
+}
+.CustomPrompt__Button__deploy__disabled {
+  background: #e1e1e1;
+  cursor: not-allowed;
+}/*# sourceMappingURL=customPrompt.module.css.map */
