@@ -91,6 +91,7 @@ export const BetaFeatures = (props) => {
                         alt=''
                     />
                 </div>
+                <div className={unitsStyle.Divider} />
                 <div className={expStyle.BetaFeatures__Wrap}>
                     <div className={expStyle.BetaFeatures__TextWrap}>
                         <p className='h6 fc-gray-600'>{tempExpSettings?.warningMessage?.title}</p>
