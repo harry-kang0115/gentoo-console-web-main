@@ -46,6 +46,7 @@ export const updateCustomPrompt = async (type, payload) => {
     const shopId = sessionStorage.getItem('sid');
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
     let basicPayload = {};
+    if (payload.id === "null") payload.id = null;
 
     if (type === 'basicSettingData') {
         basicPayload = {
@@ -76,7 +77,7 @@ export const deleteCustomPrompt = async (id) => {
     const shopId = sessionStorage.getItem('sid');
     try {
         const response = await axios.delete(
-            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${id}`,
+            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${String(id)}`,
             {
                 headers : {
                     'Cache-Control' : 'no-cache, no-store, must-revalidate' ,
