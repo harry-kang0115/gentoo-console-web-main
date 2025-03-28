@@ -49,7 +49,7 @@ export const updateCustomPrompt = async (type, payload) => {
 
     if (type === 'basicSettingData') {
         basicPayload = {
-            id: payload.id || null,
+            id: String(payload.id) || null,
             activated: Boolean(payload.activated),
             introduction: payload.type === 'company' ? payload.condition : promptDataDeployed?.basicSettingData[0]?.condition,
             persona: payload.type === 'persona' ? payload.condition : promptDataDeployed?.basicSettingData[1]?.condition,
@@ -76,7 +76,7 @@ export const deleteCustomPrompt = async (id) => {
     const shopId = sessionStorage.getItem('sid');
     try {
         const response = await axios.delete(
-            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${id}`,
+            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${String(id)}`,
             {
                 headers : {
                     'Cache-Control' : 'no-cache, no-store, must-revalidate' ,
