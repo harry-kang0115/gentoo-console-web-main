@@ -1,16 +1,18 @@
 .Plans__Container {
   width: 100%;
-  min-width: 954px;
+  min-width: fit-content;
+  max-width: 1044px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 32px;
 }
 .Plans__Plan {
-  width: 954px;
-  max-width: 954px;
-  min-width: 954px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 946px;
+  max-width: 946px;
+  min-width: 946px;
   background: #ffffff;
   border-radius: 10px;
   border: 1px solid #efefef;

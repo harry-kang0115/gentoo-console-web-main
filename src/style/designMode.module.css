@@ -17,7 +17,6 @@
 
 .Toast__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   position: fixed;
   bottom: 48;
@@ -26,7 +25,6 @@
 }
 .Toast__Block {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -35,8 +33,11 @@
 
 .DesignMode__Wrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
+  max-width: 1044px;
+  min-width: 954px;
+  margin-left: auto;
+  margin-right: auto;
   padding: 32px;
 }
 .DesignMode__Container {
@@ -47,9 +48,7 @@
 }
 .DesignMode__InterfaceSetting {
   width: 100%;
-  max-width: 1044px;
-  min-width: 954px;
-  margin-left: auto;
-  margin-right: auto;
   position: relative;
-}/*# sourceMappingURL=designMode.module.css.map */
+}
+
+/*# sourceMappingURL=designMode.module.css.map */

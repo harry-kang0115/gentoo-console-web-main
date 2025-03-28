@@ -4,17 +4,18 @@
 
     &__Container {
         width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    &__GeneralSetting {
-        width: 100%;
         max-width: 1044px;
         min-width: 954px;
         margin-left: auto;
         margin-right: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: $spacing32;
+    }
+
+    &__GeneralSetting {
+        width: 100%;
         position: relative;
     }
 }

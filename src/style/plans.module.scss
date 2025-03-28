@@ -3,18 +3,20 @@
 .Plans {
     &__Container {
         width: 100%;
-        min-width: 954px;
+        min-width: fit-content;
+        max-width: 1044px;
+        margin-left: auto;
+        margin-right: auto;
         display: flex;
         flex-direction: column;
         align-items: center;
+        padding: $spacing32;
     }
 
     &__Plan {
-        width: 954px;
-        max-width: 954px;
-        min-width: 954px;
-        margin-left: auto;
-        margin-right: auto;
+        width: 946px;
+        max-width: 946px;
+        min-width: 946px;
         background: $color-white;
         border-radius: 10px;
         border: 1px solid $color-gray-200;
