@@ -22,4 +22,17 @@
   z-index: 1000;
 }
 
+.DefaultInfo__InputGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0px;
+  gap: 20px;
+}
+.DefaultInfo__InputWrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 /*# sourceMappingURL=setting.module.css.map */

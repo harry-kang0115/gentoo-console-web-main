@@ -29,3 +29,19 @@
         z-index: 1000;
     }
 }
+
+.DefaultInfo {
+    &__InputGroup {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0px;
+        gap: 20px;
+    }
+
+    &__InputWrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
