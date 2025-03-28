@@ -89,7 +89,7 @@ const CustomPrompt = (props) => {
                     <p
                       className='h10 fc-gray-400'
                       style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
-                    >‘적용하기’를 눌러야 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
+                    >적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
                   </div>
                 }
               </div>
