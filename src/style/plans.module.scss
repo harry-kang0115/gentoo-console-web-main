@@ -97,7 +97,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
-        gap: $spacing24;
+        gap: $spacing16;
         border-radius: 10px;
         border: 1px solid $color-gray-300;
     }
@@ -107,8 +107,16 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: $spacing8;
+            gap: $spacing20;
             align-self: stretch;
+        }
+
+        &__Description {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         &__Name {
