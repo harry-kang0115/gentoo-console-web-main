@@ -6,7 +6,7 @@ import { DefaultInfo, ExternalKey } from '../Setting/General';
 import { InputField } from './InputField';
 import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
 import { fetchExperimentInfo, updateExperimentInfo } from '../../apis/services/create/api';
-import { customPromptDataInitial } from '../../data/promptData';
+import { customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import { ConfirmModal, InfoModal } from './Modal';
 import { InfoMessage } from './Alerts';
 
@@ -66,13 +66,10 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount, setIsDeleteModalVisible } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
-    const [applyPromptData, setApplyPromptData] = useState(null);
-    const [accodianContentArray, setAccodianContentArray] = useState(Array.from({ length: accodianUIConfig.length }, () => Array(accodianUIConfig.length).fill(0)));
-    const [currentContentConfig, setCurrentContentConfig] = useState({ type: 'basicSettingData', index: 0 });
     const [showTooltip, setShowTooltip] = useState(new Array(accodianUIConfig.length).fill(false));
     const [isModalVisible, setIsModalVisible] = useState(false);
     const openContents = (index) => {
@@ -82,41 +79,6 @@ export const SquaredAccodianList = (props) => {
             return newArray;
         });
     }
-
-    // const updatePromptData = (type, index, value) => {
-    //     const copy = JSON.parse(sessionStorage.getItem('promptData'));
-    //     if (type === 'basicSettingData') {
-    //         copy.basicSettingData = value;
-    //     } else if (type === 'productSettingData') {
-    //         copy.productSettingData[index] = value;
-    //     } else if (type === 'customerServiceSettingData') {
-    //         copy.customerServiceSettingData[index] = value;
-    //     }
-    //     sessionStorage.setItem('promptData', JSON.stringify(copy));
-    // }
-
-    // const handleApplyAccodian = (type) => {
-    //     let payload = type === 'basicSettingData' ? promptData.basicSettingData : promptData[type][currentContentConfig.index];
-    //     if (currentContentConfig.isNew && type === 'basicSettingData') {
-    //         const initPayload = customPromptDataInitial.basicSettingData;
-    //         initPayload.introduction = promptData.basicSettingData?.introduction;
-    //         initPayload.persona = promptData.basicSettingData?.persona;
-    //         payload = initPayload;
-    //     } else if (type !== 'basicSettingData' && (currentContentConfig.isNew || !promptData[type][0].id)) {
-    //         const initPayload = customPromptDataInitial[type];
-    //         initPayload.condition = promptData[type][currentContentConfig.index || 0]?.condition;
-    //         initPayload.answer = promptData[type][currentContentConfig.index || 0]?.answer;
-    //         payload = initPayload;
-    //     }
-    //     console.log('payload @ handleApplyAccodian', payload);
-    //     updateCustomPrompt(type, payload)
-    //         .then(res => {
-    //             console.log('res', res);
-    //         })
-    //         .catch(err => {
-    //             console.log('err', err);
-    //         })
-    // }
 
     const handleDeleteAccodian = (configType, listType, id) => {
         console.log("handleDeleteAccodian", configType, listType, id);
@@ -148,70 +110,38 @@ export const SquaredAccodianList = (props) => {
 
     }
 
-    // useEffect(() => {
-    //     if (applyPromptData) {
-    //         console.log('applyPromptData', applyPromptData);
-    //         handleApplyAccodian(applyPromptData);
-    //         setApplyPromptData(null);
-    //     }
-    // }, [applyPromptData]);
-
-    // useEffect(() => {
-    //     if (!promptData?.basicSettingData?.activated) {
-    //         setIsContentOpen(prev => {
-    //             const newArray = [...prev];
-    //             newArray[0] = true;
-    //             return newArray;
-    //         });
-    //     }
-    // }, []);
-
     const AccodianEditor = (props) => {
         const { setPromptDataUpdateState } = props;
         const { configType, configList, listIndex } = props.clickedListInfo;
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
         const [conditionInput, setConditionInput] = useState(promptDataDeployed[configType][listIndex]?.condition || '');
         const [answerInput, setAnswerInput] = useState(promptDataDeployed[configType][listIndex]?.answer || '');
+        const [enableSave, setEnableSave] = useState(false);
 
         const handleSavePromptData = () => {
+            let payload;
             if (promptDataDeployed[configType].length === listIndex) {
-                const initPayload = customPromptDataInitial[configType];
-                initPayload.condition = conditionInput;
-                initPayload.answer = answerInput;
-                console.log('initPayload @ handleSavePromptData', initPayload);
-                updateCustomPrompt(configType, initPayload);
-                promptDataDeployed[configType].push(initPayload);
-                // sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
+                payload = customPromptDataInitial[configType];
+                payload.condition = conditionInput;
+                payload.answer = answerInput;
+                promptDataDeployed[configType].push(payload);
             } else {
                 const payload = promptDataDeployed[configType][listIndex];
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
-                updateCustomPrompt(configType, payload);
                 promptDataDeployed[configType][listIndex] = payload;
-                // sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
             }
+            updateCustomPrompt(configType, payload);
         }
-        // const isNew = currentContentConfig.isNew;
-        // const getInputValue = (item, currentIndex, contentIndex) => {
-        //     console.log('getInputValue', item, currentIndex, contentIndex, isNew);
-        //     if (isNew) return;
-        //     if (item.type === 'basicSettingData') {
-        //         return promptDataDeployed.company[0][item.accodianContent[contentIndex].inputType];
-        //     } else if (item.type === 'productSettingData' && promptDataDeployed.product) {
-        //         return promptDataDeployed.product[currentIndex][item.accodianContent[contentIndex].inputType];
-        //     } else if (item.type === 'customerServiceSettingData' && promptDataDeployed.customerService) {
-        //         return promptDataDeployed.customerService[currentIndex][item.accodianContent[contentIndex].inputType];
-        //     }
-        // }
 
-        // // console.log('textarea', document.getElementsByClassName('textarea')[0].value.length);
-        // // const isApplied = document.getElementsByClassName('textarea')[0].value.length > 0;
+        useEffect(() => {
+            if (configType === 'basicSettingData') {
+                setEnableSave(conditionInput.length > 0);
+            } else {
+                setEnableSave(conditionInput.length > 0 && answerInput.length > 0);
+            }
+        },[conditionInput, answerInput])
 
-        // const enabledApply = (item.type === 'basicSettingData' && (currentInputValue?.basicSettingData?.introduction.length > 0 || currentInputValue?.basicSettingData?.persona.length > 0)) ||
-        //     (item.type === 'productSettingData' && (currentInputValue?.productSettingData?.condition.length > 0 && currentInputValue?.productSettingData?.answer.length > 0)) ||
-        //     (item.type === 'customerServiceSettingData' && (currentInputValue?.customerServiceSettingData?.condition.length > 0 && currentInputValue?.customerServiceSettingData?.answer.length > 0))
-
-        // console.log('enabledApply', enabledApply);
         return (
             <>
                 <div className={unitsStyle.SquaredAccodianList__ContentWrapper}>
@@ -271,8 +201,9 @@ export const SquaredAccodianList = (props) => {
                     </button>
                     <div className="spacing-8" />
                     <button
-                        className={true ? unitsStyle.SquaredAccodianList__Button__applied : unitsStyle.SquaredAccodianList__Button__applied__disabled}
+                        className={enableSave ? unitsStyle.SquaredAccodianList__Button__applied : unitsStyle.SquaredAccodianList__Button__applied__disabled}
                         onClick={() => {
+                            if (!enableSave) return;
                             setMode({
                                 ...mode,
                                 [configType]: 'list',
@@ -284,7 +215,7 @@ export const SquaredAccodianList = (props) => {
                             }, 500);
                         }}
                     >
-                        <p className={`h8 pointer ${true ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
+                        <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
                     </button>
                 </div>
             </>
@@ -294,6 +225,8 @@ export const SquaredAccodianList = (props) => {
     const AccodianList = (props) => {
         const { configType, configLists, setClickedListInfo, setMode, setIsModalVisible } = props;
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+        const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+
         return (
             configType === 'basicSettingData' ?
                 <>
@@ -301,44 +234,69 @@ export const SquaredAccodianList = (props) => {
                         promptDataDeployed[configType].map((list, index) => {
                             return (
                                 list.condition.length > 0 &&
-                                <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
-                                    <div
-                                        className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
-                                        onClick={() => {
-                                            if (mode.isEditing) {
-                                                setIsModalVisible(true);
-                                                return;
-                                            };
-                                            setClickedListInfo({
-                                                configType: configType,
-                                                configList: configLists[index],
-                                                listIndex: index,
-                                            });
-                                            setMode({
-                                                ...mode,
-                                                [configType]: 'editor',
-                                                isEditing: true,
-                                            });
-                                        }}
-                                    >
-                                        <p className='h8 fc-gray-700'>{configLists[index].condition.inputLabel}</p>
-                                        <div className="spacing-8" />
-                                        <p className='h10 fc-gray-500'>{list.condition}</p>
+                                <>
+                                    {
+                                        isDeleteModalVisible &&
+                                        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        <ConfirmModal
+                                            title={'정말 삭제하시겠습니까?'}
+                                            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                                            submitFunc={() => {
+                                                handleDeleteAccodian(configType, list.type, list.id)
+                                            }}
+                                            cancelFunc={() => setIsDeleteModalVisible(false)}
+                                            setIsModalVisible={setIsDeleteModalVisible}
+                                            confirmText={'삭제하기'}
+                                            cancelText={'취소하기'}
+                                            buttonColor={'#EC3E48'}
+                                        />
                                     </div>
-                                    <img
-                                        src='/img/units/trashcan-icon-g500.png'
-                                        width={20} height={20}
-                                        className='pointer'
-                                        onClick={() => { handleDeleteAccodian(configType, list.type, list.id) }}
-                                    />
-                                </div>
+                                    }
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                        <div
+                                            className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
+                                            onClick={() => {
+                                                if (mode.isEditing) {
+                                                    setIsModalVisible(true);
+                                                    return;
+                                                };
+                                                setClickedListInfo({
+                                                    configType: configType,
+                                                    configList: configLists[index],
+                                                    listIndex: index,
+                                                });
+                                                setMode({
+                                                    ...mode,
+                                                    [configType]: 'editor',
+                                                    isEditing: true,
+                                                });
+                                            }}
+                                        >
+                                            <p className='h8 fc-gray-700'>{configLists[index].condition.inputLabel}</p>
+                                            <div className="spacing-8" />
+                                            <p 
+                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                                className='h10 fc-gray-500'
+                                            >
+                                                {list.condition}
+                                            </p>
+                                        </div>
+                                        <div className='spacing-16' />
+                                        <img
+                                            src='/img/units/trashcan-icon-g500.png'
+                                            width={20} height={20}
+                                            className='pointer'
+                                            onClick={() => { setIsDeleteModalVisible(true) }}
+                                        />
+                                    </div>
+                                </>
                             )
                         })
                     }
                     <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                         {
                             configLists.map((list, index) => {
-                                if (promptDataDeployed[configType][index].condition.length > 0) return null;
+                                if (promptDataDeployed[configType][index]?.condition.length > 0) return null;
                                 return (
                                     <button 
                                         className={unitsStyle.SquaredAccodianList__Button__add}
@@ -372,42 +330,72 @@ export const SquaredAccodianList = (props) => {
                         promptDataDeployed[configType].map((list, index) => {
                             return (
                                 list.id !== null &&
-                                <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
-                                    <div
-                                        className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
-                                        onClick={() => {
-                                            if (mode.isEditing) {
-                                                setIsModalVisible(true);
-                                                return;
-                                            };
-                                            setClickedListInfo({
-                                                configType: configType,
-                                                configList: configLists[0],
-                                                listIndex: index,
-                                            });
-                                            setMode({
-                                                ...mode,
-                                                [configType]: 'editor',
-                                                isEditing: true,
-                                            });
+                                <>
+                                    {
+                                        isDeleteModalVisible &&
+                                        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        <ConfirmModal
+                                        title={'정말 삭제하시겠습니까?'}
+                                        subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                                        submitFunc={() => {
+                                            handleDeleteAccodian(configType, list.type, list.id)
                                         }}
-                                    >
-                                        <p className='h8 fc-gray-700'>{list.condition}</p>
-                                        <div className="spacing-8" />
-                                        <p className='h10 fc-gray-500'>{list.answer}</p>
+                                        cancelFunc={() => setIsDeleteModalVisible(false)}
+                                        setIsModalVisible={setIsDeleteModalVisible}
+                                        confirmText={'삭제하기'}
+                                        cancelText={'취소하기'}
+                                        buttonColor={'#EC3E48'}
+                                        />
                                     </div>
-                                    <img
-                                        src='/img/units/trashcan-icon-g500.png'
-                                        width={20} height={20}
-                                        className='pointer'
-                                        onClick={() => { handleDeleteAccodian(configType, list.type, list.id) }}
-                                    />
-                                </div>
+                                    }
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                        <div
+                                            className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
+                                            onClick={() => {
+                                                if (mode.isEditing) {
+                                                    setIsModalVisible(true);
+                                                    return;
+                                                };
+                                                setClickedListInfo({
+                                                    configType: configType,
+                                                    configList: configLists[0],
+                                                    listIndex: index,
+                                                });
+                                                setMode({
+                                                    ...mode,
+                                                    [configType]: 'editor',
+                                                    isEditing: true,
+                                                });
+                                            }}
+                                        >
+                                            <p 
+                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                                className='h8 fc-gray-700'
+                                            >
+                                                {list.condition}
+                                            </p>
+                                            <div className="spacing-8" />
+                                            <p 
+                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                                className='h10 fc-gray-500'
+                                            >
+                                                {list.answer}
+                                            </p>
+                                        </div>
+                                        <div className='spacing-16' />
+                                        <img
+                                            src='/img/units/trashcan-icon-g500.png'
+                                            width={20} height={20}
+                                            className='pointer'
+                                            onClick={() => { setIsDeleteModalVisible(true) }}
+                                        />
+                                    </div>
+                                </>
                             )
                         })
                     }
                     {
-                        totalPromptAmount < 17 &&
+                        totalPromptAmount <= LIMIT_PROMPT_AMOUNT &&
                         <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                             <button
                                 className={unitsStyle.SquaredAccodianList__Button__add}

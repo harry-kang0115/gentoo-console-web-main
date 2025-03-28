@@ -1,3 +1,5 @@
+export const LIMIT_PROMPT_AMOUNT = 16;
+
 export const customPromptDataInitial = {
     basicSettingData: [
         {

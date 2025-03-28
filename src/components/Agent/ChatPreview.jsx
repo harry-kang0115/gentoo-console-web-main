@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import Onboarding from '../Units/Onboarding';
 import { LogMonitor } from '../Units/LogMonitor';
 import CustomPrompt from '../Units/CustomPrompt';
+import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
+import { ConfirmModal } from '../Units/Modal';
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -23,7 +25,7 @@ export const ChatPreview = () => {
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
-    const isPromptVisible = JSON.parse(sessionStorage.getItem('customPrompt'));
+    const isPromptVisible = JSON.parse(sessionStorage.getItem('cpt'));
     const logRef = useRef(null);
     const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage-console.gentooai.com';
 
@@ -49,10 +51,6 @@ export const ChatPreview = () => {
             })
         }
     }, [networkLog])
-
-    useEffect(() => {
-        console.log('cp', isPromptVisible);
-    }, []);
 
     const getChatPreview = () => {
         if (isExpired) {
@@ -106,7 +104,7 @@ export const ChatPreview = () => {
             )
         }
     }
-
+    
     return (
         <div style={{width: '100%', maxWidth: '100%', height: '100%', display: 'flex', flexDirection: 'row'}}>
             {

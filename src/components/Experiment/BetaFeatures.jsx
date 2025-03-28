@@ -33,7 +33,7 @@ export const BetaFeatures = (props) => {
                 updateExpSetting('customPrompt', tempExpSettings.customPrompt);
                 setIsToastVisible(true);
                 setUnsavedChanges(false);
-                sessionStorage.setItem('customPrompt', tempExpSettings.customPrompt.activated);
+                sessionStorage.setItem('cpt', tempExpSettings.customPrompt.activated);
             })
     }
 
@@ -41,7 +41,7 @@ export const BetaFeatures = (props) => {
         setTempExpSettings(initExpSettings);
         console.log(initExpSettings);
         if (initExpSettings) {
-            sessionStorage.setItem('customPrompt', initExpSettings.customPrompt.activated);
+            sessionStorage.setItem('cpt', initExpSettings.customPrompt.activated);
         }
     }, [initExpSettings]);
 
