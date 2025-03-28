@@ -2,7 +2,7 @@
 import unitsStyle from '../../style/units.module.css';
 
 export const ConfirmModal = (props) => {
-    const {title, subText, submitFunc, cancelFunc, confirmText, cancelText, setIsModalVisible} = props;
+    const {title, subText, submitFunc, cancelFunc, confirmText, cancelText, setIsModalVisible, buttonColor = '#154cca'} = props;
 
     return (
         <div className={unitsStyle.ConfirmModal__Container}>
@@ -23,6 +23,7 @@ export const ConfirmModal = (props) => {
                 <div className="spacing-8" />
                 <button 
                     className={unitsStyle.ConfirmModal__ConfirmBtn}
+                    style={{backgroundColor: buttonColor}}
                     onClick={() => {
                         submitFunc()
                         setIsModalVisible(false)

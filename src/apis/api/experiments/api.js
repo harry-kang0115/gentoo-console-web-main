@@ -1,4 +1,5 @@
 import axios from "axios";
+import { customPromptDataInitial } from "../../../data/promptData.js";
 
 export const fetchCustomPrompt = async () => {
     const shopId = sessionStorage.getItem('sid');
@@ -9,7 +10,31 @@ export const fetchCustomPrompt = async () => {
                 headers: {}
             }
         )
-        console.log("fetchCustomPrompt response", response.data);
+
+        const promptDataDeployed = {
+            basicSettingData: response.data.basicSettingData ?
+            [
+                {
+                id: response.data.basicSettingData.id,
+                type: 'company',
+                activated: response.data.basicSettingData.activated,
+                condition: response.data.basicSettingData.introduction,
+                answer: '',
+                },
+                {
+                id: response.data.basicSettingData.id,
+                type: 'persona',
+                activated: response.data.basicSettingData.activated,
+                condition: response.data.basicSettingData.persona,
+                answer: '',
+                }
+            ]
+            : customPromptDataInitial.basicSettingData,
+            productSettingData: response.data.productSettingData || [],
+            customerServiceSettingData: response.data.customerServiceSettingData || [],
+        }
+        sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
+
         return response.data;
     } catch (error) {
         console.error(`Error while calling fetchCustomPrompt api: ${error}`);
@@ -21,27 +46,14 @@ export const updateCustomPrompt = async (type, payload) => {
     const shopId = sessionStorage.getItem('sid');
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
     let basicPayload = {};
-    // const payload = {
-    //     id: null,
-    //     type: 'cs',
-    //     activated: true,
-    //     condition: '고객이 배송 정보를 물어볼 때',
-    //     answer: '배송 정보는 1111-2222로 문의하라고 답한다'
-    // }
-    // const basicPayload = {
-    //     id: null,
-    //     activated: true,
-    //     introduction: "자전거를 렌탈, 구매할 수 있는 쇼핑몰입니다.",
-    //     persona: "일목요연하게 설명을 잘 해주는 점원"
-          
-    // }
+    if (payload.id === "null") payload.id = null;
 
     if (type === 'basicSettingData') {
         basicPayload = {
-            id: payload.id,
-            activated: payload.activated,
-            introduction: payload.type === 'company' ? payload.condition : promptDataDeployed?.basicSettingData[0].condition,
-            persona: payload.type === 'persona' ? payload.condition : promptDataDeployed?.basicSettingData[1].condition
+            id: payload.id || null,
+            activated: Boolean(payload.activated),
+            introduction: payload.type === 'company' ? payload.condition : promptDataDeployed?.basicSettingData[0]?.condition,
+            persona: payload.type === 'persona' ? payload.condition : promptDataDeployed?.basicSettingData[1]?.condition,
         };
         console.log('basicPayload @ updateCustomPrompt', basicPayload);
     }
@@ -65,7 +77,7 @@ export const deleteCustomPrompt = async (id) => {
     const shopId = sessionStorage.getItem('sid');
     try {
         const response = await axios.delete(
-            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${id}`,
+            process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}/${String(id)}`,
             {
                 headers : {
                     'Cache-Control' : 'no-cache, no-store, must-revalidate' ,

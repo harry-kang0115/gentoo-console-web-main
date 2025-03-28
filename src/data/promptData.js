@@ -1,3 +1,5 @@
+export const LIMIT_PROMPT_AMOUNT = 16;
+
 export const customPromptDataInitial = {
     basicSettingData: [
         {
@@ -88,7 +90,7 @@ export const accodianUIConfig = [
                 recommended: false,
                 recommendedText: '선택',
                 condition: {
-                    inputLabel: '페르소나 소개',
+                    inputLabel: '페르소나 설정',
                     placeholder: '너는 젠투몰의 친근하고 전문적인 퍼스널 쇼퍼야. 우리 고객들은 주로 20대 패션에 관심이 많은 펭귄이야. 답변할 때는 친근하지만 세련된 톤으로 이야기해 줘.',
                     height: '122px',
                     visible: true,
@@ -107,9 +109,9 @@ export const accodianUIConfig = [
         accodianText: '상품 관련',
         tooltip: true,
         tooltipText: [
-            '✅ 카테고리별 특정 정보 안내',
-            '✅ 작성한 프로모션 안내',
-            '✅ 추천 기준 변경 (인기순 등)',
+            '✅ 상품 추천 시 강조할 정보',
+            '✅ 상품 추천 시 주의사항',
+            '🚫 추천 기준 변경 (인기순 등)',
             '🚫 실시간 재고·프로모션 반영',
         ],
         lists: [
@@ -119,19 +121,15 @@ export const accodianUIConfig = [
                 recommendedText: '',
                 condition: {
                     inputLabel: `질문 / 조건`,
-                    placeholder: '질문 또는 조건을 한 문장으로 입력해 주세요',
+                    placeholder: '아이들만 쓰는 제품인가요?',
                     height: '45px',
                     visible: true,
                 },
                 answer: {
                     inputLabel: '답변',
-                    placeholder: `∙ 질문 / 조건 : 특정 카테고리 상품을 추천받을 때
-∙ 답변 : '생선': ['무게(kg)', '원산지', '영양성분'], '얼음': ['무게(kg)']를 포함한다
-
-∙ 질문 / 조건 : 아이들만 쓰는 제품인가요?
-∙ 답변 :  펭귄 스위치는 다양한 게임을 즐길 수 있어 어린이뿐만 아니라 성인들에게도 적합한 제품입니다.  
-  ∙ ✔️ 성인들에게 추천하는 이유: 펭귄 달리기, 펭귄 점프 같은 인기 게임뿐만 아니라 피트니스 게임도 가능해요   
-  ∙ 모든 연령대에서 유용하게 사용할 수 있는 제품이에요! 😊`,
+                    placeholder: `펭귄 스위치는 다양한 게임을 즐길 수 있어 어린이뿐만 아니라 성인들에게도 적합한 제품입니다.  
+∙ 성인들에게 추천하는 이유: 펭귄 달리기, 펭귄 점프 같은 인기 게임뿐만 아니라 피트니스 게임도 가능해요   
+∙ 모든 연령대에서 유용하게 사용할 수 있는 제품이에요! `,
                     height: '220px',
                     visible: true,
                 },
@@ -155,17 +153,13 @@ export const accodianUIConfig = [
                 recommendedText: '',
                 condition: {
                     inputLabel: `질문 / 조건`,
-                    placeholder: '질문 또는 조건을 한 문장으로 입력해 주세요',
+                    placeholder: '고객 센터 운영시간은 언제인가요?',
                     height: '45px',
                     visible: true,
                 },
                 answer: {
                     inputLabel: '답변',
-                    placeholder: `∙ 질문 / 조건 : 고객 센터 운영시간은 언제인가요?
-∙ 답변 : 젠투몰 고객센터 운영시간은 오전 9시부터 오후 5시까지이며 운영시간 내 접수된 문의가 아니라면 당일 답변이 어려울 수 있어요.😥 고객센터 번호 010-1111-1111
-
-∙ 질문 / 조건 : 배송 출고일에 대한 문의를 하는 경우
-∙ 답변 :  오후 1시 이전 주문하셨나요? ​오후 1시 이전 주문 시, 당일 출고 됩니다. 금요일 17시 이후와 주말 주문건은 월요일에 일괄 출고되니 참고해주세요 ! 😊`,
+                    placeholder: `젠투몰 고객센터 운영시간은 오전 9시부터 오후 5시까지이며 운영시간 내 접수된 문의가 아니라면 당일 답변이 어려울 수 있어요. 고객센터 번호 : 010-1111-1111`,
                     height: '220px',
                     visible: true,
                 },

@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
-import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
-import { accodianUIConfig, customPromptDataInitial } from '../../data/promptData';
+import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
+import { accodianUIConfig, customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.scss';
 import { ConfirmModal } from './Modal';
-const CustomPrompt = () => {
+
+const CustomPrompt = (props) => {
   const [isDockOpen, setIsDockOpen] = useState(false);
   const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
@@ -15,38 +16,15 @@ const CustomPrompt = () => {
     isEditing: false,
   });
   const [showTooltip, setShowTooltip] = useState(false);
-  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isDeployModalVisible, setIsDeployModalVisible] = useState(false);
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0].condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1].condition.length > 0);
+  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0);
   const totalPromptAmount = basicPromptAmount + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
 
   useEffect(() => {
     fetchCustomPrompt().then(data => {
-      const promptDataDeployed = {
-        basicSettingData: data?.basicSettingData ?
-          [
-            {
-              id: data.basicSettingData.id,
-              type: 'company',
-              activated: data.basicSettingData.activated,
-              condition: data.basicSettingData.introduction,
-              answer: '',
-            },
-            {
-              id: data.basicSettingData.id,
-              type: 'persona',
-              activated: data.basicSettingData.activated,
-              condition: data.basicSettingData.persona,
-              answer: '',
-            }
-          ]
-          : [],
-        productSettingData: data?.productSettingData || [],
-        customerServiceSettingData: data?.customerServiceSettingData || [],
-      }
-      sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
-      if (data.basicSettingData.activated) {
+      if (data.basicSettingData?.activated) {
         setEnabledDeploy(true);
       } else {
         setEnabledDeploy(false);
@@ -55,18 +33,10 @@ const CustomPrompt = () => {
     });
   }, [isDockOpen, promptDataUpdateState]);
 
-  // useEffect(() => {
-  //   if (promptData?.basicSettingData?.activated) {
-  //     setEnabledDeploy(true);
-  //   } else {
-  //     setEnabledDeploy(false);
-  //   }
-  // }, [promptData]);
-
   return (
     <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
       {
-        isModalVisible &&
+        isDeployModalVisible &&
         <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ConfirmModal
             title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'}
@@ -75,10 +45,10 @@ const CustomPrompt = () => {
               deployCustomPrompt().then(data => {
                 console.log("deployCustomPrompt data", data);
               });
-              setIsModalVisible(false);
+              setIsDeployModalVisible(false);
             }}
             cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
-            setIsModalVisible={setIsModalVisible}
+            setIsModalVisible={setIsDeployModalVisible}
             confirmText={'네, 배포하기'}
             cancelText={'아니요, 설치 가이드로 이동'}
           />
@@ -119,14 +89,15 @@ const CustomPrompt = () => {
                     <p
                       className='h10 fc-gray-400'
                       style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
-                    >‘배포하기’를 눌러야 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
+                    >적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
                   </div>
                 }
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{totalPromptAmount}/16</p>
+            <p className='h12 fc-gray-500'>{totalPromptAmount}/{LIMIT_PROMPT_AMOUNT}</p>
           </div>
-          <div>
+          {/* 배포하기 플로우 보류 */}
+          {/* <div>
             <button
               className={enabledDeploy ? customPromptStyle.CustomPrompt__Button__deploy : customPromptStyle.CustomPrompt__Button__deploy__disabled}
               onClick={() => {
@@ -137,7 +108,7 @@ const CustomPrompt = () => {
             >
               <p className={enabledDeploy ? 'h8 fc-white' : 'h8 fc-gray-500'}>배포하기 ▶︎</p>
             </button>
-          </div>
+          </div> */}
         </div>
         <div
           style={{ width: '100%', height: 'fit-content', padding: '0px 32px' }}

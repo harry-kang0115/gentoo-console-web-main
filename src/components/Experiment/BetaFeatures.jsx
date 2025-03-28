@@ -31,9 +31,10 @@ export const BetaFeatures = (props) => {
             .then(res => {
                 updateExpSetting('detailedResponse', tempExpSettings.detailedResponse);
                 updateExpSetting('customPrompt', tempExpSettings.customPrompt);
+                updateExpSetting('warningMessage', tempExpSettings.warningMessage);
                 setIsToastVisible(true);
                 setUnsavedChanges(false);
-                sessionStorage.setItem('customPrompt', tempExpSettings.customPrompt.activated);
+                sessionStorage.setItem('cpt', tempExpSettings.customPrompt.activated);
             })
     }
 
@@ -41,7 +42,7 @@ export const BetaFeatures = (props) => {
         setTempExpSettings(initExpSettings);
         console.log(initExpSettings);
         if (initExpSettings) {
-            sessionStorage.setItem('customPrompt', initExpSettings.customPrompt.activated);
+            sessionStorage.setItem('cpt', initExpSettings.customPrompt.activated);
         }
     }, [initExpSettings]);
 
@@ -87,6 +88,20 @@ export const BetaFeatures = (props) => {
                         src={tempExpSettings?.customPrompt?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
                         className={expStyle.BetaFeatures__SwitchImg__active}
                         onClick={() => {handleSwitchClick('customPrompt')}}
+                        alt=''
+                    />
+                </div>
+                <div className={unitsStyle.Divider} />
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
+                        <p className='h6 fc-gray-600'>{tempExpSettings?.warningMessage?.title}</p>
+                        <div className='spacing-12'/>
+                        <p className='h10 fc-gray-500'>{tempExpSettings?.warningMessage?.description}</p>
+                    </div>
+                    <img 
+                        src={tempExpSettings?.warningMessage?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
+                        className={expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {handleSwitchClick('warningMessage')}}
                         alt=''
                     />
                 </div>
