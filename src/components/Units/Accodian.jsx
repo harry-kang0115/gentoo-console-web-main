@@ -66,7 +66,7 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount, setIsDeleteModalVisible } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
@@ -125,13 +125,17 @@ export const SquaredAccodianList = (props) => {
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType].push(payload);
+                console.log('basic payload @ handleSavePromptData', payload);
+                updateCustomPrompt(configType, payload);
             } else {
                 const payload = promptDataDeployed[configType][listIndex];
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType][listIndex] = payload;
+
+                console.log('payload @ handleSavePromptData', payload);
+                updateCustomPrompt(configType, payload);
             }
-            updateCustomPrompt(configType, payload);
         }
 
         useEffect(() => {
@@ -226,6 +230,7 @@ export const SquaredAccodianList = (props) => {
         const { configType, configLists, setClickedListInfo, setMode, setIsModalVisible } = props;
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
         const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+        const [deleteListId, setDeleteListId] = useState(null);
 
         return (
             configType === 'basicSettingData' ?
@@ -286,7 +291,7 @@ export const SquaredAccodianList = (props) => {
                                             src='/img/units/trashcan-icon-g500.png'
                                             width={20} height={20}
                                             className='pointer'
-                                            onClick={() => { setIsDeleteModalVisible(true) }}
+                                            onClick={() => { setDeleteListId(list.id); setIsDeleteModalVisible(true);  }}
                                         />
                                     </div>
                                 </>
@@ -335,16 +340,18 @@ export const SquaredAccodianList = (props) => {
                                         isDeleteModalVisible &&
                                         <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         <ConfirmModal
-                                        title={'정말 삭제하시겠습니까?'}
-                                        subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
-                                        submitFunc={() => {
-                                            handleDeleteAccodian(configType, list.type, list.id)
-                                        }}
-                                        cancelFunc={() => setIsDeleteModalVisible(false)}
-                                        setIsModalVisible={setIsDeleteModalVisible}
-                                        confirmText={'삭제하기'}
-                                        cancelText={'취소하기'}
-                                        buttonColor={'#EC3E48'}
+                                            title={'정말 삭제하시겠습니까?'}
+                                            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                                            submitFunc={() => {
+                                                console.log('deleteListId', deleteListId);
+                                                handleDeleteAccodian(configType, list.type, deleteListId);
+                                                setDeleteListId(null);
+                                            }}
+                                            cancelFunc={() => setIsDeleteModalVisible(false)}
+                                            setIsModalVisible={setIsDeleteModalVisible}
+                                            confirmText={'삭제하기'}
+                                            cancelText={'취소하기'}
+                                            buttonColor={'#EC3E48'}
                                         />
                                     </div>
                                     }
@@ -387,7 +394,10 @@ export const SquaredAccodianList = (props) => {
                                             src='/img/units/trashcan-icon-g500.png'
                                             width={20} height={20}
                                             className='pointer'
-                                            onClick={() => { setIsDeleteModalVisible(true) }}
+                                            onClick={() => { 
+                                                setDeleteListId(list.id);
+                                                setIsDeleteModalVisible(true) 
+                                            }}
                                         />
                                     </div>
                                 </>
@@ -395,7 +405,7 @@ export const SquaredAccodianList = (props) => {
                         })
                     }
                     {
-                        totalPromptAmount <= LIMIT_PROMPT_AMOUNT &&
+                        totalPromptAmount < LIMIT_PROMPT_AMOUNT &&
                         <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                             <button
                                 className={unitsStyle.SquaredAccodianList__Button__add}
