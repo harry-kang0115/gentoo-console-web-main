@@ -1,7 +1,7 @@
 import unitsStyle from '../../style/units.module.css';
 import plansStyle from '../../style/plans.module.css';
 import { useState, useEffect } from 'react';
-import { usagePlans, dataSubTables, consoleItems } from '../../data/usagePlans.js';
+import { usagePlans, dataSubTables, consoleItems, consoleSubTables } from '../../data/usagePlans.js';
 import CheckoutPage from './Checkout.jsx';
 import { SuccessPage } from './Success.jsx';
 import { FailPage } from './Fail.jsx';
@@ -119,20 +119,23 @@ const Plans = () => {
                 <div className={plansStyle.Plans__PlanBody}>
                     <div className={plansStyle.PlanCards__Container}>
                         <div className={plansStyle.PlanCards__CateCard}>
-                            <p className='h6 fc-gray-500'>요금 안내</p>
+                            <p className='h4 fc-gray-500'>요금 안내</p>
                         </div>
                         {
                             usagePlans.map((plan) => (
                                 <div className={`${plansStyle.PlanCards__Card} ${plan.id === selectedPlanId ? plansStyle.selectedPlan__title : ''}`} key={plan.id}>
                                     <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
-                                        <div className={plansStyle.PlanCards__PlanInfo__Name}>
-                                            <p className='h6 fc-gray-500'>{plan.name}</p>
-                                            <img 
-                                                src={plan.id === selectedPlanId ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png'} 
-                                                alt='check' 
-                                                width={24}
-                                                height={24}
-                                            />
+                                        <div className={plansStyle.PlanCards__PlanInfo__Description}>
+                                            <div className={plansStyle.PlanCards__PlanInfo__Name}>
+                                                <p className={`h4 ${plan.id === selectedPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}>{plan.name}</p>
+                                                <img 
+                                                    src={plan.id === selectedPlanId ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png'} 
+                                                    alt='check' 
+                                                    width={24}
+                                                    height={24}
+                                                />
+                                            </div>
+                                            <p className={`h12 ${plan.id === selectedPlanId ? 'fc-gray-500' : 'fc-gray-400'}`}>{plan.description}</p>
                                         </div>
                                         <div className={plansStyle.PlanCards__PlanInfo__Details}>
                                             <div style={{display: 'flex', alignItems: 'flex-end'}}>
@@ -204,34 +207,43 @@ const Plans = () => {
                             <div className={plansStyle.PlanTable__Table__Title}>
                                 <p className='h6 fc-gray-600'>콘솔</p>
                             </div>
-                            <div className={plansStyle.PlanTable__SubTable__Columns}>
                             {
-                                consoleItems.map((item) => (
-                                    <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
-                                        <div className={plansStyle.PlanTable__SubTable__Row}>
-                                            <p className='h7 fc-gray-600'>{item.row}</p>
+                                consoleSubTables.map((subTable) => (
+                                    <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
+                                        <div className={subTable.id > 1 ? plansStyle.PlanTable__SubTable__Title__topBorder : plansStyle.PlanTable__SubTable__Title__default}>
+                                            <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
                                         </div>
-                                        {
-                                            item.itemValueIsText ? (
-                                                item.itemList.map((i) => (
-                                                    <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
-                                                        <p className='h7 fc-gray-600'>{i.value}</p>
-                                                    </div>
-                                                ))
-                                            ) : (
-                                                item.itemList.map((i) => (
-                                                    <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                        <div className={plansStyle.PlanTable__SubTable__Columns}>
+                                            {
+                                                subTable.subTableItems.map((item) => (
+                                                    <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                                                        <div className={plansStyle.PlanTable__SubTable__Row}>
+                                                            <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                                                        </div>
                                                         {
-                                                            i.value && 
-                                                            <img src='/img/units/check.png' alt='check' width={24} height={24} />}
+                                                            item.itemValueIsText ? (
+                                                                item.subTableItemList.map((i) => (
+                                                                    <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                        <p className='h7 fc-gray-600'>{i.value}</p>
+                                                                    </div>
+                                                                ))
+                                                            ) : (
+                                                                item.subTableItemList.map((i) => (
+                                                                    <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                        {
+                                                                            i.value && 
+                                                                            <img src='/img/units/check.png' alt='check' width={24} height={24} />}
+                                                                    </div>
+                                                                ))
+                                                            )
+                                                        }
                                                     </div>
                                                 ))
-                                            )
-                                        }
+                                            }
+                                        </div>
                                     </div>
                                 ))
                             }
-                            </div>
                         </div>
                     </div>
                 </div>
