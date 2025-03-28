@@ -90,7 +90,7 @@ export const accodianUIConfig = [
                 recommended: false,
                 recommendedText: '선택',
                 condition: {
-                    inputLabel: '페르소나 소개',
+                    inputLabel: '페르소나 설정',
                     placeholder: '너는 젠투몰의 친근하고 전문적인 퍼스널 쇼퍼야. 우리 고객들은 주로 20대 패션에 관심이 많은 펭귄이야. 답변할 때는 친근하지만 세련된 톤으로 이야기해 줘.',
                     height: '122px',
                     visible: true,
