@@ -5,7 +5,7 @@ import Dropdown from '../Units/Dropdown';
 import DateRangePicker from '../Units/DateRangePicker';
 import { fetchDashboardData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
-
+import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 const Dashboard = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
@@ -257,6 +257,8 @@ const Dashboard = () => {
                     />
                 </div>
             </div>
+            <ConsoleFooterSpacer />
+            <ConsoleFooter />
         </div>
     )
 };

@@ -9,3 +9,9 @@ export const ConsoleFooter = () => {
         </div>
     )
 }
+
+export const ConsoleFooterSpacer = () => {
+    return (
+        <div className={style.ConsoleFooter__Spacer} />
+    )
+}

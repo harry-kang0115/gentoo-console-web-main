@@ -1578,5 +1578,8 @@
   justify-content: center;
   background: #ffffff;
 }
+.ConsoleFooter__Spacer {
+  height: 150px;
+}
 
 /*# sourceMappingURL=units.module.css.map */

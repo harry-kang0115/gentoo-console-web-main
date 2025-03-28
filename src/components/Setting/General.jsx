@@ -4,7 +4,7 @@ import agentStyle from '../../style/agent.module.css';
 import { TopAccodian } from '../Units/Accodian';
 import { InputField, CopyField } from '../Units/InputField';
 import Toast from '../Units/Toast';
-
+import { ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 const General = () => {
 
     const [isDefaultInfoOpen, setIsDefaultInfoOpen] = useState(true);
@@ -24,25 +24,28 @@ const General = () => {
 
     return (
         <div className={settingStyle.General__Container}>
-            <div className={settingStyle.General__GeneralSetting}>
-                <TopAccodian 
-                    title={"기본 정보"}
-                    isBadgeText={false}
-                    badgeIcon={"/img/units/icon-default-info.png"}
-                    ContentComp={DefaultInfo}
-                    subText={"쇼핑몰의 기본 정보를 관리할 수 있습니다"}
-                    compProps={defaultInfoProps}
-                />
-                <div className="spacing-32" />
-                <TopAccodian
-                    title={"External Key"}
-                    isBadgeText={false}
-                    badgeIcon={"/img/units/icon-external-key.png"}
-                    ContentComp={ExternalKey}
-                    subText={"SDK 연동 및 데이터 업로드를 위한 External key를 확인할 수 있습니다"}
-                    compProps={externalKeyProps}
-                />
+            <div className={settingStyle.General__MinHeightWrap}>
+                <div className={settingStyle.General__GeneralSetting}>
+                    <TopAccodian 
+                        title={"기본 정보"}
+                        isBadgeText={false}
+                        badgeIcon={"/img/units/icon-default-info.png"}
+                        ContentComp={DefaultInfo}
+                        subText={"쇼핑몰의 기본 정보를 관리할 수 있습니다"}
+                        compProps={defaultInfoProps}
+                    />
+                    <div className="spacing-32" />
+                    <TopAccodian
+                        title={"External Key"}
+                        isBadgeText={false}
+                        badgeIcon={"/img/units/icon-external-key.png"}
+                        ContentComp={ExternalKey}
+                        subText={"SDK 연동 및 데이터 업로드를 위한 External key를 확인할 수 있습니다"}
+                        compProps={externalKeyProps}
+                    />
+                </div>
             </div>
+            <ConsoleFooter />
             {
                 isCopyToastVisible &&
                 <div className={settingStyle.Toast__Block}>

@@ -6,6 +6,7 @@ import CheckoutPage from './Checkout.jsx';
 import { SuccessPage } from './Success.jsx';
 import { FailPage } from './Fail.jsx';
 import { requestPayment } from '../../apis/api/payment/api.js';
+import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 
 const Plans = () => {
     const userAccessLevel = sessionStorage.getItem('l');
@@ -235,6 +236,8 @@ const Plans = () => {
                     </div>
                 </div>
             </div>
+            <ConsoleFooterSpacer />
+            <ConsoleFooter />
         </div>
         </>
     )
