@@ -1954,3 +1954,20 @@
         transform: translateX(-50%);
     }
 }
+
+.ConsoleFooter {
+
+    &__Container {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        background: $color-white;
+    }
+
+    &__Spacer {
+        height: 150px;
+    }
+}
