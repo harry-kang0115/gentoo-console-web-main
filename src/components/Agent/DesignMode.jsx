@@ -124,7 +124,7 @@ const DesignMode = () => {
     }
 
     return (
-        <>
+        <div className={designModeStyle.DesignMode__Wrap}>
             {
                 blocker.state === "blocked" &&
                 <div className={designModeStyle.Modal__Background}>
@@ -183,7 +183,7 @@ const DesignMode = () => {
                     />
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 

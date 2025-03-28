@@ -1,16 +1,18 @@
 .Plans__Container {
   width: 100%;
-  min-width: 954px;
+  min-width: fit-content;
+  max-width: 1044px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 32px;
 }
 .Plans__Plan {
-  width: 954px;
-  max-width: 954px;
-  min-width: 954px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 946px;
+  max-width: 946px;
+  min-width: 946px;
   background: #ffffff;
   border-radius: 10px;
   border: 1px solid #efefef;
@@ -83,7 +85,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 24px;
+  gap: 16px;
   border-radius: 10px;
   border: 1px solid #e1e1e1;
 }
@@ -91,8 +93,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 20px;
   align-self: stretch;
+}
+.PlanCards__PlanInfo__Description {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 .PlanCards__PlanInfo__Name {
   display: flex;

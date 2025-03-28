@@ -5,6 +5,8 @@ import { login, loginTest, signup } from '../apis/api/auth/api';
 import { getAccessLevel, storeInitData } from '../apis/services/init';
 import { InputField } from '../components/Units/InputField';
 import { DefaultButton } from '../components/Units/Button';
+import { fetchCustomPrompt } from '../apis/api/experiments/api';
+import { fetchExperimentInfo } from '../apis/services/create/api';
 
 const Login = (props) => {
     const navigate = useNavigate();
@@ -38,6 +40,12 @@ const Login = (props) => {
                 } else {
                     storeInitData(res);
                     sessionStorage.setItem('email', inputId);
+                    fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId)
+                        .then(res => {
+                            const customPromptFeature = res.find(feature => feature.key === 'customPrompt');
+                            const customPromptActivated = customPromptFeature ? customPromptFeature.activated : false;
+                            sessionStorage.setItem('cpt', customPromptActivated);
+                        });
                     navigate('/home');
                 }
             })

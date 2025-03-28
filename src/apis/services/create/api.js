@@ -122,12 +122,16 @@ export const fetchExperimentInfo = async (partnerId, chatbotId) => {
 }
 
 export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
-    const detailedResponse = { value: settings.detailedResponse.value, activated: settings.detailedResponse.activated };
+    const detailedResponse = { value: settings?.detailedResponse?.value, activated: settings?.detailedResponse?.activated };
+    const customPrompt = { value: settings?.customPrompt?.value, activated: settings?.customPrompt?.activated };
+    const warningMessage = { value: settings?.warningMessage?.value, activated: settings?.warningMessage?.activated };
     try {
         const response = await axios.put(
             process.env.REACT_APP_EXPERIMENT_URL + `/${partnerId}/${chatbotId}`,
             {
                 detailedResponse,
+                customPrompt,
+                warningMessage
             },
             {
                 params: {
