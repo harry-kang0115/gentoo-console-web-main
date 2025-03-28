@@ -26,7 +26,6 @@ export const BetaFeatures = (props) => {
     }
 
     const handleSaveButtonClick = () => {
-        console.log('tempExpSettings @handleSaveButtonClick', tempExpSettings);
         updateExperimentInfo(partnerId, chatbotId, tempExpSettings)
             .then(res => {
                 updateExpSetting('detailedResponse', tempExpSettings.detailedResponse);
@@ -40,7 +39,6 @@ export const BetaFeatures = (props) => {
 
     useEffect(() => {
         setTempExpSettings(initExpSettings);
-        console.log(initExpSettings);
         if (initExpSettings) {
             sessionStorage.setItem('cpt', initExpSettings.customPrompt.activated);
         }

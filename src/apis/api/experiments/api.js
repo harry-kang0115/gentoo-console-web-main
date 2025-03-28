@@ -42,7 +42,6 @@ export const fetchCustomPrompt = async () => {
 }
 
 export const updateCustomPrompt = async (type, payload) => {
-    console.log('updateCustomPrompt', type, payload);
     const shopId = sessionStorage.getItem('sid');
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
     let basicPayload = {};
@@ -55,9 +54,7 @@ export const updateCustomPrompt = async (type, payload) => {
             introduction: payload.type === 'company' ? payload.condition : promptDataDeployed?.basicSettingData[0]?.condition,
             persona: payload.type === 'persona' ? payload.condition : promptDataDeployed?.basicSettingData[1]?.condition,
         };
-        console.log('basicPayload @ updateCustomPrompt', basicPayload);
     }
-    console.log('basicPayload2 @ updateCustomPrompt', basicPayload);
     const url = process.env.REACT_APP_CUSTOM_PROMPT_URL + `/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
     try {
         const response = await axios.put(

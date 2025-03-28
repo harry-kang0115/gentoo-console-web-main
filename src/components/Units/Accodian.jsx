@@ -81,8 +81,6 @@ export const SquaredAccodianList = (props) => {
     }
 
     const handleDeleteAccodian = (configType, listType, id) => {
-        console.log("handleDeleteAccodian", configType, listType, id);
-
         if (configType === 'basicSettingData') {
             const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
             const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
@@ -90,7 +88,6 @@ export const SquaredAccodianList = (props) => {
             payload.activated = Boolean(false);
             payload.condition = '';
 
-            console.log('payload @ handleDeleteAccodian', payload);
             updateCustomPrompt(configType, payload);
             setTimeout(() => {
                 setPromptDataUpdateState(true);
@@ -98,7 +95,6 @@ export const SquaredAccodianList = (props) => {
         } else {
             deleteCustomPrompt(id)
                 .then(res => {
-                    console.log('res', res);
                     setTimeout(() => {
                         setPromptDataUpdateState(true);
                     }, 100);
@@ -125,15 +121,12 @@ export const SquaredAccodianList = (props) => {
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType].push(payload);
-                console.log('basic payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             } else {
                 const payload = promptDataDeployed[configType][listIndex];
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType][listIndex] = payload;
-
-                console.log('payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             }
         }
@@ -343,7 +336,6 @@ export const SquaredAccodianList = (props) => {
                                             title={'정말 삭제하시겠습니까?'}
                                             subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
                                             submitFunc={() => {
-                                                console.log('deleteListId', deleteListId);
                                                 handleDeleteAccodian(configType, list.type, deleteListId);
                                                 setDeleteListId(null);
                                             }}
@@ -436,7 +428,6 @@ export const SquaredAccodianList = (props) => {
     }
 
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-    console.log('promptDataDeployed @ SquaredAccodianList', promptDataDeployed);
     const [clickedListInfo, setClickedListInfo] = useState({
         configType: '',
         configList: [],
@@ -458,7 +449,6 @@ export const SquaredAccodianList = (props) => {
             {
                 accodianUIConfig.map((config, index) => {
                     if (config.type === 'dataConfig') return null;
-                    console.log('config @ SquaredAccodianList', config);
                     return (
                         <>
                             <div

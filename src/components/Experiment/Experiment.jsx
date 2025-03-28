@@ -59,7 +59,6 @@ const Experiment = () => {
                         res.customPrompt = experimentInitSettings.customPrompt;
                     }
                     res.forEach(feature => {
-                        console.log("feature @Experiment", feature);
                         updateExpSetting(feature.key, feature);
                     })
                 }
@@ -67,7 +66,6 @@ const Experiment = () => {
     }, []);
 
     useEffect(() => {
-        console.log("initExpSettings @Experiment", initExpSettings);
     }, [initExpSettings]);
  
     const betaProps = {

@@ -42,9 +42,7 @@ const CustomPrompt = (props) => {
             title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'}
             subText={'변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'}
             submitFunc={() => {
-              deployCustomPrompt().then(data => {
-                console.log("deployCustomPrompt data", data);
-              });
+              deployCustomPrompt();
               setIsDeployModalVisible(false);
             }}
             cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
