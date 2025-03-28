@@ -7,7 +7,8 @@
         margin: auto;
         background: $color-white;
         position: fixed;
-        overflow: scroll;
+        overflow-y: scroll;
+        overflow-x: hidden;
         // overflow-y: scroll;
     }
 
@@ -172,7 +173,6 @@
     &__OutletWrap {
         width: calc(100% - 230px);
         height: calc(100% - 50px);
-        padding: 32px;
         overflow-y: scroll;
         position: relative;
         top: 0;

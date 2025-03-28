@@ -4,7 +4,8 @@
   margin: auto;
   background: #ffffff;
   position: fixed;
-  overflow: scroll;
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
 .Main__Wrap {
   width: 100%;
@@ -133,7 +134,6 @@
 .Main__OutletWrap {
   width: calc(100% - 230px);
   height: calc(100% - 50px);
-  padding: 32px;
   overflow-y: scroll;
   position: relative;
   top: 0;

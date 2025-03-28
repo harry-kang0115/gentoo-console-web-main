@@ -50,13 +50,25 @@ const Experiment = () => {
                 if (!res) {
                     res = experimentInitSettings;
                     updateExpSetting('detailedResponse', res.detailedResponse);
+                    updateExpSetting('customPrompt', res.customPrompt);
                 } else {
+                    if (!res.detailedResponse) {
+                        res.detailedResponse = experimentInitSettings.detailedResponse;
+                    }
+                    if (!res.customPrompt) {
+                        res.customPrompt = experimentInitSettings.customPrompt;
+                    }
                     res.forEach(feature => {
+                        console.log("feature @Experiment", feature);
                         updateExpSetting(feature.key, feature);
                     })
                 }
             })
     }, []);
+
+    useEffect(() => {
+        console.log("initExpSettings @Experiment", initExpSettings);
+    }, [initExpSettings]);
  
     const betaProps = {
         initExpSettings: initExpSettings,

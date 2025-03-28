@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Outlet } from 'react-router-dom';
+import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { TopNav } from '../Main/TopNav';
 import settingStyle from '../../style/setting.module.css';
 import mainStyle from '../../style/pages/main.module.css';
@@ -8,7 +8,8 @@ import ScrollToTop from '../Units/ScrollToTop';
 
 const Setting = () => {
     const navigate = useNavigate();
-    const location = window.location.pathname;
+    const location = useLocation();
+    const pathname = window.location.pathname;
     const [activeSubMenu, setActiveSubMenu] = useState(null);
     const partnerId = sessionStorage.getItem('ptid');
     const userAccessLevel = sessionStorage.getItem('l');
@@ -58,7 +59,13 @@ const Setting = () => {
     }
 
     const handleGoBack = () => {
-        navigate(-1);
+        const previousPath = sessionStorage.getItem('previousPath');
+        if (previousPath) {
+            navigate(previousPath);
+            sessionStorage.removeItem('previousPath');
+        } else {
+            navigate(-1);
+        }
     }
 
     const handleLogout = (e) => {
@@ -99,7 +106,7 @@ const Setting = () => {
                                                                 handleToggleSubMenu(route.id)
                                                             }
                                                         }}
-                                                        checked={!route.child && location === route.path}
+                                                        checked={!route.child && pathname === route.path}
                                                         onChange={() => {}}
                                                     />
                                                     <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu-top-${route.id + 1}`}>
@@ -125,7 +132,7 @@ const Setting = () => {
                                                                     type='radio'
                                                                     name='submenu'
                                                                     onClick={() => handleNavigate(subRoute.path)}
-                                                                    checked={location === subRoute.path}
+                                                                    checked={pathname === subRoute.path}
                                                                     onChange={() => {}}
                                                                 />
                                                                 <label className={`${mainStyle.Main__List__SubLabel__Content} pointer`} htmlFor={`submenu${subRoute.id}`}>

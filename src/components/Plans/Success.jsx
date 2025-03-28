@@ -16,7 +16,6 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
         // https://docs.tosspayments.com/reference#%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8
         postPaymentConfirm(paymentInfo.shopId, paymentKey, orderId, amount)
             .then(res => {
-                console.log("postPaymentConfirm response", res);
                 if (res.status === 200) {
                     setIsConfirmed(true);
                 } else {
@@ -24,7 +23,6 @@ export const SuccessPage = ({paymentInfo, setPaymentInfo}) => {
                 }
             })
             .catch(err => {
-                console.log("postPaymentConfirm error", err);
                 setPaymentStatus({ status: 'fail', params: err });
             })
     }

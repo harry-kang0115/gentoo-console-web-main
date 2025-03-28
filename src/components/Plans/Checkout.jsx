@@ -107,7 +107,6 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
                                 customerEmail: "customer123@gmail.com", */
                             })
                             .then(res => {
-                                console.log("tosspayments requestPayment response", res);
                                 const newPaymentStatus = { status: 'success', params: res };
                                 setPaymentStatus(newPaymentStatus);
                                 setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: res.paymentKey });
@@ -115,7 +114,6 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
                             .catch(err => {
                                 console.error("tosspayments requestPayment error", err);
                                 const newPaymentStatus = { status: 'fail', params: err };
-                                console.log("newPaymentStatus", newPaymentStatus);
                                 setPaymentStatus(newPaymentStatus);
                                 setPaymentInfo({ ...paymentInfo, paymentStatus: newPaymentStatus, paymentKey: null });
                             });
