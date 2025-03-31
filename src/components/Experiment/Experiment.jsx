@@ -9,6 +9,7 @@ import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import designModeStyle from '../../style/designMode.module.css';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import expStyle from '../../style/experiment.module.css';
+import { ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 
 const Experiment = () => {
     const partnerId = sessionStorage.getItem('ptid');
@@ -97,15 +98,18 @@ const Experiment = () => {
                 </div>
             }
             <div className={expStyle.Experiment__Container}>
-                <div className={expStyle.Experiment__Wrap}>
-                    <TopAccodian 
-                        title={'기능 설정'} 
-                        badgeText={'Beta'} 
-                        ContentComp={BetaFeatures}
-                        subText={'출시 이전의 베타 기능을 먼저 체험해보세요'}
-                        compProps={betaProps}
-                    />
+                <div className={expStyle.Experiment__MinHeightWrap}>
+                    <div className={expStyle.Experiment__Wrap}>
+                        <TopAccodian 
+                            title={'기능 설정'} 
+                            badgeText={'Beta'} 
+                            ContentComp={BetaFeatures}
+                            subText={'출시 이전의 베타 기능을 먼저 체험해보세요'}
+                            compProps={betaProps}
+                        />
+                    </div>
                 </div>
+                <ConsoleFooter />
                 {
                     isToastVisible &&
                     <div className={expStyle.Toast__Block}>

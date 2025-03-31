@@ -10,6 +10,7 @@ import { ConfirmModal } from "../Units/Modal";
 import { postScript } from "../../apis/api/auth/api";
 import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
+import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
@@ -182,6 +183,8 @@ const DesignMode = () => {
                     />
                 </div>
             </div>
+            <ConsoleFooterSpacer />
+            <ConsoleFooter />
         </div>
     )
 }
