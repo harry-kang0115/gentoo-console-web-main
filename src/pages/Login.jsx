@@ -42,11 +42,12 @@ const Login = (props) => {
                     sessionStorage.setItem('email', inputId);
                     fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId)
                         .then(res => {
+                            sessionStorage.setItem('cptres', JSON.stringify(res));
                             const customPromptFeature = res.find(feature => feature.key === 'customPrompt');
                             const customPromptActivated = customPromptFeature ? customPromptFeature.activated : false;
                             sessionStorage.setItem('cpt', customPromptActivated);
-                        });
-                    navigate('/home');
+                            navigate('/home');
+                        })
                 }
             })
             .catch(error => alert(error))
