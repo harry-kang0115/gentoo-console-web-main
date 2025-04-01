@@ -7,7 +7,7 @@ import customPromptStyle from '../../style/customPrompt.module.scss';
 import { ConfirmModal } from './Modal';
 
 const CustomPrompt = (props) => {
-  const [isDockOpen, setIsDockOpen] = useState(false);
+  const [isDockOpen, setIsDockOpen] = useState(true);
   const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
     basicSettingData: 'list',
