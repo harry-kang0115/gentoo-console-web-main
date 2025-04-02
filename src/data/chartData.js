@@ -257,7 +257,7 @@ export const DBBarGraphLOption = {
         }
     },
     xaxis: {
-        categories: ["노출", "유입", "클릭", "장바구니 담기", "구매"],
+        // categories: ["젠투 노출", "채팅창 유입", "대화 세션", "상품 클릭", "장바구니 담기 또는 구매"],
         position: 'bottom',
         axisBorder: {
             show: true,
@@ -313,6 +313,7 @@ export const DBBarGraphLOption = {
         logarithmic: true,
         logBase: 10,
         min: function(min) { return min },
+        max: function(max) { return max },
         forceNiceScale: true,
     },
     states: {
@@ -381,7 +382,7 @@ export const DBLineGraphL_CustomTooltip = (w, seriesIndex, formattedX, formatted
             '<div class="custom-tooltip-body" style="display: flex; align-items: center; gap: 12px; align-self: stretch;">' +
                 '<div class="custom-tooltip-label" style="display: flex; align-items: center; gap: 4px; width: fit-content; justify-content: flex-start;">' + 
                     '<div style="width: 14px; height: 14px; border-radius: 4px; background: ' + colors[1] + ';"></div>' +
-                    '<p style="font-size: 12px; color: #666666; font-weight: 600">총 구매 건수</p>' +
+                    '<p style="font-size: 12px; color: #666666; font-weight: 600">총 구매건수</p>' +
                 '</div>' +
                 '<p style="font-size: 12px; color: #222222; font-weight: 600">' + formattedYs[1] + '</p>' +
             '</div>' +
