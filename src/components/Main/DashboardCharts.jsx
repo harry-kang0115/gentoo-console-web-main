@@ -29,6 +29,19 @@ export const LGSChart1 = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -78,7 +91,7 @@ export const LGSChart1 = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
-                                        key={JSON.stringify(chartOptions)} 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
                                         options={chartOptions} 
                                         series={series} 
                                         type="area" 
@@ -124,6 +137,19 @@ export const LGSChart2 = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -173,6 +199,7 @@ export const LGSChart2 = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
                                         options={chartOptions} 
                                         series={series} 
                                         type="area" 
@@ -217,6 +244,19 @@ export const LGSChart3 = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -266,6 +306,7 @@ export const LGSChart3 = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
                                         options={chartOptions} 
                                         series={series} 
                                         type="area" 
@@ -310,6 +351,19 @@ export const LGSChart4 = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -359,6 +413,7 @@ export const LGSChart4 = (props) => {
                                 <>
                                     <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                         <Chart 
+                                            key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
                                             options={chartOptions} 
                                             series={series} 
                                             type="area" 
@@ -403,6 +458,19 @@ export const LGSChart5 = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -452,7 +520,8 @@ export const LGSChart5 = (props) => {
                             ) :
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
-                                    <Chart 
+                                    <Chart
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`} 
                                         options={chartOptions} 
                                         series={series} 
                                         type="area" 
@@ -523,6 +592,7 @@ export const CartNPurchaseChart = (props) => {
                             ) :
                             <>
                                 <Chart 
+                                    key={`chart-${startDate}-${endDate}`}
                                     options={options} 
                                     series={series} 
                                     type="line" 
@@ -538,7 +608,7 @@ export const CartNPurchaseChart = (props) => {
 }
 
 export const FunnelChart = (props) => {
-    const { isLoading, noData, data } = props;
+    const { isLoading, noData, data, startDate, endDate } = props;
     const [series, setSeries] = useState(null);
 
     const options = {
@@ -577,11 +647,13 @@ export const FunnelChart = (props) => {
                                     <p className='h3 fc-gray-600'>No data</p>
                                 </div>
                             ) :
-                            <Chart 
+                            <Chart
+                                key={`chart-${startDate}-${endDate}`}
                                 options={options} 
                                 series={series} 
                                 type="bar" 
                                 height={480} 
+                                width={900}
                             />
                     )
                 }

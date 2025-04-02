@@ -42,8 +42,8 @@ const Dashboard = () => {
     }, []);
 
     useEffect(() => {
-        console.log("!!  noData", noData);
-        console.log("!!  dashboardData", dashboardData);
+        console.log("noData", noData);
+        console.log("dashboardData", dashboardData);
     }, [noData, dashboardData]);
 
     useEffect(() => {
@@ -84,9 +84,7 @@ const Dashboard = () => {
                 if (tooSmallValues.length >= 5) {
                     newNoData[2] = true;
                 }
-                console.log("tooSmallValues", tooSmallValues);
                 updateDashboardData('barL', res[2]);
-                console.log("newNoData", newNoData);
                 setNoData(newNoData);
                 setIsLoading(false);
             })
@@ -268,6 +266,8 @@ const Dashboard = () => {
                         isLoading={isLoading} 
                         noData={noData[2]} 
                         data={dashboardData?.barL}
+                        startDate={startDate} 
+                        endDate={endDate}
                     />
                 </div>
             </div>

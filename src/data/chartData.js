@@ -259,6 +259,7 @@ export const DBBarGraphLOption = {
     xaxis: {
         // categories: ["젠투 노출", "채팅창 유입", "대화 세션", "상품 클릭", "장바구니 담기 또는 구매"],
         position: 'bottom',
+        type: 'category',
         axisBorder: {
             show: true,
             color: graphColors.gray_800,
