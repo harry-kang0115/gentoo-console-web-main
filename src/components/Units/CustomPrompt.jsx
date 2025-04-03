@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
-import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
-import { accodianUIConfig, customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
+import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
+import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.scss';
 import { ConfirmModal } from './Modal';
 
@@ -19,8 +19,24 @@ const CustomPrompt = (props) => {
   const [isDeployModalVisible, setIsDeployModalVisible] = useState(false);
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0);
-  const totalPromptAmount = basicPromptAmount + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
+  const promptAmount = {
+    basicSettingData: {
+      current: Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0),
+      limit: limitPromptAmount.basicSettingData,
+    },
+    productSettingData: {
+      current: promptDataDeployed?.productSettingData?.length || 0,
+      limit: limitPromptAmount.productSettingData,
+    },
+    customerServiceSettingData: {
+      current: promptDataDeployed?.customerServiceSettingData?.length || 0,
+      limit: limitPromptAmount.customerServiceSettingData,
+    },
+  }
+  promptAmount.total = {
+    current: promptAmount.basicSettingData.current + promptAmount.productSettingData.current + promptAmount.customerServiceSettingData.current,
+    limit: limitPromptAmount.total,
+  };
 
   useEffect(() => {
     fetchCustomPrompt().then(data => {
@@ -94,7 +110,7 @@ const CustomPrompt = (props) => {
                 }
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{totalPromptAmount}/{LIMIT_PROMPT_AMOUNT}</p>
+            <p className='h12 fc-gray-500'>{promptAmount.total.current}/{limitPromptAmount.total}</p>
           </div>
           {/* 배포하기 플로우 보류 */}
           {/* <div>
@@ -118,7 +134,7 @@ const CustomPrompt = (props) => {
             mode={mode}
             setMode={setMode}
             setPromptDataUpdateState={setPromptDataUpdateState}
-            totalPromptAmount={totalPromptAmount}
+            promptAmount={promptAmount}
           />
         </div>
       </div>
