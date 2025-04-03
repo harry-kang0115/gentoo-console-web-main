@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const fetchDashboardData = async (startDate, endDate, channel, ptid) => {
+export const fetchDashboardData = async (startDate, endDate, channel, sid) => {
     const dbResponses = [null, null, null];
 
     try {
@@ -10,7 +10,7 @@ export const fetchDashboardData = async (startDate, endDate, channel, ptid) => {
                     startDate: startDate,
                     endDate: endDate,
                     channel: channel,
-                    partnerId: ptid,
+                    shopId: sid,
                 },
                 headers: {}
             }
@@ -23,7 +23,7 @@ export const fetchDashboardData = async (startDate, endDate, channel, ptid) => {
                     startDate: startDate,
                     endDate: endDate,
                     channel: channel,
-                    partnerId: ptid,
+                    shopId: sid,
                 },
                 headers: {}
             }
@@ -36,7 +36,7 @@ export const fetchDashboardData = async (startDate, endDate, channel, ptid) => {
                     startDate: startDate,
                     endDate: endDate,
                     channel: channel,
-                    partnerId: ptid,
+                    shopId: sid,
                 },
                 headers: {}
             }

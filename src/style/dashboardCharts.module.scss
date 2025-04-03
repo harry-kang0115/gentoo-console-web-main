@@ -29,7 +29,8 @@
     &__ChartWrap {
         width: 100%;
         min-width: 0;
-        overflow: hidden;
+        //overflow: hidden;
+        overflow: visible;
         display: block;
     }
 
