@@ -251,8 +251,8 @@ export const SquaredAccodianList = (props) => {
                                 list.condition.length > 0 &&
                                 <>
                                     {
-                                        isDeleteModalVisible &&
-                                        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        isDeleteModalVisible && list.id === deleteListId &&
+                                        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                             <ConfirmModal
                                                 title={'정말 삭제하시겠습니까?'}
                                                 subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
@@ -349,7 +349,7 @@ export const SquaredAccodianList = (props) => {
                                 list.id !== null &&
                                 <>
                                     {
-                                        isDeleteModalVisible &&
+                                        isDeleteModalVisible && list.id === deleteListId &&
                                         <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                             <ConfirmModal
                                                 title={'정말 삭제하시겠습니까?'}
