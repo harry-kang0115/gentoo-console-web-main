@@ -21,7 +21,7 @@
 .DBLineGraphS__ChartWrap {
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   display: block;
 }
 .DBLineGraphS__GraphWrap {
@@ -77,4 +77,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}/*# sourceMappingURL=dashboardCharts.module.css.map */
+}
+
+/*# sourceMappingURL=dashboardCharts.module.css.map */
