@@ -75,8 +75,6 @@ export const SquaredAccodianList = (props) => {
     }
 
     const handleDeleteAccodian = (configType, listType, id) => {
-        console.log("handleDeleteAccodian", configType, listType, id);
-
         if (configType === 'basicSettingData') {
             const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
             const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
@@ -84,7 +82,6 @@ export const SquaredAccodianList = (props) => {
             payload.activated = Boolean(false);
             payload.condition = '';
 
-            console.log('payload @ handleDeleteAccodian', payload);
             updateCustomPrompt(configType, payload);
             setTimeout(() => {
                 setPromptDataUpdateState(true);
@@ -92,7 +89,6 @@ export const SquaredAccodianList = (props) => {
         } else {
             deleteCustomPrompt(id)
                 .then(res => {
-                    console.log('res', res);
                     setTimeout(() => {
                         setPromptDataUpdateState(true);
                     }, 100);
@@ -108,18 +104,10 @@ export const SquaredAccodianList = (props) => {
         const { setPromptDataUpdateState, isVisible } = props;
         const { configType, configList, listIndex } = props.clickedListInfo;
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-        const [conditionInput, setConditionInput] = useState('');
-        const [answerInput, setAnswerInput] = useState('');
+        const tempInput = JSON.parse(sessionStorage.getItem('temp-input')) ? JSON.parse(sessionStorage.getItem('temp-input')) : {};
+        const [conditionInput, setConditionInput] = useState(tempInput.condition ? tempInput.condition : promptDataDeployed[configType][listIndex]?.condition);
+        const [answerInput, setAnswerInput] = useState(tempInput.answer ? tempInput.answer : promptDataDeployed[configType][listIndex]?.answer);
         const [enableSave, setEnableSave] = useState(false);
-
-
-        useEffect(() => {
-            if (isVisible) {
-                const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-                setConditionInput(promptDataDeployed[configType][listIndex]?.condition || '');
-                setAnswerInput(promptDataDeployed[configType][listIndex]?.answer || '');
-            }
-        }, [configType, listIndex, isVisible]);
 
         const handleSavePromptData = () => {
             let payload;
@@ -128,15 +116,12 @@ export const SquaredAccodianList = (props) => {
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType].push(payload);
-                console.log('basic payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             } else {
                 const payload = promptDataDeployed[configType][listIndex];
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType][listIndex] = payload;
-
-                console.log('payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             }
         }
@@ -169,6 +154,10 @@ export const SquaredAccodianList = (props) => {
                         style={{ height: configList.condition.height }}
                         onChange={(e) => {
                             setConditionInput(e.target.value);
+                            sessionStorage.setItem('temp-input', JSON.stringify({
+                                ...tempInput,
+                                condition: e.target.value,
+                            }));
                         }}
                         maxLength={configList.condition.textLimit}
                     />
@@ -187,6 +176,10 @@ export const SquaredAccodianList = (props) => {
                                 style={{ height: configList.answer.height }}
                                 onChange={(e) => {
                                     setAnswerInput(e.target.value);
+                                    sessionStorage.setItem('temp-input', JSON.stringify({
+                                        ...tempInput,
+                                        answer: e.target.value,
+                                    }));
                                 }}
                                 maxLength={configList.answer.textLimit}
                             />
@@ -209,6 +202,7 @@ export const SquaredAccodianList = (props) => {
                                 [configType]: 'list',
                                 isEditing: false,
                             });
+                            sessionStorage.removeItem('temp-input');
                         }}
                     >
                         <p className='h8 pointer fc-gray-500'>취소하기</p>
@@ -227,6 +221,7 @@ export const SquaredAccodianList = (props) => {
                             setTimeout(() => {
                                 setPromptDataUpdateState(true);
                             }, 500);
+                            sessionStorage.removeItem('temp-input');
                         }}
                     >
                         <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
@@ -355,7 +350,6 @@ export const SquaredAccodianList = (props) => {
                                                 title={'정말 삭제하시겠습니까?'}
                                                 subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
                                                 submitFunc={() => {
-                                                    console.log('deleteListId', deleteListId);
                                                     handleDeleteAccodian(configType, list.type, deleteListId);
                                                     setDeleteListId(null);
                                                 }}
@@ -450,7 +444,6 @@ export const SquaredAccodianList = (props) => {
     }
 
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-    console.log('promptDataDeployed @ SquaredAccodianList', promptDataDeployed);
     const [clickedListInfo, setClickedListInfo] = useState({
         configType: '',
         configList: [],
@@ -472,7 +465,6 @@ export const SquaredAccodianList = (props) => {
             {
                 accodianUIConfig.map((config, index) => {
                     if (config.type === 'dataConfig') return null;
-                    console.log('config @ SquaredAccodianList', config);
                     return (
                         <>
                             <div
@@ -530,7 +522,7 @@ export const SquaredAccodianList = (props) => {
                                 isContentOpen[index] &&
                                 <div className={unitsStyle.SquaredAccodianList__BottomWrapper}>
                                     {
-                                        mode[config.type] === 'list' &&
+                                        mode[config.type] === 'list' ?
                                         <AccodianList
                                             configType={config.type}
                                             configLists={config.lists}
@@ -538,14 +530,13 @@ export const SquaredAccodianList = (props) => {
                                             mode={mode}
                                             setMode={setMode}
                                             setIsModalVisible={setIsModalVisible}
+                                        /> :
+                                        <AccodianEditor
+                                            clickedListInfo={clickedListInfo}
+                                            setPromptDataUpdateState={setPromptDataUpdateState}
+                                            isVisible={mode[config.type] === 'editor'}
                                         />
                                     }
-                                    {/* AccodianEditor는 input 초기화를 막기 위해 리렌더링 방지 */}
-                                    <AccodianEditor
-                                        clickedListInfo={clickedListInfo}
-                                        setPromptDataUpdateState={setPromptDataUpdateState}
-                                        isVisible={mode[config.type] === 'editor'}
-                                    />
                                 </div>
                             }
                         </>
