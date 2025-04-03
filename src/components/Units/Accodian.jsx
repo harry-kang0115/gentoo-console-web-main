@@ -103,9 +103,6 @@ export const SquaredAccodianList = (props) => {
     const AccodianEditor = (props) => {
         const { setPromptDataUpdateState } = props;
         const { configType, configList, listIndex } = JSON.parse(sessionStorage.getItem('clickedListInfo'));
-        console.log("configType @line106", configType);
-        console.log("configList @line106", configList);
-        console.log("listIndex @line106", listIndex);
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
         const tempInput = JSON.parse(sessionStorage.getItem('temp-input')) ? JSON.parse(sessionStorage.getItem('temp-input')) : {};
         const [conditionInput, setConditionInput] = useState(tempInput.condition ? tempInput.condition : (promptDataDeployed[configType][listIndex]?.condition ? promptDataDeployed[configType][listIndex]?.condition : ''));
@@ -275,7 +272,6 @@ export const SquaredAccodianList = (props) => {
                                                     configList: configLists[index],
                                                     listIndex: index,
                                                 };
-                                                console.log("newClickedListInfo @line278", newClickedListInfo);
                                                 sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setMode({
                                                     ...mode,
@@ -298,7 +294,11 @@ export const SquaredAccodianList = (props) => {
                                             src='/img/units/trashcan-icon-g500.png'
                                             width={20} height={20}
                                             className='pointer'
-                                            onClick={() => { setDeleteListId(list.id); setDeleteListType(list.type); setIsDeleteModalVisible(true); }}
+                                            onClick={() => { 
+                                                setDeleteListId(list.id); 
+                                                setDeleteListType(list.type); 
+                                                setIsDeleteModalVisible(true); 
+                                            }}
                                         />
                                     </div>
                                 </>
@@ -319,10 +319,9 @@ export const SquaredAccodianList = (props) => {
                                             };
                                             const newClickedListInfo = {
                                                 configType: configType,
-                                                configList: configLists[index],
+                                                configList: list,
                                                 listIndex: index,
                                             };
-                                            console.log("newClickedListInfo @line325", newClickedListInfo);
                                             sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                             setMode({
                                                 ...mode,
@@ -373,10 +372,9 @@ export const SquaredAccodianList = (props) => {
                                                 };
                                                 const newClickedListInfo = {
                                                     configType: configType,
-                                                    configList: configLists[index],
+                                                    configList: configLists[0],
                                                     listIndex: index,
                                                 };
-                                                console.log("newClickedListInfo @line379", newClickedListInfo, configLists, index);
                                                 sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setMode({
                                                     ...mode,
@@ -430,7 +428,6 @@ export const SquaredAccodianList = (props) => {
                                         configList: configLists[0],
                                         listIndex: promptDataDeployed[configType].length,
                                     }
-                                    console.log("newClickedListInfo @line382", newClickedListInfo);
                                     sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                     setMode({
                                         ...mode,

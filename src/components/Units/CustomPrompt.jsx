@@ -58,7 +58,6 @@ const CustomPrompt = (props) => {
   }, [isDockOpen, promptDataUpdateState]);
 
   const handleDeleteAccodian = (configType, listType, id) => {
-    console.log("handleDeleteAccodian", configType, listType, id);
     if (configType === 'basicSettingData') {
       const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
       const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
@@ -75,6 +74,11 @@ const CustomPrompt = (props) => {
         .then(res => {
           setTimeout(() => {
             setPromptDataUpdateState(true);
+            sessionStorage.setItem('clickedListInfo', JSON.stringify({
+              configType: '',
+              configList: [],
+              listIndex: 0,
+            }));
           }, 100);
         })
         .catch(err => {
