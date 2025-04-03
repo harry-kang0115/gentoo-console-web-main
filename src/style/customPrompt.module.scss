@@ -17,6 +17,7 @@
         min-width: 505px;
         height: 100%;
         border-left: 1px solid $color-gray-200;
+        overflow-y: scroll;
     }
 
     &__Button {

@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
-import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
-import { accodianUIConfig, customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
+import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
+import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.scss';
 import { ConfirmModal } from './Modal';
 
@@ -18,9 +18,33 @@ const CustomPrompt = (props) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [isDeployModalVisible, setIsDeployModalVisible] = useState(false);
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [deleteListId, setDeleteListId] = useState(null);
+  const [deleteListType, setDeleteListType] = useState(null);
+  const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
+    configType: '',
+    configList: [],
+    listIndex: 0,
+  };
   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0);
-  const totalPromptAmount = basicPromptAmount + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
+  const promptAmount = {
+    basicSettingData: {
+      current: Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0),
+      limit: limitPromptAmount.basicSettingData,
+    },
+    productSettingData: {
+      current: promptDataDeployed?.productSettingData?.length || 0,
+      limit: limitPromptAmount.productSettingData,
+    },
+    customerServiceSettingData: {
+      current: promptDataDeployed?.customerServiceSettingData?.length || 0,
+      limit: limitPromptAmount.customerServiceSettingData,
+    },
+  }
+  promptAmount.total = {
+    current: promptAmount.basicSettingData.current + promptAmount.productSettingData.current + promptAmount.customerServiceSettingData.current,
+    limit: limitPromptAmount.total,
+  };
 
   useEffect(() => {
     fetchCustomPrompt().then(data => {
@@ -32,6 +56,36 @@ const CustomPrompt = (props) => {
       setPromptDataUpdateState(false);
     });
   }, [isDockOpen, promptDataUpdateState]);
+
+  const handleDeleteAccodian = (configType, listType, id) => {
+    if (configType === 'basicSettingData') {
+      const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+      const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
+      payload.id = id;
+      payload.activated = Boolean(false);
+      payload.condition = '';
+
+      updateCustomPrompt(configType, payload);
+      setTimeout(() => {
+        setPromptDataUpdateState(true);
+      }, 100);
+    } else {
+      deleteCustomPrompt(id)
+        .then(res => {
+          setTimeout(() => {
+            setPromptDataUpdateState(true);
+            sessionStorage.setItem('clickedListInfo', JSON.stringify({
+              configType: '',
+              configList: [],
+              listIndex: 0,
+            }));
+          }, 100);
+        })
+        .catch(err => {
+          console.log('err', err);
+        })
+    }
+  }
 
   return (
     <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
@@ -49,6 +103,25 @@ const CustomPrompt = (props) => {
             setIsModalVisible={setIsDeployModalVisible}
             confirmText={'네, 배포하기'}
             cancelText={'아니요, 설치 가이드로 이동'}
+          />
+        </div>
+      }
+      {
+        isDeleteModalVisible && deleteListId &&
+        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <ConfirmModal
+            title={'정말 삭제하시겠습니까?'}
+            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+            submitFunc={() => {
+              handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
+              setDeleteListId(null);
+              setDeleteListType(null);
+            }}
+            cancelFunc={() => setIsDeleteModalVisible(false)}
+            setIsModalVisible={setIsDeleteModalVisible}
+            confirmText={'삭제하기'}
+            cancelText={'취소하기'}
+            buttonColor={'#EC3E48'}
           />
         </div>
       }
@@ -92,7 +165,7 @@ const CustomPrompt = (props) => {
                 }
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{totalPromptAmount}/{LIMIT_PROMPT_AMOUNT}</p>
+            <p className='h12 fc-gray-500'>{promptAmount.total.current}/{limitPromptAmount.total}</p>
           </div>
           {/* 배포하기 플로우 보류 */}
           {/* <div>
@@ -116,7 +189,10 @@ const CustomPrompt = (props) => {
             mode={mode}
             setMode={setMode}
             setPromptDataUpdateState={setPromptDataUpdateState}
-            totalPromptAmount={totalPromptAmount}
+            promptAmount={promptAmount}
+            setIsDeleteModalVisible={setIsDeleteModalVisible}
+            setDeleteListId={setDeleteListId}
+            setDeleteListType={setDeleteListType}
           />
         </div>
       </div>
