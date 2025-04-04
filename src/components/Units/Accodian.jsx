@@ -60,12 +60,12 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, promptAmount, setIsDeleteModalVisible, setIsEditModalVisible, setDeleteListId, setDeleteListType } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, promptAmount, setIsDeleteModalVisible, setIsEditModalVisible, setDeleteListId, setDeleteListType, setIsToastVisible } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
     const [showTooltip, setShowTooltip] = useState(new Array(accodianUIConfig.length).fill(false));
-    //const [isModalVisible, setIsModalVisible] = useState(false);
+
     const openContents = (index) => {
         setIsContentOpen(prev => {
             const newArray = [...prev];
@@ -215,6 +215,7 @@ export const SquaredAccodianList = (props) => {
                                 [configType]: 'list',
                                 isEditing: false,
                             });
+                            setIsToastVisible(true);
                             handleSavePromptData();
                             setTimeout(() => {
                                 setPromptDataUpdateState(true);

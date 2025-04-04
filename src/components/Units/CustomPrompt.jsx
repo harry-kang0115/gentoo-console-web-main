@@ -7,6 +7,7 @@ import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import { customPromptDataInitial } from "../../data/promptData.js";
 import { ConfirmModal, InfoModal } from './Modal';
+import Toast from '../Units/Toast';
 
 const CustomPrompt = (props) => {
   const [isDockOpen, setIsDockOpen] = useState(true);
@@ -21,6 +22,7 @@ const CustomPrompt = (props) => {
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [isToastVisible, setIsToastVisible] = useState(false);
   const [deleteListId, setDeleteListId] = useState(null);
   const [deleteListType, setDeleteListType] = useState(null);
   const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
@@ -142,7 +144,7 @@ const CustomPrompt = (props) => {
     <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
       {
         blocker.state === "blocked" &&
-        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <ConfirmModal 
               title={'변동사항을 저장하지 않고 이동하시겠습니까?'} 
               subText={'변경사항이 저장되지 않을 수 있습니다'} 
@@ -156,7 +158,7 @@ const CustomPrompt = (props) => {
       }
       {
         isDeleteModalVisible && deleteListId &&
-        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ConfirmModal
             title={'정말 삭제하시겠습니까?'}
             subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
@@ -175,10 +177,10 @@ const CustomPrompt = (props) => {
       }
       {
         isEditModalVisible &&
-        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <InfoModal
                 title={'편집 중입니다.'}
-                subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요.'}
+                subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요'}
                 setIsModalVisible={setIsEditModalVisible}
                 confirmText={'확인'}
             />
@@ -253,9 +255,16 @@ const CustomPrompt = (props) => {
             setIsEditModalVisible={setIsEditModalVisible}
             setDeleteListId={setDeleteListId}
             setDeleteListType={setDeleteListType}
+            setIsToastVisible={setIsToastVisible}
           />
         </div>
       </div>
+      {
+        isToastVisible &&
+        <div style={{ position: 'absolute', bottom: '40px', left: '0px', display: 'flex', width: '100%', justifyContent: 'center' }}>
+          <Toast status={'success'} message={'성공적으로 업데이트 되었습니다'} isLinkable={false} isVisible={isToastVisible} setIsVisible={setIsToastVisible} />
+        </div>
+      }
     </div>
   )
 }
