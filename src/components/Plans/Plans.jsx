@@ -2,7 +2,7 @@ import unitsStyle from '../../style/units.module.css';
 import plansStyle from '../../style/plans.module.css';
 import { useState, useEffect } from 'react';
 import { usagePlans, dataSubTables, consoleItems, consoleSubTables } from '../../data/usagePlans.js';
-import CheckoutPage from './Checkout.jsx';
+import { CheckoutPage, BillingCheckoutPage } from './Checkout.jsx';
 import { SuccessPage } from './Success.jsx';
 import { FailPage } from './Fail.jsx';
 import { requestPayment } from '../../apis/api/payment/api.js';
@@ -84,7 +84,8 @@ const Plans = () => {
                                     )
                                 )
                                 :
-                                <CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                //<CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                <BillingCheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
                             }
                             </div>
                         }
