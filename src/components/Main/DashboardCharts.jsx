@@ -58,7 +58,7 @@ export const LGSChart1 = (props) => {
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
                     <p className='h6 fc-gray-600 w-fit-content'>젠투 클릭 유저 수</p>
                     <div className='spacing-4' />
-                    <CustomTooltip tipText={"젠투 플로팅 버튼을 클릭한 순 사용자 수"} />
+                    <CustomTooltip tipText={"젠투 플로팅 버튼을 클릭한 고유 사용자 수 (중복 제외)"} />
                 </div>
                 <div className='spacing-8' />
                 {
@@ -380,7 +380,7 @@ export const LGSChart4 = (props) => {
                     <div className={dbChartsStyle.DBLineGraphS__Category}>
                         <p className='h6 fc-gray-600 w-fit-content'>추천 상품 수</p>
                         <div className='spacing-4'/>
-                        <CustomTooltip tipText={"젠투가 사용자에게 추천한 상품의 총 개수"} />
+                        <CustomTooltip tipText={"젠투가 사용자에게 추천한 상품의 총 횟수 (같은 상품을 여러 번 추천한 경우에도 추천 횟수만큼 포함하여 집계)"} />
                     </div>
                     <div className='spacing-8' />
                     {
@@ -596,7 +596,7 @@ export const CartNPurchaseChart = (props) => {
                                     options={options} 
                                     series={series} 
                                     type="line" 
-                                    height={320}
+                                    height={315}
                                 />
                                 <p className={`${dbChartsStyle.DBLineGraphL__Date__left} h9 fc-gray-600`}>{formattedStartDate}</p>
                                 <p className={`${dbChartsStyle.DBLineGraphL__Date__right} h9 fc-gray-600`}>{formattedEndDate}</p>
