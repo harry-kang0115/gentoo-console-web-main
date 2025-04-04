@@ -166,7 +166,7 @@ export const LGSChart2 = (props) => {
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
                     <p className='h6 fc-gray-600 w-fit-content'>대화 유저 수</p>
                     <div className='spacing-4'/>
-                    <CustomTooltip tipText={"젠투와 실제로 대화를 시작한 순 사용자 수"} />
+                    <CustomTooltip tipText={"젠투와 대화한 고유 사용자 수 (중복 제외)"} />
                 </div>
                 <div className='spacing-8' />
                 {
