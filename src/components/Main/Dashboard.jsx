@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ARPPUChart, CartNPurchaseChart, ConversationChart, ConversionRateChart, SalesChart, UsersChart, FunnelChart } from './DashboardCharts';
+import { LGSChart1, LGSChart2, LGSChart3, LGSChart4, LGSChart5, CartNPurchaseChart, FunnelChart } from './DashboardCharts';
 import dashboardStyle from '../../style/dashboard.module.css';
 import Dropdown from '../Units/Dropdown';
 import DateRangePicker from '../Units/DateRangePicker';
@@ -7,7 +7,7 @@ import { fetchDashboardData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
 import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 const Dashboard = () => {
-    const partnerId = sessionStorage.getItem('ptid');
+    const shopId = sessionStorage.getItem('sid');
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
     const [endDate, setEndDate] = useState(getFormattedDate());
     const channels = [{ title: '전체', value: 'all' }, { title: '모바일', value: 'mobile' }, { title: '웹', value: 'web' }];
@@ -17,8 +17,8 @@ const Dashboard = () => {
     const [dashboardData, setDashboardData] = useState();
     const [noData, setNoData] = useState([false, false, false]);
 
-    const dbLineGraphLTextContents = ['총 장바구니 담기 건수', '총 장바구니 담기 금액', '총 구매 건수', '총 구매 금액'];
-    const dbBarGraphLTextContents = ['유입률', '클릭률', '구매율'];
+    const dbLineGraphLTextContents = ['총 장바구니 담기 건수', '총 장바구니 담기 금액', '총 구매건수', '총 구매 금액'];
+    const dbBarGraphLTextContents = ['채팅창 유입률', '상품 클릭률', '상품 구매율'];
 
     const updateDashboardData = (key, newData) => {
         const deepCopiedData = structuredClone(newData);
@@ -27,19 +27,31 @@ const Dashboard = () => {
             ...prev,
             [key]: deepCopiedData,
         }));
+        /* if (key === 'lineL') {
+            setDbLineGraphLTextData(deepCopiedData[0].textDatas);
+            console.log(dbLineGraphLTextData);
+        } else if (key === 'barL') {
+            setDbBarGraphLTextData(deepCopiedData[0].textDatas);
+            console.log(dbBarGraphLTextData);
+        } */
     }
 
     useEffect(() => {
         const channelConcat = selectedChannels.map(channel => channel.value).join(',');
-        fetchNewSettingData(startDate, endDate, channelConcat, partnerId);
+        fetchNewSettingData(startDate, endDate, channelConcat, shopId);
     }, []);
 
     useEffect(() => {
+        console.log("noData", noData);
+        console.log("dashboardData", dashboardData);
+    }, [noData, dashboardData]);
+
+    useEffect(() => {
         const channelConcat = selectedChannels.map(channel => channel.value).join(',');
-        fetchNewSettingData(startDate, endDate, channelConcat, partnerId);
+        fetchNewSettingData(startDate, endDate, channelConcat, shopId);
     }, [startDate, endDate, selectedChannels]);
 
-    const fetchNewSettingData = (startDate, endDate, channel, partnerId) => {
+    const fetchNewSettingData = (startDate, endDate, channel, shopId) => {
         setIsLoading(true);
         if (channel.length === 0) {     // 채널 선택 없음
             setNoData(() => [true, true, true]);
@@ -49,7 +61,7 @@ const Dashboard = () => {
         const formattedStartDate = getFormattedDate(startDate);
         if (!endDate) return;
         const formattedEndDate = getFormattedDate(endDate);
-        fetchDashboardData(formattedStartDate, formattedEndDate, channel, partnerId)
+        fetchDashboardData(formattedStartDate, formattedEndDate, channel, shopId)
             .then(res => {
                 const newNoData = [false, false, false];
                 if ((res[0].length===0) || (res[0][0].series.data.length === 0)) newNoData[0] = true;
@@ -69,7 +81,7 @@ const Dashboard = () => {
                 }
                 /* 퍼널 차트 에러 대비: 모든 데이터가 5 이하인 경우 로그 처리 모듈 에러 발생, 임시로 No Data 처리 */
                 const tooSmallValues = res[2][0].series.data.filter(data => data.y < 6);
-                if (tooSmallValues.length === 5) {
+                if (tooSmallValues.length >= 5) {
                     newNoData[2] = true;
                 }
                 updateDashboardData('barL', res[2]);
@@ -110,7 +122,7 @@ const Dashboard = () => {
             <div className={dashboardStyle.DBLineGraphS__Container}>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body} style={{width: '342px'}}>
-                        <SalesChart 
+                        <LGSChart1 
                             isLoading={isLoading} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
@@ -121,7 +133,7 @@ const Dashboard = () => {
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <UsersChart 
+                        <LGSChart2 
                             isLoading={isLoading} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
@@ -132,7 +144,7 @@ const Dashboard = () => {
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversionRateChart 
+                        <LGSChart3 
                             isLoading={isLoading} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
@@ -144,7 +156,7 @@ const Dashboard = () => {
                 </div>
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ConversationChart 
+                        <LGSChart4 
                             isLoading={isLoading} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
@@ -155,7 +167,7 @@ const Dashboard = () => {
                     </div>
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
-                        <ARPPUChart 
+                        <LGSChart5 
                             isLoading={isLoading} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
@@ -215,7 +227,7 @@ const Dashboard = () => {
                     <div className={dashboardStyle.DBGraphL__Legend}>
                         <div className={dashboardStyle.DBGraphL__Marker__purchase}/>
                         <div className='spacing-8'/>
-                        <p className='h7 fc-gray-700'>총 구매 건수</p>
+                        <p className='h7 fc-gray-700'>총 구매건수</p>
                     </div>
                 </div>
             </div>
@@ -254,6 +266,8 @@ const Dashboard = () => {
                         isLoading={isLoading} 
                         noData={noData[2]} 
                         data={dashboardData?.barL}
+                        startDate={startDate} 
+                        endDate={endDate}
                     />
                 </div>
             </div>

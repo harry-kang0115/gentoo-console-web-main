@@ -1,4 +1,9 @@
-export const LIMIT_PROMPT_AMOUNT = 16;
+export const limitPromptAmount = {
+    basicSettingData: 2,
+    productSettingData: 20,
+    customerServiceSettingData: 30,
+    total: 52,
+}
 
 export const customPromptDataInitial = {
     basicSettingData: [
@@ -77,12 +82,14 @@ export const accodianUIConfig = [
                     placeholder: '젠투몰은 남극을 비롯한 전세계 펭귄들을 위한 온라인 패션 플랫폼입니다. 다양한 펭귄 종들이 필요로 하는 필수 아이템을 한곳에서 편리하게 만나볼 수 있으며, 인공지능 기반의 스타일 추천 시스템과 맞춤형 커스터마이징 서비스를 통해 고객들에게 차별화된 쇼핑 경험을 제공합니다.',
                     height: '122px',
                     visible: true,
+                    textLimit: 300,
                 },
                 answer: {
                     inputLabel: '',
                     placeholder: '',
                     height: '0px',
                     visible: false,
+                    textLimit: 300,
                 },
             },
             {
@@ -94,12 +101,14 @@ export const accodianUIConfig = [
                     placeholder: '너는 젠투몰의 친근하고 전문적인 퍼스널 쇼퍼야. 우리 고객들은 주로 20대 패션에 관심이 많은 펭귄이야. 답변할 때는 친근하지만 세련된 톤으로 이야기해 줘.',
                     height: '122px',
                     visible: true,
+                    textLimit: 300,
                 },
                 answer: {
                     inputLabel: '',
                     placeholder: '',
                     height: '0px',
                     visible: false,
+                    textLimit: 300,
                 },
             },
         ]
@@ -124,6 +133,7 @@ export const accodianUIConfig = [
                     placeholder: '아이들만 쓰는 제품인가요?',
                     height: '45px',
                     visible: true,
+                    textLimit: 100,
                 },
                 answer: {
                     inputLabel: '답변',
@@ -132,6 +142,7 @@ export const accodianUIConfig = [
 ∙ 모든 연령대에서 유용하게 사용할 수 있는 제품이에요! `,
                     height: '220px',
                     visible: true,
+                    textLimit: 300,
                 },
             },
         ]
@@ -156,12 +167,14 @@ export const accodianUIConfig = [
                     placeholder: '고객 센터 운영시간은 언제인가요?',
                     height: '45px',
                     visible: true,
+                    textLimit: 100,
                 },
                 answer: {
                     inputLabel: '답변',
                     placeholder: `젠투몰 고객센터 운영시간은 오전 9시부터 오후 5시까지이며 운영시간 내 접수된 문의가 아니라면 당일 답변이 어려울 수 있어요. 고객센터 번호 : 010-1111-1111`,
                     height: '220px',
                     visible: true,
+                    textLimit: 300,
                 },
             },
         ]
