@@ -6,6 +6,8 @@ import DateRangePicker from '../Units/DateRangePicker';
 import { fetchDashboardData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
 import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
+import { CustomTooltip } from '../Units/CustomTooltip';
+
 const Dashboard = () => {
     const shopId = sessionStorage.getItem('sid');
     const [startDate, setStartDate] = useState(getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000));
@@ -18,7 +20,7 @@ const Dashboard = () => {
     const [noData, setNoData] = useState([false, false, false]);
 
     const dbLineGraphLTextContents = ['총 장바구니 담기 건수', '총 장바구니 담기 금액', '총 구매건수', '총 구매 금액'];
-    const dbBarGraphLTextContents = ['채팅창 유입률', '상품 클릭률', '상품 구매율'];
+    const dbBarGraphLTextContents = [{title: '채팅창 유입률', description: '젠투 노출 횟수 대비 채팅 유입 수'}, {title: '상품 클릭률', description: '대화 세션 수 대비 클릭 상품 수 (같은 상품을 여러 번 클릭해도 1회로 집계)'}, {title: '상품 구매율', description: '상품 클릭 수 대비 상품 구매수'}];
 
     const updateDashboardData = (key, newData) => {
         const deepCopiedData = structuredClone(newData);
@@ -236,12 +238,18 @@ const Dashboard = () => {
             <div className={dashboardStyle.DBGraphL__Container}>
                 <div className={dashboardStyle.DBGraphL__Header}>
                     <p className='h4 fc-gray-800'>상품 탐색 퍼널</p>
+                    <div className='spacing-4'/>
+                    <CustomTooltip tipText={"사용자가 사이트를 방문해서 상품을 구매하기까지의 단계별 과정"} />
                 </div>
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {
-                        dbBarGraphLTextContents.map((title, key) => (
+                        dbBarGraphLTextContents.map((content, key) => (
                             <div key={key} className={dashboardStyle.DBGraphL__TextWrap}>
-                                <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
+                                <div className={dashboardStyle.DBGraphL__TitleWrap}>
+                                    <p className='h6 fc-gray-600 t-center-w100'>{content.title}</p>
+                                    <div className='spacing-4'/>
+                                    <CustomTooltip tipText={content.description} />
+                                </div>
                                 <div className='spacing-16'/>
                                 {
                                     isLoading ? (

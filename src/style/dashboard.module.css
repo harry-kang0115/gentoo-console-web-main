@@ -64,9 +64,10 @@
 .DBGraphL__Header {
   width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   padding: 24px;
   align-items: flex-start;
+  justify-content: flex-start;
   cursor: default;
 }
 .DBGraphL__TextContainer {
@@ -82,6 +83,13 @@
   flex-direction: column;
   align-items: center;
   padding: 32px 16px;
+}
+.DBGraphL__TitleWrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
 }
 .DBGraphL__Body, .DBGraphL__Body__bar, .DBGraphL__Body__line {
   width: 100%;
