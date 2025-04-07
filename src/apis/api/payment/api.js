@@ -38,3 +38,39 @@ export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) =>
         console.error(`Error while calling postPaymentConfirm api: ${error}`);
     }
 }
+
+export const requestBillingCustomerKey = async (shopId) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_BILLING_URL + '/customer-key',
+            {
+                shopId: shopId,
+            },
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling requestBillingCustomerKey api: ${error}`);
+    }
+}
+
+export const requestBillingKey = async (shopId, authKey, customerKey) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_BILLING_URL + '/billing-key',
+            {
+                shopId: shopId,
+                authKey: authKey,
+                customerKey: customerKey,
+            },
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling requestBillingKey api: ${error}`);
+    }
+}   
