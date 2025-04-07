@@ -86,7 +86,7 @@ const CustomPrompt = (props) => {
       
     const newPromptAmount = {
       basicSettingData: {
-        current: Number(data?.basicSettingData[0]?.condition.length > 0) + Number(data?.basicSettingData[1]?.condition.length > 0),
+        current: Number(data?.basicSettingData?.introduction.length > 0) + Number(data?.basicSettingData?.persona.length > 0),
         limit: limitPromptAmount.basicSettingData,
       },
       productSettingData: {
@@ -104,7 +104,7 @@ const CustomPrompt = (props) => {
       limit: limitPromptAmount.total,
     };
       
-    setPromptAmount(newPromptAmount);
+    setPromptAmount(newPromptAmount);    
     setPromptDataUpdateState(false);
 
     });
