@@ -136,7 +136,8 @@ export const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
 export const BillingCheckoutPage = (props) => {
     const { paymentInfo, setPaymentInfo } = props;
     const [payment, setPayment] = useState(null);
-    const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+    const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+    const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_YEARLY_BILLING_CLIENT_KEY;
     const [customerKey, setCustomerKey] = useState(null);
 
     const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
@@ -149,7 +150,7 @@ export const BillingCheckoutPage = (props) => {
                 setCustomerKey(res.customerKey);
 
                 // Then initialize payment with the customer key
-                const tossPayments = await loadTossPayments(clientKey);
+                const tossPayments = await loadTossPayments(monthlyClientKey);
                 const payment = tossPayments.payment({
                     customerKey: res.customerKey,
                 });
@@ -160,7 +161,7 @@ export const BillingCheckoutPage = (props) => {
         }
 
         initializePayment();
-    }, [clientKey, shopId]);
+    }, [monthlyClientKey, shopId]);
 
     // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
     // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
@@ -169,10 +170,13 @@ export const BillingCheckoutPage = (props) => {
         // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
         await payment.requestBillingAuth({
             method: "CARD", // 자동결제(빌링)는 카드만 지원합니다
-            successUrl: window.location.origin + "/success", // 요청이 성공하면 리다이렉트되는 URL
-            failUrl: window.location.origin + "/fail", // 요청이 실패하면 리다이렉트되는 URL
+            successUrl: window.location.origin + "/setting/test-redirect-success", // 요청이 성공하면 리다이렉트되는 URL
+            failUrl: window.location.origin + "/setting/test-redirect-fail", // 요청이 실패하면 리다이렉트되는 URL
             customerEmail: "customer123@gmail.com",
             customerName: "김토스",
+        })
+        .catch((err) => {
+            console.error("Error requesting billing auth:", err);
         });
     }
     return (
