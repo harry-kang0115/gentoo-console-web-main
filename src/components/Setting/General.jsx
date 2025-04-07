@@ -5,6 +5,7 @@ import { TopAccodian } from '../Units/Accodian';
 import { InputField, CopyField } from '../Units/InputField';
 import Toast from '../Units/Toast';
 import { ConsoleFooter } from '../Units/ConsoleFooter.jsx';
+
 const General = () => {
 
     const [isDefaultInfoOpen, setIsDefaultInfoOpen] = useState(true);

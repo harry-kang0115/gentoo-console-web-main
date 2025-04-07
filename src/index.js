@@ -21,7 +21,10 @@ import Experiment from './components/Experiment/Experiment.jsx';
 import Setting from './components/Setting/Setting.jsx';
 import General from './components/Setting/General.jsx';
 import Plans from './components/Plans/Plans.jsx';
+import Usage from './components/Setting/Usage.jsx';
+
 const basename = process.env.PUBLIC_URL;
+
 const routes = [
   {
     path: '',
@@ -47,10 +50,6 @@ const routes = [
         path: 'analytics',
         element: <Analytics />,
       },
-      /* {
-        path: 'usage',
-        element: <Usage />
-      }, */
       {
         path: 'experiment',
         element: <Experiment />,
@@ -69,10 +68,10 @@ const routes = [
         path: 'plans',
         element: <Plans />,
       },
-      /* { 현재의 Usage 를 Plans 으로 변경한 후, 새로운 Usage 페이지를 구현해야 함
+      { 
         path: 'usage',
         element: <Usage />,
-      }, */
+      },
     ]
   },
   {

@@ -1,0 +1,19 @@
+.Usage__Container {
+  width: 100%;
+  max-width: 1044px;
+  min-width: 946px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+}
+.Usage__PeriodSetting {
+  display: flex;
+  width: 265px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/*# sourceMappingURL=usage.module.css.map */
