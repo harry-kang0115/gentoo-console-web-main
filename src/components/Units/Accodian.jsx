@@ -260,7 +260,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -296,6 +296,12 @@ export const SquaredAccodianList = (props) => {
                                             width={20} height={20}
                                             className='pointer'
                                             onClick={() => { 
+                                                const newClickedListInfo = {
+                                                    configType: configType,
+                                                    configList: configLists[index],
+                                                    listIndex: index,
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setDeleteListId(list.id); 
                                                 setDeleteListType(list.type); 
                                                 setIsDeleteModalVisible(true); 
@@ -363,7 +369,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${list.id}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -491,6 +497,7 @@ export const SquaredAccodianList = (props) => {
                                     };
                                     openContents(index) 
                                 }}
+                                key={index}
                             >
                                 <div className={unitsStyle.SquaredAccodianList__Title}>
                                     <p className="h11 fc-gray-600">{config.accodianText}</p>
