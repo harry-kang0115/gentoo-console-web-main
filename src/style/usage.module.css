@@ -6,7 +6,6 @@
   margin-right: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
   padding: 32px;
 }
 .Usage__PeriodSetting {
@@ -14,6 +13,74 @@
   width: 265px;
   flex-direction: column;
   align-items: flex-start;
+}
+.Usage__TopInfo {
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+.Usage__TopInfo__Box {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 20px;
+  border: 1px solid #efefef;
+  background: #ffffff;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+}
+.Usage__TopInfo__Head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.Usage__TopInfo__Head__PlanName {
+  display: flex;
+  align-items: center;
+}
+.Usage__TopInfo__Head__Label {
+  display: flex;
+  padding: 7px 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: #f6f6f6;
+}
+.Usage__TopInfo__Head__Value {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.Usage__TopInfo__Body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.Usage__PerDay {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 20px;
+  border: 1px solid #efefef;
+  background: #ffffff;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+  padding-bottom: 48px;
+}
+.Usage__PerDay__Head {
+  display: flex;
+  padding: 24px 32px;
+}
+.Usage__PerDay__Body {
+  display: flex;
+  width: 100%;
+  padding: 24px 40px 0 40px;
+  align-items: center;
+  justify-content: center;
 }
 
 /*# sourceMappingURL=usage.module.css.map */
