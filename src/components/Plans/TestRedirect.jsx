@@ -11,9 +11,10 @@ export const TestRedirectSuccess = () => {
     const customerKey = searchParams.get('customerKey');
     const authKey = searchParams.get('authKey');
     const shopId = sessionStorage.getItem('sid');
+    const billingType = searchParams.get('billingType') || 'monthly';
 
     useEffect(() => {
-        requestBillingKey(shopId, authKey, customerKey)
+        requestBillingKey(shopId, authKey, customerKey, billingType)
             .then((res) => {
                 console.log(res);
                 setBillingKey(res.billingKey);
@@ -33,6 +34,7 @@ export const TestRedirectSuccess = () => {
             <p className="h8">customerKey: {customerKey}</p>
             <p className="h8">authKey: {authKey}</p>
             <p className="h8">shopId: {shopId}</p>
+            <p className="h8">billingType: {billingType}</p>
             <p className="h5 fc-gray-500">{loading ? "Loading..." : "Loading Finished"}</p>
             <p className="h8 fc-prim-700">billingKey: {billingKey ? billingKey : "Loading... or Error"}</p>
             <div className='spacing-32'/>

@@ -56,10 +56,10 @@ export const requestBillingCustomerKey = async (shopId) => {
     }
 }
 
-export const requestBillingKey = async (shopId, authKey, customerKey) => {
+export const requestBillingKey = async (shopId, authKey, customerKey, billingType) => {
     try {
         const response = await axios.post(
-            process.env.REACT_APP_BILLING_URL + '/billing-key',
+            process.env.REACT_APP_BILLING_URL + '/billing-key/' + billingType,
             {
                 shopId: shopId,
                 authKey: authKey,

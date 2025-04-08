@@ -85,7 +85,11 @@ const Plans = () => {
                                 )
                                 :
                                 //<CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
-                                <BillingCheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
+                                <BillingCheckoutPage 
+                                    paymentInfo={paymentInfo} 
+                                    setPaymentInfo={setPaymentInfo}
+                                    billingType={isMonthly ? 'monthly' : 'annual'}
+                                />
                             }
                             </div>
                         }

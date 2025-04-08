@@ -134,7 +134,7 @@ export const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
 }
 
 export const BillingCheckoutPage = (props) => {
-    const { paymentInfo, setPaymentInfo } = props;
+    const { paymentInfo, setPaymentInfo, billingType } = props;
     const [payment, setPayment] = useState(null);
     const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
     const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
@@ -172,8 +172,8 @@ export const BillingCheckoutPage = (props) => {
         // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
         await payment.requestBillingAuth({
             method: "CARD", // 자동결제(빌링)는 카드만 지원합니다
-            successUrl: window.location.origin + "/setting/test-redirect-success", // 요청이 성공하면 리다이렉트되는 URL
-            failUrl: window.location.origin + "/setting/test-redirect-fail", // 요청이 실패하면 리다이렉트되는 URL
+            successUrl: window.location.origin + `/setting/test-redirect-success?billingType=${billingType}`, // 요청이 성공하면 리다이렉트되는 URL
+            failUrl: window.location.origin + `/setting/test-redirect-fail?billingType=${billingType}`, // 요청이 실패하면 리다이렉트되는 URL
             customerEmail: "customer123@gmail.com",
             customerName: "김토스",
         })
