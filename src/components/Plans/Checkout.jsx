@@ -150,9 +150,9 @@ export const BillingCheckoutPage = (props) => {
                 console.log("customerKey", res.customerKey);
                 setCustomerKey(res.customerKey);
 
-                // Then initialize payment with the customer key
-                console.log("annualClientKey", annualClientKey);
-                const tossPayments = await loadTossPayments(annualClientKey);
+                // Then initialize payment with the customer key based on billingType
+                console.log("billingType", billingType);
+                const tossPayments = await loadTossPayments(billingType === "annual" ? annualClientKey : monthlyClientKey);
                 const payment = tossPayments.payment({
                     customerKey: res.customerKey,
                 });
@@ -163,7 +163,7 @@ export const BillingCheckoutPage = (props) => {
         }
 
         initializePayment();
-    }, [annualClientKey, shopId]);
+    }, [annualClientKey, monthlyClientKey, shopId, billingType]);
 
     // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
     // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
