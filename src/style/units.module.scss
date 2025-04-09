@@ -1972,3 +1972,23 @@
         height: 150px;
     }
 }
+
+.NoticeBanner {
+    &__Container {
+        display: flex;
+        width: 100%;
+        padding: $spacing16;
+        align-items: center;
+        border-radius: 8px;
+
+        &__success {
+            @extend .NoticeBanner__Container;
+            background: $color-positive-300;
+        }
+
+        &__warning {
+            @extend .NoticeBanner__Container;
+            background: #ffeeee;
+        }
+    }
+}
