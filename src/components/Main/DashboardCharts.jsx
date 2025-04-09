@@ -6,14 +6,15 @@ import dbChartsStyle from '../../style/dashboardCharts.module.css';
 import '../../style/apexcharts.css'
 import { getFormattedNumberValue, getFormattedNumberWithSuffix } from '../../apis/api/utils';
 
-export const SalesChart = (props) => {
+/* 첫번째 small line graph */
+export const LGSChart1 = (props) => {
     const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
     const [series, setSeries] = useState(null);
 
-    const salesChartOptions = createDBLineSmallOptions({
+    const chartOptions = createDBLineSmallOptions({
         colors: [graphColors.primary_800],
         tooltip: {
             enabled: true,
@@ -21,20 +22,33 @@ export const SalesChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
                 const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.primary_700, '₩', 'prefix');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.primary_700, '', '');
               },
         },
     });
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
                 const formattedNewVal = getFormattedNumberValue(newVal);
                 return formattedNewVal;
             });
-            setSeries([{...data[dbLineGraphSIdx].series, name: '결제액'}])
+            setSeries([{...data[dbLineGraphSIdx].series, name: '젠투 클릭 유저 수'}])
         }
     }, [data])
 
@@ -42,9 +56,9 @@ export const SalesChart = (props) => {
         <div className={dbChartsStyle.DBLineGraphS__Container}>
             <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
-                    <p className='h6 fc-gray-600 w-fit-content'>결제액</p>
+                    <p className='h6 fc-gray-600 w-fit-content'>젠투 클릭 유저 수</p>
                     <div className='spacing-4' />
-                    <CustomTooltip tipText={"젠투 추천 72시간 내, 결제취소 미포함"} />
+                    <CustomTooltip tipText={"젠투 플로팅 버튼을 클릭한 고유 사용자 수 (중복 제외)"} />
                 </div>
                 <div className='spacing-8' />
                 {
@@ -77,8 +91,8 @@ export const SalesChart = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
-                                        key={JSON.stringify(salesChartOptions)} 
-                                        options={salesChartOptions} 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
+                                        options={chartOptions} 
                                         series={series} 
                                         type="area" 
                                         height='140px' 
@@ -100,14 +114,15 @@ export const SalesChart = (props) => {
     );
 }
 
-export const UsersChart = (props) => {
+/* 두번째 small line graph */
+export const LGSChart2 = (props) => {
     const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
     const [series, setSeries] = useState(null);
 
-    const usersChartOptions = createDBLineSmallOptions({
+    const chartOptions = createDBLineSmallOptions({
         colors: [graphColors.purple_800],
         tooltip: {
             enabled: true,
@@ -122,13 +137,26 @@ export const UsersChart = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
                 const formattedNewVal = getFormattedNumberValue(newVal);
                 return formattedNewVal;
             });
-            setSeries([{...data[dbLineGraphSIdx].series, name: '구매자 수'}])
+            setSeries([{...data[dbLineGraphSIdx].series, name: '대화 유저 수'}])
         }
     }, [data])
 
@@ -136,9 +164,9 @@ export const UsersChart = (props) => {
         <div className={dbChartsStyle.DBLineGraphS__Container}>
             <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
-                    <p className='h6 fc-gray-600 w-fit-content'>구매자 수</p>
+                    <p className='h6 fc-gray-600 w-fit-content'>대화 유저 수</p>
                     <div className='spacing-4'/>
-                    <CustomTooltip tipText={"젠투 추천 72시간 내, 유저 토큰 기준"} />
+                    <CustomTooltip tipText={"젠투와 대화한 고유 사용자 수 (중복 제외)"} />
                 </div>
                 <div className='spacing-8' />
                 {
@@ -171,7 +199,8 @@ export const UsersChart = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
-                                        options={usersChartOptions} 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
+                                        options={chartOptions} 
                                         series={series} 
                                         type="area" 
                                         height='140px' 
@@ -192,14 +221,15 @@ export const UsersChart = (props) => {
     );
 }
 
-export const ConversionRateChart = (props) => {
+/* 세번째 small line graph */
+export const LGSChart3 = (props) => {
     const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
     const [series, setSeries] = useState(null);
 
-    const conversionRateChartOptions = createDBLineSmallOptions({
+    const chartOptions = createDBLineSmallOptions({
         colors: [graphColors.skyblue_900],
         tooltip: {
             enabled: true,
@@ -207,20 +237,33 @@ export const ConversionRateChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
                 const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.skyblue_900, '%', 'suffix');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.skyblue_900, '', '');
               }
         }
     });
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
                 const formattedNewVal = getFormattedNumberValue(newVal);
                 return formattedNewVal;
             });
-            setSeries([{...data[dbLineGraphSIdx].series, name: '노출 대비 구매 전환율'}])
+            setSeries([{...data[dbLineGraphSIdx].series, name: '대화쌍 수'}])
         }
     }, [data])
 
@@ -228,9 +271,9 @@ export const ConversionRateChart = (props) => {
         <div className={dbChartsStyle.DBLineGraphS__Container}>
             <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
-                    <p className='h6 fc-gray-600 w-fit-content'>노출 대비 구매 전환율</p>
+                    <p className='h6 fc-gray-600 w-fit-content'>대화쌍 수</p>
                     <div className='spacing-4'/>
-                    <CustomTooltip tipText={"젠투 버튼 노출 횟수 대비 구매 건수"} />
+                    <CustomTooltip tipText={"젠투와 대화를 주고받은 총 횟수"} />
                 </div>
                 <div className='spacing-8' />
                 {
@@ -263,7 +306,8 @@ export const ConversionRateChart = (props) => {
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                     <Chart 
-                                        options={conversionRateChartOptions} 
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
+                                        options={chartOptions} 
                                         series={series} 
                                         type="area" 
                                         height='140px' 
@@ -284,15 +328,15 @@ export const ConversionRateChart = (props) => {
     );
 }
 
-
-export const ConversationChart = (props) => {
+/* 네번째 small line graph */
+export const LGSChart4 = (props) => {
     const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
     const [series, setSeries] = useState(null);
 
-    const conversationChartOptions = createDBLineSmallOptions({
+    const chartOptions = createDBLineSmallOptions({
         colors: [graphColors.primary_900],
         tooltip: {
             enabled: true,
@@ -307,13 +351,26 @@ export const ConversationChart = (props) => {
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
                 const formattedNewVal = getFormattedNumberValue(newVal);
                 return formattedNewVal;
             });
-            setSeries([{...data[dbLineGraphSIdx].series, name: '대화쌍 수'}])
+            setSeries([{...data[dbLineGraphSIdx].series, name: '추천 상품 수'}])
         }
     }, [data])
 
@@ -321,9 +378,9 @@ export const ConversationChart = (props) => {
             <div className={dbChartsStyle.DBLineGraphS__Container}>
                 <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                     <div className={dbChartsStyle.DBLineGraphS__Category}>
-                        <p className='h6 fc-gray-600 w-fit-content'>대화쌍 수</p>
+                        <p className='h6 fc-gray-600 w-fit-content'>추천 상품 수</p>
                         <div className='spacing-4'/>
-                        <CustomTooltip tipText={"젠투와 대화를 주고받은 총 횟수"} />
+                        <CustomTooltip tipText={"젠투가 사용자에게 추천한 상품의 총 횟수 (같은 상품을 여러 번 추천한 경우에도 추천 횟수만큼 포함하여 집계)"} />
                     </div>
                     <div className='spacing-8' />
                     {
@@ -356,7 +413,8 @@ export const ConversationChart = (props) => {
                                 <>
                                     <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
                                         <Chart 
-                                            options={conversationChartOptions} 
+                                            key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`}
+                                            options={chartOptions} 
                                             series={series} 
                                             type="area" 
                                             height='140px' 
@@ -377,14 +435,15 @@ export const ConversationChart = (props) => {
     );
 }
 
-export const ARPPUChart = (props) => {
+/* 다섯번째 small line graph */
+export const LGSChart5 = (props) => {
     const { isLoading, noData, data, dbLineGraphSIdx, startDate, endDate } = props;
     const [graphValue, setGraphValue] = useState(null);
     const formattedStartDate = formatStartEndDate(startDate);
     const formattedEndDate = formatStartEndDate(endDate);
     const [series, setSeries] = useState(null);
 
-    const ARPPUChartOptions = createDBLineSmallOptions({
+    const chartOptions = createDBLineSmallOptions({
         colors: [graphColors.tealgreen_700],
         tooltip: {
             enabled: true,
@@ -392,13 +451,26 @@ export const ARPPUChart = (props) => {
                 const formattedDate = w.config.series[seriesIndex].data[dataPointIndex].x;
                 const formattedValue = formatValue(w, seriesIndex, dataPointIndex);
 
-                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.tealgreen_700, '₩', 'prefix');
+                return DBLineGraphS_CustomTooltip(w, seriesIndex, formattedDate, formattedValue, graphColors.tealgreen_700, '%', 'suffix');
               },
         }
     });
 
     useEffect(() => {
         if (data && Array.isArray(data[dbLineGraphSIdx].series.data)) {
+            // Add date validation check
+            const isAllDatesValid = data[dbLineGraphSIdx].series.data.every(item => {
+                const parsedDate = Date.parse(item.x);
+                return !isNaN(parsedDate);
+            });
+
+            if (!isAllDatesValid) {
+                console.error('Invalid date format found in series data:', 
+                    data[dbLineGraphSIdx].series.data.filter(item => isNaN(Date.parse(item.x)))
+                );
+                return;
+            }
+            
             setGraphValue((_) => {
                 const newVal = data[dbLineGraphSIdx].textData.value;
                 if (newVal === null) return null;
@@ -406,7 +478,7 @@ export const ARPPUChart = (props) => {
                 const formattedNewVal = getFormattedNumberValue(formattedDecimalVal);
                 return formattedNewVal;
             });
-            setSeries([{...data[dbLineGraphSIdx].series, name: 'ARPPU'}])
+            setSeries([{...data[dbLineGraphSIdx].series, name: '추천 상품 클릭률'}])
         }
     }, [data])
 
@@ -414,9 +486,9 @@ export const ARPPUChart = (props) => {
         <div className={dbChartsStyle.DBLineGraphS__Container}>
             <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
                 <div className={dbChartsStyle.DBLineGraphS__Category}>
-                    <p className='h6 fc-gray-600 w-fit-content'>ARPPU</p>
+                    <p className='h6 fc-gray-600 w-fit-content'>추천 상품 클릭률</p>
                     <div className='spacing-4'/>
-                    <CustomTooltip tipText={"결제 고객 당 평균 객단가"} />
+                    <CustomTooltip tipText={"젠투가 추천한 상품을 사용자가 클릭한 비율"} />
                 </div>
                 <div className='spacing-8' />
                 {
@@ -448,8 +520,9 @@ export const ARPPUChart = (props) => {
                             ) :
                             <>
                                 <div className={dbChartsStyle.DBLineGraphS__ChartWrap}>
-                                    <Chart 
-                                        options={ARPPUChartOptions} 
+                                    <Chart
+                                        key={`chart-${dbLineGraphSIdx}-${startDate}-${endDate}`} 
+                                        options={chartOptions} 
                                         series={series} 
                                         type="area" 
                                         height='140px' 
@@ -519,10 +592,11 @@ export const CartNPurchaseChart = (props) => {
                             ) :
                             <>
                                 <Chart 
+                                    key={`chart-${startDate}-${endDate}`}
                                     options={options} 
                                     series={series} 
                                     type="line" 
-                                    height={320}
+                                    height={315}
                                 />
                                 <p className={`${dbChartsStyle.DBLineGraphL__Date__left} h9 fc-gray-600`}>{formattedStartDate}</p>
                                 <p className={`${dbChartsStyle.DBLineGraphL__Date__right} h9 fc-gray-600`}>{formattedEndDate}</p>
@@ -534,7 +608,7 @@ export const CartNPurchaseChart = (props) => {
 }
 
 export const FunnelChart = (props) => {
-    const { isLoading, noData, data } = props;
+    const { isLoading, noData, data, startDate, endDate } = props;
     const [series, setSeries] = useState(null);
 
     const options = {
@@ -553,6 +627,10 @@ export const FunnelChart = (props) => {
     useEffect(() => {
         if (data && Array.isArray(data[0].series.data)) {
             setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);
+            //setSeries([{name: '상품 탐색 퍼널', data: data[0].series.data}]);
+            /* setTimeout(() => {
+                setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);
+            }, 200); */
         }
     }, [data])
 
@@ -569,11 +647,13 @@ export const FunnelChart = (props) => {
                                     <p className='h3 fc-gray-600'>No data</p>
                                 </div>
                             ) :
-                            <Chart 
+                            <Chart
+                                key={`chart-${startDate}-${endDate}`}
                                 options={options} 
                                 series={series} 
                                 type="bar" 
                                 height={480} 
+                                width={900}
                             />
                     )
                 }

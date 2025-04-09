@@ -11,30 +11,6 @@ export const fetchCustomPrompt = async () => {
             }
         )
 
-        const promptDataDeployed = {
-            basicSettingData: response.data.basicSettingData ?
-            [
-                {
-                id: response.data.basicSettingData.id,
-                type: 'company',
-                activated: response.data.basicSettingData.activated,
-                condition: response.data.basicSettingData.introduction,
-                answer: '',
-                },
-                {
-                id: response.data.basicSettingData.id,
-                type: 'persona',
-                activated: response.data.basicSettingData.activated,
-                condition: response.data.basicSettingData.persona,
-                answer: '',
-                }
-            ]
-            : customPromptDataInitial.basicSettingData,
-            productSettingData: response.data.productSettingData || [],
-            customerServiceSettingData: response.data.customerServiceSettingData || [],
-        }
-        sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
-
         return response.data;
     } catch (error) {
         console.error(`Error while calling fetchCustomPrompt api: ${error}`);

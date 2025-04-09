@@ -19,13 +19,13 @@ export const ChatPreview = () => {
     const partnerType = sessionStorage.getItem('ptt');
     const initializeState = sessionStorage.getItem('initializeState');
     const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
+    const isPromptVisible = JSON.parse(sessionStorage.getItem('cpt'));
     const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
     
     // params for chatUrl build-up
     const toggleActiveStyle = chatPreviewStyle.AgentToggle__active;
     const toggleInactiveStyle = chatPreviewStyle.AgentToggle__inactive;
     const [tabStatus, setTabStatus] = useState([toggleActiveStyle, toggleInactiveStyle]);
-    const isPromptVisible = JSON.parse(sessionStorage.getItem('cpt'));
     const logRef = useRef(null);
     const isDev = window.location.hostname !== 'console.gentooai.com' && window.location.hostname !== 'stage-console.gentooai.com';
 

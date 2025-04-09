@@ -1,14 +1,8 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
-import { AgentCustom } from '../Agent/AgentCustom';
-import { WidgetSet } from '../Agent/WidgetSet';
-import { DefaultInfo, ExternalKey } from '../Setting/General';
-import { InputField } from './InputField';
-import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
-import { fetchExperimentInfo, updateExperimentInfo } from '../../apis/services/create/api';
+import { deleteCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import { ConfirmModal, InfoModal } from './Modal';
-import { InfoMessage } from './Alerts';
 
 export const TopAccodian = (props) => {
     const { title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, compProps } = props;
@@ -66,12 +60,12 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, totalPromptAmount } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, promptAmount, setIsDeleteModalVisible, setIsEditModalVisible, setDeleteListId, setDeleteListType, setIsToastVisible } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
     const [showTooltip, setShowTooltip] = useState(new Array(accodianUIConfig.length).fill(false));
-    const [isModalVisible, setIsModalVisible] = useState(false);
+
     const openContents = (index) => {
         setIsContentOpen(prev => {
             const newArray = [...prev];
@@ -80,42 +74,39 @@ export const SquaredAccodianList = (props) => {
         });
     }
 
-    const handleDeleteAccodian = (configType, listType, id) => {
-        console.log("handleDeleteAccodian", configType, listType, id);
+    // const handleDeleteAccodian = (configType, listType, id) => {
+    //     if (configType === 'basicSettingData') {
+    //         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+    //         const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
+    //         payload.id = id;
+    //         payload.activated = Boolean(false);
+    //         payload.condition = '';
 
-        if (configType === 'basicSettingData') {
-            const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-            const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
-            payload.id = id;
-            payload.activated = Boolean(false);
-            payload.condition = '';
+    //         updateCustomPrompt(configType, payload);
+    //         setTimeout(() => {
+    //             setPromptDataUpdateState(true);
+    //         }, 100);
+    //     } else {
+    //         deleteCustomPrompt(id)
+    //             .then(res => {
+    //                 setTimeout(() => {
+    //                     setPromptDataUpdateState(true);
+    //                 }, 100);
+    //             })
+    //             .catch(err => {
+    //                 console.log('err', err);
+    //             })
+    //     }
 
-            console.log('payload @ handleDeleteAccodian', payload);
-            updateCustomPrompt(configType, payload);
-            setTimeout(() => {
-                setPromptDataUpdateState(true);
-            }, 100);
-        } else {
-            deleteCustomPrompt(id)
-                .then(res => {
-                    console.log('res', res);
-                    setTimeout(() => {
-                        setPromptDataUpdateState(true);
-                    }, 100);
-                })
-                .catch(err => {
-                    console.log('err', err);
-                })
-        }
-
-    }
+    // }
 
     const AccodianEditor = (props) => {
         const { setPromptDataUpdateState } = props;
-        const { configType, configList, listIndex } = props.clickedListInfo;
+        const { configType, configList, listIndex } = JSON.parse(sessionStorage.getItem('clickedListInfo'));
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-        const [conditionInput, setConditionInput] = useState(promptDataDeployed[configType][listIndex]?.condition || '');
-        const [answerInput, setAnswerInput] = useState(promptDataDeployed[configType][listIndex]?.answer || '');
+        const tempInput = JSON.parse(sessionStorage.getItem('temp-input')) ? JSON.parse(sessionStorage.getItem('temp-input')) : {};
+        const [conditionInput, setConditionInput] = useState(tempInput.condition ? tempInput.condition : (promptDataDeployed[configType][listIndex]?.condition ? promptDataDeployed[configType][listIndex]?.condition : ''));
+        const [answerInput, setAnswerInput] = useState(tempInput.answer ? tempInput.answer : (promptDataDeployed[configType][listIndex]?.answer ? promptDataDeployed[configType][listIndex]?.answer : ''));
         const [enableSave, setEnableSave] = useState(false);
 
         const handleSavePromptData = () => {
@@ -125,15 +116,12 @@ export const SquaredAccodianList = (props) => {
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType].push(payload);
-                console.log('basic payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             } else {
                 const payload = promptDataDeployed[configType][listIndex];
                 payload.condition = conditionInput;
                 payload.answer = answerInput;
                 promptDataDeployed[configType][listIndex] = payload;
-
-                console.log('payload @ handleSavePromptData', payload);
                 updateCustomPrompt(configType, payload);
             }
         }
@@ -144,7 +132,7 @@ export const SquaredAccodianList = (props) => {
             } else {
                 setEnableSave(conditionInput.length > 0 && answerInput.length > 0);
             }
-        },[conditionInput, answerInput])
+        }, [conditionInput, answerInput])
 
         return (
             <>
@@ -164,12 +152,17 @@ export const SquaredAccodianList = (props) => {
                         style={{ height: configList.condition.height }}
                         onChange={(e) => {
                             setConditionInput(e.target.value);
+                            sessionStorage.setItem('temp-input', JSON.stringify({
+                                ...tempInput,
+                                condition: e.target.value,
+                            }));
                         }}
-                        maxLength={200}
+                        maxLength={configList.condition.textLimit}
                     />
                     {
                         configList.answer.visible &&
                         <>
+                            <div className='spacing-16' />
                             <div>
                                 <label className="h11 fc-gray-700">{configList.answer.inputLabel}</label>
                             </div>
@@ -181,24 +174,33 @@ export const SquaredAccodianList = (props) => {
                                 style={{ height: configList.answer.height }}
                                 onChange={(e) => {
                                     setAnswerInput(e.target.value);
+                                    sessionStorage.setItem('temp-input', JSON.stringify({
+                                        ...tempInput,
+                                        answer: e.target.value,
+                                    }));
                                 }}
-                                maxLength={200}
+                                maxLength={configList.answer.textLimit}
                             />
                         </>
                     }
-                    {/* <div>
-                                    <p className='h12 fc-gray-500'>{textareaLength[index]}/200</p>
-                                </div> */}
+                    <div className='spacing-8' />
+                    <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+                        <span className='h13 fc-gray-700'>{answerInput.length}</span><span className='h13 fc-gray-500'>/{configList.answer.textLimit}</span>
+                    </div>
                 </div>
                 <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                     <button
                         className={unitsStyle.SquaredAccodianList__Button__cancel}
                         onClick={() => {
+                            const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+                            setConditionInput(promptDataDeployed[configType][listIndex]?.condition || '');
+                            setAnswerInput(promptDataDeployed[configType][listIndex]?.answer || '');
                             setMode({
                                 ...mode,
                                 [configType]: 'list',
                                 isEditing: false,
                             });
+                            sessionStorage.removeItem('temp-input');
                         }}
                     >
                         <p className='h8 pointer fc-gray-500'>취소하기</p>
@@ -213,10 +215,12 @@ export const SquaredAccodianList = (props) => {
                                 [configType]: 'list',
                                 isEditing: false,
                             });
+                            setIsToastVisible(true);
                             handleSavePromptData();
                             setTimeout(() => {
                                 setPromptDataUpdateState(true);
                             }, 500);
+                            sessionStorage.removeItem('temp-input');
                         }}
                     >
                         <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
@@ -224,13 +228,12 @@ export const SquaredAccodianList = (props) => {
                 </div>
             </>
         )
-    }
+    };
 
     const AccodianList = (props) => {
-        const { configType, configLists, setClickedListInfo, setMode, setIsModalVisible } = props;
+        const { configType, configLists, setMode, setIsDeleteModalVisible, setIsModalVisible, setDeleteListId, setDeleteListType } = props;
         const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-        const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
-        const [deleteListId, setDeleteListId] = useState(null);
+        // const [deleteListId, setDeleteListId] = useState(null);
 
         return (
             configType === 'basicSettingData' ?
@@ -240,24 +243,24 @@ export const SquaredAccodianList = (props) => {
                             return (
                                 list.condition.length > 0 &&
                                 <>
-                                    {
-                                        isDeleteModalVisible &&
-                                        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                        <ConfirmModal
-                                            title={'정말 삭제하시겠습니까?'}
-                                            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
-                                            submitFunc={() => {
-                                                handleDeleteAccodian(configType, list.type, list.id)
-                                            }}
-                                            cancelFunc={() => setIsDeleteModalVisible(false)}
-                                            setIsModalVisible={setIsDeleteModalVisible}
-                                            confirmText={'삭제하기'}
-                                            cancelText={'취소하기'}
-                                            buttonColor={'#EC3E48'}
-                                        />
-                                    </div>
-                                    }
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    {/* {
+                                        isDeleteModalVisible && list.id === deleteListId &&
+                                        <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                            <ConfirmModal
+                                                title={'정말 삭제하시겠습니까?'}
+                                                subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                                                submitFunc={() => {
+                                                    handleDeleteAccodian(configType, list.type, list.id)
+                                                }}
+                                                cancelFunc={() => setIsDeleteModalVisible(false)}
+                                                setIsModalVisible={setIsDeleteModalVisible}
+                                                confirmText={'삭제하기'}
+                                                cancelText={'취소하기'}
+                                                buttonColor={'#EC3E48'}
+                                            />
+                                        </div>
+                                    } */}
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -265,11 +268,12 @@ export const SquaredAccodianList = (props) => {
                                                     setIsModalVisible(true);
                                                     return;
                                                 };
-                                                setClickedListInfo({
+                                                const newClickedListInfo = {
                                                     configType: configType,
                                                     configList: configLists[index],
                                                     listIndex: index,
-                                                });
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setMode({
                                                     ...mode,
                                                     [configType]: 'editor',
@@ -279,8 +283,8 @@ export const SquaredAccodianList = (props) => {
                                         >
                                             <p className='h8 fc-gray-700'>{configLists[index].condition.inputLabel}</p>
                                             <div className="spacing-8" />
-                                            <p 
-                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                            <p
+                                                style={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden' }}
                                                 className='h10 fc-gray-500'
                                             >
                                                 {list.condition}
@@ -291,7 +295,17 @@ export const SquaredAccodianList = (props) => {
                                             src='/img/units/trashcan-icon-g500.png'
                                             width={20} height={20}
                                             className='pointer'
-                                            onClick={() => { setDeleteListId(list.id); setIsDeleteModalVisible(true);  }}
+                                            onClick={() => { 
+                                                const newClickedListInfo = {
+                                                    configType: configType,
+                                                    configList: configLists[index],
+                                                    listIndex: index,
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
+                                                setDeleteListId(list.id); 
+                                                setDeleteListType(list.type); 
+                                                setIsDeleteModalVisible(true); 
+                                            }}
                                         />
                                     </div>
                                 </>
@@ -303,18 +317,19 @@ export const SquaredAccodianList = (props) => {
                             configLists.map((list, index) => {
                                 if (promptDataDeployed[configType][index]?.condition.length > 0) return null;
                                 return (
-                                    <button 
+                                    <button
                                         className={unitsStyle.SquaredAccodianList__Button__add}
                                         onClick={() => {
                                             if (mode.isEditing) {
                                                 setIsModalVisible(true);
                                                 return;
                                             };
-                                            setClickedListInfo({
+                                            const newClickedListInfo = {
                                                 configType: configType,
                                                 configList: list,
                                                 listIndex: index,
-                                            });
+                                            };
+                                            sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                             setMode({
                                                 ...mode,
                                                 [configType]: 'editor',
@@ -336,26 +351,25 @@ export const SquaredAccodianList = (props) => {
                             return (
                                 list.id !== null &&
                                 <>
-                                    {
-                                        isDeleteModalVisible &&
+                                    {/* {
+                                        isDeleteModalVisible && list.id === deleteListId &&
                                         <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                        <ConfirmModal
-                                            title={'정말 삭제하시겠습니까?'}
-                                            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
-                                            submitFunc={() => {
-                                                console.log('deleteListId', deleteListId);
-                                                handleDeleteAccodian(configType, list.type, deleteListId);
-                                                setDeleteListId(null);
-                                            }}
-                                            cancelFunc={() => setIsDeleteModalVisible(false)}
-                                            setIsModalVisible={setIsDeleteModalVisible}
-                                            confirmText={'삭제하기'}
-                                            cancelText={'취소하기'}
-                                            buttonColor={'#EC3E48'}
-                                        />
-                                    </div>
-                                    }
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                            <ConfirmModal
+                                                title={'정말 삭제하시겠습니까?'}
+                                                subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                                                submitFunc={() => {
+                                                    handleDeleteAccodian(configType, list.type, deleteListId);
+                                                    setDeleteListId(null);
+                                                }}
+                                                cancelFunc={() => setIsDeleteModalVisible(false)}
+                                                setIsModalVisible={setIsDeleteModalVisible}
+                                                confirmText={'삭제하기'}
+                                                cancelText={'취소하기'}
+                                                buttonColor={'#EC3E48'}
+                                            />
+                                        </div>
+                                    } */}
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${list.id}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -363,11 +377,12 @@ export const SquaredAccodianList = (props) => {
                                                     setIsModalVisible(true);
                                                     return;
                                                 };
-                                                setClickedListInfo({
+                                                const newClickedListInfo = {
                                                     configType: configType,
                                                     configList: configLists[0],
                                                     listIndex: index,
-                                                });
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setMode({
                                                     ...mode,
                                                     [configType]: 'editor',
@@ -375,15 +390,15 @@ export const SquaredAccodianList = (props) => {
                                                 });
                                             }}
                                         >
-                                            <p 
-                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                            <p
+                                                style={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden' }}
                                                 className='h8 fc-gray-700'
                                             >
                                                 {list.condition}
                                             </p>
                                             <div className="spacing-8" />
-                                            <p 
-                                                style={{display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden'}}
+                                            <p
+                                                style={{ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', textOverflow: 'ellipsis', overflow: 'hidden' }}
                                                 className='h10 fc-gray-500'
                                             >
                                                 {list.answer}
@@ -394,9 +409,10 @@ export const SquaredAccodianList = (props) => {
                                             src='/img/units/trashcan-icon-g500.png'
                                             width={20} height={20}
                                             className='pointer'
-                                            onClick={() => { 
+                                            onClick={() => {
                                                 setDeleteListId(list.id);
-                                                setIsDeleteModalVisible(true) 
+                                                setDeleteListType(list.type);
+                                                setIsDeleteModalVisible(true)
                                             }}
                                         />
                                     </div>
@@ -405,7 +421,7 @@ export const SquaredAccodianList = (props) => {
                         })
                     }
                     {
-                        totalPromptAmount < LIMIT_PROMPT_AMOUNT &&
+                        promptAmount[configType].current < promptAmount[configType].limit &&
                         <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
                             <button
                                 className={unitsStyle.SquaredAccodianList__Button__add}
@@ -414,11 +430,12 @@ export const SquaredAccodianList = (props) => {
                                         setIsModalVisible(true);
                                         return;
                                     };
-                                    setClickedListInfo({
+                                    const newClickedListInfo = {
                                         configType: configType,
                                         configList: configLists[0],
                                         listIndex: promptDataDeployed[configType].length,
-                                    });
+                                    }
+                                    sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                     setMode({
                                         ...mode,
                                         [configType]: 'editor',
@@ -436,34 +453,51 @@ export const SquaredAccodianList = (props) => {
     }
 
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-    console.log('promptDataDeployed @ SquaredAccodianList', promptDataDeployed);
-    const [clickedListInfo, setClickedListInfo] = useState({
-        configType: '',
-        configList: [],
-        listIndex: 0,
-    });
+    // const [clickedListInfo, setClickedListInfo] = useState({
+    //     configType: '',
+    //     configList: [],
+    //     listIndex: 0,
+    // });
+    // const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+    // const [deleteListId, setDeleteListId] = useState(null);
+    // const [deleteListType, setDeleteListType] = useState(null);
     return (
         <div>
-            {
-                isModalVisible &&
-                <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <InfoModal
-                        title={'편집 중입니다.'}
-                        subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요.'}
-                        setIsModalVisible={setIsModalVisible}
-                        confirmText={'확인'}
+            {/* {
+                isDeleteModalVisible && deleteListId &&
+                <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <ConfirmModal
+                        title={'정말 삭제하시겠습니까?'}
+                        subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+                        submitFunc={() => {
+                            handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
+                            setDeleteListId(null);
+                            setDeleteListType(null);
+                            // setIsDeleteModalVisible(false);
+                        }}
+                        cancelFunc={() => setIsDeleteModalVisible(false)}
+                        setIsModalVisible={setIsDeleteModalVisible}
+                        confirmText={'삭제하기'}
+                        cancelText={'취소하기'}
+                        buttonColor={'#EC3E48'}
                     />
                 </div>
-            }
+            } */}
             {
                 accodianUIConfig.map((config, index) => {
                     if (config.type === 'dataConfig') return null;
-                    console.log('config @ SquaredAccodianList', config);
                     return (
                         <>
                             <div
                                 className={`${unitsStyle.SquaredAccodianList__ListWrapper} pointer`}
-                                onClick={() => { openContents(index) }}
+                                onClick={() => { 
+                                    if (mode.isEditing) {
+                                        setIsEditModalVisible(true);
+                                        return;
+                                    };
+                                    openContents(index) 
+                                }}
+                                key={index}
                             >
                                 <div className={unitsStyle.SquaredAccodianList__Title}>
                                     <p className="h11 fc-gray-600">{config.accodianText}</p>
@@ -504,6 +538,8 @@ export const SquaredAccodianList = (props) => {
                                             </div>
                                         }
                                     </div>
+                                    <div className='spacing-8' />
+                                    <p className='h13 fc-gray-500'>{promptAmount[config.type].current}/{promptAmount[config.type].limit}</p>
                                 </div>
                                 <img
                                     src={isContentOpen[index] ? arrowUpUrl : arrowDownUrl} width={20} height={20}
@@ -514,9 +550,20 @@ export const SquaredAccodianList = (props) => {
                                 isContentOpen[index] &&
                                 <div className={unitsStyle.SquaredAccodianList__BottomWrapper}>
                                     {
-                                        mode[config.type] === 'editor' ?
-                                            <AccodianEditor clickedListInfo={clickedListInfo} setPromptDataUpdateState={setPromptDataUpdateState} /> :
-                                            <AccodianList configType={config.type} configLists={config.lists} setClickedListInfo={setClickedListInfo} mode={mode} setMode={setMode} setIsModalVisible={setIsModalVisible} totalPromptAmount={totalPromptAmount} />
+                                        mode[config.type] === 'list' ?
+                                        <AccodianList
+                                            configType={config.type}
+                                            configLists={config.lists}
+                                            mode={mode}
+                                            setMode={setMode}
+                                            setIsModalVisible={setIsEditModalVisible}
+                                            setIsDeleteModalVisible={setIsDeleteModalVisible}
+                                            setDeleteListId={setDeleteListId}
+                                            setDeleteListType={setDeleteListType}
+                                        /> :
+                                        <AccodianEditor
+                                            setPromptDataUpdateState={setPromptDataUpdateState}
+                                        />
                                     }
                                 </div>
                             }
@@ -527,23 +574,3 @@ export const SquaredAccodianList = (props) => {
         </div>
     )
 }
-
-// example response
-// {
-//     "basicSettingData": {
-//         "id": 9,
-//         "activated": 1,
-//         "introduction": "자전거를 렌탈, 구매할 수 있는 쇼핑몰입니다.",
-//         "persona": "일목요연하게 설명을 잘 해주는 점원"
-//     },
-//     "productSettingData": [],
-//     "customerServiceSettingData": [
-//         {
-//             "id": 8,
-//             "activated": 1,
-//             "type": "cs",
-//             "condition": "고객이 배송 정보를 물어볼 때",
-//             "answer": "배송 정보는 1111-2222로 문의하라고 답한다"
-//         }
-//     ]
-// }

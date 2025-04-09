@@ -14,6 +14,7 @@
         border-radius: 10px;
         display: flex;
         align-items: center;
+        box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
     }
 
     &__Button {
@@ -48,7 +49,7 @@
         border-radius: 10px;
         box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
         position: fixed;
-        top: calc(var(--rect-bottom) * 1px);
+        top: calc(var(--rect-bottom) * 1px + 8px);
         left: calc(var(--rect-left) * 1px + var(--rect-width) * 1px/2);
         transform: translateX(calc(-50%));
     }
@@ -71,7 +72,7 @@
         padding: $spacing8 10px;
         background: $color-gray-800;
         position: absolute;
-        bottom: 36px;
+        bottom: 32px;
         transform: translateX(calc(-50% + 12px));
         z-index: 9999;
         border-radius: 10px;
@@ -1969,5 +1970,25 @@
 
     &__Spacer {
         height: 150px;
+    }
+}
+
+.NoticeBanner {
+    &__Container {
+        display: flex;
+        width: 100%;
+        padding: $spacing16;
+        align-items: center;
+        border-radius: 8px;
+
+        &__success {
+            @extend .NoticeBanner__Container;
+            background: $color-positive-300;
+        }
+
+        &__warning {
+            @extend .NoticeBanner__Container;
+            background: #ffeeee;
+        }
     }
 }

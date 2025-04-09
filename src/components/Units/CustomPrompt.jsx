@@ -1,13 +1,16 @@
-
 import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
-import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
-import { accodianUIConfig, customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
+import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
+import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.scss';
-import { ConfirmModal } from './Modal';
+import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { usePreventClose } from '../../hooks/usePreventClose.js';
+import { customPromptDataInitial } from "../../data/promptData.js";
+import { ConfirmModal, InfoModal } from './Modal';
+import Toast from '../Units/Toast';
 
 const CustomPrompt = (props) => {
-  const [isDockOpen, setIsDockOpen] = useState(false);
+  const [isDockOpen, setIsDockOpen] = useState(true);
   const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
     basicSettingData: 'list',
@@ -16,11 +19,38 @@ const CustomPrompt = (props) => {
     isEditing: false,
   });
   const [showTooltip, setShowTooltip] = useState(false);
-  const [isDeployModalVisible, setIsDeployModalVisible] = useState(false);
   const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
-  const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-  const basicPromptAmount = Number(promptDataDeployed?.basicSettingData[0]?.condition.length > 0) + Number(promptDataDeployed?.basicSettingData[1]?.condition.length > 0);
-  const totalPromptAmount = basicPromptAmount + promptDataDeployed?.productSettingData?.length + promptDataDeployed?.customerServiceSettingData?.length || 0;
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+  const [isToastVisible, setIsToastVisible] = useState(false);
+  const [deleteListId, setDeleteListId] = useState(null);
+  const [deleteListType, setDeleteListType] = useState(null);
+  const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
+    configType: '',
+    configList: [],
+    listIndex: 0,
+  };
+  const [promptAmount, setPromptAmount] = useState({
+    basicSettingData: { current: 0, limit: limitPromptAmount.basicSettingData },
+    productSettingData: { current: 0, limit: limitPromptAmount.productSettingData },
+    customerServiceSettingData: { current: 0, limit: limitPromptAmount.customerServiceSettingData },
+    total: { current: 0, limit: limitPromptAmount.total }
+  });
+
+  // 창 닫기 (document navigation) 감지 blocker
+  usePreventClose({ unsavedChanges: mode.isEditing });
+
+  // 라우팅 네비게이션 blocker
+  const blocker = useBlocker(
+      ({ currentLocation, nextLocation }) => 
+          mode.isEditing &&
+          currentLocation.pathname !== nextLocation.pathname
+  )
+
+  const handleConfirm = () => {
+      blocker.proceed();
+      setMode({ ...mode, isEditing: false });
+  }
 
   useEffect(() => {
     fetchCustomPrompt().then(data => {
@@ -29,29 +59,131 @@ const CustomPrompt = (props) => {
       } else {
         setEnabledDeploy(false);
       }
-      setPromptDataUpdateState(false);
+
+      const promptDataDeployed = {
+        basicSettingData: data.basicSettingData ?
+        [
+          {
+          id: data.basicSettingData.id,
+          type: 'company',
+          activated: data.basicSettingData.activated,
+          condition: data.basicSettingData.introduction,
+          answer: '',
+          },
+          {
+          id: data.basicSettingData.id,
+          type: 'persona',
+          activated: data.basicSettingData.activated,
+          condition: data.basicSettingData.persona,
+          answer: '',
+          }
+        ]
+        : customPromptDataInitial.basicSettingData,
+        productSettingData: data.productSettingData || [],
+        customerServiceSettingData: data.customerServiceSettingData || [],
+    }
+    sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
+      
+    const newPromptAmount = {
+      basicSettingData: {
+        current: Number(data?.basicSettingData?.introduction.length > 0) + Number(data?.basicSettingData?.persona.length > 0),
+        limit: limitPromptAmount.basicSettingData,
+      },
+      productSettingData: {
+        current: data?.productSettingData?.length || 0,
+        limit: limitPromptAmount.productSettingData,
+      },
+      customerServiceSettingData: {
+        current: data?.customerServiceSettingData?.length || 0,
+        limit: limitPromptAmount.customerServiceSettingData,
+      }
+    };
+
+    newPromptAmount.total = {
+      current: newPromptAmount.basicSettingData.current + newPromptAmount.productSettingData.current + newPromptAmount.customerServiceSettingData.current,
+      limit: limitPromptAmount.total,
+    };
+      
+    setPromptAmount(newPromptAmount);    
+    setPromptDataUpdateState(false);
+
     });
   }, [isDockOpen, promptDataUpdateState]);
+
+  const handleDeleteAccodian = (configType, listType, id) => {
+    if (configType === 'basicSettingData') {
+      const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+      const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
+      payload.id = id;
+      payload.activated = Boolean(false);
+      payload.condition = '';
+
+      updateCustomPrompt(configType, payload);
+      setTimeout(() => {
+        setPromptDataUpdateState(true);
+      }, 100);
+    } else {
+      deleteCustomPrompt(id)
+        .then(res => {
+          setTimeout(() => {
+            setPromptDataUpdateState(true);
+            sessionStorage.setItem('clickedListInfo', JSON.stringify({
+              configType: '',
+              configList: [],
+              listIndex: 0,
+            }));
+          }, 100);
+        })
+        .catch(err => {
+          console.log('err', err);
+        })
+    }
+  }
 
   return (
     <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
       {
-        isDeployModalVisible &&
+        blocker.state === "blocked" &&
+        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ConfirmModal 
+              title={'변동사항을 저장하지 않고 이동하시겠습니까?'} 
+              subText={'변경사항이 저장되지 않을 수 있습니다'} 
+              submitFunc={handleConfirm} 
+              cancelFunc={() => blocker.reset()}
+              setIsModalVisible={() => {}}
+              confirmText={'이동하기'}
+              cancelText={'취소'}
+            />
+        </div>
+      }
+      {
+        isDeleteModalVisible && deleteListId &&
         <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ConfirmModal
-            title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'}
-            subText={'변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'}
+            title={'정말 삭제하시겠습니까?'}
+            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
             submitFunc={() => {
-              deployCustomPrompt().then(data => {
-                console.log("deployCustomPrompt data", data);
-              });
-              setIsDeployModalVisible(false);
+              handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
+              setDeleteListId(null);
+              setDeleteListType(null);
             }}
-            cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
-            setIsModalVisible={setIsDeployModalVisible}
-            confirmText={'네, 배포하기'}
-            cancelText={'아니요, 설치 가이드로 이동'}
+            cancelFunc={() => setIsDeleteModalVisible(false)}
+            setIsModalVisible={setIsDeleteModalVisible}
+            confirmText={'삭제하기'}
+            cancelText={'취소하기'}
+            buttonColor={'#EC3E48'}
           />
+        </div>
+      }
+      {
+        isEditModalVisible &&
+        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <InfoModal
+                title={'편집 중입니다.'}
+                subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요'}
+                setIsModalVisible={setIsEditModalVisible}
+                confirmText={'확인'}
+            />
         </div>
       }
       <div
@@ -94,7 +226,7 @@ const CustomPrompt = (props) => {
                 }
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{totalPromptAmount}/{LIMIT_PROMPT_AMOUNT}</p>
+            <p className='h12 fc-gray-500'>{promptAmount.total.current}/{limitPromptAmount.total}</p>
           </div>
           {/* 배포하기 플로우 보류 */}
           {/* <div>
@@ -118,10 +250,21 @@ const CustomPrompt = (props) => {
             mode={mode}
             setMode={setMode}
             setPromptDataUpdateState={setPromptDataUpdateState}
-            totalPromptAmount={totalPromptAmount}
+            promptAmount={promptAmount}
+            setIsDeleteModalVisible={setIsDeleteModalVisible}
+            setIsEditModalVisible={setIsEditModalVisible}
+            setDeleteListId={setDeleteListId}
+            setDeleteListType={setDeleteListType}
+            setIsToastVisible={setIsToastVisible}
           />
         </div>
       </div>
+      {
+        isToastVisible &&
+        <div style={{ position: 'fixed', bottom: '40px', left: '0px', display: 'flex', width: '100%', justifyContent: 'center' }}>
+          <Toast status={'success'} message={'성공적으로 업데이트 되었습니다'} isLinkable={false} isVisible={isToastVisible} setIsVisible={setIsToastVisible} />
+        </div>
+      }
     </div>
   )
 }
