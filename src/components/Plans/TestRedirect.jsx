@@ -17,7 +17,7 @@ export const TestRedirectSuccess = () => {
         requestBillingKey(shopId, authKey, customerKey, billingType)
             .then((res) => {
                 console.log(res);
-                setBillingKey(res.billingKey);
+                setBillingKey(res);
             })
             .catch((err) => {
                 console.log("requestBillingKey error: ", err);
@@ -36,7 +36,7 @@ export const TestRedirectSuccess = () => {
             <p className="h8">shopId: {shopId}</p>
             <p className="h8">billingType: {billingType}</p>
             <p className="h5 fc-gray-500">{loading ? "Loading..." : "Loading Finished"}</p>
-            <p className="h8 fc-prim-700">billingKey: {billingKey ? billingKey : "Loading... or Error"}</p>
+            <p className="h8 fc-prim-700">billingKey: {billingKey ? JSON.stringify(billingKey) : "Loading... or Error"}</p>
             <div className='spacing-32'/>
             <button className="button" onClick={() => {
                 window.location.href = '/setting/plans';

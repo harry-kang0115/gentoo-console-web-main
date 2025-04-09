@@ -181,6 +181,7 @@ export const BillingCheckoutPage = (props) => {
             console.error("Error requesting billing auth:", err);
         });
     }
+    
     return (
         // 카드 등록하기 버튼
         <button className="button" onClick={() => requestBillingAuth()}>

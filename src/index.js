@@ -22,7 +22,7 @@ import Setting from './components/Setting/Setting.jsx';
 import General from './components/Setting/General.jsx';
 import Plans from './components/Plans/Plans.jsx';
 import { TestRedirectSuccess, TestRedirectFail } from './components/Plans/TestRedirect.jsx';
-
+import { BillingLoading } from './components/Plans/BillingLoading.jsx';
 const basename = process.env.PUBLIC_URL;
 const routes = [
   {
