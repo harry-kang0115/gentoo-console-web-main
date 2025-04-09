@@ -17,10 +17,15 @@ export const BillingLoading = (props) => {
         requestBillingKey(shopId, authKey, customerKey, billingType)
             .then((res) => {
                 console.log(res);
-                setTimeout(() => {
+                if (res.success) {
+                    setTimeout(() => {
+                        setBillingLoadingDone(true);
+                        setBillingLoadingSuccess(true);
+                    }, 800);
+                } else {
                     setBillingLoadingDone(true);
-                    setBillingLoadingSuccess(true);
-                }, 800);
+                    setBillingLoadingSuccess(false);
+                }
             })
             .catch((err) => {
                 console.log("requestBillingKey error: ", err);
