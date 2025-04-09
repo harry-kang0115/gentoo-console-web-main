@@ -49,6 +49,8 @@ const Plans = () => {
         const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
         return `${date.getMonth() + 1}월 ${date.getDate()}일`;
     });
+    const [hasNewAuthKey, setHasNewAuthKey] = useState(false);
+    const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
 
     useEffect(() => {
         if (Number(userAccessLevel) > 3) {
@@ -57,6 +59,16 @@ const Plans = () => {
             setSelectedPlanId(Number(userAccessLevel));
         }
     }, [userAccessLevel]);
+
+    useEffect(() => {
+        if (!planAuthKey && authKey) {
+            setHasNewAuthKey(true);
+            sessionStorage.setItem('planAuthKey', authKey);
+        } else if (planAuthKey && authKey && planAuthKey !== authKey) {
+            setHasNewAuthKey(true);
+            sessionStorage.setItem('planAuthKey', authKey);
+        }
+    }, [authKey, planAuthKey]);
 
     /* async function initializePayment() {
         try {
@@ -177,7 +189,7 @@ const Plans = () => {
                 ) : null
             }
             {
-                (authKey && !billingLoadingDone) ? (
+                (authKey && !billingLoadingDone && hasNewAuthKey) ? (
                     <BillingLoading 
                         billingType={isMonthly ? 'monthly' : 'annual'} 
                         setBillingLoadingDone={setBillingLoadingDone}
