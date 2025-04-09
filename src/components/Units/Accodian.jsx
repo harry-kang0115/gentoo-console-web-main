@@ -60,12 +60,12 @@ export const TopAccodian = (props) => {
 }
 
 export const SquaredAccodianList = (props) => {
-    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, promptAmount, setIsDeleteModalVisible, setDeleteListId, setDeleteListType } = props;
+    const { accodianUIConfig, mode, setMode, setPromptDataUpdateState, promptAmount, setIsDeleteModalVisible, setIsEditModalVisible, setDeleteListId, setDeleteListType, setIsToastVisible } = props;
     const arrowUpUrl = "/img/units/chevron-up.png";
     const arrowDownUrl = "/img/units/chevron-down.png";
     const [isContentOpen, setIsContentOpen] = useState(new Array(accodianUIConfig.length).fill(false));
     const [showTooltip, setShowTooltip] = useState(new Array(accodianUIConfig.length).fill(false));
-    const [isModalVisible, setIsModalVisible] = useState(false);
+
     const openContents = (index) => {
         setIsContentOpen(prev => {
             const newArray = [...prev];
@@ -215,6 +215,7 @@ export const SquaredAccodianList = (props) => {
                                 [configType]: 'list',
                                 isEditing: false,
                             });
+                            setIsToastVisible(true);
                             handleSavePromptData();
                             setTimeout(() => {
                                 setPromptDataUpdateState(true);
@@ -259,7 +260,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -295,6 +296,12 @@ export const SquaredAccodianList = (props) => {
                                             width={20} height={20}
                                             className='pointer'
                                             onClick={() => { 
+                                                const newClickedListInfo = {
+                                                    configType: configType,
+                                                    configList: configLists[index],
+                                                    listIndex: index,
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setDeleteListId(list.id); 
                                                 setDeleteListType(list.type); 
                                                 setIsDeleteModalVisible(true); 
@@ -362,7 +369,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${list.id}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -456,17 +463,6 @@ export const SquaredAccodianList = (props) => {
     // const [deleteListType, setDeleteListType] = useState(null);
     return (
         <div>
-            {
-                isModalVisible &&
-                <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <InfoModal
-                        title={'편집 중입니다.'}
-                        subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요.'}
-                        setIsModalVisible={setIsModalVisible}
-                        confirmText={'확인'}
-                    />
-                </div>
-            }
             {/* {
                 isDeleteModalVisible && deleteListId &&
                 <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -494,7 +490,14 @@ export const SquaredAccodianList = (props) => {
                         <>
                             <div
                                 className={`${unitsStyle.SquaredAccodianList__ListWrapper} pointer`}
-                                onClick={() => { openContents(index) }}
+                                onClick={() => { 
+                                    if (mode.isEditing) {
+                                        setIsEditModalVisible(true);
+                                        return;
+                                    };
+                                    openContents(index) 
+                                }}
+                                key={index}
                             >
                                 <div className={unitsStyle.SquaredAccodianList__Title}>
                                     <p className="h11 fc-gray-600">{config.accodianText}</p>
@@ -553,7 +556,7 @@ export const SquaredAccodianList = (props) => {
                                             configLists={config.lists}
                                             mode={mode}
                                             setMode={setMode}
-                                            setIsModalVisible={setIsModalVisible}
+                                            setIsModalVisible={setIsEditModalVisible}
                                             setIsDeleteModalVisible={setIsDeleteModalVisible}
                                             setDeleteListId={setDeleteListId}
                                             setDeleteListType={setDeleteListType}
