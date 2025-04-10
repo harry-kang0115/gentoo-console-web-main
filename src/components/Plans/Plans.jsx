@@ -32,8 +32,10 @@ const Plans = () => {
         setPaymentStatus: setPaymentStatus,
         paymentKey: null,
     });
+    // 토스 페이먼츠 심사 완료 전까지 사용할 분기 처리
     const isProd = window.location.hostname === 'console.gentooai.com';
     const isGentoo = ptid === '6718be2310310e41ab5276ef';
+    const useTypeform = isProd && !isGentoo;
     // 토스 정기결제 카드등록 process 용
     const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
     const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
@@ -126,8 +128,13 @@ const Plans = () => {
                     setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});
                     setModalState({status: true, ctaLink: plan.ctaLink});
                 }) */
-            setSearchParams({}, { replace: true });
-            requestBillingAuth();
+            // 토스 페이먼츠 심사 완료 전까지 사용할 분기 처리
+            if (useTypeform) {
+                setModalState({status: true, ctaLink: plan.ctaLink});
+            } else {
+                setSearchParams({}, { replace: true });
+                requestBillingAuth();
+            }
         }
     }
 
@@ -138,42 +145,21 @@ const Plans = () => {
 
     return (
         <>
-        {/* {   modalState.status && (
+        {   modalState.status && (
                 <div className={plansStyle.CtaModal__Overlay} onClick={handleCloseModal}>
                     <div 
                         className={plansStyle.CtaModal__Content} 
                         onClick={e => e.stopPropagation()}
                     >
-                        {
-                            isProd && !isGentoo ?
-                            <iframe 
-                                src={modalState.ctaLink}
-                                className={plansStyle.CtaModal__Iframe}
-                                title="CTA Content"
-                            /> :
-                            <div className={plansStyle.CtaModal__Iframe}>
-                            {
-                                paymentStatus ? (
-                                    paymentStatus.status === 'success' ? (
-                                        <SuccessPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
-                                    ) : (
-                                        <FailPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo} />
-                                    )
-                                )
-                                :
-                                //<CheckoutPage paymentInfo={paymentInfo} setPaymentInfo={setPaymentInfo}/>
-                                <BillingCheckoutPage 
-                                    paymentInfo={paymentInfo} 
-                                    setPaymentInfo={setPaymentInfo}
-                                    billingType={isMonthly ? 'monthly' : 'annual'}
-                                />
-                            }
-                            </div>
-                        }
+                        <iframe 
+                            src={modalState.ctaLink}
+                            className={plansStyle.CtaModal__Iframe}
+                            title="CTA Content"
+                        />
                     </div>
                 </div>
             )
-        } */}
+        }
         <div className={plansStyle.Plans__Container}>
             {
                 ((code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess)) ? (
