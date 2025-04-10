@@ -98,7 +98,7 @@ export const ExternalKey = (props) => {
     const setIsCopyToastVisible = compProps.setIsCopyToastVisible;
 
     // external key = shopId
-    const externalKey = sessionStorage.getItem('sid');
+    const externalKey = sessionStorage.getItem('ptid');
 
     const handleCopy = () => {
         navigator.clipboard.writeText(externalKey);
