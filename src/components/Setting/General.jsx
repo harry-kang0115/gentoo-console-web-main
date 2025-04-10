@@ -49,7 +49,13 @@ const General = () => {
             {
                 isCopyToastVisible &&
                 <div className={settingStyle.Toast__Block}>
-                    <Toast status={'copy'} message={'클립보드에 복사되었습니다'} isLinkable={false} isVisible={isCopyToastVisible} setIsVisible={setIsCopyToastVisible} />
+                    <Toast 
+                        status={'copy'} 
+                        message={'클립보드에 복사되었습니다'} 
+                        isLinkable={false} 
+                        isVisible={isCopyToastVisible} 
+                        setIsVisible={setIsCopyToastVisible} 
+                    />
                 </div>
             }
         </div>
@@ -62,8 +68,8 @@ export const DefaultInfo = () => {
 
     return (
         <>
-            <div style={{display: 'flex', flexDirection: 'column', width: '100%', padding: '0px', gap: '20px'}}>
-                <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
+            <div className={settingStyle.DefaultInfo__InputGroup}>
+                <div className={settingStyle.DefaultInfo__InputWrap}>
                     <CopyField 
                         name='email'
                         type='text' 
@@ -101,7 +107,7 @@ export const ExternalKey = (props) => {
 
     return (
         <>
-            <div style={{display: 'flex', flexDirection: 'column', width: '100%'}}>
+            <div className={settingStyle.DefaultInfo__InputWrap}>
                 <CopyField 
                     name='external-key'
                     type='text' 
