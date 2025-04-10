@@ -262,7 +262,13 @@ const CustomPrompt = (props) => {
       {
         isToastVisible &&
         <div style={{ position: 'fixed', bottom: '40px', left: '0px', display: 'flex', width: '100%', justifyContent: 'center' }}>
-          <Toast status={'success'} message={'성공적으로 업데이트 되었습니다'} isLinkable={false} isVisible={isToastVisible} setIsVisible={setIsToastVisible} />
+          <Toast 
+            status={'success'} 
+            message={'성공적으로 업데이트 되었습니다'} 
+            isLinkable={false} 
+            isVisible={isToastVisible} 
+            setIsVisible={setIsToastVisible} 
+          />
         </div>
       }
     </div>
