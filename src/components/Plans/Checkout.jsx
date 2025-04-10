@@ -1,8 +1,9 @@
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
 import styles from "../../style/plans.module.css";
+import { requestBillingCustomerKey } from "../../apis/api/payment/api";
 
-const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
+export const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
     const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;
 
     const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
@@ -132,4 +133,59 @@ const CheckoutPage = ({paymentInfo, setPaymentInfo}) => {
 
 }
 
-export default CheckoutPage;
+export const BillingCheckoutPage = (props) => {
+    const { paymentInfo, setPaymentInfo, billingType } = props;
+    const [payment, setPayment] = useState(null);
+    const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+    const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
+    const [customerKey, setCustomerKey] = useState(null);
+
+    const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
+
+    useEffect(() => {
+        async function initializePayment() {
+            try {
+                // First get the customer key
+                const res = await requestBillingCustomerKey(shopId);
+                console.log("customerKey", res.customerKey);
+                setCustomerKey(res.customerKey);
+
+                // Then initialize payment with the customer key based on billingType
+                console.log("billingType", billingType);
+                const tossPayments = await loadTossPayments(billingType === "annual" ? annualClientKey : monthlyClientKey);
+                const payment = tossPayments.payment({
+                    customerKey: res.customerKey,
+                });
+                setPayment(payment);
+            } catch (error) {
+                console.error("Error initializing payment:", error);
+            }
+        }
+
+        initializePayment();
+    }, [annualClientKey, monthlyClientKey, shopId, billingType]);
+
+    // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
+    // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
+    async function requestBillingAuth() {
+        // 결제를 요청하기 전에 orderId, amount를 서버에 저장하세요.
+        // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
+        await payment.requestBillingAuth({
+            method: "CARD", // 자동결제(빌링)는 카드만 지원합니다
+            successUrl: window.location.origin + `/setting/test-redirect-success?billingType=${billingType}`, // 요청이 성공하면 리다이렉트되는 URL
+            failUrl: window.location.origin + `/setting/test-redirect-fail?billingType=${billingType}`, // 요청이 실패하면 리다이렉트되는 URL
+            customerEmail: "customer123@gmail.com",
+            customerName: "김토스",
+        })
+        .catch((err) => {
+            console.error("Error requesting billing auth:", err);
+        });
+    }
+    
+    return (
+        // 카드 등록하기 버튼
+        <button className="button" onClick={() => requestBillingAuth()}>
+            카드 등록하기
+        </button>
+    );
+}

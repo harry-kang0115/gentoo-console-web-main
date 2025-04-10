@@ -113,7 +113,13 @@ const Experiment = () => {
                 {
                     isToastVisible &&
                     <div className={expStyle.Toast__Block}>
-                        <Toast status={'success'} message={'변경 사항이 반영되었습니다'} isLinkable={false} isVisible={isToastVisible} setIsVisible={setIsToastVisible} />
+                        <Toast 
+                            status={'success'} 
+                            message={'변경 사항이 반영되었습니다'} 
+                            isLinkable={false} 
+                            isVisible={isToastVisible} 
+                            setIsVisible={setIsToastVisible} 
+                        />
                     </div>
                 }
             </div>
