@@ -3,6 +3,7 @@ import widgetStyle from '../../style/units.module.css';
 import agentStyle from '../../style/agent.module.css';
 import { ErrorMessage } from "../Units/Alerts";
 import { PositionRangeInput } from "../Units/CustomSet";
+import { useNavigate } from "react-router-dom";
 
 export const WidgetSet = (props) => {
     const {compProps} = props;
@@ -59,6 +60,7 @@ export const PosCustom = (props) => {
     const setIsModalVisible = compProps.setIsModalVisible;
     const userAccessLevel = sessionStorage.getItem('l');
     const setUnsavedChanges = compProps.setUnsavedChanges;
+    const navigate = useNavigate();
 
     const [isMobile, setIsMobile] = useState(false);
     const [fbPos, setFbPos] = useState(
@@ -204,7 +206,7 @@ export const PosCustom = (props) => {
                     Number(userAccessLevel) === 0 ?
                     <button 
                         className={agentStyle.AgentCustom__Button} 
-                        onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}  
+                        onClick={() => navigate('/setting/plans')}  
                     >
                         <p className='h4 fc-white'>유료 전환하고 배포하기</p>
                     </button> :

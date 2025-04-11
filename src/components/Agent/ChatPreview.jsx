@@ -19,7 +19,7 @@ export const ChatPreview = () => {
     const partnerType = sessionStorage.getItem('ptt');
     const initializeState = sessionStorage.getItem('initializeState');
     const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
-    const isPromptVisible = JSON.parse(sessionStorage.getItem('cpt'));
+    const isPromptVisible = Number(initializeState) === 1 ? false : JSON.parse(sessionStorage.getItem('cpt'));
     const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
     
     // params for chatUrl build-up

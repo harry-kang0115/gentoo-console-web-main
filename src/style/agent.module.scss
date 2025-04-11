@@ -71,6 +71,7 @@
         &__Inactive {
             @extend .AgentCustom__Button;
             background: $color-gray-200;
+            cursor: default;
         }
     }
 }
