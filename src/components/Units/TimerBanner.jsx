@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import unitStyle from '../../style/units.module.css';
-
+import { useNavigate } from 'react-router-dom';
 export const TimerBanner = (props) => {
     const {userAccessLevel, initializeState} = props;
+    const navigate = useNavigate();
+
     if (userAccessLevel > 0) {
         return;
     } else if (initializeState < 2) {
@@ -37,9 +39,9 @@ export const TimerBanner = (props) => {
                     <div className='spacing-12' />
                     <button 
                         className={unitStyle.TimerBanner__Trial__CtaBtn}
-                        onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}
+                        onClick={() => navigate('/setting/plans')}
                     >
-                        <p className='h8 fc-gray-800'>유료 전환 신청하기</p>
+                        <p className='h8 fc-gray-800'>유료 구독 시작하기</p>
                     </button>
                 </div>
             </div>
