@@ -1349,17 +1349,21 @@
             position: absolute;
             bottom: calc(var(--fb-pos-bottom) * 0.75px);
             right: calc(var(--fb-pos-right) * 0.75px);
-
+            display: flex;
+            justify-content: center;
+            
             &__dt {
                 @extend .WidgetSet__FbPos__FbImg;
                 width: 200px;
                 height: 60px;
+                align-items: flex-end;
             }
 
             &__mo {
                 @extend .WidgetSet__FbPos__FbImg;
                 width: 156px;
                 height: 45px;
+                align-items: flex-start;
             }
         }
 

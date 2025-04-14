@@ -1105,14 +1105,18 @@
   position: absolute;
   bottom: calc(var(--fb-pos-bottom) * 0.75px);
   right: calc(var(--fb-pos-right) * 0.75px);
+  display: flex;
+  justify-content: center;
 }
 .WidgetSet__FbPos__FbImg__dt {
   width: 200px;
   height: 60px;
+  align-items: flex-end;
 }
 .WidgetSet__FbPos__FbImg__mo {
   width: 156px;
   height: 45px;
+  align-items: flex-start;
 }
 .WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__dt, .WidgetSet__FbPos__FbImg__mo {
   position: absolute;

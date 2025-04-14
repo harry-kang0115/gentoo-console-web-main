@@ -16,6 +16,9 @@
     }
 
     &__Fb {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
         width: 208px; 
         height: 60px; 
         position: fixed; 
@@ -41,6 +44,9 @@
     }
 
     &__Fb {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
         width: 380px;
         height: 80px;
         position: absolute;

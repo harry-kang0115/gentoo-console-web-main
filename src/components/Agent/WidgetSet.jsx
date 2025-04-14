@@ -8,6 +8,8 @@ export const WidgetSet = (props) => {
     const {compProps} = props;
     const clickedButton = compProps.clickedButton;
     const setClickedButton = compProps.setClickedButton;
+    const avatarList = compProps.avatarList;
+    const selectedAvatarId = compProps.selectedAvatarId;
 
     const handleButtonClick = (id) => {
         const buttonId = id;
@@ -59,6 +61,8 @@ export const PosCustom = (props) => {
     const setIsModalVisible = compProps.setIsModalVisible;
     const userAccessLevel = sessionStorage.getItem('l');
     const setUnsavedChanges = compProps.setUnsavedChanges;
+    const avatarList = compProps.avatarList;
+    const selectedAvatarId = compProps.selectedAvatarId;
 
     const [isMobile, setIsMobile] = useState(false);
     const [fbPos, setFbPos] = useState(
@@ -124,23 +128,46 @@ export const PosCustom = (props) => {
                     isMobile ?
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__mo}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__mo}>
-                            <img 
-                                src="/img/units/designmode-fb-mobile.png"
+                            <div 
                                 className={widgetStyle.WidgetSet__FbPos__FbImg__mo}
                                 style={{ '--fb-pos-bottom': mobileFbPos.bottom, '--fb-pos-right': mobileFbPos.right }}
-                                alt='mobile floating button'
-                            />
+                            >
+                                <img 
+                                    src="/img/units/designmode-fb-mb-bubble.png"
+                                    width={105}
+                                    height={44}
+                                    alt='mobile floating button'
+                                />
+                                <div className='spacing-6'/>
+                                <img 
+                                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg}
+                                    style={{ width: '45px', height: '45px', padding: '4.5px' }}
+                                    alt='mobile floating button'
+                                />
+                            </div>
                         </div>
                     </div>
                     :
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__dt}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__dt}>
-                            <img 
-                                src="/img/units/designmode-fb-desktop.png" 
+                            <div 
                                 className={widgetStyle.WidgetSet__FbPos__FbImg__dt}
                                 style={{ '--fb-pos-bottom': fbPos.bottom, '--fb-pos-right': fbPos.right }}
-                                alt='desktop floating button'
-                            />
+                            >
+                                <img 
+                                    src="/img/units/designmode-fb-dt-bubble.png"
+                                    width={135}
+                                    height={44}
+                                    style={{ paddingBottom: '3px'}}
+                                    alt='desktop floating button'
+                                />
+                                <div className='spacing-6'/>
+                                <img 
+                                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg}
+                                    style={{ width: '60px', height: '60px', padding: '6px' }}
+                                    alt='desktop floating button'
+                                />
+                            </div>
                         </div>
                     </div>
                 }
@@ -190,9 +217,9 @@ export const PosCustom = (props) => {
                     className={widgetStyle.WidgetSet__PreviewButton}
                     onClick={() => {
                         if (isMobile) {
-                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${mobileFbPos.right}&posY=${mobileFbPos.bottom}`, '_blank');
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${mobileFbPos.right}&posY=${mobileFbPos.bottom}&avatarId=${selectedAvatarId}`, '_blank');
                         } else {
-                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${fbPos.right}&posY=${fbPos.bottom}`, '_blank');
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${fbPos.right}&posY=${fbPos.bottom}&avatarId=${selectedAvatarId}`, '_blank');
                         }
                     }}
                 >
