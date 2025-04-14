@@ -131,16 +131,18 @@
   min-width: 375px;
   height: 100%;
   background: #efefef;
-  display: flex;
-  align-items: end;
-  justify-content: center;
   border-radius: 20px;
+  padding: 56px 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: column;
 }
 .Preview__Wrap {
   width: 375px;
   height: 679px;
   background: #ffffff;
-  border-radius: 30px 30px 0 0;
+  border-radius: 30px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -290,6 +292,14 @@
   align-items: center;
   justify-content: space-between;
 }
+.Preview__FloatingButton {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+}
 
 .CustomSet__Container {
   width: 100%;
@@ -306,13 +316,65 @@
   align-items: center;
   gap: 4px;
 }
+.CustomSet__LogoInput__ImgWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
 .CustomSet__LogoInput__Img {
   width: 32px;
   height: 32px;
   position: absolute;
   bottom: 2px;
   left: 48px;
+}
+.CustomSet__LogoInput__AvatarPicker {
+  position: absolute;
+  display: flex;
+  top: 88px;
+  left: 0;
+  width: fit-content;
+  background: #ffffff;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+  gap: 12px;
+  z-index: 2;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarPickerClose {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarItem, .CustomSet__LogoInput__AvatarItem__selected, .CustomSet__LogoInput__AvatarItem__default {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+.CustomSet__LogoInput__AvatarItem__default {
+  border: 2px solid #efefef;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__default:hover {
+  border: 2px solid #c0c0c0;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__selected {
+  border: 2px solid #154cca;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
 }
 .CustomSet__TextInputWrap {
   width: 100%;
@@ -1043,14 +1105,18 @@
   position: absolute;
   bottom: calc(var(--fb-pos-bottom) * 0.75px);
   right: calc(var(--fb-pos-right) * 0.75px);
+  display: flex;
+  justify-content: center;
 }
 .WidgetSet__FbPos__FbImg__dt {
   width: 200px;
   height: 60px;
+  align-items: flex-end;
 }
 .WidgetSet__FbPos__FbImg__mo {
   width: 156px;
   height: 45px;
+  align-items: flex-start;
 }
 .WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__dt, .WidgetSet__FbPos__FbImg__mo {
   position: absolute;

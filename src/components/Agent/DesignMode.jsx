@@ -23,6 +23,7 @@ const DesignMode = () => {
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
     const [unsavedChanges, setUnsavedChanges] = useState(false);
+    const [selectedAvatarId, setSelectedAvatarId] = useState(1);
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges });
@@ -101,6 +102,39 @@ const DesignMode = () => {
             })
     }, [])
 
+    const avatarList = [
+        {
+            id: 1,
+            name: '기본 아바타',
+            profileImg: initSettings?.profileImg,
+            fbImg: '/img/units/preview-fb-default.png'
+        },
+        {
+            id: 2,
+            name: '아바타2',
+            profileImg: '/img/units/avatar-bubble1.png',
+            fbImg: '/img/units/avatar-bubble1.png'
+        },
+        {
+            id: 3,
+            name: '아바타3',
+            profileImg: '/img/units/avatar-bubble1.png',
+            fbImg: '/img/units/avatar-bubble1.png'
+        },
+        {
+            id: 4,
+            name: '아바타4',
+            profileImg: '/img/units/avatar-bubble1.png',
+            fbImg: '/img/units/avatar-bubble1.png'
+        },
+        {
+            id: 5,
+            name: '아바타5',
+            profileImg: '/img/units/avatar-bubble1.png',
+            fbImg: '/img/units/avatar-bubble1.png'
+        }
+    ]
+
     const chatProps = {
         initSettings: initSettings,
         updateSetting: updateSetting,
@@ -109,6 +143,9 @@ const DesignMode = () => {
         setIsWidgetSetOpen: setIsWidgetSetOpen,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
+        setSelectedAvatarId: setSelectedAvatarId,
     }
 
     const widgetProps = {
@@ -121,6 +158,8 @@ const DesignMode = () => {
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
     }
 
     return (

@@ -7,7 +7,9 @@ import { generateStartExample } from '../../apis/services/create/api';
 import { CustomColorPicker } from './CustomColorPicker';
 
 export const LogoInput = (props) => {
-    const {initLogo, updateSetting} = props;
+    const {initLogo, updateSetting, avatarList, selectedAvatarId, setSelectedAvatarId} = props;
+    const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
+    
     const checkFileSize = (e) => {
         const fileSize = e.target?.files[0]?.size;
         const sizeToMB = (fileSize / (1024 * 1024)).toFixed(1);
@@ -19,25 +21,58 @@ export const LogoInput = (props) => {
         }
     }
 
+    const handlePickerClose = (e) => {
+        e?.stopPropagation();
+        setAvatarPickerVisible(false);
+    }
+
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p className='h6 fc-gray-600 w-fit-content'>프로필</p>
+            <div className={customStyle.CustomSet__Title}>
+                <p className='h6 fc-gray-600 w-fit-content'>아바타</p>
+                <CustomTooltip tipText={"아바타를 설정하면 플로팅 버튼, 프로필, 로딩 애니메이션까지 하나의 스타일로 자동 적용됩니다"} />
+            </div>
             <div className='spacing-8' />
             <div>
-                <label htmlFor='profile' style={{position: 'relative'}}>
+                <div 
+                    className={customStyle.CustomSet__LogoInput__ImgWrap}
+                    onClick={() => {
+                        setAvatarPickerVisible(true);
+                    }}
+                >
                     <img 
                         src='/img/units/preview-logo-selection.png'
                         className={customStyle.CustomSet__LogoInput__Img}
+                        alt='logo-selection'
                     />
-                    <img src={initLogo} width={80} height={80} className='pointer'/>
-                </label>
-                <input 
-                    type='file' id='profile' name='profile' accept='.png, .jpg' 
-                    className='visually-hidden' 
-                    onChange={(e) => checkFileSize(e)}
-                />
+                    <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={80} height={80} alt='avatar'/>
+                    {
+                        avatarPickerVisible &&
+                        <>
+                        <div className={customStyle.CustomSet__LogoInput__AvatarPicker}>
+                            {
+                                avatarList.map((avatar) => {
+                                    return (
+                                        <div 
+                                            className={`${selectedAvatarId === avatar.id ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
+                                            key={avatar.id} 
+                                            onClick={() => setSelectedAvatarId(avatar.id)}
+                                        >
+                                            <img src={avatar.profileImg} width={40} height={40} alt='avatar'/>
+                                        </div>
+                                    )
+                                })
+                            }
+                        </div>
+                        <div 
+                            className={customStyle.CustomSet__LogoInput__AvatarPickerClose} 
+                            onClick={(e) => handlePickerClose(e)} 
+                        />
+                        </>
+                    }
+                </div>
                 <div className='spacing-8' />
-                <p className='h12 fc-gray-500' >png, jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
+                <p className='h12 fc-gray-500' >고객이 보게될 아바타를 설정해주세요</p>
             </div>
         </div>
     )

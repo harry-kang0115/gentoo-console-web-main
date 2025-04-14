@@ -3,7 +3,7 @@ import previewStyle from '../../style/units.module.css';
 import { Carousel } from './Carousel';
 
 export const Preview = (props) => {
-    const {initSettings, carouselVisible} = props;
+    const {initSettings, carouselVisible, avatarList, selectedAvatarId} = props;
     const followUpQuestions = ['성분 확인하기', '비슷한 상품 추천받기', '섭취 방법 알려줘'];
 
     return (
@@ -32,7 +32,7 @@ export const Preview = (props) => {
                             </>
                         }
                         <div className={previewStyle.Preview__Greeting}>
-                            <img src={initSettings?.profileImg} width={32} height={32}/>
+                            <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={32} height={32}/>
                             <div className='spacing-8' />
                             <div className={previewStyle.Preview__BubbleWrap}>
                                 <p className='h13 fc-gray-500'>{initSettings?.name}</p>
@@ -174,6 +174,16 @@ export const Preview = (props) => {
                         </div>
                     </div>
                 </div>
+            </div>
+            <div className='spacing-16'/>
+            <div className={previewStyle.Preview__FloatingButton}>
+                <img 
+                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg} 
+                    width={80} 
+                    height={80} 
+                    style={{ padding: '8px' }}
+                    alt='floating-button'
+                />
             </div>
         </div>
     )
