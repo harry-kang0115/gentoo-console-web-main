@@ -11,6 +11,10 @@ export const AgentCustom = (props) => {
     const setIsWidgetSetOpen = compProps.setIsWidgetSetOpen;
     const setClickedButton = compProps.setClickedButton;
     const setUnsavedChanges = compProps.setUnsavedChanges;
+    const avatarList = compProps.avatarList;
+    const selectedAvatarId = compProps.selectedAvatarId;
+    const setSelectedAvatarId = compProps.setSelectedAvatarId;
+
     const userAccessLevel = sessionStorage.getItem('l');
     let example = localStorage.getItem('example');
     const partnerId = sessionStorage.getItem('ptid');
@@ -22,11 +26,11 @@ export const AgentCustom = (props) => {
         <div className={agentStyle.AgentCustom__Container}>
             <div className={agentStyle.AgentCustom__Wrap}>
                 <div className={agentStyle.AgentCustom__Left}>
-                    <Preview initSettings={initSettings} carouselVisible={carouselVisible} />
+                    <Preview initSettings={initSettings} carouselVisible={carouselVisible} avatarList={avatarList} selectedAvatarId={selectedAvatarId} />
                 </div>
                 <div className='spacing-48' />
                 <div className={agentStyle.AgentCustom__Right}>
-                    <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} />
+                    <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} avatarList={avatarList} selectedAvatarId={selectedAvatarId} setSelectedAvatarId={setSelectedAvatarId} />
                     <div className='spacing-24' />
                     <NameInput initName={initSettings?.name} updateSetting={updateSetting} />
                     <div className='spacing-24' />
