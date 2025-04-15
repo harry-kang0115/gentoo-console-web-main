@@ -67,7 +67,7 @@ const Main = () => {
         bottom: [
             {
                 id: 5,
-                path: 'https://waddlelab.notion.site/16d1f2d71bda80e09127d9198078dbb0?pvs=4',
+                path: 'https://gentoo.gitbook.io/gentoo',
                 name: '개발 가이드',
                 imgSrc: '/img/main/main-guide.png',
                 accessLevel: 0,
