@@ -6,7 +6,7 @@ import { Link, Outlet, useNavigate, useParams, useSearchParams, useLocation } fr
 import { useEffect, useState } from 'react';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
-import { storeInitData } from "../apis/services/init";
+import { storeInitData, getPlanType } from "../apis/services/init";
 import ScrollToTop from '../components/Units/ScrollToTop';
 
 const Main = () => {
@@ -103,6 +103,24 @@ const Main = () => {
         } else if (partnerId) {
             setIsLogin(true);
         }
+        // StepBy
+        if (window.StepBy) {
+            console.log("STEPBY: init")
+            window.StepBy.init('9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A');
+            console.log("STEPBY: set user properties")
+            window.StepBy.setUserProperties(partnerId, {
+                email: sessionStorage.getItem('email'),
+                shopId: sessionStorage.getItem('sid'),
+                partnerType: sessionStorage.getItem('ptt'),
+            }) 
+            console.log("STEPBY: set group properties")
+            const stepByGroupName = getPlanType(Number(userAccessLevel), Number(initializeState));
+            window.StepBy.setGroup(stepByGroupName, {})
+            console.log("STEPBY: start personalized checklist")
+            window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
+        } else {
+            console.warn("StepBy SDK not found");
+        }
     }, []);
 
     const handleNavigate = (path, state) => {
@@ -194,6 +212,17 @@ const Main = () => {
                                                     </div>
                                                 )
                                             ))}
+                                            {/* <div>
+                                                <button onClick={() => {
+                                                    window.StepBy.restartPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
+                                                }}>
+                                                    StepBy 튜토리얼 시작
+                                                </button>
+                                            </div> */}
+                                            <div
+                                                id="stepby-widget"
+                                                data-stepby-onboarding-id="e4c895c4-2536-4163-a394-0ca5bdd307e4"
+                                            ></div>
                                         </div>
                                     </div>
                                     <div>
