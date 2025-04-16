@@ -99,7 +99,8 @@ export const DBLineGraphSOption = {
     },
     yaxis: {
         show: false,
-        min: function (min) { return min },
+        //min: function (min) { return min },
+        min: 0,
         max: function (max) { return max },
     },
     stroke: {
