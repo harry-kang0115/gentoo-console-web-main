@@ -789,6 +789,11 @@
   align-items: flex-start;
   justify-content: center;
 }
+.Accodian__TopRight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .Accodian__BadgeWrapper {
   width: fit-content;
   display: flex;
@@ -1594,6 +1599,16 @@
   background: #d6eddc;
 }
 .NoticeBanner__Container__warning {
+  background: #ffeeee;
+}
+.NoticeBanner__Small__Container, .NoticeBanner__Small__Container__warning {
+  display: flex;
+  width: fit-content;
+  padding: 7px 16px;
+  align-items: center;
+  border-radius: 8px;
+}
+.NoticeBanner__Small__Container__warning {
   background: #ffeeee;
 }
 

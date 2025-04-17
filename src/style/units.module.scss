@@ -961,6 +961,12 @@
         justify-content: center;
     }
 
+    &__TopRight {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     &__BadgeWrapper {
         width: fit-content;
         display: flex;
@@ -1989,6 +1995,22 @@
         &__warning {
             @extend .NoticeBanner__Container;
             background: #ffeeee;
+        }
+    }
+
+    &__Small {
+
+        &__Container {
+            display: flex;
+            width: fit-content;
+            padding: 7px $spacing16;
+            align-items: center;
+            border-radius: 8px;
+
+            &__warning {
+                @extend .NoticeBanner__Small__Container;
+                background: #ffeeee;
+            }
         }
     }
 }
