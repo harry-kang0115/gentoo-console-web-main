@@ -182,6 +182,24 @@ export const ExamplesInput = (props) => {
     );
     const generatingText = "문장을 조립하고 있습니다...";
     const [isError, setIsError] = useState(false);
+    const hiddenDivRefs = useRef(new Map());
+
+    const adjustTextareaHeight = (textarea, hiddenDiv) => {
+        if (!textarea || !hiddenDiv) return;
+        
+        // Copy textarea styles to hidden div
+        const computedStyle = window.getComputedStyle(textarea);
+        hiddenDiv.style.width = computedStyle.width;
+        hiddenDiv.style.padding = computedStyle.padding;
+        hiddenDiv.style.boxSizing = computedStyle.boxSizing;
+        hiddenDiv.style.lineHeight = computedStyle.lineHeight;
+        hiddenDiv.style.font = computedStyle.font;
+        
+        // Set content and get height
+        hiddenDiv.textContent = textarea.value;
+        const newHeight = Math.max(28, hiddenDiv.offsetHeight);
+        textarea.style.height = `${newHeight}px`;
+    };
 
     useEffect(() => {
         const newExamples = initExamples?.map((text, idx) => ({
@@ -305,9 +323,58 @@ export const ExamplesInput = (props) => {
                                             </p>
                                         </div>
                                         <div className={customStyle.CustomSet__ExInput__ExTextWrap}>
-                                            <p className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}>
-                                                {ex.text}
-                                            </p>
+                                            <div 
+                                                ref={(el) => {
+                                                    if (el) {
+                                                        hiddenDivRefs.current.set(el.nextElementSibling, el);
+                                                        el.style.cssText = `
+                                                            visibility: hidden;
+                                                            position: absolute;
+                                                            white-space: pre-wrap;
+                                                            word-wrap: break-word;
+                                                            overflow-wrap: break-word;
+                                                            overflow: hidden;
+                                                        `;
+                                                    }
+                                                }}
+                                            />
+                                            <textarea 
+                                                value={ex.text}
+                                                className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}
+                                                onChange={(e) => {
+                                                    setExamples(prev => 
+                                                        prev.map(item => 
+                                                            item.id === ex.id 
+                                                                ? { ...item, text: e.target.value }
+                                                                : item
+                                                        )
+                                                    );
+                                                }}
+                                                disabled={ex.generating}
+                                                style={{
+                                                    width: '100%',
+                                                    resize: 'none',
+                                                    padding: '4.5px',
+                                                    boxSizing: 'border-box',
+                                                    background: '#f6f6f6',
+                                                    border: 'none',
+                                                    outline: 'none',
+                                                    minHeight: '28px',
+                                                    height: '28px',
+                                                    overflow: 'hidden',
+                                                    lineHeight: '19px',
+                                                }}
+                                                onInput={(e) => {
+                                                    const hiddenDiv = hiddenDivRefs.current.get(e.target);
+                                                    adjustTextareaHeight(e.target, hiddenDiv);
+                                                }}
+                                                ref={(el) => {
+                                                    if (el) {
+                                                        const hiddenDiv = hiddenDivRefs.current.get(el);
+                                                        adjustTextareaHeight(el, hiddenDiv);
+                                                    }
+                                                }}
+                                            />
                                         </div>
                                         <div onClick={() => handleGenerate(ex.id)}>
                                             <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
