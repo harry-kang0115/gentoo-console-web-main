@@ -8,6 +8,7 @@ import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
 import { storeInitData, getPlanType } from "../apis/services/init";
 import ScrollToTop from '../components/Units/ScrollToTop';
+import '../style/stepbywidget.css';
 
 const Main = () => {
     const navigate = useNavigate();
