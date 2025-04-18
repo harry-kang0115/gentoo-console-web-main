@@ -219,11 +219,12 @@ const Main = () => {
                                                     StepBy 튜토리얼 시작
                                                 </button>
                                             </div> */}
-                                            <div
-                                                id="stepby-widget"
-                                                data-stepby-onboarding-id="e4c895c4-2536-4163-a394-0ca5bdd307e4"
-                                            ></div>
                                         </div>
+                                        <div className='spacing-16'/>
+                                        <div
+                                            id="stepby-widget"
+                                            data-stepby-onboarding-id="e4c895c4-2536-4163-a394-0ca5bdd307e4"
+                                        ></div>
                                     </div>
                                     <div>
                                         <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)} />
