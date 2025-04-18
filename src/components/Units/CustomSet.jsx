@@ -183,6 +183,8 @@ export const ExamplesInput = (props) => {
     const generatingText = "문장을 조립하고 있습니다...";
     const [isError, setIsError] = useState(false);
     const hiddenDivRefs = useRef(new Map());
+    const parentRefs = useRef(new Map());
+    const observerRefs = useRef(new Map());
 
     const adjustTextareaHeight = (textarea, hiddenDiv) => {
         if (!textarea || !hiddenDiv) return;
@@ -225,6 +227,16 @@ export const ExamplesInput = (props) => {
             updateSetting('examples', examples.map((ex) => ex.text));
         }
     }, [examples]);
+
+    useEffect(() => {
+        return () => {
+            // Cleanup observers
+            observerRefs.current.forEach(observer => observer.disconnect());
+            observerRefs.current.clear();
+            hiddenDivRefs.current.clear();
+            parentRefs.current.clear();
+        };
+    }, []);
 
     const handleAddExample = () => {
         if (examples.length < 7) {
@@ -322,7 +334,26 @@ export const ExamplesInput = (props) => {
                                                 {idx + 1}
                                             </p>
                                         </div>
-                                        <div className={customStyle.CustomSet__ExInput__ExTextWrap}>
+                                        <div 
+                                            className={customStyle.CustomSet__ExInput__ExTextWrap}
+                                            ref={(el) => {
+                                                if (el) {
+                                                    const textarea = el.nextElementSibling;
+                                                    if (textarea && !observerRefs.current.has(el)) {
+                                                        const observer = new ResizeObserver((entries) => {
+                                                            // Only respond to width changes
+                                                            const entry = entries[0];
+                                                            if (entry.contentRect.width !== entry.borderBoxSize[0].inlineSize) {
+                                                                const hiddenDiv = hiddenDivRefs.current.get(textarea);
+                                                                adjustTextareaHeight(textarea, hiddenDiv);
+                                                            }
+                                                        });
+                                                        observer.observe(el, { box: 'border-box' });
+                                                        observerRefs.current.set(el, observer);
+                                                    }
+                                                }
+                                            }}
+                                        >
                                             <div 
                                                 ref={(el) => {
                                                     if (el) {
