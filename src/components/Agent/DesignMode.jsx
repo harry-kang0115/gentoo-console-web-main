@@ -25,6 +25,7 @@ const DesignMode = () => {
     const [unsavedChanges, setUnsavedChanges] = useState(false);
     const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
     const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
+    const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges });
@@ -123,6 +124,7 @@ const DesignMode = () => {
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        deployBtnDisabled: deployBtnDisabled,
     }
 
     const agentNoticeBannerProps = {

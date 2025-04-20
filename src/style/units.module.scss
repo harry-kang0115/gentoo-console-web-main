@@ -571,6 +571,14 @@
             align-self: stretch;
         }
 
+        &__InputFieldGuide {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: flex-start;
+            flex: 1 0 0;
+        }
+
         &__ExWrap {
             display: flex;
             width: 100%;
@@ -592,7 +600,7 @@
                 @extend .CustomSet__ExInput__ExBox;
                 border: 2px solid $color-gray-300;
 
-                &:hover {
+                &:focus-within {
                     border: 2px solid $color-prim-800;
                 }
             }
@@ -616,6 +624,7 @@
         &__ExTextWrap {
             display: flex;
             align-items: center;
+            height: fit-content;
             flex: 1 0 0;
             cursor: default;
         }
@@ -623,8 +632,17 @@
         &__ExText {
             flex: 1 0 0;
             align-self: stretch;
-            overflow: visible;
             white-space: normal;
+            width: 100%;
+            resize: none;
+            padding: 4.5px;
+            box-sizing: border-box;
+            background: $color-gray-100;
+            border: none;
+            outline: none;
+            min-height: 28px;
+            height: 28px;
+            overflow: hidden;
         }
 
         &__ExRemove {
@@ -634,6 +652,11 @@
             justify-content: center;
             align-items: center;
             background: $color-white;
+        }
+
+        &__ExGuide {
+            display: flex;
+            align-items: center;
         }
 
         &__padding {

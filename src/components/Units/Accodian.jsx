@@ -12,7 +12,6 @@ export const TopAccodian = (props) => {
     const isContentOpen = compProps.isContentOpen;
     const setIsContentOpen = compProps.setIsContentOpen;
     const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
-    const setIsNoticeBannerVisible = noticeBannerProps?.setIsVisible;
 
     const openContents = () => {
         setIsContentOpen(prev => !prev);
@@ -65,7 +64,7 @@ export const TopAccodian = (props) => {
             {
                 isContentOpen &&
                 <div className={unitsStyle.Accodian__BottomWrapper}>
-                    <ContentComp compProps={compProps} />
+                    <ContentComp compProps={compProps} noticeBannerProps={noticeBannerProps} />
                 </div>
             }
         </div>
