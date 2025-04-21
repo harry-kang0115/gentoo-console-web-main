@@ -14,6 +14,14 @@
         position: relative;
     }
 
+    &__MinHeightWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 800px;
+    }
+
     &__UnitBox {
         display: flex;
         flex-direction: column;
@@ -114,6 +122,12 @@
                 @extend .Billing__BillingTable__BillingLabel;
                 background: $color-pink-300;
             }
+        }
+
+        &__ViewAllButton {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
         }
     }
 }
