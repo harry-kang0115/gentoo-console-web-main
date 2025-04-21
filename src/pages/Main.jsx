@@ -17,7 +17,6 @@ const Main = () => {
     const queryString = window.location.search;
     const [searchParams, setSearchParams] = new useSearchParams(queryString);
     const [isLogin, setIsLogin] = useState(false);
-    const [tryLogout, setTryLogout] = useState(false);
     const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
     const [clientWidth, setClientWidth] = useState(0);
     const [activeSubMenu, setActiveSubMenu] = useState(null);
@@ -106,7 +105,7 @@ const Main = () => {
         }
         // StepBy
         if (window.StepBy) {
-            console.log("STEPBY: init")
+            /* console.log("STEPBY: init")
             window.StepBy.init('9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A');
             console.log("STEPBY: set user properties")
             window.StepBy.setUserProperties(partnerId, {
@@ -116,9 +115,9 @@ const Main = () => {
             }) 
             console.log("STEPBY: set group properties")
             const stepByGroupName = getPlanType(Number(userAccessLevel), Number(initializeState));
-            window.StepBy.setGroup(stepByGroupName, {})
-            console.log("STEPBY: start personalized checklist")
-            window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
+            window.StepBy.setGroup(stepByGroupName, {}) */
+            /* console.log("STEPBY: start personalized checklist")
+            window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4") */
         } else {
             console.warn("StepBy SDK not found");
         }
@@ -130,16 +129,6 @@ const Main = () => {
 
     const handleToggleSubMenu = (id) => {
         setActiveSubMenu(activeSubMenu === id ? null : id);
-    }
-
-    const handleLogout = (e) => {
-        e.preventDefault();
-        const target = e.currentTarget.id;
-
-        if (target === 'menu7') {
-            sessionStorage.clear();
-            navigate('/login')
-        }
     }
 
     return (

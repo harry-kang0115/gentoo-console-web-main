@@ -40,7 +40,7 @@ const Login = (props) => {
                 } else {
                     storeInitData(res);
                     sessionStorage.setItem('email', inputId);
-                    /* // StepBy
+                    // StepBy
                     if (window.StepBy) {
                         console.log("STEPBY: init")
                         window.StepBy.init('9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A');
@@ -53,11 +53,11 @@ const Login = (props) => {
                         console.log("STEPBY: set group properties")
                         const stepByGroupName = res.planType;
                         window.StepBy.setGroup(stepByGroupName, {})
-                        //console.log("STEPBY: start personalized checklist")
-                        //window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
+                        console.log("STEPBY: start personalized checklist")
+                        window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
                     } else {
                         console.warn("StepBy SDK not found");
-                    } */
+                    }
                     fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId)
                         .then(res => {
                             sessionStorage.setItem('cptres', JSON.stringify(res));
