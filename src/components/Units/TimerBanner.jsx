@@ -18,7 +18,7 @@ export const TimerBanner = (props) => {
                     <p className='h12 fc-gray-600' style={{textAlign: 'center'}}>학습에는 1~2영업일이 소요됩니다</p>
                     <div className='spacing-12' />
                     <div className={unitStyle.TimerBanner__Training__Gif}>
-                        <img src='/img/units/gentoo-preparing.gif' width={112} height={60} />
+                        <img src='/img/units/loading-ani-S.gif' width={81} height={23} />
                     </div>
                 </div>
             </div>
@@ -32,9 +32,9 @@ export const TimerBanner = (props) => {
                         <div className='spacing-8' />
                         <p className='h8 fc-gray-700'>체험 기간</p>
                     </div>
-                    <div className='spacing-12' />
+                    <div className='spacing-8' />
                     <TimeProgress />
-                    <div className='spacing-12' />
+                    <div className='spacing-8' />
                     <button 
                         className={unitStyle.TimerBanner__Trial__CtaBtn}
                         onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}
@@ -71,11 +71,11 @@ const TimeProgress = () => {
 
     return (
         <>
-            <div className={unitStyle.TimeProgress__Container}>
+            {/* <div className={unitStyle.TimeProgress__Container}>
                 <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
             </div>
-            <div className='spacing-8' />
-            <p className='h12 fc-prim-800'>체험 기간이 {remainingDay}일 남았습니다</p>
+            <div className='spacing-8' /> */}
+            <p className='h12 fc-gray-600'>체험 기간이 {remainingDay}일 남았습니다</p>
         </>
     )
 }
