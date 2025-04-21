@@ -1,0 +1,96 @@
+.Billing__Container {
+  width: 100%;
+  max-width: 1044px;
+  min-width: 946px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  position: relative;
+}
+.Billing__UnitBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid #efefef;
+  background: #ffffff;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+}
+.Billing__UsagePlan__Header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.Billing__UsagePlan__PlanName {
+  display: flex;
+  align-items: center;
+}
+.Billing__UsagePlan__PlanBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f6f6f6;
+  padding: 7px 12px;
+}
+.Billing__BillingContainer__Body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.Billing__BillingContainer__EditButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.Billing__BillingTable__TableContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+.Billing__BillingTable__TableHeader {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid #e1e1e1;
+}
+.Billing__BillingTable__TableItem {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+}
+.Billing__BillingTable__TableBody {
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+.Billing__BillingTable__BillingLabel, .Billing__BillingTable__BillingLabel__retry, .Billing__BillingTable__BillingLabel__ok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.Billing__BillingTable__BillingLabel__ok {
+  background: #d6eddc;
+}
+.Billing__BillingTable__BillingLabel__retry {
+  background: #f7cae8;
+}
+
+/*# sourceMappingURL=billing.module.css.map */

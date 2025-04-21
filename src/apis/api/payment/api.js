@@ -74,3 +74,17 @@ export const requestBillingKey = async (shopId, authKey, customerKey, billingTyp
         console.error(`Error while calling requestBillingKey api: ${error}`);
     }
 }   
+
+export const getBillingHistory = async (shopId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_PAYMENT_URL + '/info/' + shopId,
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling getBillingHistory api: ${error}`);
+    }
+}

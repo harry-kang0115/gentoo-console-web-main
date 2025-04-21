@@ -38,6 +38,13 @@ const Setting = () => {
                 imgSrc: '/img/main/main-usage.png',
                 accessLevel: 0,
             }, */
+            {
+                id: 3,
+                path: '/setting/billing',
+                name: '구독 및 결제',
+                imgSrc: '/img/main/main-billing.png',
+                accessLevel: 0,
+            }
         ],
         bottom: [
             {
