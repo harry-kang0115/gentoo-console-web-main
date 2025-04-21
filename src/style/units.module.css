@@ -471,6 +471,13 @@
   align-items: flex-start;
   align-self: stretch;
 }
+.CustomSet__ExInput__InputFieldGuide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
 .CustomSet__ExInput__ExWrap {
   display: flex;
   width: 100%;
@@ -490,7 +497,7 @@
 .CustomSet__ExInput__ExBox__default {
   border: 2px solid #e1e1e1;
 }
-.CustomSet__ExInput__ExBox__default:hover {
+.CustomSet__ExInput__ExBox__default:focus-within {
   border: 2px solid #154cca;
 }
 .CustomSet__ExInput__ExBox__error {
@@ -508,14 +515,24 @@
 .CustomSet__ExInput__ExTextWrap {
   display: flex;
   align-items: center;
+  height: fit-content;
   flex: 1 0 0;
   cursor: default;
 }
 .CustomSet__ExInput__ExText {
   flex: 1 0 0;
   align-self: stretch;
-  overflow: visible;
   white-space: normal;
+  width: 100%;
+  resize: none;
+  padding: 4.5px;
+  box-sizing: border-box;
+  background: #f6f6f6;
+  border: none;
+  outline: none;
+  min-height: 28px;
+  height: 28px;
+  overflow: hidden;
 }
 .CustomSet__ExInput__ExRemove {
   display: flex;
@@ -524,6 +541,10 @@
   justify-content: center;
   align-items: center;
   background: #ffffff;
+}
+.CustomSet__ExInput__ExGuide {
+  display: flex;
+  align-items: center;
 }
 .CustomSet__ExInput__padding {
   width: 28px;
@@ -787,6 +808,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
+}
+.Accodian__TopRight {
+  display: flex;
+  align-items: center;
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
@@ -1594,6 +1620,16 @@
   background: #d6eddc;
 }
 .NoticeBanner__Container__warning {
+  background: #ffeeee;
+}
+.NoticeBanner__Small__Container, .NoticeBanner__Small__Container__warning {
+  display: flex;
+  width: fit-content;
+  padding: 7px 16px;
+  align-items: center;
+  border-radius: 8px;
+}
+.NoticeBanner__Small__Container__warning {
   background: #ffeeee;
 }
 

@@ -4,7 +4,7 @@ import { ColorInput, GreetingInput, LogoInput, NameInput, CarouselTypeInput, Exa
 import { Preview } from '../Units/Preview';
 
 export const AgentCustom = (props) => {
-    const {compProps} = props;
+    const {compProps, noticeBannerProps} = props;
     const initSettings = compProps.initSettings;
     const updateSetting = compProps.updateSetting;
     const setIsContentOpen = compProps.setIsContentOpen;
@@ -15,6 +15,7 @@ export const AgentCustom = (props) => {
     let example = localStorage.getItem('example');
     const partnerId = sessionStorage.getItem('ptid');
     example = JSON.parse(example);
+    const setIsNoticeBannerVisible = noticeBannerProps?.setIsVisible;
 
     const [carouselVisible, setCarouselVisible] = useState(false);
 
@@ -34,7 +35,7 @@ export const AgentCustom = (props) => {
                     <div className='spacing-24' />
                     <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
                     <div className='spacing-24' />
-                    <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} partnerId={partnerId}/>
+                    <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} partnerId={partnerId} setIsNoticeBannerVisible={setIsNoticeBannerVisible}/>
                     <div className='spacing-24' /> 
                     <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
                     <div className='spacing-48' />
