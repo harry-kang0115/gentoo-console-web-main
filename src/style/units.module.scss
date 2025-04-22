@@ -895,7 +895,6 @@
         &__Box {
             width: 198px;
             border-radius: 10px;
-            height: 147px;
             background: $color-white;
             padding: $spacing16 0;
         }
@@ -919,8 +918,7 @@
         &__Box {
             width: 198px;
             border-radius: 10px;
-            height: 140px;
-            background: $color-prim-100;
+            background: $color-gray-200;
             padding: $spacing12 $spacing16;
         }
 
@@ -931,7 +929,7 @@
 
         &__CtaBtn {
             width: 100%;
-            height: 41px;
+            padding: 9px 0;
             border: 1px solid $color-gray-300;
             background: $color-white;
             border-radius: 8px;

@@ -16,8 +16,7 @@ const CompTest = () => {
     return (
         <div style={{width: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
             <div>
-                {/* <button onClick={() => testFunc1()}>testFunc1</button>
-                <button onClick={() => testFunc2()}>testFunc2</button> */}
+            
             </div>
         </div>
     )

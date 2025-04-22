@@ -740,7 +740,6 @@
 .TimerBanner__Training__Box {
   width: 198px;
   border-radius: 10px;
-  height: 147px;
   background: #ffffff;
   padding: 16px 0;
 }
@@ -758,8 +757,7 @@
 .TimerBanner__Trial__Box {
   width: 198px;
   border-radius: 10px;
-  height: 140px;
-  background: #e0e6f3;
+  background: #efefef;
   padding: 12px 16px;
 }
 .TimerBanner__Trial__Title {
@@ -768,7 +766,7 @@
 }
 .TimerBanner__Trial__CtaBtn {
   width: 100%;
-  height: 41px;
+  padding: 9px 0;
   border: 1px solid #e1e1e1;
   background: #ffffff;
   border-radius: 8px;
