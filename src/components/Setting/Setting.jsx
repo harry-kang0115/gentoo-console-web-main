@@ -72,7 +72,6 @@ const Setting = () => {
         e.preventDefault();
         sessionStorage.clear();
         if (window.StepBy) {
-            console.log("STEPBY: logout");
             window.StepBy.clearPersonalizedChecklist();
         } else {
             console.warn("StepBy SDK not found");
