@@ -55,7 +55,7 @@ const Login = (props) => {
                         window.StepBy.setGroup(stepByGroupName, {})
                         console.log("STEPBY: start personalized checklist")
                         // window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
-                        window.StepBy.startPersonalizedChecklist("3932ddca-355a-4479-96d3-115e31f9b3de")
+                        // window.StepBy.startPersonalizedChecklist("3932ddca-355a-4479-96d3-115e31f9b3de")
                     } else {
                         console.warn("StepBy SDK not found");
                     }
