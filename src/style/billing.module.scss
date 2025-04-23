@@ -12,6 +12,7 @@
         align-items: center;
         padding: $spacing32;
         position: relative;
+        box-sizing: content-box;
     }
 
     &__MinHeightWrap {
@@ -113,14 +114,14 @@
             border-radius: 4px;
             padding: $spacing4 $spacing8;
 
-            &__ok {
+            &__success {
                 @extend .Billing__BillingTable__BillingLabel;
                 background: $color-positive-300;
             }
 
-            &__retry {
+            &__failed {
                 @extend .Billing__BillingTable__BillingLabel;
-                background: $color-pink-300;
+                background:#ffeeee;
             }
         }
 
@@ -129,5 +130,15 @@
             align-items: center;
             cursor: pointer;
         }
+    }
+}
+
+.Toast {
+    &__Block {
+        position: fixed;
+        bottom: 40px;
+        display: flex;
+        width: 100%;
+        justify-content: center;
     }
 }
