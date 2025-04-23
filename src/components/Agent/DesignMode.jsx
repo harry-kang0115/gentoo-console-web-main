@@ -23,6 +23,9 @@ const DesignMode = () => {
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
     const [unsavedChanges, setUnsavedChanges] = useState(false);
+    const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
+    const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
+    const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges });
@@ -64,6 +67,7 @@ const DesignMode = () => {
 
     const sendQuery = () => {
         postScript(partnerId, chatbotId);
+        console.log(initSettings);
         updateChatbotInfo(partnerId, chatbotId, initSettings)
             .then(() => {
                 setIsModalVisible(false);
@@ -121,6 +125,14 @@ const DesignMode = () => {
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        deployBtnDisabled: deployBtnDisabled,
+    }
+
+    const agentNoticeBannerProps = {
+        isVisible: isAgentNoticeBannerVisible,
+        setIsVisible: setIsAgentNoticeBannerVisible,
+        bannerType: 'warning',
+        text: '수정 필요',
     }
 
     return (
@@ -177,6 +189,7 @@ const DesignMode = () => {
                         title={"채팅창 설정"}
                         badgeText={"Step 1"}
                         ContentComp={AgentCustom}
+                        noticeBannerProps={agentNoticeBannerProps}
                         compProps={chatProps}
                     />
                     <div className="spacing-32" />
@@ -184,7 +197,7 @@ const DesignMode = () => {
                         title={"위젯 설정"}
                         badgeText={"Step 2"}
                         ContentComp={WidgetSet}
-                        subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
+                        //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
                         compProps={widgetProps}
                     />
                 </div>

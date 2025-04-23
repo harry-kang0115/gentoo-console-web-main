@@ -3,13 +3,15 @@ import unitsStyle from '../../style/units.module.css';
 import { deleteCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import { ConfirmModal, InfoModal } from './Modal';
+import { NoticeBannerSmall } from './NoticeBanner';
 
 export const TopAccodian = (props) => {
-    const { title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, compProps } = props;
+    const { title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, noticeBannerProps, compProps } = props;
     const arrowRightUrl = "/img/units/accodian_arrow_right.png";
     const arrowDownUrl = "/img/units/accodian_arrow_down.png";
     const isContentOpen = compProps.isContentOpen;
     const setIsContentOpen = compProps.setIsContentOpen;
+    const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
 
     const openContents = () => {
         setIsContentOpen(prev => !prev);
@@ -44,15 +46,25 @@ export const TopAccodian = (props) => {
                         </div>
                     }
                 </div>
-                <img
-                    src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24}
-                    className='pointer'
-                />
+                <div className={unitsStyle.Accodian__TopRight}>
+                    {
+                        isNoticeBannerVisible &&
+                        <NoticeBannerSmall
+                            bannerType={noticeBannerProps?.bannerType}
+                            text={noticeBannerProps?.text}
+                        />
+                    }
+                    <div className="spacing-32" />
+                    <img
+                        src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24}
+                        className='pointer'
+                    />
+                </div>
             </div>
             {
                 isContentOpen &&
                 <div className={unitsStyle.Accodian__BottomWrapper}>
-                    <ContentComp compProps={compProps} />
+                    <ContentComp compProps={compProps} noticeBannerProps={noticeBannerProps} />
                 </div>
             }
         </div>

@@ -6,8 +6,9 @@ import { Link, Outlet, useNavigate, useParams, useSearchParams, useLocation } fr
 import { useEffect, useState } from 'react';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import { postAdminRedirect } from "../apis/api/auth/api";
-import { storeInitData } from "../apis/services/init";
+import { storeInitData, getPlanType } from "../apis/services/init";
 import ScrollToTop from '../components/Units/ScrollToTop';
+import '../style/stepbywidget.css';
 
 const Main = () => {
     const navigate = useNavigate();
@@ -16,7 +17,6 @@ const Main = () => {
     const queryString = window.location.search;
     const [searchParams, setSearchParams] = new useSearchParams(queryString);
     const [isLogin, setIsLogin] = useState(false);
-    const [tryLogout, setTryLogout] = useState(false);
     const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
     const [clientWidth, setClientWidth] = useState(0);
     const [activeSubMenu, setActiveSubMenu] = useState(null);
@@ -103,6 +103,24 @@ const Main = () => {
         } else if (partnerId) {
             setIsLogin(true);
         }
+        // StepBy
+        if (window.StepBy) {
+            /* console.log("STEPBY: init")
+            window.StepBy.init('9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A');
+            console.log("STEPBY: set user properties")
+            window.StepBy.setUserProperties(partnerId, {
+                email: sessionStorage.getItem('email'),
+                shopId: sessionStorage.getItem('sid'),
+                partnerType: sessionStorage.getItem('ptt'),
+            }) 
+            console.log("STEPBY: set group properties")
+            const stepByGroupName = getPlanType(Number(userAccessLevel), Number(initializeState));
+            window.StepBy.setGroup(stepByGroupName, {}) */
+            /* console.log("STEPBY: start personalized checklist")
+            window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4") */
+        } else {
+            console.warn("StepBy SDK not found");
+        }
     }, []);
 
     const handleNavigate = (path, state) => {
@@ -111,16 +129,6 @@ const Main = () => {
 
     const handleToggleSubMenu = (id) => {
         setActiveSubMenu(activeSubMenu === id ? null : id);
-    }
-
-    const handleLogout = (e) => {
-        e.preventDefault();
-        const target = e.currentTarget.id;
-
-        if (target === 'menu7') {
-            sessionStorage.clear();
-            navigate('/login')
-        }
     }
 
     return (
@@ -194,7 +202,19 @@ const Main = () => {
                                                     </div>
                                                 )
                                             ))}
+                                            {/* <div>
+                                                <button onClick={() => {
+                                                    window.StepBy.restartPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
+                                                }}>
+                                                    StepBy 튜토리얼 시작
+                                                </button>
+                                            </div> */}
                                         </div>
+                                        <div className='spacing-16'/>
+                                        <div
+                                            id="stepby-widget"
+                                            data-stepby-onboarding-id="3932ddca-355a-4479-96d3-115e31f9b3de"
+                                        ></div>
                                     </div>
                                     <div>
                                         <TimerBanner userAccessLevel={Number(userAccessLevel)} initializeState={Number(initializeState)} />

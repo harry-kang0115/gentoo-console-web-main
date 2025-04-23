@@ -137,7 +137,7 @@ export const ChatPreview = () => {
             </div>
             {
                 isPromptVisible &&
-                <CustomPrompt />
+                <CustomPrompt />    
             }
         </div>
     )
