@@ -71,6 +71,11 @@ const Setting = () => {
     const handleLogout = (e) => {
         e.preventDefault();
         sessionStorage.clear();
+        if (window.StepBy) {
+            window.StepBy.clearPersonalizedChecklist();
+        } else {
+            console.warn("StepBy SDK not found");
+        }
         navigate('/login')
     }
     

@@ -67,6 +67,43 @@
                 background: $color-gray-100;
             }
         }
+
+        &__RightSection {
+            display: flex;
+            position: relative;
+            width: fit-content;
+            min-width: 443px;
+            height: 70px;
+            border-bottom: 1px solid $color-gray-300;
+        }
+    }
+
+    &__Download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: fit-content;
+        height: 100%;
+        
+        &__Btn {
+            display: flex;
+            width: fit-content;
+            height: fit-content;
+            align-items: center;
+            padding: 11px 10px;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
+            cursor: default;
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
     }
 
     &__Contents {

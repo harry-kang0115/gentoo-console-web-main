@@ -61,6 +61,7 @@ export const PosCustom = (props) => {
     const userAccessLevel = sessionStorage.getItem('l');
     const setUnsavedChanges = compProps.setUnsavedChanges;
     const navigate = useNavigate();
+    const deployBtnDisabled = compProps.deployBtnDisabled;
 
     const [isMobile, setIsMobile] = useState(false);
     const [fbPos, setFbPos] = useState(
@@ -211,8 +212,12 @@ export const PosCustom = (props) => {
                         <p className='h4 fc-white'>유료 전환하고 배포하기</p>
                     </button> :
                     <button 
-                        className={agentStyle.AgentCustom__Button} 
-                        onClick={() => setIsModalVisible(true)}
+                        className={deployBtnDisabled ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
+                        onClick={() => {
+                            if (!deployBtnDisabled) {
+                                setIsModalVisible(true)
+                            }
+                        }}
                     >
                         <p className='h4 fc-white'>배포</p>
                     </button>
