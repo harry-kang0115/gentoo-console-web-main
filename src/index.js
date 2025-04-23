@@ -23,7 +23,10 @@ import General from './components/Setting/General.jsx';
 import Plans from './components/Plans/Plans.jsx';
 import { TestRedirectSuccess, TestRedirectFail } from './components/Plans/TestRedirect.jsx';
 import { BillingLoading } from './components/Plans/BillingLoading.jsx';
+import Billing from './components/Setting/Billing.jsx';
+
 const basename = process.env.PUBLIC_URL;
+
 
 const routes = [
   {
@@ -79,6 +82,10 @@ const routes = [
       {
         path: 'test-redirect-fail',
         element: <TestRedirectFail />,
+      },
+      {
+        path: 'billing',
+        element: <Billing />,
       }
     ]
   },
