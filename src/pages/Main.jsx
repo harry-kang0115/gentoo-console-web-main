@@ -213,7 +213,7 @@ const Main = () => {
                                         <div className='spacing-16'/>
                                         <div
                                             id="stepby-widget"
-                                            data-stepby-onboarding-id="e4c895c4-2536-4163-a394-0ca5bdd307e4"
+                                            data-stepby-onboarding-id="3932ddca-355a-4479-96d3-115e31f9b3de"
                                         ></div>
                                     </div>
                                     <div>
