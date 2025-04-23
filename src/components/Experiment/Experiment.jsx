@@ -15,6 +15,7 @@ const Experiment = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
+    const initializeState = sessionStorage.getItem('initializeState');
     const [initExpSettings, setInitExpSettings] = useState();
     const [isContentOpen, setIsContentOpen] = useState(true);
     const [isToastVisible, setIsToastVisible] = useState(false);
@@ -75,6 +76,7 @@ const Experiment = () => {
         isContentOpen: isContentOpen,
         setIsContentOpen: setIsContentOpen,
         userAccessLevel: userAccessLevel,
+        initializeState: initializeState,
         setIsToastVisible: setIsToastVisible,
         setUnsavedChanges: setUnsavedChanges,
     }

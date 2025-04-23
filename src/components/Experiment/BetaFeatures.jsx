@@ -11,6 +11,7 @@ export const BetaFeatures = (props) => {
     const navigate = useNavigate();
     const setIsContentOpen = compProps.setIsContentOpen;
     const userAccessLevel = compProps.userAccessLevel;
+    const initializeState = compProps.initializeState;
     const initExpSettings = compProps.initExpSettings;
     const updateExpSetting = compProps.updateExpSetting;
     const setIsToastVisible = compProps.setIsToastVisible;
@@ -18,6 +19,7 @@ export const BetaFeatures = (props) => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const [tempExpSettings, setTempExpSettings] = useState(initExpSettings);    // 저장 버튼을 누르면 update
+    const dataTrainingState = (Number(userAccessLevel) === 0) && (Number(initializeState) === 1);
 
     const handleSwitchClick = (key) => {
         const newExpSettings = { ...tempExpSettings, [key]: { ...tempExpSettings[key], activated: !tempExpSettings[key].activated } };
@@ -54,9 +56,12 @@ export const BetaFeatures = (props) => {
                         <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
                     </div>
                     <img 
-                        src={tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                        className={expStyle.BetaFeatures__SwitchImg__active}
-                        onClick={() => {handleSwitchClick('detailedResponse')}}
+                        src={dataTrainingState ? '/img/units/switch-disabled-off.png' : (tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png')} 
+                        className={dataTrainingState ? expStyle.BetaFeatures__SwitchImg__disabled : expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {
+                            if (dataTrainingState) return;
+                            handleSwitchClick('detailedResponse')
+                        }}
                         alt=''
                     />
                 </div>
@@ -83,9 +88,12 @@ export const BetaFeatures = (props) => {
                         }
                     </div>
                     <img 
-                        src={tempExpSettings?.customPrompt?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                        className={expStyle.BetaFeatures__SwitchImg__active}
-                        onClick={() => {handleSwitchClick('customPrompt')}}
+                        src={dataTrainingState ? '/img/units/switch-disabled-off.png' : (tempExpSettings?.customPrompt?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png')} 
+                        className={dataTrainingState ? expStyle.BetaFeatures__SwitchImg__disabled : expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {
+                            if (dataTrainingState) return;
+                            handleSwitchClick('customPrompt')
+                        }}
                         alt=''
                     />
                 </div>
@@ -97,22 +105,26 @@ export const BetaFeatures = (props) => {
                         <p className='h10 fc-gray-500'>{tempExpSettings?.warningMessage?.description}</p>
                     </div>
                     <img 
-                        src={tempExpSettings?.warningMessage?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
-                        className={expStyle.BetaFeatures__SwitchImg__active}
-                        onClick={() => {handleSwitchClick('warningMessage')}}
+                        src={dataTrainingState ? '/img/units/switch-disabled-off.png' : (tempExpSettings?.warningMessage?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png')} 
+                        className={dataTrainingState ? expStyle.BetaFeatures__SwitchImg__disabled : expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {
+                            if (dataTrainingState) return;
+                            handleSwitchClick('warningMessage')
+                        }}
                         alt=''
                     />
                 </div>
             </div>
             <div className={agentStyle.AgentCustom__ButtonWrap__betaFeatures}>
                 <button 
-                    className={agentStyle.AgentCustom__Button} 
+                    className={dataTrainingState ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button} 
                     onClick={() => {
+                        if (dataTrainingState) return;
                         handleSaveButtonClick();
                         setIsContentOpen(false);
                     }}
                 >
-                    <p className='h4 fc-white'>저장</p>
+                    <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>저장</p>
                 </button>
             </div>
         </>
