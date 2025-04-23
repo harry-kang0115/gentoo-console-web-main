@@ -14,28 +14,13 @@ import { NoticeBanner } from '../Units/NoticeBanner.jsx';
 import { BillingLoading } from './BillingLoading.jsx';
 
 const Plans = () => {
-    const userAccessLevel = sessionStorage.getItem('l');
-    const planBillingType = sessionStorage.getItem('planBillingType');
+    const [userAccessLevel, setUserAccessLevel] = useState(sessionStorage.getItem('l'));
+    const [planBillingType, setPlanBillingType] = useState(sessionStorage.getItem('planBillingType'));
     const ptid = sessionStorage.getItem('ptid');
     const shopId = sessionStorage.getItem('sid');
     const ptt = sessionStorage.getItem('ptt');
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
-    const [modalState, setModalState] = useState({status: false, ctaLink: ''});
-    const [selectedPlanId, setSelectedPlanId] = useState(0);
-    const [paymentStatus, setPaymentStatus] = useState(null); // 'success', 'fail', or null (e.g. { status: 'success', params: res })
-    const [paymentInfo, setPaymentInfo] = useState({
-        amount: 50000,
-        shopId: shopId,
-        itemName: '요금제 결제',
-        orderId: null,
-        paymentStatus: paymentStatus,
-        setPaymentStatus: setPaymentStatus,
-        paymentKey: null,
-    });
-    // 토스 페이먼츠 심사 완료 전까지 사용할 분기 처리
-    const isProd = window.location.hostname === 'console.gentooai.com';
-    const isGentoo = ptid === '6718be2310310e41ab5276ef';
-    const useTypeform = isProd && !isGentoo;
+    const [currentPlanId, setCurrentPlanId] = useState(0);    // 현재 이용 중인 요금제 id
     // 토스 정기결제 카드등록 process 용
     const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
     const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
@@ -56,9 +41,9 @@ const Plans = () => {
 
     useEffect(() => {
         if (Number(userAccessLevel) > 3) {
-            setSelectedPlanId(0);   // 현재 expert 요금제 이상은 구현 x
+            setCurrentPlanId(0);   // 현재 expert 요금제 이상은 구현 x
         } else {
-            setSelectedPlanId(Number(userAccessLevel));
+            setCurrentPlanId(Number(userAccessLevel));
         }
     }, [userAccessLevel]);
 
@@ -72,30 +57,29 @@ const Plans = () => {
         }
     }, [authKey, planAuthKey]);
 
-    /* async function initializePayment() {
-        try {
-            // First get the customer key
-            const res = await requestBillingCustomerKey(shopId);
-            console.log("customerKey", res.customerKey);
-            setCustomerKey(res.customerKey);
-
-            // Then initialize payment with the customer key based on billingType
-            const tossPayments = await loadTossPayments(isMonthly ? monthlyClientKey : annualClientKey);
-            const payment = tossPayments.payment({
-                customerKey: res.customerKey,
-            });
-            setPayment(payment);
-        } catch (error) {
-            console.error("Error initializing payment:", error);
+    useEffect(() => {
+        if (authKey && billingLoadingDone && billingLoadingSuccess) {
+            setTimeout(() => {
+                const newAccessLevel = sessionStorage.getItem('l');
+                const newPlanBillingType = sessionStorage.getItem('planBillingType');
+                const newIsMonthly = newPlanBillingType === 'MONTHLY';
+                if (Number(newAccessLevel) > 3) {
+                    setCurrentPlanId(0);
+                } else {
+                    setCurrentPlanId(Number(newAccessLevel));
+                }
+                setUserAccessLevel(newAccessLevel);
+                setPlanBillingType(newPlanBillingType);
+                setIsMonthly(newIsMonthly);
+            }, 600);
         }
-    } */
+    }, [authKey, billingLoadingDone, billingLoadingSuccess])
 
     // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
     // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
     async function requestBillingAuth() {
         // initialize payment
         const res = await requestBillingCustomerKey(shopId);
-        console.log("customerKey", res.customerKey);
         const tossPayments = await loadTossPayments(isMonthly ? monthlyClientKey : annualClientKey);
         const payment = tossPayments.payment({
             customerKey: res.customerKey,
@@ -128,38 +112,17 @@ const Plans = () => {
                     setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});
                     setModalState({status: true, ctaLink: plan.ctaLink});
                 }) */
-            // 토스 페이먼츠 심사 완료 전까지 사용할 분기 처리
-            if (useTypeform) {
-                setModalState({status: true, ctaLink: plan.ctaLink});
-            } else {
-                setSearchParams({}, { replace: true });
-                requestBillingAuth();
-            }
+            sessionStorage.setItem('clickedCtaInfo', JSON.stringify({
+                planType: plan.name.toUpperCase(),
+                billingType: isMonthly ? 'MONTHLY' : 'ANNUAL',
+            }));
+            setSearchParams({}, { replace: true });
+            requestBillingAuth();
         }
-    }
-
-    const handleCloseModal = () => {
-        setModalState({status: false, ctaLink: ''});
-        setPaymentStatus(null); // Reset payment status when closing modal
     }
 
     return (
         <>
-        {   modalState.status && (
-                <div className={plansStyle.CtaModal__Overlay} onClick={handleCloseModal}>
-                    <div 
-                        className={plansStyle.CtaModal__Content} 
-                        onClick={e => e.stopPropagation()}
-                    >
-                        <iframe 
-                            src={modalState.ctaLink}
-                            className={plansStyle.CtaModal__Iframe}
-                            title="CTA Content"
-                        />
-                    </div>
-                </div>
-            )
-        }
         <div className={plansStyle.Plans__Container}>
             {
                 ((code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess)) ? (
@@ -177,7 +140,6 @@ const Plans = () => {
             {
                 (authKey && !billingLoadingDone && hasNewAuthKey) ? (
                     <BillingLoading 
-                        billingType={isMonthly ? 'monthly' : 'annual'} 
                         setBillingLoadingDone={setBillingLoadingDone}
                         setBillingLoadingSuccess={setBillingLoadingSuccess}
                     />
@@ -212,19 +174,19 @@ const Plans = () => {
                                 </div>
                                 {
                                     usagePlans.map((plan) => (
-                                        <div className={`${plansStyle.PlanCards__Card} ${plan.id === selectedPlanId ? plansStyle.selectedPlan__title : ''}`} key={plan.id}>
+                                        <div className={`${plansStyle.PlanCards__Card} ${plan.id === currentPlanId ? plansStyle.selectedPlan__title : ''}`} key={plan.id}>
                                             <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
                                                 <div className={plansStyle.PlanCards__PlanInfo__Description}>
                                                     <div className={plansStyle.PlanCards__PlanInfo__Name}>
-                                                        <p className={`h4 ${plan.id === selectedPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}>{plan.name}</p>
+                                                        <p className={`h4 ${plan.id === currentPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}>{plan.name}</p>
                                                         <img 
-                                                            src={plan.id === selectedPlanId ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png'} 
+                                                            src={plan.id === currentPlanId ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png'} 
                                                             alt='check' 
                                                             width={24}
                                                             height={24}
                                                         />
                                                     </div>
-                                                    <p className={`h12 ${plan.id === selectedPlanId ? 'fc-gray-500' : 'fc-gray-400'}`}>{plan.description}</p>
+                                                    <p className={`h12 ${plan.id === currentPlanId ? 'fc-gray-500' : 'fc-gray-400'}`}>{plan.description}</p>
                                                 </div>
                                                 <div className={plansStyle.PlanCards__PlanInfo__Details}>
                                                     <div style={{display: 'flex', alignItems: 'flex-end'}}>
@@ -235,11 +197,11 @@ const Plans = () => {
                                                 </div>
                                             </div>
                                             <div 
-                                                className={`${plansStyle.PlanCards__PlanCta} ${((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? plansStyle.selectedPlan__cta : ''}`}
-                                                onClick={() => handleCtaClick(((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.id)}
+                                                className={`${plansStyle.PlanCards__PlanCta} ${((plan.id === currentPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? plansStyle.selectedPlan__cta : ''}`}
+                                                onClick={() => handleCtaClick(((plan.id === currentPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? null : plan.id)}
                                             >
-                                                <p className={((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? 'h6 fc-gray-500' : 'h6 fc-white'}>
-                                                    {((plan.id === selectedPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : (isProd && !isGentoo ? '문의하기' : '결제하기')}
+                                                <p className={((plan.id === currentPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? 'h6 fc-gray-500' : 'h6 fc-white'}>
+                                                    {((plan.id === currentPlanId) && (planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL'))) ? '사용중' : '결제하기'}
                                                 </p>
                                             </div>
                                         </div>
@@ -268,13 +230,13 @@ const Plans = () => {
                                                                 {
                                                                     item.itemValueIsText ? (
                                                                         item.subTableItemList.map((i) => (
-                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
                                                                                 <p className='h7 fc-gray-600'>{i.value}</p>
                                                                             </div>
                                                                         ))
                                                                     ) : (
                                                                         item.subTableItemList.map((i) => (
-                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
                                                                                 {
                                                                                     i.value && 
                                                                                     <img src='/img/units/check.png' alt='check' width={24} height={24} />}
@@ -312,13 +274,13 @@ const Plans = () => {
                                                                 {
                                                                     item.itemValueIsText ? (
                                                                         item.subTableItemList.map((i) => (
-                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
                                                                                 <p className='h7 fc-gray-600'>{i.value}</p>
                                                                             </div>
                                                                         ))
                                                                     ) : (
                                                                         item.subTableItemList.map((i) => (
-                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
+                                                                            <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
                                                                                 {
                                                                                     i.value && 
                                                                                     <img src='/img/units/check.png' alt='check' width={24} height={24} />}
