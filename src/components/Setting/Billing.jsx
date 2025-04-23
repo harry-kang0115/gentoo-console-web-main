@@ -57,7 +57,7 @@ const Billing = () => {
             .catch((err) => {
                 console.error("Error while calling getBillingHistory api: ", err);
             })
-    }, []);
+    }, [billingLoadingDone]);
 
     useEffect(() => {
         if (minHeightWrapRef.current) {

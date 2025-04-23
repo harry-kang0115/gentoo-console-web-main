@@ -20,7 +20,6 @@ export const BillingLoading = (props) => {
         if (billingReplace) {
             requestBillingKeyReplace(shopId, authKey, customerKey)
                 .then((res) => {
-                    console.log(res);
                     if (res.success) {
                         setTimeout(() => {
                             setBillingLoadingDone(true);
@@ -39,7 +38,6 @@ export const BillingLoading = (props) => {
         } else {
             requestBillingKey(shopId, authKey, customerKey, clickedCtaInfo?.planType, clickedCtaInfo?.billingType)
             .then((res) => {
-                console.log(res);
                 if (res.success) {
                     setTimeout(() => {
                         setBillingLoadingDone(true);
