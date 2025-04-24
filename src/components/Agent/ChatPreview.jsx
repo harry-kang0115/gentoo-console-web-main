@@ -5,10 +5,12 @@ import { LogMonitor } from '../Units/LogMonitor';
 import CustomPrompt from '../Units/CustomPrompt';
 import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
 import { ConfirmModal } from '../Units/Modal';
+import { useNavigate } from 'react-router-dom';
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
     const [networkLog, setNetworkLog] = useState([]);
+    const navigate = useNavigate();
     
     if (isOnboardingDone === null) {
         sessionStorage.setItem('onboard', true)
