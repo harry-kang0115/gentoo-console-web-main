@@ -1,27 +1,54 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { requestBillingKey } from '../../apis/api/payment/api';
+import { requestBillingKey, requestBillingKeyReplace } from '../../apis/api/payment/api';
+import { getAccountInfo } from '../../apis/api/auth/api';
 import plansStyle from '../../style/plans.module.css';
-
+import { storeInitData } from '../../apis/services/init';
 export const BillingLoading = (props) => {
 
-    const { billingType, setBillingLoadingDone, setBillingLoadingSuccess } = props;
+    const { billingReplace = false, setBillingLoadingDone, setBillingLoadingSuccess } = props;
     const queryString = window.location.search;
     const [searchParams, setSearchParams] = new useSearchParams(queryString);
 
     const customerKey = searchParams.get('customerKey');
     const authKey = searchParams.get('authKey');
     const shopId = sessionStorage.getItem('sid');
+    const ptid = sessionStorage.getItem('ptid');
+    const clickedCtaInfo = JSON.parse(sessionStorage.getItem('clickedCtaInfo')) || null;
 
     useEffect(() => {
-        requestBillingKey(shopId, authKey, customerKey, billingType)
+        if (billingReplace) {
+            requestBillingKeyReplace(shopId, authKey, customerKey)
+                .then((res) => {
+                    if (res.success) {
+                        setTimeout(() => {
+                            setBillingLoadingDone(true);
+                            setBillingLoadingSuccess(true);
+                        }, 500);
+                    } else {
+                        setBillingLoadingDone(true);
+                        setBillingLoadingSuccess(false);
+                    }
+                })
+                .catch((err) => {
+                    console.log("requestBillingKeyReplace error: ", err);
+                    setBillingLoadingDone(true);
+                    setBillingLoadingSuccess(false);
+                })
+        } else {
+            requestBillingKey(shopId, authKey, customerKey, clickedCtaInfo?.planType, clickedCtaInfo?.billingType)
             .then((res) => {
-                console.log(res);
                 if (res.success) {
                     setTimeout(() => {
                         setBillingLoadingDone(true);
                         setBillingLoadingSuccess(true);
-                    }, 800);
+                        // update user info
+                        getAccountInfo(ptid)
+                            .then(res => storeInitData(res))
+                            .catch((err) => {
+                                console.log("getAccountInfo error: ", err);
+                            })
+                    }, 500);
                 } else {
                     setBillingLoadingDone(true);
                     setBillingLoadingSuccess(false);
@@ -32,6 +59,10 @@ export const BillingLoading = (props) => {
                 setBillingLoadingDone(true);
                 setBillingLoadingSuccess(false);
             })
+            .finally(() => {
+                sessionStorage.removeItem('clickedCtaInfo');
+            })
+        }
     }, []);
 
     return (
