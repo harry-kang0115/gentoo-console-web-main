@@ -63,7 +63,7 @@ export const ChatPreview = () => {
                         <div className='spacing-24' />
                         <button 
                             className={chatPreviewStyle.ChatPreview__Block__button}
-                            onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}
+                            onClick={() => navigate('/setting/plans')}
                         >
                             <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
                                 <p className='h6 fc-prim-800'>유료 전환 신청하기</p>
