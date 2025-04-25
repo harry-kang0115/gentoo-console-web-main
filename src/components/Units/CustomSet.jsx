@@ -9,17 +9,6 @@ import { CustomColorPicker } from './CustomColorPicker';
 export const LogoInput = (props) => {
     const {initLogo, updateSetting, avatarList, selectedAvatarId, setSelectedAvatarId, setPreviewState} = props;
     const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
-    
-    const checkFileSize = (e) => {
-        const fileSize = e.target?.files[0]?.size;
-        const sizeToMB = (fileSize / (1024 * 1024)).toFixed(1);
-
-        if (sizeToMB > 2) {
-            alert('2MB 이하 파일만 업로드 가능합니다');
-        } else {
-            uploadImg(e.target?.files[0], updateSetting);
-        }
-    }
 
     const handlePickerClose = (e) => {
         e?.stopPropagation();
@@ -45,7 +34,7 @@ export const LogoInput = (props) => {
                         className={customStyle.CustomSet__LogoInput__Img}
                         alt='logo-selection'
                     />
-                    <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={80} height={80} alt='avatar'/>
+                    <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.profileAsset} width={80} height={80} alt='avatar'/>
                     {
                         avatarPickerVisible &&
                         <>
@@ -55,14 +44,15 @@ export const LogoInput = (props) => {
                                     avatarList.map((avatar) => {
                                         return (
                                             <div 
-                                                className={`${selectedAvatarId === avatar.id ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
-                                                key={avatar.id} 
+                                                className={`${selectedAvatarId === avatar.avatarId ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
+                                                key={avatar.avatarId} 
                                                 onClick={() => {
                                                     setPreviewState('loading');
-                                                    setSelectedAvatarId(avatar.id)
+                                                    setSelectedAvatarId(avatar.avatarId)
+                                                    updateSetting('avatar', avatar);
                                                 }}
                                             >
-                                                <img src={avatar.profileImg} width={40} height={40} alt='avatar'/>
+                                                <img src={avatar.profileAsset} width={40} height={40} alt='avatar'/>
                                             </div>
                                         )
                                     })

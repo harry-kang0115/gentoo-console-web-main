@@ -143,7 +143,7 @@ export const PosCustom = (props) => {
                                 />
                                 <div className='spacing-6'/>
                                 <img 
-                                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg}
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
                                     style={{ width: '45px', height: '45px', padding: '4.5px' }}
                                     alt='mobile floating button'
                                 />
@@ -166,7 +166,7 @@ export const PosCustom = (props) => {
                                 />
                                 <div className='spacing-6'/>
                                 <img 
-                                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg}
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
                                     style={{ width: '60px', height: '60px', padding: '6px' }}
                                     alt='desktop floating button'
                                 />

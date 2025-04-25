@@ -75,7 +75,50 @@ export const chatBotInitSettings = {
         left: null,
         right: 0,
     },
+    avatar: {
+        profileAsset: '',
+        floatingAsset: '',
+        loadingAsset: {
+            expand: '',
+            shrink: ''
+        },
+        avatarId: '',
+        type: ''
+    }
 };
+
+export const defaultAvatarList = [
+    {
+        profileAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-profile.png",
+        floatingAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/floading-anime-default.lottie",
+        loadingAsset: {
+            expand: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-loading-expand.gif",
+            shrink: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-loading-shrink.gif"
+        },
+        avatarId: "680b4165061333ad08dca053",
+        type: "STANDARD"
+    },
+    {
+        profileAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type1/bubble1-profile.png",
+        floatingAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type1/floating-anime-bubble1.lottie",
+        loadingAsset: {
+            expand: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type1/bubble1-loading-expand.gif",
+            shrink: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type1/bubble1-loading-shrink.gif"
+        },
+        avatarId: "680b416531c9f41a8c60851c",
+        type: "STANDARD"
+    },
+    {
+        profileAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type2/bubble2-profile.png",
+        floatingAsset: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type2/floating-anime-bubble2.lottie",
+        loadingAsset: {
+            expand: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type2/bubble2-loading-expand.gif",
+            shrink: "https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/type2/bubble2-loading-shrink.gif"
+        },
+        avatarId: "680b4165062c2f1be2c5e87e",
+        type: "STANDARD"
+    },
+]
 
 export const experimentInitSettings = {
     detailedResponse: {

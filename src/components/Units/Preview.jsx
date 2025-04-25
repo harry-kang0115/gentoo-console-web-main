@@ -31,7 +31,7 @@ export const Preview = (props) => {
                                 </div>
                                 <div className='spacing-16'/>
                                 <div className={previewStyle.Preview__Greeting}>
-                                    <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={32} height={32}/>
+                                    <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.profileAsset} width={32} height={32}/>
                                     <div className='spacing-8' />
                                     <div className={previewStyle.Preview__BubbleWrap}>
                                         <p className='h13 fc-gray-500'>{initSettings?.name}</p>
@@ -54,7 +54,7 @@ export const Preview = (props) => {
                             :
                             <>
                                 <div className={previewStyle.Preview__Greeting}>
-                                    <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={32} height={32}/>
+                                    <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.profileAsset} width={32} height={32}/>
                                     <div className='spacing-8' />
                                     <div className={previewStyle.Preview__BubbleWrap}>
                                         <p className='h13 fc-gray-500'>{initSettings?.name}</p>
@@ -83,13 +83,13 @@ export const Preview = (props) => {
                                     <>
                                         <div className='spacing-16'/>
                                         <div className={previewStyle.Preview__Greeting}>
-                                            <img src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.profileImg} width={32} height={32}/>
+                                            <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.profileAsset} width={32} height={32}/>
                                             <div className='spacing-8' />
                                             <div className={previewStyle.Preview__BubbleWrap}>
                                                 <p className='h13 fc-gray-500'>{initSettings?.name}</p>
                                                 <div className='spacing-4' />
                                                 <div className={previewStyle.Preview__Bubble__bot}>
-                                                    <img src='/img/units/loading-ani-S.gif' width={39} height={19} alt='loading' />
+                                                    <img src='/img/units/preview-typing-ani.gif' width={39} height={19} alt='loading' />
                                                 </div>
                                             </div>
                                         </div>
@@ -135,8 +135,7 @@ export const Preview = (props) => {
                             :
                             <>
                             <div className={previewStyle.Preview__Display__Contents}>
-                                {/* 임시 gif */}
-                                <img src='/img/units/loading-ani-L.gif' width={320} height={142} alt='loading' />
+                                <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.loadingAsset.expand} width={320} height={142} alt='loading' />
                             </div>
                             <div className='spacing-4'/>
                             </>
@@ -217,7 +216,7 @@ export const Preview = (props) => {
             <div className='spacing-8'/>
             <div className={previewStyle.Preview__FloatingButton}>
                 <img 
-                    src={avatarList.find(avatar => avatar.id === selectedAvatarId)?.fbImg} 
+                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset} 
                     width={94} 
                     height={94} 
                     alt='floating-button'
