@@ -1,41 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import deployPreviewStyle from '../style/deployPreview.module.css';
+import { fetchDesignModeSetting } from "../apis/services/create/api";
 
 const DeployPreview = () => {
     const [searchParams] = useSearchParams();
+    const shopId = sessionStorage.getItem('sid');
     const isMobile = searchParams.get('isMobile') === 'true';
     const posX = searchParams.get('posX') || 0;
     const posY = searchParams.get('posY') || 66;
-    const avatarId = Number(searchParams.get('avatarId')) || 1;
+    const avatarId = Number(searchParams.get('avatarId'));
+    const [avatarList, setAvatarList] = useState([]);
 
-    const avatarList = [
-        {
-            id: 1,
-            name: '기본 아바타',
-            fbImg: '/img/units/preview-fb-default.png'
-        },
-        {
-            id: 2,
-            name: '아바타2',
-            fbImg: '/img/units/avatar-bubble1.png'
-        },
-        {
-            id: 3,
-            name: '아바타3',
-            fbImg: '/img/units/avatar-bubble1.png'
-        },
-        {
-            id: 4,
-            name: '아바타4',
-            fbImg: '/img/units/avatar-bubble1.png'
-        },
-        {
-            id: 5,
-            name: '아바타5',
-            fbImg: '/img/units/avatar-bubble1.png'
-        }
-    ]
+    useEffect(() => {
+        fetchDesignModeSetting(shopId)
+            .then(res => {
+                setAvatarList(res.avatarList);
+            })
+    }, [])
 
     return (
         <>
@@ -63,7 +45,7 @@ const DeployPreview = () => {
                         />
                         <div className='spacing-8'/>
                         <img 
-                            src={avatarList.find(avatar => avatar.id === avatarId)?.fbImg}
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
                             alt="gentoo-floating-preview"
                             width={60}
                             height={60}
@@ -93,7 +75,7 @@ const DeployPreview = () => {
                         />
                         <div className='spacing-8'/>
                         <img 
-                            src={avatarList.find(avatar => avatar.id === avatarId)?.fbImg}
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
                             alt="gentoo-floating-preview"
                             width={80}
                             height={80}

@@ -21,27 +21,27 @@ export const AgentCustom = (props) => {
     example = JSON.parse(example);
     const setIsNoticeBannerVisible = noticeBannerProps?.setIsVisible;
 
-    const [carouselVisible, setCarouselVisible] = useState(false);
+    const [previewState, setPreviewState] = useState('default');        // default, loading, carousel 화면
 
     return (
         <div className={agentStyle.AgentCustom__Container}>
             <div className={agentStyle.AgentCustom__Wrap}>
                 <div className={agentStyle.AgentCustom__Left}>
-                    <Preview initSettings={initSettings} carouselVisible={carouselVisible} avatarList={avatarList} selectedAvatarId={selectedAvatarId} />
+                    <Preview initSettings={initSettings} previewState={previewState} avatarList={avatarList} selectedAvatarId={selectedAvatarId} />
                 </div>
                 <div className='spacing-48' />
                 <div className={agentStyle.AgentCustom__Right}>
-                    <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} avatarList={avatarList} selectedAvatarId={selectedAvatarId} setSelectedAvatarId={setSelectedAvatarId} />
+                    <LogoInput initLogo={initSettings?.profileImg} updateSetting={updateSetting} avatarList={avatarList} selectedAvatarId={selectedAvatarId} setSelectedAvatarId={setSelectedAvatarId} setPreviewState={setPreviewState} />
                     <div className='spacing-24' />
-                    <NameInput initName={initSettings?.name} updateSetting={updateSetting} />
+                    <NameInput initName={initSettings?.name} updateSetting={updateSetting} setPreviewState={setPreviewState}/>
                     <div className='spacing-24' />
-                    <ColorInput initColor={initSettings?.colorCode} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
+                    <ColorInput initColor={initSettings?.colorCode} updateSetting={updateSetting} setPreviewState={setPreviewState}/>
                     <div className='spacing-24' />
-                    <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting}/>
+                    <GreetingInput initGreeting={initSettings?.greetingMessage} updateSetting={updateSetting} setPreviewState={setPreviewState}/>
                     <div className='spacing-24' />
-                    <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} partnerId={partnerId} setIsNoticeBannerVisible={setIsNoticeBannerVisible}/>
+                    <ExamplesInput initExamples={initSettings?.examples} updateSetting={updateSetting} partnerId={partnerId} setIsNoticeBannerVisible={setIsNoticeBannerVisible} setPreviewState={setPreviewState}/>
                     <div className='spacing-24' /> 
-                    <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setCarouselVisible={setCarouselVisible}/>
+                    <CarouselTypeInput initCarouselType={initSettings?.carouselType} updateSetting={updateSetting} setPreviewState={setPreviewState}/>
                     <div className='spacing-48' />
                     <div className={agentStyle.AgentCustom__ButtonWrap}>
                         <button 

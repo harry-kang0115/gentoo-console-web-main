@@ -146,3 +146,17 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
         console.error(`Error while calling updateExperimentInfo api: ${error}`);
     }
 }
+
+export const fetchDesignModeSetting = async (shopId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_DESIGN_MODE_SETTING_URL + `/${shopId}`,
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling fetchDesignModeSetting api: ${error}`);
+    }
+}
