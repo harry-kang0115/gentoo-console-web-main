@@ -7,7 +7,7 @@ import { generateStartExample } from '../../apis/services/create/api';
 import { CustomColorPicker } from './CustomColorPicker';
 
 export const LogoInput = (props) => {
-    const {initLogo, updateSetting, avatarList, selectedAvatarId, setSelectedAvatarId} = props;
+    const {initLogo, updateSetting, avatarList, selectedAvatarId, setSelectedAvatarId, setPreviewState} = props;
     const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
     
     const checkFileSize = (e) => {
@@ -50,19 +50,24 @@ export const LogoInput = (props) => {
                         avatarPickerVisible &&
                         <>
                         <div className={customStyle.CustomSet__LogoInput__AvatarPicker}>
-                            {
-                                avatarList.map((avatar) => {
-                                    return (
-                                        <div 
-                                            className={`${selectedAvatarId === avatar.id ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
-                                            key={avatar.id} 
-                                            onClick={() => setSelectedAvatarId(avatar.id)}
-                                        >
-                                            <img src={avatar.profileImg} width={40} height={40} alt='avatar'/>
-                                        </div>
-                                    )
-                                })
-                            }
+                            <div className={customStyle.CustomSet__LogoInput__AvatarItems}>
+                                {
+                                    avatarList.map((avatar) => {
+                                        return (
+                                            <div 
+                                                className={`${selectedAvatarId === avatar.id ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
+                                                key={avatar.id} 
+                                                onClick={() => {
+                                                    setPreviewState('loading');
+                                                    setSelectedAvatarId(avatar.id)
+                                                }}
+                                            >
+                                                <img src={avatar.profileImg} width={40} height={40} alt='avatar'/>
+                                            </div>
+                                        )
+                                    })
+                                }
+                            </div>
                         </div>
                         <div 
                             className={customStyle.CustomSet__LogoInput__AvatarPickerClose} 
@@ -79,7 +84,7 @@ export const LogoInput = (props) => {
 }
 
 export const NameInput = (props) => {
-    const {initName, updateSetting} = props;
+    const {initName, updateSetting, setPreviewState} = props;
 
     return (
         <div className={customStyle.CustomSet__Container}>
@@ -90,7 +95,12 @@ export const NameInput = (props) => {
                     type='text' 
                     defaultValue={initName}
                     className={customStyle.CustomSet__TextInput}
-                    onChange={(e) => updateSetting('name', e.target.value)}
+                    onChange={(e) => {
+                        updateSetting('name', e.target.value);
+                    }}
+                    onFocus={() => {
+                        setPreviewState('default');
+                    }}
                 />
             </div>
         </div>
@@ -98,7 +108,7 @@ export const NameInput = (props) => {
 }
 
 export const ColorInput = (props) => {
-    const {initColor, updateSetting, setCarouselVisible} = props;
+    const {initColor, updateSetting, setPreviewState} = props;
     const [background, setBackground] = useState(initColor);
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
@@ -130,7 +140,7 @@ export const ColorInput = (props) => {
         copy[idx] = true;
         setSelected(idx);
         setOpenPicker(copy);
-        setCarouselVisible(false);
+        setPreviewState('default');
     }
 
     const handleClosePicker = (e) => {
@@ -187,7 +197,7 @@ export const ColorInput = (props) => {
 }
 
 export const GreetingInput = (props) => {
-    const {initGreeting, updateSetting} = props;
+    const {initGreeting, updateSetting, setPreviewState} = props;
 
     return (
         <div className={customStyle.CustomSet__Container}>
@@ -198,7 +208,12 @@ export const GreetingInput = (props) => {
                     type='text' 
                     defaultValue={initGreeting}
                     className={customStyle.CustomSet__TextInput}
-                    onChange={(e) => updateSetting('greetingMessage', e.target.value)}
+                    onChange={(e) => {
+                        updateSetting('greetingMessage', e.target.value);
+                    }}
+                    onFocus={() => {
+                        setPreviewState('default');
+                    }}
                 />
             </div>
         </div>
@@ -206,7 +221,7 @@ export const GreetingInput = (props) => {
 }
 
 export const ExamplesInput = (props) => {
-    const {initExamples, updateSetting, partnerId, setIsNoticeBannerVisible} = props;
+    const {initExamples, updateSetting, partnerId, setIsNoticeBannerVisible, setPreviewState} = props;
     const [examples, setExamples] = useState(
         initExamples?.map((text, idx) => {
             const lengthError = text.length < 1 || text.length > 30;
@@ -343,6 +358,7 @@ export const ExamplesInput = (props) => {
     }, [examples]);
 
     const handleAddExample = () => {
+        setPreviewState('default');
         if (examples.length < 7) {
             const newExample = {
                 id: Date.now(), // unique ID
@@ -485,9 +501,15 @@ export const ExamplesInput = (props) => {
                                                             textareaRefs.current.set(ex.id, el);
                                                         }
                                                     }}
+                                                    onFocus={() => {
+                                                        setPreviewState('default');
+                                                    }}
                                                 />
                                             </div>
-                                            <div onClick={() => handleGenerate(ex.id)}>
+                                            <div onClick={() => {
+                                                setPreviewState('default');
+                                                handleGenerate(ex.id);
+                                            }}>
                                                 <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
                                             </div> 
                                         </div>
@@ -535,7 +557,7 @@ export const ExamplesInput = (props) => {
 }
 
 export const CarouselTypeInput = (props) => {
-    const {initCarouselType, updateSetting, setCarouselVisible} = props;
+    const {initCarouselType, updateSetting, setPreviewState} = props;
     const [selected, setSelected] = useState(initCarouselType);
 
     const handleClickInput = (e) => {
@@ -543,7 +565,7 @@ export const CarouselTypeInput = (props) => {
         const value = e.target.value;
         updateSetting('carouselType', value);
         setSelected(value);
-        setCarouselVisible(true);
+        setPreviewState('carousel');
     }
 
     useEffect(() => {
