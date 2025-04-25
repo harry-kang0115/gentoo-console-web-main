@@ -643,6 +643,14 @@
             align-self: stretch;
         }
 
+        &__InputFieldGuide {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: flex-start;
+            flex: 1 0 0;
+        }
+
         &__ExWrap {
             display: flex;
             width: 100%;
@@ -664,7 +672,7 @@
                 @extend .CustomSet__ExInput__ExBox;
                 border: 2px solid $color-gray-300;
 
-                &:hover {
+                &:focus-within {
                     border: 2px solid $color-prim-800;
                 }
             }
@@ -688,6 +696,7 @@
         &__ExTextWrap {
             display: flex;
             align-items: center;
+            height: fit-content;
             flex: 1 0 0;
             cursor: default;
         }
@@ -695,8 +704,17 @@
         &__ExText {
             flex: 1 0 0;
             align-self: stretch;
-            overflow: visible;
             white-space: normal;
+            width: 100%;
+            resize: none;
+            padding: 4.5px;
+            box-sizing: border-box;
+            background: $color-gray-100;
+            border: none;
+            outline: none;
+            min-height: 28px;
+            height: 28px;
+            overflow: hidden;
         }
 
         &__ExRemove {
@@ -706,6 +724,11 @@
             justify-content: center;
             align-items: center;
             background: $color-white;
+        }
+
+        &__ExGuide {
+            display: flex;
+            align-items: center;
         }
 
         &__padding {
@@ -944,7 +967,6 @@
         &__Box {
             width: 198px;
             border-radius: 10px;
-            height: 147px;
             background: $color-white;
             padding: $spacing16 0;
         }
@@ -968,8 +990,7 @@
         &__Box {
             width: 198px;
             border-radius: 10px;
-            height: 140px;
-            background: $color-prim-100;
+            background: $color-gray-200;
             padding: $spacing12 $spacing16;
         }
 
@@ -980,7 +1001,7 @@
 
         &__CtaBtn {
             width: 100%;
-            height: 41px;
+            padding: 9px 0;
             border: 1px solid $color-gray-300;
             background: $color-white;
             border-radius: 8px;
@@ -1030,6 +1051,12 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+        justify-content: center;
+    }
+
+    &__TopRight {
+        display: flex;
+        align-items: center;
         justify-content: center;
     }
 
@@ -2065,6 +2092,22 @@
         &__warning {
             @extend .NoticeBanner__Container;
             background: #ffeeee;
+        }
+    }
+
+    &__Small {
+
+        &__Container {
+            display: flex;
+            width: fit-content;
+            padding: 7px $spacing16;
+            align-items: center;
+            border-radius: 8px;
+
+            &__warning {
+                @extend .NoticeBanner__Small__Container;
+                background: #ffeeee;
+            }
         }
     }
 }

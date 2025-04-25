@@ -54,6 +54,10 @@
 }
 .AgentCustom__Button__Inactive {
   background: #efefef;
+  cursor: not-allowed;
+}
+.AgentCustom__Button__Inactive p {
+  color: #999999;
 }
 
 /*# sourceMappingURL=agent.module.css.map */

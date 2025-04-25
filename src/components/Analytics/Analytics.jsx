@@ -50,7 +50,7 @@ const Analytics = () => {
             <Prep 
                 smallText={`더 나은 서비스를 위해 준비 중입니다.\n현재 준비 중인 기능은 하단의 버튼을 통해\n먼저 체험해 보실 수 있습니다.`}
                 betaBtn={true} 
-                betaBtnLink={'http://54.180.251.12:8502/'} 
+                betaBtnLink={'http://52.78.231.32:8502'} 
             />
         </div>
     )

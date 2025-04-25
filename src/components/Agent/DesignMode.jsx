@@ -23,6 +23,9 @@ const DesignMode = () => {
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
     const [unsavedChanges, setUnsavedChanges] = useState(false);
+    const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
+    const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
+    const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
     const [selectedAvatarId, setSelectedAvatarId] = useState(1);
 
     // 창 닫기 (document navigation) 감지 blocker
@@ -65,6 +68,7 @@ const DesignMode = () => {
 
     const sendQuery = () => {
         postScript(partnerId, chatbotId);
+        console.log(initSettings);
         updateChatbotInfo(partnerId, chatbotId, initSettings)
             .then(() => {
                 setIsModalVisible(false);
@@ -158,6 +162,14 @@ const DesignMode = () => {
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        deployBtnDisabled: deployBtnDisabled,
+    }
+
+    const agentNoticeBannerProps = {
+        isVisible: isAgentNoticeBannerVisible,
+        setIsVisible: setIsAgentNoticeBannerVisible,
+        bannerType: 'warning',
+        text: '수정 필요',
         avatarList: avatarList,
         selectedAvatarId: selectedAvatarId,
     }
@@ -188,7 +200,7 @@ const DesignMode = () => {
                             title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'} 
                             subText={'변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'} 
                             submitFunc={sendQuery} 
-                            cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
+                            cancelFunc={() => window.open('https://gentoo.gitbook.io/gentoo/sdk-web', "_blank")}
                             setIsModalVisible={setIsModalVisible}
                             confirmText={'네, 배포하기'}
                             cancelText={'아니요, 설치 가이드로 이동'}
@@ -216,6 +228,7 @@ const DesignMode = () => {
                         title={"채팅창 설정"}
                         badgeText={"Step 1"}
                         ContentComp={AgentCustom}
+                        noticeBannerProps={agentNoticeBannerProps}
                         compProps={chatProps}
                     />
                     <div className="spacing-32" />
@@ -223,7 +236,7 @@ const DesignMode = () => {
                         title={"위젯 설정"}
                         badgeText={"Step 2"}
                         ContentComp={WidgetSet}
-                        subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
+                        //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
                         compProps={widgetProps}
                     />
                 </div>

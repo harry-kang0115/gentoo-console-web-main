@@ -36,7 +36,13 @@ export const getErrorMessage = (location) => {
             'ready': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.',
             'expired': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.',
             'deployed': null,
-        }
+        },
+        '/home/experiment': {
+            'loading': '데이터 학습이 끝나면 실험실 기능을 활성화할 수 있습니다',
+            'ready': null,
+            'expired': null,
+            'deployed': null,
+        },
     }
 
     switch (location) {
@@ -48,6 +54,9 @@ export const getErrorMessage = (location) => {
             break;
         case '/home/analytics':
             text = textData["/home/analytics"][state];
+            break;
+        case '/home/experiment':
+            text = textData["/home/experiment"][state];
             break;
         default:
             break;

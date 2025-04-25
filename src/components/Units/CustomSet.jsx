@@ -206,17 +206,74 @@ export const GreetingInput = (props) => {
 }
 
 export const ExamplesInput = (props) => {
-    const {initExamples, updateSetting, partnerId} = props;
+    const {initExamples, updateSetting, partnerId, setIsNoticeBannerVisible} = props;
     const [examples, setExamples] = useState(
-        initExamples?.map((text, idx) => ({
-            id: idx + 1,
-            text,
-            generating: false,
-            error: false,
-        })) || []
+        initExamples?.map((text, idx) => {
+            const lengthError = text.length < 1 || text.length > 30;
+            return {
+                id: idx + 1,
+                text,
+                generating: false,
+                error: false,
+                lengthError: lengthError,         // 1자 이상, 30자 이하 체크
+            }
+        }) || []
     );
     const generatingText = "문장을 조립하고 있습니다...";
-    const [isError, setIsError] = useState(false);
+    // example input 사이즈 조정 용도
+    const textareaRefs = useRef(new Map());
+    const hiddenDivRefs = useRef(new Map());
+    const observerRefs = useRef(new Map());
+    const isAdjustingRefs = useRef(new Map());
+
+    const adjustTextareaHeight = (id, textarea, hiddenDiv) => {
+        if (!textarea || !hiddenDiv) return;
+        const adjusting = isAdjustingRefs.current.get(id);
+        if (adjusting) return;
+        
+        isAdjustingRefs.current.set(id, true);
+        
+        const parentWidth = textarea.parentElement.offsetWidth;
+        
+        const computedStyle = window.getComputedStyle(textarea);
+        Object.assign(hiddenDiv.style, {
+            width: `${parentWidth}px`,
+            padding: computedStyle.padding,
+            boxSizing: computedStyle.boxSizing,
+            lineHeight: computedStyle.lineHeight,
+            font: computedStyle.font,
+            whiteSpace: 'pre-wrap',
+            wordWrap: 'break-word',
+            overflowWrap: 'break-word',
+        });
+
+        hiddenDiv.textContent = textarea.value || '';
+        const newHeight = Math.max(28, hiddenDiv.scrollHeight);
+        
+        if (parseInt(textarea.style.height) !== newHeight) {
+            textarea.style.height = `${newHeight}px`;
+        }
+
+        requestAnimationFrame(() => {
+            isAdjustingRefs.current.set(id, false);
+        });
+    };
+
+    // adjustTextareaHeight 디바운싱 처리: timeout을 이용하여 한번만 일어나도록 함
+    const debouncedAdjustHeight = (() => {
+        const timeouts = new Map();
+        return (id, textarea, hiddenDiv) => {
+            if (timeouts.has(id)) {
+                clearTimeout(timeouts.get(id));
+            }
+            const timeoutId = setTimeout(() => {
+                adjustTextareaHeight(id, textarea, hiddenDiv);
+                timeouts.delete(id);
+            }, 0); 
+            
+            timeouts.set(id, timeoutId);
+        };
+    })();
 
     useEffect(() => {
         const newExamples = initExamples?.map((text, idx) => ({
@@ -224,6 +281,7 @@ export const ExamplesInput = (props) => {
             text,
             generating: false,
             error: false,
+            lengthError: false,
         })) || [];
 
         setExamples((prevExamples) => {
@@ -236,11 +294,52 @@ export const ExamplesInput = (props) => {
     }, [initExamples])
 
     useEffect(() => {
+        const setupRefs = () => {
+            examples.forEach((ex) => {
+                const textarea = textareaRefs.current.get(ex.id);
+                const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                const wrapper = textarea?.parentElement;
+        
+                if (textarea && hiddenDiv && wrapper && !observerRefs.current.has(ex.id)) {
+                    let lastWidth = wrapper.offsetWidth;
+                    
+                    const observer = new ResizeObserver(([entry]) => {
+                        const currentWidth = entry.contentRect.width;
+                        // Only trigger if width actually changed
+                        if (currentWidth !== lastWidth) {
+                            lastWidth = currentWidth;
+                            debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
+                        }
+                    });
+                    
+                    observer.observe(wrapper);
+                    observerRefs.current.set(ex.id, observer);
+                }
+            });
+        };
+
+        requestAnimationFrame(() => {
+            setupRefs();
+            examples.forEach((ex) => {
+                const textarea = textareaRefs.current.get(ex.id);
+                const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                if (textarea && hiddenDiv) {
+                    adjustTextareaHeight(ex.id, textarea, hiddenDiv);
+                }
+            });
+        });
+
         if (examples && examples.length > 0) {
-            const errorExamples = examples.filter(ex => ex.error);
-            setIsError(errorExamples.length !== 0);
+            const errorExamples = examples.filter(ex => ex.error || ex.lengthError);
+            setIsNoticeBannerVisible(errorExamples.length !== 0);
             updateSetting('examples', examples.map((ex) => ex.text));
         }
+
+        return () => {
+            observerRefs.current.forEach((observer) => observer.disconnect());
+            observerRefs.current.clear();
+            isAdjustingRefs.current.clear();
+        };
     }, [examples]);
 
     const handleAddExample = () => {
@@ -250,6 +349,7 @@ export const ExamplesInput = (props) => {
                 text: generatingText,
                 generating: true,
                 error: false,
+                lengthError: false,
             };
 
             setExamples(prevExamples => [...prevExamples, newExample]);
@@ -261,8 +361,8 @@ export const ExamplesInput = (props) => {
                             ex.id === newExample.id
                                 ? (
                                     newExampleText ?
-                                    { ...ex, text: newExampleText, generating: false, error: false } :
-                                    { ...ex, text: newExampleText, generating: false, error: true }
+                                    { ...ex, text: newExampleText, generating: false, error: false, lengthError: false } :
+                                    { ...ex, text: '', generating: false, error: true, lengthError: false }
                                 )
                                 : ex
                         )
@@ -272,7 +372,7 @@ export const ExamplesInput = (props) => {
                     setExamples((prev) =>
                         prev.map((ex) =>
                             ex.id === newExample.id
-                                ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                                ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                                 : ex
                         )
                     );
@@ -284,7 +384,7 @@ export const ExamplesInput = (props) => {
         setExamples((prev) =>
             prev.map((ex) =>
                 ex.id === id
-                    ? { ...ex, text: generatingText, generating: true, error: false }
+                    ? { ...ex, text: generatingText, generating: true, error: false, lengthError: false }
                     : ex
             )
         );
@@ -296,8 +396,8 @@ export const ExamplesInput = (props) => {
                         ex.id === id
                         ? (
                             newExampleText ?
-                            { ...ex, text: newExampleText, generating: false, error: false } : 
-                            { ...ex, text: newExampleText, generating: false, error: true }
+                            { ...ex, text: newExampleText, generating: false, error: false, lengthError: false } : 
+                            { ...ex, text: '', generating: false, error: true, lengthError: false }
                         )
                         : ex
                     )
@@ -307,7 +407,7 @@ export const ExamplesInput = (props) => {
                 setExamples((prev) =>
                     prev.map((ex) =>
                         ex.id === id
-                            ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                            ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                             : ex
                     )
                 );
@@ -332,29 +432,84 @@ export const ExamplesInput = (props) => {
                     {
                         examples?.map((ex, idx) => {
                             return (
-                                <div key={ex.id} className={customStyle.CustomSet__ExInput__ExWrap}>
-                                    <div key={ex.id} className={`${ex.error ? customStyle.CustomSet__ExInput__ExBox__error : customStyle.CustomSet__ExInput__ExBox__default}`}>
-                                        <div className={customStyle.CustomSet__ExInput__ExIndex}>
-                                            <p className='h9 fc-gray-500'>
-                                                {idx + 1}
-                                            </p>
+                                <div key={ex.id} className={customStyle.CustomSet__ExInput__InputFieldGuide}>
+                                    <div className={customStyle.CustomSet__ExInput__ExWrap}>
+                                        <div className={`${ex.error || ex.lengthError ? customStyle.CustomSet__ExInput__ExBox__error : customStyle.CustomSet__ExInput__ExBox__default}`}>
+                                            <div className={customStyle.CustomSet__ExInput__ExIndex}>
+                                                <p className='h9 fc-gray-500'>
+                                                    {idx + 1}
+                                                </p>
+                                            </div>
+                                            <div 
+                                                className={customStyle.CustomSet__ExInput__ExTextWrap}
+                                            >
+                                                <div 
+                                                    className="hidden-text-measure"
+                                                    ref={(el) => {
+                                                        if (el) {
+                                                            hiddenDivRefs.current.set(ex.id, el);
+                                                            el.style.cssText = `
+                                                                visibility: hidden;
+                                                                position: absolute;
+                                                                white-space: pre-wrap;
+                                                                word-wrap: break-word;
+                                                                overflow-wrap: break-word;
+                                                                overflow: hidden;
+                                                                width: 100%;
+                                                            `;
+                                                        }
+                                                    }}
+                                                />
+                                                <textarea 
+                                                    value={ex.text}
+                                                    className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}
+                                                    onChange={(e) => {
+                                                        const text = e.target.value;
+                                                        const lengthError = text.length < 1 || text.length > 30;
+                                                        setExamples(prev => 
+                                                            prev.map(item => 
+                                                                item.id === ex.id 
+                                                                    ? { ...item, text: e.target.value, error: false, lengthError: lengthError }
+                                                                    : item
+                                                            )
+                                                        );
+                                                    }}
+                                                    disabled={ex.generating}
+                                                    onInput={(e) => {
+                                                        const textarea = e.target;
+                                                        const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                                                        debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
+                                                    }}
+                                                    ref={(el) => {
+                                                        if (el) {
+                                                            textareaRefs.current.set(ex.id, el);
+                                                        }
+                                                    }}
+                                                />
+                                            </div>
+                                            <div onClick={() => handleGenerate(ex.id)}>
+                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
+                                            </div> 
                                         </div>
-                                        <div className={customStyle.CustomSet__ExInput__ExTextWrap}>
-                                            <p className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}>
-                                                {ex.text}
-                                            </p>
-                                        </div>
-                                        <div onClick={() => handleGenerate(ex.id)}>
-                                            <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
-                                        </div> 
+                                        <div className='spacing-8'/>
+                                        { examples?.length > 3 ? 
+                                            <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
+                                                <img src='/img/units/close.png' width={12} height={12} alt='' className='pointer'/> 
+                                            </div>
+                                            : 
+                                            <div className={customStyle.CustomSet__ExInput__padding}/>
+                                        }
                                     </div>
-                                    <div className='spacing-8'/>
-                                    { examples?.length > 3 ? 
-                                        <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
-                                            <img src='/img/units/close.png' width={12} height={12} alt='' className='pointer'/> 
+                                    {
+                                        (ex.error || ex.lengthError) &&
+                                        <>
+                                        <div className='spacing-6'/>
+                                        <div className={customStyle.CustomSet__ExInput__ExGuide}>
+                                            <img src='/img/units/input-error.png' width={16} height={16} alt=''/>
+                                            <div className='spacing-4'/>
+                                            <p className='h13 fc-warning'>{ex.error ? '생성에 실패했습니다. 다시 시도해 주세요' : '30자 이내로 입력해주세요'}</p>
                                         </div>
-                                        : 
-                                        <div className={customStyle.CustomSet__ExInput__padding}/>
+                                        </>
                                     }
                                 </div>
                             )
@@ -374,12 +529,6 @@ export const ExamplesInput = (props) => {
                     }
                 </div>
                 <div className='spacing-12' />
-                {
-                    isError ?
-                    <div className={customStyle.CustomSet__ExInput__ErrorWrap}>
-                        <p className='h13 fc-warning'>• 생성에 실패했습니다. 다시 시도해 주세요.</p>
-                    </div> : null
-                }
             </div>
         </div>
     )
