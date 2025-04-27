@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import previewStyle from '../../style/units.module.css';
 import { Carousel } from './Carousel';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export const Preview = (props) => {
     const {initSettings, previewState, avatarList, selectedAvatarId} = props;
@@ -215,11 +216,22 @@ export const Preview = (props) => {
             </div>
             <div className='spacing-8'/>
             <div className={previewStyle.Preview__FloatingButton}>
-                <img 
+                {/* <img 
                     src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset} 
                     width={94} 
                     height={94} 
                     alt='floating-button'
+                /> */}
+
+                {/* Lottie Block */}
+                <DotLottieReact
+                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                    autoplay={true}
+                    loop={true}
+                    style={{
+                        width: 94,
+                        height: 94
+                    }}
                 />
             </div>
         </div>
