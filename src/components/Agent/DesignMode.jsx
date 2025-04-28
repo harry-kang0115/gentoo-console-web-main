@@ -149,6 +149,8 @@ const DesignMode = () => {
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
         deployBtnDisabled: deployBtnDisabled,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
     }
 
     const agentNoticeBannerProps = {
@@ -156,8 +158,6 @@ const DesignMode = () => {
         setIsVisible: setIsAgentNoticeBannerVisible,
         bannerType: 'warning',
         text: '수정 필요',
-        avatarList: avatarList,
-        selectedAvatarId: selectedAvatarId,
     }
 
     return (

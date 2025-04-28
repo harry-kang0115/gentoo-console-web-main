@@ -39,7 +39,7 @@ const Billing = () => {
 
     useEffect(() => {
         if (accessLevel === '3') {
-            setPlanName('Enterprise');
+            setPlanName('Expert');
         } else if (accessLevel === '2') {
             setPlanName('Advanced');
         } else if (accessLevel === '1') {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import deployPreviewStyle from '../style/deployPreview.module.css';
 import { fetchDesignModeSetting } from "../apis/services/create/api";
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 const DeployPreview = () => {
     const [searchParams] = useSearchParams();
@@ -40,16 +41,19 @@ const DeployPreview = () => {
                             src='/img/units/designmode-fb-mb-bubble.png' 
                             alt="gentoo-floating-preview"
                             width={140}
-                            height={58}
+                            height={60}
                             style={{ paddingBottom: '2px'}}
                         />
                         <div className='spacing-8'/>
-                        <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
-                            alt="gentoo-floating-preview"
-                            width={60}
-                            height={60}
-                            style={{ padding: '6px'}}
+                        {/* Lottie Block */}
+                        <DotLottieReact
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            autoplay={true}
+                            loop={true}
+                            style={{
+                                width: 60,
+                                height: 60,
+                            }}
                         />
                     </div>
                 </div> :
@@ -70,16 +74,19 @@ const DeployPreview = () => {
                             src='/img/units/designmode-fb-dt-bubble.png' 
                             alt="gentoo-floating-preview"
                             width={180}
-                            height={58}
+                            height={62}
                             style={{ paddingBottom: '4px'}}
                         />
                         <div className='spacing-8'/>
-                        <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
-                            alt="gentoo-floating-preview"
-                            width={80}
-                            height={80}
-                            style={{ padding: '8px'}}
+                        {/* Lottie Block */}
+                        <DotLottieReact
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            autoplay={true}
+                            loop={true}
+                            style={{
+                                width: 80,
+                                height: 80,
+                            }}
                         />
                     </div>
                 </div>
