@@ -137,21 +137,20 @@ export const PosCustom = (props) => {
                                 style={{ '--fb-pos-bottom': mobileFbPos.bottom, '--fb-pos-right': mobileFbPos.right }}
                             >
                                 <img 
-                                    src="/img/units/designmode-fb-mb-bubble.png"
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-mb-bubble.png" : "/img/units/designmode-fb-mb-bubble-gray.png"}
                                     width={105}
-                                    height={45.5}
-                                    style={{ paddingBottom: '1.5px'}}
+                                    height={46.5}
+                                    style={{ paddingBottom: '3px'}}
                                     alt='mobile floating button'
                                 />
-                                <div className='spacing-6'/>
                                 {/* Lottie Block */}
                                 <DotLottieReact
                                     src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
                                     autoplay={true}
                                     loop={true}
                                     style={{
-                                        width: 45,
-                                        height: 45
+                                        width: 51,
+                                        height: 51
                                     }}
                                 />
                             </div>
@@ -165,21 +164,20 @@ export const PosCustom = (props) => {
                                 style={{ '--fb-pos-bottom': fbPos.bottom, '--fb-pos-right': fbPos.right }}
                             >
                                 <img 
-                                    src="/img/units/designmode-fb-dt-bubble.png"
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-dt-bubble.png" : "/img/units/designmode-fb-dt-bubble-gray.png"}
                                     width={135}
                                     height={48}
                                     style={{ paddingBottom: '4px'}}
                                     alt='desktop floating button'
                                 />
-                                <div className='spacing-6'/>
                                 {/* Lottie Block */}
                                 <DotLottieReact
                                     src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
                                     autoplay={true}
                                     loop={true}
                                     style={{
-                                        width: 60,
-                                        height: 60
+                                        width: 70,
+                                        height: 70
                                     }}
                                 />
                             </div>
