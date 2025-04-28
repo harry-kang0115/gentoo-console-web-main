@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import reportWebVitals from './reportWebVitals.js';
@@ -23,7 +23,11 @@ import General from './components/Setting/General.jsx';
 import Plans from './components/Plans/Plans.jsx';
 import { TestRedirectSuccess, TestRedirectFail } from './components/Plans/TestRedirect.jsx';
 import { BillingLoading } from './components/Plans/BillingLoading.jsx';
+import Billing from './components/Setting/Billing.jsx';
+
 const basename = process.env.PUBLIC_URL;
+
+
 const routes = [
   {
     path: '',
@@ -78,11 +82,11 @@ const routes = [
       {
         path: 'test-redirect-fail',
         element: <TestRedirectFail />,
+      },
+      {
+        path: 'billing',
+        element: <Billing />,
       }
-      /* { 현재의 Usage 를 Plans 으로 변경한 후, 새로운 Usage 페이지를 구현해야 함
-        path: 'usage',
-        element: <Usage />,
-      }, */
     ]
   },
   {

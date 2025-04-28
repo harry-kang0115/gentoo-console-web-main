@@ -20,7 +20,7 @@
 
     &__Left {
         min-width: 455px;
-        height: 735px;
+        height: 887px;
         border-radius: 10px;
         overflow: hidden;
         position: relative;
@@ -71,6 +71,11 @@
         &__Inactive {
             @extend .AgentCustom__Button;
             background: $color-gray-200;
+            cursor: not-allowed;
+
+            p {
+                color: $color-gray-500;
+            }
         }
     }
 }

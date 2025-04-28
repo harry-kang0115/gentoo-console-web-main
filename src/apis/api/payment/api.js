@@ -56,10 +56,30 @@ export const requestBillingCustomerKey = async (shopId) => {
     }
 }
 
-export const requestBillingKey = async (shopId, authKey, customerKey, billingType) => {
+export const requestBillingKey = async (shopId, authKey, customerKey, planType, billingType) => {
     try {
         const response = await axios.post(
             process.env.REACT_APP_BILLING_URL + '/billing-key/' + billingType,
+            {
+                shopId: shopId,
+                authKey: authKey,
+                customerKey: customerKey,
+                planType: planType,
+            },
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling requestBillingKey api: ${error}`);
+    }
+}   
+
+export const requestBillingKeyReplace = async (shopId, authKey,customerKey) => {
+    try {
+        const response = await axios.post(
+            process.env.REACT_APP_BILLING_URL + '/billing-key/replace',
             {
                 shopId: shopId,
                 authKey: authKey,
@@ -71,6 +91,20 @@ export const requestBillingKey = async (shopId, authKey, customerKey, billingTyp
         )
         return response.data;
     } catch (error) {
-        console.error(`Error while calling requestBillingKey api: ${error}`);
+        console.error(`Error while calling requestBillingKeyReplace api: ${error}`);
     }
-}   
+}
+
+export const getBillingHistory = async (shopId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_PAYMENT_URL + '/info/' + shopId,
+            {
+                headers: {}
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling getBillingHistory api: ${error}`);
+    }
+}

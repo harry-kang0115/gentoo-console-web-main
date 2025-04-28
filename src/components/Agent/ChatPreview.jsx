@@ -5,10 +5,12 @@ import { LogMonitor } from '../Units/LogMonitor';
 import CustomPrompt from '../Units/CustomPrompt';
 import { deployCustomPrompt, fetchCustomPrompt } from '../../apis/api/experiments/api';
 import { ConfirmModal } from '../Units/Modal';
+import { useNavigate } from 'react-router-dom';
 export const ChatPreview = () => {
     const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
     const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
     const [networkLog, setNetworkLog] = useState([]);
+    const navigate = useNavigate();
     
     if (isOnboardingDone === null) {
         sessionStorage.setItem('onboard', true)
@@ -19,7 +21,7 @@ export const ChatPreview = () => {
     const partnerType = sessionStorage.getItem('ptt');
     const initializeState = sessionStorage.getItem('initializeState');
     const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
-    const isPromptVisible = JSON.parse(sessionStorage.getItem('cpt'));
+    const isPromptVisible = Number(initializeState) === 1 ? false : JSON.parse(sessionStorage.getItem('cpt'));
     const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
     
     // params for chatUrl build-up
@@ -63,7 +65,7 @@ export const ChatPreview = () => {
                         <div className='spacing-24' />
                         <button 
                             className={chatPreviewStyle.ChatPreview__Block__button}
-                            onClick={() => window.open('https://whattime.co.kr/waddle/pricing-consult', "_blank")}
+                            onClick={() => navigate('/setting/plans')}
                         >
                             <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
                                 <p className='h6 fc-prim-800'>유료 전환 신청하기</p>
@@ -137,7 +139,7 @@ export const ChatPreview = () => {
             </div>
             {
                 isPromptVisible &&
-                <CustomPrompt />
+                <CustomPrompt />    
             }
         </div>
     )

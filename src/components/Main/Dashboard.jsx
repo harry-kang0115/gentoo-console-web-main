@@ -19,7 +19,7 @@ const Dashboard = () => {
     const [dashboardData, setDashboardData] = useState();
     const [noData, setNoData] = useState([false, false, false]);
 
-    const dbLineGraphLTextContents = ['총 장바구니 담기 건수', '총 장바구니 담기 금액', '총 구매건수', '총 구매 금액'];
+    const dbLineGraphLTextContents = ['장바구니 담기 상품 수', '장바구니 담기 금액', '구매 상품 수', '구매 상품 금액'];
     const dbBarGraphLTextContents = [{title: '채팅창 유입률', description: '젠투 노출 횟수 대비 채팅 유입 수'}, {title: '상품 클릭률', description: '대화 세션 수 대비 클릭 상품 수 (같은 상품을 여러 번 클릭해도 1회로 집계)'}, {title: '상품 구매율', description: '상품 클릭 수 대비 상품 구매수'}];
 
     const updateDashboardData = (key, newData) => {
@@ -185,6 +185,8 @@ const Dashboard = () => {
             <div className={dashboardStyle.DBGraphL__Container}>
                 <div className={dashboardStyle.DBGraphL__Header}>
                     <p className='h4 fc-gray-800'>구매, 장바구니 건수</p>
+                    <div className='spacing-4'/>
+                    <CustomTooltip tipText={"비회원 상태에서 상품 탐색  후 로그인하여 장바구니 담기 또는 결제를 진행한 경우 성과로 집계되지만, 비회원 상태에서 장바구니 담기 또는 결제를 진행하면 집계되지 않음"} />
                 </div>
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {

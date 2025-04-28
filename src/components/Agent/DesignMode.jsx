@@ -1,6 +1,6 @@
 import designModeStyle from '../../style/designMode.module.css';
 import { useEffect, useState } from "react";
-import { fetchChatbotInfo, updateChatbotInfo } from "../../apis/services/create/api";
+import { fetchChatbotInfo, updateChatbotInfo, fetchDesignModeSetting} from "../../apis/services/create/api";
 import { TopAccodian } from "../Units/Accodian"
 import { AgentCustom } from "./AgentCustom.jsx";
 import { WidgetSet } from "./WidgetSet";
@@ -15,6 +15,7 @@ import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
+    const shopId = sessionStorage.getItem('sid');
     const [initSettings, setInitSettings] = useState();
     //const [isContentOpen, setIsContentOpen] = useState([true, false]);
     const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
@@ -23,6 +24,11 @@ const DesignMode = () => {
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [clickedButton, setClickedButton] = useState([false, false]);
     const [unsavedChanges, setUnsavedChanges] = useState(false);
+    const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
+    const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
+    const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
+    const [avatarList, setAvatarList] = useState([]);
+    const [selectedAvatarId, setSelectedAvatarId] = useState();
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges });
@@ -41,6 +47,11 @@ const DesignMode = () => {
 
     const updateSetting = (key, newValue) => {
         setInitSettings((prev) => {
+            if (key === 'avatar') {
+                console.log("newValue avatarId @updateSetting", newValue.avatarId);
+                setSelectedAvatarId(newValue.avatarId);
+            }
+            
             if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
 
             let isChanged;
@@ -64,6 +75,7 @@ const DesignMode = () => {
 
     const sendQuery = () => {
         postScript(partnerId, chatbotId);
+        console.log(initSettings);
         updateChatbotInfo(partnerId, chatbotId, initSettings)
             .then(() => {
                 setIsModalVisible(false);
@@ -74,6 +86,16 @@ const DesignMode = () => {
     }
 
     useEffect(() => {
+        fetchDesignModeSetting(shopId)
+            .then(res => {
+                if (!res || !res?.avatarList) {
+                    setAvatarList(chatBotInitSettings.avatar);
+                } else {
+                    console.log("res.avatarList", res.avatarList);
+                    setAvatarList(res.avatarList);
+                }
+            })
+        
         fetchChatbotInfo(partnerId, chatbotId)
             .then(res => {
                 if (!res) {
@@ -87,6 +109,7 @@ const DesignMode = () => {
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
                     updateSetting('mobilePosition', res.mobilePosition);
+                    updateSetting('avatar', res.avatar);
                 } else {
                     updateSetting('profileImg', res.profileImg);
                     updateSetting('name', res.name);
@@ -97,6 +120,7 @@ const DesignMode = () => {
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
                     updateSetting('mobilePosition', res.mobilePosition);
+                    updateSetting('avatar', res.avatar);
                 }
             })
     }, [])
@@ -109,6 +133,9 @@ const DesignMode = () => {
         setIsWidgetSetOpen: setIsWidgetSetOpen,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
+        setSelectedAvatarId: setSelectedAvatarId,
     }
 
     const widgetProps = {
@@ -121,6 +148,16 @@ const DesignMode = () => {
         clickedButton: clickedButton,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        deployBtnDisabled: deployBtnDisabled,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
+    }
+
+    const agentNoticeBannerProps = {
+        isVisible: isAgentNoticeBannerVisible,
+        setIsVisible: setIsAgentNoticeBannerVisible,
+        bannerType: 'warning',
+        text: '수정 필요',
     }
 
     return (
@@ -149,7 +186,7 @@ const DesignMode = () => {
                             title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'} 
                             subText={'변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'} 
                             submitFunc={sendQuery} 
-                            cancelFunc={() => window.open('https://waddlelab.notion.site/web-SDK-16d1f2d71bda808fb428f4a5c35159f1', "_blank")}
+                            cancelFunc={() => window.open('https://gentoo.gitbook.io/gentoo/sdk-web', "_blank")}
                             setIsModalVisible={setIsModalVisible}
                             confirmText={'네, 배포하기'}
                             cancelText={'아니요, 설치 가이드로 이동'}
@@ -177,6 +214,7 @@ const DesignMode = () => {
                         title={"채팅창 설정"}
                         badgeText={"Step 1"}
                         ContentComp={AgentCustom}
+                        noticeBannerProps={agentNoticeBannerProps}
                         compProps={chatProps}
                     />
                     <div className="spacing-32" />
@@ -184,7 +222,7 @@ const DesignMode = () => {
                         title={"위젯 설정"}
                         badgeText={"Step 2"}
                         ContentComp={WidgetSet}
-                        subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
+                        //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
                         compProps={widgetProps}
                     />
                 </div>
