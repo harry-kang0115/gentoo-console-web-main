@@ -39,7 +39,7 @@ const Billing = () => {
 
     useEffect(() => {
         if (accessLevel === '3') {
-            setPlanName('Enterprise');
+            setPlanName('Expert');
         } else if (accessLevel === '2') {
             setPlanName('Advanced');
         } else if (accessLevel === '1') {
@@ -197,7 +197,7 @@ const Billing = () => {
                                             <p className='h7 fc-gray-800'>{data.date}</p>
                                         </div>
                                         <div className={style.Billing__BillingTable__TableItem} style={{ width: `${100 / billingTableColumns.length}%` }}>
-                                            <p className='h7 fc-gray-800'>{data.plan.charAt(0).toUpperCase() + data.plan.slice(1).toLowerCase()} Plan</p>
+                                            <p className='h7 fc-gray-800'>{data.plan}</p>
                                         </div>
                                         <div className={style.Billing__BillingTable__TableItem} style={{ width: `${100 / billingTableColumns.length}%` }}>
                                             <p className='h7 fc-gray-800'>{getFormattedNumberValue(data.amount)}원</p>

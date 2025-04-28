@@ -4,6 +4,7 @@ import agentStyle from '../../style/agent.module.css';
 import { ErrorMessage } from "../Units/Alerts";
 import { PositionRangeInput } from "../Units/CustomSet";
 import { useNavigate } from "react-router-dom";
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export const WidgetSet = (props) => {
     const {compProps} = props;
@@ -136,16 +137,21 @@ export const PosCustom = (props) => {
                                 style={{ '--fb-pos-bottom': mobileFbPos.bottom, '--fb-pos-right': mobileFbPos.right }}
                             >
                                 <img 
-                                    src="/img/units/designmode-fb-mb-bubble.png"
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-mb-bubble.png" : "/img/units/designmode-fb-mb-bubble-gray.png"}
                                     width={105}
-                                    height={44}
+                                    height={46.5}
+                                    style={{ paddingBottom: '3px'}}
                                     alt='mobile floating button'
                                 />
-                                <div className='spacing-6'/>
-                                <img 
-                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
-                                    style={{ width: '45px', height: '45px', padding: '4.5px' }}
-                                    alt='mobile floating button'
+                                {/* Lottie Block */}
+                                <DotLottieReact
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                    autoplay={true}
+                                    loop={true}
+                                    style={{
+                                        width: 51,
+                                        height: 51
+                                    }}
                                 />
                             </div>
                         </div>
@@ -158,17 +164,21 @@ export const PosCustom = (props) => {
                                 style={{ '--fb-pos-bottom': fbPos.bottom, '--fb-pos-right': fbPos.right }}
                             >
                                 <img 
-                                    src="/img/units/designmode-fb-dt-bubble.png"
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-dt-bubble.png" : "/img/units/designmode-fb-dt-bubble-gray.png"}
                                     width={135}
-                                    height={44}
-                                    style={{ paddingBottom: '3px'}}
+                                    height={48}
+                                    style={{ paddingBottom: '4px'}}
                                     alt='desktop floating button'
                                 />
-                                <div className='spacing-6'/>
-                                <img 
-                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
-                                    style={{ width: '60px', height: '60px', padding: '6px' }}
-                                    alt='desktop floating button'
+                                {/* Lottie Block */}
+                                <DotLottieReact
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                    autoplay={true}
+                                    loop={true}
+                                    style={{
+                                        width: 70,
+                                        height: 70
+                                    }}
                                 />
                             </div>
                         </div>

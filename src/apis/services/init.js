@@ -18,7 +18,7 @@ export const getPlanType = (accessLevel, initializeState) => {
     switch (accessLevel) {
         case 0:
             if (initializeState === 2) {
-                return 'TRIAL';
+                return 'PREVIEW';
             } else {
                 return 'FREE';
             }

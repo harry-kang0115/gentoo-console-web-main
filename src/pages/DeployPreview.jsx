@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import deployPreviewStyle from '../style/deployPreview.module.css';
 import { fetchDesignModeSetting } from "../apis/services/create/api";
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 const DeployPreview = () => {
     const [searchParams] = useSearchParams();
@@ -9,7 +10,7 @@ const DeployPreview = () => {
     const isMobile = searchParams.get('isMobile') === 'true';
     const posX = searchParams.get('posX') || 0;
     const posY = searchParams.get('posY') || 66;
-    const avatarId = Number(searchParams.get('avatarId'));
+    const avatarId = searchParams.get('avatarId');
     const [avatarList, setAvatarList] = useState([]);
 
     useEffect(() => {
@@ -37,19 +38,21 @@ const DeployPreview = () => {
                         }}
                     >
                         <img 
-                            src='/img/units/designmode-fb-mb-bubble.png' 
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.type === 'GENTOO' ? '/img/units/designmode-fb-mb-bubble.png' : '/img/units/designmode-fb-mb-bubble-gray.png'}
                             alt="gentoo-floating-preview"
                             width={140}
-                            height={58}
-                            style={{ paddingBottom: '2px'}}
+                            height={62}
+                            style={{ paddingBottom: '4px'}}
                         />
-                        <div className='spacing-8'/>
-                        <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
-                            alt="gentoo-floating-preview"
-                            width={60}
-                            height={60}
-                            style={{ padding: '6px'}}
+                        {/* Lottie Block */}
+                        <DotLottieReact
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            autoplay={true}
+                            loop={true}
+                            style={{
+                                width: 68,
+                                height: 68,
+                            }}
                         />
                     </div>
                 </div> :
@@ -67,19 +70,21 @@ const DeployPreview = () => {
                         }}
                     >
                         <img 
-                            src='/img/units/designmode-fb-dt-bubble.png' 
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.type === 'GENTOO' ? '/img/units/designmode-fb-dt-bubble.png' : '/img/units/designmode-fb-dt-bubble-gray.png'}
                             alt="gentoo-floating-preview"
                             width={180}
-                            height={58}
-                            style={{ paddingBottom: '4px'}}
+                            height={64}
+                            style={{ paddingBottom: '6px'}}
                         />
-                        <div className='spacing-8'/>
-                        <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset}
-                            alt="gentoo-floating-preview"
-                            width={80}
-                            height={80}
-                            style={{ padding: '8px'}}
+                        {/* Lottie Block */}
+                        <DotLottieReact
+                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            autoplay={true}
+                            loop={true}
+                            style={{
+                                width: 94,
+                                height: 94,
+                            }}
                         />
                     </div>
                 </div>
