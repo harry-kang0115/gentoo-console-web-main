@@ -52,15 +52,27 @@ const DeployPreview = () => {
                             style={{ paddingBottom: '4px'}}
                         />
                         {/* Lottie Block */}
-                        <DotLottieReact
-                            src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
-                            autoplay={true}
-                            loop={true}
-                            style={{
-                                width: 68,
-                                height: 68,
-                            }}
-                        />
+                        {
+                            (!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie')) ?
+                            <DotLottieReact
+                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                autoplay={true}
+                                loop={true}
+                                style={{
+                                    width: 68,
+                                    height: 68,
+                                }}
+                            />
+                            :
+                            <img
+                                src={selectedAvatar?.floatingAsset}
+                                alt="floating button"
+                                style={{
+                                    width: 68,
+                                    height: 68,
+                                }}
+                            />
+                        }
                     </div>
                 </div> :
                 <div className={deployPreviewStyle.Desktop__Container}>
@@ -84,15 +96,27 @@ const DeployPreview = () => {
                             style={ selectedAvatar?.type === 'GENTOO' ? { height: 64, paddingBottom: '6px'} : { height: 76, paddingBottom: '18px'}}
                         />
                         {/* Lottie Block */}
-                        <DotLottieReact
-                            src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
-                            autoplay={true}
-                            loop={true}
-                            style={{
-                                width: 94,
-                                height: 94,
-                            }}
-                        />
+                        {
+                            (!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie')) ?
+                            <DotLottieReact
+                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                autoplay={true}
+                                loop={true}
+                                style={{
+                                    width: 94,
+                                    height: 94,
+                                }}
+                            />
+                            :
+                            <img
+                                src={selectedAvatar?.floatingAsset}
+                                alt="floating button"
+                                style={{
+                                    width: 94,
+                                    height: 94,
+                                }}
+                            />
+                        }
                     </div>
                 </div>
             }
