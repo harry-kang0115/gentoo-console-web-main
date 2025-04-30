@@ -134,8 +134,8 @@
   border-radius: 20px;
   padding: 56px 40px;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
   flex-direction: column;
 }
 .Preview__Wrap {
