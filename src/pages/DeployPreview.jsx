@@ -12,17 +12,24 @@ const DeployPreview = () => {
     const posY = searchParams.get('posY') || 66;
     const avatarId = searchParams.get('avatarId');
     const [avatarList, setAvatarList] = useState([]);
+    const [selectedAvatar, setSelectedAvatar] = useState();
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         fetchDesignModeSetting(shopId)
             .then(res => {
                 setAvatarList(res.avatarList);
+                setSelectedAvatar(res.avatarList.find(avatar => avatar.avatarId === avatarId));
+                setIsLoading(false);
             })
     }, [])
 
     return (
         <>
             {
+                isLoading ?
+                null
+                :
                 isMobile ?
                 <div className={deployPreviewStyle.Mobile__Container}>
                     <img 
@@ -38,7 +45,7 @@ const DeployPreview = () => {
                         }}
                     >
                         <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.type === 'GENTOO' ? '/img/units/designmode-fb-mb-bubble.png' : '/img/units/designmode-fb-mb-bubble-gray.png'}
+                            src={selectedAvatar?.type === 'GENTOO' ? '/img/units/designmode-fb-mb-bubble.png' : '/img/units/designmode-fb-mb-bubble-gray.png'}
                             alt="gentoo-floating-preview"
                             width={140}
                             height={62}
@@ -46,7 +53,7 @@ const DeployPreview = () => {
                         />
                         {/* Lottie Block */}
                         <DotLottieReact
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
                             autoplay={true}
                             loop={true}
                             style={{
@@ -70,15 +77,15 @@ const DeployPreview = () => {
                         }}
                     >
                         <img 
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.type === 'GENTOO' ? '/img/units/designmode-fb-dt-bubble.png' : '/img/units/designmode-fb-dt-bubble-gray.png'}
+                            src={selectedAvatar?.type === 'GENTOO' ? '/img/units/designmode-fb-dt-bubble.png' : '/img/units/designmode-fb-dt-bubble-gray.png'}
                             alt="gentoo-floating-preview"
                             width={180}
                             height={64}
-                            style={{ paddingBottom: '6px'}}
+                            style={ selectedAvatar?.type === 'GENTOO' ? { height: 64, paddingBottom: '6px'} : { height: 76, paddingBottom: '18px'}}
                         />
                         {/* Lottie Block */}
                         <DotLottieReact
-                            src={avatarList.find(avatar => avatar.avatarId === avatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                            src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
                             autoplay={true}
                             loop={true}
                             style={{

@@ -166,8 +166,7 @@ export const PosCustom = (props) => {
                                 <img 
                                     src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-dt-bubble.png" : "/img/units/designmode-fb-dt-bubble-gray.png"}
                                     width={135}
-                                    height={48}
-                                    style={{ paddingBottom: '4px'}}
+                                    style={ avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? { height: 48, paddingBottom: '4px'} : { height: 57, paddingBottom: '13px'}}
                                     alt='desktop floating button'
                                 />
                                 {/* Lottie Block */}
