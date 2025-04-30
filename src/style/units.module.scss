@@ -162,17 +162,19 @@
         min-width: 375px;
         height: 100%;
         background: $color-gray-200;
-        display: flex;
-        align-items: end;
-        justify-content: center;
         border-radius: 20px;
+        padding: 56px $spacing40;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
     }
 
     &__Wrap {
         width: 375px;
         height: 679px;
         background: $color-white;
-        border-radius: 30px 30px 0 0;
+        border-radius: 30px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -351,6 +353,16 @@
         align-items: center;
         justify-content: space-between;
     }
+
+    &__FloatingButton {
+        width: 94px;
+        height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+    }
 }
 
 .CustomSet {
@@ -372,13 +384,102 @@
     }
 
     &__LogoInput {
+        &__ImgWrap {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+        }
+
         &__Img {
             width: 32px;
             height: 32px;
             position: absolute;
             bottom: 2px;
             left: 48px;
+        }
+
+        &__AvatarPicker {
+            position: absolute;
+            display: flex;
+            top: 88px;
+            left: 0;
+            width: 350px;
+            min-width: 350px;
+            max-width: 350px;
+            height: 92px;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            background: $color-white;
+            padding: $spacing16 $spacing16 5px $spacing16;
+            align-items: center;
+            justify-content: flex-start;
+            border-radius: 16px;
+            box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+            z-index: 2;
+            cursor: default;
+
+            &::-webkit-scrollbar {
+                height: 11px;
+            }
+    
+            &::-webkit-scrollbar-thumb {
+                border: 2px solid $color-white;
+                background: $color-gray-300;
+                border-radius: 6px;
+            }
+    
+            &::-webkit-scrollbar-track {
+                background: transparent;
+                margin: 0 $spacing16;
+            }
+        }
+
+        &__AvatarPickerClose {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            cursor: default;
+        }
+
+        &__AvatarItems {
+            width: fit-content;
+            display: flex;
+            flex-shrink: 0;
+            gap: $spacing12;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__AvatarItem {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: $color-white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+
+            &__default {
+                @extend .CustomSet__LogoInput__AvatarItem;
+                border: 2px solid $color-gray-200;
+                box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+
+                &:hover {
+                    border: 2px solid $color-gray-400;
+                    box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+                }
+            }
+
+            &__selected {
+                @extend .CustomSet__LogoInput__AvatarItem;
+                border: 2px solid $color-prim-800;
+                box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+            }
         }
     }
 
@@ -418,6 +519,8 @@
 
         &::-webkit-scrollbar {
             height: 11px;
+            width: calc(100% - 32px);
+            margin: 0 16px;
         }
 
         &::-webkit-scrollbar-thumb {
@@ -1304,35 +1407,21 @@
             position: absolute;
             bottom: calc(var(--fb-pos-bottom) * 0.75px);
             right: calc(var(--fb-pos-right) * 0.75px);
-
+            display: flex;
+            justify-content: center;
+            
             &__dt {
                 @extend .WidgetSet__FbPos__FbImg;
-                width: 200px;
-                height: 60px;
+                width: 205px;
+                height: 70px;
+                align-items: flex-end;
             }
 
             &__mo {
                 @extend .WidgetSet__FbPos__FbImg;
                 width: 156px;
-                height: 45px;
-            }
-        }
-
-        &__FbImg {
-            position: absolute;
-            bottom: calc(var(--fb-pos-bottom) * 0.75px);
-            right: calc(var(--fb-pos-right) * 0.75px);
-
-            &__dt {
-                @extend .WidgetSet__FbPos__FbImg;
-                width: 200px;
-                height: 60px;
-            }
-
-            &__mo {
-                @extend .WidgetSet__FbPos__FbImg;
-                width: 156px;
-                height: 45px;
+                height: 51px;
+                align-items: flex-end;
             }
         }
 

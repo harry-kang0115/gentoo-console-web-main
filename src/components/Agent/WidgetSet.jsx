@@ -4,11 +4,14 @@ import agentStyle from '../../style/agent.module.css';
 import { ErrorMessage } from "../Units/Alerts";
 import { PositionRangeInput } from "../Units/CustomSet";
 import { useNavigate } from "react-router-dom";
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export const WidgetSet = (props) => {
     const {compProps} = props;
     const clickedButton = compProps.clickedButton;
     const setClickedButton = compProps.setClickedButton;
+    const avatarList = compProps.avatarList;
+    const selectedAvatarId = compProps.selectedAvatarId;
 
     const handleButtonClick = (id) => {
         const buttonId = id;
@@ -62,6 +65,8 @@ export const PosCustom = (props) => {
     const setUnsavedChanges = compProps.setUnsavedChanges;
     const navigate = useNavigate();
     const deployBtnDisabled = compProps.deployBtnDisabled;
+    const avatarList = compProps.avatarList;
+    const selectedAvatarId = compProps.selectedAvatarId;
 
     const [isMobile, setIsMobile] = useState(false);
     const [fbPos, setFbPos] = useState(
@@ -127,23 +132,54 @@ export const PosCustom = (props) => {
                     isMobile ?
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__mo}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__mo}>
-                            <img 
-                                src="/img/units/designmode-fb-mobile.png"
+                            <div 
                                 className={widgetStyle.WidgetSet__FbPos__FbImg__mo}
                                 style={{ '--fb-pos-bottom': mobileFbPos.bottom, '--fb-pos-right': mobileFbPos.right }}
-                                alt='mobile floating button'
-                            />
+                            >
+                                <img 
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-mb-bubble.png" : "/img/units/designmode-fb-mb-bubble-gray.png"}
+                                    width={105}
+                                    height={46.5}
+                                    style={{ paddingBottom: '3px'}}
+                                    alt='mobile floating button'
+                                />
+                                {/* Lottie Block */}
+                                <DotLottieReact
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                    autoplay={true}
+                                    loop={true}
+                                    style={{
+                                        width: 51,
+                                        height: 51
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
                     :
                     <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__dt}>
                         <div className={widgetStyle.WidgetSet__FbPos__AppScreen__dt}>
-                            <img 
-                                src="/img/units/designmode-fb-desktop.png" 
+                            <div 
                                 className={widgetStyle.WidgetSet__FbPos__FbImg__dt}
                                 style={{ '--fb-pos-bottom': fbPos.bottom, '--fb-pos-right': fbPos.right }}
-                                alt='desktop floating button'
-                            />
+                            >
+                                <img 
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? "/img/units/designmode-fb-dt-bubble.png" : "/img/units/designmode-fb-dt-bubble-gray.png"}
+                                    width={135}
+                                    style={ avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.type === 'GENTOO' ? { height: 48, paddingBottom: '4px'} : { height: 57, paddingBottom: '13px'}}
+                                    alt='desktop floating button'
+                                />
+                                {/* Lottie Block */}
+                                <DotLottieReact
+                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                    autoplay={true}
+                                    loop={true}
+                                    style={{
+                                        width: 70,
+                                        height: 70
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
                 }
@@ -193,9 +229,9 @@ export const PosCustom = (props) => {
                     className={widgetStyle.WidgetSet__PreviewButton}
                     onClick={() => {
                         if (isMobile) {
-                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${mobileFbPos.right}&posY=${mobileFbPos.bottom}`, '_blank');
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${mobileFbPos.right}&posY=${mobileFbPos.bottom}&avatarId=${selectedAvatarId}`, '_blank');
                         } else {
-                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${fbPos.right}&posY=${fbPos.bottom}`, '_blank');
+                            window.open(`/deploy-preview?isMobile=${isMobile}&posX=${fbPos.right}&posY=${fbPos.bottom}&avatarId=${selectedAvatarId}`, '_blank');
                         }
                     }}
                 >

@@ -1,6 +1,6 @@
 import designModeStyle from '../../style/designMode.module.css';
 import { useEffect, useState } from "react";
-import { fetchChatbotInfo, updateChatbotInfo } from "../../apis/services/create/api";
+import { fetchChatbotInfo, updateChatbotInfo, fetchDesignModeSetting} from "../../apis/services/create/api";
 import { TopAccodian } from "../Units/Accodian"
 import { AgentCustom } from "./AgentCustom.jsx";
 import { WidgetSet } from "./WidgetSet";
@@ -15,6 +15,7 @@ import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 const DesignMode = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
+    const shopId = sessionStorage.getItem('sid');
     const [initSettings, setInitSettings] = useState();
     //const [isContentOpen, setIsContentOpen] = useState([true, false]);
     const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
@@ -26,6 +27,8 @@ const DesignMode = () => {
     const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
     const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
     const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
+    const [avatarList, setAvatarList] = useState([]);
+    const [selectedAvatarId, setSelectedAvatarId] = useState();
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges });
@@ -44,6 +47,11 @@ const DesignMode = () => {
 
     const updateSetting = (key, newValue) => {
         setInitSettings((prev) => {
+            if (key === 'avatar') {
+                console.log("newValue avatarId @updateSetting", newValue.avatarId);
+                setSelectedAvatarId(newValue.avatarId);
+            }
+            
             if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
 
             let isChanged;
@@ -78,6 +86,16 @@ const DesignMode = () => {
     }
 
     useEffect(() => {
+        fetchDesignModeSetting(shopId)
+            .then(res => {
+                if (!res || !res?.avatarList) {
+                    setAvatarList(chatBotInitSettings.avatar);
+                } else {
+                    console.log("res.avatarList", res.avatarList);
+                    setAvatarList(res.avatarList);
+                }
+            })
+        
         fetchChatbotInfo(partnerId, chatbotId)
             .then(res => {
                 if (!res) {
@@ -91,6 +109,7 @@ const DesignMode = () => {
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
                     updateSetting('mobilePosition', res.mobilePosition);
+                    updateSetting('avatar', res.avatar);
                 } else {
                     updateSetting('profileImg', res.profileImg);
                     updateSetting('name', res.name);
@@ -101,6 +120,7 @@ const DesignMode = () => {
                     updateSetting('examples', res.examples);
                     updateSetting('position', res.position);
                     updateSetting('mobilePosition', res.mobilePosition);
+                    updateSetting('avatar', res.avatar);
                 }
             })
     }, [])
@@ -113,6 +133,9 @@ const DesignMode = () => {
         setIsWidgetSetOpen: setIsWidgetSetOpen,
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
+        setSelectedAvatarId: setSelectedAvatarId,
     }
 
     const widgetProps = {
@@ -126,6 +149,8 @@ const DesignMode = () => {
         setClickedButton: setClickedButton,
         setUnsavedChanges: setUnsavedChanges,
         deployBtnDisabled: deployBtnDisabled,
+        avatarList: avatarList,
+        selectedAvatarId: selectedAvatarId,
     }
 
     const agentNoticeBannerProps = {

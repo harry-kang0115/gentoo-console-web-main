@@ -131,16 +131,18 @@
   min-width: 375px;
   height: 100%;
   background: #efefef;
-  display: flex;
-  align-items: end;
-  justify-content: center;
   border-radius: 20px;
+  padding: 56px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
 }
 .Preview__Wrap {
   width: 375px;
   height: 679px;
   background: #ffffff;
-  border-radius: 30px 30px 0 0;
+  border-radius: 30px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -290,6 +292,15 @@
   align-items: center;
   justify-content: space-between;
 }
+.Preview__FloatingButton {
+  width: 94px;
+  height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
 
 .CustomSet__Container {
   width: 100%;
@@ -306,13 +317,89 @@
   align-items: center;
   gap: 4px;
 }
+.CustomSet__LogoInput__ImgWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
 .CustomSet__LogoInput__Img {
   width: 32px;
   height: 32px;
   position: absolute;
   bottom: 2px;
   left: 48px;
+}
+.CustomSet__LogoInput__AvatarPicker {
+  position: absolute;
+  display: flex;
+  top: 88px;
+  left: 0;
+  width: 350px;
+  min-width: 350px;
+  max-width: 350px;
+  height: 92px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  background: #ffffff;
+  padding: 16px 16px 5px 16px;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar {
+  height: 11px;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar-thumb {
+  border: 2px solid #ffffff;
+  background: #e1e1e1;
+  border-radius: 6px;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0 16px;
+}
+.CustomSet__LogoInput__AvatarPickerClose {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarItems {
+  width: fit-content;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__LogoInput__AvatarItem, .CustomSet__LogoInput__AvatarItem__selected, .CustomSet__LogoInput__AvatarItem__default {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+.CustomSet__LogoInput__AvatarItem__default {
+  border: 2px solid #efefef;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__default:hover {
+  border: 2px solid #c0c0c0;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__selected {
+  border: 2px solid #154cca;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
 }
 .CustomSet__TextInputWrap {
   width: 100%;
@@ -347,6 +434,8 @@
 }
 .CustomSet__CrsTypeScroll::-webkit-scrollbar {
   height: 11px;
+  width: calc(100% - 32px);
+  margin: 0 16px;
 }
 .CustomSet__CrsTypeScroll::-webkit-scrollbar-thumb {
   border: 2px solid #ffffff;
@@ -1067,27 +1156,18 @@
   position: absolute;
   bottom: calc(var(--fb-pos-bottom) * 0.75px);
   right: calc(var(--fb-pos-right) * 0.75px);
+  display: flex;
+  justify-content: center;
 }
 .WidgetSet__FbPos__FbImg__dt {
-  width: 200px;
-  height: 60px;
+  width: 205px;
+  height: 70px;
+  align-items: flex-end;
 }
 .WidgetSet__FbPos__FbImg__mo {
   width: 156px;
-  height: 45px;
-}
-.WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__dt, .WidgetSet__FbPos__FbImg__mo {
-  position: absolute;
-  bottom: calc(var(--fb-pos-bottom) * 0.75px);
-  right: calc(var(--fb-pos-right) * 0.75px);
-}
-.WidgetSet__FbPos__FbImg__dt {
-  width: 200px;
-  height: 60px;
-}
-.WidgetSet__FbPos__FbImg__mo {
-  width: 156px;
-  height: 45px;
+  height: 51px;
+  align-items: flex-end;
 }
 .WidgetSet__FbPos__ButtonSettingWrap {
   display: flex;
