@@ -53,6 +53,7 @@
         border-radius: 8px;
         background: $color-white;
         border: 1px solid $color-gray-300;
+        cursor: pointer;
     }
 
 }
@@ -103,10 +104,48 @@
         width: 100%;
         display: flex;
         flex-direction: row;
-        padding: $spacing24;
-        align-items: flex-start;
-        justify-content: flex-start;
+        padding: 14px $spacing32;
+        align-items: center;
+        justify-content: space-between;
         cursor: default;
+
+        &__TitleText {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__TextToggle {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            padding: $spacing4;
+            border-radius: 10px;
+            background: $color-gray-200;
+        }
+
+        &__TextToggleItem {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 8px;
+            
+            &__active {
+                @extend .DBGraphL__Header__TextToggleItem;
+                background: $color-white;
+                cursor: default;    
+            }
+
+            &__inactive {
+                @extend .DBGraphL__Header__TextToggleItem;
+                background: transparent;
+                cursor: pointer;
+            }
+        }
     }
 
     &__TextContainer {

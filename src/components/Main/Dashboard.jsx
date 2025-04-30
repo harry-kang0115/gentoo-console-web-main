@@ -18,6 +18,8 @@ const Dashboard = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [dashboardData, setDashboardData] = useState();
     const [noData, setNoData] = useState([false, false, false]);
+    const [cartPurchaseToggleId, setCartPurchaseToggleId] = useState(0);    // 0, 1, 2
+    const [funnelToggleId, setFunnelToggleId] = useState(0);                // 0, 1
 
     const dbLineGraphLTextContents = ['장바구니 담기 상품 수', '장바구니 담기 금액', '구매 상품 수', '구매 상품 금액'];
     const dbBarGraphLTextContents = [{title: '채팅창 유입률', description: '젠투 노출 횟수 대비 채팅 유입 수'}, {title: '상품 클릭률', description: '대화 세션 수 대비 클릭 상품 수 (같은 상품을 여러 번 클릭해도 1회로 집계)'}, {title: '상품 구매율', description: '상품 클릭 수 대비 상품 구매수'}];
@@ -195,9 +197,39 @@ const Dashboard = () => {
             {/* db line graph large block */}
             <div className={dashboardStyle.DBGraphL__Container}>
                 <div className={dashboardStyle.DBGraphL__Header}>
-                    <p className='h4 fc-gray-800'>구매, 장바구니 건수</p>
-                    <div className='spacing-4'/>
-                    <CustomTooltip tipText={"비회원 상태에서 상품 탐색  후 로그인하여 장바구니 담기 또는 결제를 진행한 경우 성과로 집계되지만, 비회원 상태에서 장바구니 담기 또는 결제를 진행하면 집계되지 않음"} />
+                    <div className={dashboardStyle.DBGraphL__Header__TitleText}>
+                        <p className='h4 fc-gray-800'>구매, 장바구니 건수</p>
+                        <div className='spacing-4'/>
+                        <CustomTooltip tipText={"비회원 상태에서 상품 탐색  후 로그인하여 장바구니 담기 또는 결제를 진행한 경우 성과로 집계되지만, 비회원 상태에서 장바구니 담기 또는 결제를 진행하면 집계되지 않음"} />
+                    </div>
+                    <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
+                        <div 
+                            className={`${cartPurchaseToggleId === 0 ? dashboardStyle.DBGraphL__Header__TextToggleItem__active : dashboardStyle.DBGraphL__Header__TextToggleItem__inactive}`} 
+                            onClick={() => setCartPurchaseToggleId(0)}
+                        >
+                            <p className={`h8 ${cartPurchaseToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>전체</p>
+                            <div className='spacing-2'/>
+                            <CustomTooltip tipText={"젠투가 기여해 발생한 모든 구매, 장바구니 건수"} />
+                        </div>
+                        <div className='spacing-8'/>
+                        <div 
+                            className={`${cartPurchaseToggleId === 1 ? dashboardStyle.DBGraphL__Header__TextToggleItem__active : dashboardStyle.DBGraphL__Header__TextToggleItem__inactive}`} 
+                            onClick={() => setCartPurchaseToggleId(1)}
+                        >
+                            <p className={`h8 ${cartPurchaseToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>탐색</p>
+                            <div className='spacing-2'/>
+                            <CustomTooltip tipText={"유저 탐색에 의한 상세 페이지 진입에서 젠투와의 대화를 통해 발생한 구매, 장바구니 담기 건수"} />
+                        </div>
+                        <div className='spacing-8'/>
+                        <div 
+                            className={`${cartPurchaseToggleId === 2 ? dashboardStyle.DBGraphL__Header__TextToggleItem__active : dashboardStyle.DBGraphL__Header__TextToggleItem__inactive}`} 
+                            onClick={() => setCartPurchaseToggleId(2)}
+                        >
+                            <p className={`h8 ${cartPurchaseToggleId === 2 ? 'fc-gray-800' : 'fc-gray-500'}`}>추천</p>
+                            <div className='spacing-2'/>
+                            <CustomTooltip tipText={"젠투 상품 추천에 의한 상세 페이지 진입에서 발생한 구매, 장바구니 담기 건수"} />
+                        </div>
+                    </div>
                 </div>
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {
@@ -250,9 +282,30 @@ const Dashboard = () => {
             {/* 퍼널 chart */}
             <div className={dashboardStyle.DBGraphL__Container}>
                 <div className={dashboardStyle.DBGraphL__Header}>
-                    <p className='h4 fc-gray-800'>상품 탐색 퍼널</p>
-                    <div className='spacing-4'/>
-                    <CustomTooltip tipText={"사용자가 사이트를 방문해서 상품을 구매하기까지의 단계별 과정"} />
+                    <div className={dashboardStyle.DBGraphL__Header__TitleText}>
+                        <p className='h4 fc-gray-800'>상품 탐색 퍼널</p>
+                        <div className='spacing-4'/>
+                        <CustomTooltip tipText={"사용자가 사이트를 방문해서 상품을 구매하기까지의 단계별 과정"} />
+                    </div>
+                    <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
+                        <div 
+                            className={`${funnelToggleId === 0 ? dashboardStyle.DBGraphL__Header__TextToggleItem__active : dashboardStyle.DBGraphL__Header__TextToggleItem__inactive}`} 
+                            onClick={() => setFunnelToggleId(0)}
+                        >
+                            <p className={`h8 ${funnelToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>세션 단위</p>
+                            <div className='spacing-2'/>
+                            <CustomTooltip tipText={"사용자가 사이트를 방문해서 일정 시간 동안 머무르며 활동한 단위"} />
+                        </div>
+                        <div className='spacing-8'/>
+                        <div 
+                            className={`${funnelToggleId === 1 ? dashboardStyle.DBGraphL__Header__TextToggleItem__active : dashboardStyle.DBGraphL__Header__TextToggleItem__inactive}`} 
+                            onClick={() => setFunnelToggleId(1)}
+                        >
+                            <p className={`h8 ${funnelToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>유저 단위</p>
+                            <div className='spacing-2'/>
+                            <CustomTooltip tipText={"일정 기간 동안 사이트를 방문한 유저 기준 분석. 한 유저가 여러번 방문해도 1로 카운트"} />
+                        </div>
+                    </div>
                 </div>
                 <div className={dashboardStyle.DBGraphL__TextContainer}>
                     {
