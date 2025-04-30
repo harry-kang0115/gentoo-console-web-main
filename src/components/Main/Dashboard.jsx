@@ -95,28 +95,35 @@ const Dashboard = () => {
     return (
         <div className={dashboardStyle.Dashboard__Container}>
             {/* dashboard setting block */}
-            <div className={dashboardStyle.Setting__Wrapper}>
-                <div className={dashboardStyle.Setting__Date}>
-                    <p className='h6 fc-gray-600'>날짜 설정</p>
-                    <div className='spacing-8'/>
-                    <DateRangePicker 
-                        startDate={startDate} 
-                        endDate={endDate} 
-                        setStartDate={setStartDate} 
-                        setEndDate={setEndDate} 
-                    /> 
+            <div className={dashboardStyle.Dashboard__ControlPanel}>
+                <div className={dashboardStyle.Setting__Wrapper}>
+                    <div className={dashboardStyle.Setting__Date}>
+                        <p className='h6 fc-gray-600'>날짜 설정</p>
+                        <div className='spacing-8'/>
+                        <DateRangePicker 
+                            startDate={startDate} 
+                            endDate={endDate} 
+                            setStartDate={setStartDate} 
+                            setEndDate={setEndDate} 
+                        /> 
+                    </div>
+                    <div className='spacing-24'/>
+                    <div className={dashboardStyle.Setting__Channel}>
+                        <p className='h6 fc-gray-600'>유입 채널</p>
+                        <div className='spacing-8' />
+                        <Dropdown 
+                            options={channels} 
+                            optionValues={channelValues} 
+                            setOptionValues={setChannelValues} 
+                            selectedChannels={selectedChannels} 
+                            setSelectedChannels={setSelectedChannels} 
+                        />
+                    </div>
                 </div>
-                <div className='spacing-24'/>
-                <div className={dashboardStyle.Setting__Channel}>
-                    <p className='h6 fc-gray-600'>유입 채널</p>
-                    <div className='spacing-8' />
-                    <Dropdown 
-                        options={channels} 
-                        optionValues={channelValues} 
-                        setOptionValues={setChannelValues} 
-                        selectedChannels={selectedChannels} 
-                        setSelectedChannels={setSelectedChannels} 
-                    />
+                <div className={dashboardStyle.Setting__DownloadCta}>
+                    <p className='h10 fc-gray-700'>데이터 다운로드</p>
+                    <div className='spacing-4'/>
+                    <img src='/img/units/icon-download.png' width={20} height={20}/>
                 </div>
             </div>
             <div className='spacing-24'/>
