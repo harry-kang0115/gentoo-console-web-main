@@ -144,15 +144,28 @@ export const PosCustom = (props) => {
                                     alt='mobile floating button'
                                 />
                                 {/* Lottie Block */}
-                                <DotLottieReact
-                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
-                                    autoplay={true}
-                                    loop={true}
-                                    style={{
-                                        width: 51,
-                                        height: 51
-                                    }}
-                                />
+                                {
+                                    (!avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset.endsWith('.lottie')) 
+                                    ? 
+                                    <DotLottieReact
+                                        src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                        autoplay={true}
+                                        loop={true}
+                                        style={{
+                                            width: 51,
+                                            height: 51
+                                        }}
+                                    />
+                                    :
+                                    <img
+                                        src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
+                                        alt="floating button"
+                                        style={{
+                                            width: 51,
+                                            height: 51
+                                        }}
+                                    />
+                                }
                             </div>
                         </div>
                     </div>
@@ -170,15 +183,28 @@ export const PosCustom = (props) => {
                                     alt='desktop floating button'
                                 />
                                 {/* Lottie Block */}
-                                <DotLottieReact
-                                    src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
-                                    autoplay={true}
-                                    loop={true}
-                                    style={{
-                                        width: 70,
-                                        height: 70
-                                    }}
-                                />
+                                {
+                                    (!avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset.endsWith('.lottie')) 
+                                    ? 
+                                    <DotLottieReact
+                                        src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'} 
+                                        autoplay={true}
+                                        loop={true}
+                                        style={{
+                                            width: 70,
+                                            height: 70
+                                        }}
+                                    />
+                                    :
+                                    <img
+                                        src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.floatingAsset}
+                                        alt="floating button"
+                                        style={{
+                                            width: 70,
+                                            height: 70
+                                        }}
+                                    />
+                                }
                             </div>
                         </div>
                     </div>
