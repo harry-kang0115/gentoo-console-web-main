@@ -114,10 +114,17 @@ const Plans = () => {
     const handleCtaClick = (planId) => {
         if (planId) {
             const plan = usagePlans.find(plan => plan.id === planId);
-            sessionStorage.setItem('clickedCtaInfo', JSON.stringify({
-                planType: plan.name.toUpperCase(),
-                billingType: isMonthly ? 'MONTHLY' : 'ANNUAL',
-            }));
+            if (planVisibilityList[planId - 1] && plan.litePlan) {
+                sessionStorage.setItem('clickedCtaInfo', JSON.stringify({
+                    planType: plan.litePlan.name.split(' ').join('_').toUpperCase(),
+                    billingType: isMonthly ? 'MONTHLY' : 'ANNUAL',
+                }));
+            } else {
+                sessionStorage.setItem('clickedCtaInfo', JSON.stringify({
+                    planType: plan.name.toUpperCase(),
+                    billingType: isMonthly ? 'MONTHLY' : 'ANNUAL',
+                }));
+            }
             setSearchParams({}, { replace: true });
             requestBillingAuth();
         }
