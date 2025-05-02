@@ -1,11 +1,6 @@
-import unitsStyle from '../../style/units.module.css';
 import plansStyle from '../../style/plans.module.css';
 import { useState, useEffect } from 'react';
-import { usagePlans, dataSubTables, consoleItems, consoleSubTables } from '../../data/usagePlans.js';
-import { CheckoutPage, BillingCheckoutPage } from './Checkout.jsx';
-import { SuccessPage } from './Success.jsx';
-import { FailPage } from './Fail.jsx';
-import { requestPayment } from '../../apis/api/payment/api.js';
+import { usagePlans, dataSubTables, consoleSubTables } from '../../data/usagePlans.js';
 import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { requestBillingCustomerKey } from "../../apis/api/payment/api";
