@@ -48,7 +48,7 @@ const General = () => {
             <ConsoleFooter />
             {
                 isCopyToastVisible &&
-                <div className={settingStyle.Toast__Block}>
+                <div className={settingStyle.Toast__Container}>
                     <Toast 
                         status={'copy'} 
                         message={'클립보드에 복사되었습니다'} 
