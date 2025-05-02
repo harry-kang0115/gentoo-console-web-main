@@ -114,7 +114,7 @@ const Experiment = () => {
                 <ConsoleFooter />
                 {
                     isToastVisible &&
-                    <div className={expStyle.Toast__Block}>
+                    <div className={expStyle.Toast__Container}>
                         <Toast 
                             status={'success'} 
                             message={'변경 사항이 반영되었습니다'} 
