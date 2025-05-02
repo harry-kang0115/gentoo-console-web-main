@@ -268,7 +268,7 @@ const Billing = () => {
             {
                 ((isToastVisible && !billingLoadingSuccess)) ?
                 (
-                    <div className={style.Toast__Block}>
+                    <div className={style.Toast__Container}>
                         <Toast 
                             status={'error'} 
                             message={'결제 방식 변경에 실패했습니다. 다시 시도해주세요'} 
@@ -280,7 +280,7 @@ const Billing = () => {
                 )
                 : (isToastVisible && billingLoadingSuccess) ? 
                 (
-                    <div className={style.Toast__Block}>
+                    <div className={style.Toast__Container}>
                         <Toast 
                             status={'success'} 
                             message={'결제 방식이 변경되었습니다'} 
