@@ -14,8 +14,10 @@ const Plans = () => {
     const ptid = sessionStorage.getItem('ptid');
     const shopId = sessionStorage.getItem('sid');
     const ptt = sessionStorage.getItem('ptt');
+    const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
-    const [currentPlanId, setCurrentPlanId] = useState(0);    // 현재 이용 중인 요금제 id
+    const [currentPlanId, setCurrentPlanId] = useState(0);              // 현재 이용 중인 요금제 id
+    const [planVisibilityList, setPlanVisibilityList] = useState([]);   // 3개 plan 각각의 lite plan 노출여부
     // 토스 정기결제 카드등록 process 용
     const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
     const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
@@ -41,6 +43,18 @@ const Plans = () => {
             setCurrentPlanId(Number(userAccessLevel));
         }
     }, [userAccessLevel]);
+
+    useEffect(() => {
+        if (planVisibility) {
+            if (planVisibility.PRO_LITE) {
+                setPlanVisibilityList([1, 0, 0]);    
+            } else {
+                setPlanVisibilityList([0, 0, 0]);
+            }
+        } else {
+            setPlanVisibilityList([0, 0, 0]);
+        }
+    }, [planVisibility]);
 
     useEffect(() => {
         if (!planAuthKey && authKey) {
@@ -100,13 +114,6 @@ const Plans = () => {
     const handleCtaClick = (planId) => {
         if (planId) {
             const plan = usagePlans.find(plan => plan.id === planId);
-            const newAmount = isMonthly ? plan.monthlyPrice * 10_000 : plan.yearlyPrice * 10_000;
-            const newItemName = '젠투 ' + plan.name + (isMonthly ? ' 월 결제' : ' 연 결제');
-            /* requestPayment(newAmount, paymentInfo.shopId, newItemName)
-                .then(res => {
-                    setPaymentInfo({...paymentInfo, amount: newAmount, itemName: newItemName, ...res});
-                    setModalState({status: true, ctaLink: plan.ctaLink});
-                }) */
             sessionStorage.setItem('clickedCtaInfo', JSON.stringify({
                 planType: plan.name.toUpperCase(),
                 billingType: isMonthly ? 'MONTHLY' : 'ANNUAL',
@@ -173,7 +180,7 @@ const Plans = () => {
                                             <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
                                                 <div className={plansStyle.PlanCards__PlanInfo__Description}>
                                                     <div className={plansStyle.PlanCards__PlanInfo__Name}>
-                                                        <p className={`h4 ${plan.id === currentPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}>{plan.name}</p>
+                                                        <p className={`h4 ${plan.id === currentPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}>{(planVisibilityList[plan.id - 1] && plan.litePlan) ? plan.litePlan.name : plan.name}</p>
                                                         <img 
                                                             src={plan.id === currentPlanId ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-active-unselect.png'} 
                                                             alt='check' 
@@ -185,10 +192,22 @@ const Plans = () => {
                                                 </div>
                                                 <div className={plansStyle.PlanCards__PlanInfo__Details}>
                                                     <div style={{display: 'flex', alignItems: 'flex-end'}}>
-                                                        <p className='h4 fc-gray-800'>{isMonthly ? plan.monthlyPrice + '만원' : plan.yearlyPrice + '만원'}</p>
+                                                        {
+                                                            (planVisibilityList[plan.id - 1] && plan.litePlan) ? (
+                                                                <p className='h4 fc-gray-800'>{isMonthly ? plan.litePlan.monthlyPrice + '만원' : plan.litePlan.yearlyPrice + '만원'}</p>
+                                                            ) : (
+                                                                <p className='h4 fc-gray-800'>{isMonthly ? plan.monthlyPrice + '만원' : plan.yearlyPrice + '만원'}</p>
+                                                            )
+                                                        }
                                                         <p className='h9 fc-gray-800'>/월</p>
                                                     </div>
-                                                    <p className='h9 fc-prim-800' style={{ visibility: isMonthly ? 'hidden' : 'visible' }}>-20% 할인</p>
+                                                    {
+                                                        (planVisibilityList[plan.id - 1] && plan.litePlan) ? (
+                                                            <p className='h9 fc-prim-800' style={{ visibility: (isMonthly || plan.litePlan.discount === 0) ? 'hidden' : 'visible' }}>-{plan.litePlan.discount}% 할인</p>
+                                                        ) : (
+                                                            <p className='h9 fc-prim-800' style={{ visibility: isMonthly ? 'hidden' : 'visible' }}>-{plan.discount}% 할인</p>
+                                                        )
+                                                    }
                                                 </div>
                                             </div>
                                             <div 
@@ -226,7 +245,7 @@ const Plans = () => {
                                                                     item.itemValueIsText ? (
                                                                         item.subTableItemList.map((i) => (
                                                                             <div className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`} key={i.id}>
-                                                                                <p className='h7 fc-gray-600'>{i.value}</p>
+                                                                                <p className='h7 fc-gray-600'>{planVisibilityList[subTable.id - 1] && i.liteValue ? i.liteValue : i.value}</p>
                                                                             </div>
                                                                         ))
                                                                     ) : (
