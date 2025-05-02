@@ -42,7 +42,7 @@
 }
 .Main__SideBar {
   width: 230px;
-  min-height: 669px;
+  min-height: 686px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

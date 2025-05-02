@@ -17,7 +17,9 @@ launch.json
 end.js
 .env
 .env.production
+.env.stage
 .env.local
+.env.stage
 .env.development.local
 .env.test.local
 .env.production.local

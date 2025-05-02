@@ -1,0 +1,144 @@
+@import './guideVar.scss';
+
+.Billing {
+    &__Container {
+        width: 100%;
+        max-width: 1044px;
+        min-width: 946px;
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: $spacing32;
+        position: relative;
+        box-sizing: content-box;
+    }
+
+    &__MinHeightWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 800px;
+    }
+
+    &__UnitBox {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid $color-gray-200;
+        background: $color-white;
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+        padding: $spacing32;
+    }
+
+    &__UsagePlan {
+        &__Header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        &__PlanName {
+            display: flex;
+            align-items: center;
+        }
+
+        &__PlanBadge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: $color-gray-100;
+            padding: 7px $spacing12;
+        }
+    }
+
+    &__BillingContainer {
+        &__Body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        &__EditButton {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            padding: $spacing12 $spacing16;
+            cursor: pointer;
+        }
+    }
+
+    &__BillingTable {
+        &__TableContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            width: 100%;
+        }
+
+        &__TableHeader {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__TableItem {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 $spacing12;
+        }
+
+        &__TableBody {
+            display: flex;
+            width: 100%;
+            align-items: center;
+        }
+
+        &__BillingLabel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            padding: $spacing4 $spacing8;
+
+            &__success {
+                @extend .Billing__BillingTable__BillingLabel;
+                background: $color-positive-300;
+            }
+
+            &__failed {
+                @extend .Billing__BillingTable__BillingLabel;
+                background:#ffeeee;
+            }
+        }
+
+        &__ViewAllButton {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+    }
+}
+
+.Toast {
+    &__Block {
+        position: fixed;
+        bottom: 40px;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+    }
+}

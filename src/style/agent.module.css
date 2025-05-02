@@ -1,6 +1,5 @@
 .AgentCustom__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 10px;
@@ -13,7 +12,7 @@
 }
 .AgentCustom__Left {
   min-width: 455px;
-  height: 735px;
+  height: 791px;
   border-radius: 10px;
   overflow: hidden;
   position: relative;
@@ -22,7 +21,6 @@
   width: 100%;
   max-width: 529px;
   min-width: 0;
-  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -34,7 +32,6 @@
 }
 .AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
@@ -48,9 +45,7 @@
   padding: 48px 0 12px 0;
 }
 .AgentCustom__Button, .AgentCustom__Button__Inactive {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -59,4 +54,10 @@
 }
 .AgentCustom__Button__Inactive {
   background: #efefef;
-}/*# sourceMappingURL=agent.module.css.map */
+  cursor: not-allowed;
+}
+.AgentCustom__Button__Inactive p {
+  color: #999999;
+}
+
+/*# sourceMappingURL=agent.module.css.map */

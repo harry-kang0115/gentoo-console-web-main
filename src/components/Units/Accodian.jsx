@@ -3,13 +3,15 @@ import unitsStyle from '../../style/units.module.css';
 import { deleteCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial, LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import { ConfirmModal, InfoModal } from './Modal';
+import { NoticeBannerSmall } from './NoticeBanner';
 
 export const TopAccodian = (props) => {
-    const { title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, compProps } = props;
+    const { title, isBadgeText = true, badgeText = '', badgeIcon = '', ContentComp, subText, noticeBannerProps, compProps } = props;
     const arrowRightUrl = "/img/units/accodian_arrow_right.png";
     const arrowDownUrl = "/img/units/accodian_arrow_down.png";
     const isContentOpen = compProps.isContentOpen;
     const setIsContentOpen = compProps.setIsContentOpen;
+    const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
 
     const openContents = () => {
         setIsContentOpen(prev => !prev);
@@ -44,15 +46,25 @@ export const TopAccodian = (props) => {
                         </div>
                     }
                 </div>
-                <img
-                    src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24}
-                    className='pointer'
-                />
+                <div className={unitsStyle.Accodian__TopRight}>
+                    {
+                        isNoticeBannerVisible &&
+                        <NoticeBannerSmall
+                            bannerType={noticeBannerProps?.bannerType}
+                            text={noticeBannerProps?.text}
+                        />
+                    }
+                    <div className="spacing-32" />
+                    <img
+                        src={isContentOpen ? arrowDownUrl : arrowRightUrl} width={24} height={24}
+                        className='pointer'
+                    />
+                </div>
             </div>
             {
                 isContentOpen &&
                 <div className={unitsStyle.Accodian__BottomWrapper}>
-                    <ContentComp compProps={compProps} />
+                    <ContentComp compProps={compProps} noticeBannerProps={noticeBannerProps} />
                 </div>
             }
         </div>
@@ -260,7 +272,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -296,6 +308,12 @@ export const SquaredAccodianList = (props) => {
                                             width={20} height={20}
                                             className='pointer'
                                             onClick={() => { 
+                                                const newClickedListInfo = {
+                                                    configType: configType,
+                                                    configList: configLists[index],
+                                                    listIndex: index,
+                                                };
+                                                sessionStorage.setItem('clickedListInfo', JSON.stringify(newClickedListInfo));
                                                 setDeleteListId(list.id); 
                                                 setDeleteListType(list.type); 
                                                 setIsDeleteModalVisible(true); 
@@ -363,7 +381,7 @@ export const SquaredAccodianList = (props) => {
                                             />
                                         </div>
                                     } */}
-                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container}>
+                                    <div className={unitsStyle.SquaredAccodianList__AccodianList__Container} key={`${configType}-${list.id}-${index}`}>
                                         <div
                                             className={unitsStyle.SquaredAccodianList__AccodianList__TitleWrap}
                                             onClick={() => {
@@ -491,6 +509,7 @@ export const SquaredAccodianList = (props) => {
                                     };
                                     openContents(index) 
                                 }}
+                                key={index}
                             >
                                 <div className={unitsStyle.SquaredAccodianList__Title}>
                                     <p className="h11 fc-gray-600">{config.accodianText}</p>

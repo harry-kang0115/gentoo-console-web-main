@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import reportWebVitals from './reportWebVitals.js';
@@ -21,9 +21,15 @@ import Experiment from './components/Experiment/Experiment.jsx';
 import Setting from './components/Setting/Setting.jsx';
 import General from './components/Setting/General.jsx';
 import Plans from './components/Plans/Plans.jsx';
+import { TestRedirectSuccess, TestRedirectFail } from './components/Plans/TestRedirect.jsx';
+import { BillingLoading } from './components/Plans/BillingLoading.jsx';
+import Billing from './components/Setting/Billing.jsx';
+
 import Usage from './components/Setting/Usage.jsx';
 
 const basename = process.env.PUBLIC_URL;
+
+
 
 const routes = [
   {
@@ -67,6 +73,18 @@ const routes = [
       {
         path: 'plans',
         element: <Plans />,
+      },
+      {
+        path: 'test-redirect-success',
+        element: <TestRedirectSuccess />,
+      },
+      {
+        path: 'test-redirect-fail',
+        element: <TestRedirectFail />,
+      },
+      {
+        path: 'billing',
+        element: <Billing />,
       },
       { 
         path: 'usage',

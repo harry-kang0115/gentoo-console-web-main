@@ -7,44 +7,74 @@ import { generateStartExample } from '../../apis/services/create/api';
 import { CustomColorPicker } from './CustomColorPicker';
 
 export const LogoInput = (props) => {
-    const {initLogo, updateSetting} = props;
-    const checkFileSize = (e) => {
-        const fileSize = e.target?.files[0]?.size;
-        const sizeToMB = (fileSize / (1024 * 1024)).toFixed(1);
+    const {initLogo, updateSetting, avatarList, selectedAvatarId, setSelectedAvatarId, setPreviewState} = props;
+    const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
 
-        if (sizeToMB > 2) {
-            alert('2MB 이하 파일만 업로드 가능합니다');
-        } else {
-            uploadImg(e.target?.files[0], updateSetting);
-        }
+    const handlePickerClose = (e) => {
+        e?.stopPropagation();
+        setAvatarPickerVisible(false);
     }
 
     return (
         <div className={customStyle.CustomSet__Container}>
-            <p className='h6 fc-gray-600 w-fit-content'>프로필</p>
+            <div className={customStyle.CustomSet__Title}>
+                <p className='h6 fc-gray-600 w-fit-content'>아바타</p>
+                <CustomTooltip tipText={"아바타를 설정하면 플로팅 버튼, 프로필, 로딩 애니메이션까지 하나의 스타일로 자동 적용됩니다"} />
+            </div>
             <div className='spacing-8' />
             <div>
-                <label htmlFor='profile' style={{position: 'relative'}}>
+                <div 
+                    className={customStyle.CustomSet__LogoInput__ImgWrap}
+                    onClick={() => {
+                        setAvatarPickerVisible(true);
+                    }}
+                >
                     <img 
                         src='/img/units/preview-logo-selection.png'
                         className={customStyle.CustomSet__LogoInput__Img}
+                        alt='logo-selection'
                     />
-                    <img src={initLogo} width={80} height={80} className='pointer'/>
-                </label>
-                <input 
-                    type='file' id='profile' name='profile' accept='.png, .jpg' 
-                    className='visually-hidden' 
-                    onChange={(e) => checkFileSize(e)}
-                />
+                    <img src={avatarList.find(avatar => avatar.avatarId === selectedAvatarId)?.profileAsset} width={80} height={80} alt='avatar'/>
+                    {
+                        avatarPickerVisible &&
+                        <>
+                        <div className={customStyle.CustomSet__LogoInput__AvatarPicker}>
+                            <div className={customStyle.CustomSet__LogoInput__AvatarItems}>
+                                {
+                                    avatarList.map((avatar) => {
+                                        return (
+                                            <div 
+                                                className={`${selectedAvatarId === avatar.avatarId ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`} 
+                                                key={avatar.avatarId} 
+                                                onClick={() => {
+                                                    setPreviewState('loading');
+                                                    setSelectedAvatarId(avatar.avatarId)
+                                                    updateSetting('avatar', avatar);
+                                                }}
+                                            >
+                                                <img src={avatar.profileAsset} width={40} height={40} alt='avatar'/>
+                                            </div>
+                                        )
+                                    })
+                                }
+                            </div>
+                        </div>
+                        <div 
+                            className={customStyle.CustomSet__LogoInput__AvatarPickerClose} 
+                            onClick={(e) => handlePickerClose(e)} 
+                        />
+                        </>
+                    }
+                </div>
                 <div className='spacing-8' />
-                <p className='h12 fc-gray-500' >png, jpg 형식, 2MB 이하 파일만 업로드 가능합니다</p>
+                <p className='h12 fc-gray-500' >고객이 보게될 아바타를 설정해주세요</p>
             </div>
         </div>
     )
 }
 
 export const NameInput = (props) => {
-    const {initName, updateSetting} = props;
+    const {initName, updateSetting, setPreviewState} = props;
 
     return (
         <div className={customStyle.CustomSet__Container}>
@@ -55,7 +85,12 @@ export const NameInput = (props) => {
                     type='text' 
                     defaultValue={initName}
                     className={customStyle.CustomSet__TextInput}
-                    onChange={(e) => updateSetting('name', e.target.value)}
+                    onChange={(e) => {
+                        updateSetting('name', e.target.value);
+                    }}
+                    onFocus={() => {
+                        setPreviewState('default');
+                    }}
                 />
             </div>
         </div>
@@ -63,7 +98,7 @@ export const NameInput = (props) => {
 }
 
 export const ColorInput = (props) => {
-    const {initColor, updateSetting, setCarouselVisible} = props;
+    const {initColor, updateSetting, setPreviewState} = props;
     const [background, setBackground] = useState(initColor);
     const [openPicker, setOpenPicker] = useState([false, false, false]);
     const [selected, setSelected] = useState();
@@ -95,7 +130,7 @@ export const ColorInput = (props) => {
         copy[idx] = true;
         setSelected(idx);
         setOpenPicker(copy);
-        setCarouselVisible(false);
+        setPreviewState('default');
     }
 
     const handleClosePicker = (e) => {
@@ -152,7 +187,7 @@ export const ColorInput = (props) => {
 }
 
 export const GreetingInput = (props) => {
-    const {initGreeting, updateSetting} = props;
+    const {initGreeting, updateSetting, setPreviewState} = props;
 
     return (
         <div className={customStyle.CustomSet__Container}>
@@ -163,7 +198,12 @@ export const GreetingInput = (props) => {
                     type='text' 
                     defaultValue={initGreeting}
                     className={customStyle.CustomSet__TextInput}
-                    onChange={(e) => updateSetting('greetingMessage', e.target.value)}
+                    onChange={(e) => {
+                        updateSetting('greetingMessage', e.target.value);
+                    }}
+                    onFocus={() => {
+                        setPreviewState('default');
+                    }}
                 />
             </div>
         </div>
@@ -171,17 +211,74 @@ export const GreetingInput = (props) => {
 }
 
 export const ExamplesInput = (props) => {
-    const {initExamples, updateSetting, partnerId} = props;
+    const {initExamples, updateSetting, partnerId, setIsNoticeBannerVisible, setPreviewState} = props;
     const [examples, setExamples] = useState(
-        initExamples?.map((text, idx) => ({
-            id: idx + 1,
-            text,
-            generating: false,
-            error: false,
-        })) || []
+        initExamples?.map((text, idx) => {
+            const lengthError = text.length < 1 || text.length > 30;
+            return {
+                id: idx + 1,
+                text,
+                generating: false,
+                error: false,
+                lengthError: lengthError,         // 1자 이상, 30자 이하 체크
+            }
+        }) || []
     );
     const generatingText = "문장을 조립하고 있습니다...";
-    const [isError, setIsError] = useState(false);
+    // example input 사이즈 조정 용도
+    const textareaRefs = useRef(new Map());
+    const hiddenDivRefs = useRef(new Map());
+    const observerRefs = useRef(new Map());
+    const isAdjustingRefs = useRef(new Map());
+
+    const adjustTextareaHeight = (id, textarea, hiddenDiv) => {
+        if (!textarea || !hiddenDiv) return;
+        const adjusting = isAdjustingRefs.current.get(id);
+        if (adjusting) return;
+        
+        isAdjustingRefs.current.set(id, true);
+        
+        const parentWidth = textarea.parentElement.offsetWidth;
+        
+        const computedStyle = window.getComputedStyle(textarea);
+        Object.assign(hiddenDiv.style, {
+            width: `${parentWidth}px`,
+            padding: computedStyle.padding,
+            boxSizing: computedStyle.boxSizing,
+            lineHeight: computedStyle.lineHeight,
+            font: computedStyle.font,
+            whiteSpace: 'pre-wrap',
+            wordWrap: 'break-word',
+            overflowWrap: 'break-word',
+        });
+
+        hiddenDiv.textContent = textarea.value || '';
+        const newHeight = Math.max(28, hiddenDiv.scrollHeight);
+        
+        if (parseInt(textarea.style.height) !== newHeight) {
+            textarea.style.height = `${newHeight}px`;
+        }
+
+        requestAnimationFrame(() => {
+            isAdjustingRefs.current.set(id, false);
+        });
+    };
+
+    // adjustTextareaHeight 디바운싱 처리: timeout을 이용하여 한번만 일어나도록 함
+    const debouncedAdjustHeight = (() => {
+        const timeouts = new Map();
+        return (id, textarea, hiddenDiv) => {
+            if (timeouts.has(id)) {
+                clearTimeout(timeouts.get(id));
+            }
+            const timeoutId = setTimeout(() => {
+                adjustTextareaHeight(id, textarea, hiddenDiv);
+                timeouts.delete(id);
+            }, 0); 
+            
+            timeouts.set(id, timeoutId);
+        };
+    })();
 
     useEffect(() => {
         const newExamples = initExamples?.map((text, idx) => ({
@@ -189,6 +286,7 @@ export const ExamplesInput = (props) => {
             text,
             generating: false,
             error: false,
+            lengthError: false,
         })) || [];
 
         setExamples((prevExamples) => {
@@ -201,20 +299,63 @@ export const ExamplesInput = (props) => {
     }, [initExamples])
 
     useEffect(() => {
+        const setupRefs = () => {
+            examples.forEach((ex) => {
+                const textarea = textareaRefs.current.get(ex.id);
+                const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                const wrapper = textarea?.parentElement;
+        
+                if (textarea && hiddenDiv && wrapper && !observerRefs.current.has(ex.id)) {
+                    let lastWidth = wrapper.offsetWidth;
+                    
+                    const observer = new ResizeObserver(([entry]) => {
+                        const currentWidth = entry.contentRect.width;
+                        // Only trigger if width actually changed
+                        if (currentWidth !== lastWidth) {
+                            lastWidth = currentWidth;
+                            debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
+                        }
+                    });
+                    
+                    observer.observe(wrapper);
+                    observerRefs.current.set(ex.id, observer);
+                }
+            });
+        };
+
+        requestAnimationFrame(() => {
+            setupRefs();
+            examples.forEach((ex) => {
+                const textarea = textareaRefs.current.get(ex.id);
+                const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                if (textarea && hiddenDiv) {
+                    adjustTextareaHeight(ex.id, textarea, hiddenDiv);
+                }
+            });
+        });
+
         if (examples && examples.length > 0) {
-            const errorExamples = examples.filter(ex => ex.error);
-            setIsError(errorExamples.length !== 0);
+            const errorExamples = examples.filter(ex => ex.error || ex.lengthError);
+            setIsNoticeBannerVisible(errorExamples.length !== 0);
             updateSetting('examples', examples.map((ex) => ex.text));
         }
+
+        return () => {
+            observerRefs.current.forEach((observer) => observer.disconnect());
+            observerRefs.current.clear();
+            isAdjustingRefs.current.clear();
+        };
     }, [examples]);
 
     const handleAddExample = () => {
+        setPreviewState('default');
         if (examples.length < 7) {
             const newExample = {
                 id: Date.now(), // unique ID
                 text: generatingText,
                 generating: true,
                 error: false,
+                lengthError: false,
             };
 
             setExamples(prevExamples => [...prevExamples, newExample]);
@@ -226,8 +367,8 @@ export const ExamplesInput = (props) => {
                             ex.id === newExample.id
                                 ? (
                                     newExampleText ?
-                                    { ...ex, text: newExampleText, generating: false, error: false } :
-                                    { ...ex, text: newExampleText, generating: false, error: true }
+                                    { ...ex, text: newExampleText, generating: false, error: false, lengthError: false } :
+                                    { ...ex, text: '', generating: false, error: true, lengthError: false }
                                 )
                                 : ex
                         )
@@ -237,7 +378,7 @@ export const ExamplesInput = (props) => {
                     setExamples((prev) =>
                         prev.map((ex) =>
                             ex.id === newExample.id
-                                ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                                ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                                 : ex
                         )
                     );
@@ -249,7 +390,7 @@ export const ExamplesInput = (props) => {
         setExamples((prev) =>
             prev.map((ex) =>
                 ex.id === id
-                    ? { ...ex, text: generatingText, generating: true, error: false }
+                    ? { ...ex, text: generatingText, generating: true, error: false, lengthError: false }
                     : ex
             )
         );
@@ -261,8 +402,8 @@ export const ExamplesInput = (props) => {
                         ex.id === id
                         ? (
                             newExampleText ?
-                            { ...ex, text: newExampleText, generating: false, error: false } : 
-                            { ...ex, text: newExampleText, generating: false, error: true }
+                            { ...ex, text: newExampleText, generating: false, error: false, lengthError: false } : 
+                            { ...ex, text: '', generating: false, error: true, lengthError: false }
                         )
                         : ex
                     )
@@ -272,7 +413,7 @@ export const ExamplesInput = (props) => {
                 setExamples((prev) =>
                     prev.map((ex) =>
                         ex.id === id
-                            ? { ...ex, text: "생성에 실패했습니다. 다시 시도해 주세요.", generating: false, error: true }
+                            ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                             : ex
                     )
                 );
@@ -297,29 +438,90 @@ export const ExamplesInput = (props) => {
                     {
                         examples?.map((ex, idx) => {
                             return (
-                                <div key={ex.id} className={customStyle.CustomSet__ExInput__ExWrap}>
-                                    <div key={ex.id} className={`${ex.error ? customStyle.CustomSet__ExInput__ExBox__error : customStyle.CustomSet__ExInput__ExBox__default}`}>
-                                        <div className={customStyle.CustomSet__ExInput__ExIndex}>
-                                            <p className='h9 fc-gray-500'>
-                                                {idx + 1}
-                                            </p>
+                                <div key={ex.id} className={customStyle.CustomSet__ExInput__InputFieldGuide}>
+                                    <div className={customStyle.CustomSet__ExInput__ExWrap}>
+                                        <div className={`${ex.error || ex.lengthError ? customStyle.CustomSet__ExInput__ExBox__error : customStyle.CustomSet__ExInput__ExBox__default}`}>
+                                            <div className={customStyle.CustomSet__ExInput__ExIndex}>
+                                                <p className='h9 fc-gray-500'>
+                                                    {idx + 1}
+                                                </p>
+                                            </div>
+                                            <div 
+                                                className={customStyle.CustomSet__ExInput__ExTextWrap}
+                                            >
+                                                <div 
+                                                    className="hidden-text-measure"
+                                                    ref={(el) => {
+                                                        if (el) {
+                                                            hiddenDivRefs.current.set(ex.id, el);
+                                                            el.style.cssText = `
+                                                                visibility: hidden;
+                                                                position: absolute;
+                                                                white-space: pre-wrap;
+                                                                word-wrap: break-word;
+                                                                overflow-wrap: break-word;
+                                                                overflow: hidden;
+                                                                width: 100%;
+                                                            `;
+                                                        }
+                                                    }}
+                                                />
+                                                <textarea 
+                                                    value={ex.text}
+                                                    className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}
+                                                    onChange={(e) => {
+                                                        const text = e.target.value;
+                                                        const lengthError = text.length < 1 || text.length > 30;
+                                                        setExamples(prev => 
+                                                            prev.map(item => 
+                                                                item.id === ex.id 
+                                                                    ? { ...item, text: e.target.value, error: false, lengthError: lengthError }
+                                                                    : item
+                                                            )
+                                                        );
+                                                    }}
+                                                    disabled={ex.generating}
+                                                    onInput={(e) => {
+                                                        const textarea = e.target;
+                                                        const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+                                                        debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
+                                                    }}
+                                                    ref={(el) => {
+                                                        if (el) {
+                                                            textareaRefs.current.set(ex.id, el);
+                                                        }
+                                                    }}
+                                                    onFocus={() => {
+                                                        setPreviewState('default');
+                                                    }}
+                                                />
+                                            </div>
+                                            <div onClick={() => {
+                                                setPreviewState('default');
+                                                handleGenerate(ex.id);
+                                            }}>
+                                                <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
+                                            </div> 
                                         </div>
-                                        <div className={customStyle.CustomSet__ExInput__ExTextWrap}>
-                                            <p className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}>
-                                                {ex.text}
-                                            </p>
-                                        </div>
-                                        <div onClick={() => handleGenerate(ex.id)}>
-                                            <CustomRefreshTooltip tipText="예시 문구 재생성" isGenerating={ex.generating}/>
-                                        </div> 
+                                        <div className='spacing-8'/>
+                                        { examples?.length > 3 ? 
+                                            <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
+                                                <img src='/img/units/close.png' width={12} height={12} alt='' className='pointer'/> 
+                                            </div>
+                                            : 
+                                            <div className={customStyle.CustomSet__ExInput__padding}/>
+                                        }
                                     </div>
-                                    <div className='spacing-8'/>
-                                    { examples?.length > 3 ? 
-                                        <div className={customStyle.CustomSet__ExInput__ExRemove} onClick={() => {handleDeleteExample(ex.id)}}>
-                                            <img src='/img/units/close.png' width={12} height={12} alt='' className='pointer'/> 
+                                    {
+                                        (ex.error || ex.lengthError) &&
+                                        <>
+                                        <div className='spacing-6'/>
+                                        <div className={customStyle.CustomSet__ExInput__ExGuide}>
+                                            <img src='/img/units/input-error.png' width={16} height={16} alt=''/>
+                                            <div className='spacing-4'/>
+                                            <p className='h13 fc-warning'>{ex.error ? '생성에 실패했습니다. 다시 시도해 주세요' : '30자 이내로 입력해주세요'}</p>
                                         </div>
-                                        : 
-                                        <div className={customStyle.CustomSet__ExInput__padding}/>
+                                        </>
                                     }
                                 </div>
                             )
@@ -339,19 +541,13 @@ export const ExamplesInput = (props) => {
                     }
                 </div>
                 <div className='spacing-12' />
-                {
-                    isError ?
-                    <div className={customStyle.CustomSet__ExInput__ErrorWrap}>
-                        <p className='h13 fc-warning'>• 생성에 실패했습니다. 다시 시도해 주세요.</p>
-                    </div> : null
-                }
             </div>
         </div>
     )
 }
 
 export const CarouselTypeInput = (props) => {
-    const {initCarouselType, updateSetting, setCarouselVisible} = props;
+    const {initCarouselType, updateSetting, setPreviewState} = props;
     const [selected, setSelected] = useState(initCarouselType);
 
     const handleClickInput = (e) => {
@@ -359,7 +555,7 @@ export const CarouselTypeInput = (props) => {
         const value = e.target.value;
         updateSetting('carouselType', value);
         setSelected(value);
-        setCarouselVisible(true);
+        setPreviewState('carousel');
     }
 
     useEffect(() => {

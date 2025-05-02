@@ -15,6 +15,7 @@ const Experiment = () => {
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const userAccessLevel = sessionStorage.getItem('l');
+    const initializeState = sessionStorage.getItem('initializeState');
     const [initExpSettings, setInitExpSettings] = useState();
     const [isContentOpen, setIsContentOpen] = useState(true);
     const [isToastVisible, setIsToastVisible] = useState(false);
@@ -60,7 +61,6 @@ const Experiment = () => {
                         res.customPrompt = experimentInitSettings.customPrompt;
                     }
                     res.forEach(feature => {
-                        console.log("feature @Experiment", feature);
                         updateExpSetting(feature.key, feature);
                     })
                 }
@@ -68,7 +68,6 @@ const Experiment = () => {
     }, []);
 
     useEffect(() => {
-        console.log("initExpSettings @Experiment", initExpSettings);
     }, [initExpSettings]);
  
     const betaProps = {
@@ -77,6 +76,7 @@ const Experiment = () => {
         isContentOpen: isContentOpen,
         setIsContentOpen: setIsContentOpen,
         userAccessLevel: userAccessLevel,
+        initializeState: initializeState,
         setIsToastVisible: setIsToastVisible,
         setUnsavedChanges: setUnsavedChanges,
     }
@@ -115,7 +115,13 @@ const Experiment = () => {
                 {
                     isToastVisible &&
                     <div className={expStyle.Toast__Block}>
-                        <Toast status={'success'} message={'변경 사항이 반영되었습니다'} isLinkable={false} isVisible={isToastVisible} setIsVisible={setIsToastVisible} />
+                        <Toast 
+                            status={'success'} 
+                            message={'변경 사항이 반영되었습니다'} 
+                            isLinkable={false} 
+                            isVisible={isToastVisible} 
+                            setIsVisible={setIsToastVisible} 
+                        />
                     </div>
                 }
             </div>

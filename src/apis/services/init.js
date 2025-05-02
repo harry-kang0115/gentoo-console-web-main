@@ -14,6 +14,27 @@ export const getAccessLevel = (planType) => {
     }
 }
 
+export const getPlanType = (accessLevel, initializeState) => {
+    switch (accessLevel) {
+        case 0:
+            if (initializeState === 2) {
+                return 'PREVIEW';
+            } else {
+                return 'FREE';
+            }
+        case 1:
+            return 'PRO';
+        case 2:
+            return 'ADVANCED';
+        case 3:
+            return 'EXPERT';
+        case 4:
+            return 'ENTERPRISE';
+        default:
+            return 'FREE';
+    }
+}
+
 export const storeInitData = (obj) => {
     const partnerId = sessionStorage.getItem('ptid');
     sessionStorage.setItem('ptid', partnerId || obj.partnerId);

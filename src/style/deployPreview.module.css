@@ -10,6 +10,9 @@
   height: auto;
 }
 .Mobile__Fb {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   width: 208px;
   height: 60px;
   position: fixed;
@@ -29,10 +32,15 @@
   height: auto;
 }
 .Desktop__Fb {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   width: 380px;
   height: 80px;
   position: absolute;
   bottom: calc(var(--posY) * 1px);
   right: calc(var(--posX) * 1px);
   z-index: 5;
-}/*# sourceMappingURL=deployPreview.module.css.map */
+}
+
+/*# sourceMappingURL=deployPreview.module.css.map */
