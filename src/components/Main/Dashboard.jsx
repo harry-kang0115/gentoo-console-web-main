@@ -3,7 +3,7 @@ import { LGSChart1, LGSChart2, LGSChart3, LGSChart4, LGSChart5, CartNPurchaseCha
 import dashboardStyle from '../../style/dashboard.module.css';
 import Dropdown from '../Units/Dropdown';
 import DateRangePicker from '../Units/DateRangePicker';
-import { fetchDashboardData } from '../../apis/api/indicators/api';
+import { fetchDashboardData, fetchCartPurchaseData, fetchFunnelData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
 import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 import { CustomTooltip } from '../Units/CustomTooltip';
@@ -15,9 +15,9 @@ const Dashboard = () => {
     const channels = [{ title: '전체', value: 'all' }, { title: '모바일', value: 'mobile' }, { title: '웹', value: 'web' }];
     const [selectedChannels, setSelectedChannels] = useState([channels[0]]);
     const [channelValues, setChannelValues] = useState([true, true, true]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState([true, true, true]);
     const [dashboardData, setDashboardData] = useState();
-    const [noData, setNoData] = useState([false, false, false]);
+    const [noData, setNoData] = useState([true, true, true]);
     const [cartPurchaseToggleId, setCartPurchaseToggleId] = useState(0);    // 0, 1, 2
     const [funnelToggleId, setFunnelToggleId] = useState(0);                // 0, 1
 
@@ -40,32 +40,45 @@ const Dashboard = () => {
         } */
     }
 
+    // 초기 데이터 로드
     useEffect(() => {
         const channelConcat = selectedChannels.map(channel => channel.value).join(',');
-        fetchNewSettingData(startDate, endDate, channelConcat, shopId);
+        fetchNewSettingData(startDate, endDate, channelConcat, shopId, cartPurchaseToggleId, funnelToggleId);
     }, []);
 
-    useEffect(() => {
-        console.log("noData", noData);
-        console.log("dashboardData", dashboardData);
-    }, [noData, dashboardData]);
-
+    // 날짜 or 채널 변경 시 데이터 로드
     useEffect(() => {
         const channelConcat = selectedChannels.map(channel => channel.value).join(',');
-        fetchNewSettingData(startDate, endDate, channelConcat, shopId);
+        fetchNewSettingData(startDate, endDate, channelConcat, shopId, cartPurchaseToggleId, funnelToggleId);
     }, [startDate, endDate, selectedChannels]);
 
-    const fetchNewSettingData = (startDate, endDate, channel, shopId) => {
-        setIsLoading(true);
+    // 구매, 장바구니 차트 토글 시 데이터 로드
+    useEffect(() => {
+        const channelConcat = selectedChannels.map(channel => channel.value).join(',');
+        fetchNewCartPurchaseData(startDate, endDate, channelConcat, shopId, cartPurchaseToggleId);
+    }, [cartPurchaseToggleId]);
+
+    // 퍼널 차트 토글 시 데이터 로드
+    useEffect(() => {
+        const channelConcat = selectedChannels.map(channel => channel.value).join(',');
+        fetchNewFunnelData(startDate, endDate, channelConcat, shopId, funnelToggleId);
+    }, [funnelToggleId]);
+
+    const fetchNewSettingData = (startDate, endDate, channel, shopId, cartPurchaseToggleId, funnelToggleId) => {
+        setIsLoading([true, true, true]);
         if (channel.length === 0) {     // 채널 선택 없음
             setNoData(() => [true, true, true]);
-            setIsLoading(false);
+            setIsLoading([false, false, false]);
             return;
         }
         const formattedStartDate = getFormattedDate(startDate);
         if (!endDate) return;
         const formattedEndDate = getFormattedDate(endDate);
-        fetchDashboardData(formattedStartDate, formattedEndDate, channel, shopId)
+
+        const cartPurchaseToggleParameter = cartPurchaseToggleId === 0 ? 'total' : cartPurchaseToggleId === 1 ? 'pdp' : 'curated';
+        const funnelToggleParameter = funnelToggleId === 0 ? 'session' : 'user';
+        
+        fetchDashboardData(formattedStartDate, formattedEndDate, channel, shopId, cartPurchaseToggleParameter, funnelToggleParameter)
             .then(res => {
                 const newNoData = [false, false, false];
                 if ((res[0].length===0) || (res[0][0].series.data.length === 0)) newNoData[0] = true;
@@ -90,7 +103,88 @@ const Dashboard = () => {
                 }
                 updateDashboardData('barL', res[2]);
                 setNoData(newNoData);
-                setIsLoading(false);
+                setIsLoading([false, false, false]);
+            })
+    }
+
+    const fetchNewCartPurchaseData = (startDate, endDate, channel, shopId, cartPurchaseToggleId) => {
+        setIsLoading([false, true, false]);
+        if (channel.length === 0) {     // 채널 선택 없음
+            setNoData((prev) => {
+                const newNoData = [...prev];
+                newNoData[1] = true;
+                return newNoData;
+            });
+            setIsLoading([false, false, false]);
+            return;
+        }
+        const formattedStartDate = getFormattedDate(startDate);
+        if (!endDate) return;
+        const formattedEndDate = getFormattedDate(endDate);
+
+        const cartPurchaseToggleParameter = cartPurchaseToggleId === 0 ? 'total' : cartPurchaseToggleId === 1 ? 'pdp' : 'curated';
+        
+        fetchCartPurchaseData(formattedStartDate, formattedEndDate, channel, shopId, cartPurchaseToggleParameter)
+            .then(res => {
+                if ((res.length === 0) || (res[0].multiSeries[0].data.length === 0)) {
+                    setNoData((prev) => {
+                        const newNoData = [...prev];
+                        newNoData[1] = true;
+                        return newNoData;
+                    })
+                    updateDashboardData('lineL', res);
+                } else {
+                    setNoData((prev) => {
+                        const newNoData = [...prev];
+                        newNoData[1] = false;
+                        return newNoData;
+                    })
+                    // check missing dates first
+                    const filledMultiseries = fillMultiSeriesMissingDates(res[0].multiSeries);
+                    const filledLineL = [{ ...res[0], multiSeries: filledMultiseries}]
+                    updateDashboardData('lineL', filledLineL);
+                }
+                setIsLoading([false, false, false]);
+            })
+    }
+
+    const fetchNewFunnelData = (startDate, endDate, channel, shopId, funnelToggleId) => {
+        setIsLoading([false, false, true]);
+        if (channel.length === 0) {     // 채널 선택 없음
+            setNoData((prev) => {
+                const newNoData = [...prev];
+                newNoData[2] = true;
+                return newNoData;
+            });
+            setIsLoading([false, false, false]);
+            return;
+        }
+        const formattedStartDate = getFormattedDate(startDate);
+        if (!endDate) return;
+        const formattedEndDate = getFormattedDate(endDate);
+
+        const funnelToggleParameter = funnelToggleId === 0 ? 'session' : 'user';
+
+        fetchFunnelData(formattedStartDate, formattedEndDate, channel, shopId, funnelToggleParameter)
+            .then(res => {
+                if ((res.length === 0) || (res[0].series.data.length === 0) || (res[0].textDatas[0].value === null)) {
+                    setNoData((prev) => {
+                        const newNoData = [...prev];
+                        newNoData[2] = true;
+                        return newNoData;
+                    })
+                }
+                /* 퍼널 차트 에러 대비: 모든 데이터가 5 이하인 경우 로그 처리 모듈 에러 발생, 임시로 No Data 처리 */
+                const tooSmallValues = res[0].series.data.filter(data => data.y < 6);
+                if (tooSmallValues.length >= 5) {
+                    setNoData((prev) => {
+                        const newNoData = [...prev];
+                        newNoData[2] = true;
+                        return newNoData;
+                    })
+                }
+                updateDashboardData('barL', res);
+                setIsLoading([false, false, false]);
             })
     }
 
@@ -138,7 +232,7 @@ const Dashboard = () => {
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body} style={{width: '342px'}}>
                         <LGSChart1 
-                            isLoading={isLoading} 
+                            isLoading={isLoading[0]} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
                             dbLineGraphSIdx={0} 
@@ -149,7 +243,7 @@ const Dashboard = () => {
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
                         <LGSChart2 
-                            isLoading={isLoading} 
+                            isLoading={isLoading[0]} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
                             dbLineGraphSIdx={1} 
@@ -160,7 +254,7 @@ const Dashboard = () => {
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
                         <LGSChart3 
-                            isLoading={isLoading} 
+                            isLoading={isLoading[0]} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
                             dbLineGraphSIdx={2} 
@@ -172,7 +266,7 @@ const Dashboard = () => {
                 <div className={dashboardStyle.DBLineGraphS__Wrap}>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
                         <LGSChart4 
-                            isLoading={isLoading} 
+                            isLoading={isLoading[0]} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
                             dbLineGraphSIdx={3} 
@@ -183,7 +277,7 @@ const Dashboard = () => {
                     <div className='spacing-8'/>
                     <div className={dashboardStyle.DBLineGraphS__Body}>
                         <LGSChart5 
-                            isLoading={isLoading} 
+                            isLoading={isLoading[0]} 
                             noData={noData[0]} 
                             data={dashboardData?.lineS} 
                             dbLineGraphSIdx={4} 
@@ -238,7 +332,7 @@ const Dashboard = () => {
                                 <p className='h6 fc-gray-600 t-center-w100'>{title}</p>
                                 <div className='spacing-16'/>
                                 {
-                                    isLoading ? (
+                                    isLoading[1] ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
                                         <p className='h3 fc-gray-800 t-center-w100'>
@@ -257,7 +351,7 @@ const Dashboard = () => {
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__line}>
                     <CartNPurchaseChart 
-                        isLoading={isLoading} 
+                        isLoading={isLoading[1]} 
                         noData={noData[1]} 
                         data={dashboardData?.lineL} 
                         startDate={startDate} 
@@ -318,7 +412,7 @@ const Dashboard = () => {
                                 </div>
                                 <div className='spacing-16'/>
                                 {
-                                    isLoading ? (
+                                    isLoading[2] ? (
                                         <img src='/img/units/loading-ani-S.gif' width={105} height={30}/>
                                     ) : (
                                         <p className='h3 fc-gray-800 t-center-w100'>
@@ -337,7 +431,7 @@ const Dashboard = () => {
                 </div>
                 <div className={dashboardStyle.DBGraphL__Body__bar}>
                     <FunnelChart 
-                        isLoading={isLoading} 
+                        isLoading={isLoading[2]} 
                         noData={noData[2]} 
                         data={dashboardData?.barL}
                         startDate={startDate} 
