@@ -35,7 +35,7 @@ const Billing = () => {
     const billingAuthKey = sessionStorage.getItem('billingAuthKey') || null;
     const [isToastVisible, setIsToastVisible] = useState(false);
 
-    const billingTableColumns = ['날짜', '요금제', '결제 금액', '상태', '영수증',];
+    const billingTableColumns = ['날짜', '요금제', '결제 금액', '상태', '영수증', '인보이스'];
 
     useEffect(() => {
         if (accessLevel === '3') {
@@ -221,18 +221,20 @@ const Billing = () => {
                                                 className='pointer'
                                             />
                                         </div>
-                                        {/* <div className={style.Billing__BillingTable__TableItem} style={{ width: `${100 / billingTableColumns.length}%` }}>
-                                            <img 
-                                                src='/img/units/icon-download.png' 
-                                                alt='invoice' 
-                                                width={24} 
-                                                height={24}
-                                                onClick={() => {
-                                                    window.open(data.invoiceUrl, '_blank');
-                                                }}
-                                                className='pointer'
-                                            />
-                                        </div> */}
+                                        <div className={style.Billing__BillingTable__TableItem} style={{ width: `${100 / billingTableColumns.length}%` }}>
+                                            {
+                                                data.invoiceUrl &&
+                                                <img 
+                                                    src='/img/units/icon-download.png' 
+                                                    alt='invoice' 
+                                                    width={24} 
+                                                    height={24}
+                                                    onClick={() => {
+                                                        window.open(data.invoiceUrl, '_blank');
+                                                    }}
+                                                    className='pointer'
+                                                />}
+                                        </div>
                                     </div>
                                 ))
                             }
