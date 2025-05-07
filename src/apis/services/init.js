@@ -9,29 +9,10 @@ export const getAccessLevel = (planType) => {
             return 2;
         case 'PRO':
             return 1;
+        case 'PRO_LITE':
+            return 1;
         default:
             return 0;
-    }
-}
-
-export const getPlanType = (accessLevel, initializeState) => {
-    switch (accessLevel) {
-        case 0:
-            if (initializeState === 2) {
-                return 'PREVIEW';
-            } else {
-                return 'FREE';
-            }
-        case 1:
-            return 'PRO';
-        case 2:
-            return 'ADVANCED';
-        case 3:
-            return 'EXPERT';
-        case 4:
-            return 'ENTERPRISE';
-        default:
-            return 'FREE';
     }
 }
 
@@ -49,4 +30,5 @@ export const storeInitData = (obj) => {
     sessionStorage.setItem('expirationTime', obj.planExpirationTime);
     sessionStorage.setItem('ca', obj.chatBotList[0].chatAgent);
     sessionStorage.setItem('planBillingType', obj.planBillingType || (getAccessLevel(obj.planType) > 0 ? 'MONTHLY' : null));    // 결제고객인데 null 일 때 기본값은 일단 월결제
+    sessionStorage.setItem('planVisibility', JSON.stringify(obj.planVisibility));
 }

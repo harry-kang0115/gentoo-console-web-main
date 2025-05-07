@@ -13,6 +13,7 @@
   min-width: 505px;
   height: 100%;
   border-left: 1px solid #efefef;
+  overflow-y: scroll;
 }
 .CustomPrompt__Button__deploy, .CustomPrompt__Button__deploy__disabled {
   width: 92px;
@@ -24,4 +25,14 @@
 .CustomPrompt__Button__deploy__disabled {
   background: #e1e1e1;
   cursor: not-allowed;
-}/*# sourceMappingURL=customPrompt.module.css.map */
+}
+
+.Toast__Container {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+
+/*# sourceMappingURL=customPrompt.module.css.map */

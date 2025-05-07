@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { SquaredAccodianList } from './Accodian';
 import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
 import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
-import customPromptStyle from '../../style/customPrompt.module.scss';
+import customPromptStyle from '../../style/customPrompt.module.css';
 import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import { customPromptDataInitial } from "../../data/promptData.js";
@@ -261,7 +261,7 @@ const CustomPrompt = (props) => {
       </div>
       {
         isToastVisible &&
-        <div style={{ position: 'fixed', bottom: '40px', left: '0px', display: 'flex', width: '100%', justifyContent: 'center' }}>
+        <div className={customPromptStyle.Toast__Container}>
           <Toast 
             status={'success'} 
             message={'성공적으로 업데이트 되었습니다'} 

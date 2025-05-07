@@ -134,11 +134,11 @@
 }
 
 .Toast {
-    &__Block {
+    &__Container {
         position: fixed;
         bottom: 40px;
-        display: flex;
-        width: 100%;
-        justify-content: center;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
     }
 }
