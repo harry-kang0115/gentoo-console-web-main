@@ -220,11 +220,11 @@ const Dashboard = () => {
                         />
                     </div>
                 </div>
-                <div className={dashboardStyle.Setting__DownloadCta} onClick={handleDownload}>
+                {/* <div className={dashboardStyle.Setting__DownloadCta} onClick={handleDownload}>
                     <p className='h10 fc-gray-700 w-fit-content'>데이터 다운로드</p>
                     <div className='spacing-4'/>
                     <img src='/img/units/icon-download.png' width={20} height={20}/>
-                </div>
+                </div> */}
             </div>
             <div className='spacing-24'/>
             {/* db line graph small block */}
