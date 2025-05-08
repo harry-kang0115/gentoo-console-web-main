@@ -303,7 +303,7 @@ const Dashboard = () => {
                         >
                             <p className={`h8 ${cartPurchaseToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>전체</p>
                             <div className='spacing-2'/>
-                            <CustomTooltip tipText={"젠투가 기여해 발생한 모든 구매, 장바구니 건수"} />
+                            <CustomTooltip tipText={"상품 탐색 여정에서 젠투와의 대화 이후 발생한 구매 및 장바구니 담기 건수"} />
                         </div>
                         <div className='spacing-8'/>
                         <div 
@@ -312,7 +312,7 @@ const Dashboard = () => {
                         >
                             <p className={`h8 ${cartPurchaseToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>탐색</p>
                             <div className='spacing-2'/>
-                            <CustomTooltip tipText={"유저 탐색에 의한 상세 페이지 진입에서 젠투와의 대화를 통해 발생한 구매, 장바구니 담기 건수"} />
+                            <CustomTooltip tipText={"사용자가 직접 선택한 상품 상세 페이지에서 젠투와 대화한 후 발생한 구매·장바구니 담기 건수"} />
                         </div>
                         <div className='spacing-8'/>
                         <div 
@@ -321,7 +321,7 @@ const Dashboard = () => {
                         >
                             <p className={`h8 ${cartPurchaseToggleId === 2 ? 'fc-gray-800' : 'fc-gray-500'}`}>추천</p>
                             <div className='spacing-2'/>
-                            <CustomTooltip tipText={"젠투 상품 추천에 의한 상세 페이지 진입에서 발생한 구매, 장바구니 담기 건수"} />
+                            <CustomTooltip tipText={"젠투가 추천하여 진입한 상품 상세 페이지에서 발생한 구매·장바구니 담기 건수"} />
                         </div>
                     </div>
                 </div>
@@ -387,8 +387,8 @@ const Dashboard = () => {
                             onClick={() => setFunnelToggleId(0)}
                         >
                             <p className={`h8 ${funnelToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>세션 단위</p>
-                            <div className='spacing-2'/>
-                            <CustomTooltip tipText={"사용자가 사이트를 방문해서 일정 시간 동안 머무르며 활동한 단위"} />
+                            {/* <div className='spacing-2'/>
+                            <CustomTooltip tipText={"사용자가 사이트를 방문해서 일정 시간 동안 머무르며 활동한 단위"} /> */}
                         </div>
                         <div className='spacing-8'/>
                         <div 
@@ -396,8 +396,8 @@ const Dashboard = () => {
                             onClick={() => setFunnelToggleId(1)}
                         >
                             <p className={`h8 ${funnelToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>유저 단위</p>
-                            <div className='spacing-2'/>
-                            <CustomTooltip tipText={"일정 기간 동안 사이트를 방문한 유저 기준 분석. 한 유저가 여러번 방문해도 1로 카운트"} />
+                            {/* <div className='spacing-2'/>
+                            <CustomTooltip tipText={"일정 기간 동안 사이트를 방문한 유저 기준 분석. 한 유저가 여러번 방문해도 1로 카운트"} /> */}
                         </div>
                     </div>
                 </div>
