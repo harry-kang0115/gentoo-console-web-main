@@ -129,7 +129,7 @@ const Login = (props) => {
                     className={loginStyle.Login__DemoButton}
                     onClick={(e) => {
                         e.preventDefault();
-                        window.location.href = 'https://demo.gentooai.com/mockup/dlst'
+                        window.location.href = 'https://waddlelab.cafe24.com/'
                     }}
                 >
                     <p className='h6 fc-gray-800'>데모 체험으로 바로가기🚀</p>
