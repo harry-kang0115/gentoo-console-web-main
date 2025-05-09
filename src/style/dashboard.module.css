@@ -10,9 +10,15 @@
   margin-right: auto;
   padding: 32px;
 }
+.Dashboard__ControlPanel {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
 
 .Setting__Wrapper {
-  width: 100%;
+  width: fit-content;
   display: flex;
   align-items: start;
 }
@@ -25,6 +31,17 @@
   flex-direction: column;
   width: 200px;
   align-items: flex-start;
+}
+.Setting__DownloadCta {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  cursor: pointer;
 }
 
 .DBLineGraphS__Container {
@@ -65,10 +82,41 @@
   width: 100%;
   display: flex;
   flex-direction: row;
-  padding: 24px;
-  align-items: flex-start;
-  justify-content: flex-start;
+  padding: 14px 32px;
+  align-items: center;
+  justify-content: space-between;
   cursor: default;
+}
+.DBGraphL__Header__TitleText {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+}
+.DBGraphL__Header__TextToggle {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 10px;
+  background: #efefef;
+}
+.DBGraphL__Header__TextToggleItem, .DBGraphL__Header__TextToggleItem__inactive, .DBGraphL__Header__TextToggleItem__active {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 8px;
+}
+.DBGraphL__Header__TextToggleItem__active {
+  background: #ffffff;
+  cursor: default;
+}
+.DBGraphL__Header__TextToggleItem__inactive {
+  background: transparent;
+  cursor: pointer;
 }
 .DBGraphL__TextContainer {
   width: 100%;

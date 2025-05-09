@@ -8,6 +8,14 @@ export const usagePlans = [
         yearlyPrice: 72,
         discount: 20,
         ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/BvdjFpLX',
+        litePlan: {
+            name: 'Pro Lite',
+            description: '유저와 대화하며 맞춤 상품을 추천',
+            monthlyPrice: 30,
+            yearlyPrice: 30,
+            discount: 0,
+            ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/BvdjFpLX',
+        }
     },
     {
         id: 2,
@@ -41,7 +49,8 @@ export const dataSubTables = [
                 subTableItemList: [
                     {
                         id: 1,
-                        value: '기본 제공 3만 건'
+                        value: '기본 제공 3만 건',
+                        liteValue: '기본 제공 1만 건'
                     },
                     {
                         id: 2,

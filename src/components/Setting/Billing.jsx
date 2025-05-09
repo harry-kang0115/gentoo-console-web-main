@@ -12,6 +12,7 @@ const Billing = () => {
     const accessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
     const shopId = sessionStorage.getItem('sid');
+    const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
     const [planName, setPlanName] = useState('');
     const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
     const [billingHistory, setBillingHistory] = useState([]);
@@ -43,7 +44,11 @@ const Billing = () => {
         } else if (accessLevel === '2') {
             setPlanName('Advanced');
         } else if (accessLevel === '1') {
-            setPlanName('Pro');
+            if (planVisibility && planVisibility.PRO_LITE) {
+                setPlanName('Pro Lite');
+            } else {
+                setPlanName('Pro');
+            }
         } else if (accessLevel === '0') {
             setPlanName('무료');
         }
@@ -268,7 +273,7 @@ const Billing = () => {
             {
                 ((isToastVisible && !billingLoadingSuccess)) ?
                 (
-                    <div className={style.Toast__Block}>
+                    <div className={style.Toast__Container}>
                         <Toast 
                             status={'error'} 
                             message={'결제 방식 변경에 실패했습니다. 다시 시도해주세요'} 
@@ -280,7 +285,7 @@ const Billing = () => {
                 )
                 : (isToastVisible && billingLoadingSuccess) ? 
                 (
-                    <div className={style.Toast__Block}>
+                    <div className={style.Toast__Container}>
                         <Toast 
                             status={'success'} 
                             message={'결제 방식이 변경되었습니다'} 

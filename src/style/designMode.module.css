@@ -16,19 +16,11 @@
 }
 
 .Toast__Container {
-  width: 100%;
-  height: fit-content;
   position: fixed;
-  bottom: 48;
-  left: 0;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 999;
-}
-.Toast__Block {
-  width: 100%;
-  height: fit-content;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .DesignMode__Wrap {

@@ -146,6 +146,10 @@ export const SquaredAccodianList = (props) => {
             }
         }, [conditionInput, answerInput])
 
+        useEffect(() => {
+            console.log("answerInput", answerInput);
+        }, [answerInput])
+
         return (
             <>
                 <div className={unitsStyle.SquaredAccodianList__ContentWrapper}>
@@ -197,7 +201,16 @@ export const SquaredAccodianList = (props) => {
                     }
                     <div className='spacing-8' />
                     <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
-                        <span className='h13 fc-gray-700'>{answerInput.length}</span><span className='h13 fc-gray-500'>/{configList.answer.textLimit}</span>
+                        {
+                            configList.answer.visible ?
+                            <>
+                                <span className='h13 fc-gray-700'>{answerInput.length}</span><span className='h13 fc-gray-500'>/{configList.answer.textLimit}</span>
+                            </>
+                            :
+                            <>
+                                <span className='h13 fc-gray-700'>{conditionInput.length}</span><span className='h13 fc-gray-500'>/{configList.condition.textLimit}</span>
+                            </>
+                        }
                     </div>
                 </div>
                 <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
