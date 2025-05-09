@@ -1,0 +1,147 @@
+@import './guideVar.scss';
+
+.Usage {
+
+    &__Container {
+        width: 100%;
+        max-width: 1044px;
+        min-width: 946px;
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        flex-direction: column;
+        padding: $spacing32;
+    }
+
+    &__Settings {
+        display: flex;
+        align-items: flex-end;
+    }
+
+    &__PeriodSetting {
+        display: flex;
+        width: 265px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__CurrentPlan {
+        display: flex;
+        padding: 9px $spacing16;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        background: $color-prim-50;
+
+        &__Info {
+            display: flex;
+            align-items: center;
+        }
+
+        &__Label {
+            display: flex;
+            padding: 5px $spacing6;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
+        }
+    }
+
+    &__TopInfo {
+        display: flex;
+        width: 100%;
+        align-items: center;
+
+        &__Box {
+            display: flex;
+            width: 50%;
+            flex-direction: column;
+            align-items: flex-start;
+            border-radius: 20px;
+            border: 1px solid $color-gray-200;
+            background: $color-white;
+            box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+            padding: $spacing32;
+        }
+
+        &__Head {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+
+            &__PlanName {
+                display: flex;
+                align-items: center;
+            }
+
+            &__Label {
+                display: flex;
+                padding: 7px 12px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-radius: 10px;
+                background: $color-gray-100;
+            }
+
+            &__Value {
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+        }
+
+        &__Body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+    }
+
+    &__PerDay {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 20px;
+        border: 1px solid $color-gray-200;
+        background: $color-white;
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+        padding-bottom: $spacing48;
+
+        &__Head {
+            display: flex;
+            padding: $spacing24 $spacing32;
+        }
+
+        &__Body {
+            display: flex;
+            width: 100%;
+            padding: $spacing24 $spacing40 0 $spacing40;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+.UPGChart {
+
+    &__Wrapper {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    &__Date {
+        display: flex;
+        position: absolute;
+        bottom: 24px;
+        left: 62px;
+        right: 8px;
+        justify-content: space-between;
+    }
+}

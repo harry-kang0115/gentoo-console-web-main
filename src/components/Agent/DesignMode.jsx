@@ -48,7 +48,6 @@ const DesignMode = () => {
     const updateSetting = (key, newValue) => {
         setInitSettings((prev) => {
             if (key === 'avatar') {
-                console.log("newValue avatarId @updateSetting", newValue.avatarId);
                 setSelectedAvatarId(newValue.avatarId);
             }
             
@@ -91,7 +90,6 @@ const DesignMode = () => {
                 if (!res || !res?.avatarList) {
                     setAvatarList(chatBotInitSettings.avatar);
                 } else {
-                    console.log("res.avatarList", res.avatarList);
                     setAvatarList(res.avatarList);
                 }
             })
