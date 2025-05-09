@@ -8,11 +8,36 @@
   flex-direction: column;
   padding: 32px;
 }
+.Usage__Settings {
+  display: flex;
+  align-items: flex-end;
+}
 .Usage__PeriodSetting {
   display: flex;
   width: 265px;
   flex-direction: column;
   align-items: flex-start;
+}
+.Usage__CurrentPlan {
+  display: flex;
+  padding: 9px 16px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #f2f4fa;
+}
+.Usage__CurrentPlan__Info {
+  display: flex;
+  align-items: center;
+}
+.Usage__CurrentPlan__Label {
+  display: flex;
+  padding: 5px 6px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  border: 1px solid #e1e1e1;
+  background: #ffffff;
 }
 .Usage__TopInfo {
   display: flex;
@@ -81,6 +106,20 @@
   padding: 24px 40px 0 40px;
   align-items: center;
   justify-content: center;
+}
+
+.UPGChart__Wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.UPGChart__Date {
+  display: flex;
+  position: absolute;
+  bottom: 24px;
+  left: 62px;
+  right: 8px;
+  justify-content: space-between;
 }
 
 /*# sourceMappingURL=usage.module.css.map */
