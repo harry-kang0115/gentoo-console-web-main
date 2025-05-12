@@ -90,3 +90,21 @@ export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelTo
         console.error(`Error while calling getIndicator API: ${error}`);
     }
 }
+
+export const fetchDownloadData = async (startDate, endDate, shopId) => {
+    try {
+        const response = await axios.get(
+            process.env.REACT_APP_INDICATOR_URL + '/download/' + shopId, {
+                params: {
+                    startDate: startDate,
+                    endDate: endDate,
+                },
+                headers: {},
+                responseType: 'blob'
+            }
+        )
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling downloadData API: ${error}`);
+    }
+}
