@@ -35,6 +35,8 @@ const Billing = () => {
     const [hasNewAuthKey, setHasNewAuthKey] = useState(false);
     const billingAuthKey = sessionStorage.getItem('billingAuthKey') || null;
     const [isToastVisible, setIsToastVisible] = useState(false);
+    const [isDownloadToastVisible, setIsDownloadToastVisible] = useState(false);
+    const [invoiceDownloaded, setInvoiceDownloaded] = useState(false);
 
     const billingTableColumns = ['날짜', '요금제', '결제 금액', '상태', '영수증', '인보이스'];
 
@@ -108,6 +110,17 @@ const Billing = () => {
         .catch((err) => {
             console.error("Error requesting billing auth replace:", err);
         });
+    }
+
+    const handleDownloadInvoice = (url) => {
+        setIsDownloadToastVisible(true);
+        setInvoiceDownloaded(true);
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute('download', 'invoice.pdf');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     }
 
     return (
@@ -235,7 +248,7 @@ const Billing = () => {
                                                     width={24} 
                                                     height={24}
                                                     onClick={() => {
-                                                        window.open(data.invoiceUrl, '_blank');
+                                                        handleDownloadInvoice(data.invoiceUrl);
                                                     }}
                                                     className='pointer'
                                                 />}
@@ -294,6 +307,19 @@ const Billing = () => {
                             isLinkable={false} 
                             isVisible={isToastVisible} 
                             setIsVisible={setIsToastVisible} 
+                        />
+                    </div>
+                ) : null
+            } {
+                (isDownloadToastVisible && invoiceDownloaded) ?
+                (
+                    <div className={style.Toast__Container}>
+                        <Toast 
+                            status={'success'} 
+                            message={'다운로드가 완료되었습니다'} 
+                            isLinkable={false} 
+                            isVisible={isDownloadToastVisible} 
+                            setIsVisible={setIsDownloadToastVisible} 
                         />
                     </div>
                 ) : null
