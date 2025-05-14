@@ -42,8 +42,9 @@ const Analytics = () => {
                 <p className='h6 fc-gray-600'>대화 목록</p>
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__Dialogues__List}>
-                    {userDialogues.map((dialogue) => (
+                    {userDialogues.map((dialogue, index) => (
                         <div key={dialogue.userId} className={anlStyle.Analytics__Dialogues__List__Item}>
+                            <p>{userDialogues.length - index}</p>
                             <p>{dialogue.userId}</p>
                             <p>마지막 대화 {dialogue.lastMessageTime}</p>
                             <p>대화 횟수 {dialogue.userMessageCount}</p>
