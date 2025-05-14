@@ -28,6 +28,48 @@
         }
     }
 
+    &__DialogueContent {
+        width: 60%;
+
+        &__List {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing16;
+            padding: $spacing16;
+            background: $color-gray-200;
+            border-radius: 8px;
+
+            &__Item {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                &__User {
+                    background: $color-prim-800;
+                    color: $color-white;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    font-weight: 500;
+                    font-size: 15px;
+                    margin-top: 8px;
+                    align-self: flex-end;
+                }
+                
+                &__Assistant {
+                    background: $color-white;
+                    padding: 10px 14px;
+                    border-radius: 8px;
+                    font-size: 15px;
+                    margin-bottom: 4px;
+                    max-width: 320px;
+                    line-height: 1.5;
+                    word-break: break-word;
+                    align-self: flex-start;
+                }
+            }
+        }
+    }
+
     &__Download {
         display: flex;
         align-items: center;

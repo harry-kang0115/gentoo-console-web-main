@@ -21,7 +21,7 @@ const groupDialoguesByUser = (rawDialogues) => {
         }
 
         acc[dialogue.userId].dialogues.push(dialogue);
-
+        
         if (dialogue.createdTime > acc[dialogue.userId].lastMessageTime) {
             acc[dialogue.userId].lastMessageTime = dialogue.createdTime;
         }
@@ -35,6 +35,7 @@ const groupDialoguesByUser = (rawDialogues) => {
 
 const Analytics = () => {
     const userDialogues = groupDialoguesByUser(ivanaDialogues);
+    const defaultDialogue = userDialogues[userDialogues.length - 1];
 
     return (
         <div className={anlStyle.Analytics__Container}>
@@ -54,6 +55,18 @@ const Analytics = () => {
             </section>
             <section className={anlStyle.Analytics__DialogueContent}>
                 <p className='h6 fc-gray-600'>대화 내용</p>
+                <div className='spacing-8'/>
+                <div className={anlStyle.Analytics__DialogueContent__List}>
+                    {defaultDialogue.dialogues.map((dialogue) => (
+                        <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
+                            {dialogue.role === 'user' ? (
+                                <p className={anlStyle.Analytics__DialogueContent__List__Item__User}>{dialogue.content}</p>
+                            ) : (
+                                <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>{dialogue.content}</p>
+                            )}
+                        </div>
+                    ))}
+                </div>
             </section>
         </div>
     )
