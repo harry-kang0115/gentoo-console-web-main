@@ -2,7 +2,7 @@ import { useState } from 'react';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
-import { getFormattedDate } from '../../apis/api/utils';
+import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 
 const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
@@ -89,10 +89,26 @@ const Analytics = () => {
                             className={anlStyle.Analytics__Dialogues__List__Item}
                             onClick={() => setSelectedDialogue(dialogue)}
                         >
-                            <p>{userDialogues.length - index}</p>
-                            <p>{dialogue.userId}</p>
-                            <p>마지막 대화 {dialogue.lastMessageTime}</p>
-                            <p>대화 횟수 {dialogue.userMessageCount}</p>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+                                <p >{userDialogues.length - index}</p>
+                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', color: 'fc-gray-600' }}>
+                                    <p>대화 횟수</p>
+                                    <p style={{ color: 'black' }}>{dialogue.userMessageCount}회</p>
+                                </div>
+                            </div>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'flex-end',
+                                    gap: '8px',
+                                    color: 'fc-gray-600',
+                                    fontSize: '14px' 
+                                }}
+                            >
+                                <p>마지막 대화 {getFormattedDateTime(dialogue.lastMessageTime)}</p>
+                                <p>대화 유저 {dialogue.userId}</p>
+                            </div>
                         </div>
                     ))}
                 </div>

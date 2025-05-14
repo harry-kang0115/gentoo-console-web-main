@@ -25,11 +25,23 @@
         &__List {
             display: flex;
             flex-direction: column;
-            gap: $spacing16;
+            gap: $spacing8;
             background: $color-white;
 
             &__Item {
                 background: $color-white;
+                border: 1px solid $color-gray-300;
+                border-radius: 8px;
+                padding: $spacing16;
+                cursor: pointer;
+                gap: $spacing16;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+
+                &:hover {
+                    background: $color-gray-100;
+                }
             }
         }
     }
