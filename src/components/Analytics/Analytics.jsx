@@ -4,8 +4,10 @@ import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
 
 const groupDialoguesByUser = (rawDialogues) => {
     const dialoguesByUser = rawDialogues.reduce((acc, dialogue) => {
-        if (!acc[dialogue.userId]) {
-            acc[dialogue.userId] = {
+        if (dialogue.role === 'assistant' && dialogue.content === null) {
+            return acc;
+        }
+
                 userId: dialogue.userId,
                 userMessageCount: 0,
                 lastMessageTime: dialogue.createdTime,
