@@ -1,3 +1,4 @@
+import { format, parse } from 'date-fns';
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
     // type: 'full', 'semi'
@@ -11,6 +12,12 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
     const formattedDate = ( type === 'full'? `${year}-${month}-${day}` :`${month}-${day}`);
 
     return formattedDate
+}
+
+export const getFormattedDateTime = (dateStr) => {
+    return format(
+        parse(dateStr, 'yyyy-MM-dd HH:mm:ss', new Date()), 'yyyy-MM-dd HH:mm'
+    );
 }
 
 export const getRecentMonday = () => {
