@@ -63,10 +63,18 @@ const Analytics = () => {
     const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const [startDate, setStartDate] = useState(oneWeekAgoDate);
     const [endDate, setEndDate] = useState(getFormattedDate());
-    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
-    const latestDialogue = userDialogues[userDialogues.length - 1];
-    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
     const [searchKeyword, setSearchKeyword] = useState('');
+    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
+    const filteredUserDialogues = userDialogues.filter(dialogue => {
+        if (!searchKeyword) {
+            return true;
+        }
+        return dialogue.dialogues.some(
+            d => d.content.toLowerCase().includes(searchKeyword.toLowerCase())
+        );
+    });
+    const latestDialogue = filteredUserDialogues[filteredUserDialogues.length - 1];
+    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
 
     const handleSearchKeywordChange = (e) => {
         const keyword = e.target.value.trim();
@@ -101,7 +109,7 @@ const Analytics = () => {
                 <p className='h6 fc-gray-600'>대화 목록</p>
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__Dialogues__List}>
-                    {userDialogues.map((dialogue, index) => (
+                    {filteredUserDialogues.map((dialogue, index) => (
                         <div
                             key={dialogue.userId}
                             className={anlStyle.Analytics__Dialogues__List__Item}
