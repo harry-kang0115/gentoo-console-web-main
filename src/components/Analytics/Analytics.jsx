@@ -35,7 +35,7 @@ const Analytics = () => {
 
     return (
         <div className={anlStyle.Analytics__Container}>
-            <div className={anlStyle.Analytics__Dialogues}>
+            <section className={anlStyle.Analytics__Dialogues}>
                 <p className='h6 fc-gray-600'>대화 목록</p>
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__Dialogues__List}>
@@ -47,10 +47,10 @@ const Analytics = () => {
                         </div>
                     ))}
                 </div>
-            </div>
-            <div className={anlStyle.Analytics__DialogueContent}>
+            </section>
+            <section className={anlStyle.Analytics__DialogueContent}>
                 <p className='h6 fc-gray-600'>대화 내용</p>
-            </div>
+            </section>
         </div>
     )
 }

@@ -14,16 +14,12 @@
     }
 
     &__Dialogues {
-        width: 100%;
-        height: 100%;
-        background: $color-white;
+        margin-right: $spacing32;
 
         &__List {
             display: flex;
             flex-direction: column;
             gap: $spacing16;
-            width: 100%;
-            height: 100%;
             background: $color-white;
 
             &__Item {
