@@ -2,6 +2,8 @@ import { useState } from 'react';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
+import { getFormattedDate } from '../../apis/api/utils';
+import DateRangePicker from '../Units/DateRangePicker';
 
 const groupDialoguesByUser = (rawDialogues) => {
     const dialoguesByUser = rawDialogues.reduce((acc, dialogue) => {
@@ -53,9 +55,23 @@ const Analytics = () => {
     const userDialogues = groupDialoguesByUser(ivanaDialogues);
     const latestDialogue = userDialogues[userDialogues.length - 1];
     const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
+    const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const [startDate, setStartDate] = useState(oneWeekAgoDate);
+    const [endDate, setEndDate] = useState(getFormattedDate());
 
     return (
         <div className={anlStyle.Analytics__Container}>
+            <div className={anlStyle.Analytics__ControlPanel}>
+                <p className='h6 fc-gray-600'>날짜 설정</p>
+                <div className='spacing-8'/>
+                <DateRangePicker
+                    startDate={startDate}
+                    endDate={endDate}
+                    setStartDate={setStartDate}
+                    setEndDate={setEndDate}
+                />
+            </div>
+            <div className='spacing-24'/>
             <section className={anlStyle.Analytics__Dialogues}>
                 <p className='h6 fc-gray-600'>대화 목록</p>
                 <div className='spacing-8'/>
