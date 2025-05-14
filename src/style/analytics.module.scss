@@ -45,26 +45,49 @@
                 gap: 12px;
 
                 &__User {
-                    background: $color-prim-800;
-                    color: $color-white;
-                    padding: 10px 20px;
-                    border-radius: 8px;
-                    font-weight: 500;
-                    font-size: 15px;
-                    margin-top: 8px;
+                    display: flex;
+                    flex-direction: column;
                     align-self: flex-end;
+
+                    &__Content {
+                        margin: 0;
+                        padding: 10px 20px;
+                        border-radius: 8px;
+                        font-weight: 500;
+                        font-size: 15px;
+                        margin-top: 8px;
+                        background: $color-prim-800;
+                        color: $color-white;
+                        overflow-wrap: break-word;
+                    }
+
+                    &__Time {
+                        margin: $spacing8;
+                        font-size: 14px;
+                    }
                 }
-                
+
                 &__Assistant {
-                    background: $color-white;
-                    padding: 10px 14px;
-                    border-radius: 8px;
-                    font-size: 15px;
-                    margin-bottom: 4px;
-                    max-width: 320px;
-                    line-height: 1.5;
-                    word-break: break-word;
+                    display: flex;
+                    flex-direction: column;
                     align-self: flex-start;
+
+                    &__Content {
+                        margin: 0;
+                        padding: 10px 14px;
+                        border-radius: 8px;
+                        font-size: 15px;
+                        margin-bottom: 4px;
+                        max-width: 320px;
+                        line-height: 1.5;
+                        overflow-wrap: break-word;
+                        background: $color-white;
+                    }
+
+                    &__Time {
+                        margin: $spacing8;
+                        font-size: 14px;
+                    }
                 }
             }
         }

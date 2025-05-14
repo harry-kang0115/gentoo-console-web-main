@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
@@ -43,14 +44,15 @@ const groupDialoguesByUser = (rawDialogues) => {
             return a.role === 'user' ? -1 : 1;
         });
     });
-  
+
     return Object.values(dialoguesByUser)
-      .sort((a, b) => new Date(b.lastMessageTime) - new Date(a.lastMessageTime));
+        .sort((a, b) => new Date(b.lastMessageTime) - new Date(a.lastMessageTime));
 };
 
 const Analytics = () => {
     const userDialogues = groupDialoguesByUser(ivanaDialogues);
-    const defaultDialogue = userDialogues[userDialogues.length - 1];
+    const latestDialogue = userDialogues[userDialogues.length - 1];
+    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
 
     return (
         <div className={anlStyle.Analytics__Container}>
@@ -59,7 +61,11 @@ const Analytics = () => {
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__Dialogues__List}>
                     {userDialogues.map((dialogue, index) => (
-                        <div key={dialogue.userId} className={anlStyle.Analytics__Dialogues__List__Item}>
+                        <div
+                            key={dialogue.userId}
+                            className={anlStyle.Analytics__Dialogues__List__Item}
+                            onClick={() => setSelectedDialogue(dialogue)}
+                        >
                             <p>{userDialogues.length - index}</p>
                             <p>{dialogue.userId}</p>
                             <p>마지막 대화 {dialogue.lastMessageTime}</p>
@@ -72,12 +78,26 @@ const Analytics = () => {
                 <p className='h6 fc-gray-600'>대화 내용</p>
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__DialogueContent__List}>
-                    {defaultDialogue.dialogues.map((dialogue) => (
+                    {selectedDialogue.dialogues.map((dialogue) => (
                         <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
                             {dialogue.role === 'user' ? (
-                                <p className={anlStyle.Analytics__DialogueContent__List__Item__User}>{dialogue.content}</p>
+                                <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
+                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
+                                        {dialogue.content}
+                                    </p>
+                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
+                                        {dialogue.createdTime}
+                                    </p>
+                                </div>
                             ) : (
-                                <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>{dialogue.content}</p>
+                                <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
+                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}>
+                                        {dialogue.content}
+                                    </p>
+                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
+                                        {dialogue.createdTime}
+                                    </p>
+                                </div>
                             )}
                         </div>
                     ))}
