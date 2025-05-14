@@ -5,9 +5,16 @@ import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
 import { getFormattedDate } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 
-const groupDialoguesByUser = (rawDialogues) => {
+const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
     const dialoguesByUser = rawDialogues.reduce((acc, dialogue) => {
-        if (dialogue.role === 'assistant' && dialogue.content === null) {
+        const createdDate = new Date(dialogue.createdTime);
+        const hasNoAssistantContent = dialogue.role === 'assistant' && dialogue.content === null;
+        const isDateInRange = createdDate >= start && createdDate <= end;
+
+        if (hasNoAssistantContent || !isDateInRange) {
             return acc;
         }
 
@@ -52,12 +59,12 @@ const groupDialoguesByUser = (rawDialogues) => {
 };
 
 const Analytics = () => {
-    const userDialogues = groupDialoguesByUser(ivanaDialogues);
-    const latestDialogue = userDialogues[userDialogues.length - 1];
-    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
     const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const [startDate, setStartDate] = useState(oneWeekAgoDate);
     const [endDate, setEndDate] = useState(getFormattedDate());
+    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
+    const latestDialogue = userDialogues[userDialogues.length - 1];
+    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
 
     return (
         <div className={anlStyle.Analytics__Container}>
