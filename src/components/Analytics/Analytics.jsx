@@ -66,6 +66,16 @@ const Analytics = () => {
     const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
     const latestDialogue = userDialogues[userDialogues.length - 1];
     const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
+    const [searchKeyword, setSearchKeyword] = useState('');
+
+    const handleSearchKeywordChange = (e) => {
+        const keyword = e.target.value.trim();
+        if (keyword.length >= 20) {
+            setSearchKeyword(keyword.slice(0, 20));
+            return;
+        }
+        setSearchKeyword(keyword);
+    }
 
     return (
         <div className={anlStyle.Analytics__Container}>
@@ -83,7 +93,7 @@ const Analytics = () => {
                 <div>
                     <p className='h6 fc-gray-600'>검색어 입력</p>
                     <div className='spacing-8'/>
-                    <TextInput value={""} onChange={() => {}} />
+                    <TextInput value={searchKeyword} onChange={handleSearchKeywordChange} />
                 </div>
             </section>
             <div className='spacing-24'/>
