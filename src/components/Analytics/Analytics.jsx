@@ -4,6 +4,7 @@ import '../../../node_modules/pikaday/css/pikaday.css';
 import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
+import TextInput from './TextInput';
 
 const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
     const start = new Date(startDate);
@@ -69,14 +70,21 @@ const Analytics = () => {
     return (
         <div className={anlStyle.Analytics__Container}>
             <section className={anlStyle.Analytics__ControlPanel}>
-                <p className='h6 fc-gray-600'>날짜 설정</p>
-                <div className='spacing-8'/>
-                <DateRangePicker
-                    startDate={startDate}
-                    endDate={endDate}
-                    setStartDate={setStartDate}
-                    setEndDate={setEndDate}
-                />
+                <div>
+                    <p className='h6 fc-gray-600'>날짜 설정</p>
+                    <div className='spacing-8'/>
+                    <DateRangePicker
+                        startDate={startDate}
+                        endDate={endDate}
+                        setStartDate={setStartDate}
+                        setEndDate={setEndDate}
+                    />
+                </div>
+                <div>
+                    <p className='h6 fc-gray-600'>검색어 입력</p>
+                    <div className='spacing-8'/>
+                    <TextInput value={""} onChange={() => {}} />
+                </div>
             </section>
             <div className='spacing-24'/>
             <section className={anlStyle.Analytics__Dialogues}>

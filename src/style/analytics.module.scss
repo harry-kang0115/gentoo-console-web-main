@@ -15,6 +15,7 @@
     &__ControlPanel {
         display: flex;
         flex-direction: column;
+        gap: $spacing16;
         width: 20%;
     }
 
