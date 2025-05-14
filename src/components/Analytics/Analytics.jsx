@@ -15,6 +15,9 @@ const groupDialoguesByUser = (rawDialogues) => {
 
         if (dialogue.role === 'user') {
             acc[dialogue.userId].userMessageCount++;
+            if (dialogue.content === null) {
+                dialogue.content = "*PDP 유입";
+            }
         }
 
         acc[dialogue.userId].dialogues.push(dialogue);
