@@ -8,28 +8,41 @@ const groupDialoguesByUser = (rawDialogues) => {
             return acc;
         }
 
+        let user = acc[dialogue.userId];
+        if (!user) {
+            user = acc[dialogue.userId] = {
                 userId: dialogue.userId,
                 userMessageCount: 0,
                 lastMessageTime: dialogue.createdTime,
                 dialogues: []
             };
         }
-
         if (dialogue.role === 'user') {
-            acc[dialogue.userId].userMessageCount++;
+            user.userMessageCount++;
             if (dialogue.content === null) {
                 dialogue.content = "*PDP 유입";
             }
         }
 
-        acc[dialogue.userId].dialogues.push(dialogue);
-        
-        if (dialogue.createdTime > acc[dialogue.userId].lastMessageTime) {
-            acc[dialogue.userId].lastMessageTime = dialogue.createdTime;
+        user.dialogues.push(dialogue);
+        if (dialogue.createdTime > user.lastMessageTime) {
+            user.lastMessageTime = dialogue.createdTime;
         }
 
         return acc;
     }, {});
+
+    Object.values(dialoguesByUser).forEach(user => {
+        user.dialogues.sort((a, b) => {
+            if (a.createdTime !== b.createdTime) {
+                return new Date(a.createdTime) - new Date(b.createdTime);
+            }
+            if (a.role === b.role) {
+                return 0;
+            }
+            return a.role === 'user' ? -1 : 1;
+        });
+    });
   
     return Object.values(dialoguesByUser)
       .sort((a, b) => new Date(b.lastMessageTime) - new Date(a.lastMessageTime));
