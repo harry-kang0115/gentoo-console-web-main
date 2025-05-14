@@ -3,18 +3,24 @@
 .Analytics {
     &__Container {
         display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
         height: 100%;
         width: 100%;
         min-width: 954px;
-        max-width: 1044px;
         position: relative;  
-        margin-left: auto;
-        margin-right: auto;
         padding: 32px;
+    }
+
+    &__ControlPanel {
+        display: flex;
+        flex-direction: column;
+        width: 20%;
     }
 
     &__Dialogues {
         margin-right: $spacing32;
+        width: 25%;
 
         &__List {
             display: flex;
@@ -29,7 +35,8 @@
     }
 
     &__DialogueContent {
-        width: 60%;
+        width: 50%;
+        min-width: 40%;
 
         &__List {
             display: flex;

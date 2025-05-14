@@ -61,7 +61,7 @@ const Analytics = () => {
 
     return (
         <div className={anlStyle.Analytics__Container}>
-            <div className={anlStyle.Analytics__ControlPanel}>
+            <section className={anlStyle.Analytics__ControlPanel}>
                 <p className='h6 fc-gray-600'>날짜 설정</p>
                 <div className='spacing-8'/>
                 <DateRangePicker
@@ -70,7 +70,7 @@ const Analytics = () => {
                     setStartDate={setStartDate}
                     setEndDate={setEndDate}
                 />
-            </div>
+            </section>
             <div className='spacing-24'/>
             <section className={anlStyle.Analytics__Dialogues}>
                 <p className='h6 fc-gray-600'>대화 목록</p>
