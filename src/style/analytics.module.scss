@@ -2,15 +2,34 @@
 
 .Analytics {
     &__Container {
-        width: 100%;
-        //height: fit-content;
+        display: flex;
         height: 100%;
+        width: 100%;
         min-width: 954px;
         max-width: 1044px;
         position: relative;  
         margin-left: auto;
         margin-right: auto;
         padding: 32px;
+    }
+
+    &__Dialogues {
+        width: 100%;
+        height: 100%;
+        background: $color-white;
+
+        &__List {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing16;
+            width: 100%;
+            height: 100%;
+            background: $color-white;
+
+            &__Item {
+                background: $color-white;
+            }
+        }
     }
 
     &__Download {
