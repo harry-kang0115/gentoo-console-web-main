@@ -19,6 +19,9 @@ const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
             return acc;
         }
 
+        const isClicked = Array.isArray(dialogue.clicked) && dialogue.clicked.includes('1');
+        const analyzedDialogue = { ...dialogue, isClicked };
+
         let user = acc[dialogue.userId];
         if (!user) {
             user = acc[dialogue.userId] = {
@@ -30,12 +33,12 @@ const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
         }
         if (dialogue.role === 'user') {
             user.userMessageCount++;
-            if (dialogue.content === null) {
-                dialogue.content = "*PDP 유입";
+            if (analyzedDialogue.content === null) {
+                analyzedDialogue.content = "*PDP 유입";
             }
         }
 
-        user.dialogues.push(dialogue);
+        user.dialogues.push(analyzedDialogue);
         if (dialogue.createdTime > user.lastMessageTime) {
             user.lastMessageTime = dialogue.createdTime;
         }
@@ -63,26 +66,36 @@ const Analytics = () => {
     const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const [startDate, setStartDate] = useState(oneWeekAgoDate);
     const [endDate, setEndDate] = useState(getFormattedDate());
-    const [searchKeyword, setSearchKeyword] = useState('');
-    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
-    const filteredUserDialogues = userDialogues.filter(dialogue => {
-        if (!searchKeyword) {
-            return true;
-        }
-        return dialogue.dialogues.some(
-            d => d.content.toLowerCase().includes(searchKeyword.toLowerCase())
-        );
+    const [dialogueFilter, setDialogueFilter] = useState({
+        searchKeyword: '',
+        onlyClickedItem: false,
+        onlyCartItem: false,
     });
-    const latestDialogue = filteredUserDialogues[filteredUserDialogues.length - 1];
+    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
+    const filteredUserDialogues = userDialogues.filter(user => {
+        const hasKeyword = !dialogueFilter.searchKeyword ||
+          user.dialogues.some(d =>
+            d.content && d.content.toLowerCase().includes(dialogueFilter.searchKeyword.toLowerCase())
+          );
+      
+          const hasClicked = !dialogueFilter.onlyClickedItem ||
+            user.dialogues.some(d => Array.isArray(d.clicked) && d.clicked.includes('1'));
+      
+        return hasKeyword && hasClicked;
+      });
+    const latestDialogue = filteredUserDialogues[0];
     const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
 
     const handleSearchKeywordChange = (e) => {
         const keyword = e.target.value.trim();
         if (keyword.length >= 20) {
-            setSearchKeyword(keyword.slice(0, 20));
+            setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword.slice(0, 20) }));
             return;
         }
-        setSearchKeyword(keyword);
+        setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword }));
+    }
+    const handleOnlyClickedItemChange = () => {
+        setDialogueFilter(prev => ({ ...prev, onlyClickedItem: !prev.onlyClickedItem }));
     }
 
     return (
@@ -101,7 +114,23 @@ const Analytics = () => {
                 <div>
                     <p className='h6 fc-gray-600'>검색어 입력</p>
                     <div className='spacing-8'/>
-                    <TextInput value={searchKeyword} onChange={handleSearchKeywordChange} />
+                    <TextInput value={dialogueFilter.searchKeyword} onChange={handleSearchKeywordChange} />
+                </div>
+                <div>
+                    <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
+                    <div className='spacing-8'/>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <input
+                            id='onlyClickedItem'
+                            type="checkbox"
+                            checked={!!dialogueFilter.onlyClickedItem}
+                            onChange={handleOnlyClickedItemChange}
+                            style={{ width: 18, height: 18, accentColor: '#154cca', cursor: 'pointer' }}
+                        />
+                        <label htmlFor='onlyClickedItem' style={{ width: '100%', height: '100%', cursor: 'pointer' }}>
+                            <p>메시지 클릭한 대화</p>
+                        </label>
+                    </div>
                 </div>
             </section>
             <div className='spacing-24'/>
@@ -109,17 +138,17 @@ const Analytics = () => {
                 <p className='h6 fc-gray-600'>대화 목록</p>
                 <div className='spacing-8'/>
                 <div className={anlStyle.Analytics__Dialogues__List}>
-                    {filteredUserDialogues.map((dialogue, index) => (
+                    {filteredUserDialogues.map((dialogue) => (
                         <div
                             key={dialogue.userId}
                             className={anlStyle.Analytics__Dialogues__List__Item}
                             onClick={() => setSelectedDialogue(dialogue)}
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
-                                <p >{userDialogues.length - index}</p>
-                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', color: 'fc-gray-600' }}>
-                                    <p>대화 횟수</p>
-                                    <p style={{ color: 'black' }}>{dialogue.userMessageCount}회</p>
+                                <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+                                    <p className='fc-gray-600'>대화 수</p>
+                                    <p>{dialogue.userMessageCount}</p>
                                 </div>
                             </div>
                             <div
@@ -153,6 +182,7 @@ const Analytics = () => {
                                     <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
                                         {dialogue.createdTime}
                                     </p>
+                                    {dialogue.isClicked && <p>클릭됨</p>}
                                 </div>
                             ) : (
                                 <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
