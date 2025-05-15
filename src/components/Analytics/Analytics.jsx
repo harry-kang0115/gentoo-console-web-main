@@ -4,7 +4,7 @@ import '../../../node_modules/pikaday/css/pikaday.css';
 import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
-import TextInput from './TextInput';
+import TextFilter from './TextFilter';
 
 const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
     const start = new Date(startDate);
@@ -101,7 +101,7 @@ const Analytics = () => {
     return (
         <div className={anlStyle.Analytics__Container}>
             <section className={anlStyle.Analytics__ControlPanel}>
-                <div>
+                <div style={{ width: '30%' }}>
                     <p className='h6 fc-gray-600'>날짜 설정</p>
                     <div className='spacing-8'/>
                     <DateRangePicker
@@ -111,12 +111,12 @@ const Analytics = () => {
                         setEndDate={setEndDate}
                     />
                 </div>
-                <div>
+                <div style={{ width: '30%' }}>
                     <p className='h6 fc-gray-600'>검색어 입력</p>
                     <div className='spacing-8'/>
-                    <TextInput value={dialogueFilter.searchKeyword} onChange={handleSearchKeywordChange} />
+                    <TextFilter value={dialogueFilter.searchKeyword} onChange={handleSearchKeywordChange} />
                 </div>
-                <div>
+                <div style={{ width: '30%' }}>
                     <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
                     <div className='spacing-8'/>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -134,70 +134,72 @@ const Analytics = () => {
                 </div>
             </section>
             <div className='spacing-24'/>
-            <section className={anlStyle.Analytics__Dialogues}>
-                <p className='h6 fc-gray-600'>대화 목록</p>
-                <div className='spacing-8'/>
-                <div className={anlStyle.Analytics__Dialogues__List}>
-                    {filteredUserDialogues.map((dialogue) => (
-                        <div
-                            key={dialogue.userId}
-                            className={anlStyle.Analytics__Dialogues__List__Item}
-                            onClick={() => setSelectedDialogue(dialogue)}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
-                                <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
-                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
-                                    <p className='fc-gray-600'>대화 수</p>
-                                    <p>{dialogue.userMessageCount}</p>
-                                </div>
-                            </div>
+            <div className={anlStyle.Analytics__Dialogues__Container}>
+                <section className={anlStyle.Analytics__Dialogues}>
+                    <p className='h6 fc-gray-600'>대화 목록</p>
+                    <div className='spacing-8'/>
+                    <div className={anlStyle.Analytics__Dialogues__List}>
+                        {filteredUserDialogues.map((dialogue) => (
                             <div
-                                style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'flex-end',
-                                    gap: '8px',
-                                    color: 'fc-gray-600',
-                                    fontSize: '14px' 
-                                }}
+                                key={dialogue.userId}
+                                className={anlStyle.Analytics__Dialogues__List__Item}
+                                onClick={() => setSelectedDialogue(dialogue)}
                             >
-                                <p>마지막 대화 {getFormattedDateTime(dialogue.lastMessageTime)}</p>
-                                <p>대화 유저 {dialogue.userId}</p>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+                                    <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+                                        <p className='fc-gray-600'>대화 수</p>
+                                        <p>{dialogue.userMessageCount}</p>
+                                    </div>
+                                </div>
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'flex-end',
+                                        gap: '8px',
+                                        color: 'fc-gray-600',
+                                        fontSize: '14px' 
+                                    }}
+                                >
+                                    <p>마지막 대화 {getFormattedDateTime(dialogue.lastMessageTime)}</p>
+                                    <p>대화 유저 {dialogue.userId}</p>
+                                </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-            <section className={anlStyle.Analytics__DialogueContent}>
-                <p className='h6 fc-gray-600'>대화 내용</p>
-                <div className='spacing-8'/>
-                <div className={anlStyle.Analytics__DialogueContent__List}>
-                    {selectedDialogue.dialogues.map((dialogue) => (
-                        <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
-                            {dialogue.role === 'user' ? (
-                                <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
-                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
-                                        {dialogue.content}
-                                    </p>
-                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
-                                        {dialogue.createdTime}
-                                    </p>
-                                    {dialogue.isClicked && <p>클릭됨</p>}
-                                </div>
-                            ) : (
-                                <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
-                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}>
-                                        {dialogue.content}
-                                    </p>
-                                    <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
-                                        {dialogue.createdTime}
-                                    </p>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </section>
+                        ))}
+                    </div>
+                </section>
+                <section className={anlStyle.Analytics__DialogueContent}>
+                    <p className='h6 fc-gray-600'>대화 내용</p>
+                    <div className='spacing-8'/>
+                    <div className={anlStyle.Analytics__DialogueContent__List}>
+                        {selectedDialogue.dialogues.map((dialogue) => (
+                            <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
+                                {dialogue.role === 'user' ? (
+                                    <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
+                                            {dialogue.content}
+                                        </p>
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
+                                            {dialogue.createdTime}
+                                        </p>
+                                        {dialogue.isClicked && <p>클릭됨</p>}
+                                    </div>
+                                ) : (
+                                    <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}>
+                                            {dialogue.content}
+                                        </p>
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
+                                            {dialogue.createdTime}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </div>
         </div>
     )
 }
