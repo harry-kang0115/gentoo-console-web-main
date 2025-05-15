@@ -4,6 +4,7 @@ import Chart from 'react-apexcharts'
 import { DropdownBasic } from '../Units/Dropdown';
 import { fetchUsagePeriods, fetchUsageData } from '../../apis/api/usage/api';
 import { UsagePerDayGraphOption, UsagePerDayGraph_CustomTooltip, graphColors, formatValue, formatStartEndDate } from '../../data/chartData';
+import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter';
 
 const Usage = () => {
     const shopId = sessionStorage.getItem('sid');
@@ -129,7 +130,7 @@ const Usage = () => {
                         <p className='h6 fc-gray-600'>선택 기간 총 사용량</p>
                         <div className='spacing-8' />
                         <div className={usageStyle.Usage__TopInfo__Head__Value}>
-                            <p className={`h3 ${((selectedUsageData?.maxUsage !== ('0' || '-')) && (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage))) ? 'fc-warning' : 'fc-gray-800'}`}>
+                            <p className={`h3 ${(selectedUsageData?.maxUsage && (selectedUsageData?.rangeUsage > selectedUsageData?.maxUsage)) ? 'fc-warning' : 'fc-gray-800'}`}>
                                 {selectedUsageData?.subscriptionType === 'FREE' ? '0' : `${selectedUsageData?.rangeUsage}건`}
                             </p>
                             <div className='spacing-6' />
@@ -146,12 +147,12 @@ const Usage = () => {
                                 style={{
                                     '--bar-percentage': selectedUsageData?.subscriptionType === 'FREE' 
                                         ? '0%' 
-                                        : (selectedUsageData?.maxUsage === ('0' || '-') 
+                                        : (!selectedUsageData?.maxUsage 
                                             ? '0%' 
-                                            : (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage) 
+                                            : (selectedUsageData?.rangeUsage > selectedUsageData?.maxUsage 
                                             ? '100%'
-                                            : `${selectedUsageData?.rangeUsage / Number(selectedUsageData?.maxUsage) * 100}%`)),
-                                    background: ((selectedUsageData?.maxUsage !== ('0' || '-')) && (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage))
+                                            : `${selectedUsageData?.rangeUsage / selectedUsageData?.maxUsage * 100}%`)),
+                                    background: (selectedUsageData?.maxUsage && (selectedUsageData?.rangeUsage > selectedUsageData?.maxUsage)
                                         ? '#ff5555'
                                         : '#154CCA')
                                     }}
@@ -183,6 +184,8 @@ const Usage = () => {
             </div>
             </>
         }
+        <ConsoleFooterSpacer />
+        <ConsoleFooter />
         </div>
     )
 }
