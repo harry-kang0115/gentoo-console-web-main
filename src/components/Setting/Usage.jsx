@@ -12,9 +12,10 @@ const Usage = () => {
     const planVisibility = sessionStorage.getItem('planVisibility');
     const [currentPlanName, setCurrentPlanName] = useState('');
     const [selectedPeriod, setSelectedPeriod] = useState(0);
-    //const periodOptions = ['2024/12/08 - 2025/01/07', '2024/11/08 - 2024/12/07', '2024/11/01 - 2024/11/07', '2024/10/01 - 2024/10/31', '2024/09/01 - 204/09/30', '2024/08/01 - 2024/08/31']
     const [isLoading, setIsLoading] = useState(true);
-    const [periodOptions, setPeriodOptions] = useState([]);
+    const [periodOptions, setPeriodOptions] = useState([]);         // format: '2024/12/08 - 2025/01/07'
+    const [nextPaymentDate, setNextPaymentDate] = useState('');
+    const [selectedUsageData, setSelectedUsageData] = useState();   // object
 
     useEffect(() => {
         if (Number(userAccessLevel) === 3) {
@@ -36,9 +37,10 @@ const Usage = () => {
                 setPeriodOptions(res.paymentRange.map((item) => {
                     return `${item.start.split('-').join('/')} - ${item.end.split('-').join('/')}`
                 }))
+                setNextPaymentDate(res.paymentRange[selectedPeriod].nextPaymentDate.split('-').join('/'))
                 fetchUsageData(shopId, res.paymentRange[selectedPeriod].start, res.paymentRange[selectedPeriod].end)
                     .then((res) => {
-                        console.log(res);
+                        setSelectedUsageData(res);
                     })
                     .catch((err) => {
                         console.log(err);
@@ -56,7 +58,7 @@ const Usage = () => {
         if (!isLoading && periodOptions.length > 0) {
             fetchUsageData(shopId, periodOptions[selectedPeriod].split(' - ')[0].split('/').join('-'), periodOptions[selectedPeriod].split(' - ')[1].split('/').join('-'))
                 .then((res) => {
-                    console.log(res);
+                    setSelectedUsageData(res);
             })
                 .catch((err) => {
                     console.log(err);
@@ -101,18 +103,24 @@ const Usage = () => {
                         <p className='h6 fc-gray-600'>선택 기간 요금제 정보</p>
                         <div className='spacing-8' />
                         <div className={usageStyle.Usage__TopInfo__Head__PlanName}>
-                            <p className='h3 fc-gray-800'>Pro</p>
+                            <p className='h3 fc-gray-800'>{
+                                selectedUsageData?.subscriptionType === 'FREE' ? '무료' :
+                                selectedUsageData?.subscriptionType[0].toUpperCase() + selectedUsageData?.subscriptionType.slice(1).toLowerCase()
+                            }</p>
                             <div className='spacing-8' />
-                            <div className={usageStyle.Usage__TopInfo__Head__Label}>
-                                <p className='h11 fc-gray-500'>연 결제</p>
-                            </div>
+                            {
+                                selectedUsageData?.subscriptionType !== 'FREE' &&
+                                <div className={usageStyle.Usage__TopInfo__Head__Label}>
+                                    <p className='h11 fc-gray-500'>{selectedUsageData?.subscriptionPeriod === 'MONTHLY' ? '월 결제' : '연 결제'}</p>
+                                </div>
+                            }
                         </div>
                     </div>
                     <div style={{height: '29px'}}/>
                     <div className={usageStyle.Usage__TopInfo__Body}>
-                        <p className='h7 fc-gray-600'>요금제 적용 기간 : {periodOptions[selectedPeriod]}</p>
+                        <p className='h7 fc-gray-600'>요금제 적용 기간 : {selectedUsageData?.subscriptionType === 'FREE' ? '-' : periodOptions[selectedPeriod]}</p>
                         <div className='spacing-4' />
-                        <p className='h7 fc-gray-600'>{selectedPeriod !== 0 ? '다음 결제일 : -' : `다음 결제일 : 2026/01/02`}</p>
+                        <p className='h7 fc-gray-600'>{((selectedPeriod !== 0) || (selectedUsageData?.subscriptionType === 'FREE')) ? '다음 결제일 : -' : `다음 결제일 : ${nextPaymentDate}`}</p>
                     </div>
                 </div>
                 <div className='spacing-24' />
@@ -121,22 +129,40 @@ const Usage = () => {
                         <p className='h6 fc-gray-600'>선택 기간 총 사용량</p>
                         <div className='spacing-8' />
                         <div className={usageStyle.Usage__TopInfo__Head__Value}>
-                            <p className='h3 fc-gray-800'>29,380건</p>
+                            <p className={`h3 ${((selectedUsageData?.maxUsage !== ('0' || '-')) && (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage))) ? 'fc-warning' : 'fc-gray-800'}`}>
+                                {selectedUsageData?.subscriptionType === 'FREE' ? '0' : `${selectedUsageData?.rangeUsage}건`}
+                            </p>
                             <div className='spacing-6' />
                             <p className='h3 fc-gray-500'>/</p>
                             <div className='spacing-6' />
-                            <p className='h3 fc-gray-500'>30,000건</p>
+                            <p className='h3 fc-gray-500'>{selectedUsageData?.subscriptionType === 'FREE' ? '0' : `${selectedUsageData?.maxUsage}건`}</p>
                         </div>
                     </div>
                     <div className='spacing-20'/>
                     <div className={usageStyle.Usage__TopInfo__Body}>
-                        <div style={{ width: '100%', height: '24px', borderRadius: '5px', background: '#efefef', position: 'relative'}}>
-                            <div style={{ width: '90%', height: '24px', borderRadius: '5px', background: '#154CCA', position: 'absolute', left: '0', top: '0'}}/>
+                        <div className={usageStyle.Usage__TopInfo__UsageBarGraph__bg}>
+                            <div 
+                                className={usageStyle.Usage__TopInfo__UsageBarGraph__bar} 
+                                style={{
+                                    '--bar-percentage': selectedUsageData?.subscriptionType === 'FREE' 
+                                        ? '0%' 
+                                        : (selectedUsageData?.maxUsage === ('0' || '-') 
+                                            ? '0%' 
+                                            : (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage) 
+                                            ? '100%'
+                                            : `${selectedUsageData?.rangeUsage / Number(selectedUsageData?.maxUsage) * 100}%`)),
+                                    background: ((selectedUsageData?.maxUsage !== ('0' || '-')) && (selectedUsageData?.rangeUsage > Number(selectedUsageData?.maxUsage))
+                                        ? '#ff5555'
+                                        : '#154CCA')
+                                    }}
+                            />
                         </div>
                         <div className='spacing-8' />
-                        <p className='h7 fc-gray-500'>{selectedPeriod !== 0 
+                        <p className='h7 fc-gray-500'>{
+                            selectedUsageData?.subscriptionType === 'FREE' ? '사용량은 매월 =일에 초기화됩니다' :
+                            selectedPeriod !== 0 
                             ? `${periodOptions[selectedPeriod].split(' - ')[0].split('-').join('/')} - ${periodOptions[selectedPeriod].split(' - ')[1].split('-').join('/')} 기간의 사용량입니다` 
-                            : `사용량은 매월 2일에 초기화됩니다`}
+                            : `사용량은 매월 ${nextPaymentDate.split('/')[2]}일에 초기화됩니다`}
                         </p>
                     </div>
                 </div>
@@ -147,7 +173,12 @@ const Usage = () => {
                     <p className='h4 fc-gray-600'>일별 사용량 추이</p>
                 </div>
                 <div className={usageStyle.Usage__PerDay__Body}>
-                    <UsagePerDayChart />
+                    <UsagePerDayChart data={selectedUsageData?.dailyData.map((item) => {
+                        return {
+                            x: item.date,
+                            y: item.count
+                        }
+                    })}/>
                 </div>
             </div>
             </>
@@ -156,9 +187,33 @@ const Usage = () => {
     )
 }
 
-const UsagePerDayChart = () => {
+const UsagePerDayChart = (props) => {
 
-    const series = [{
+    const { data } = props;
+    const [series, setSeries] = useState([{name: '일별 사용량 추이', data: []}]);
+    const [seriesStatus, setSeriesStatus] = useState(false);
+    const [formattedStartDate, setFormattedStartDate] = useState('');
+    const [formattedEndDate, setFormattedEndDate] = useState('');
+
+    useEffect(() => {
+        if (data) {
+            setSeries((prev) => {
+                return [
+                    {
+                        ...prev,
+                        data: data
+                    }
+                ]
+            });
+            setFormattedStartDate(formatStartEndDate(data[0].x));
+            setFormattedEndDate(formatStartEndDate(data[data.length - 1].x));
+            if (!seriesStatus) {
+                setSeriesStatus(true);
+            }
+        }
+    }, [data])
+
+    /* const series = [{
         data: [{
             x: '2025-01-01',
             y: 700
@@ -209,7 +264,7 @@ const UsagePerDayChart = () => {
             y: 880
         }],
         name: '일별 사용량 추이'
-      }]
+      }] */
 
     const options = {
         ...UsagePerDayGraphOption,
@@ -224,12 +279,10 @@ const UsagePerDayChart = () => {
         },
     }
 
-    const formattedStartDate = formatStartEndDate(series[0].data[0].x);
-    const formattedEndDate = formatStartEndDate(series[0].data[series[0].data.length - 1].x);
-
-
     return (
         <div className={usageStyle.UPGChart__Wrapper}>
+            {seriesStatus &&
+            <>
             <Chart 
                 options={options} 
                 series={series}
@@ -240,7 +293,9 @@ const UsagePerDayChart = () => {
             <div className={usageStyle.UPGChart__Date}>
                 <p className='h13 fc-gray-600'>{formattedStartDate}</p>
                 <p className='h13 fc-gray-600'>{formattedEndDate}</p>
-            </div>
+                </div>
+            </>
+            }
         </div>
     )
 }

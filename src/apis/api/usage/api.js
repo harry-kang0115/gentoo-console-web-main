@@ -29,7 +29,6 @@ export const fetchUsageData = async (shopId, startTime, endTime) => {
                     shopId: shopId,
                     startTime: startTime,
                     endTime: endTime,
-                    channel: '-'
                 }
             },
             {

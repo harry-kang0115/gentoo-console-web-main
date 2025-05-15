@@ -85,6 +85,22 @@
   align-items: flex-start;
   width: 100%;
 }
+.Usage__TopInfo__UsageBarGraph__bg {
+  width: 100%;
+  height: 24px;
+  border-radius: 5px;
+  background: #efefef;
+  position: relative;
+}
+.Usage__TopInfo__UsageBarGraph__bar {
+  width: var(--bar-percentage);
+  height: 24px;
+  border-radius: 5px;
+  background: #154cca;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
 .Usage__PerDay {
   display: flex;
   width: 100%;
