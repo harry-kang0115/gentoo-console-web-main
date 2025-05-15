@@ -48,6 +48,15 @@ const Usage = () => {
                             console.log(err);
                         })
                 } else {
+                    // 결제 기록이 없음
+                    setPeriodOptions(['-']);
+                    setSelectedUsageData({
+                        subscriptionType: 'FREE',
+                        subscriptionPeriod: '',
+                        maxUsage: 0,
+                        rangeUsage: 0,
+                        dailyData: []
+                    });
                     setIsLoading(false);
                 }
             })
