@@ -100,7 +100,7 @@ export const postScript = async (partnerId, chatbotId) => {
             process.env.REACT_APP_SCRIPTTAG_URL + `/${partnerId}`,
             {
                 shopNo: 1,
-                src: `https://d3qrvyizob9ouf.cloudfront.net/sdk-cafe24.js`,
+                src: `${process.env.REACT_APP_SDK_HOST_URL}/sdk-cafe24.js`,
                 displayLocation: [
                   "MAIN",
                   "PRODUCT_LIST",
