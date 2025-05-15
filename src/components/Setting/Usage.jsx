@@ -49,13 +49,21 @@ const Usage = () => {
                         })
                 } else {
                     // 결제 기록이 없음
-                    setPeriodOptions(['-']);
+                    const currentDate = new Date();
+                    const oneMonthBeforeDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, currentDate.getDate());
+                    setPeriodOptions([`${oneMonthBeforeDate.getFullYear()}/${oneMonthBeforeDate.getMonth() + 1}/${oneMonthBeforeDate.getDate()} - ${currentDate.getFullYear()}/${currentDate.getMonth() + 1}/${currentDate.getDate()}`]);
                     setSelectedUsageData({
                         subscriptionType: 'FREE',
                         subscriptionPeriod: '',
                         maxUsage: 0,
                         rangeUsage: 0,
-                        dailyData: []
+                        dailyData: [{
+                            date: `${oneMonthBeforeDate.getFullYear()}-${oneMonthBeforeDate.getMonth() + 1}-${oneMonthBeforeDate.getDate()}`,
+                            count: 0
+                        }, {
+                            date: `${currentDate.getFullYear()}-${currentDate.getMonth() + 1}-${currentDate.getDate()}`,
+                            count: 0
+                        }]
                     });
                     setIsLoading(false);
                 }
@@ -176,7 +184,7 @@ const Usage = () => {
                         </div>
                         <div className='spacing-8' />
                         <p className='h7 fc-gray-500'>{
-                            selectedUsageData?.subscriptionType === 'FREE' ? '사용량은 매월 =일에 초기화됩니다' :
+                            selectedUsageData?.subscriptionType === 'FREE' ? '사용량은 매월 -일에 초기화됩니다' :
                             selectedPeriod !== 0 
                             ? `${periodOptions[selectedPeriod].split(' - ')[0].split('-').join('/')} - ${periodOptions[selectedPeriod].split(' - ')[1].split('-').join('/')} 기간의 사용량입니다` 
                             : `사용량은 매월 ${nextPaymentDate.split('/')[2]}일에 초기화됩니다`}
@@ -190,15 +198,12 @@ const Usage = () => {
                     <p className='h4 fc-gray-600'>일별 사용량 추이</p>
                 </div>
                 <div className={usageStyle.Usage__PerDay__Body}>
-                    {
-                    selectedUsageData?.dailyData.length > 0 &&
                     <UsagePerDayChart data={selectedUsageData?.dailyData.map((item) => {
                         return {
                             x: item.date,
                             y: item.count
                         }
                     })}/>
-                    }
                 </div>
             </div>
             </>
