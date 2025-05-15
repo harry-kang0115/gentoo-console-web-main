@@ -10,7 +10,7 @@ const Usage = () => {
     const shopId = sessionStorage.getItem('sid');
     const userAccessLevel = sessionStorage.getItem('l');
     const planBillingType = sessionStorage.getItem('planBillingType');
-    const planVisibility = sessionStorage.getItem('planVisibility');
+    const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
     const [currentPlanName, setCurrentPlanName] = useState('');
     const [selectedPeriod, setSelectedPeriod] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
@@ -130,7 +130,11 @@ const Usage = () => {
                         <div className={usageStyle.Usage__TopInfo__Head__PlanName}>
                             <p className='h3 fc-gray-800'>{
                                 selectedUsageData?.subscriptionType === 'FREE' ? '무료' :
-                                selectedUsageData?.subscriptionType[0].toUpperCase() + selectedUsageData?.subscriptionType.slice(1).toLowerCase()
+                                (selectedUsageData?.subscriptionType.includes('_') 
+                                ? selectedUsageData?.subscriptionType.split('_').map((item) => {
+                                    return item[0].toUpperCase() + item.slice(1).toLowerCase();
+                                }).join(' ')
+                                : selectedUsageData?.subscriptionType[0].toUpperCase() + selectedUsageData?.subscriptionType.slice(1).toLowerCase())
                             }</p>
                             <div className='spacing-8' />
                             {
