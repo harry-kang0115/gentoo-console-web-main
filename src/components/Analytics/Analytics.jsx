@@ -88,8 +88,8 @@ const Analytics = () => {
 
     const handleSearchKeywordChange = (e) => {
         const keyword = e.target.value.trim();
-        if (keyword.length >= 20) {
-            setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword.slice(0, 20) }));
+        if (keyword.length >= 15) {
+            setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword.slice(0, 15) }));
             return;
         }
         setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword }));
