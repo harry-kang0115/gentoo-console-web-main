@@ -201,7 +201,8 @@ const UsagePerDayChart = (props) => {
                 return [
                     {
                         ...prev,
-                        data: data
+                        data: data,
+                        name: '일별 사용량 추이'
                     }
                 ]
             });
