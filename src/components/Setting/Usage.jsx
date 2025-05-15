@@ -35,17 +35,21 @@ const Usage = () => {
 
         fetchUsagePeriods(shopId)
             .then((res) => {
-                setPeriodOptions(res.paymentRange.map((item) => {
-                    return `${item.start.split('-').join('/')} - ${item.end.split('-').join('/')}`
-                }))
-                setNextPaymentDate(res.paymentRange[selectedPeriod].nextPaymentDate.split('-').join('/'))
-                fetchUsageData(shopId, res.paymentRange[selectedPeriod].start, res.paymentRange[selectedPeriod].end)
-                    .then((res) => {
-                        setSelectedUsageData(res);
-                    })
-                    .catch((err) => {
-                        console.log(err);
-                    })
+                if (res.paymentRange.length > 0) {
+                    setPeriodOptions(res.paymentRange.map((item) => {
+                        return `${item.start.split('-').join('/')} - ${item.end.split('-').join('/')}`
+                    }))
+                    setNextPaymentDate(res.paymentRange[selectedPeriod].nextPaymentDate.split('-').join('/'))
+                    fetchUsageData(shopId, res.paymentRange[selectedPeriod].start, res.paymentRange[selectedPeriod].end)
+                        .then((res) => {
+                            setSelectedUsageData(res);
+                        })
+                        .catch((err) => {
+                            console.log(err);
+                        })
+                } else {
+                    setIsLoading(false);
+                }
             })
             .catch((err) => {
                 console.log(err);
