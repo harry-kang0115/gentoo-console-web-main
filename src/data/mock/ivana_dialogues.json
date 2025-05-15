@@ -9,8 +9,8 @@
     "intent": "추천",
     "itemId": "426",
     "chatbotId": 86,
-    "name": ["Russu tweed midi skirt(3colors)"],
-    "clicked": ["1"],
+    "name": ["Russu tweed midi skirt(3colors)", "cap"],
+    "clicked": ["1", "1"],
     "dialogueSessionId": "WAvIEiOAlDfPthzgWMD7IZ27CgWCkHit_2025051223",
     "category": null
   },
