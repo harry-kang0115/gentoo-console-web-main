@@ -190,12 +190,15 @@ const Usage = () => {
                     <p className='h4 fc-gray-600'>일별 사용량 추이</p>
                 </div>
                 <div className={usageStyle.Usage__PerDay__Body}>
+                    {
+                    selectedUsageData?.dailyData.length > 0 &&
                     <UsagePerDayChart data={selectedUsageData?.dailyData.map((item) => {
                         return {
                             x: item.date,
                             y: item.count
                         }
                     })}/>
+                    }
                 </div>
             </div>
             </>
@@ -232,59 +235,6 @@ const UsagePerDayChart = (props) => {
             }
         }
     }, [data])
-
-    /* const series = [{
-        data: [{
-            x: '2025-01-01',
-            y: 700
-        }, {
-            x: '2025-01-02',
-            y: 880
-        }, {
-            x: '2025-01-03',
-            y: 630
-        }, {
-            x: '2025-01-04',
-            y: 676
-        }, {
-            x: '2025-01-05',
-            y: 565
-        }, {
-            x: '2025-01-06',
-            y: 724
-        }, {
-            x: '2025-01-07',
-            y: 838
-        }, {
-            x: '2025-01-08',
-            y: 970
-        }, {
-            x: '2025-01-09',
-            y: 925
-        }, {
-            x: '2025-01-10',
-            y: 800
-        }, {
-            x: '2025-01-11',
-            y: 750
-        }, {
-            x: '2025-01-12',
-            y: 700
-        }, {
-            x: '2025-01-13',
-            y: 650
-        }, {
-            x: '2025-01-14',
-            y: 690
-        }, {
-            x: '2025-01-15',
-            y: 920
-        }, {
-            x: '2025-01-16',
-            y: 880
-        }],
-        name: '일별 사용량 추이'
-      }] */
 
     const options = {
         ...UsagePerDayGraphOption,
