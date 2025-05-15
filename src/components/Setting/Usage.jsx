@@ -50,9 +50,6 @@ const Usage = () => {
             .catch((err) => {
                 console.log(err);
             })
-            .finally(() => {
-                setIsLoading(false);
-            })
     }, [])
 
     useEffect(() => {
@@ -66,6 +63,12 @@ const Usage = () => {
                 })
         }
     }, [selectedPeriod])
+
+    useEffect(() => {
+        if (selectedUsageData) {
+            setIsLoading(false);
+        }
+    }, [selectedUsageData])
 
     return (
         <div className={usageStyle.Usage__Container}>
@@ -291,7 +294,7 @@ const UsagePerDayChart = (props) => {
                 options={options} 
                 series={series}
                 type="bar" 
-                height={350} 
+                height={365} 
                 width={820} 
             />
             <div className={usageStyle.UPGChart__Date}>
