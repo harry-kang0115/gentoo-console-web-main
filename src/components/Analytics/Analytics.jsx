@@ -19,7 +19,10 @@ const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
             return acc;
         }
 
-        const isClicked = Array.isArray(dialogue.clicked) && dialogue.clicked.includes('1');
+        let isClicked = false;
+        if (dialogue.role === 'assistant') {
+            isClicked = Array.isArray(dialogue.clicked) && dialogue.clicked.includes('1');
+        }
         const analyzedDialogue = { ...dialogue, isClicked };
 
         let user = acc[dialogue.userId];
@@ -79,7 +82,12 @@ const Analytics = () => {
           );
       
           const hasClicked = !dialogueFilter.onlyClickedItem ||
-            user.dialogues.some(d => Array.isArray(d.clicked) && d.clicked.includes('1'));
+            user.dialogues.some(d => {
+                if (d.role === 'assistant') {
+                    return Array.isArray(d.clicked) && d.clicked.includes('1');
+                }
+                return false;
+            });
       
         return hasKeyword && hasClicked;
       });
