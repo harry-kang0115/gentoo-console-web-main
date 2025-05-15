@@ -5,12 +5,12 @@ const TextInput = (props) => {
 
   return (
       <div className={customStyle.CustomSet__Container}>
-          <div className={customStyle.CustomSet__TextInputWrap}>
+          <div className={customStyle.CustomSet__TextFilterWrap}>
               <input 
                   type='text' 
                   value={value}
                   placeholder={placeholder}
-                  className={customStyle.CustomSet__TextInput}
+                  className={customStyle.CustomSet__TextFilter}
                   onChange={onChange}
                   {...rest}
               />
