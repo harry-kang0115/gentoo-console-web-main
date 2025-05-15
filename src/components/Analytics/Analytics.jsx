@@ -191,16 +191,35 @@ const Analytics = () => {
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
                                             {dialogue.createdTime}
                                         </p>
-                                        {dialogue.isClicked && <p>클릭됨</p>}
                                     </div>
                                 ) : (
                                     <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
-                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}>
+                                        <p
+                                            className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}
+                                            style={dialogue.isClicked ? { border: '3px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '4px' } : { padding: '8px', borderRadius: '4px' }}
+                                        >
                                             {dialogue.content}
                                         </p>
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
                                             {dialogue.createdTime}
                                         </p>
+                                        {dialogue.isClicked && (
+                                            <div style={{ marginTop: '8px', paddingLeft: '10px', borderLeft: '3px solid rgb(21, 76, 202)', fontSize: '14px' }}>
+                                                <p style={{ fontWeight: 'bold', color: 'rgb(21, 76, 202)' }}>클릭된 상품</p>
+                                                <ul style={{ listStyleType: 'disc', paddingLeft: '20px', margin: '4px 0' }}>
+                                                    {dialogue.clicked.reduce((acc, clickStatus, index) => {
+                                                        if (clickStatus === '1' && dialogue.name[index]) {
+                                                            acc.push(
+                                                                <li key={`${dialogue.id}-clicked-${index}`} style={{ marginBottom: '4px' }}>
+                                                                    {dialogue.name[index]}
+                                                                </li>
+                                                            );
+                                                        }
+                                                        return acc;
+                                                    }, [])}
+                                                </ul>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </div>
