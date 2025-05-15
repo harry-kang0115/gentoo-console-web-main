@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LGSChart1, LGSChart2, LGSChart3, LGSChart4, LGSChart5, CartNPurchaseChart, FunnelChart } from './DashboardCharts';
 import dashboardStyle from '../../style/dashboard.module.css';
-import Dropdown from '../Units/Dropdown';
+import { DropdownCheckbox } from '../Units/Dropdown';
 import DateRangePicker from '../Units/DateRangePicker';
 import { fetchDashboardData, fetchCartPurchaseData, fetchFunnelData, fetchDownloadData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
@@ -229,7 +229,7 @@ const Dashboard = () => {
                     <div className={dashboardStyle.Setting__Channel}>
                         <p className='h6 fc-gray-600'>유입 채널</p>
                         <div className='spacing-8' />
-                        <Dropdown 
+                        <DropdownCheckbox 
                             options={channels} 
                             optionValues={channelValues} 
                             setOptionValues={setChannelValues} 

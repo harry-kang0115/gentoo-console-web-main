@@ -1,6 +1,9 @@
-
 .apexcharts-bar-area:hover {
     fill: #154CCA !important;
+}
+
+[class*="usage_Usage__PerDay__Body"] .apexcharts-bar-area:hover {
+    fill: #103B9C !important;
 }
 
 .apexcharts-tooltip {

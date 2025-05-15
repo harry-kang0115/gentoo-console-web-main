@@ -25,7 +25,10 @@ import { TestRedirectSuccess, TestRedirectFail } from './components/Plans/TestRe
 import { BillingLoading } from './components/Plans/BillingLoading.jsx';
 import Billing from './components/Setting/Billing.jsx';
 
+import Usage from './components/Setting/Usage.jsx';
+
 const basename = process.env.PUBLIC_URL;
+
 
 
 const routes = [
@@ -53,10 +56,6 @@ const routes = [
         path: 'analytics',
         element: <Analytics />,
       },
-      /* {
-        path: 'usage',
-        element: <Usage />
-      }, */
       {
         path: 'experiment',
         element: <Experiment />,
@@ -86,7 +85,11 @@ const routes = [
       {
         path: 'billing',
         element: <Billing />,
-      }
+      },
+      { 
+        path: 'usage',
+        element: <Usage />,
+      },
     ]
   },
   {

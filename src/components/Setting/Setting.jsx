@@ -31,13 +31,13 @@ const Setting = () => {
                 imgSrc: '/img/main/main-plans.png',
                 accessLevel: 0,
             },
-            /* {
+            {
                 id: 2,
                 path: '/setting/usage',
                 name: '사용량',
                 imgSrc: '/img/main/main-usage.png',
                 accessLevel: 0,
-            }, */
+            },
             {
                 id: 3,
                 path: '/setting/billing',
