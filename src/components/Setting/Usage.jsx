@@ -159,12 +159,12 @@ const Usage = () => {
                         <div className='spacing-8' />
                         <div className={usageStyle.Usage__TopInfo__Head__Value}>
                             <p className={`h3 ${(selectedUsageData?.maxUsage && (selectedUsageData?.rangeUsage > selectedUsageData?.maxUsage)) ? 'fc-warning' : 'fc-gray-800'}`}>
-                                {selectedUsageData?.subscriptionType === 'FREE' ? '0' : `${selectedUsageData?.rangeUsage}건`}
+                                {selectedUsageData?.subscriptionType === 'FREE' ? '0건' : `${selectedUsageData?.rangeUsage}건`}
                             </p>
                             <div className='spacing-6' />
                             <p className='h3 fc-gray-500'>/</p>
                             <div className='spacing-6' />
-                            <p className='h3 fc-gray-500'>{selectedUsageData?.subscriptionType === 'FREE' ? '0' : `${selectedUsageData?.maxUsage}건`}</p>
+                            <p className='h3 fc-gray-500'>{selectedUsageData?.subscriptionType === 'FREE' ? '0건' : `${selectedUsageData?.maxUsage}건`}</p>
                         </div>
                     </div>
                     <div className='spacing-20'/>
