@@ -10,7 +10,7 @@
     "itemId": "426",
     "chatbotId": 86,
     "name": ["Russu tweed midi skirt(3colors)"],
-    "clicked": ["0"],
+    "clicked": ["1"],
     "dialogueSessionId": "WAvIEiOAlDfPthzgWMD7IZ27CgWCkHit_2025051223",
     "category": null
   },
@@ -130,7 +130,7 @@
     "itemId": "473",
     "chatbotId": 86,
     "name": ["Droplet tweed dress (3colors)", "Droplet tweed dress (3colors)"],
-    "clicked": ["0", "0"],
+    "clicked": ["0", "1"],
     "dialogueSessionId": "Ts1wBCCkr9AZwpBgINkFgj3DfDpo824q_2025051223",
     "category": null
   },
@@ -145,7 +145,7 @@
     "itemId": "473",
     "chatbotId": 86,
     "name": ["Droplet tweed dress (3colors)", "Droplet tweed dress (3colors)"],
-    "clicked": ["0", "0"],
+    "clicked": ["1", "0"],
     "dialogueSessionId": "Ts1wBCCkr9AZwpBgINkFgj3DfDpo824q_2025051223",
     "category": "Others"
   },
