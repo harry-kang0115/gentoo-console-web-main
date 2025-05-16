@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { LGSChart1, LGSChart2, LGSChart3, LGSChart4, LGSChart5, CartNPurchaseChart, FunnelChart } from './DashboardCharts';
 import dashboardStyle from '../../style/dashboard.module.css';
-import Dropdown from '../Units/Dropdown';
+import { DropdownCheckbox } from '../Units/Dropdown';
 import DateRangePicker from '../Units/DateRangePicker';
-import { fetchDashboardData, fetchCartPurchaseData, fetchFunnelData } from '../../apis/api/indicators/api';
+import { fetchDashboardData, fetchCartPurchaseData, fetchFunnelData, fetchDownloadData } from '../../apis/api/indicators/api';
 import { getFormattedNumberValue, getFormattedDecimalValue, getFormattedDate } from '../../apis/api/utils';
 import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 import { CustomTooltip } from '../Units/CustomTooltip';
@@ -189,7 +189,25 @@ const Dashboard = () => {
     }
 
     const handleDownload = () => {
-        console.log("download");
+        const formattedStartDate = getFormattedDate(startDate);
+        if (!endDate) return;
+        const formattedEndDate = getFormattedDate(endDate);
+        fetchDownloadData(formattedStartDate, formattedEndDate, shopId)
+            .then(res => {
+                const url = URL.createObjectURL(
+                    new Blob([res], {
+                      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    })
+                );
+                const link = document.createElement('a');
+                link.href = url;
+                const fileName = `dashboard-${formattedStartDate}-${formattedEndDate}.xlsx`;
+                link.setAttribute('download', fileName);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            })
     }
  
     return (
@@ -211,7 +229,7 @@ const Dashboard = () => {
                     <div className={dashboardStyle.Setting__Channel}>
                         <p className='h6 fc-gray-600'>유입 채널</p>
                         <div className='spacing-8' />
-                        <Dropdown 
+                        <DropdownCheckbox 
                             options={channels} 
                             optionValues={channelValues} 
                             setOptionValues={setChannelValues} 
@@ -220,11 +238,11 @@ const Dashboard = () => {
                         />
                     </div>
                 </div>
-                {/* <div className={dashboardStyle.Setting__DownloadCta} onClick={handleDownload}>
+                <div className={dashboardStyle.Setting__DownloadCta} onClick={handleDownload}>
                     <p className='h10 fc-gray-700 w-fit-content'>데이터 다운로드</p>
                     <div className='spacing-4'/>
                     <img src='/img/units/icon-download.png' width={20} height={20}/>
-                </div> */}
+                </div>
             </div>
             <div className='spacing-24'/>
             {/* db line graph small block */}
