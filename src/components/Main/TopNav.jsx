@@ -34,6 +34,14 @@ export const TopNav = () => {
                 setPage('실험실');
                 setIcon('/img/main/main-experiment.png');
                 break;
+            case location.includes('usage'):
+                setPage('사용량');
+                setIcon('/img/main/main-usage.png');
+                break;
+            case location.includes('billing'):
+                setPage('구독 및 결제');
+                setIcon('/img/main/main-billing.png');
+                break;
             case location.includes('setting'):
                 setPage('일반');
                 setIcon('/img/main/main-general.png');

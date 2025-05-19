@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import dropdownStyle from '../../style/units.module.css';
 
-const Dropdown = (props) => {
+export const DropdownCheckbox = (props) => {
     const { options, optionValues, setOptionValues, selectedChannels, setSelectedChannels } = props;
     const [visibleText, setVisibleText] = useState(options[0].title);
     const [isExpanded, setIsExpanded] = useState(false);
@@ -95,4 +95,62 @@ const Dropdown = (props) => {
     );
 }
 
-export default Dropdown;
+
+export const DropdownBasic = (props) => {
+
+    const { options, selectedOption, setSelectedOption, placeholder = false, placeholderText = '' } = props;
+    const [visibleText, setVisibleText] = useState(placeholder ? placeholderText : options[selectedOption]);
+    const [isExpanded, setIsExpanded] = useState(false);
+    const dropdownRef = useRef(null);
+
+    const toggleDropdown = () => {
+        setIsExpanded((prev) => !prev);
+    }
+
+    const handleOptionClick = (idx) => {
+        setSelectedOption(idx);
+        setVisibleText(options[idx]);
+        setIsExpanded(false);
+    }
+
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsExpanded(false);
+            }
+        };
+        
+        document.addEventListener('mousedown', handleOutsideClick);
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+        }
+    }, []);
+
+    return (
+        <div ref={dropdownRef} className={dropdownStyle.Dropdown__Container}>
+            <div 
+                className={dropdownStyle.Dropdown__Input}
+                onClick={toggleDropdown}
+            >
+                <p className='h10 fc-gray-700'>{visibleText}</p>
+                <img src={`${isExpanded ? '/img/units/custom-expanded.png' : '/img/units/custom-expand.png'}`} width={20} height={20} alt=''/>
+            </div>
+            { isExpanded ? (
+                <div className={dropdownStyle.Dropdown__ItemList}>
+                    {
+                        options.map((option, key) => (
+                            <div 
+                                className={`${selectedOption === key ? dropdownStyle.Dropdown__Item__selected : dropdownStyle.Dropdown__Item__default}`}
+                                onClick={() => handleOptionClick(key)}
+                                key={key}
+                            >
+                                <p className='h10 fc-gray-700'>{option}</p>
+                            </div>
+                        ))
+                    }
+                </div> 
+            ) :
+            null}
+        </div>
+    )
+}

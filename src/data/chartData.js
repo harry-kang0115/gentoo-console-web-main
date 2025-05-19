@@ -332,6 +332,102 @@ export const DBBarGraphLOption = {
     },
 }
 
+export const UsagePerDayGraphOption =  {
+    chart: {
+        type: 'bar',
+        toolbar: {
+            show: false
+        },
+        zoom: {
+            enabled: false
+        },
+        events: {
+            updated: function(chartContext, config) {
+                const svg = chartContext.el.querySelector('svg');
+                const gridBorders = svg.querySelector('.apexcharts-grid-borders');
+                const barSeries = svg.querySelector('.apexcharts-bar-series.apexcharts-plot-series');
+                
+                if (gridBorders && barSeries) {
+                    gridBorders.parentNode.insertBefore(gridBorders, barSeries.nextSibling);
+                }
+            }
+        }
+    },
+    colors: ['#AAB8ED'],
+    grid: {
+        show: true,
+        borderColor: '#E1E1E1',
+        strokeDashArray: 5,
+        padding: {
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 16,
+        },
+        position: 'back',
+    },
+    plotOptions: {
+        bar: {
+            horizontal: false,
+            borderRadius: 4,
+            borderRadiusApplication: 'end',
+            columnWidth: '50%',
+        }
+    },
+    dataLabels: {
+        enabled: false,
+    },
+    xaxis: {
+        position: 'bottom',
+        axisBorder: {
+            show: true,
+            color: '#222222',
+            height: 1,
+            width: '100%',
+            offsetY: 0,
+            zIndex: 999,
+        },
+        axisTicks: {
+            show: false
+        },
+        crosshairs: {
+            show: false,
+        },
+        tooltip: {
+            enabled: false,
+        },
+        labels: {
+            show: false,
+        }
+    },
+    yaxis: {
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false,
+        },
+        labels: {
+            show: true,
+            formatter: function (val) {
+                if ((val / 500) % 2 === 0) {
+                    return `${(val / 1_000).toFixed(0)}K`;
+                } else {
+                    return `${(val / 1_000).toFixed(1)}K`;
+                }
+            },
+            style: {
+                colors: ['#444'],
+                fontSize: '14px',
+                fontFamily: 'Pretentard, Arial, sans-serif',
+                fontWeight: 400,
+            },
+        },
+        min: 0,
+        stepSize: 500,
+    }
+}
+
 export const formatStartEndDate = (dateStr) => {
     const date = new Date(dateStr);
     const formattedDate = date.toLocaleDateString('en-US', {
@@ -401,6 +497,25 @@ export const DBBarGraphL_CustomTooltip = (w, seriesIndex, dataPointIndex, format
                     '<p style="font-size: 12px; color: #666666; font-weight: 600">' + w.globals.labels[dataPointIndex] + '</p>' +
                 '</div>' +
                 '<p style="font-size: 12px; color: #222222; font-weight: 600">' + formattedY + '</p>' +
+            '</div>' +
+        '</div>'
+    );
+}
+
+export const UsagePerDayGraph_CustomTooltip = (w, seriesIndex, formattedX, formattedY, color, unit, unitPosition) => {
+    const formattedYwithUnit = unitPosition === 'prefix' 
+        ? `${unit}${formattedY}` 
+        : `${formattedY}${unit}`;
+    
+    return (
+        '<div class="custom-tooltip" style="display: flex; flex-direction: column; width: fit-content; padding: 8px 12px; background: #FFF; gap: 8px; ">' +
+            '<p style="font-size: 12px; color: #666666; font-weight: 400;">' + formattedX + '</p>' +
+            '<div class="custom-tooltip-body" style="display: flex; align-items: center; gap: 12px; align-self: stretch;">' +
+                '<div class="custom-tooltip-label" style="display: flex; align-items: center; gap: 4px; width: fit-content; justify-content: flex-start;">' + 
+                    '<div style="width: 14px; height: 14px; border-radius: 4px; background:' + color + ';"></div>' +
+                    '<p style="font-size: 12px; color: #666666; font-weight: 600">' + w.config.series[seriesIndex].name + '</p>' +
+                '</div>' +
+                '<p style="font-size: 12px; color: #222222; font-weight: 600">' + formattedYwithUnit + '</p>' +
             '</div>' +
         '</div>'
     );
