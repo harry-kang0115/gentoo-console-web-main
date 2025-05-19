@@ -91,8 +91,16 @@ const Analytics = () => {
       
         return hasKeyword && hasClicked;
       });
-    const latestDialogue = filteredUserDialogues[0];
-    const [selectedDialogue, setSelectedDialogue] = useState(latestDialogue);
+    const latestDialogueIndex = 0;
+    const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(latestDialogueIndex);
+
+    const handleDialogueClick = (index) => {
+        if (!index) {
+            setSelectedDialogueIndex(latestDialogueIndex);
+            return;
+        }
+        setSelectedDialogueIndex(index);
+    }
 
     const handleSearchKeywordChange = (e) => {
         const keyword = e.target.value.trim();
@@ -147,11 +155,12 @@ const Analytics = () => {
                     <p className='h6 fc-gray-600'>대화 목록</p>
                     <div className='spacing-8'/>
                     <div className={anlStyle.Analytics__Dialogues__List}>
-                        {filteredUserDialogues.map((dialogue) => (
+                        {filteredUserDialogues?.map((dialogue, index) => (
                             <div
                                 key={dialogue.userId}
                                 className={anlStyle.Analytics__Dialogues__List__Item}
-                                onClick={() => setSelectedDialogue(dialogue)}
+                                style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
+                                onClick={() => handleDialogueClick(index)}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
                                     <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
@@ -181,7 +190,7 @@ const Analytics = () => {
                     <p className='h6 fc-gray-600'>대화 내용</p>
                     <div className='spacing-8'/>
                     <div className={anlStyle.Analytics__DialogueContent__List}>
-                        {selectedDialogue.dialogues.map((dialogue) => (
+                        {filteredUserDialogues[selectedDialogueIndex]?.dialogues.map((dialogue) => (
                             <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
                                 {dialogue.role === 'user' ? (
                                     <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
