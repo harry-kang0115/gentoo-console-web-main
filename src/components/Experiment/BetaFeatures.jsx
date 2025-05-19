@@ -49,23 +49,6 @@ export const BetaFeatures = (props) => {
     return (
         <>
             <div className={expStyle.BetaFeatures__Container}>
-                <div className={expStyle.BetaFeatures__Wrap}>
-                    <div className={expStyle.BetaFeatures__TextWrap}>
-                        <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
-                        <div className='spacing-12'/>
-                        <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
-                    </div>
-                    <img 
-                        src={dataTrainingState ? '/img/units/switch-disabled-off.png' : (tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png')} 
-                        className={dataTrainingState ? expStyle.BetaFeatures__SwitchImg__disabled : expStyle.BetaFeatures__SwitchImg__active}
-                        onClick={() => {
-                            if (dataTrainingState) return;
-                            handleSwitchClick('detailedResponse')
-                        }}
-                        alt=''
-                    />
-                </div>
-                <div className={unitsStyle.Divider} />
                 {/* 커스텀 프롬프트*/}
                 <div className={expStyle.BetaFeatures__Wrap}>
                     <div className={expStyle.BetaFeatures__TextWrap}>
@@ -93,6 +76,23 @@ export const BetaFeatures = (props) => {
                         onClick={() => {
                             if (dataTrainingState) return;
                             handleSwitchClick('customPrompt')
+                        }}
+                        alt=''
+                    />
+                </div>
+                <div className={unitsStyle.Divider} />
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
+                        <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
+                        <div className='spacing-12'/>
+                        <p className='h10 fc-gray-500'>{tempExpSettings?.detailedResponse?.description}</p>
+                    </div>
+                    <img 
+                        src={dataTrainingState ? '/img/units/switch-disabled-off.png' : (tempExpSettings?.detailedResponse?.activated ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png')} 
+                        className={dataTrainingState ? expStyle.BetaFeatures__SwitchImg__disabled : expStyle.BetaFeatures__SwitchImg__active}
+                        onClick={() => {
+                            if (dataTrainingState) return;
+                            handleSwitchClick('detailedResponse')
                         }}
                         alt=''
                     />
