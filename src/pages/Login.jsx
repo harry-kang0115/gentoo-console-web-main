@@ -121,10 +121,13 @@ const Login = (props) => {
                         activeTextClassName={'h7 fc-white'}
                     />
                 </div>
+                <div className='spacing-48' />
+                <div style={{display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px'}}>
+                    <div style={{flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1'}}></div>
+                    <p className='h7 fc-gray-500' style={{margin: '0 8px'}}>또는</p>
+                    <div style={{flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1'}}></div>
+                </div>
                 <div className='spacing-24' />
-                <div className='spacing-16' />
-                <p className='h6 fc-gray-500'>또는</p>
-                <div className='spacing-8' />
                 <button
                     className={loginStyle.Login__DemoButton}
                     onClick={(e) => {
