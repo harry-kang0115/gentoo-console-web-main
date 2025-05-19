@@ -123,7 +123,17 @@ const Login = (props) => {
                 </div>
                 <div className='spacing-24' />
                 <div className='spacing-16' />
-                <p className='h7 fc-gray-500'>기업 회원이 아니신가요?</p>
+                <p className='h6 fc-gray-500'>또는</p>
+                <div className='spacing-8' />
+                <button
+                    className={loginStyle.Login__DemoButton}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        window.location.href = 'https://eclogin.cafe24.com/Shop'
+                    }}
+                >
+                    <p className='h6 fc-gray-800'>카페24 관리자페이지 바로가기 🚀</p>
+                </button>
                 <div className='spacing-8' />
                 <button
                     className={loginStyle.Login__DemoButton}
@@ -132,7 +142,7 @@ const Login = (props) => {
                         window.location.href = 'https://waddlelab.cafe24.com/'
                     }}
                 >
-                    <p className='h6 fc-gray-800'>데모 체험으로 바로가기🚀</p>
+                    <p className='h6 fc-gray-800'>젠투 데모 체험하기 🔥</p>
                 </button>
             </div>
         </div>
