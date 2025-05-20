@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import anlStyle from '../../style/analytics.module.scss';
@@ -8,21 +8,32 @@ import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 import TextFilter from './TextFilter';
 import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
+import { DropdownCheckbox } from '../Units/Dropdown';
 
 const QUERY_LIMIT = 10;
+
+const debounce = (fn, delay) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+};
 
 const Analytics = () => {
     const shopId = sessionStorage.getItem('sid');
     const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const [startDate, setStartDate] = useState(oneWeekAgoDate);
     const [endDate, setEndDate] = useState(getFormattedDate());
-    const [dialogueFilter, setDialogueFilter] = useState({
-        searchKeyword: '',
-        onlyClickedItem: false,
-        onlyCartItem: false,
-    });
-    const latestDialogueIndex = 0;
-    const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(latestDialogueIndex);
+    const [inputValue, setInputValue] = useState('');
+    const [searchKeyword, setSearchKeyword] = useState('');
+    const conversionOptions = [{ title: '전체', value: 'all' }, { title: '메시지 클릭한 대화', value: 'onlyClickedItem' }];
+    const [selectedConversionOptions, setSelectedConversionOptions] = useState([conversionOptions[0]]);
+    const [conversionValues, setConversionValues] = useState([true, true]);
+    const isOnlyClickedItem = selectedConversionOptions[0]?.value === 'onlyClickedItem';
+    const LATEST_DIALOGUE_INDEX = 0;
+    const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(LATEST_DIALOGUE_INDEX);
+
     const {
         data: dialogueSummaries,
         fetchNextPage,
@@ -30,7 +41,7 @@ const Analytics = () => {
         isLoading: isDialogueSummariesLoading,
         isError: isDialogueSummariesError,
     } = useInfiniteQuery({
-        queryKey: ['dialogueSummaries', startDate, endDate, dialogueFilter],
+        queryKey: ['dialogueSummaries', startDate, endDate, searchKeyword, selectedConversionOptions, isOnlyClickedItem],
         queryFn: ({ pageParam = 0 }) =>
             fetchDialogueSummaries({
                 shopId,
@@ -38,9 +49,8 @@ const Analytics = () => {
                 offset: pageParam,
                 startDate,
                 endDate,
-                searchKeyword: dialogueFilter.searchKeyword,
-                onlyClickedItem: dialogueFilter.onlyClickedItem,
-                onlyCartItem: dialogueFilter.onlyCartItem,
+                searchKeyword,
+                onlyClickedItem: isOnlyClickedItem,
             }),
         getNextPageParam: (lastPage, allPages) => {
             if (!lastPage.length || lastPage.length < QUERY_LIMIT) {
@@ -56,21 +66,27 @@ const Analytics = () => {
         enabled: !!startDate && !!endDate,
     });
     const selectedUserId = dialogueSummaries?.[selectedDialogueIndex]?.userId;
-    const { data: dialogueDetails, isLoading: isDialogueDetailsLoading, isError: isDialogueDetailsError } = useQuery({
+
+    const {
+        data: dialogueDetails,
+        isError: isDialogueDetailsError,
+    } = useQuery({
         queryKey: ['dialogueDetails', selectedUserId, shopId],
         queryFn: () => fetchDialogueDetails({
             userId: selectedUserId,
             shopId,
-            limit: 100,
+            limit: 1000,
             offset: 0,
         }),
         select: (d) =>
             d.data.map(item => {
-              if (item.role === 'user' && item.content == '') {
-                return { ...item, content: '@pdp' };
-              }
-              return item;
-            }),        
+                const isClicked = Array.isArray(item.items) && item.items.some(i => i.clicked === 1);
+                let content = item.content;
+                if (item.role === 'user' && (content == null || content === '')) {
+                    content = '@pdp';
+                }
+                return { ...item, isClicked, content };
+            }),
         staleTime: 1000 * 60 * 5,
         cacheTime: 1000 * 60 * 10,
         refetchOnWindowFocus: false,
@@ -78,30 +94,47 @@ const Analytics = () => {
         enabled: !!selectedUserId,
     });
 
+    const debouncedSetSearchKeyword = useCallback(
+        debounce((val) => {
+            setSearchKeyword(val);
+            setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
+        }, 300),
+        []
+    );
+
+    useEffect(() => {
+        debouncedSetSearchKeyword(inputValue);
+    }, [inputValue, debouncedSetSearchKeyword]);
+
+    useEffect(() => {
+        setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
+    }, [conversionValues]);
+
+    const handleInputChange = (e) => {
+        const keyword = e.target.value.trim();
+        if (keyword.length >= 15) {
+            setInputValue(keyword.slice(0, 15));
+            return;
+        }
+        setInputValue(keyword);
+    };
+
     const handleDialogueClick = (index) => {
         if (!index) {
-            setSelectedDialogueIndex(latestDialogueIndex);
+            setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
             return;
         }
         setSelectedDialogueIndex(index);
     }
 
-    const handleSearchKeywordChange = (e) => {
-        const keyword = e.target.value.trim();
-        if (keyword.length >= 15) {
-            setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword.slice(0, 15) }));
-            return;
-        }
-        setDialogueFilter(prev => ({ ...prev, searchKeyword: keyword }));
-    }
-    const handleOnlyClickedItemChange = () => {
-        setDialogueFilter(prev => ({ ...prev, onlyClickedItem: !prev.onlyClickedItem }));
+    if (isDialogueSummariesError || isDialogueDetailsError) {
+        return <div>오류가 발생했습니다. 잠시후 다시 시도해주세요.</div>;
     }
 
     return (
         <div className={anlStyle.Analytics__Container}>
             <section className={anlStyle.Analytics__ControlPanel}>
-                <div style={{ width: '30%' }}>
+                <div>
                     <p className='h6 fc-gray-600'>날짜 설정</p>
                     <div className='spacing-8'/>
                     <DateRangePicker
@@ -111,26 +144,21 @@ const Analytics = () => {
                         setEndDate={setEndDate}
                     />
                 </div>
+                <div className={anlStyle.Analytics__Conversion}>
+                    <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
+                    <div className='spacing-8' />
+                    <DropdownCheckbox
+                        options={conversionOptions} 
+                        optionValues={conversionValues} 
+                        setOptionValues={setConversionValues}
+                        selectedChannels={selectedConversionOptions} 
+                        setSelectedChannels={setSelectedConversionOptions} 
+                    />
+                </div>
                 <div style={{ width: '30%' }}>
                     <p className='h6 fc-gray-600'>검색어 입력</p>
                     <div className='spacing-8'/>
-                    <TextFilter value={dialogueFilter.searchKeyword} onChange={handleSearchKeywordChange} />
-                </div>
-                <div style={{ width: '30%' }}>
-                    <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
-                    <div className='spacing-8'/>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <input
-                            id='onlyClickedItem'
-                            type="checkbox"
-                            checked={!!dialogueFilter.onlyClickedItem}
-                            onChange={handleOnlyClickedItemChange}
-                            style={{ width: 18, height: 18, accentColor: '#154cca', cursor: 'pointer' }}
-                        />
-                        <label htmlFor='onlyClickedItem' style={{ width: '100%', height: '100%', cursor: 'pointer' }}>
-                            <p>메시지 클릭한 대화</p>
-                        </label>
-                    </div>
+                    <TextFilter value={inputValue} onChange={handleInputChange} />
                 </div>
             </section>
             <div className='spacing-24'/>
@@ -187,7 +215,7 @@ const Analytics = () => {
                                 {dialogue.role === 'user' ? (
                                     <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
                                         {dialogue.content.includes('@pdp') ? (
-                                            <p style={{ margin: '5px', fontStyle: 'italic' }}>상품 상세 페이지로 진입했습니다.</p>
+                                            <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>상품 상세 페이지로 진입했습니다.</p>
                                         ) : (
                                             <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
                                             {dialogue.content}
@@ -200,11 +228,11 @@ const Analytics = () => {
                                 ) : (
                                     <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
                                         {dialogue.content === '' ? (
-                                            <p style={{ margin: '5px', fontStyle: 'italic' }}>응답이 생성되지 않았습니다.</p>
+                                            <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>응답이 생성되지 않았습니다.</p>
                                         ) : (
                                             <p
                                                 className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}
-                                                style={dialogue.isClicked ? { border: '3px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '4px' } : { padding: '8px', borderRadius: '4px' }}
+                                                style={dialogue.isClicked ? { border: '2px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '6px' } : { padding: '8px', borderRadius: '4px' }}
                                             >
                                                 {dialogue.content}
                                             </p>
@@ -213,20 +241,20 @@ const Analytics = () => {
                                             {getFormattedDateTime(dialogue.createdTimeUtc)}
                                         </p>
                                         {dialogue.isClicked && (
-                                            <div style={{ marginTop: '8px', paddingLeft: '10px', borderLeft: '3px solid rgb(21, 76, 202)', fontSize: '14px' }}>
-                                                <p style={{ fontWeight: 'bold', color: 'rgb(21, 76, 202)' }}>클릭된 상품</p>
-                                                <ul style={{ listStyleType: 'disc', paddingLeft: '20px', margin: '4px 0' }}>
-                                                    {dialogue.clicked.reduce((acc, clickStatus, index) => {
-                                                        if (clickStatus === '1' && dialogue.name[index]) {
-                                                            acc.push(
-                                                                <li key={`${dialogue.id}-clicked-${index}`} style={{ marginBottom: '4px' }}>
-                                                                    {dialogue.name[index]}
-                                                                </li>
-                                                            );
-                                                        }
-                                                        return acc;
-                                                    }, [])}
-                                                </ul>
+                                            <div
+                                                style={{
+                                                    marginTop: '8px',
+                                                    paddingLeft: '10px',
+                                                    borderLeft: '3px solid rgb(21, 76, 202)',
+                                                    fontSize: '14px',
+                                                }}
+                                        >
+                                            <p style={{ fontWeight: 'bold', color: 'rgb(21, 76, 202)' }}>클릭된 상품</p>
+                                            <ul style={{ listStyleType: 'disc', paddingLeft: '20px', margin: '4px 0' }}>
+                                                {dialogue?.items?.map((item) => (
+                                                    <li style={{ marginBottom: '4px' }} key={item.id}>{item.name}</li>
+                                                ))}
+                                            </ul>
                                             </div>
                                         )}
                                     </div>
