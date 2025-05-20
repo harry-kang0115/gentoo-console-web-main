@@ -1,4 +1,4 @@
-import { format, parseISO } from 'date-fns';
+import { format, parseISO, isValid } from 'date-fns';
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
     // type: 'full', 'semi'
@@ -7,7 +7,6 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
     const year = refDate.getFullYear();
     const month = String(refDate.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
     const day = String(refDate.getDate()).padStart(2, '0');
-
 
     const formattedDate = ( type === 'full'? `${year}-${month}-${day}` :`${month}-${day}`);
 
@@ -31,6 +30,25 @@ export const getRecentMonday = () => {
     }
     
     return lastMonday;
+}
+
+export const toYMD = (input) => {
+    if (!input) {
+      return undefined;
+    }
+  
+    if (input instanceof Date && isValid(input)) {
+      return format(input, 'yyyy-MM-dd');
+    }
+  
+    if (typeof input === 'string') {
+      const parsed = parseISO(input);
+      if (isValid(parsed)) {
+        return format(parsed, 'yyyy-MM-dd');
+      }
+    }
+  
+    return undefined;
 }
 
 export const getFormattedNumberValue = (valNum) => {

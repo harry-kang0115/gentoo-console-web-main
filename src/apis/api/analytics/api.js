@@ -1,24 +1,5 @@
 import axios from 'axios';
-import { format, parseISO, isValid } from 'date-fns';
-
-function toYMD(input) {
-  if (!input) {
-    return undefined;
-  }
-
-  if (input instanceof Date && isValid(input)) {
-    return format(input, 'yyyy-MM-dd');
-  }
-
-  if (typeof input === 'string') {
-    const parsed = parseISO(input);
-    if (isValid(parsed)) {
-      return format(parsed, 'yyyy-MM-dd');
-    }
-  }
-
-  return undefined;
-}
+import { toYMD } from '../utils';
 
 export const fetchDialogueSummaries = async ({
     shopId,
