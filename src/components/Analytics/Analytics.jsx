@@ -52,19 +52,25 @@ const Analytics = () => {
                 onlyClickedItem: isOnlyClickedItem,
             }),
         getNextPageParam: (lastPage, allPages) => {
-            if (!lastPage.length || lastPage.length < QUERY_LIMIT) {
+            const lastPageLength = lastPage.dialogues.length;
+            if (!lastPageLength || lastPageLength < QUERY_LIMIT) {
                 return null;
             }
-            return allPages[0].length;
+            return allPages[0].dialogues.length;
         },
-        select: (data) => data.pages.flat(),
+        select: (data) => ({
+            dialogues: data.pages.flatMap(page => page.dialogues),
+            totalCount: data.pages[0]?.totalCount ?? 0,
+        }),
         staleTime: 1000 * 60 * 5,
         cacheTime: 1000 * 60 * 10,
         refetchOnWindowFocus: false,
         keepPreviousData: true,
         enabled: !!startDate && !!endDate,
     });
-    const selectedUserId = dialogueSummaries?.[selectedDialogueIndex]?.userId;
+    const dialogueList = dialogueSummaries?.dialogues;
+    const totalCount = dialogueSummaries?.totalCount;
+    const selectedUserId = dialogueList?.[selectedDialogueIndex]?.userId;
 
     const {
         data: dialogueDetails,
@@ -127,7 +133,13 @@ const Analytics = () => {
     }
 
     if (isDialogueSummariesError || isDialogueDetailsError) {
-        return <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '100px' }}>오류가 발생했습니다. 잠시후 다시 시도해주세요.</div>;
+        return (
+            <div
+                style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '100px' }}
+            >
+                오류가 발생했습니다. 잠시후 다시 시도해주세요.
+            </div>
+        );
     }
 
     return (
@@ -160,29 +172,35 @@ const Analytics = () => {
                     <TextFilter value={inputValue} onChange={handleInputChange} />
                 </div>
             </section>
-            <div className='spacing-24'/>
+            <div className='spacing-32'/>
             <div className={anlStyle.Analytics__Dialogues__Container}>
                 <section className={anlStyle.Analytics__Dialogues}>
-                    <p className='h6 fc-gray-600'>대화 목록</p>
-                    <div className='spacing-8'/>
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <p className='h6 fc-gray-600'>대화 목록</p>
+                        <p className='fc-gray-600'>총 {totalCount}개</p>
+                    </div>
+                    <div className='spacing-16'/>
                     <InfiniteScroll
-                        dataLength={dialogueSummaries?.length ?? 0}
+                        dataLength={dialogueList?.length ?? 0}
                         next={fetchNextPage}
                         hasMore={hasNextPage ?? false}
                         loader={isDialogueSummariesLoading && <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '10px' }}>Loading...</div>}
                         scrollableTarget='dialogueList'
                     >
                             <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
-                                {dialogueSummaries?.map((dialogue, index) => (
+                                {dialogueList?.map((dialogue, index) => (
                                     <div
                                         key={dialogue.userId}
                                         className={anlStyle.Analytics__Dialogues__List__Item}
                                         style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
                                         onClick={() => handleDialogueClick(index)}
                                 >
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
-                                        <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
-                                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                                            <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                            <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
+                                        </div>
+                                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold' }}>
                                             <p className='fc-gray-600'>대화 수</p>
                                             <p>{dialogue.totalDialogueCount}</p>
                                         </div>
@@ -207,7 +225,7 @@ const Analytics = () => {
                 </section>
                 <section className={anlStyle.Analytics__DialogueContent}>
                     <p className='h6 fc-gray-600'>대화 내용</p>
-                    <div className='spacing-8'/>
+                    <div className='spacing-16'/>
                     <div className={anlStyle.Analytics__DialogueContent__List}>
                         {dialogueDetails?.map((dialogue) => (
                             <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
