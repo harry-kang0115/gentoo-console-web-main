@@ -16,8 +16,16 @@
 
     &__ControlPanel {
         display: flex;
+        align-items: flex-start;
         gap: $spacing24;
         width: 100%;
+    }
+
+    &__Conversion {
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        align-items: flex-start;
     }
     
     &__Dialogues__Container {
