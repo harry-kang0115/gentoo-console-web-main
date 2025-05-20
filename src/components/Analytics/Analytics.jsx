@@ -5,67 +5,11 @@ import ivanaDialogues from '../../data/mock/ivana_dialogues.json';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 import TextFilter from './TextFilter';
-
-const groupDialoguesByUser = (rawDialogues, startDate, endDate) => {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-
-    const dialoguesByUser = rawDialogues.reduce((acc, dialogue) => {
-        const createdDate = new Date(dialogue.createdTime);
-        const hasNoAssistantContent = dialogue.role === 'assistant' && dialogue.content === null;
-        const isDateInRange = createdDate >= start && createdDate <= end;
-
-        if (hasNoAssistantContent || !isDateInRange) {
-            return acc;
-        }
-
-        let isClicked = false;
-        if (dialogue.role === 'assistant') {
-            isClicked = Array.isArray(dialogue.clicked) && dialogue.clicked.includes('1');
-        }
-        const analyzedDialogue = { ...dialogue, isClicked };
-
-        let user = acc[dialogue.userId];
-        if (!user) {
-            user = acc[dialogue.userId] = {
-                userId: dialogue.userId,
-                userMessageCount: 0,
-                lastMessageTime: dialogue.createdTime,
-                dialogues: []
-            };
-        }
-        if (dialogue.role === 'user') {
-            user.userMessageCount++;
-            if (analyzedDialogue.content === null) {
-                analyzedDialogue.content = "*PDP 유입";
-            }
-        }
-
-        user.dialogues.push(analyzedDialogue);
-        if (dialogue.createdTime > user.lastMessageTime) {
-            user.lastMessageTime = dialogue.createdTime;
-        }
-
-        return acc;
-    }, {});
-
-    Object.values(dialoguesByUser).forEach(user => {
-        user.dialogues.sort((a, b) => {
-            if (a.createdTime !== b.createdTime) {
-                return new Date(a.createdTime) - new Date(b.createdTime);
-            }
-            if (a.role === b.role) {
-                return 0;
-            }
-            return a.role === 'user' ? -1 : 1;
-        });
-    });
-
-    return Object.values(dialoguesByUser)
-        .sort((a, b) => new Date(b.lastMessageTime) - new Date(a.lastMessageTime));
-};
+import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
+import { useQuery } from '@tanstack/react-query';
 
 const Analytics = () => {
+    const shopId = sessionStorage.getItem('sid');
     const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const [startDate, setStartDate] = useState(oneWeekAgoDate);
     const [endDate, setEndDate] = useState(getFormattedDate());
@@ -74,25 +18,44 @@ const Analytics = () => {
         onlyClickedItem: false,
         onlyCartItem: false,
     });
-    const userDialogues = groupDialoguesByUser(ivanaDialogues, startDate, endDate);
-    const filteredUserDialogues = userDialogues.filter(user => {
-        const hasKeyword = !dialogueFilter.searchKeyword ||
-          user.dialogues.some(d =>
-            d.content && d.content.toLowerCase().includes(dialogueFilter.searchKeyword.toLowerCase())
-          );
-      
-          const hasClicked = !dialogueFilter.onlyClickedItem ||
-            user.dialogues.some(d => {
-                if (d.role === 'assistant') {
-                    return Array.isArray(d.clicked) && d.clicked.includes('1');
-                }
-                return false;
-            });
-      
-        return hasKeyword && hasClicked;
-      });
     const latestDialogueIndex = 0;
     const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(latestDialogueIndex);
+    const { data: dialogueSummaries, isLoading: isDialogueSummariesLoading, isError: isDialogueSummariesError } = useQuery({
+        queryKey: ['dialogueSummaries', startDate, endDate, dialogueFilter],
+        queryFn: () => fetchDialogueSummaries({
+            shopId,
+            limit: 10,
+            offset: 0,
+            startDate,
+            endDate,
+            searchKeyword: dialogueFilter.searchKeyword,
+            onlyClickedItem: dialogueFilter.onlyClickedItem,
+            onlyCartItem: dialogueFilter.onlyCartItem,
+        }),
+        staleTime: 1000 * 60 * 5,
+        cacheTime: 1000 * 60 * 10,
+        refetchOnWindowFocus: false,
+        keepPreviousData: true,      
+        enabled: !!startDate && !!endDate,
+    });
+
+    const selectedUserId = dialogueSummaries?.[selectedDialogueIndex]?.userId;
+    const { data: dialogueDetails, isLoading: isDialogueDetailsLoading, isError: isDialogueDetailsError } = useQuery({
+        queryKey: ['dialogueDetails', selectedUserId, shopId],
+        queryFn: () => fetchDialogueDetails({
+            userId: selectedUserId,
+            shopId,
+            limit: 10,
+            offset: 0,
+        }),
+        staleTime: 1000 * 60 * 5,
+        cacheTime: 1000 * 60 * 10,
+        refetchOnWindowFocus: false,
+        keepPreviousData: true,
+        enabled: !!selectedUserId,
+    });
+    const dialogueDetailsContent = dialogueDetails?.data;
+    const dialogueDetailsContentCount = dialogueDetails?.totalCount;
 
     const handleDialogueClick = (index) => {
         if (!index) {
@@ -155,7 +118,7 @@ const Analytics = () => {
                     <p className='h6 fc-gray-600'>대화 목록</p>
                     <div className='spacing-8'/>
                     <div className={anlStyle.Analytics__Dialogues__List}>
-                        {filteredUserDialogues?.map((dialogue, index) => (
+                        {dialogueSummaries?.map((dialogue, index) => (
                             <div
                                 key={dialogue.userId}
                                 className={anlStyle.Analytics__Dialogues__List__Item}
@@ -166,7 +129,7 @@ const Analytics = () => {
                                     <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
                                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
                                         <p className='fc-gray-600'>대화 수</p>
-                                        <p>{dialogue.userMessageCount}</p>
+                                        <p>{dialogue.totalDialogueCount}</p>
                                     </div>
                                 </div>
                                 <div
@@ -179,7 +142,7 @@ const Analytics = () => {
                                         fontSize: '14px' 
                                     }}
                                 >
-                                    <p>마지막 대화 {getFormattedDateTime(dialogue.lastMessageTime)}</p>
+                                    <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
                                     <p>대화 유저 {dialogue.userId}</p>
                                 </div>
                             </div>
@@ -190,7 +153,7 @@ const Analytics = () => {
                     <p className='h6 fc-gray-600'>대화 내용</p>
                     <div className='spacing-8'/>
                     <div className={anlStyle.Analytics__DialogueContent__List}>
-                        {filteredUserDialogues[selectedDialogueIndex]?.dialogues.map((dialogue) => (
+                        {dialogueDetailsContent?.map((dialogue) => (
                             <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
                                 {dialogue.role === 'user' ? (
                                     <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
@@ -198,7 +161,7 @@ const Analytics = () => {
                                             {dialogue.content}
                                         </p>
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
-                                            {dialogue.createdTime}
+                                            {getFormattedDateTime(dialogue.createdTimeUtc)}
                                         </p>
                                     </div>
                                 ) : (
@@ -210,7 +173,7 @@ const Analytics = () => {
                                             {dialogue.content}
                                         </p>
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
-                                            {dialogue.createdTime}
+                                            {getFormattedDateTime(dialogue.createdTimeUtc)}
                                         </p>
                                         {dialogue.isClicked && (
                                             <div style={{ marginTop: '8px', paddingLeft: '10px', borderLeft: '3px solid rgb(21, 76, 202)', fontSize: '14px' }}>
