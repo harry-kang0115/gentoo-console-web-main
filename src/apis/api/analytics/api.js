@@ -40,8 +40,7 @@ export const fetchDialogueSummaries = async ({
             onlyClickedItem
         };
         const response = await axios.get(
-            'http://localhost:3000/api/analytics/dialogues',
-            // process.env.REACT_APP_ANALYTICS_URL + '/api/analytics/dialogues',
+            process.env.REACT_APP_ANALYTICS_URL + '/dialogues',
             { params }
         );
         return response.data;
@@ -65,8 +64,7 @@ export const fetchDialogueDetails = async ({
     };
     try {
         const response = await axios.get(
-            `http://localhost:3000/api/analytics/dialogues/${userId}`,
-            // `${process.env.REACT_APP_ANALYTICS_URL}/api/analytics/dialogues/${userId}`,
+            `${process.env.REACT_APP_ANALYTICS_URL}/dialogues/${userId}`,
             { params }
         );
         return response.data;
