@@ -127,7 +127,7 @@ const Analytics = () => {
     }
 
     if (isDialogueSummariesError || isDialogueDetailsError) {
-        return <div>오류가 발생했습니다. 잠시후 다시 시도해주세요.</div>;
+        return <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '100px' }}>오류가 발생했습니다. 잠시후 다시 시도해주세요.</div>;
     }
 
     return (
