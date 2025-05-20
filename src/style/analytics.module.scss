@@ -36,6 +36,8 @@
             flex-direction: column;
             gap: $spacing8;
             background: $color-white;
+            max-height: 70vh;
+            overflow-y: auto;
 
             &__Item {
                 background: $color-white;
@@ -94,6 +96,7 @@
                     &__Time {
                         margin: $spacing8;
                         font-size: 14px;
+                        text-align: right;
                     }
                 }
 
