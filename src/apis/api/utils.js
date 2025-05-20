@@ -1,4 +1,4 @@
-import { format, parse } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
     // type: 'full', 'semi'
@@ -15,9 +15,8 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
 }
 
 export const getFormattedDateTime = (dateStr) => {
-    return format(
-        parse(dateStr, 'yyyy-MM-dd HH:mm:ss', new Date()), 'yyyy-MM-dd HH:mm'
-    );
+    const date = parseISO(dateStr);
+    return format(date, 'yyyy-MM-dd HH:mm');
 }
 
 export const getRecentMonday = () => {
