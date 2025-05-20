@@ -43,7 +43,10 @@ export const fetchDialogueSummaries = async ({
             process.env.REACT_APP_ANALYTICS_URL + '/dialogues',
             { params }
         );
-        return response.data;
+        return {
+          dialogues: response.data.dialogues,
+          totalCount: response.data.totalCount,
+      };
     } catch (error) {
         console.error('Error fetching dialogue summaries:', error);
         throw error;
