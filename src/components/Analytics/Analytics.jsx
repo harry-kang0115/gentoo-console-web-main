@@ -1,57 +1,286 @@
-import anlStyle from '../../style/analytics.module.css';
-import unitsStyle from '../../style/units.module.css';
+import { useCallback, useEffect, useState } from 'react';
+import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
-import { useEffect, useState } from 'react';
-import { getRecentMonday } from '../../apis/api/utils';
-import Prep from '../Prep';
+import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
+import DateRangePicker from '../Units/DateRangePicker';
+import TextFilter from './TextFilter';
+import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
+import { DropdownCheckbox } from '../Units/Dropdown';
 
+const QUERY_LIMIT = 10;
+
+const debounce = (fn, delay) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+};
 
 const Analytics = () => {
-    let today = new Date();
-    let recentMonday = getRecentMonday();
-    let recentSunday = new Date(recentMonday);
-    recentSunday.setDate(recentMonday.getDate() - 7);
-    
-    const formatDate = (m, d, y) => {
-        if (d < 10) {return `${m+1}월 ${d}일, ${y}`}
-        else {return `${m+1}월 ${d}일, ${y}`}
-    }
-    
-    let formattedToday = formatDate(today.getMonth(), today.getDate(), today.getFullYear());
-    
-    const [displayedDate, setDisplayedDate] = useState(formatDate(recentMonday.getMonth(), recentMonday.getDate(), recentMonday.getFullYear()));
-    const [dateRange, setDateRange] = useState([recentSunday, recentMonday]);
-    const [startDate, endDate] = dateRange;
-    const [from, setFrom] = useState(startDate ? `${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`: null);
-    const [to, setTo] = useState(endDate ? `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}` : null);
+    const shopId = sessionStorage.getItem('sid');
+    const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const [startDate, setStartDate] = useState(oneWeekAgoDate);
+    const [endDate, setEndDate] = useState(getFormattedDate());
+    const [inputValue, setInputValue] = useState('');
+    const [searchKeyword, setSearchKeyword] = useState('');
+    const conversionOptions = [{ title: '전체', value: 'all' }, { title: '메시지 클릭한 대화', value: 'onlyClickedItem' }];
+    const [selectedConversionOptions, setSelectedConversionOptions] = useState([conversionOptions[0]]);
+    const [conversionValues, setConversionValues] = useState([true, true]);
+    const isOnlyClickedItem = selectedConversionOptions[0]?.value === 'onlyClickedItem';
+    const LATEST_DIALOGUE_INDEX = 0;
+    const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(LATEST_DIALOGUE_INDEX);
 
-    const [displayedRange, setDisplayedRange] = useState(formatDate(startDate?.getMonth(), startDate?.getDate(), startDate?.getFullYear()))
+    const {
+        data: dialogueSummaries,
+        fetchNextPage,
+        hasNextPage,
+        isLoading: isDialogueSummariesLoading,
+        isError: isDialogueSummariesError,
+    } = useInfiniteQuery({
+        queryKey: ['dialogueSummaries', startDate, endDate, searchKeyword, selectedConversionOptions, isOnlyClickedItem],
+        queryFn: ({ pageParam = 0 }) =>
+            fetchDialogueSummaries({
+                shopId,
+                limit: QUERY_LIMIT,
+                offset: pageParam,
+                startDate,
+                endDate,
+                searchKeyword,
+                onlyClickedItem: isOnlyClickedItem,
+            }),
+        getNextPageParam: (lastPage, allPages) => {
+            const lastPageLength = lastPage.dialogues.length;
+            if (!lastPageLength || lastPageLength < QUERY_LIMIT) {
+                return null;
+            }
+            return allPages[0].dialogues.length;
+        },
+        select: (data) => ({
+            dialogues: data.pages.flatMap(page => page.dialogues),
+            totalCount: data.pages[0]?.totalCount ?? 0,
+        }),
+        staleTime: 1000 * 60 * 5,
+        cacheTime: 1000 * 60 * 10,
+        refetchOnWindowFocus: false,
+        keepPreviousData: true,
+        enabled: !!startDate && !!endDate,
+    });
+    const dialogueList = dialogueSummaries?.dialogues;
+    const totalCount = dialogueSummaries?.totalCount;
+    const selectedUserId = dialogueList?.[selectedDialogueIndex]?.userId;
 
-    const updateDateRange = (update) => {
-        setDateRange(update);
-    }
+    const {
+        data: dialogueDetails,
+        isError: isDialogueDetailsError,
+    } = useQuery({
+        queryKey: ['dialogueDetails', selectedUserId, shopId],
+        queryFn: () => fetchDialogueDetails({
+            userId: selectedUserId,
+            shopId,
+            limit: 1000,
+            offset: 0,
+        }),
+        select: (d) =>
+            d.data.map(item => {
+                const isClicked = Array.isArray(item.items) && item.items.some(i => i.clicked === 1);
+                let content = item.content;
+                if (item.role === 'user' && (content == null || content === '')) {
+                    content = '@pdp';
+                }
+                return { ...item, isClicked, content };
+            }),
+        staleTime: 1000 * 60 * 5,
+        cacheTime: 1000 * 60 * 10,
+        refetchOnWindowFocus: false,
+        keepPreviousData: true,
+        enabled: !!selectedUserId,
+    });
+
+    const debouncedSetSearchKeyword = useCallback(
+        debounce((val) => {
+            setSearchKeyword(val);
+            setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
+        }, 300),
+        []
+    );
 
     useEffect(() => {
-        const newDate = `${formatDate(startDate.getMonth(), startDate.getDate(), startDate.getFullYear())} ${endDate ? (' ~ ' + formatDate(endDate.getMonth(), endDate.getDate(), endDate.getFullYear())): ''}`;
-        setDisplayedRange(newDate);
-        setDisplayedDate(newDate);
-        setFrom(`${startDate.getFullYear()}-${startDate.getMonth() < 9 ? '0' : ''}${startDate.getMonth()+1}-${startDate.getDate() < 10 ? '0' : ''}${startDate.getDate()}`);
-        setTo(endDate && `${endDate.getFullYear()}-${endDate.getMonth() < 9 ? '0' : ''}${endDate.getMonth()+1}-${endDate.getDate() < 10 ? '0' : ''}${endDate.getDate()}`);
-    } ,[displayedDate, dateRange, startDate, endDate])
+        debouncedSetSearchKeyword(inputValue);
+    }, [inputValue, debouncedSetSearchKeyword]);
+
+    useEffect(() => {
+        setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
+    }, [conversionValues]);
+
+    const handleInputChange = (e) => {
+        const keyword = e.target.value.trim();
+        if (keyword.length >= 15) {
+            setInputValue(keyword.slice(0, 15));
+            return;
+        }
+        setInputValue(keyword);
+    };
+
+    const handleDialogueClick = (index) => {
+        if (!index) {
+            setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
+            return;
+        }
+        setSelectedDialogueIndex(index);
+    }
+
+    if (isDialogueSummariesError || isDialogueDetailsError) {
+        return (
+            <div
+                style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '100px' }}
+            >
+                오류가 발생했습니다. 잠시후 다시 시도해주세요.
+            </div>
+        );
+    }
 
     return (
         <div className={anlStyle.Analytics__Container}>
-            <div className={unitsStyle.TabBar__Header}>
-                <div className={unitsStyle.TabBar__Header__Tab__selected}>
-                    <p className='h6 fc-prim-800'>젠투 에이전트 분석</p>
+            <section className={anlStyle.Analytics__ControlPanel}>
+                <div>
+                    <p className='h6 fc-gray-600'>날짜 설정</p>
+                    <div className='spacing-8'/>
+                    <DateRangePicker
+                        startDate={startDate}
+                        endDate={endDate}
+                        setStartDate={setStartDate}
+                        setEndDate={setEndDate}
+                    />
                 </div>
-                <div className={unitsStyle.TabBar__Header__Blank} />
+                <div className={anlStyle.Analytics__Conversion}>
+                    <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
+                    <div className='spacing-8' />
+                    <DropdownCheckbox
+                        options={conversionOptions} 
+                        optionValues={conversionValues} 
+                        setOptionValues={setConversionValues}
+                        selectedChannels={selectedConversionOptions} 
+                        setSelectedChannels={setSelectedConversionOptions} 
+                    />
+                </div>
+                <div style={{ width: '30%' }}>
+                    <p className='h6 fc-gray-600'>검색어 입력</p>
+                    <div className='spacing-8'/>
+                    <TextFilter value={inputValue} onChange={handleInputChange} />
+                </div>
+            </section>
+            <div className='spacing-32'/>
+            <div className={anlStyle.Analytics__Dialogues__Container}>
+                <section className={anlStyle.Analytics__Dialogues}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <p className='h6 fc-gray-600'>대화 목록</p>
+                        <p className='fc-gray-600'>총 {totalCount}개</p>
+                    </div>
+                    <div className='spacing-16'/>
+                    <InfiniteScroll
+                        dataLength={dialogueList?.length ?? 0}
+                        next={fetchNextPage}
+                        hasMore={hasNextPage ?? false}
+                        loader={isDialogueSummariesLoading && <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '10px' }}>Loading...</div>}
+                        scrollableTarget='dialogueList'
+                    >
+                            <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
+                                {dialogueList?.map((dialogue, index) => (
+                                    <div
+                                        key={dialogue.userId}
+                                        className={anlStyle.Analytics__Dialogues__List__Item}
+                                        style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
+                                        onClick={() => handleDialogueClick(index)}
+                                >
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                                            <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                            <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
+                                        </div>
+                                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold' }}>
+                                            <p className='fc-gray-600'>대화 수</p>
+                                            <p>{dialogue.totalDialogueCount}</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'flex-end',
+                                            gap: '8px',
+                                            color: 'fc-gray-600',
+                                            fontSize: '14px' 
+                                        }}
+                                    >
+                                        <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
+                                        <p>대화 유저 {dialogue.userId}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </InfiniteScroll>
+                </section>
+                <section className={anlStyle.Analytics__DialogueContent}>
+                    <p className='h6 fc-gray-600'>대화 내용</p>
+                    <div className='spacing-16'/>
+                    <div className={anlStyle.Analytics__DialogueContent__List}>
+                        {dialogueDetails?.map((dialogue) => (
+                            <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
+                                {dialogue.role === 'user' ? (
+                                    <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
+                                        {dialogue.content.includes('@pdp') ? (
+                                            <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>상품 상세 페이지로 진입했습니다.</p>
+                                        ) : (
+                                            <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
+                                            {dialogue.content}
+                                            </p>
+                                        )}
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
+                                            {getFormattedDateTime(dialogue.createdTimeUtc)}
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
+                                        {dialogue.content === '' ? (
+                                            <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>응답이 생성되지 않았습니다.</p>
+                                        ) : (
+                                            <p
+                                                className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}
+                                                style={dialogue.isClicked ? { border: '2px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '6px' } : { padding: '8px', borderRadius: '4px' }}
+                                            >
+                                                {dialogue.content}
+                                            </p>
+                                        )}
+                                        <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
+                                            {getFormattedDateTime(dialogue.createdTimeUtc)}
+                                        </p>
+                                        {dialogue.isClicked && (
+                                            <div
+                                                style={{
+                                                    marginTop: '8px',
+                                                    paddingLeft: '10px',
+                                                    borderLeft: '3px solid rgb(21, 76, 202)',
+                                                    fontSize: '14px',
+                                                }}
+                                        >
+                                            <p style={{ fontWeight: 'bold', color: 'rgb(21, 76, 202)' }}>클릭된 상품</p>
+                                            <ul style={{ listStyleType: 'disc', paddingLeft: '20px', margin: '4px 0' }}>
+                                                {dialogue?.items?.map((item) => (
+                                                    <li style={{ marginBottom: '4px' }} key={item.id}>{item.name}</li>
+                                                ))}
+                                            </ul>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
             </div>
-            <Prep 
-                smallText={`더 나은 서비스를 위해 준비 중입니다.\n현재 준비 중인 기능은 하단의 버튼을 통해\n먼저 체험해 보실 수 있습니다.`}
-                betaBtn={true} 
-                betaBtnLink={'http://52.78.231.32:8502'} 
-            />
         </div>
     )
 }
