@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { toYMD } from '../utils';
+import { toYMD } from '../utils.js';
 
 export const fetchDialogueSummaries = async ({
     shopId,
