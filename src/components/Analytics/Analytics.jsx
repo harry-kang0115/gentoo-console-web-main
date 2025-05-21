@@ -63,7 +63,8 @@ const Analytics = () => {
             if (!lastPageLength || lastPageLength < QUERY_LIMIT) {
                 return null;
             }
-            return allPages[0].dialogues.length;
+            const totalLoaded = allPages.reduce((acc, page) => acc + page.dialogues.length, 0);
+            return totalLoaded;
         },
         select: (data) => ({
             dialogues: data.pages.flatMap(page => page.dialogues),
@@ -236,7 +237,7 @@ const Analytics = () => {
                                         }}
                                     >
                                         <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
-                                        <p>대화 유저 아이디 {dialogue.userId}</p>
+                                        <p>대화 유저 아이디 {dialogue.userId.length > 15 ? dialogue.userId.slice(0, 15) + "..." : dialogue.userId}</p>
                                     </div>
                                 </div>
                                 );
@@ -268,17 +269,17 @@ const Analytics = () => {
                                         {dialogue.content === '' ? (
                                             <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>응답이 생성되지 않았습니다.</p>
                                         ) : (
-                                            <p
+                                            <div
                                                 className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}
-                                                style={dialogue.isClicked ? { border: '2px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '6px' } : { padding: '8px', borderRadius: '4px' }}
+                                                style={{ padding: '8px', borderRadius: '4px' }}
                                             >
                                                 <ReactMarkdown>{dialogue.content}</ReactMarkdown>
-                                            </p>
+                                            </div>
                                         )}
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
                                             {getFormattedDateTime(dialogue.createdTimeUtc)}
                                         </p>
-                                        {dialogue.isClicked && (
+                                        {/* {dialogue.isClicked && (
                                             <div
                                                 style={{
                                                     marginTop: '8px',
@@ -294,7 +295,7 @@ const Analytics = () => {
                                                 ))}
                                             </ul>
                                             </div>
-                                        )}
+                                        )} */}
                                     </div>
                                 )}
                             </div>
