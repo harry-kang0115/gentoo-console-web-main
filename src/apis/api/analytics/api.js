@@ -8,7 +8,8 @@ export const fetchDialogueSummaries = async ({
     startDate,
     endDate,
     searchKeyword,
-    onlyClickedItem
+    isOnlyClickedItem,
+    isOnlyPdp
 }) => {
     try {
         const params = {
@@ -18,8 +19,10 @@ export const fetchDialogueSummaries = async ({
             startDate: toYMD(startDate),
             endDate: toYMD(endDate),
             searchKeyword,
-            onlyClickedItem
+            isOnlyClickedItem,
+            isOnlyPdp
         };
+        console.log('params', params);
         const response = await axios.get(
             process.env.REACT_APP_ANALYTICS_URL + '/dialogues',
             { params }
