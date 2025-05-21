@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
@@ -271,7 +272,7 @@ const Analytics = () => {
                                                 className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content}
                                                 style={dialogue.isClicked ? { border: '2px solid rgb(21, 76, 202)', padding: '8px', borderRadius: '6px' } : { padding: '8px', borderRadius: '4px' }}
                                             >
-                                                {dialogue.content}
+                                                <ReactMarkdown>{dialogue.content}</ReactMarkdown>
                                             </p>
                                         )}
                                         <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
