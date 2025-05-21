@@ -32,9 +32,9 @@ const Analytics = () => {
         { title: '상세 페이지 진입 후 대화', value: 'onlyPdpItem' }
     ];
     const [selectedConversionOptions, setSelectedConversionOptions] = useState([conversionOptions[0]]);
-    const isSelectedPDP = selectedConversionOptions[0]?.value === 'onlyPdpItem';
     const [conversionValues, setConversionValues] = useState([true, true, true]);
     const isOnlyClickedItem = selectedConversionOptions[0]?.value === 'onlyClickedItem';
+    const isOnlyPdp = selectedConversionOptions[0]?.value === 'onlyPdpItem';
     const LATEST_DIALOGUE_INDEX = 0;
     const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(LATEST_DIALOGUE_INDEX);
 
@@ -45,7 +45,7 @@ const Analytics = () => {
         isLoading: isDialogueSummariesLoading,
         isError: isDialogueSummariesError,
     } = useInfiniteQuery({
-        queryKey: ['dialogueSummaries', startDate, endDate, searchKeyword, selectedConversionOptions, isOnlyClickedItem],
+        queryKey: ['dialogueSummaries', startDate, endDate, searchKeyword, isOnlyClickedItem, isOnlyPdp],
         queryFn: ({ pageParam = 0 }) =>
             fetchDialogueSummaries({
                 shopId,
@@ -54,7 +54,8 @@ const Analytics = () => {
                 startDate,
                 endDate,
                 searchKeyword,
-                onlyClickedItem: isOnlyClickedItem,
+                isOnlyClickedItem,
+                isOnlyPdp,
             }),
         getNextPageParam: (lastPage, allPages) => {
             const lastPageLength = lastPage.dialogues.length;
@@ -74,13 +75,8 @@ const Analytics = () => {
         enabled: !!startDate && !!endDate,
     });
 
-    let dialogueList = dialogueSummaries?.dialogues;
-    let totalCount = dialogueSummaries?.totalCount;
-    const dialogueListPdp = dialogueList?.filter(dialogue => dialogue.firstDialogueContext.content === '');
-    if (isSelectedPDP) {
-        dialogueList = dialogueListPdp;
-        totalCount = dialogueList?.length;
-    }
+    const dialogueList = dialogueSummaries?.dialogues;
+    const totalCount = dialogueSummaries?.totalCount;
     const selectedUserId = dialogueList?.[selectedDialogueIndex]?.userId;
 
     const {
@@ -191,8 +187,7 @@ const Analytics = () => {
                 <section className={anlStyle.Analytics__Dialogues}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                         <p className='h6 fc-gray-600'>대화 목록</p>
-                        {/* PDP 시나리오 백엔드 까지 구현 후 총 개수 표시 예정 */}
-                        {/* <p className='fc-gray-600'>총 {totalCount}개</p> */}
+                        <p className='fc-gray-600'>총 {totalCount}개</p>
                     </div>
                     <div className='spacing-16'/>
                     <InfiniteScroll
@@ -203,6 +198,9 @@ const Analytics = () => {
                         scrollableTarget='dialogueList'
                     >
                         <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
+                            {dialogueList?.length === 0 && (
+                                <p className='fc-gray-600'>조건에 맞는 대화 목록이 없습니다.</p>
+                            )}
                             {dialogueList?.map((dialogue, index) => {
                                 const firstDialogue = dialogue.firstDialogueContext;
                                 return (
