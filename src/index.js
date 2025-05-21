@@ -26,6 +26,7 @@ import { BillingLoading } from './components/Plans/BillingLoading.jsx';
 import Billing from './components/Setting/Billing.jsx';
 
 import Usage from './components/Setting/Usage.jsx';
+import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 
 const basename = process.env.PUBLIC_URL;
 
@@ -120,7 +121,9 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   // <React.StrictMode>
   <Provider store={store}>
-    <RouterProvider router={router} />
+    <TanStackQueryProvider>
+      <RouterProvider router={router} />
+    </TanStackQueryProvider>
   </Provider>
   // </React.StrictMode>
 );
