@@ -22,7 +22,6 @@ export const fetchDialogueSummaries = async ({
             isOnlyClickedItem,
             isOnlyPdp
         };
-        console.log('params', params);
         const response = await axios.get(
             process.env.REACT_APP_ANALYTICS_URL + '/dialogues',
             { params }
