@@ -26,9 +26,14 @@ const Analytics = () => {
     const [endDate, setEndDate] = useState(getFormattedDate());
     const [inputValue, setInputValue] = useState('');
     const [searchKeyword, setSearchKeyword] = useState('');
-    const conversionOptions = [{ title: '전체', value: 'all' }, { title: '메시지 클릭한 대화', value: 'onlyClickedItem' }];
+    const conversionOptions = [
+        { title: '전체', value: 'all' },
+        { title: '추천 상품을 클릭한 대화', value: 'onlyClickedItem' },
+        { title: '상세 페이지 진입 후 대화', value: 'onlyPdpItem' }
+    ];
     const [selectedConversionOptions, setSelectedConversionOptions] = useState([conversionOptions[0]]);
-    const [conversionValues, setConversionValues] = useState([true, true]);
+    const isSelectedPDP = selectedConversionOptions[0]?.value === 'onlyPdpItem';
+    const [conversionValues, setConversionValues] = useState([true, true, true]);
     const isOnlyClickedItem = selectedConversionOptions[0]?.value === 'onlyClickedItem';
     const LATEST_DIALOGUE_INDEX = 0;
     const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(LATEST_DIALOGUE_INDEX);
@@ -68,8 +73,14 @@ const Analytics = () => {
         keepPreviousData: true,
         enabled: !!startDate && !!endDate,
     });
-    const dialogueList = dialogueSummaries?.dialogues;
-    const totalCount = dialogueSummaries?.totalCount;
+
+    let dialogueList = dialogueSummaries?.dialogues;
+    let totalCount = dialogueSummaries?.totalCount;
+    const dialogueListPdp = dialogueList?.filter(dialogue => dialogue.firstDialogueContext.content === '');
+    if (isSelectedPDP) {
+        dialogueList = dialogueListPdp;
+        totalCount = dialogueList?.length;
+    }
     const selectedUserId = dialogueList?.[selectedDialogueIndex]?.userId;
 
     const {
@@ -156,7 +167,7 @@ const Analytics = () => {
                     />
                 </div>
                 <div className={anlStyle.Analytics__Conversion}>
-                    <p className='h6 fc-gray-600'>사용자가 반응한 대화</p>
+                    <p className='h6 fc-gray-600'>대화 필터</p>
                     <div className='spacing-8' />
                     <DropdownCheckbox
                         options={conversionOptions} 
@@ -169,7 +180,10 @@ const Analytics = () => {
                 <div style={{ width: '30%' }}>
                     <p className='h6 fc-gray-600'>검색어 입력</p>
                     <div className='spacing-8'/>
-                    <TextFilter value={inputValue} onChange={handleInputChange} />
+                    <div style={{ position: 'relative', alignItems: 'center' }}>
+                        <TextFilter value={inputValue} onChange={handleInputChange} style={{ width: '100%' }} />
+                        <img src='/img/units/magnifying-glass.png' width={18} height={18} style={{ position: 'absolute', right: '48px', top: '12px' }}/>
+                    </div>
                 </div>
             </section>
             <div className='spacing-32'/>
@@ -177,7 +191,8 @@ const Analytics = () => {
                 <section className={anlStyle.Analytics__Dialogues}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                         <p className='h6 fc-gray-600'>대화 목록</p>
-                        <p className='fc-gray-600'>총 {totalCount}개</p>
+                        {/* PDP 시나리오 백엔드 까지 구현 후 총 개수 표시 예정 */}
+                        {/* <p className='fc-gray-600'>총 {totalCount}개</p> */}
                     </div>
                     <div className='spacing-16'/>
                     <InfiniteScroll
@@ -187,46 +202,46 @@ const Analytics = () => {
                         loader={isDialogueSummariesLoading && <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '10px' }}>Loading...</div>}
                         scrollableTarget='dialogueList'
                     >
-                            <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
-                                {dialogueList?.map((dialogue, index) => {
-                                    const firstDialogue = dialogue.firstDialogueContext;
-                                    return (
-                                        <div
-                                            key={dialogue.userId}
-                                            className={anlStyle.Analytics__Dialogues__List__Item}
-                                            style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
-                                            onClick={() => handleDialogueClick(index)}
-                                    >
-                                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                            <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-                                                <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
-                                                <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
-                                            </div>
-                                            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold', fontSize: '16px' }}>
-                                                <p>{firstDialogue.content === ""
-                                                    ? "-" 
-                                                    : firstDialogue.content.length > 15 
-                                                        ? firstDialogue.content.slice(0, 15) + "..."
-                                                        : firstDialogue.content}
-                                                </p>
-                                            </div>
+                        <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
+                            {dialogueList?.map((dialogue, index) => {
+                                const firstDialogue = dialogue.firstDialogueContext;
+                                return (
+                                    <div
+                                        key={dialogue.userId}
+                                        className={anlStyle.Analytics__Dialogues__List__Item}
+                                        style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
+                                        onClick={() => handleDialogueClick(index)}
+                                >
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                                            <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                            <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
                                         </div>
-                                        <div
-                                            style={{
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                alignItems: 'flex-end',
-                                                gap: '8px',
-                                                color: 'fc-gray-600',
-                                                fontSize: '14px'
-                                            }}
-                                        >
-                                            <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
-                                            <p>대화 유저 아이디 {dialogue.userId}</p>
+                                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold', fontSize: '16px' }}>
+                                            <p>{firstDialogue.content === ""
+                                                ? "-" 
+                                                : firstDialogue.content.length > 15 
+                                                    ? firstDialogue.content.slice(0, 15) + "..."
+                                                    : firstDialogue.content}
+                                            </p>
                                         </div>
                                     </div>
-                                    );
-                                })}
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'flex-end',
+                                            gap: '8px',
+                                            color: 'fc-gray-600',
+                                            fontSize: '14px'
+                                        }}
+                                    >
+                                        <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
+                                        <p>대화 유저 아이디 {dialogue.userId}</p>
+                                    </div>
+                                </div>
+                                );
+                            })}
                         </div>
                     </InfiniteScroll>
                 </section>
