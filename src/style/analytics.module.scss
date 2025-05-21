@@ -78,6 +78,8 @@
             padding: $spacing16;
             background: $color-gray-200;
             border-radius: 8px;
+            max-height: 70vh;
+            overflow-y: auto;
 
             &__Item {
                 display: flex;
