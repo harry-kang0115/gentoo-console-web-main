@@ -188,38 +188,45 @@ const Analytics = () => {
                         scrollableTarget='dialogueList'
                     >
                             <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
-                                {dialogueList?.map((dialogue, index) => (
-                                    <div
-                                        key={dialogue.userId}
-                                        className={anlStyle.Analytics__Dialogues__List__Item}
-                                        style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
-                                        onClick={() => handleDialogueClick(index)}
-                                >
-                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                        <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-                                            <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
-                                            <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
-                                        </div>
-                                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold' }}>
-                                            <p className='fc-gray-600'>대화 수</p>
-                                            <p>{dialogue.totalDialogueCount}</p>
-                                        </div>
-                                    </div>
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            flexDirection: 'column',
-                                            alignItems: 'flex-end',
-                                            gap: '8px',
-                                            color: 'fc-gray-600',
-                                            fontSize: '14px' 
-                                        }}
+                                {dialogueList?.map((dialogue, index) => {
+                                    const firstDialogue = dialogue.firstDialogueContext;
+                                    return (
+                                        <div
+                                            key={dialogue.userId}
+                                            className={anlStyle.Analytics__Dialogues__List__Item}
+                                            style={index === selectedDialogueIndex ? { background: '#e8edf8', border: '2px solid #154cca' } : {}}
+                                            onClick={() => handleDialogueClick(index)}
                                     >
-                                        <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
-                                        <p>대화 유저 {dialogue.userId}</p>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                            <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                                                <img src='/img/units/analysis-dialogue.png' width={18} height={18} />
+                                                <p style={{ fontWeight: 'light', fontSize: '14px' }}>#{index + 1}</p>
+                                            </div>
+                                            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', fontWeight: 'bold', fontSize: '16px' }}>
+                                                <p>{firstDialogue.content === ""
+                                                    ? "-" 
+                                                    : firstDialogue.content.length > 15 
+                                                        ? firstDialogue.content.slice(0, 15) + "..."
+                                                        : firstDialogue.content}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                alignItems: 'flex-end',
+                                                gap: '8px',
+                                                color: 'fc-gray-600',
+                                                fontSize: '14px'
+                                            }}
+                                        >
+                                            <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
+                                            <p>대화 유저 아이디 {dialogue.userId}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                    );
+                                })}
                         </div>
                     </InfiniteScroll>
                 </section>
