@@ -32,9 +32,9 @@ export const getErrorMessage = (location) => {
             'deployed': null,
         },
         '/home/analytics': {
-            'loading': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.',
-            'ready': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.',
-            'expired': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.',
+            'loading': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다.',
+            'ready': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다.',
+            'expired': '인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다.',
             'deployed': null,
         },
         '/home/experiment': {
