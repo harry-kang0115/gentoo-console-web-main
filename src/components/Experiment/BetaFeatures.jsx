@@ -7,15 +7,16 @@ import { DefaultButton } from '../Units/Button';
 import { useNavigate } from 'react-router-dom';
 
 export const BetaFeatures = (props) => {
-    const {compProps} = props;
     const navigate = useNavigate();
-    const setIsContentOpen = compProps.setIsContentOpen;
-    const userAccessLevel = compProps.userAccessLevel;
-    const initializeState = compProps.initializeState;
-    const initExpSettings = compProps.initExpSettings;
-    const updateExpSetting = compProps.updateExpSetting;
-    const setIsToastVisible = compProps.setIsToastVisible;
-    const setUnsavedChanges = compProps.setUnsavedChanges;
+    const {
+        setIsContentOpen,
+        userAccessLevel,
+        initializeState,
+        initExpSettings,
+        updateExpSetting,
+        setIsToastVisible,
+        setUnsavedChanges
+    } = props.compProps;
     const partnerId = sessionStorage.getItem('ptid');
     const chatbotId = sessionStorage.getItem('cbid');
     const [tempExpSettings, setTempExpSettings] = useState(initExpSettings);    // 저장 버튼을 누르면 update
@@ -33,6 +34,7 @@ export const BetaFeatures = (props) => {
                 updateExpSetting('detailedResponse', tempExpSettings.detailedResponse);
                 updateExpSetting('customPrompt', tempExpSettings.customPrompt);
                 updateExpSetting('warningMessage', tempExpSettings.warningMessage);
+                updateExpSetting('askQuestion', tempExpSettings.askQuestion);
                 setIsToastVisible(true);
                 setUnsavedChanges(false);
                 sessionStorage.setItem('cpt', tempExpSettings.customPrompt.activated);
@@ -110,6 +112,33 @@ export const BetaFeatures = (props) => {
                         onClick={() => {
                             if (dataTrainingState) return;
                             handleSwitchClick('warningMessage')
+                        }}
+                        alt=''
+                    />
+                </div>
+                <div className={unitsStyle.Divider} />
+                <div className={expStyle.BetaFeatures__Wrap}>
+                    <div className={expStyle.BetaFeatures__TextWrap}>
+                        <p className='h6 fc-gray-600'>{tempExpSettings?.askQuestion?.title}</p>
+                        <div className='spacing-12'/>
+                        <p className='h10 fc-gray-500'>{tempExpSettings?.askQuestion?.description}</p>
+                    </div>
+                    <img 
+                        src={
+                            dataTrainingState
+                            ? '/img/units/switch-disabled-off.png'
+                            : (tempExpSettings?.askQuestion?.activated
+                                ? '/img/units/switch-active-on.png'
+                                : '/img/units/switch-active-off.png'
+                            )} 
+                        className={
+                            dataTrainingState
+                            ? expStyle.BetaFeatures__SwitchImg__disabled
+                            : expStyle.BetaFeatures__SwitchImg__active
+                        }
+                        onClick={() => {
+                            if (dataTrainingState) return;
+                            handleSwitchClick('askQuestion')
                         }}
                         alt=''
                     />
