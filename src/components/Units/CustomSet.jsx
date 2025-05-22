@@ -57,6 +57,22 @@ export const LogoInput = (props) => {
                                         )
                                     })
                                 }
+                                <div 
+                                    className={customStyle.CustomSet__LogoInput__AvatarItem__default}  
+                                    onClick={() => {
+                                        window.open('https://gentoo.gitbook.io/gentoo/onboarding/images', '_blank');
+                                    }}
+                                >
+                                    <img 
+                                        src='/img/units/add-icon-gray.png' 
+                                        width={32} 
+                                        height={32} 
+                                        alt='add more avatars'
+                                        style={{
+                                            filter: 'brightness(0) saturate(100%) invert(76%) sepia(0%) saturate(0%) hue-rotate(358deg) brightness(103%) contrast(88%)'
+                                        }}
+                                    />
+                                </div>
                             </div>
                         </div>
                         <div 
@@ -603,7 +619,7 @@ export const CarouselTypeInput = (props) => {
                             />
                             <div className='spacing-8' />
                             <div className={customStyle.CustomSet__CrsType__NameWrap}>
-                                <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>가로형</p>
+                                <p className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}>리스트형</p>
                                 <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 텍스트 위주로 상품을 보여주고자 할 때 적합합니다"} />
                             </div>
                         </div>
@@ -621,7 +637,7 @@ export const CarouselTypeInput = (props) => {
                             />
                             <div className='spacing-8' />
                             <div className={customStyle.CustomSet__CrsType__NameWrap}>
-                                <p className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}>세로형</p>
+                                <p className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}>카드형</p>
                                 <CustomTooltip tipText={"상품 N개를 추천하며, 화면에는 한 번에 3개씩 세로 형태로 표시합니다. 이미지 위주로 상품을 보여주고자 할 때 적합합니다"} />
                             </div>
                         </div>
