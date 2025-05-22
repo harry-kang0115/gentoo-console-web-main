@@ -57,6 +57,22 @@ export const LogoInput = (props) => {
                                         )
                                     })
                                 }
+                                <div 
+                                    className={customStyle.CustomSet__LogoInput__AvatarItem__default}  
+                                    onClick={() => {
+                                        window.open('https://gentoo.gitbook.io/gentoo/onboarding/images', '_blank');
+                                    }}
+                                >
+                                    <img 
+                                        src='/img/units/add-icon-gray.png' 
+                                        width={32} 
+                                        height={32} 
+                                        alt='add more avatars'
+                                        style={{
+                                            filter: 'brightness(0) saturate(100%) invert(76%) sepia(0%) saturate(0%) hue-rotate(358deg) brightness(103%) contrast(88%)'
+                                        }}
+                                    />
+                                </div>
                             </div>
                         </div>
                         <div 
