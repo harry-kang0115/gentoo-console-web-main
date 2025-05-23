@@ -1,25 +1,30 @@
-import { forwardRef, useState } from "react";
-import Toast from "../components/Units/Toast"
-import DatePicker, { registerLocale } from "react-datepicker";
+import { useState } from 'react';
+import { registerLocale } from 'react-datepicker';
 import { ko } from 'date-fns/locale/ko';
-import "react-datepicker/dist/react-datepicker.css";
+import 'react-datepicker/dist/react-datepicker.css';
 //import '../style/datePicker.css';
 
-registerLocale('ko', ko)
+registerLocale('ko', ko);
 
 const CompTest = () => {
-    const [state, setState] = useState(false);
+  const [state, setState] = useState(false);
 
-    // const testFunc1 = postScriptTest;
-    // const testFunc2 = getScriptTest;
+  // const testFunc1 = postScriptTest;
+  // const testFunc2 = getScriptTest;
 
-    return (
-        <div style={{width: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
-            <div>
-            
-            </div>
-        </div>
-    )
-}
+  return (
+    <div
+      style={{
+        width: '600px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <div />
+    </div>
+  );
+};
 
-export default CompTest
+export default CompTest;
