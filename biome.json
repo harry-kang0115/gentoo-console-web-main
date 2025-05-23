@@ -34,7 +34,7 @@
 		"rules": {
 			"recommended": true,
 			"suspicious": {
-				"noConsole": "warn"
+				"noConsole": "off"
 			},
 			"complexity": {
         "noVoid": "error",
