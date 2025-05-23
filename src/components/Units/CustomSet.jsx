@@ -1,8 +1,8 @@
-import customStyle from '../../style/units.module.css';
-import { useEffect, useState, useRef } from 'react';
-import { CustomTooltip, CustomRefreshTooltip } from './CustomTooltip';
+import { useEffect, useRef, useState } from 'react';
 import { generateStartExample } from '../../apis/services/create/api';
+import customStyle from '../../style/units.module.css';
 import { CustomColorPicker } from './CustomColorPicker';
+import { CustomRefreshTooltip, CustomTooltip } from './CustomTooltip';
 
 export const LogoInput = (props) => {
   const {

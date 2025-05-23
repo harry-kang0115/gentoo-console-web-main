@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
-import { SquaredAccodianList } from './Accodian';
+import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import {
   deleteCustomPrompt,
   fetchCustomPrompt,
   updateCustomPrompt,
 } from '../../apis/api/experiments/api';
 import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
-import customPromptStyle from '../../style/customPrompt.module.css';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
-import { usePreventClose } from '../../hooks/usePreventClose.js';
 import { customPromptDataInitial } from '../../data/promptData.js';
-import { ConfirmModal, InfoModal } from './Modal';
+import { usePreventClose } from '../../hooks/usePreventClose.js';
+import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
+import { SquaredAccodianList } from './Accodian';
+import { ConfirmModal, InfoModal } from './Modal';
 
 const CustomPrompt = (props) => {
   const [isDockOpen, setIsDockOpen] = useState(true);

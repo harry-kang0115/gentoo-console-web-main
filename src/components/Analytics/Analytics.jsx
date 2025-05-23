@@ -1,14 +1,14 @@
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
-import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
+import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
-import TextFilter from './TextFilter';
-import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
 import { DropdownCheckbox } from '../Units/Dropdown';
+import TextFilter from './TextFilter';
 
 const QUERY_LIMIT = 10;
 

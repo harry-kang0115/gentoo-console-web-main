@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
 import {
+  CarouselTypeInput,
   ColorInput,
+  ExamplesInput,
   GreetingInput,
   LogoInput,
   NameInput,
-  CarouselTypeInput,
-  ExamplesInput,
 } from '../Units/CustomSet';
 import { Preview } from '../Units/Preview';
 

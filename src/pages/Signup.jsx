@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { login, signup } from '../apis/api/auth/api';
 import { useNavigate } from 'react-router-dom';
+import { login, signup } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import signupStyle from '../style/signup.module.css';
 

@@ -1,13 +1,13 @@
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
-import { TopNav } from '../components/Main/TopNav';
-import { Outlet, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { TimerBanner } from '../components/Units/TimerBanner';
+import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { postAdminRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
+import { TopNav } from '../components/Main/TopNav';
 import ScrollToTop from '../components/Units/ScrollToTop';
+import { TimerBanner } from '../components/Units/TimerBanner';
 import '../style/stepbywidget.css';
 
 const Main = () => {

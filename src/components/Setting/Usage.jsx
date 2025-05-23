@@ -1,16 +1,16 @@
-import { useState, useEffect } from 'react';
-import usageStyle from '../../style/usage.module.css';
+import { useEffect, useState } from 'react';
 import Chart from 'react-apexcharts';
-import { DropdownBasic } from '../Units/Dropdown';
-import { fetchUsagePeriods, fetchUsageData } from '../../apis/api/usage/api';
+import { fetchUsageData, fetchUsagePeriods } from '../../apis/api/usage/api';
 import {
   UsagePerDayGraphOption,
   UsagePerDayGraph_CustomTooltip,
-  graphColors,
-  formatValue,
   formatStartEndDate,
+  formatValue,
+  graphColors,
 } from '../../data/chartData';
-import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter';
+import usageStyle from '../../style/usage.module.css';
+import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
+import { DropdownBasic } from '../Units/Dropdown';
 
 const Usage = () => {
   const shopId = sessionStorage.getItem('sid');

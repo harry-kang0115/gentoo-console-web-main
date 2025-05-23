@@ -1,10 +1,10 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getAccessCode, postAccessCode, postNewPassword } from '../apis/api/auth/api';
+import { ErrorText } from '../components/Units/Alerts';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
-import { useEffect, useState } from 'react';
-import { getAccessCode, postAccessCode, postNewPassword } from '../apis/api/auth/api';
 import style from '../style/passwordReset.module.css';
-import { ErrorText } from '../components/Units/Alerts';
 
 const PasswordReset = () => {
   const [step, setStep] = useState(1); // 1: 이메일인증, 2: 인증코드 입력, 3: 비밀번호 재설정

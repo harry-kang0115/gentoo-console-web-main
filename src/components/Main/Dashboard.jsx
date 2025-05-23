@@ -1,29 +1,29 @@
 import { useEffect, useState } from 'react';
 import {
+  fetchCartPurchaseData,
+  fetchDashboardData,
+  fetchDownloadData,
+  fetchFunnelData,
+} from '../../apis/api/indicators/api';
+import {
+  getFormattedDate,
+  getFormattedDecimalValue,
+  getFormattedNumberValue,
+} from '../../apis/api/utils';
+import dashboardStyle from '../../style/dashboard.module.css';
+import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
+import { CustomTooltip } from '../Units/CustomTooltip';
+import DateRangePicker from '../Units/DateRangePicker';
+import { DropdownCheckbox } from '../Units/Dropdown';
+import {
+  CartNPurchaseChart,
+  FunnelChart,
   LGSChart1,
   LGSChart2,
   LGSChart3,
   LGSChart4,
   LGSChart5,
-  CartNPurchaseChart,
-  FunnelChart,
 } from './DashboardCharts';
-import dashboardStyle from '../../style/dashboard.module.css';
-import { DropdownCheckbox } from '../Units/Dropdown';
-import DateRangePicker from '../Units/DateRangePicker';
-import {
-  fetchDashboardData,
-  fetchCartPurchaseData,
-  fetchFunnelData,
-  fetchDownloadData,
-} from '../../apis/api/indicators/api';
-import {
-  getFormattedNumberValue,
-  getFormattedDecimalValue,
-  getFormattedDate,
-} from '../../apis/api/utils';
-import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
-import { CustomTooltip } from '../Units/CustomTooltip';
 
 const Dashboard = () => {
   const shopId = sessionStorage.getItem('sid');

@@ -1,18 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Chart from 'react-apexcharts';
-import { CustomTooltip } from '../Units/CustomTooltip';
 import {
   DBBarGraphLOption,
+  DBBarGraphL_CustomTooltip,
   DBLineGraphLOption,
-  graphColors,
+  DBLineGraphL_CustomTooltip,
+  DBLineGraphS_CustomTooltip,
   createDBLineSmallOptions,
   formatStartEndDate,
   formatValue,
-  DBLineGraphS_CustomTooltip,
-  DBLineGraphL_CustomTooltip,
-  DBBarGraphL_CustomTooltip,
+  graphColors,
 } from '../../data/chartData';
 import dbChartsStyle from '../../style/dashboardCharts.module.css';
+import { CustomTooltip } from '../Units/CustomTooltip';
 import '../../style/apexcharts.css';
 import { getFormattedNumberValue, getFormattedNumberWithSuffix } from '../../apis/api/utils';
 

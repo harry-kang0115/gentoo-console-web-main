@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import Onboarding from '../Units/Onboarding';
 import CustomPrompt from '../Units/CustomPrompt';
+import Onboarding from '../Units/Onboarding';
 
 export const ChatPreview = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));

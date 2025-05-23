@@ -1,4 +1,4 @@
-import { format, parseISO, isValid } from 'date-fns';
+import { format, isValid, parseISO } from 'date-fns';
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
   // type: 'full', 'semi'

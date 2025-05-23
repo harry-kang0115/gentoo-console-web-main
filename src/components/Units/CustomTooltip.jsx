@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
-import unitsStyle from '../../style/units.module.css';
+import { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
+import unitsStyle from '../../style/units.module.css';
 
 export const CustomTooltip = (props) => {
   const { tipText } = props;

@@ -1,10 +1,10 @@
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { useEffect, useState } from 'react';
-import widgetStyle from '../../style/units.module.css';
+import { useNavigate } from 'react-router-dom';
 import agentStyle from '../../style/agent.module.css';
+import widgetStyle from '../../style/units.module.css';
 import { ErrorMessage } from '../Units/Alerts';
 import { PositionRangeInput } from '../Units/CustomSet';
-import { useNavigate } from 'react-router-dom';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;

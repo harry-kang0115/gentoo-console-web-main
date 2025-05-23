@@ -1,7 +1,7 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useState } from 'react';
-import styles from '../../style/plans.module.css';
 import { requestBillingCustomerKey } from '../../apis/api/payment/api';
+import styles from '../../style/plans.module.css';
 
 export const CheckoutPage = ({ paymentInfo, setPaymentInfo }) => {
   const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;

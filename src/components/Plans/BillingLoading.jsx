@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { requestBillingKey, requestBillingKeyReplace } from '../../apis/api/payment/api';
 import { getAccountInfo } from '../../apis/api/auth/api';
-import plansStyle from '../../style/plans.module.css';
+import { requestBillingKey, requestBillingKeyReplace } from '../../apis/api/payment/api';
 import { storeInitData } from '../../apis/services/init';
+import plansStyle from '../../style/plans.module.css';
 export const BillingLoading = (props) => {
   const { billingReplace = false, setBillingLoadingDone, setBillingLoadingSuccess } = props;
   const queryString = window.location.search;

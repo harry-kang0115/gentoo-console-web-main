@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
-import style from '../../style/billing.module.css';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
+import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { getBillingHistory, requestBillingCustomerKey } from '../../apis/api/payment/api';
 import { getFormattedNumberValue } from '../../apis/api/utils';
-import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
-import { useSearchParams } from 'react-router-dom';
+import style from '../../style/billing.module.css';
 import { BillingLoading } from '../Plans/BillingLoading';
+import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
 import Toast from '../Units/Toast';
 
 const Billing = () => {

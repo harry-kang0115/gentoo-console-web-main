@@ -1,8 +1,8 @@
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import deployPreviewStyle from '../style/deployPreview.module.css';
 import { fetchDesignModeSetting } from '../apis/services/create/api';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import deployPreviewStyle from '../style/deployPreview.module.css';
 
 const DeployPreview = () => {
   const [searchParams] = useSearchParams();

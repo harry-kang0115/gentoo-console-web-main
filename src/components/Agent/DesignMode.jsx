@@ -1,20 +1,20 @@
-import designModeStyle from '../../style/designMode.module.css';
 import { useEffect, useState } from 'react';
+import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { postScript } from '../../apis/api/auth/api';
 import {
   fetchChatbotInfo,
-  updateChatbotInfo,
   fetchDesignModeSetting,
+  updateChatbotInfo,
 } from '../../apis/services/create/api';
+import { chatBotInitSettings } from '../../data/unitsData';
+import { usePreventClose } from '../../hooks/usePreventClose.js';
+import designModeStyle from '../../style/designMode.module.css';
 import { TopAccodian } from '../Units/Accodian';
+import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
+import { ConfirmModal } from '../Units/Modal';
+import Toast from '../Units/Toast';
 import { AgentCustom } from './AgentCustom.jsx';
 import { WidgetSet } from './WidgetSet';
-import { chatBotInitSettings } from '../../data/unitsData';
-import Toast from '../Units/Toast';
-import { ConfirmModal } from '../Units/Modal';
-import { postScript } from '../../apis/api/auth/api';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
-import { usePreventClose } from '../../hooks/usePreventClose.js';
-import { ConsoleFooterSpacer, ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 
 const DesignMode = () => {
   const partnerId = sessionStorage.getItem('ptid');

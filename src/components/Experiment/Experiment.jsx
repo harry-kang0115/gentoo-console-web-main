@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
-import { TopAccodian } from '../Units/Accodian';
-import { BetaFeatures } from './BetaFeatures';
-import { experimentInitSettings } from '../../data/unitsData';
-import { fetchExperimentInfo } from '../../apis/services/create/api';
-import Toast from '../Units/Toast';
-import { ConfirmModal } from '../Units/Modal';
+import { useEffect, useState } from 'react';
 import { unstable_useBlocker as useBlocker } from 'react-router-dom';
-import designModeStyle from '../../style/designMode.module.css';
+import { fetchExperimentInfo } from '../../apis/services/create/api';
+import { experimentInitSettings } from '../../data/unitsData';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
+import designModeStyle from '../../style/designMode.module.css';
 import expStyle from '../../style/experiment.module.css';
+import { TopAccodian } from '../Units/Accodian';
 import { ConsoleFooter } from '../Units/ConsoleFooter.jsx';
+import { ConfirmModal } from '../Units/Modal';
+import Toast from '../Units/Toast';
+import { BetaFeatures } from './BetaFeatures';
 
 const Experiment = () => {
   const partnerId = sessionStorage.getItem('ptid');

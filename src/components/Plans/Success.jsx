@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import styles from '../../style/plans.module.css';
 import { postPaymentConfirm } from '../../apis/api/payment/api';
+import styles from '../../style/plans.module.css';
 
 export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
   const [isConfirmed, setIsConfirmed] = useState(false);

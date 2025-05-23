@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import unitsStyle from '../../style/units.module.css';
 import { updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial } from '../../data/promptData';
+import unitsStyle from '../../style/units.module.css';
 import { NoticeBannerSmall } from './NoticeBanner';
 
 export const TopAccodian = (props) => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import unitStyle from '../../style/units.module.css';
 import { useNavigate } from 'react-router-dom';
+import unitStyle from '../../style/units.module.css';
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
   const navigate = useNavigate();
