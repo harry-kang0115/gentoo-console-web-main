@@ -1,76 +1,80 @@
 import { format, parseISO, isValid } from 'date-fns';
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
-    // type: 'full', 'semi'
-    const refDate = new Date(date);
+  // type: 'full', 'semi'
+  const refDate = new Date(date);
 
-    const year = refDate.getFullYear();
-    const month = String(refDate.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
-    const day = String(refDate.getDate()).padStart(2, '0');
+  const year = refDate.getFullYear();
+  const month = String(refDate.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
+  const day = String(refDate.getDate()).padStart(2, '0');
 
-    const formattedDate = ( type === 'full'? `${year}-${month}-${day}` :`${month}-${day}`);
+  const formattedDate = type === 'full' ? `${year}-${month}-${day}` : `${month}-${day}`;
 
-    return formattedDate
-}
+  return formattedDate;
+};
 
 export const getFormattedDateTime = (dateStr) => {
-    const date = parseISO(dateStr);
-    return format(date, 'yyyy-MM-dd HH:mm');
-}
+  const date = parseISO(dateStr);
+  return format(date, 'yyyy-MM-dd HH:mm');
+};
 
 export const getRecentMonday = () => {
-    const today = new Date();
-    const dayOfWeek = today.getDay();
-    const diff = (dayOfWeek + 6) % 7;
-    const lastMonday = new Date(today);
-    if (dayOfWeek !== 7) {
-        lastMonday.setDate(today.getDate() - diff - 7);
-    } else {
-        lastMonday.setDate(today.getDate() - diff);
-    }
-    
-    return lastMonday;
-}
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const diff = (dayOfWeek + 6) % 7;
+  const lastMonday = new Date(today);
+  if (dayOfWeek !== 7) {
+    lastMonday.setDate(today.getDate() - diff - 7);
+  } else {
+    lastMonday.setDate(today.getDate() - diff);
+  }
+
+  return lastMonday;
+};
 
 export const toYMD = (input) => {
-    if (!input) {
-      return undefined;
-    }
-  
-    if (input instanceof Date && isValid(input)) {
-      return format(input, 'yyyy-MM-dd');
-    }
-  
-    if (typeof input === 'string') {
-      const parsed = parseISO(input);
-      if (isValid(parsed)) {
-        return format(parsed, 'yyyy-MM-dd');
-      }
-    }
-  
+  if (!input) {
     return undefined;
-}
+  }
+
+  if (input instanceof Date && isValid(input)) {
+    return format(input, 'yyyy-MM-dd');
+  }
+
+  if (typeof input === 'string') {
+    const parsed = parseISO(input);
+    if (isValid(parsed)) {
+      return format(parsed, 'yyyy-MM-dd');
+    }
+  }
+
+  return undefined;
+};
 
 export const getFormattedNumberValue = (valNum) => {
-    // 숫자를 000,000 형식으로
-    if (typeof valNum !== 'number') return 'Invalid number';
-    const formattedValue = new Intl.NumberFormat('en-US').format(valNum);
-    return formattedValue;
-}
+  // 숫자를 000,000 형식으로
+  if (typeof valNum !== 'number') return 'Invalid number';
+  const formattedValue = new Intl.NumberFormat('en-US').format(valNum);
+  return formattedValue;
+};
 
 export const getFormattedDecimalValue = (valNum, decPlace) => {
-    if (typeof valNum !== 'number') return 'Invalid number';
-    const valStr = valNum.toFixed(decPlace);
-    return valStr;
-}
+  if (typeof valNum !== 'number') return 'Invalid number';
+  const valStr = valNum.toFixed(decPlace);
+  return valStr;
+};
 
 export const getFormattedNumberWithSuffix = (valNum) => {
-    if (typeof valNum !== 'number') return 'Invalid number';
-    if (valNum >= 1_000_000) {
-        return `${(valNum / 1_000_000).toFixed(2)}M`;
-    } else if (valNum >= 1_000) {
-        return `${(valNum / 1_000).toFixed(2)}k`;
-    } else {
-        return `${valNum}`;
-    }
-}
+  if (typeof valNum !== 'number') return 'Invalid number';
+  if (valNum >= 1_000_000) {
+    return `${(valNum / 1_000_000).toFixed(2)}M`;
+  }
+  // biome-ignore lint/style/noUselessElse: <explanation>
+  else if (valNum >= 1_000) {
+    return `${(valNum / 1_000).toFixed(2)}k`;
+  }
+  // biome-ignore lint/style/noUselessElse: <explanation>
+  else {
+    return `${valNum}`;
+  }
+};
