@@ -46,7 +46,8 @@
 				"useExhaustiveDependencies": "off"
       },
 			"a11y": {
-				"useKeyWithClickEvents": "off"
+				"useKeyWithClickEvents": "off",
+				"useKeyWithMouseEvents": "off"
 			}
 		}
 	},
