@@ -30,7 +30,9 @@
   width: 100%;
   border: 1px solid #efefef;
 }
-.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
+.AgentCustom__ButtonWrap,
+.AgentCustom__ButtonWrap__betaFeatures,
+.AgentCustom__ButtonWrap__col {
   width: 100%;
   height: fit-content;
   display: flex;
@@ -44,7 +46,8 @@
 .AgentCustom__ButtonWrap__betaFeatures {
   padding: 48px 0 12px 0;
 }
-.AgentCustom__Button, .AgentCustom__Button__Inactive {
+.AgentCustom__Button,
+.AgentCustom__Button__Inactive {
   width: fit-content;
   height: fit-content;
   padding: 12px 20px;
