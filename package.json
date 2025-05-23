@@ -45,7 +45,7 @@
     "eject": "react-scripts eject",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "check": "biome check --apply ."
+    "check": "biome check --write ."
   },
   "eslintConfig": {
     "extends": ["react-app", "react-app/jest"]
