@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = ({ containerId }) => {
   const { pathname } = useLocation();
@@ -9,10 +9,10 @@ const ScrollToTop = ({ containerId }) => {
     if (container) {
       setTimeout(() => {
         container.scrollTo({
-            top: 0,
-            behavior: 'instant'
+          top: 0,
+          behavior: 'instant',
         });
-      }, 0); 
+      }, 0);
     }
   }, [pathname, containerId]);
 
