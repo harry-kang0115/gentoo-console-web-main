@@ -55,7 +55,9 @@
   align-items: center;
   justify-content: center;
 }
-.DBLineGraphL__Date, .DBLineGraphL__Date__right, .DBLineGraphL__Date__left {
+.DBLineGraphL__Date,
+.DBLineGraphL__Date__right,
+.DBLineGraphL__Date__left {
   position: absolute;
   top: 313px;
   cursor: default;

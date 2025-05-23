@@ -87,7 +87,9 @@
   width: 100%;
   align-items: center;
 }
-.Billing__BillingTable__BillingLabel, .Billing__BillingTable__BillingLabel__failed, .Billing__BillingTable__BillingLabel__success {
+.Billing__BillingTable__BillingLabel,
+.Billing__BillingTable__BillingLabel__failed,
+.Billing__BillingTable__BillingLabel__success {
   display: flex;
   align-items: center;
   justify-content: center;
