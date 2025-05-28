@@ -7,7 +7,6 @@ const RedirectShopify = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const shopifySessionToken = searchParams.get('token');
-  console.log("shopifySessionToken", shopifySessionToken);
 
   useEffect(() => {
     const checkShopifyRedirect = async () => {
