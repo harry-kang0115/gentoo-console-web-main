@@ -53,5 +53,21 @@
       To begin the development, run `npm start` or `yarn start`.
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
+  <!-- Start of waddlelab Zendesk Widget script -->
+  <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=fb587a27-120c-449e-b5e9-871e34ed2fdc"> </script>
+  <!-- Hide Zendesk messenger initially -->
+  <script>
+    (function() {
+      function hideMessenger() {
+        if (window.zE) {
+          window.zE('messenger', 'hide');
+        } else {
+          setTimeout(hideMessenger, 50);
+        }
+      }
+      hideMessenger();
+    })();
+  </script>
+  <!-- End of waddlelab Zendesk Widget script -->
   </body>
 </html>

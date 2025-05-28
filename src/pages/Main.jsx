@@ -8,6 +8,7 @@ import { storeInitData } from '../apis/services/init';
 import { TopNav } from '../components/Main/TopNav';
 import ScrollToTop from '../components/Units/ScrollToTop';
 import { TimerBanner } from '../components/Units/TimerBanner';
+import ZendeskController from '../components/ZendeskController';
 import '../style/stepbywidget.css';
 
 const Main = () => {
@@ -115,6 +116,7 @@ const Main = () => {
 
   return (
     <>
+      <ZendeskController />
       <div className={mainStyle.Main__Background}>
         {!isLogin ? (
           navigate('/login')
