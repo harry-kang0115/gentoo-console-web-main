@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
-import { SquaredAccodianList } from './Accodian';
-import { deleteCustomPrompt, deployCustomPrompt, fetchCustomPrompt, updateCustomPrompt } from '../../apis/api/experiments/api';
-import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
-import customPromptStyle from '../../style/customPrompt.module.css';
 import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import {
+  deleteCustomPrompt,
+  fetchCustomPrompt,
+  updateCustomPrompt,
+} from '../../apis/api/experiments/api';
+import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
+import { customPromptDataInitial } from '../../data/promptData.js';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
-import { customPromptDataInitial } from "../../data/promptData.js";
-import { ConfirmModal, InfoModal } from './Modal';
+import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
+import { SquaredAccodianList } from './Accodian';
+import { ConfirmModal, InfoModal } from './Modal';
 
 const CustomPrompt = (props) => {
   const [isDockOpen, setIsDockOpen] = useState(true);
@@ -34,7 +38,7 @@ const CustomPrompt = (props) => {
     basicSettingData: { current: 0, limit: limitPromptAmount.basicSettingData },
     productSettingData: { current: 0, limit: limitPromptAmount.productSettingData },
     customerServiceSettingData: { current: 0, limit: limitPromptAmount.customerServiceSettingData },
-    total: { current: 0, limit: limitPromptAmount.total }
+    total: { current: 0, limit: limitPromptAmount.total },
   });
 
   // 창 닫기 (document navigation) 감지 blocker
@@ -42,18 +46,17 @@ const CustomPrompt = (props) => {
 
   // 라우팅 네비게이션 blocker
   const blocker = useBlocker(
-      ({ currentLocation, nextLocation }) => 
-          mode.isEditing &&
-          currentLocation.pathname !== nextLocation.pathname
-  )
+    ({ currentLocation, nextLocation }) =>
+      mode.isEditing && currentLocation.pathname !== nextLocation.pathname,
+  );
 
   const handleConfirm = () => {
-      blocker.proceed();
-      setMode({ ...mode, isEditing: false });
-  }
+    blocker.proceed();
+    setMode({ ...mode, isEditing: false });
+  };
 
   useEffect(() => {
-    fetchCustomPrompt().then(data => {
+    fetchCustomPrompt().then((data) => {
       if (data.basicSettingData?.activated) {
         setEnabledDeploy(true);
       } else {
@@ -61,59 +64,66 @@ const CustomPrompt = (props) => {
       }
 
       const promptDataDeployed = {
-        basicSettingData: data.basicSettingData ?
-        [
-          {
-          id: data.basicSettingData.id,
-          type: 'company',
-          activated: data.basicSettingData.activated,
-          condition: data.basicSettingData.introduction,
-          answer: '',
-          },
-          {
-          id: data.basicSettingData.id,
-          type: 'persona',
-          activated: data.basicSettingData.activated,
-          condition: data.basicSettingData.persona,
-          answer: '',
-          }
-        ]
-        : customPromptDataInitial.basicSettingData,
+        basicSettingData: data.basicSettingData
+          ? [
+              {
+                id: data.basicSettingData.id,
+                type: 'company',
+                activated: data.basicSettingData.activated,
+                condition: data.basicSettingData.introduction,
+                answer: '',
+              },
+              {
+                id: data.basicSettingData.id,
+                type: 'persona',
+                activated: data.basicSettingData.activated,
+                condition: data.basicSettingData.persona,
+                answer: '',
+              },
+            ]
+          : customPromptDataInitial.basicSettingData,
         productSettingData: data.productSettingData || [],
         customerServiceSettingData: data.customerServiceSettingData || [],
-    }
-    sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
-      
-    const newPromptAmount = {
-      basicSettingData: {
-        current: Number(data?.basicSettingData?.introduction.length > 0) + Number(data?.basicSettingData?.persona.length > 0),
-        limit: limitPromptAmount.basicSettingData,
-      },
-      productSettingData: {
-        current: data?.productSettingData?.length || 0,
-        limit: limitPromptAmount.productSettingData,
-      },
-      customerServiceSettingData: {
-        current: data?.customerServiceSettingData?.length || 0,
-        limit: limitPromptAmount.customerServiceSettingData,
-      }
-    };
+      };
+      sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
 
-    newPromptAmount.total = {
-      current: newPromptAmount.basicSettingData.current + newPromptAmount.productSettingData.current + newPromptAmount.customerServiceSettingData.current,
-      limit: limitPromptAmount.total,
-    };
-      
-    setPromptAmount(newPromptAmount);    
-    setPromptDataUpdateState(false);
+      const newPromptAmount = {
+        basicSettingData: {
+          current:
+            Number(data?.basicSettingData?.introduction.length > 0) +
+            Number(data?.basicSettingData?.persona.length > 0),
+          limit: limitPromptAmount.basicSettingData,
+        },
+        productSettingData: {
+          current: data?.productSettingData?.length || 0,
+          limit: limitPromptAmount.productSettingData,
+        },
+        customerServiceSettingData: {
+          current: data?.customerServiceSettingData?.length || 0,
+          limit: limitPromptAmount.customerServiceSettingData,
+        },
+      };
 
+      newPromptAmount.total = {
+        current:
+          newPromptAmount.basicSettingData.current +
+          newPromptAmount.productSettingData.current +
+          newPromptAmount.customerServiceSettingData.current,
+        limit: limitPromptAmount.total,
+      };
+
+      setPromptAmount(newPromptAmount);
+      setPromptDataUpdateState(false);
     });
   }, [isDockOpen, promptDataUpdateState]);
 
   const handleDeleteAccodian = (configType, listType, id) => {
     if (configType === 'basicSettingData') {
       const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-      const payload = listType === 'company' ? promptDataDeployed.basicSettingData[0] : promptDataDeployed.basicSettingData[1];
+      const payload =
+        listType === 'company'
+          ? promptDataDeployed.basicSettingData[0]
+          : promptDataDeployed.basicSettingData[1];
       payload.id = id;
       payload.activated = Boolean(false);
       payload.condition = '';
@@ -124,41 +134,68 @@ const CustomPrompt = (props) => {
       }, 100);
     } else {
       deleteCustomPrompt(id)
-        .then(res => {
+        .then((res) => {
           setTimeout(() => {
             setPromptDataUpdateState(true);
-            sessionStorage.setItem('clickedListInfo', JSON.stringify({
-              configType: '',
-              configList: [],
-              listIndex: 0,
-            }));
+            sessionStorage.setItem(
+              'clickedListInfo',
+              JSON.stringify({
+                configType: '',
+                configList: [],
+                listIndex: 0,
+              }),
+            );
           }, 100);
         })
-        .catch(err => {
+        .catch((err) => {
           console.log('err', err);
-        })
+        });
     }
-  }
+  };
 
   return (
     <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
-      {
-        blocker.state === "blocked" &&
-        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ConfirmModal 
-              title={'변동사항을 저장하지 않고 이동하시겠습니까?'} 
-              subText={'변경사항이 저장되지 않을 수 있습니다'} 
-              submitFunc={handleConfirm} 
-              cancelFunc={() => blocker.reset()}
-              setIsModalVisible={() => {}}
-              confirmText={'이동하기'}
-              cancelText={'취소'}
-            />
+      {blocker.state === 'blocked' && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ConfirmModal
+            title={'변동사항을 저장하지 않고 이동하시겠습니까?'}
+            subText={'변경사항이 저장되지 않을 수 있습니다'}
+            submitFunc={handleConfirm}
+            cancelFunc={() => blocker.reset()}
+            setIsModalVisible={() => {}}
+            confirmText={'이동하기'}
+            cancelText={'취소'}
+          />
         </div>
-      }
-      {
-        isDeleteModalVisible && deleteListId &&
-        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      )}
+      {isDeleteModalVisible && deleteListId && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <ConfirmModal
             title={'정말 삭제하시겠습니까?'}
             subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
@@ -174,18 +211,30 @@ const CustomPrompt = (props) => {
             buttonColor={'#EC3E48'}
           />
         </div>
-      }
-      {
-        isEditModalVisible &&
-        <div style={{ position: 'fixed', top: '0', left: '0', width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <InfoModal
-                title={'편집 중입니다.'}
-                subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요'}
-                setIsModalVisible={setIsEditModalVisible}
-                confirmText={'확인'}
-            />
+      )}
+      {isEditModalVisible && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <InfoModal
+            title={'편집 중입니다.'}
+            subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요'}
+            setIsModalVisible={setIsEditModalVisible}
+            confirmText={'확인'}
+          />
         </div>
-      }
+      )}
       <div
         className={customPromptStyle.CustomPrompt__Container}
         onMouseOver={(e) => {
@@ -198,35 +247,81 @@ const CustomPrompt = (props) => {
           setIsDockOpen(!isDockOpen);
         }}
       >
-        <img src={isDockOpen ? '/img/chatPreview/dock-open.png' : '/img/chatPreview/dock-close.png'} width={24} height={24} />
+        <img
+          src={isDockOpen ? '/img/chatPreview/dock-open.png' : '/img/chatPreview/dock-close.png'}
+          width={24}
+          height={24}
+          alt='dock-open'
+        />
       </div>
       <div
         className={customPromptStyle.CustomPrompt__DockContainer}
-        style={{ transform: isDockOpen ? 'translateX(0%)' : 'translateX(100%)', transition: 'all 0.3s ease-in-out' }}
+        style={{
+          transform: isDockOpen ? 'translateX(0%)' : 'translateX(100%)',
+          transition: 'all 0.3s ease-in-out',
+        }}
       >
-        <div style={{ width: '100%', height: 'fit-content', display: 'flex', justifyContent: 'space-between', padding: '12px 32px' }}>
+        <div
+          style={{
+            width: '100%',
+            height: 'fit-content',
+            display: 'flex',
+            justifyContent: 'space-between',
+            padding: '12px 32px',
+          }}
+        >
           <div>
-            <div style={{ width: '100%', height: 'fit-content', display: 'flex', alignItems: 'center' }}>
+            <div
+              style={{
+                width: '100%',
+                height: 'fit-content',
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
               <p className='h6 fc-gray-700'>커스텀 프롬프트 설정하기</p>
               <div className='spacing-4' />
               <div style={{ position: 'relative' }}>
                 <img
-                  src='/img/units/tooltip-icon-g300.png' width={24} height={24}
-                  onMouseOver={() => { setShowTooltip(true) }}
-                  onMouseLeave={() => { setShowTooltip(false) }}
+                  src='/img/units/tooltip-icon-g300.png'
+                  width={24}
+                  height={24}
+                  onMouseOver={() => {
+                    setShowTooltip(true);
+                  }}
+                  onMouseLeave={() => {
+                    setShowTooltip(false);
+                  }}
+                  alt='tooltip-icon-g300'
                 />
-                {
-                  showTooltip &&
-                  <div style={{ position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', width: 'fit-content', backgroundColor: '#222', padding: '14px', borderRadius: '10px', boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)', zIndex: 5 }}>
+                {showTooltip && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '100%',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: 'fit-content',
+                      backgroundColor: '#222',
+                      padding: '14px',
+                      borderRadius: '10px',
+                      boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)',
+                      zIndex: 5,
+                    }}
+                  >
                     <p
                       className='h10 fc-gray-400'
                       style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
-                    >적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다</p>
+                    >
+                      적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다
+                    </p>
                   </div>
-                }
+                )}
               </div>
             </div>
-            <p className='h12 fc-gray-500'>{promptAmount.total.current}/{limitPromptAmount.total}</p>
+            <p className='h12 fc-gray-500'>
+              {promptAmount.total.current}/{limitPromptAmount.total}
+            </p>
           </div>
           {/* 배포하기 플로우 보류 */}
           {/* <div>
@@ -242,9 +337,7 @@ const CustomPrompt = (props) => {
             </button>
           </div> */}
         </div>
-        <div
-          style={{ width: '100%', height: 'fit-content', padding: '0px 32px' }}
-        >
+        <div style={{ width: '100%', height: 'fit-content', padding: '0px 32px' }}>
           <SquaredAccodianList
             accodianUIConfig={accodianUIConfig}
             mode={mode}
@@ -259,20 +352,19 @@ const CustomPrompt = (props) => {
           />
         </div>
       </div>
-      {
-        isToastVisible &&
+      {isToastVisible && (
         <div className={customPromptStyle.Toast__Container}>
-          <Toast 
-            status={'success'} 
-            message={'성공적으로 업데이트 되었습니다'} 
-            isLinkable={false} 
-            isVisible={isToastVisible} 
-            setIsVisible={setIsToastVisible} 
+          <Toast
+            status={'success'}
+            message={'성공적으로 업데이트 되었습니다'}
+            isLinkable={false}
+            isVisible={isToastVisible}
+            setIsVisible={setIsToastVisible}
           />
         </div>
-      }
+      )}
     </div>
-  )
-}
+  );
+};
 
 export default CustomPrompt;

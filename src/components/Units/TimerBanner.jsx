@@ -1,83 +1,100 @@
 import { useEffect, useState } from 'react';
-import unitStyle from '../../style/units.module.css';
 import { useNavigate } from 'react-router-dom';
+import unitStyle from '../../style/units.module.css';
 export const TimerBanner = (props) => {
-    const {userAccessLevel, initializeState} = props;
-    const navigate = useNavigate();
+  const { userAccessLevel, initializeState } = props;
+  const navigate = useNavigate();
 
-    if (userAccessLevel > 0) {
-        return;
-    } else if (initializeState < 2) {
-        return (
-            <div className={unitStyle.TimerBanner__Container}>
-                <div className={unitStyle.TimerBanner__Training__Box}>
-                    <div className={unitStyle.TimerBanner__Training__Title}>
-                        <img src='/img/units/onboard-modeling-badge.png' width={78} height={21} />
-                        <div className='spacing-8' />
-                        <p className='h8 fc-gray-700' style={{textAlign: 'center'}}>데이터 학습중</p>
-                    </div>
-                    <div className='spacing-8' />
-                    <p className='h12 fc-gray-600' style={{textAlign: 'center'}}>학습에는 1~2영업일이 소요됩니다</p>
-                    <div className='spacing-12' />
-                    <div className={unitStyle.TimerBanner__Training__Gif}>
-                        <img src='/img/units/loading-ani-S.gif' width={81} height={23} />
-                    </div>
-                </div>
-            </div>
-        )
-    } else if (userAccessLevel === 0 && initializeState > 1) {
-        return (
-            <div className={unitStyle.TimerBanner__Container}>
-                <div className={unitStyle.TimerBanner__Trial__Box}>
-                    <div className={unitStyle.TimerBanner__Trial__Title}>
-                        <img src='/img/units/onboard-trial-badge.png' width={50} height={21} />
-                        <div className='spacing-8' />
-                        <p className='h8 fc-gray-700'>체험 기간</p>
-                    </div>
-                    <div className='spacing-8' />
-                    <TimeProgress />
-                    <div className='spacing-8' />
-                    <button 
-                        className={unitStyle.TimerBanner__Trial__CtaBtn}
-                        onClick={() => navigate('/setting/plans')}
-                    >
-                        <p className='h8 fc-gray-800'>유료 구독 시작하기</p>
-                    </button>
-                </div>
-            </div>
-        )
-    }
-}
+  if (userAccessLevel > 0) {
+    return;
+  }
+  if (initializeState < 2) {
+    return (
+      <div className={unitStyle.TimerBanner__Container}>
+        <div className={unitStyle.TimerBanner__Training__Box}>
+          <div className={unitStyle.TimerBanner__Training__Title}>
+            <img
+              src='/img/units/onboard-modeling-badge.png'
+              width={78}
+              height={21}
+              alt='onboard-modeling-badge'
+            />
+            <div className='spacing-8' />
+            <p className='h8 fc-gray-700' style={{ textAlign: 'center' }}>
+              데이터 학습중
+            </p>
+          </div>
+          <div className='spacing-8' />
+          <p className='h12 fc-gray-600' style={{ textAlign: 'center' }}>
+            학습에는 1~2영업일이 소요됩니다
+          </p>
+          <div className='spacing-12' />
+          <div className={unitStyle.TimerBanner__Training__Gif}>
+            <img src='/img/units/loading-ani-S.gif' width={81} height={23} alt='loading-ani-S' />
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (userAccessLevel === 0 && initializeState > 1) {
+    return (
+      <div className={unitStyle.TimerBanner__Container}>
+        <div className={unitStyle.TimerBanner__Trial__Box}>
+          <div className={unitStyle.TimerBanner__Trial__Title}>
+            <img
+              src='/img/units/onboard-trial-badge.png'
+              width={50}
+              height={21}
+              alt='onboard-trial-badge'
+            />
+            <div className='spacing-8' />
+            <p className='h8 fc-gray-700'>체험 기간</p>
+          </div>
+          <div className='spacing-8' />
+          <TimeProgress />
+          <div className='spacing-8' />
+          <button
+            type='button'
+            className={unitStyle.TimerBanner__Trial__CtaBtn}
+            onClick={() => navigate('/setting/plans')}
+          >
+            <p className='h8 fc-gray-800'>유료 구독 시작하기</p>
+          </button>
+        </div>
+      </div>
+    );
+  }
+};
 
 const TimeProgress = () => {
-    const [percentage, setPercentage] = useState();
-    const [remainingDay, setRemainingDay] = useState();
-    const expirationTime = sessionStorage.getItem('expirationTime');
+  const [percentage, setPercentage] = useState();
+  const [remainingDay, setRemainingDay] = useState();
+  const expirationTime = sessionStorage.getItem('expirationTime');
 
-    useEffect(() => {
-        const time = new Date(expirationTime);
-        const now = new Date();
-        const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
-        const remainingTime = time - now;
-        setRemainingDay(remainingTime < 0 ? 0 : Math.floor((remainingTime) / (24 * 60 * 60 * 1000)));
+  useEffect(() => {
+    const time = new Date(expirationTime);
+    const now = new Date();
+    const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7일을 밀리초로 변환
+    const remainingTime = time - now;
+    setRemainingDay(remainingTime < 0 ? 0 : Math.floor(remainingTime / (24 * 60 * 60 * 1000)));
 
-        if (remainingTime <= 0) {
-            setPercentage(0);
-            sessionStorage.setItem('isExp', true);
-        } else {
-            const percent = (remainingTime / totalDuration) * 100;
-            setPercentage(percent.toFixed(2)); // 소수점 두 자리까지 표시
-            sessionStorage.setItem('isExp', false);
-        }
-    }, [])
+    if (remainingTime <= 0) {
+      setPercentage(0);
+      sessionStorage.setItem('isExp', true);
+    } else {
+      const percent = (remainingTime / totalDuration) * 100;
+      setPercentage(percent.toFixed(2)); // 소수점 두 자리까지 표시
+      sessionStorage.setItem('isExp', false);
+    }
+  }, []);
 
-    return (
-        <>
-            {/* <div className={unitStyle.TimeProgress__Container}>
+  return (
+    <>
+      {/* <div className={unitStyle.TimeProgress__Container}>
                 <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
             </div>
             <div className='spacing-8' /> */}
-            <p className='h12 fc-gray-600'>체험 기간이 {remainingDay}일 남았습니다</p>
-        </>
-    )
-}
+      <p className='h12 fc-gray-600'>체험 기간이 {remainingDay}일 남았습니다</p>
+    </>
+  );
+};
