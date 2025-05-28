@@ -3,9 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
+import { getAccountInfo } from '../../apis/api/auth/api';
 
 export const ChatPreview = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
+  const [externalKey, setExternalKey] = useState("");
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
   const navigate = useNavigate();
@@ -48,6 +50,14 @@ export const ChatPreview = () => {
       }
     });
   }, []);
+
+  useEffect(() => {
+    const updateExternalKey = async () => {
+      const partnerInfo = await getAccountInfo(partnerId);
+      setExternalKey(partnerInfo.externalKey);
+    }
+    updateExternalKey();
+  }, [partnerId]);
 
   useEffect(() => {
     if (logRef.current) {
@@ -95,7 +105,7 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}&isConsole=true`
+                  ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
                   : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
               }
               // src={initializeState > 1 ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
@@ -118,7 +128,7 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${false}&isConsole=true`
+                  ? `${process.env.REACT_APP_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true`
                   : `${process.env.REACT_APP_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
               }
             />
