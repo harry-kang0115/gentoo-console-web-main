@@ -10,7 +10,6 @@ import { chatBotInitSettings } from '../../data/unitsData';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import designModeStyle from '../../style/designMode.module.css';
 import { TopAccodian } from '../Units/Accodian';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { ConfirmModal } from '../Units/Modal';
 import Toast from '../Units/Toast';
 import { AgentCustom } from './AgentCustom.jsx';
