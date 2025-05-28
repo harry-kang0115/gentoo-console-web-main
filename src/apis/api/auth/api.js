@@ -197,10 +197,10 @@ export const postAdminRedirect = async (token) => {
   }
 };
 
-export const getShopifyAdminRedirectLoginToken = async (token) => {
+export const getShopifyRedirectLoginToken = async (token) => {
   try {
     const response = await axios.get(
-      "https://dev-api.gentooai.com/app/api/shopify/redirect/token/console",
+      process.env.REACT_APP_SHOPIFY_ADMIN_TOKEN_URL,
       {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -208,13 +208,13 @@ export const getShopifyAdminRedirectLoginToken = async (token) => {
         },
       },
     );
-    return response.request.responseURL;
+    return response.data.url;
   } catch (error) {
     console.error(`Error while calling getShopifyAdminRedirect API: ${error}`);
   }
 };
 
-export const postShopifyAdminRedirect = async (token) => {
+export const postShopifyRedirect = async (token) => {
   try {
     const response = await axios.post(
       process.env.REACT_APP_SHOPIFY_ADMIN_REDIRECT_URL,
