@@ -567,8 +567,6 @@ const Dashboard = () => {
           />
         </div>
       </div>
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };

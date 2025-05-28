@@ -44,7 +44,6 @@ const General = () => {
           />
         </div>
       </div>
-      <ConsoleFooter />
       {isCopyToastVisible && (
         <div className={settingStyle.Toast__Container}>
           <Toast

@@ -107,7 +107,6 @@ const Experiment = () => {
             />
           </div>
         </div>
-        <ConsoleFooter />
         {isToastVisible && (
           <div className={expStyle.Toast__Container}>
             <Toast
