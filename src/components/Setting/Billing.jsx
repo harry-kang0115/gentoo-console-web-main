@@ -5,7 +5,6 @@ import { getBillingHistory, requestBillingCustomerKey } from '../../apis/api/pay
 import { getFormattedNumberValue } from '../../apis/api/utils';
 import style from '../../style/billing.module.css';
 import { BillingLoading } from '../Plans/BillingLoading';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
 import Toast from '../Units/Toast';
 
 const Billing = () => {

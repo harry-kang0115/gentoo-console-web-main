@@ -196,3 +196,34 @@ export const postAdminRedirect = async (token) => {
     console.error(`Error while calling postAdminRedirect API: ${error}`);
   }
 };
+
+export const getShopifyRedirectLoginToken = async (token) => {
+  try {
+    const response = await axios.get(process.env.REACT_APP_SHOPIFY_ADMIN_TOKEN_URL, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    return response.data.url;
+  } catch (error) {
+    console.error(`Error while calling getShopifyRedirectLoginToken API: ${error}`);
+  }
+};
+
+export const postShopifyRedirect = async (token) => {
+  try {
+    const response = await axios.post(
+      process.env.REACT_APP_SHOPIFY_ADMIN_REDIRECT_URL,
+      {
+        token: token,
+      },
+      {
+        headers: {},
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling postShopifyRedirect API: ${error}`);
+  }
+};

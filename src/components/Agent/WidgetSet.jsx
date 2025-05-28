@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
-import { ErrorMessage } from '../Units/Alerts';
 import { PositionRangeInput } from '../Units/CustomSet';
 
 export const WidgetSet = (props) => {
