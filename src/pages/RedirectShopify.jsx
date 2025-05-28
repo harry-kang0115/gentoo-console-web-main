@@ -1,6 +1,6 @@
+import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getShopifyRedirectLoginToken, postShopifyRedirect } from '../apis/api/auth/api';
-import { useEffect } from 'react';
 import { storeInitData } from '../apis/services/init';
 
 const RedirectShopify = () => {

@@ -6,7 +6,6 @@ import { usePreventClose } from '../../hooks/usePreventClose.js';
 import designModeStyle from '../../style/designMode.module.css';
 import expStyle from '../../style/experiment.module.css';
 import { TopAccodian } from '../Units/Accodian';
-import { ConsoleFooter } from '../Units/ConsoleFooter.jsx';
 import { ConfirmModal } from '../Units/Modal';
 import Toast from '../Units/Toast';
 import { BetaFeatures } from './BetaFeatures';
