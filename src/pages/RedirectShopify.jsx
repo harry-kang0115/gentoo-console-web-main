@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { getShopifyAdminRedirectLoginToken, postShopifyAdminRedirect } from '../apis/api/auth/api';
+import { getShopifyRedirectLoginToken, postShopifyRedirect } from '../apis/api/auth/api';
 import { useEffect } from 'react';
 import { storeInitData } from '../apis/services/init';
 
@@ -10,8 +10,12 @@ const RedirectShopify = () => {
 
   useEffect(() => {
     const checkShopifyRedirect = async () => {
-      const responseUrl = await getShopifyAdminRedirectLoginToken(shopifySessionToken);
+      if (!shopifySessionToken) {
+        navigate('/');
+        return;
+      }
 
+      const responseUrl = await getShopifyRedirectLoginToken(shopifySessionToken);
       let params;
       try {
         params = new URL(responseUrl).searchParams;
@@ -21,11 +25,8 @@ const RedirectShopify = () => {
         return;
       }
 
-      const consoleRedirectToken = params.get('shopifyRedirect');
-      console.log("consoleRedirectToken", consoleRedirectToken);
-      const partnerData = await postShopifyAdminRedirect(consoleRedirectToken);
-      console.log("partnerData", partnerData);
-
+      const consoleLoginToken = params.get('shopifyRedirect');
+      const partnerData = await postShopifyRedirect(consoleLoginToken);
       if (partnerData) {
         storeInitData(partnerData);
         navigate('/home');
@@ -36,7 +37,7 @@ const RedirectShopify = () => {
     checkShopifyRedirect();
   }, []);
 
-  return <div>RedirectShopify</div>;
+  return;
 };
 
 export default RedirectShopify;
