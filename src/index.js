@@ -112,7 +112,7 @@ const routes = [
   {
     path: 'shopify-redirect',
     element: <RedirectShopify />,
-  }
+  },
 ];
 
 const router = createBrowserRouter(routes, { basename: basename });

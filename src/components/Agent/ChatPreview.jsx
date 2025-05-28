@@ -7,7 +7,7 @@ import { getAccountInfo } from '../../apis/api/auth/api';
 
 export const ChatPreview = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
-  const [externalKey, setExternalKey] = useState("");
+  const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
   const navigate = useNavigate();
@@ -55,7 +55,7 @@ export const ChatPreview = () => {
     const updateExternalKey = async () => {
       const partnerInfo = await getAccountInfo(partnerId);
       setExternalKey(partnerInfo.externalKey);
-    }
+    };
     updateExternalKey();
   }, [partnerId]);
 
