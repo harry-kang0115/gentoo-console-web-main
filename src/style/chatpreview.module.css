@@ -37,7 +37,8 @@
   justify-content: center;
   align-items: center;
 }
-.ChatPreview__Block__iframeWrap, .ChatPreview__Block__iframeWrap__mobile {
+.ChatPreview__Block__iframeWrap,
+.ChatPreview__Block__iframeWrap__mobile {
   width: 100%;
   height: 100%;
   border-radius: 25px;
@@ -100,4 +101,4 @@
 }
 .AgentToggle__inactive p {
   color: #999999;
-}/*# sourceMappingURL=chatpreview.module.css.map */
+} /*# sourceMappingURL=chatpreview.module.css.map */

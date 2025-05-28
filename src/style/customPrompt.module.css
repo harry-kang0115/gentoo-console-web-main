@@ -15,7 +15,8 @@
   border-left: 1px solid #efefef;
   overflow-y: scroll;
 }
-.CustomPrompt__Button__deploy, .CustomPrompt__Button__deploy__disabled {
+.CustomPrompt__Button__deploy,
+.CustomPrompt__Button__deploy__disabled {
   width: 92px;
   height: 37px;
   border-radius: 10px;

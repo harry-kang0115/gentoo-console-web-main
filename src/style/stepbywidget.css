@@ -1,7 +1,7 @@
 /* stepby widget */
 #stepby-widget .stepby-widget-container,
 .stepby-widget-container {
-    width: 198px !important;
-    max-width: none !important;
-    min-width: 198px !important;
+  width: 198px !important;
+  max-width: none !important;
+  min-width: 198px !important;
 }
