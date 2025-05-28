@@ -311,8 +311,6 @@ const Billing = () => {
           </>
         )}
       </div>
-      {minHeightWrapHeight > 800 && <ConsoleFooterSpacer />}
-      <ConsoleFooter />
       {isToastVisible && !billingLoadingSuccess ? (
         <div className={style.Toast__Container}>
           <Toast

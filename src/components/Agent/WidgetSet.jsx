@@ -21,36 +21,9 @@ export const WidgetSet = (props) => {
   };
 
   return (
-    <div>
-      <div className={widgetStyle.WidgetSet__Container}>
-        <button
-          type='button'
-          data-buttonid={0}
-          className={
-            clickedButton[0] ? widgetStyle.WidgetSet__Button__active : widgetStyle.WidgetSet__Button
-          }
-          onClick={() => {
-            handleButtonClick(0);
-          }} // 텍스트 clickable 하도록 하기 위해 id 직접 넘기는 방식으로 수정했습니다
-        >
-          <p className={`h6 ${clickedButton[0] ? 'fc-prim-800' : 'fc-gray-700'}`}>플로팅 버튼</p>
-        </button>
-        <div className='spacing-8' />
-        <button type='button' className={widgetStyle.WidgetSet__Button__disabled} disabled={true}>
-          <p className='h6 fc-gray-400'>추천 섹션(준비 중인 기능이에요)</p>
-        </button>
-      </div>
-      {clickedButton[0] && (
-        <>
-          <div className={widgetStyle.WidgetSet__Divider}>
-            <div className='spacing-32' />
-          </div>
-          <div>
-            <PosCustom compProps={compProps} />
-          </div>
-        </>
-      )}
-    </div>
+    <>
+      <PosCustom compProps={compProps} />
+    </>
   );
 };
 
@@ -112,18 +85,6 @@ export const PosCustom = (props) => {
 
   return (
     <div>
-      <div className={widgetStyle.Accodian__TopWrapper} style={{ paddingLeft: 0, paddingRight: 0 }}>
-        <div className={widgetStyle.Accodian__BadgeWrapper}>
-          <div className={widgetStyle.Accodian__TopBadge__secondary}>
-            <p className='h8 fc-gray-500'>위젯설정</p>
-          </div>
-          <div className='spacing-12' />
-          <p className='h4 fc-gray-700'>플로팅 버튼</p>
-        </div>
-        <div style={{ visibility: 'hidden' }}>
-          <ErrorMessage text='추천 섹션은 아래의 배포 버튼을 통해 자동으로 배포되지 않습니다.\n다음 HTML 코드를 복사하여 원하는 화면의 해당 위치에 직접 삽입 해야 합니다' />
-        </div>
-      </div>
       <div className={widgetStyle.WidgetSet__FbPos__Container}>
         {isMobile ? (
           <div className={widgetStyle.WidgetSet__FbPos__ScreenBg__mo}>

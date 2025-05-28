@@ -269,8 +269,6 @@ const Usage = () => {
           </div>
         </>
       )}
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };

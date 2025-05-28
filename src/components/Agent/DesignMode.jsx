@@ -214,7 +214,7 @@ const DesignMode = () => {
           />
           <div className='spacing-32' />
           <TopAccodian
-            title={'위젯 설정'}
+            title={'플로팅 버튼 설정'}
             badgeText={'Step 2'}
             ContentComp={WidgetSet}
             //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
@@ -222,8 +222,6 @@ const DesignMode = () => {
           />
         </div>
       </div>
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };
