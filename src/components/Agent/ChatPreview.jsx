@@ -54,10 +54,14 @@ export const ChatPreview = () => {
   useEffect(() => {
     const updateExternalKey = async () => {
       const partnerInfo = await getAccountInfo(partnerId);
-      setExternalKey(partnerInfo.externalKey);
+      if (partnerType === 'shopify') {
+        setExternalKey(partnerInfo.externalKey);
+      } else {
+        setExternalKey(partnerId);
+      }
     };
     updateExternalKey();
-  }, [partnerId]);
+  }, []);
 
   useEffect(() => {
     if (logRef.current) {
