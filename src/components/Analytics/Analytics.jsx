@@ -4,7 +4,11 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
-import { downloadDialogueData, fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
+import {
+  downloadDialogueData,
+  fetchDialogueDetails,
+  fetchDialogueSummaries,
+} from '../../apis/api/analytics/api';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 import { DropdownCheckbox } from '../Units/Dropdown';
@@ -156,16 +160,14 @@ const Analytics = () => {
     );
   }
   const handleDownload = async () => {
-    downloadDialogueData(
-      {
-        shopId,
-        startDate,
-        endDate,
-        isOnlyClickedItem,
-        isOnlyPdp,
-        searchKeyword,
-      }
-    );
+    downloadDialogueData({
+      shopId,
+      startDate,
+      endDate,
+      isOnlyClickedItem,
+      isOnlyPdp,
+      searchKeyword,
+    });
   };
 
   return (
