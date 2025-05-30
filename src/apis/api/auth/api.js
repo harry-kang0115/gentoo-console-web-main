@@ -197,12 +197,13 @@ export const postAdminRedirect = async (token) => {
   }
 };
 
-export const getShopifyRedirectLoginToken = async (token) => {
+export const getShopifyRedirectLoginToken = async (token, appName) => {
   try {
     const response = await axios.get(process.env.REACT_APP_SHOPIFY_ADMIN_TOKEN_URL, {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
+        'x-shopify-app': appName,
       },
     });
     return response.data.url;
