@@ -22,7 +22,7 @@ export const fetchDialogueSummaries = async ({
       isOnlyClickedItem,
       isOnlyPdp,
     };
-    const response = await axios.get(`${process.env.REACT_APP_ANALYTICS_URL}/dialogues`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues`, {
       params,
     });
     return {
@@ -43,7 +43,7 @@ export const fetchDialogueDetails = async ({ userId, shopId, limit = 10, offset 
     offset,
   };
   try {
-    const response = await axios.get(`${process.env.REACT_APP_ANALYTICS_URL}/dialogues/${userId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/${userId}`, {
       params,
     });
     return response.data;

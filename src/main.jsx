@@ -26,8 +26,6 @@ import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
 
-const basename = process.env.PUBLIC_URL;
-
 const routes = [
   {
     path: '',
@@ -115,7 +113,7 @@ const routes = [
   },
 ];
 
-const router = createBrowserRouter(routes, { basename: basename });
+const router = createBrowserRouter(routes);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

@@ -3,7 +3,7 @@ import axios from 'axios';
 export const fetchUsagePeriods = async (shopId) => {
   try {
     const response = await axios.get(
-      `${process.env.REACT_APP_ANALYTICS_URL}/usage/paymentDate`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/usage/paymentDate`,
       {
         params: {
           shopId: shopId,
@@ -23,7 +23,7 @@ export const fetchUsagePeriods = async (shopId) => {
 export const fetchUsageData = async (shopId, startTime, endTime) => {
   try {
     const response = await axios.get(
-      `${process.env.REACT_APP_ANALYTICS_URL}/usage`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/usage`,
       {
         params: {
           shopId: shopId,
