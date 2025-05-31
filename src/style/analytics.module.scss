@@ -16,9 +16,21 @@
 
     &__ControlPanel {
         display: flex;
-        align-items: flex-start;
+        align-items: flex-end;
         gap: $spacing24;
         width: 100%;
+
+        &__DownloadCta {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            padding: 11px $spacing16;
+            border-radius: 8px;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            cursor: pointer;
+        }
     }
 
     &__Conversion {
