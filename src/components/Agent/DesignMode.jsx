@@ -10,7 +10,6 @@ import { chatBotInitSettings } from '../../data/unitsData';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import designModeStyle from '../../style/designMode.module.css';
 import { TopAccodian } from '../Units/Accodian';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { ConfirmModal } from '../Units/Modal';
 import Toast from '../Units/Toast';
 import { AgentCustom } from './AgentCustom.jsx';
@@ -214,7 +213,7 @@ const DesignMode = () => {
           />
           <div className='spacing-32' />
           <TopAccodian
-            title={'위젯 설정'}
+            title={'플로팅 버튼 설정'}
             badgeText={'Step 2'}
             ContentComp={WidgetSet}
             //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}
@@ -222,8 +221,6 @@ const DesignMode = () => {
           />
         </div>
       </div>
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };

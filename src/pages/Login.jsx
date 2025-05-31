@@ -86,10 +86,10 @@ const Login = (props) => {
         </div>
       </div>
       <div className={loginStyle.Login__Right}>
-        <img src='/img/units/gentoo-symbol.png' width={56} height={56} alt='gentoo-symbol' />
+        <img src='/img/main/main-logo.png' width={180} alt='main-logo' />
         <div className='spacing-24' />
-        <p className='h4 fc-gray-700'>고객과 대화하며 고객을 이해하는</p>
-        <p className='h4 fc-gray-700'>인게이지먼트 솔루션, 젠투</p>
+        <p className='h4 fc-gray-700'>베테랑 점원처럼 이탈하려는 고객을</p>
+        <p className='h4 fc-gray-700'>구매로 전환하는 AI 에이전트, 젠투</p>
         <div className='spacing-40' />
         <div className={loginStyle.Login__InputWrap}>
           <InputField

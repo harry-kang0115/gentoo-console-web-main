@@ -9,7 +9,6 @@ import {
   graphColors,
 } from '../../data/chartData';
 import usageStyle from '../../style/usage.module.css';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
 import { DropdownBasic } from '../Units/Dropdown';
 
 const Usage = () => {
@@ -269,8 +268,6 @@ const Usage = () => {
           </div>
         </>
       )}
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };

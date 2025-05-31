@@ -11,7 +11,6 @@ import {
   getFormattedNumberValue,
 } from '../../apis/api/utils';
 import dashboardStyle from '../../style/dashboard.module.css';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { CustomTooltip } from '../Units/CustomTooltip';
 import DateRangePicker from '../Units/DateRangePicker';
 import { DropdownCheckbox } from '../Units/Dropdown';
@@ -567,8 +566,6 @@ const Dashboard = () => {
           />
         </div>
       </div>
-      <ConsoleFooterSpacer />
-      <ConsoleFooter />
     </div>
   );
 };
