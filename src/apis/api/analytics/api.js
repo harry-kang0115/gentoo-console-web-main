@@ -61,7 +61,7 @@ export const downloadDialogueData = async ({
   isOnlyPdp,
   searchKeyword,
 }) => {
-  const url = `${process.env.REACT_APP_ANALYTICS_URL}/dialogues/downloadData`;
+  const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/downloadData`;
 
   let dialogueFilter;
   if (isOnlyClickedItem) {
