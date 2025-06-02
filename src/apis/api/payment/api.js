@@ -3,7 +3,7 @@ import axios from 'axios';
 export const requestPayment = async (amount, shopId, itemName) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_PAYMENT_URL}/request`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/request`,
       {
         amount: amount,
         shopId: shopId,
@@ -22,7 +22,7 @@ export const requestPayment = async (amount, shopId, itemName) => {
 export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_PAYMENT_URL}/confirm`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/confirm`,
       {
         shopId: shopId,
         paymentKey: paymentKey,
@@ -42,7 +42,7 @@ export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) =>
 export const requestBillingCustomerKey = async (shopId) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_BILLING_URL}/customer-key`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/customer-key`,
       {
         shopId: shopId,
       },
@@ -59,7 +59,7 @@ export const requestBillingCustomerKey = async (shopId) => {
 export const requestBillingKey = async (shopId, authKey, customerKey, planType, billingType) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_BILLING_URL}/billing-key/${billingType}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/${billingType}`,
       {
         shopId: shopId,
         authKey: authKey,
@@ -79,7 +79,7 @@ export const requestBillingKey = async (shopId, authKey, customerKey, planType, 
 export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_BILLING_URL}/billing-key/replace`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/replace`,
       {
         shopId: shopId,
         authKey: authKey,
@@ -97,7 +97,7 @@ export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => 
 
 export const getBillingHistory = async (shopId) => {
   try {
-    const response = await axios.get(`${process.env.REACT_APP_PAYMENT_URL}/info/${shopId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/info/${shopId}`, {
       headers: {},
     });
     return response.data;

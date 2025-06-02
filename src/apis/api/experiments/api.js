@@ -3,7 +3,7 @@ import axios from 'axios';
 export const fetchCustomPrompt = async () => {
   const shopId = sessionStorage.getItem('sid');
   try {
-    const response = await axios.get(`${process.env.REACT_APP_CUSTOM_PROMPT_URL}/${shopId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`, {
       headers: {},
     });
 
@@ -33,7 +33,7 @@ export const updateCustomPrompt = async (type, payload) => {
           : promptDataDeployed?.basicSettingData[1]?.condition,
     };
   }
-  const url = `${process.env.REACT_APP_CUSTOM_PROMPT_URL}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
+  const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
   try {
     const response = await axios.put(url, type === 'basicSettingData' ? basicPayload : payload, {
       headers: {},
@@ -48,7 +48,7 @@ export const deleteCustomPrompt = async (id) => {
   const shopId = sessionStorage.getItem('sid');
   try {
     const response = await axios.delete(
-      `${process.env.REACT_APP_CUSTOM_PROMPT_URL}/${shopId}/${String(id)}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}/${String(id)}`,
       {
         headers: {
           'Cache-Control': 'no-cache, no-store, must-revalidate',
@@ -67,7 +67,7 @@ export const deployCustomPrompt = async () => {
   const shopId = sessionStorage.getItem('sid');
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_CUSTOM_PROMPT_URL}/${shopId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
       {},
       {
         headers: {},

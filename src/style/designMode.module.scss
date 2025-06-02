@@ -1,4 +1,4 @@
-@import './guideVar.scss';
+@use './guideVar.scss' as *;
 
 .Modal {
     &__Background {
@@ -35,8 +35,8 @@
     &__Wrap {
         width: 100%;
         height: fit-content;
-        max-width: 1044px;
-        min-width: 946px;
+        max-width: calc(1044px + 32px * 2);
+        min-width: calc(946px + 32px * 2);
         margin-left: auto;
         margin-right: auto;
         padding: 32px;

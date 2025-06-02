@@ -4,7 +4,11 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
-import { fetchDialogueDetails, fetchDialogueSummaries } from '../../apis/api/analytics/api';
+import {
+  downloadDialogueData,
+  fetchDialogueDetails,
+  fetchDialogueSummaries,
+} from '../../apis/api/analytics/api';
 import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 import { DropdownCheckbox } from '../Units/Dropdown';
@@ -155,6 +159,16 @@ const Analytics = () => {
       </div>
     );
   }
+  const handleDownload = async () => {
+    downloadDialogueData({
+      shopId,
+      startDate,
+      endDate,
+      isOnlyClickedItem,
+      isOnlyPdp,
+      searchKeyword,
+    });
+  };
 
   return (
     <div className={anlStyle.Analytics__Container}>
@@ -193,6 +207,11 @@ const Analytics = () => {
               alt='magnifying-glass'
             />
           </div>
+        </div>
+        <div className={anlStyle.Analytics__ControlPanel__DownloadCta} onClick={handleDownload}>
+          <p className='h10 fc-gray-700 w-fit-content'>데이터 다운로드</p>
+          <div className='spacing-4' />
+          <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
         </div>
       </section>
       <div className='spacing-32' />

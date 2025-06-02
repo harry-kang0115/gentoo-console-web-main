@@ -5,7 +5,6 @@ import { getBillingHistory, requestBillingCustomerKey } from '../../apis/api/pay
 import { getFormattedNumberValue } from '../../apis/api/utils';
 import style from '../../style/billing.module.css';
 import { BillingLoading } from '../Plans/BillingLoading';
-import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter';
 import Toast from '../Units/Toast';
 
 const Billing = () => {
@@ -22,8 +21,8 @@ const Billing = () => {
   const [minHeightWrapHeight, setMinHeightWrapHeight] = useState(0);
   const minHeightWrapRef = useRef(null);
   // 토스 정기결제 카드 재등록 process 용
-  const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
-  const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
+  const monthlyClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+  const annualClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
   // 토스 정기결제 카드 재등록 후 redirect 용
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
@@ -311,8 +310,6 @@ const Billing = () => {
           </>
         )}
       </div>
-      {minHeightWrapHeight > 800 && <ConsoleFooterSpacer />}
-      <ConsoleFooter />
       {isToastVisible && !billingLoadingSuccess ? (
         <div className={style.Toast__Container}>
           <Toast

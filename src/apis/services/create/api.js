@@ -1,26 +1,8 @@
 import axios from 'axios';
 
-export const upsertXLSX = async (formData, setCheckState) => {
-  try {
-    const response = await axios.post(process.env.REACT_APP_DEMO_UPLOAD_DATA_URL, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    setCheckState([true, true]);
-    return {
-      status: true,
-      example: response.data.data.example,
-    };
-  } catch (error) {
-    alert(`Error while calling upsertXLSX API: ${error.response.data.message}`);
-    console.error(`Error while calling upsertXLSX API: ${error.response.data.message}`);
-  }
-};
-
 export const convertImg = async (formData) => {
   try {
-    const response = await axios.post(process.env.REACT_APP_DEMO_CONVERT_IMG_URL, formData, {
+    const response = await axios.post(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DEMO_CONVERT_IMG_ENDPOINT}`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -34,7 +16,7 @@ export const convertImg = async (formData) => {
 export const fetchChatbotInfo = async (partnerId, chatbotId) => {
   try {
     const response = await axios.get(
-      `${process.env.REACT_APP_CHATBOT_URL}/${partnerId}/${chatbotId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/${partnerId}/${chatbotId}`,
       {
         params: {
           partnerId: partnerId,
@@ -49,10 +31,10 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
   }
 };
 
-export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') => {
+export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) => {
   try {
     const response = await axios.put(
-      `${process.env.REACT_APP_CHATBOT_URL}/${partnerId}/${chatbotId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/${partnerId}/${chatbotId}`,
       {
         chatbotId: chatbotId,
         name: settings.name,
@@ -64,7 +46,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
         examples: settings.examples,
         position: settings.position,
         mobilePosition: settings.mobilePosition,
-        avatarId: settings.avatar.avatarId,
+        avatarId: settings.avatar?.avatarId || 'default',
       },
       {
         params: {
@@ -75,14 +57,14 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
       },
     );
   } catch (error) {
-    console.error(`Erro while calling updateChatbotInfo api: ${error}`);
+    console.error(`Error while calling updateChatbotInfo api: ${error}`);
   }
 };
 
 export const generateStartExample = async (partnerId, count = '3') => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_CHATBOT_URL}/start-example/${partnerId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/start-example/${partnerId}`,
       {
         count,
       },
@@ -99,7 +81,7 @@ export const generateStartExample = async (partnerId, count = '3') => {
 export const fetchExperimentInfo = async (partnerId, chatbotId) => {
   try {
     const response = await axios.get(
-      `${process.env.REACT_APP_EXPERIMENT_URL}/${partnerId}/${chatbotId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_EXPERIMENT_ENDPOINT}/${partnerId}/${chatbotId}`,
       {
         params: {
           partnerId: partnerId,
@@ -133,7 +115,7 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
   };
   try {
     const response = await axios.put(
-      `${process.env.REACT_APP_EXPERIMENT_URL}/${partnerId}/${chatbotId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_EXPERIMENT_ENDPOINT}/${partnerId}/${chatbotId}`,
       {
         detailedResponse,
         customPrompt,
@@ -156,7 +138,7 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
 
 export const fetchDesignModeSetting = async (shopId) => {
   try {
-    const response = await axios.get(`${process.env.REACT_APP_DESIGN_MODE_SETTING_URL}/${shopId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DESIGN_MODE_SETTING_ENDPOINT}/${shopId}`, {
       headers: {},
     });
     return response.data;

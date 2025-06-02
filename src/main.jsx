@@ -24,8 +24,7 @@ import reportWebVitals from './reportWebVitals.js';
 
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
-
-const basename = process.env.PUBLIC_URL;
+import RedirectShopify from './pages/RedirectShopify.jsx';
 
 const routes = [
   {
@@ -108,9 +107,13 @@ const routes = [
     path: 'deploy-preview',
     element: <DeployPreview />,
   },
+  {
+    path: 'shopify-redirect',
+    element: <RedirectShopify />,
+  },
 ];
 
-const router = createBrowserRouter(routes, { basename: basename });
+const router = createBrowserRouter(routes);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
