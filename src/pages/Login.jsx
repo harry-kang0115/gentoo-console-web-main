@@ -61,8 +61,8 @@ const Login = (props) => {
           }
           // Zendesk
           if (window.zE) {
-            /* window.zE('messenger', 'loginUser',
-              function (callback) {
+            window.zE('messenger', 'loginUser',
+              /* function (callback) {
                 fetchJwtToken()
                   .then(token => {
                     callback(token)
@@ -70,6 +70,9 @@ const Login = (props) => {
                   .catch(error => {
                     console.error('Failed to fetch new JWT:', error);
                   });
+              }, */
+              function (callback) {
+                callback(res.zendeskJwtToken);
               },
               function loginCallback(error) {
                 if (error) {
@@ -77,8 +80,7 @@ const Login = (props) => {
                   console.warn('Zendesk Login Error', type, reason, message);
                 }
               },
-            ); */
-            //window.zE('messenger', 'show');
+            );
           }
           fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId).then((res) => {
             sessionStorage.setItem('cptres', JSON.stringify(res));
