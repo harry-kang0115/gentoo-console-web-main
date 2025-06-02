@@ -4,6 +4,7 @@ import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
 import { TopNav } from '../Main/TopNav';
 import ScrollToTop from '../Units/ScrollToTop';
+import ZendeskController from '../ZendeskController';
 
 const Setting = () => {
   const navigate = useNavigate();
@@ -82,11 +83,17 @@ const Setting = () => {
     } else {
       console.warn('StepBy SDK not found');
     }
+    if (window.zE) {
+      window.zE('messenger', 'logoutUser');
+    } else {
+      console.warn('Zendesk SDK not found');
+    }
     navigate('/login');
   };
 
   return (
     <>
+      <ZendeskController />
       <div className={mainStyle.Main__Background}>
         <div className={mainStyle.Main__Wrap}>
           <div className={mainStyle.Main__SideBar__Wrap}>

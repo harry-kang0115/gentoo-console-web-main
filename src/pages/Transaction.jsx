@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getAccountInfo } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
+import ZendeskController from '../components/ZendeskController';
 
 const Transaction = () => {
   const queryString = window.location.search;
@@ -51,6 +52,8 @@ const Transaction = () => {
       }
     }
   }, []);
+
+  return <ZendeskController />;
 };
 
 export default Transaction;
