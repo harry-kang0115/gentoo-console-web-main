@@ -82,12 +82,15 @@ export const downloadDialogueData = async ({
 
   const response = await axios.get(url, { params, responseType: 'blob' });
 
-  const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([response.data], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  });
   const urlObj = window.URL.createObjectURL(blob);
 
   const disposition = response.headers['content-disposition'];
   const match = disposition?.match(/filename="?([^"]+)"?/);
-  const filename = match?.[1] || 'gentoo-dialogue-download.csv';
+
+  const filename = match?.[1] || 'gentoo-dialogue-download.xlsx';
 
   const link = document.createElement('a');
   link.href = urlObj;
