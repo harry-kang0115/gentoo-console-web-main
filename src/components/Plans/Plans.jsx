@@ -19,8 +19,8 @@ const Plans = () => {
   const [currentPlanId, setCurrentPlanId] = useState(0); // 현재 이용 중인 요금제 id
   const [planVisibilityList, setPlanVisibilityList] = useState([]); // 3개 plan 각각의 lite plan 노출여부
   // 토스 정기결제 카드등록 process 용
-  const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
-  const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
+  const monthlyClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+  const annualClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
   // 토스 정기결제 카드등록 후 redirect 용
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);

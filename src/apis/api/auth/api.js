@@ -13,7 +13,7 @@ export const signup = async (
   }
 
   try {
-    const versionResponse = await axios.get(process.env.REACT_APP_TOS_VERSION_URL, {
+    const versionResponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TOS_VERSION_ENDPOINT}`, {
       params: {},
       headers: {},
     });
@@ -21,7 +21,7 @@ export const signup = async (
 
     const response = await axios.post(
       /* new signup api for all providers including 고도몰 (signup/email/cafe24 deprecated) */
-      process.env.REACT_APP_SIGNUP_ALL_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SIGNUP_ALL_ENDPOINT}`,
       {
         provider: provider,
         email: payload.email,
@@ -64,8 +64,9 @@ export const login = async (email, password) => {
   }
   // og code part for login
   try {
+    console.log('import.meta.env.VITE_AUTH_ENDPOINT', import.meta.env.VITE_AUTH_ENDPOINT);
     const response = await axios.post(
-      process.env.REACT_APP_AUTH_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_AUTH_ENDPOINT}`,
       {
         email: email,
         password: password,
@@ -74,6 +75,7 @@ export const login = async (email, password) => {
         headers: {},
       },
     );
+    console.log('response from login api', response);
     return response.data;
   } catch (error) {
     console.error(`Error while calling login api: ${error}`);
@@ -83,7 +85,7 @@ export const login = async (email, password) => {
 
 export const getAccountInfo = async (partnerId) => {
   try {
-    const response = await axios.get(`${process.env.REACT_APP_ACCOUNTINFO_URL}/${partnerId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`, {
       params: {},
       headers: {},
     });
@@ -96,10 +98,10 @@ export const getAccountInfo = async (partnerId) => {
 export const postScript = async (partnerId, chatbotId) => {
   try {
     const response = await axios.post(
-      `${process.env.REACT_APP_SCRIPTTAG_URL}/${partnerId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
       {
         shopNo: 1,
-        src: `${process.env.REACT_APP_SDK_HOST_URL}/sdk-cafe24.js`,
+        src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
         displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
         excludePath: [],
       },
@@ -114,7 +116,7 @@ export const postScript = async (partnerId, chatbotId) => {
 
 export const getScript = async (partnerId) => {
   try {
-    const response = await axios.get(`${process.env.REACT_APP_SCRIPTTAG_URL}/${partnerId}/list`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}/list`, {
       params: {
         partnerId: partnerId,
       },
@@ -128,7 +130,7 @@ export const getScript = async (partnerId) => {
 export const getAccessCode = async (email) => {
   try {
     const response = await axios.post(
-      process.env.REACT_APP_FETCH_ACCESSCODE_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_FETCH_ACCESSCODE_ENDPOINT}`,
       {
         email: email,
       },
@@ -144,7 +146,7 @@ export const getAccessCode = async (email) => {
 export const postAccessCode = async (email, accessCode) => {
   try {
     const response = await axios.post(
-      process.env.REACT_APP_VERIFY_ACCESSCODE_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_VERIFY_ACCESSCODE_ENDPOINT}`,
       {
         email: email,
         authCode: accessCode,
@@ -163,7 +165,7 @@ export const postAccessCode = async (email, accessCode) => {
 export const postNewPassword = async (email, accessCode, password) => {
   try {
     const response = await axios.post(
-      process.env.REACT_APP_RESET_PASSWORD_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_RESET_PASSWORD_ENDPOINT}`,
       {
         email: email,
         authCode: accessCode,
@@ -183,7 +185,7 @@ export const postNewPassword = async (email, accessCode, password) => {
 export const postAdminRedirect = async (token) => {
   try {
     const response = await axios.post(
-      process.env.REACT_APP_ADMIN_REDIRECT_URL,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ADMIN_REDIRECT_ENDPOINT}`,
       {
         adminRedirectKey: token,
       },
@@ -194,5 +196,37 @@ export const postAdminRedirect = async (token) => {
     return response.data;
   } catch (error) {
     console.error(`Error while calling postAdminRedirect API: ${error}`);
+  }
+};
+
+export const getShopifyRedirectLoginToken = async (token, appName) => {
+  try {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_TOKEN_ENDPOINT}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'x-shopify-app': appName,
+      },
+    });
+    return response.data.url;
+  } catch (error) {
+    console.error(`Error while calling getShopifyRedirectLoginToken API: ${error}`);
+  }
+};
+
+export const postShopifyRedirect = async (token) => {
+  try {
+    const response = await axios.post(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_REDIRECT_URL}`,
+      {
+        token: token,
+      },
+      {
+        headers: {},
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling postShopifyRedirect API: ${error}`);
   }
 };
