@@ -1,4 +1,64 @@
+import { useEffect } from 'react';
 import unitsStyle from '../../style/units.module.css';
+
+const Modal = ({
+  isOpen,
+  onClose,
+  title,
+  children,
+  footer,
+  width = '740px',
+  height = 'fit-content',
+}) => {
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleEscape);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) {
+    return null;
+  }
+
+  return (
+    <div
+      className={unitsStyle.Modal__DimBg}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div className={unitsStyle.Modal__Container} style={{ width, height }}>
+        <div className={unitsStyle.Modal__Header}>
+          <div className={unitsStyle.Modal__Title}>{title}</div>
+          <img
+            src='/img/units/close.png'
+            width={19}
+            height={19}
+            className='pointer'
+            alt='close'
+            onClick={onClose}
+          />
+        </div>
+        <div className={unitsStyle.Modal__Content}>{children}</div>
+        {footer && <div className={unitsStyle.Modal__Footer}>{footer}</div>}
+      </div>
+    </div>
+  );
+};
+
+export default Modal;
 
 export const ConfirmModal = (props) => {
   const {
