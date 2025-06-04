@@ -2,6 +2,7 @@ import { useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
 import { ApplyButton } from '../Units/ApplyButton';
 import { CancelButton } from '../Units/CancelButton';
+import { Select } from '../Units/Select';
 
 const CONFIG = {
   condition: {
@@ -20,6 +21,12 @@ const CONFIG = {
     textLimit: 300,
   },
 };
+
+const options = [
+  { value: 'company', label: 'Company' },
+  { value: 'cs', label: 'CS' },
+  { value: 'product', label: 'Product' },
+];
 
 export const PromptEditor = (props) => {
   const { editingPrompt, setEditingPrompt, resetEditingPrompt } = props;
@@ -40,8 +47,21 @@ export const PromptEditor = (props) => {
     setPromptInput({ ...promptInput, [id]: trimmedValue });
   };
 
+  const handleSaveEditor = () => {
+    console.log('promptInput', promptInput);
+  };
+
+  const handleChangeType = (type) => {
+    setEditingPrompt((prev) => ({
+      ...prev,
+      type,
+    }));
+  };
+
   return (
     <div>
+      <Select options={options} value={editingPrompt?.type} onChange={handleChangeType} />
+      <div className='spacing-16' />
       <textarea
         id={CONFIG.condition.label}
         placeholder={CONFIG.condition.placeholder}
