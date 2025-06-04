@@ -1,4 +1,4 @@
-@import './guideVar.scss';
+@use './guideVar.scss' as *;
 
 .Plans {
     &__Container {

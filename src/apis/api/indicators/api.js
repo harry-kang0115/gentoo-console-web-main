@@ -11,7 +11,7 @@ export const fetchDashboardData = async (
   const dbResponses = [null, null, null];
 
   try {
-    const lineSresponse = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/line/small`, {
+    const lineSresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/small`, {
       params: {
         startDate: startDate,
         endDate: endDate,
@@ -22,7 +22,7 @@ export const fetchDashboardData = async (
     });
     dbResponses[0] = lineSresponse.data.data;
 
-    const lineLresponse = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/line/large`, {
+    const lineLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`, {
       params: {
         startDate: startDate,
         endDate: endDate,
@@ -34,7 +34,7 @@ export const fetchDashboardData = async (
     });
     dbResponses[1] = lineLresponse.data.data;
 
-    const barLresponse = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/bar/large`, {
+    const barLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`, {
       params: {
         startDate: startDate,
         endDate: endDate,
@@ -60,7 +60,7 @@ export const fetchCartPurchaseData = async (
   cartPurchaseToggleParameter,
 ) => {
   try {
-    const lineLresponse = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/line/large`, {
+    const lineLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`, {
       params: {
         startDate: startDate,
         endDate: endDate,
@@ -78,7 +78,7 @@ export const fetchCartPurchaseData = async (
 
 export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelToggleParameter) => {
   try {
-    const barLresponse = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/bar/large`, {
+    const barLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`, {
       params: {
         startDate: startDate,
         endDate: endDate,
@@ -96,7 +96,7 @@ export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelTo
 
 export const fetchDownloadData = async (startDate, endDate, shopId) => {
   try {
-    const response = await axios.get(`${process.env.REACT_APP_INDICATOR_URL}/download/${shopId}`, {
+    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/download/${shopId}`, {
       params: {
         startDate: startDate,
         endDate: endDate,

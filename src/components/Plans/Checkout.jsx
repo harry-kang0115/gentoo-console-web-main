@@ -4,7 +4,7 @@ import { requestBillingCustomerKey } from '../../apis/api/payment/api';
 import styles from '../../style/plans.module.css';
 
 export const CheckoutPage = ({ paymentInfo, setPaymentInfo }) => {
-  const clientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_CLIENT_KEY;
+  const clientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_CLIENT_KEY;
 
   const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
@@ -144,8 +144,8 @@ export const CheckoutPage = ({ paymentInfo, setPaymentInfo }) => {
 export const BillingCheckoutPage = (props) => {
   const { paymentInfo, setPaymentInfo, billingType } = props;
   const [payment, setPayment] = useState(null);
-  const monthlyClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
-  const annualClientKey = process.env.REACT_APP_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
+  const monthlyClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
+  const annualClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
   const [customerKey, setCustomerKey] = useState(null);
 
   const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
