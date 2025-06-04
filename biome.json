@@ -43,6 +43,7 @@
       },
       "correctness": {
         "noUnusedImports": "error",
+        "noUndeclaredVariables": "error",
         "useExhaustiveDependencies": "off"
       },
       "a11y": {
