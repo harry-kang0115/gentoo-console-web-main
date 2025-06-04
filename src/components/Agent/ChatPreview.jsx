@@ -4,7 +4,7 @@ import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
-import { PromptTemplates } from './PromptTemplates';
+import { CreatePromptModal } from './CreatePromptModal';
 
 export const ChatPreview = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
@@ -212,7 +212,7 @@ export const ChatPreview = () => {
         테스트 모달 열기
       </button>
       {isTestModalOpen && (
-        <PromptTemplates
+        <CreatePromptModal
           isTestModalOpen={isTestModalOpen}
           setIsTestModalOpen={setIsTestModalOpen}
         />
