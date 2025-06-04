@@ -6,9 +6,10 @@ const Modal = ({
   onClose,
   title,
   children,
+  headerChildren,
   footer,
-  width = '740px',
-  height = 'fit-content',
+  width = '1280px',
+  height = '700px',
 }) => {
   useEffect(() => {
     const handleEscape = (e) => {
@@ -39,19 +40,29 @@ const Modal = ({
         }
       }}
     >
-      <div className={unitsStyle.Modal__Container} style={{ width, height }}>
+      <div className={unitsStyle.Modal__Container} style={{ width, height, maxHeight: '80vh' }}>
         <div className={unitsStyle.Modal__Header}>
           <div className={unitsStyle.Modal__Title}>{title}</div>
-          <img
-            src='/img/units/close.png'
-            width={19}
-            height={19}
-            className='pointer'
-            alt='close'
-            onClick={onClose}
-          />
+          <div className={unitsStyle.Modal__HeaderRight}>
+            {headerChildren && (
+              <div className={unitsStyle.Modal__HeaderChildren}>{headerChildren}</div>
+            )}
+            <img
+              src='/img/units/close.png'
+              width={19}
+              height={19}
+              className='pointer'
+              alt='close'
+              onClick={onClose}
+            />
+          </div>
         </div>
-        <div className={unitsStyle.Modal__Content}>{children}</div>
+        <div
+          className={unitsStyle.Modal__Content}
+          style={{ maxHeight: `calc(100% - ${footer ? '152px' : '72px'})` }}
+        >
+          {children}
+        </div>
         {footer && <div className={unitsStyle.Modal__Footer}>{footer}</div>}
       </div>
     </div>
