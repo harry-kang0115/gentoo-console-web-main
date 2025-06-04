@@ -212,7 +212,10 @@ export const ChatPreview = () => {
         테스트 모달 열기
       </button>
       {isTestModalOpen && (
-        <PromptTemplates isTestModalOpen={isTestModalOpen} setIsTestModalOpen={setIsTestModalOpen} />
+        <PromptTemplates
+          isTestModalOpen={isTestModalOpen}
+          setIsTestModalOpen={setIsTestModalOpen}
+        />
       )}
     </div>
   );
