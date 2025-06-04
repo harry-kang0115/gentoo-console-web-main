@@ -13,10 +13,13 @@ export const signup = async (
   }
 
   try {
-    const versionResponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TOS_VERSION_ENDPOINT}`, {
-      params: {},
-      headers: {},
-    });
+    const versionResponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TOS_VERSION_ENDPOINT}`,
+      {
+        params: {},
+        headers: {},
+      },
+    );
     const versionData = versionResponse.data;
 
     const response = await axios.post(
@@ -85,10 +88,13 @@ export const login = async (email, password) => {
 
 export const getAccountInfo = async (partnerId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`, {
-      params: {},
-      headers: {},
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`,
+      {
+        params: {},
+        headers: {},
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`Error while calling getAccountInfo api: ${error}`);
@@ -116,12 +122,15 @@ export const postScript = async (partnerId, chatbotId) => {
 
 export const getScript = async (partnerId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}/list`, {
-      params: {
-        partnerId: partnerId,
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}/list`,
+      {
+        params: {
+          partnerId: partnerId,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
   } catch (error) {
     console.error(`Error while calling postScriptTest api: ${error}`);
   }
@@ -201,13 +210,16 @@ export const postAdminRedirect = async (token) => {
 
 export const getShopifyRedirectLoginToken = async (token, appName) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_TOKEN_ENDPOINT}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        'x-shopify-app': appName,
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_TOKEN_ENDPOINT}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'x-shopify-app': appName,
+        },
       },
-    });
+    );
     return response.data.url;
   } catch (error) {
     console.error(`Error while calling getShopifyRedirectLoginToken API: ${error}`);

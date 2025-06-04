@@ -97,9 +97,12 @@ export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => 
 
 export const getBillingHistory = async (shopId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/info/${shopId}`, {
-      headers: {},
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/info/${shopId}`,
+      {
+        headers: {},
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`Error while calling getBillingHistory api: ${error}`);

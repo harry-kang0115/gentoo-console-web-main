@@ -2,11 +2,15 @@ import axios from 'axios';
 
 export const convertImg = async (formData) => {
   try {
-    const response = await axios.post(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DEMO_CONVERT_IMG_ENDPOINT}`, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
+    const response = await axios.post(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DEMO_CONVERT_IMG_ENDPOINT}`,
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
       },
-    });
+    );
     return response.data.imageUrl;
   } catch (error) {
     console.error(`Error while calling convertImg API: ${error}`);
@@ -138,9 +142,12 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
 
 export const fetchDesignModeSetting = async (shopId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DESIGN_MODE_SETTING_ENDPOINT}/${shopId}`, {
-      headers: {},
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_DESIGN_MODE_SETTING_ENDPOINT}/${shopId}`,
+      {
+        headers: {},
+      },
+    );
     return response.data;
   } catch (error) {
     console.error(`Error while calling fetchDesignModeSetting api: ${error}`);
