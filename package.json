@@ -39,7 +39,7 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.1/xlsx-0.20.1.tgz"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vercel env pull .env.local &&vite",
     "build": "vite build",
     "build:stage": "vite build --mode stage",
     "build:prod": "vite build --mode production",
