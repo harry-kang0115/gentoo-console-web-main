@@ -217,7 +217,7 @@ export const getShopifyRedirectLoginToken = async (token, appName) => {
 export const postShopifyRedirect = async (token) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_REDIRECT_URL}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_ADMIN_REDIRECT_ENDPOINT}`,
       {
         token: token,
       },
