@@ -4,12 +4,14 @@ import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
+import { PromptTemplates } from './PromptTemplates';
 
 export const ChatPreview = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
+  const [isTestModalOpen, setIsTestModalOpen] = useState(false);
   const navigate = useNavigate();
 
   if (isOnboardingDone === null) {
@@ -191,6 +193,27 @@ export const ChatPreview = () => {
         {getChatPreview()}
       </div>
       {isPromptVisible && <CustomPrompt />}
+
+      <button
+        type='button'
+        onClick={() => setIsTestModalOpen(true)}
+        style={{
+          position: 'fixed',
+          bottom: '20px',
+          right: '20px',
+          padding: '10px 20px',
+          background: '#154cca',
+          color: 'white',
+          border: 'none',
+          borderRadius: '8px',
+          cursor: 'pointer',
+        }}
+      >
+        테스트 모달 열기
+      </button>
+      {isTestModalOpen && (
+        <PromptTemplates isTestModalOpen={isTestModalOpen} setIsTestModalOpen={setIsTestModalOpen} />
+      )}
     </div>
   );
 };
