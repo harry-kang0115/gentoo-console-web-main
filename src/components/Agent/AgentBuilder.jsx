@@ -19,7 +19,6 @@ export const AgentBuilder = () => {
     setIsOnboardingEnable(true);
   }
   const partnerId = sessionStorage.getItem('ptid');
-  const chatbotId = sessionStorage.getItem('cbid');
   const partnerType = sessionStorage.getItem('ptt');
   const initializeState = sessionStorage.getItem('initializeState');
   const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
@@ -38,6 +37,9 @@ export const AgentBuilder = () => {
 
   const openPromptModal = () => {
     setIsPromptModalOpen(true);
+  };
+  const closePromptModal = () => {
+    setIsPromptModalOpen(false);
   };
 
   const handleClickToggle = (e) => {
@@ -219,6 +221,7 @@ export const AgentBuilder = () => {
         <CreatePromptModal
           isPromptModalOpen={isPromptModalOpen}
           setIsPromptModalOpen={setIsPromptModalOpen}
+          closePromptModal={closePromptModal}
         />
       )}
     </div>

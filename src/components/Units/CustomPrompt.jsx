@@ -12,8 +12,10 @@ import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
 import { SquaredAccodianList } from './Accodian';
 import { ConfirmModal, InfoModal } from './Modal';
+import AddButton from './AddButton.jsx';
 
 const CustomPrompt = (props) => {
+  const { openPromptModal } = props;
   const [isDockOpen, setIsDockOpen] = useState(true);
   const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
@@ -270,59 +272,26 @@ const CustomPrompt = (props) => {
             padding: '12px 32px',
           }}
         >
-          <div>
-            <div
-              style={{
-                width: '100%',
-                height: 'fit-content',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              <p className='h6 fc-gray-700'>에이전트 가이드라인</p>
-              <div className='spacing-4' />
-              <div style={{ position: 'relative' }}>
-                <img
-                  src='/img/units/tooltip-icon-g300.png'
-                  width={24}
-                  height={24}
-                  onMouseOver={() => {
-                    setShowTooltip(true);
-                  }}
-                  onMouseLeave={() => {
-                    setShowTooltip(false);
-                  }}
-                  alt='tooltip-icon-g300'
-                />
-                {showTooltip && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '100%',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: 'fit-content',
-                      backgroundColor: '#222',
-                      padding: '14px',
-                      borderRadius: '10px',
-                      boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)',
-                      zIndex: 5,
-                    }}
-                  >
-                    <p
-                      className='h10 fc-gray-400'
-                      style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
-                    >
-                      적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다
-                    </p>
-                  </div>
-                )}
-              </div>
+          <div
+            style={{
+              width: '100%',
+              height: 'fit-content',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <p className='h6 fc-gray-700'>가이드라인</p>
+              <p className='h12 fc-gray-500'>
+                {promptAmount.total.current}/{limitPromptAmount.total}
+              </p>
             </div>
-            <p className='h12 fc-gray-500'>
-              {promptAmount.total.current}/{limitPromptAmount.total}
+            <div className='spacing-12' />
+            <p className='h10 fc-gray-600'>
+              가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
             </p>
           </div>
+          <AddButton text='가이드라인 추가' style={{ width: '180px' }} onClick={openPromptModal} />
           {/* 배포하기 플로우 보류 */}
           {/* <div>
             <button
