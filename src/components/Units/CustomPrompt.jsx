@@ -279,7 +279,7 @@ const CustomPrompt = (props) => {
                 alignItems: 'center',
               }}
             >
-              <p className='h6 fc-gray-700'>커스텀 프롬프트 설정하기</p>
+              <p className='h6 fc-gray-700'>에이전트 가이드라인</p>
               <div className='spacing-4' />
               <div style={{ position: 'relative' }}>
                 <img
