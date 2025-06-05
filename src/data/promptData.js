@@ -1,4 +1,4 @@
-export const limitPromptAmount = {
+export const LIMIT_PROMPT_AMOUNT = {
   basicSettingData: 2,
   productSettingData: 20,
   customerServiceSettingData: 30,
