@@ -182,10 +182,6 @@ export const SquaredAccodianList = (props) => {
       }
     }, [conditionInput, answerInput]);
 
-    useEffect(() => {
-      console.log('answerInput', answerInput);
-    }, [answerInput]);
-
     return (
       <>
         <div className={unitsStyle.SquaredAccodianList__ContentWrapper}>
@@ -328,7 +324,7 @@ export const SquaredAccodianList = (props) => {
       <>
         {promptDataDeployed[configType].map((list, index) => {
           return (
-            list.condition.length > 0 && (
+            list?.condition?.length > 0 && (
               <>
                 {/* {
                     isDeleteModalVisible && list.id === deleteListId &&
@@ -410,7 +406,7 @@ export const SquaredAccodianList = (props) => {
             )
           );
         })}
-        <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+        {/* <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
           {configLists.map((list, index) => {
             if (promptDataDeployed[configType][index]?.condition.length > 0) return null;
             return (
@@ -446,7 +442,7 @@ export const SquaredAccodianList = (props) => {
               </button>
             );
           })}
-        </div>
+        </div> */}
       </>
     ) : (
       <>
@@ -540,7 +536,7 @@ export const SquaredAccodianList = (props) => {
             )
           );
         })}
-        {promptAmount[configType].current < promptAmount[configType].limit && (
+        {/* {promptAmount[configType].current < promptAmount[configType].limit && (
           <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
             <button
               type='button'
@@ -572,7 +568,7 @@ export const SquaredAccodianList = (props) => {
               />
             </button>
           </div>
-        )}
+        )} */}
       </>
     );
   };
@@ -611,7 +607,7 @@ export const SquaredAccodianList = (props) => {
       {accodianUIConfig.map((config, index) => {
         if (config.type === 'dataConfig') return null;
         return (
-          <>
+          <div key={`${config.type}-${index}`}>
             <div
               className={`${unitsStyle.SquaredAccodianList__ListWrapper} pointer`}
               onClick={() => {
@@ -621,7 +617,6 @@ export const SquaredAccodianList = (props) => {
                 }
                 openContents(index);
               }}
-              key={index}
             >
               <div className={unitsStyle.SquaredAccodianList__Title}>
                 <p className='h11 fc-gray-600'>{config.accodianText}</p>
@@ -666,7 +661,7 @@ export const SquaredAccodianList = (props) => {
                       {config.tooltipText.map((text, index) => {
                         return (
                           <p
-                            key={index}
+                            key={`${config.type}-${index}-${text}`}
                             className='h10 fc-gray-400'
                             style={{ width: '100%', wordBreak: 'keep-all', whiteSpace: 'nowrap' }}
                           >
@@ -682,33 +677,36 @@ export const SquaredAccodianList = (props) => {
                   {promptAmount[config.type].current}/{promptAmount[config.type].limit}
                 </p>
               </div>
-              <img
+              {/* <img
                 src={isContentOpen[index] ? arrowUpUrl : arrowDownUrl}
                 width={20}
                 height={20}
                 className='pointer'
                 alt='arrow-icon'
-              />
+              /> */}
             </div>
-            {isContentOpen[index] && (
-              <div className={unitsStyle.SquaredAccodianList__BottomWrapper}>
-                {mode[config.type] === 'list' ? (
-                  <AccodianList
-                    configType={config.type}
-                    configLists={config.lists}
-                    mode={mode}
-                    setMode={setMode}
-                    setIsModalVisible={setIsEditModalVisible}
-                    setIsDeleteModalVisible={setIsDeleteModalVisible}
-                    setDeleteListId={setDeleteListId}
-                    setDeleteListType={setDeleteListType}
-                  />
-                ) : (
-                  <AccodianEditor setPromptDataUpdateState={setPromptDataUpdateState} />
-                )}
-              </div>
-            )}
-          </>
+            {/* {isContentOpen[index] && ( */}
+            {/* {accodianUIConfig.filter(prompt => prompt.type === config.type)} */}
+            {/* {config.type === 'basicSettingData' && promptDataDeployed[config.type]}
+            {config.type !== 'basicSettingData' && promptDataDeployed[config.type]} */}
+            <div className={unitsStyle.SquaredAccodianList__BottomWrapper}>
+              {mode[config.type] === 'list' ? (
+                <AccodianList
+                  configType={config.type}
+                  configLists={config.lists}
+                  mode={mode}
+                  setMode={setMode}
+                  setIsModalVisible={setIsEditModalVisible}
+                  setIsDeleteModalVisible={setIsDeleteModalVisible}
+                  setDeleteListId={setDeleteListId}
+                  setDeleteListType={setDeleteListType}
+                />
+              ) : (
+                <AccodianEditor setPromptDataUpdateState={setPromptDataUpdateState} />
+              )}
+            </div>
+            {/* )} */}
+          </div>
         );
       })}
     </div>
