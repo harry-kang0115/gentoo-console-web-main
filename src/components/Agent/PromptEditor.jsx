@@ -3,7 +3,7 @@ import unitsStyle from '../../style/units.module.css';
 import { ApplyButton } from '../Units/ApplyButton';
 import { CancelButton } from '../Units/CancelButton';
 import { Select } from '../Units/Select';
-import { updateCustomPrompt } from '../../apis/api/experiments/api';
+import { switchGuildlineTypeForMutation } from '../../apis/api/utils';
 
 const CONFIG = {
   condition: {
@@ -16,7 +16,7 @@ const CONFIG = {
     label: 'answer',
     placeholder: `Penguin Switch is suitable for both children and adults, offering a variety of games.
 ∙ Why recommend it for adults: Not only popular games like Penguin Run and Penguin Jump, but also fitness games are available.
-∙ It’s a product that can be useful for all age groups!`,
+∙ It's a product that can be useful for all age groups!`,
     height: '220px',
     visible: true,
     textLimit: 300,
@@ -31,9 +31,14 @@ const options = [
 ];
 
 export const PromptEditor = (props) => {
-  const { editingPrompt, setEditingPrompt, resetEditingPrompt, closePromptModal } = props;
+  const {
+    editingPrompt,
+    setEditingPrompt,
+    resetEditingPrompt,
+    updateGuildlineMutation,
+  } = props;
   const [promptInput, setPromptInput] = useState({
-    id: null,
+    id: editingPrompt?.id,
     type: editingPrompt?.type,
     condition: editingPrompt?.conditionText,
     answer: editingPrompt?.exampleText,
@@ -53,55 +58,13 @@ export const PromptEditor = (props) => {
   };
 
   const handleSaveEditor = () => {
-    const switchType = (type) => {
-      switch (type) {
-        case 'company':
-          return 'basicSettingData';
-        case 'persona':
-          return 'basicSettingData';
-        case 'product':
-          return 'productSettingData';
-        case 'cs':
-          return 'customerServiceSettingData';
-      }
-    };
-    const promptSettinType = switchType(promptInput?.type);
-    const prevPromptDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-    const isEditingNewPrompt = promptSettinType !== 'basicSettingData' && promptInput.id === null;
-    const isEditingBasicPrompt = promptSettinType === 'basicSettingData';
-    const basicSettingDataPromptId = prevPromptDeployed?.basicSettingData[0]?.id;
-    const editingIndex = prevPromptDeployed[promptSettinType].findIndex((prompt) => {
-      if (isEditingBasicPrompt) {
-        return prompt.type === promptInput.type;
-      }
-      return prompt.id === promptInput.id;
-    });
-
-    let payload = {
+    const promptSettinType = switchGuildlineTypeForMutation(promptInput?.type);
+    const payload = {
       ...promptInput,
       activated: true,
     };
 
-    if (isEditingNewPrompt) {
-      prevPromptDeployed[promptSettinType].push(payload);
-    } else if (editingIndex !== -1) {
-      payload = isEditingBasicPrompt
-        ? {
-            ...prevPromptDeployed[promptSettinType][editingIndex],
-            ...payload,
-            id: basicSettingDataPromptId,
-          }
-        : {
-            ...prevPromptDeployed[promptSettinType][editingIndex],
-            ...payload,
-          };
-      prevPromptDeployed[promptSettinType][editingIndex] = payload;
-    }
-
-    sessionStorage.setItem('prompt-data-deployed', JSON.stringify(prevPromptDeployed));
-    updateCustomPrompt(promptSettinType, payload);
-
-    closePromptModal();
+    updateGuildlineMutation.mutate({ type: promptSettinType, payload });
   };
 
   const handleChangePromptType = (type) => {

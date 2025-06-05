@@ -12,6 +12,8 @@ export const CreatePromptModal = (props) => {
     resetEditingPrompt,
     isPromptModalOpen,
     closePromptModal,
+    updateGuildlineMutation,
+    basicGuideline,
   } = props;
 
   const isEditingPrompt = editingPrompt.type !== '';
@@ -54,11 +56,13 @@ export const CreatePromptModal = (props) => {
           setEditingPrompt={setEditingPrompt}
           resetEditingPrompt={resetEditingPrompt}
           closePromptModal={closePromptModal}
+          updateGuildlineMutation={updateGuildlineMutation}
         />
       ) : (
         <PromptTemplates
           promptTemplates={promptTemplates}
           updateEditingPrompt={updateEditingPrompt}
+          basicGuideline={basicGuideline}
         />
       )}
     </Modal>
@@ -66,7 +70,7 @@ export const CreatePromptModal = (props) => {
 };
 
 export const PromptTemplates = (props) => {
-  const { promptTemplates, updateEditingPrompt } = props;
+  const { promptTemplates, updateEditingPrompt, basicGuideline } = props;
   const basicPromptTemplates = promptTemplates?.filter(
     (template) => template?.type === 'company' || template?.type === 'persona',
   );
@@ -80,9 +84,10 @@ export const PromptTemplates = (props) => {
       `http://localhost:3000/api/custom-prompt-templates/${template.templateCode}?locale=ko`,
     );
     const templateData = await response.json();
+    const isBasicGuidelineClicked = templateData?.type === 'company' || templateData?.type === 'persona';
 
     updateEditingPrompt({
-      id: templateData?.id,
+      id: isBasicGuidelineClicked ? basicGuideline?.id : null,
       templateCode: templateData?.templateCode,
       type: templateData?.type,
       conditionText: templateData?.conditionText,

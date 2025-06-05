@@ -51,6 +51,7 @@ export const AgentBuilder = () => {
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
+
   const shopId = sessionStorage.getItem('sid');
   const queryClient = useQueryClient();
   const {
@@ -65,11 +66,13 @@ export const AgentBuilder = () => {
     gcTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
   });
+  const basicGuideline = guildlines?.basicSettingData;
 
   const updateGuildlineMutation = useMutation({
     mutationFn: ({ type, payload }) => updateCustomPrompt(type, payload),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
+      closePromptModal();
       // 토스트 등 추가 처리
     },
     onError: (err) => {
@@ -295,6 +298,8 @@ export const AgentBuilder = () => {
           isPromptModalOpen={isPromptModalOpen}
           setIsPromptModalOpen={setIsPromptModalOpen}
           closePromptModal={closePromptModal}
+          updateGuildlineMutation={updateGuildlineMutation}
+          basicGuideline={basicGuideline}
         />
       )}
     </div>
