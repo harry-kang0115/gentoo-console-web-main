@@ -31,7 +31,7 @@ const Main = () => {
       {
         id: 0,
         path: '/home',
-        name: '젠투 에이전트',
+        name: '에이전트 빌더',
         imgSrc: '/img/main/main-gentoo-agent.png',
         accessLevel: 0,
       },

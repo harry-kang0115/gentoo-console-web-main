@@ -10,7 +10,7 @@ export const TopNav = () => {
   useEffect(() => {
     switch (true) {
       case location.includes('agent/chatpre'):
-        setPage('젠투 에이전트');
+        setPage('에이전트 빌더');
         setIcon('/img/main/main-gentoo-agent.png');
         break;
       case location.includes('agent/custom'):
@@ -46,7 +46,7 @@ export const TopNav = () => {
         setIcon('/img/main/main-general.png');
         break;
       default:
-        setPage('젠투 에이전트');
+        setPage('에이전트 빌더');
         setIcon('/img/main/main-gentoo-agent.png');
         break;
     }
