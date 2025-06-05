@@ -21,12 +21,6 @@ const CustomPrompt = (props) => {
     configList: [],
     listIndex: 0,
   };
-  // const [promptAmount, setPromptAmount] = useState({
-  //   basicSettingData: { current: 0, limit: limitPromptAmount.basicSettingData },
-  //   productSettingData: { current: 0, limit: limitPromptAmount.productSettingData },
-  //   customerServiceSettingData: { current: 0, limit: limitPromptAmount.customerServiceSettingData },
-  //   total: { current: 0, limit: limitPromptAmount.total },
-  // });
 
   const basicSettingData = guildlines?.basicSettingData;
   const introductionGuildline = guildlines?.basicSettingData?.introduction;
@@ -37,61 +31,6 @@ const CustomPrompt = (props) => {
   const customerServiceGuildlines = guildlines?.customerServiceSettingData;
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
   const totalPromptCount = basicPromptCount + productPromptCount + customerServicePromptCount;
-
-  // useEffect(() => {
-  //   fetchCustomPrompt().then((data) => {
-  //     const promptDataDeployed = {
-  //       basicSettingData: data.basicSettingData
-  //         ? [
-  //             {
-  //               id: data.basicSettingData.id,
-  //               type: 'company',
-  //               activated: data.basicSettingData.activated,
-  //               condition: data.basicSettingData.introduction,
-  //               answer: '',
-  //             },
-  //             {
-  //               id: data.basicSettingData.id,
-  //               type: 'persona',
-  //               activated: data.basicSettingData.activated,
-  //               condition: data.basicSettingData.persona,
-  //               answer: '',
-  //             },
-  //           ]
-  //         : customPromptDataInitial.basicSettingData,
-  //       productSettingData: data.productSettingData || [],
-  //       customerServiceSettingData: data.customerServiceSettingData || [],
-  //     };
-  //     sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
-
-  //     const newPromptAmount = {
-  //       basicSettingData: {
-  //         current:
-  //           Number(data?.basicSettingData?.introduction.length > 0) +
-  //           Number(data?.basicSettingData?.persona.length > 0),
-  //         limit: limitPromptAmount.basicSettingData,
-  //       },
-  //       productSettingData: {
-  //         current: data?.productSettingData?.length || 0,
-  //         limit: limitPromptAmount.productSettingData,
-  //       },
-  //       customerServiceSettingData: {
-  //         current: data?.customerServiceSettingData?.length || 0,
-  //         limit: limitPromptAmount.customerServiceSettingData,
-  //       },
-  //     };
-
-  //     newPromptAmount.total = {
-  //       current:
-  //         newPromptAmount.basicSettingData.current +
-  //         newPromptAmount.productSettingData.current +
-  //         newPromptAmount.customerServiceSettingData.current,
-  //       limit: limitPromptAmount.total,
-  //     };
-
-  //     setPromptAmount(newPromptAmount);
-  //   });
-  // }, []);
 
   const handleDeleteAccodian = (configType, listType, id) => {
     if (configType === 'basicSettingData') {
@@ -125,7 +64,7 @@ const CustomPrompt = (props) => {
     }
   };
 
-  const handleClickGuildline = (prevGuildline) => {
+  const handleClickGuildlineEdit = (prevGuildline) => {
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
     openPromptModal();
@@ -190,7 +129,7 @@ const CustomPrompt = (props) => {
             title='회사 소개'
             content={introductionGuildline}
             onClickGuildline={() =>
-              handleClickGuildline({
+              handleClickGuildlineEdit({
                 id: basicSettingData.id,
                 type: 'company',
                 conditionText: '회사 소개',
@@ -206,7 +145,7 @@ const CustomPrompt = (props) => {
             title='페르소나'
             content={personaGuildline}
             onClickGuildline={() =>
-              handleClickGuildline({
+              handleClickGuildlineEdit({
                 id: basicSettingData.id,
                 type: 'persona',
                 conditionText: '페르소나',
@@ -220,14 +159,14 @@ const CustomPrompt = (props) => {
         {productGuildlines && (
           <GuildlineList
             items={productGuildlines}
-            onClickGuildline={handleClickGuildline}
+            onClickGuildline={handleClickGuildlineEdit}
             onClickDeleteButton={() => console.log('delete')}
           />
         )}
         {customerServiceGuildlines && (
           <GuildlineList
             items={customerServiceGuildlines}
-            onClickGuildline={handleClickGuildline}
+            onClickGuildline={handleClickGuildlineEdit}
             onClickDeleteButton={() => console.log('delete')}
           />
         )}
