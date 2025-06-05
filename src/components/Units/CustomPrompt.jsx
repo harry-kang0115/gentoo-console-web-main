@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { updateCustomPrompt, deleteCustomPrompt } from '../../apis/api/experiments/api';
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
@@ -9,18 +8,29 @@ import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
 
 const CustomPrompt = (props) => {
-  const { guildlines, openPromptModal, editingPrompt, setEditingPrompt, updateEditingPrompt } =
-    props;
-  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const { guildlines, openPromptModal, updateEditingPrompt, updateGuildlineMutation, deleteGuildlineMutation } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
-  const [deleteListId, setDeleteListId] = useState(null);
-  const [deleteListType, setDeleteListType] = useState(null);
-
-  const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
-    configType: '',
-    configList: [],
-    listIndex: 0,
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
+    id: null,
+    type: null,
+  });
+  const openDeleteModal = () => {
+    setIsDeleteModalVisible(true);
   };
+  const updateDeleteTargetGuideline = (id, type) => {
+    openDeleteModal();
+    console.log('updateDeleteTarget', id, type);
+    setDeleteTargetGuideline({ id, type });
+  };
+  // const [deleteListId, setDeleteListId] = useState(null);
+  // const [deleteListType, setDeleteListType] = useState(null);
+
+  // const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
+  //   configType: '',
+  //   configList: [],
+  //   listIndex: 0,
+  // };
 
   const basicSettingData = guildlines?.basicSettingData;
   const introductionGuildline = guildlines?.basicSettingData?.introduction;
@@ -32,39 +42,40 @@ const CustomPrompt = (props) => {
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
   const totalPromptCount = basicPromptCount + productPromptCount + customerServicePromptCount;
 
-  const handleDeleteAccodian = (configType, listType, id) => {
-    if (configType === 'basicSettingData') {
-      const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-      const payload =
-        listType === 'company'
-          ? promptDataDeployed.basicSettingData[0]
-          : promptDataDeployed.basicSettingData[1];
-      payload.id = id;
-      payload.activated = Boolean(false);
-      payload.condition = '';
+  const handleDeleteGuidelineClick = (deleteTarget) => {
+    console.log('deleteTarget', deleteTarget);
+    const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
 
-      updateCustomPrompt(configType, payload);
+    // if (configType === 'basicSettingData') {
+    //   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+    //   const payload =
+    //     listType === 'company'
+    //       ? promptDataDeployed.basicSettingData[0]
+    //       : promptDataDeployed.basicSettingData[1];
+    //   payload.id = id;
+    //   payload.activated = Boolean(false);
+    //   payload.condition = '';
+    if (isBasicGuideline) {
+      const payload = {
+        id: deleteTarget.id,
+        type: deleteTarget.type,
+        condition: '',
+        answer: '',
+        activated: false,
+      };
+      updateGuildlineMutation.mutate({
+        type: 'basicSettingData',
+        payload,
+        prevIntroducton: basicSettingData?.introduction,
+        prevPersona: basicSettingData?.persona,
+      });
     } else {
-      deleteCustomPrompt(id)
-        .then((res) => {
-          setTimeout(() => {
-            sessionStorage.setItem(
-              'clickedListInfo',
-              JSON.stringify({
-                configType: '',
-                configList: [],
-                listIndex: 0,
-              }),
-            );
-          }, 100);
-        })
-        .catch((err) => {
-          console.log('err', err);
-        });
+      deleteGuildlineMutation.mutate(deleteTarget.id);
     }
   };
 
-  const handleClickGuildlineEdit = (prevGuildline) => {
+  const handleEditGuildlineClick = (prevGuildline) => {
+    console.log('prevGuildline', prevGuildline);
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
     openPromptModal();
@@ -129,7 +140,7 @@ const CustomPrompt = (props) => {
             title='회사 소개'
             content={introductionGuildline}
             onClickGuildline={() =>
-              handleClickGuildlineEdit({
+              handleEditGuildlineClick({
                 id: basicSettingData.id,
                 type: 'company',
                 conditionText: '회사 소개',
@@ -137,7 +148,7 @@ const CustomPrompt = (props) => {
                 exampleText: introductionGuildline,
               })
             }
-            onClickDeleteButton={() => console.log('delete')}
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'company')}
           />
         )}
         {personaGuildline && (
@@ -145,7 +156,7 @@ const CustomPrompt = (props) => {
             title='페르소나'
             content={personaGuildline}
             onClickGuildline={() =>
-              handleClickGuildlineEdit({
+              handleEditGuildlineClick({
                 id: basicSettingData.id,
                 type: 'persona',
                 conditionText: '페르소나',
@@ -153,21 +164,21 @@ const CustomPrompt = (props) => {
                 exampleText: personaGuildline,
               })
             }
-            onClickDeleteButton={() => console.log('delete')}
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
           />
         )}
         {productGuildlines && (
           <GuildlineList
             items={productGuildlines}
-            onClickGuildline={handleClickGuildlineEdit}
-            onClickDeleteButton={() => console.log('delete')}
+            onClickGuildline={handleEditGuildlineClick}
+            onClickDeleteButton={updateDeleteTargetGuideline}
           />
         )}
         {customerServiceGuildlines && (
           <GuildlineList
             items={customerServiceGuildlines}
-            onClickGuildline={handleClickGuildlineEdit}
-            onClickDeleteButton={() => console.log('delete')}
+            onClickGuildline={handleEditGuildlineClick}
+            onClickDeleteButton={updateDeleteTargetGuideline}
           />
         )}
         {/* <SquaredAccodianList
@@ -194,7 +205,7 @@ const CustomPrompt = (props) => {
           />
         </div>
       )}
-      {isDeleteModalVisible && deleteListId && (
+      {isDeleteModalVisible && deleteTargetGuideline.id && (
         <div
           style={{
             position: 'fixed',
@@ -213,9 +224,7 @@ const CustomPrompt = (props) => {
             title={'정말 삭제하시겠습니까?'}
             subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
             submitFunc={() => {
-              handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
-              setDeleteListId(null);
-              setDeleteListType(null);
+              handleDeleteGuidelineClick(deleteTargetGuideline);
             }}
             cancelFunc={() => setIsDeleteModalVisible(false)}
             setIsModalVisible={setIsDeleteModalVisible}
@@ -242,13 +251,12 @@ const GuildlineItem = (props) => {
         gap: '8px',
         cursor: 'pointer',
       }}
-      onClick={onClickGuildline}
     >
-      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }}>
+      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }} onClick={onClickGuildline}>
         {title}
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <p className='h10 fc-gray-600'>{content.slice(0, 70)}</p>
+        <p className='h10 fc-gray-600' onClick={onClickGuildline}>{content.slice(0, 70)}</p>
         <img
           src='/img/units/trashcan-icon-g500.png'
           width={20}
@@ -272,7 +280,7 @@ const GuildlineList = (props) => {
             title={item.condition}
             content={item.answer}
             onClickGuildline={() => onClickGuildline(item)}
-            onClickDeleteButton={onClickDeleteButton}
+            onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
           />
         </div>
       ))}
