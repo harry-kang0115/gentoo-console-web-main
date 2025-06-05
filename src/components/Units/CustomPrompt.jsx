@@ -325,7 +325,6 @@ const GuildlineItem = (props) => {
 
 const GuildlineList = (props) => {
   const { items, onClickGuildline, onClickDeleteButton } = props;
-  console.log('GuildlineList items', items);
   return (
     <>
       {items.map((item) => (
