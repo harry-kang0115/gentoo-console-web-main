@@ -4,19 +4,16 @@ import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
 import { PromptEditor } from './PromptEditor';
 
-const INITIAL_EDITING_PROMPT = {
-  id: '',
-  templateCode: '',
-  type: '',
-  conditionText: '',
-  exampleText: '',
-  answerText: '',
-  slots: [],
-};
-
 export const CreatePromptModal = (props) => {
-  const { isPromptModalOpen, setIsPromptModalOpen, closePromptModal } = props;
-  const [editingPrompt, setEditingPrompt] = useState(INITIAL_EDITING_PROMPT);
+  const {
+    editingPrompt,
+    setEditingPrompt,
+    updateEditingPrompt,
+    resetEditingPrompt,
+    isPromptModalOpen,
+    closePromptModal,
+  } = props;
+
   const isEditingPrompt = editingPrompt.type !== '';
   const [promptTemplates, setPromptTemplates] = useState([]);
 
@@ -34,15 +31,6 @@ export const CreatePromptModal = (props) => {
       ...prev,
       type: 'product',
     }));
-  };
-  const updateEditingPrompt = (prompt) => {
-    setEditingPrompt((prev) => ({
-      ...prev,
-      ...prompt,
-    }));
-  };
-  const resetEditingPrompt = () => {
-    setEditingPrompt({ ...INITIAL_EDITING_PROMPT });
   };
 
   return (

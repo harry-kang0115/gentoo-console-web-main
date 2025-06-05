@@ -6,11 +6,22 @@ import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
 import { CreatePromptModal } from './CreatePromptModal';
 
+const INITIAL_EDITING_PROMPT = {
+  id: '',
+  templateCode: '',
+  type: '',
+  conditionText: '',
+  exampleText: '',
+  answerText: '',
+  slots: [],
+};
+
 export const AgentBuilder = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
+  const [editingPrompt, setEditingPrompt] = useState(INITIAL_EDITING_PROMPT);
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -35,11 +46,21 @@ export const AgentBuilder = () => {
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
 
+  const updateEditingPrompt = (prompt) => {
+    setEditingPrompt((prev) => ({
+      ...prev,
+      ...prompt,
+    }));
+  };
+  const resetEditingPrompt = () => {
+    setEditingPrompt({ ...INITIAL_EDITING_PROMPT });
+  };
   const openPromptModal = () => {
     setIsPromptModalOpen(true);
   };
   const closePromptModal = () => {
     setIsPromptModalOpen(false);
+    resetEditingPrompt();
   };
 
   const handleClickToggle = (e) => {
@@ -197,7 +218,12 @@ export const AgentBuilder = () => {
           </div>
         )}
         <div className='spacing-48' />
-        {isPromptVisible && <CustomPrompt openPromptModal={openPromptModal} />}
+        <CustomPrompt
+          openPromptModal={openPromptModal}
+          editingPrompt={editingPrompt}
+          setEditingPrompt={setEditingPrompt}
+          updateEditingPrompt={updateEditingPrompt}
+        />
       </div>
       {getChatPreview()}
       <button
@@ -219,6 +245,10 @@ export const AgentBuilder = () => {
       </button>
       {isPromptModalOpen && (
         <CreatePromptModal
+          editingPrompt={editingPrompt}
+          setEditingPrompt={setEditingPrompt}
+          updateEditingPrompt={updateEditingPrompt}
+          resetEditingPrompt={resetEditingPrompt}
           isPromptModalOpen={isPromptModalOpen}
           setIsPromptModalOpen={setIsPromptModalOpen}
           closePromptModal={closePromptModal}
