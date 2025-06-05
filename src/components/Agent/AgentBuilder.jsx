@@ -230,7 +230,8 @@ export const AgentBuilder = () => {
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
       <div className={chatPreviewStyle.AgentToggle__Container}>
-        {!isPromptVisible && (
+        {/* 제거 예정 */}
+        {/* {!isPromptVisible && (
           <div className={chatPreviewStyle.AgentToggle__Wrap}>
             <div className={`${tabStatus[0]} toggle-mobile`} onClick={handleClickToggle}>
               <img
@@ -261,7 +262,7 @@ export const AgentBuilder = () => {
               <p className='h14 toggle-desktop'>데스크탑</p>
             </div>
           </div>
-        )}
+        )} */}
         <div className='spacing-48' />
         <CustomPrompt
           guildlines={guildlines}

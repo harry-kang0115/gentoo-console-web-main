@@ -3,6 +3,7 @@ import customPromptStyle from '../../style/customPrompt.module.scss';
 import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
 import { PromptEditor } from './PromptEditor';
+import { TEMPLATE_ICON_MAP } from '../../data/promptData';
 
 export const CreatePromptModal = (props) => {
   const {
@@ -120,6 +121,7 @@ export const PromptTemplates = (props) => {
           {basicPromptTemplates?.map((template, index) => (
             <TemplateCard
               key={index}
+              templateCode={template?.templateCode}
               conditionText={template?.conditionText}
               onClick={() => handleClickTemplate(template)}
             />
@@ -135,6 +137,7 @@ export const PromptTemplates = (props) => {
           {productPromptTemplates?.map((template, index) => (
             <TemplateCard
               key={index}
+              templateCode={template?.templateCode}
               conditionText={template?.conditionText}
               onClick={() => handleClickTemplate(template)}
             />
@@ -150,6 +153,7 @@ export const PromptTemplates = (props) => {
           {csPromptTemplates?.map((template, index) => (
             <TemplateCard
               key={index}
+              templateCode={template?.templateCode}
               conditionText={template?.conditionText}
               onClick={() => handleClickTemplate(template)}
             />
@@ -161,11 +165,14 @@ export const PromptTemplates = (props) => {
 };
 
 export const TemplateCard = (props) => {
-  const { conditionText, onClick } = props;
+  const { conditionText, templateCode, onClick } = props;
+  console.log('templateCode', templateCode);
+  const iconSrc = TEMPLATE_ICON_MAP[templateCode] || TEMPLATE_ICON_MAP.default;
+
   return (
     <button type='button' className={customPromptStyle.TemplateCard} onClick={onClick}>
       <div className={customPromptStyle.TemplateCard__IconWrap}>
-        <img src='/img/units/sparkles.png' width={20} height={20} alt='sparkles' />
+        <img src={iconSrc} width={20} height={20} alt='template-icon' />
       </div>
       <div className={customPromptStyle.TemplateCard__Content}>
         <p className={customPromptStyle.TemplateCard__Title}>{conditionText}</p>
