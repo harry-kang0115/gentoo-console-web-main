@@ -69,7 +69,8 @@ export const AgentBuilder = () => {
   const basicGuideline = guildlines?.basicSettingData;
 
   const updateGuildlineMutation = useMutation({
-    mutationFn: ({ type, payload }) => updateCustomPrompt(type, payload),
+    mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
+      updateCustomPrompt(type, payload, prevIntroducton, prevPersona),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
@@ -268,6 +269,8 @@ export const AgentBuilder = () => {
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           updateEditingPrompt={updateEditingPrompt}
+          updateGuildlineMutation={updateGuildlineMutation}
+          deleteGuildlineMutation={deleteGuildlineMutation}
         />
       </div>
       {getChatPreview()}

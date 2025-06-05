@@ -57,6 +57,7 @@ export const CreatePromptModal = (props) => {
           resetEditingPrompt={resetEditingPrompt}
           closePromptModal={closePromptModal}
           updateGuildlineMutation={updateGuildlineMutation}
+          basicGuideline={basicGuideline}
         />
       ) : (
         <PromptTemplates
@@ -84,7 +85,8 @@ export const PromptTemplates = (props) => {
       `http://localhost:3000/api/custom-prompt-templates/${template.templateCode}?locale=ko`,
     );
     const templateData = await response.json();
-    const isBasicGuidelineClicked = templateData?.type === 'company' || templateData?.type === 'persona';
+    const isBasicGuidelineClicked =
+      templateData?.type === 'company' || templateData?.type === 'persona';
 
     updateEditingPrompt({
       id: isBasicGuidelineClicked ? basicGuideline?.id : null,
