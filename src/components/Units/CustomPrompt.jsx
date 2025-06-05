@@ -1,11 +1,6 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
-import {
-  fetchCustomPrompt,
-  updateCustomPrompt,
-  deleteCustomPrompt,
-} from '../../apis/api/experiments/api';
+import { updateCustomPrompt, deleteCustomPrompt } from '../../apis/api/experiments/api';
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
@@ -14,14 +9,13 @@ import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
 
 const CustomPrompt = (props) => {
-  const { openPromptModal, editingPrompt, setEditingPrompt, updateEditingPrompt } = props;
+  const { guildlines, openPromptModal, editingPrompt, setEditingPrompt, updateEditingPrompt } =
+    props;
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [deleteListId, setDeleteListId] = useState(null);
   const [deleteListType, setDeleteListType] = useState(null);
-  const queryClient = useQueryClient();
 
-  const shopId = sessionStorage.getItem('sid');
   const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
     configType: '',
     configList: [],
@@ -33,49 +27,6 @@ const CustomPrompt = (props) => {
   //   customerServiceSettingData: { current: 0, limit: limitPromptAmount.customerServiceSettingData },
   //   total: { current: 0, limit: limitPromptAmount.total },
   // });
-
-  const {
-    data: guildlines,
-    isLoading,
-    isError,
-  } = useQuery({
-    queryKey: ['guidelines', shopId],
-    queryFn: () => fetchCustomPrompt(shopId),
-    enabled: !!shopId,
-    staleTime: 1000 * 60 * 5,
-    gcTime: 1000 * 60 * 10,
-    refetchOnWindowFocus: false,
-  });
-
-  const updateGuildlineMutation = useMutation({
-    mutationFn: ({ type, payload }) => updateCustomPrompt(type, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries(['guidelines', shopId]);
-      // 토스트 등 추가 처리
-    },
-    onError: (err) => {
-      // 에러 토스트 등
-    },
-  });
-
-  const deleteGuildlineMutation = useMutation({
-    mutationFn: (id) => deleteCustomPrompt(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries(['guidelines', shopId]);
-      // 토스트 등 추가 처리
-    },
-    onError: (err) => {
-      // 에러 토스트 등
-    },
-  });
-
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  if (isError) {
-    return <div>Error</div>;
-  }
 
   const basicSettingData = guildlines?.basicSettingData;
   const introductionGuildline = guildlines?.basicSettingData?.introduction;

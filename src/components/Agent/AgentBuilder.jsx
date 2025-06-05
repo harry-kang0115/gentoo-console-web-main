@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
 import { CreatePromptModal } from './CreatePromptModal';
+import {
+  fetchCustomPrompt,
+  updateCustomPrompt,
+  deleteCustomPrompt,
+} from '../../apis/api/experiments/api';
 
 const INITIAL_EDITING_PROMPT = {
   id: '',
@@ -45,6 +51,42 @@ export const AgentBuilder = () => {
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
+  const shopId = sessionStorage.getItem('sid');
+  const queryClient = useQueryClient();
+  const {
+    data: guildlines,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['guidelines', shopId],
+    queryFn: () => fetchCustomPrompt(shopId),
+    enabled: !!shopId,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 10,
+    refetchOnWindowFocus: false,
+  });
+
+  const updateGuildlineMutation = useMutation({
+    mutationFn: ({ type, payload }) => updateCustomPrompt(type, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['guidelines', shopId]);
+      // 토스트 등 추가 처리
+    },
+    onError: (err) => {
+      // 에러 토스트 등
+    },
+  });
+
+  const deleteGuildlineMutation = useMutation({
+    mutationFn: (id) => deleteCustomPrompt(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['guidelines', shopId]);
+      // 토스트 등 추가 처리
+    },
+    onError: (err) => {
+      // 에러 토스트 등
+    },
+  });
 
   const updateEditingPrompt = (prompt) => {
     setEditingPrompt((prev) => ({
@@ -219,6 +261,7 @@ export const AgentBuilder = () => {
         )}
         <div className='spacing-48' />
         <CustomPrompt
+          guildlines={guildlines}
           openPromptModal={openPromptModal}
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
