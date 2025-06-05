@@ -73,10 +73,9 @@ export const AgentBuilder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
-      // 토스트 등 추가 처리
     },
     onError: (err) => {
-      // 에러 토스트 등
+      console.log('updateGuildlineMutation error', err);
     },
   });
 
@@ -87,7 +86,7 @@ export const AgentBuilder = () => {
       // 토스트 등 추가 처리
     },
     onError: (err) => {
-      // 에러 토스트 등
+      console.log('deleteGuildlineMutation error', err);
     },
   });
 
