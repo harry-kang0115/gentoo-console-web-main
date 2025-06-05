@@ -15,9 +15,8 @@ export const fetchCustomPrompt = async (shopId) => {
   }
 };
 
-export const updateCustomPrompt = async (type, payload) => {
+export const updateCustomPrompt = async (type, payload, prevIntroducton, prevPersona) => {
   const shopId = sessionStorage.getItem('sid');
-  const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
   let basicPayload = {};
   if (payload.id === 'null') {
     payload.id = null;
@@ -30,11 +29,11 @@ export const updateCustomPrompt = async (type, payload) => {
       introduction:
         payload.type === 'company'
           ? payload.answer
-          : promptDataDeployed?.basicSettingData[0]?.condition,
+          : prevIntroducton,
       persona:
         payload.type === 'persona'
           ? payload.answer
-          : promptDataDeployed?.basicSettingData[1]?.condition,
+          : prevPersona,
     };
   }
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
