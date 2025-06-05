@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-export const fetchCustomPrompt = async () => {
-  const shopId = sessionStorage.getItem('sid');
+export const fetchCustomPrompt = async (shopId) => {
   try {
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
