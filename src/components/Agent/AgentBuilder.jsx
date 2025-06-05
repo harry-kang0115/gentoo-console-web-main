@@ -6,12 +6,12 @@ import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
 import { CreatePromptModal } from './CreatePromptModal';
 
-export const ChatPreview = () => {
+export const AgentBuilder = () => {
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
-  const [isTestModalOpen, setIsTestModalOpen] = useState(false);
+  const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
   const navigate = useNavigate();
 
   if (isOnboardingDone === null) {
@@ -35,6 +35,10 @@ export const ChatPreview = () => {
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
+
+  const openPromptModal = () => {
+    setIsPromptModalOpen(true);
+  };
 
   const handleClickToggle = (e) => {
     const selectedId = e.target.className;
@@ -190,13 +194,13 @@ export const ChatPreview = () => {
             </div>
           </div>
         )}
-        {getChatPreview()}
+        <div className='spacing-48' />
+        {isPromptVisible && <CustomPrompt openPromptModal={openPromptModal} />}
       </div>
-      {isPromptVisible && <CustomPrompt />}
-
+      {getChatPreview()}
       <button
         type='button'
-        onClick={() => setIsTestModalOpen(true)}
+        onClick={openPromptModal}
         style={{
           position: 'fixed',
           bottom: '20px',
@@ -211,10 +215,10 @@ export const ChatPreview = () => {
       >
         테스트 모달 열기
       </button>
-      {isTestModalOpen && (
+      {isPromptModalOpen && (
         <CreatePromptModal
-          isTestModalOpen={isTestModalOpen}
-          setIsTestModalOpen={setIsTestModalOpen}
+          isPromptModalOpen={isPromptModalOpen}
+          setIsPromptModalOpen={setIsPromptModalOpen}
         />
       )}
     </div>

@@ -2,7 +2,7 @@ import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import { Provider } from 'react-redux';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
-import { ChatPreview } from './components/Agent/ChatPreview.jsx';
+import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
@@ -37,7 +37,7 @@ const routes = [
     children: [
       {
         path: '',
-        element: <ChatPreview />,
+        element: <AgentBuilder />,
       },
       {
         path: 'dashboard',
