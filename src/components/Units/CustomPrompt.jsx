@@ -27,17 +27,8 @@ const CustomPrompt = (props) => {
   };
   const updateDeleteTargetGuideline = (id, type) => {
     openDeleteModal();
-    console.log('updateDeleteTarget', id, type);
     setDeleteTargetGuideline({ id, type });
   };
-  // const [deleteListId, setDeleteListId] = useState(null);
-  // const [deleteListType, setDeleteListType] = useState(null);
-
-  // const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
-  //   configType: '',
-  //   configList: [],
-  //   listIndex: 0,
-  // };
 
   const basicSettingData = guildlines?.basicSettingData;
   const introductionGuildline = guildlines?.basicSettingData?.introduction;
@@ -50,18 +41,8 @@ const CustomPrompt = (props) => {
   const totalPromptCount = basicPromptCount + productPromptCount + customerServicePromptCount;
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
-    console.log('deleteTarget', deleteTarget);
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
 
-    // if (configType === 'basicSettingData') {
-    //   const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-    //   const payload =
-    //     listType === 'company'
-    //       ? promptDataDeployed.basicSettingData[0]
-    //       : promptDataDeployed.basicSettingData[1];
-    //   payload.id = id;
-    //   payload.activated = Boolean(false);
-    //   payload.condition = '';
     if (isBasicGuideline) {
       const payload = {
         id: deleteTarget.id,
@@ -82,7 +63,6 @@ const CustomPrompt = (props) => {
   };
 
   const handleEditGuildlineClick = (prevGuildline) => {
-    console.log('prevGuildline', prevGuildline);
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
     openPromptModal();
@@ -121,9 +101,14 @@ const CustomPrompt = (props) => {
             </p>
           </div>
           <div className='spacing-12' />
-          <p className='h10 fc-gray-600'>
-            가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
-          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <p className='h10 fc-gray-500'>
+              젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+            </p>
+            <p className='h10 fc-gray-500'>
+              가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+            </p>
+          </div>
         </div>
         <AddButton text='가이드라인 추가' style={{ width: '180px' }} onClick={openPromptModal} />
       </div>
