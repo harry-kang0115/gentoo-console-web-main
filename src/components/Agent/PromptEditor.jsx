@@ -31,7 +31,13 @@ const options = [
 ];
 
 export const PromptEditor = (props) => {
-  const { editingPrompt, setEditingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
+  const {
+    editingPrompt,
+    setEditingPrompt,
+    resetEditingPrompt,
+    updateGuildlineMutation,
+    basicGuideline,
+  } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -58,7 +64,7 @@ export const PromptEditor = (props) => {
       ...promptInput,
       activated: true,
     };
-
+    console.log('저장', { type: promptSettinType, payload });
     updateGuildlineMutation.mutate({
       type: promptSettinType,
       payload,

@@ -8,7 +8,13 @@ import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
 
 const CustomPrompt = (props) => {
-  const { guildlines, openPromptModal, updateEditingPrompt, updateGuildlineMutation, deleteGuildlineMutation } = props;
+  const {
+    guildlines,
+    openPromptModal,
+    updateEditingPrompt,
+    updateGuildlineMutation,
+    deleteGuildlineMutation,
+  } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
@@ -256,7 +262,9 @@ const GuildlineItem = (props) => {
         {title}
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <p className='h10 fc-gray-600' onClick={onClickGuildline}>{content.slice(0, 70)}</p>
+        <p className='h10 fc-gray-600' onClick={onClickGuildline}>
+          {content.slice(0, 70)}
+        </p>
         <img
           src='/img/units/trashcan-icon-g500.png'
           width={20}
