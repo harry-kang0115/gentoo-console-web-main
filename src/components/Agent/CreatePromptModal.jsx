@@ -166,7 +166,6 @@ export const PromptTemplates = (props) => {
 
 export const TemplateCard = (props) => {
   const { conditionText, templateCode, onClick } = props;
-  console.log('templateCode', templateCode);
   const iconSrc = TEMPLATE_ICON_MAP[templateCode] || TEMPLATE_ICON_MAP.default;
 
   return (
