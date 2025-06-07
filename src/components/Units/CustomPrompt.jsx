@@ -6,6 +6,7 @@ import Toast from '../Units/Toast';
 // import { SquaredAccodianList } from './Accodian';
 import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
+import unitsStyle from '../../style/units.module.css';
 
 const CustomPrompt = (props) => {
   const {
@@ -127,10 +128,7 @@ const CustomPrompt = (props) => {
         <AddButton text='가이드라인 추가' style={{ width: '180px' }} onClick={openPromptModal} />
       </div>
       <div className='spacing-12' />
-      <div
-        className='Divider'
-        style={{ margin: '0 auto', width: '755px', height: '1px', backgroundColor: '#E0E0E0' }}
-      />
+      <div className={unitsStyle.Divider} />
       <div
         style={{
           width: '100%',
