@@ -26,14 +26,8 @@ export const updateCustomPrompt = async (type, payload, prevIntroducton, prevPer
     basicPayload = {
       id: payload.id || null,
       activated: Boolean(payload.activated),
-      introduction:
-        payload.type === 'company'
-          ? payload.answer
-          : prevIntroducton,
-      persona:
-        payload.type === 'persona'
-          ? payload.answer
-          : prevPersona,
+      introduction: payload.type === 'company' ? payload.answer : prevIntroducton,
+      persona: payload.type === 'persona' ? payload.answer : prevPersona,
     };
   }
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
