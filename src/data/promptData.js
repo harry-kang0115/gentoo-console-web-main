@@ -1,24 +1,24 @@
 export const TEMPLATE_ICON_MAP = {
-  't-001': '/img/chatPreview/domain.svg',                // 회사소개
-  't-002': '/img/chatPreview/account_circle.svg',        // 페르소나설정
-  't-003': '/img/chatPreview/local_shipping.svg',        // 배송
-  't-004': '/img/chatPreview/feature_search.svg',        // 반품
+  't-001': '/img/chatPreview/domain.svg', // 회사소개
+  't-002': '/img/chatPreview/account_circle.svg', // 페르소나설정
+  't-003': '/img/chatPreview/local_shipping.svg', // 배송
+  't-004': '/img/chatPreview/feature_search.svg', // 반품
   't-005': '/img/chatPreview/featured_seasonal_and_gifts.svg', // 환불
-  't-006': '/img/chatPreview/support_agent.svg',         // 고객센터
-  't-007': '/img/chatPreview/local_mall.svg',            // 결제
-  't-008': '/img/chatPreview/phone_forwarded.svg',       // 유선 전화 연결
-  't-009': '/img/chatPreview/support_agent.svg',         // A/S 문의
-  't-010': '/img/chatPreview/login.svg',                 // 회원가입 안내
-  't-011': '/img/chatPreview/category.svg',              // 카테고리별 필수 안내 사항
-  't-012': '/img/chatPreview/checklist.svg',             // 답변 내 주의문구 포함
-  't-013': '/img/chatPreview/apparel.svg',               // 의류 사이즈 안내
-  't-014': '/img/chatPreview/description.svg',           // 특정 키워드별 후속 질문을 통한 추천 상품 구체화
-  't-015': '/img/chatPreview/release_alert.svg',         // 프로모션 안내 시 주의사항
+  't-006': '/img/chatPreview/support_agent.svg', // 고객센터
+  't-007': '/img/chatPreview/local_mall.svg', // 결제
+  't-008': '/img/chatPreview/phone_forwarded.svg', // 유선 전화 연결
+  't-009': '/img/chatPreview/support_agent.svg', // A/S 문의
+  't-010': '/img/chatPreview/login.svg', // 회원가입 안내
+  't-011': '/img/chatPreview/category.svg', // 카테고리별 필수 안내 사항
+  't-012': '/img/chatPreview/checklist.svg', // 답변 내 주의문구 포함
+  't-013': '/img/chatPreview/apparel.svg', // 의류 사이즈 안내
+  't-014': '/img/chatPreview/description.svg', // 특정 키워드별 후속 질문을 통한 추천 상품 구체화
+  't-015': '/img/chatPreview/release_alert.svg', // 프로모션 안내 시 주의사항
   't-016': '/img/chatPreview/featured_seasonal_and_gifts.svg', // 프로모션 정보
-  't-017': '/img/chatPreview/feature_search.svg',        // 제품 라인업 안내
-  't-018': '/img/chatPreview/chat_error.svg',            // 고객의 질문과 관련된 정확한 정보가 없는 경우
-  't-019': '/img/chatPreview/auto_stories.svg',          // 주요 용어 정리
-  default: '/img/chatPreview/auto_stories.svg',          // 기본값
+  't-017': '/img/chatPreview/feature_search.svg', // 제품 라인업 안내
+  't-018': '/img/chatPreview/chat_error.svg', // 고객의 질문과 관련된 정확한 정보가 없는 경우
+  't-019': '/img/chatPreview/auto_stories.svg', // 주요 용어 정리
+  default: '/img/chatPreview/auto_stories.svg', // 기본값
 };
 
 export const LIMIT_PROMPT_AMOUNT = {
