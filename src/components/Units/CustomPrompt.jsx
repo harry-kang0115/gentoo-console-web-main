@@ -179,18 +179,6 @@ const CustomPrompt = (props) => {
             onClickDeleteButton={updateDeleteTargetGuideline}
           />
         )}
-        {/* <SquaredAccodianList
-            accodianUIConfig={accodianUIConfig}
-            mode={mode}
-            setMode={setMode}
-            setPromptDataUpdateState={setPromptDataUpdateState}
-            promptAmount={promptAmount}
-            setIsDeleteModalVisible={setIsDeleteModalVisible}
-            setIsEditModalVisible={setIsEditModalVisible}
-            setDeleteListId={setDeleteListId}
-            setDeleteListType={setDeleteListType}
-            setIsToastVisible={setIsToastVisible}
-          /> */}
       </div>
       {isToastVisible && (
         <div className={customPromptStyle.Toast__Container}>
