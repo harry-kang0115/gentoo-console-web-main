@@ -7,6 +7,7 @@ import Toast from '../Units/Toast';
 import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 const CustomPrompt = (props) => {
   const {
@@ -17,6 +18,7 @@ const CustomPrompt = (props) => {
     deleteGuildlineMutation,
     isUnderWidthLimit,
   } = props;
+  const { t } = useTranslation();
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({

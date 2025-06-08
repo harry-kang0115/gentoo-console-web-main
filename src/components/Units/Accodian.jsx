@@ -16,6 +16,7 @@ export const TopAccodian = (props) => {
     noticeBannerProps,
     compProps,
   } = props;
+  const { t } = useTranslation();
   const arrowRightUrl = '/img/units/accodian_arrow_right.png';
   const arrowDownUrl = '/img/units/accodian_arrow_down.png';
   const isContentOpen = compProps.isContentOpen;
@@ -135,6 +136,7 @@ export const SquaredAccodianList = (props) => {
 
   const AccodianEditor = (props) => {
     const { setPromptDataUpdateState } = props;
+    const { t } = useTranslation();
     const { configType, configList, listIndex } = JSON.parse(
       sessionStorage.getItem('clickedListInfo'),
     );
