@@ -1,9 +1,6 @@
 import { ErrorMessage } from '../../components/Units/Alerts.jsx';
 
-export const getErrorMessage = (location, t) => {
-  // Return null if t is not defined
-  if (!t) return null;
-
+export const getErrorMessage = (location) => {
   // temp exceptional for dlst
   const partnerType = sessionStorage.getItem('ptt');
   if (partnerType === 'dlst') return null;
