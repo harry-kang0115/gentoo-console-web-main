@@ -61,28 +61,28 @@ const Login = (props) => {
             console.warn('StepBy SDK not found');
           }
           // Zendesk
-          if (window.zE) {
-            window.zE('messenger', 'loginUser',
-              /* function (callback) {
-                fetchJwtToken()
-                  .then(token => {
-                    callback(token)
-                  })
-                  .catch(error => {
-                    console.error('Failed to fetch new JWT:', error);
-                  });
-              }, */
-              function (callback) {
-                callback(res.zendeskJwtToken);
-              },
-              function loginCallback(error) {
-                if (error) {
-                  const { type, reason, message } = error;
-                  console.warn('Zendesk Login Error', type, reason, message);
-                }
-              },
-            );
-          }
+          // if (window.zE) {
+          //   window.zE('messenger', 'loginUser',
+          //     /* function (callback) {
+          //       fetchJwtToken()
+          //         .then(token => {
+          //           callback(token)
+          //         })
+          //         .catch(error => {
+          //           console.error('Failed to fetch new JWT:', error);
+          //         });
+          //     }, */
+          //     function (callback) {
+          //       callback(res.zendeskJwtToken);
+          //     },
+          //     function loginCallback(error) {
+          //       if (error) {
+          //         const { type, reason, message } = error;
+          //         console.warn('Zendesk Login Error', type, reason, message);
+          //       }
+          //     },
+          //   );
+          // }
           fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId).then((res) => {
             sessionStorage.setItem('cptres', JSON.stringify(res));
             const customPromptFeature = res.find((feature) => feature.key === 'customPrompt');
@@ -99,7 +99,7 @@ const Login = (props) => {
 
   return (
     <>
-      <ZendeskController />
+      {/* <ZendeskController /> */}
       <div className={loginStyle.Login__Container}>
         <div className={loginStyle.Login__Left}>
           <div className={loginStyle.Login__ImageWrap}>
