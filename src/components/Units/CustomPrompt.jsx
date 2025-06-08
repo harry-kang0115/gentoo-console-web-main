@@ -1,189 +1,200 @@
-import { useEffect, useState } from 'react';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
-import {
-  deleteCustomPrompt,
-  fetchCustomPrompt,
-  updateCustomPrompt,
-} from '../../apis/api/experiments/api';
-import { accodianUIConfig, limitPromptAmount } from '../../data/promptData';
-import { customPromptDataInitial } from '../../data/promptData.js';
-import { usePreventClose } from '../../hooks/usePreventClose.js';
+import { useState } from 'react';
+
+import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
-import { SquaredAccodianList } from './Accodian';
-import { ConfirmModal, InfoModal } from './Modal';
+import { ConfirmModal } from './Modal';
+import AddButton from './AddButton.jsx';
+import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 
 const CustomPrompt = (props) => {
+  const {
+    guildlines,
+    openPromptModal,
+    updateEditingPrompt,
+    updateGuildlineMutation,
+    deleteGuildlineMutation,
+    isUnderWidthLimit,
+  } = props;
   const { t } = useTranslation();
-  const [isDockOpen, setIsDockOpen] = useState(true);
-  const [enabledDeploy, setEnabledDeploy] = useState(false);
-  const [mode, setMode] = useState({
-    basicSettingData: 'list',
-    productSettingData: 'list',
-    customerServiceSettingData: 'list',
-    isEditing: false,
-  });
-  const [showTooltip, setShowTooltip] = useState(false);
-  const [promptDataUpdateState, setPromptDataUpdateState] = useState(false);
-  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
-  const [isEditModalVisible, setIsEditModalVisible] = useState(false);
   const [isToastVisible, setIsToastVisible] = useState(false);
-  const [deleteListId, setDeleteListId] = useState(null);
-  const [deleteListType, setDeleteListType] = useState(null);
-  const clickedListInfo = JSON.parse(sessionStorage.getItem('clickedListInfo')) || {
-    configType: '',
-    configList: [],
-    listIndex: 0,
-  };
-  const [promptAmount, setPromptAmount] = useState({
-    basicSettingData: { current: 0, limit: limitPromptAmount.basicSettingData },
-    productSettingData: { current: 0, limit: limitPromptAmount.productSettingData },
-    customerServiceSettingData: { current: 0, limit: limitPromptAmount.customerServiceSettingData },
-    total: { current: 0, limit: limitPromptAmount.total },
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
+    id: null,
+    type: null,
   });
 
-  // 창 닫기 (document navigation) 감지 blocker
-  usePreventClose({ unsavedChanges: mode.isEditing });
-
-  // 라우팅 네비게이션 blocker
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      mode.isEditing && currentLocation.pathname !== nextLocation.pathname,
-  );
-
-  const handleConfirm = () => {
-    blocker.proceed();
-    setMode({ ...mode, isEditing: false });
+  const openDeleteModal = () => {
+    setIsDeleteModalVisible(true);
+  };
+  const updateDeleteTargetGuideline = (id, type) => {
+    openDeleteModal();
+    setDeleteTargetGuideline({ id, type });
   };
 
-  useEffect(() => {
-    fetchCustomPrompt().then((data) => {
-      if (data.basicSettingData?.activated) {
-        setEnabledDeploy(true);
-      } else {
-        setEnabledDeploy(false);
-      }
+  const basicSettingData = guildlines?.basicSettingData;
+  const introductionGuildline = guildlines?.basicSettingData?.introduction;
+  const personaGuildline = guildlines?.basicSettingData?.persona;
+  const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
+  const productGuildlines = guildlines?.productSettingData;
+  const productPromptCount = productGuildlines?.length || 0;
+  const customerServiceGuildlines = guildlines?.customerServiceSettingData;
+  const customerServicePromptCount = customerServiceGuildlines?.length || 0;
+  const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
+  const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
 
-      const promptDataDeployed = {
-        basicSettingData: data.basicSettingData
-          ? [
-              {
-                id: data.basicSettingData.id,
-                type: 'company',
-                activated: data.basicSettingData.activated,
-                condition: data.basicSettingData.introduction,
-                answer: '',
-              },
-              {
-                id: data.basicSettingData.id,
-                type: 'persona',
-                activated: data.basicSettingData.activated,
-                condition: data.basicSettingData.persona,
-                answer: '',
-              },
-            ]
-          : customPromptDataInitial.basicSettingData,
-        productSettingData: data.productSettingData || [],
-        customerServiceSettingData: data.customerServiceSettingData || [],
+  const handleDeleteGuidelineClick = (deleteTarget) => {
+    const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
+
+    if (isBasicGuideline) {
+      const payload = {
+        id: deleteTarget.id,
+        type: deleteTarget.type,
+        condition: '',
+        answer: '',
+        activated: false,
       };
-      sessionStorage.setItem('prompt-data-deployed', JSON.stringify(promptDataDeployed));
-
-      const newPromptAmount = {
-        basicSettingData: {
-          current:
-            Number(data?.basicSettingData?.introduction.length > 0) +
-            Number(data?.basicSettingData?.persona.length > 0),
-          limit: limitPromptAmount.basicSettingData,
-        },
-        productSettingData: {
-          current: data?.productSettingData?.length || 0,
-          limit: limitPromptAmount.productSettingData,
-        },
-        customerServiceSettingData: {
-          current: data?.customerServiceSettingData?.length || 0,
-          limit: limitPromptAmount.customerServiceSettingData,
-        },
-      };
-
-      newPromptAmount.total = {
-        current:
-          newPromptAmount.basicSettingData.current +
-          newPromptAmount.productSettingData.current +
-          newPromptAmount.customerServiceSettingData.current,
-        limit: limitPromptAmount.total,
-      };
-
-      setPromptAmount(newPromptAmount);
-      setPromptDataUpdateState(false);
-    });
-  }, [isDockOpen, promptDataUpdateState]);
-
-  const handleDeleteAccodian = (configType, listType, id) => {
-    if (configType === 'basicSettingData') {
-      const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
-      const payload =
-        listType === 'company'
-          ? promptDataDeployed.basicSettingData[0]
-          : promptDataDeployed.basicSettingData[1];
-      payload.id = id;
-      payload.activated = Boolean(false);
-      payload.condition = '';
-
-      updateCustomPrompt(configType, payload);
-      setTimeout(() => {
-        setPromptDataUpdateState(true);
-      }, 100);
+      updateGuildlineMutation.mutate({
+        type: 'basicSettingData',
+        payload,
+        prevIntroducton: basicSettingData?.introduction,
+        prevPersona: basicSettingData?.persona,
+      });
     } else {
-      deleteCustomPrompt(id)
-        .then((res) => {
-          setTimeout(() => {
-            setPromptDataUpdateState(true);
-            sessionStorage.setItem(
-              'clickedListInfo',
-              JSON.stringify({
-                configType: '',
-                configList: [],
-                listIndex: 0,
-              }),
-            );
-          }, 100);
-        })
-        .catch((err) => {
-          console.log('err', err);
-        });
+      deleteGuildlineMutation.mutate(deleteTarget.id);
     }
   };
 
+  const handleEditGuildlineClick = (prevGuildline) => {
+    const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
+
+    openPromptModal();
+    updateEditingPrompt({
+      id: prevGuildline.id,
+      type: prevGuildline.type,
+      conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
+      answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
+      exampleText: isBasicGuildline ? prevGuildline.exampleText : prevGuildline.answer,
+    });
+  };
+
   return (
-    <div style={{ width: isDockOpen ? '100%' : '0%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
-      {blocker.state === 'blocked' && (
+    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '32px 0' }}>
+      <div
+        style={{
+          width: '100%',
+          height: 'fit-content',
+          display: 'flex',
+          justifyContent: 'space-between',
+          padding: '12px 32px',
+        }}
+      >
         <div
           style={{
-            position: 'fixed',
-            top: '0',
-            left: '0',
             width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 1000,
+            height: 'fit-content',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            flexDirection: 'column',
           }}
         >
-          <ConfirmModal
-            title={t('customPrompt.saveChanges')}
-            subText={t('customPrompt.saveChangesDesc')}
-            submitFunc={handleConfirm}
-            cancelFunc={() => blocker.reset()}
-            setIsModalVisible={() => {}}
-            confirmText={t('customPrompt.saveChangesBtn')}
-            cancelText={t('customPrompt.saveChangesCancel')}
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <p className='h6 fc-gray-700'>가이드라인</p>
+            <p className='h12 fc-gray-500'>
+              {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+            </p>
+          </div>
+          <div className='spacing-12' />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <p className='h10 fc-gray-500'>
+              젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+            </p>
+            <p className='h10 fc-gray-500'>
+              가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+            </p>
+          </div>
+        </div>
+        {!isOverGuildlineCountLimit && (
+          <AddButton
+            text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+            style={{ width: isUnderWidthLimit ? 'fit-content' : '180px' }}
+            onClick={openPromptModal}
+            disabled={isOverGuildlineCountLimit}
+          />
+        )}
+      </div>
+      <div className='spacing-12' />
+      <div className={unitsStyle.Divider} />
+      <div
+        style={{
+          width: '100%',
+          maxHeight: '70vh',
+          padding: '12px 32px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          overflowY: 'auto',
+        }}
+      >
+        {introductionGuildline && (
+          <GuildlineItem
+            title='회사 소개'
+            content={introductionGuildline}
+            onClickGuildline={() =>
+              handleEditGuildlineClick({
+                id: basicSettingData.id,
+                type: 'company',
+                conditionText: '회사 소개',
+                answerText: introductionGuildline,
+                exampleText: introductionGuildline,
+              })
+            }
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'company')}
+          />
+        )}
+        {personaGuildline && (
+          <GuildlineItem
+            title='페르소나'
+            content={personaGuildline}
+            onClickGuildline={() =>
+              handleEditGuildlineClick({
+                id: basicSettingData.id,
+                type: 'persona',
+                conditionText: '페르소나',
+                answerText: personaGuildline,
+                exampleText: personaGuildline,
+              })
+            }
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
+          />
+        )}
+        {productGuildlines && (
+          <GuildlineList
+            items={productGuildlines}
+            onClickGuildline={handleEditGuildlineClick}
+            onClickDeleteButton={updateDeleteTargetGuideline}
+          />
+        )}
+        {customerServiceGuildlines && (
+          <GuildlineList
+            items={customerServiceGuildlines}
+            onClickGuildline={handleEditGuildlineClick}
+            onClickDeleteButton={updateDeleteTargetGuideline}
+          />
+        )}
+      </div>
+      {isToastVisible && (
+        <div className={customPromptStyle.Toast__Container}>
+          <Toast
+            status={'success'}
+            message={'성공적으로 업데이트 되었습니다'}
+            isLinkable={false}
+            isVisible={isToastVisible}
+            setIsVisible={setIsToastVisible}
           />
         </div>
       )}
-      {isDeleteModalVisible && deleteListId && (
+      {isDeleteModalVisible && deleteTargetGuideline.id && (
         <div
           style={{
             position: 'fixed',
@@ -202,9 +213,7 @@ const CustomPrompt = (props) => {
             title={t('customPrompt.deletePrompt')}
             subText={t('customPrompt.deletePromptDesc')}
             submitFunc={() => {
-              handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
-              setDeleteListId(null);
-              setDeleteListType(null);
+              handleDeleteGuidelineClick(deleteTargetGuideline);
             }}
             cancelFunc={() => setIsDeleteModalVisible(false)}
             setIsModalVisible={setIsDeleteModalVisible}
@@ -214,158 +223,61 @@ const CustomPrompt = (props) => {
           />
         </div>
       )}
-      {isEditModalVisible && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <InfoModal
-            title={t('customPrompt.editPrompt')}
-            subText={t('customPrompt.editPromptDesc')}
-            setIsModalVisible={setIsEditModalVisible}
-            confirmText={t('customPrompt.editPromptBtn')}
-          />
-        </div>
-      )}
-      <div
-        className={customPromptStyle.CustomPrompt__Container}
-        onMouseOver={(e) => {
-          e.target.style.backgroundColor = '#efefef';
-        }}
-        onMouseOut={(e) => {
-          e.target.style.backgroundColor = 'transparent';
-        }}
-        onClick={() => {
-          setIsDockOpen(!isDockOpen);
-        }}
-      >
+    </div>
+  );
+};
+
+const GuildlineItem = (props) => {
+  const { title, content, onClickGuildline, onClickDeleteButton } = props;
+  return (
+    <div
+      style={{
+        border: '1px solid #E0E0E0',
+        borderRadius: '8px',
+        padding: '18px 12px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+        cursor: 'pointer',
+      }}
+      onClick={onClickGuildline}
+    >
+      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }}>
+        {title}
+      </p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <p className='h10 fc-gray-600'>{content.slice(0, 70)}</p>
         <img
-          src={isDockOpen ? '/img/chatPreview/dock-open.png' : '/img/chatPreview/dock-close.png'}
-          width={24}
-          height={24}
-          alt='dock-open'
+          src='/img/units/trashcan-icon-g500.png'
+          width={20}
+          height={20}
+          className='pointer'
+          onClick={(e) => {
+            e.stopPropagation();
+            onClickDeleteButton();
+          }}
+          alt='trashcan-icon'
         />
       </div>
-      <div
-        className={customPromptStyle.CustomPrompt__DockContainer}
-        style={{
-          transform: isDockOpen ? 'translateX(0%)' : 'translateX(100%)',
-          transition: 'all 0.3s ease-in-out',
-        }}
-      >
-        <div
-          style={{
-            width: '100%',
-            height: 'fit-content',
-            display: 'flex',
-            justifyContent: 'space-between',
-            padding: '12px 32px',
-          }}
-        >
-          <div>
-            <div
-              style={{
-                width: '100%',
-                height: 'fit-content',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              <p className='h6 fc-gray-700'>{t('customPrompt.setCustomPrompt')}</p>
-              <div className='spacing-4' />
-              <div style={{ position: 'relative' }}>
-                <img
-                  src='/img/units/tooltip-icon-g300.png'
-                  width={24}
-                  height={24}
-                  onMouseOver={() => {
-                    setShowTooltip(true);
-                  }}
-                  onMouseLeave={() => {
-                    setShowTooltip(false);
-                  }}
-                  alt='tooltip-icon-g300'
-                />
-                {showTooltip && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '100%',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: 'fit-content',
-                      backgroundColor: '#222',
-                      padding: '14px',
-                      borderRadius: '10px',
-                      boxShadow: '0 4px 20px 0 rgba(0, 0, 0, 0.25)',
-                      zIndex: 5,
-                    }}
-                  >
-                    <p
-                      className='h10 fc-gray-400'
-                      style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
-                    >
-                      {t('customPrompt.setCustomPromptTip')}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-            <p className='h12 fc-gray-500'>
-              {promptAmount.total.current}/{limitPromptAmount.total}
-            </p>
-          </div>
-          {/* 배포하기 플로우 보류 */}
-          {/* <div>
-            <button
-              className={enabledDeploy ? customPromptStyle.CustomPrompt__Button__deploy : customPromptStyle.CustomPrompt__Button__deploy__disabled}
-              onClick={() => {
-                if (enabledDeploy) {
-                  setIsModalVisible(true);
-                }
-              }}
-            >
-              <p className={enabledDeploy ? 'h8 fc-white' : 'h8 fc-gray-500'}>배포하기 ▶︎</p>
-            </button>
-          </div> */}
-        </div>
-        <div style={{ width: '100%', height: 'fit-content', padding: '0px 32px' }}>
-          <SquaredAccodianList
-            accodianUIConfig={accodianUIConfig}
-            mode={mode}
-            setMode={setMode}
-            setPromptDataUpdateState={setPromptDataUpdateState}
-            promptAmount={promptAmount}
-            setIsDeleteModalVisible={setIsDeleteModalVisible}
-            setIsEditModalVisible={setIsEditModalVisible}
-            setDeleteListId={setDeleteListId}
-            setDeleteListType={setDeleteListType}
-            setIsToastVisible={setIsToastVisible}
-          />
-        </div>
-      </div>
-      {isToastVisible && (
-        <div className={customPromptStyle.Toast__Container}>
-          <Toast
-            status={'success'}
-            message={t('customPrompt.success')}
-            isLinkable={false}
-            isVisible={isToastVisible}
-            setIsVisible={setIsToastVisible}
-          />
-        </div>
-      )}
     </div>
+  );
+};
+
+const GuildlineList = (props) => {
+  const { items, onClickGuildline, onClickDeleteButton } = props;
+  return (
+    <>
+      {items.map((item) => (
+        <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <GuildlineItem
+            title={item.condition}
+            content={item.answer}
+            onClickGuildline={() => onClickGuildline(item)}
+            onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
+          />
+        </div>
+      ))}
+    </>
   );
 };
 

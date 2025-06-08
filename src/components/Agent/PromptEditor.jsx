@@ -1,0 +1,112 @@
+import { useState } from 'react';
+import unitsStyle from '../../style/units.module.css';
+import { ApplyButton } from '../Units/ApplyButton';
+import { CancelButton } from '../Units/CancelButton';
+import { Select } from '../Units/Select';
+import { switchGuildlineTypeForMutation } from '../../apis/api/utils';
+
+const CONFIG = {
+  condition: {
+    label: 'condition',
+    placeholder: 'Is this product only for kids?',
+    visible: true,
+    textLimit: 100,
+  },
+  answer: {
+    label: 'answer',
+    placeholder: `Penguin Switch is suitable for both children and adults, offering a variety of games.
+∙ Why recommend it for adults: Not only popular games like Penguin Run and Penguin Jump, but also fitness games are available.
+∙ It's a product that can be useful for all age groups!`,
+    height: '220px',
+    visible: true,
+    textLimit: 300,
+  },
+};
+
+const options = [
+  { value: 'company', label: 'Company' },
+  { value: 'persona', label: 'Persona' },
+  { value: 'cs', label: 'CS' },
+  { value: 'product', label: 'Product' },
+];
+
+export const PromptEditor = (props) => {
+  const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
+  const [promptInput, setPromptInput] = useState({
+    id: editingPrompt?.id,
+    type: editingPrompt?.type,
+    condition: editingPrompt?.conditionText,
+    answer: editingPrompt?.exampleText,
+    activated: true,
+  });
+  const enableSave = promptInput?.condition && promptInput?.answer;
+
+  const handleChangeEditorTextArea = (e) => {
+    const { id, value } = e.target;
+    setPromptInput({ ...promptInput, [id]: value });
+  };
+
+  const handleSaveEditor = () => {
+    const promptSettinType = switchGuildlineTypeForMutation(promptInput?.type);
+    const payload = {
+      ...promptInput,
+      activated: true,
+    };
+    updateGuildlineMutation.mutate({
+      type: promptSettinType,
+      payload,
+      prevIntroducton: basicGuideline?.introduction,
+      prevPersona: basicGuideline?.persona,
+    });
+  };
+
+  const handleChangePromptType = (type) => {
+    setPromptInput((prev) => ({
+      ...prev,
+      type,
+    }));
+  };
+
+  return (
+    <div>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        카테고리
+      </p>
+      <div className='spacing-12' />
+      <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
+      <div className='spacing-12' />
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        제목
+      </p>
+      <div className='spacing-12' />
+      <textarea
+        id={CONFIG.condition.label}
+        placeholder={CONFIG.condition.placeholder}
+        value={promptInput?.condition}
+        className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+        style={{ height: '45px', resize: 'none' }}
+        onChange={handleChangeEditorTextArea}
+        maxLength='100'
+      />
+      <div className='spacing-12' />
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        내용
+      </p>
+      <div className='spacing-12' />
+      <textarea
+        id={CONFIG.answer.label}
+        placeholder={CONFIG.answer.placeholder}
+        value={promptInput?.answer}
+        className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+        style={{ height: '300px', resize: 'none' }}
+        onChange={handleChangeEditorTextArea}
+        maxLength='500'
+      />
+      <div className='spacing-16' />
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
+        <CancelButton onClick={resetEditingPrompt} />
+        <ApplyButton enableSave={enableSave} onClick={handleSaveEditor} />
+      </div>
+    </div>
+  );
+};

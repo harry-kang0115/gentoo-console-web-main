@@ -9,7 +9,7 @@ const ZendeskController = () => {
       if (window.zE) {
         const ptid = sessionStorage.getItem('ptid');
         const currentPath = location.pathname;
-        
+
         if (!ptid || !currentPath.endsWith('/home')) {
           window.zE('messenger', 'hide');
         } else {
@@ -20,9 +20,9 @@ const ZendeskController = () => {
     };
 
     controlZendeskVisibility();
-  }, [location.pathname]); 
+  }, [location.pathname]);
 
-  return null; 
+  return null;
 };
 
-export default ZendeskController; 
+export default ZendeskController;

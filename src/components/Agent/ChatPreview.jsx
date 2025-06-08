@@ -85,7 +85,7 @@ export const ChatPreview = () => {
               {t('agent.chatPreview.subText1')}
               <br />
               {t('agent.chatPreview.subText2')}
-            </p>    
+            </p>
             <div className='spacing-24' />
             <button
               type='button'

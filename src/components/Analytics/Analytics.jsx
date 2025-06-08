@@ -238,9 +238,7 @@ const Analytics = () => {
             scrollableTarget='dialogueList'
           >
             <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
-              {dialogueList?.length === 0 && (
-                <p className='fc-gray-600'>{t('analytics.noChat')}</p>
-              )}
+              {dialogueList?.length === 0 && <p className='fc-gray-600'>{t('analytics.noChat')}</p>}
               {dialogueList?.map((dialogue, index) => {
                 const firstDialogue = dialogue.firstDialogueContext;
                 return (
@@ -292,7 +290,9 @@ const Analytics = () => {
                         fontSize: '14px',
                       }}
                     >
-                      <p>{t('analytics.lastChat')} {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
+                      <p>
+                        {t('analytics.lastChat')} {getFormattedDateTime(dialogue.lastDialogueTime)}
+                      </p>
                       <p>
                         {t('analytics.chatUserId')}
                         {dialogue.userId.length > 15

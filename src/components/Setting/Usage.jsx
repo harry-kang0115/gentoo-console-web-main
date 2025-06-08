@@ -140,7 +140,9 @@ const Usage = () => {
                 {currentPlanName !== '무료' && (
                   <div className={usageStyle.Usage__CurrentPlan__Label}>
                     <p className='h12 fc-gray-600'>
-                      {planBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.annualPayment')}
+                      {planBillingType === 'MONTHLY'
+                        ? t('settings.usage.monthlyPayment')
+                        : t('settings.usage.annualPayment')}
                     </p>
                   </div>
                 )}
@@ -245,7 +247,16 @@ const Usage = () => {
                   {selectedUsageData?.subscriptionType === 'FREE'
                     ? t('settings.usage.usageResetInfo', { date: '-' })
                     : selectedPeriod !== 0
-                      ? t('settings.usage.usageInfo', { startDate: periodOptions[selectedPeriod].split(' - ')[0].split('-').join('/'), endDate: periodOptions[selectedPeriod].split(' - ')[1].split('-').join('/') })
+                      ? t('settings.usage.usageInfo', {
+                          startDate: periodOptions[selectedPeriod]
+                            .split(' - ')[0]
+                            .split('-')
+                            .join('/'),
+                          endDate: periodOptions[selectedPeriod]
+                            .split(' - ')[1]
+                            .split('-')
+                            .join('/'),
+                        })
                       : t('settings.usage.usageResetInfo', { date: nextPaymentDate.split('/')[2] })}
                 </p>
               </div>

@@ -53,15 +53,11 @@ export const Preview = (props) => {
                     <p className='h13 fc-gray-500'>{initSettings?.name}</p>
                     <div className='spacing-4' />
                     <div className={previewStyle.Preview__Bubble__bot}>
-                      <p className='h7 fc-gray-800'>
-                        {t('preview.exampleResponse')}
-                      </p>
+                      <p className='h7 fc-gray-800'>{t('preview.exampleResponse')}</p>
                     </div>
                     <div className='spacing-4' />
                     <div className={previewStyle.Preview__Bubble__bot__followUp}>
-                      <p className='h7 fc-gray-800'>
-                        {t('preview.exampleFollowUp')}
-                      </p>
+                      <p className='h7 fc-gray-800'>{t('preview.exampleFollowUp')}</p>
                     </div>
                     <div className='spacing-16' />
                   </div>

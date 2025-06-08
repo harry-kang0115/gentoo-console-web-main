@@ -41,19 +41,25 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
           <h2 className={styles.Checkout__Title}>{t('settings.billing.success.title')}</h2>
           <div className={styles.Checkout__ResponseSection}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.amount')}</span>
+              <span className={styles.Checkout__ResponseLabel}>
+                {t('settings.billing.success.amount')}
+              </span>
               <span id='amount' className={styles.Checkout__ResponseText}>
                 {amount}
               </span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.orderId')}</span>
+              <span className={styles.Checkout__ResponseLabel}>
+                {t('settings.billing.success.orderId')}
+              </span>
               <span id='orderId' className={styles.Checkout__ResponseText}>
                 {orderId}
               </span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.paymentKey')}</span>
+              <span className={styles.Checkout__ResponseLabel}>
+                {t('settings.billing.success.paymentKey')}
+              </span>
               <span id='paymentKey' className={styles.Checkout__ResponseText}>
                 {paymentKey}
               </span>

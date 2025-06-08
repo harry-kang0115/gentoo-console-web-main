@@ -8,31 +8,25 @@ console.log('lang @ i18n.js', localStorage.getItem('lang'));
 const lang = localStorage.getItem('lang') || 'ko';
 
 // Initialize i18n
-i18n
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: {
-        translation: en,
-      },
-      ko: {
-        translation: ko,
-      },
+i18n.use(initReactI18next).init({
+  resources: {
+    en: {
+      translation: en,
     },
-    lng: lang,
-    fallbackLng: 'ko',
-    interpolation: {
-      escapeValue: false,
+    ko: {
+      translation: ko,
     },
-  });
+  },
+  lng: lang,
+  fallbackLng: 'ko',
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 // Create I18nProvider component
 export const I18nProvider = ({ children }) => {
-  return (
-    <I18nextProvider i18n={i18n}>
-      {children}
-    </I18nextProvider>
-  );
+  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 };
 
 export default i18n;

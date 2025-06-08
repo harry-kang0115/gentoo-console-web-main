@@ -22,9 +22,12 @@ export const fetchDialogueSummaries = async ({
       isOnlyClickedItem,
       isOnlyPdp,
     };
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues`, {
-      params,
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues`,
+      {
+        params,
+      },
+    );
     return {
       dialogues: response.data.dialogues,
       totalCount: response.data.totalCount,
@@ -43,9 +46,12 @@ export const fetchDialogueDetails = async ({ userId, shopId, limit = 10, offset 
     offset,
   };
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/${userId}`, {
-      params,
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/${userId}`,
+      {
+        params,
+      },
+    );
     return response.data;
   } catch (error) {
     console.error('Error fetching dialogue details:', error);

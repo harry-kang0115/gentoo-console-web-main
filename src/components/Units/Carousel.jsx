@@ -184,9 +184,7 @@ export const CarouselListVertical = () => {
         <div className='spacing-2' />
         <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
           <div className={crsStyle.Carousel__Vertical__NameWrap}>
-            <p className='h13 fc-gray-800'>
-              {t('preview.carousel.list.title1')}
-            </p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title1')}</p>
           </div>
           <div className='spacing-2' />
           <div style={{ display: 'flex' }}>
