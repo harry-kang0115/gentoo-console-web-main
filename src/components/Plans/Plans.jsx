@@ -7,8 +7,10 @@ import plansStyle from '../../style/plans.module.css';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { NoticeBanner } from '../Units/NoticeBanner.jsx';
 import { BillingLoading } from './BillingLoading.jsx';
+import { useTranslation } from 'react-i18next';
 
 const Plans = () => {
+  const { t } = useTranslation();
   const [userAccessLevel, setUserAccessLevel] = useState(sessionStorage.getItem('l'));
   const [planBillingType, setPlanBillingType] = useState(sessionStorage.getItem('planBillingType'));
   const ptid = sessionStorage.getItem('ptid');
@@ -144,7 +146,7 @@ const Plans = () => {
           <>
             <NoticeBanner
               bannerType='warning'
-              text={'결제에 실패하였습니다.  다시 시도해 주세요.'}
+              text={t('settings.plan.paymentFailed')}
             />
             <div className='spacing-16' />
           </>
@@ -152,7 +154,7 @@ const Plans = () => {
           <>
             <NoticeBanner
               bannerType='success'
-              text={`${ptt === 'cafe24' ? `카드 등록이 완료되었습니다. 요금은 7일 후인 ${paymentDate}에 자동으로 청구됩니다.` : '결제가 완료되었습니다.'}`}
+              text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
             />
             <div className='spacing-16' />
           </>
@@ -166,12 +168,12 @@ const Plans = () => {
           <div className={plansStyle.Plans__Plan}>
             <div className={plansStyle.Plans__PlanTitle}>
               <p className='h2 fc-gray-700' style={{ textAlign: 'center' }}>
-                요금제를 비교하고 선택해 보세요
+                {t('settings.plan.headerTitle')}
               </p>
               <div className='spacing-24' />
               <div className={plansStyle.PlanToggle__Wrap}>
                 <div className={plansStyle.PlanToggle__Switch}>
-                  <p className={`h6 ${isMonthly ? 'fc-gray-800' : 'fc-gray-600'}`}>월 결제</p>
+                  <p className={`h6 ${isMonthly ? 'fc-gray-800' : 'fc-gray-600'}`}>{t('settings.plan.monthly')}</p>
                   <img
                     src={
                       isMonthly
@@ -184,7 +186,7 @@ const Plans = () => {
                     onClick={handleSwitchClick}
                     alt='toggle-switch'
                   />
-                  <p className={`h6 ${isMonthly ? 'fc-gray-600' : 'fc-gray-800'}`}>연 결제</p>
+                  <p className={`h6 ${isMonthly ? 'fc-gray-600' : 'fc-gray-800'}`}>{t('settings.plan.yearly')}</p>
                 </div>
                 <div
                   className={plansStyle.PlanToggle__DiscountLabel}
@@ -198,7 +200,7 @@ const Plans = () => {
             <div className={plansStyle.Plans__PlanBody}>
               <div className={plansStyle.PlanCards__Container}>
                 <div className={plansStyle.PlanCards__CateCard}>
-                  <p className='h4 fc-gray-500'>요금 안내</p>
+                  <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
                 </div>
                 {usagePlans.map((plan) => (
                   <div
@@ -237,15 +239,15 @@ const Plans = () => {
                           {planVisibilityList[plan.id - 1] && plan.litePlan ? (
                             <p className='h4 fc-gray-800'>
                               {isMonthly
-                                ? `${plan.litePlan.monthlyPrice}만원`
-                                : `${plan.litePlan.yearlyPrice}만원`}
+                                ? `${plan.litePlan.monthlyPrice}${t('settings.plan.krwUnits')}`
+                                : `${plan.litePlan.yearlyPrice}${t('settings.plan.krwUnits')}`}
                             </p>
                           ) : (
                             <p className='h4 fc-gray-800'>
-                              {isMonthly ? `${plan.monthlyPrice}만원` : `${plan.yearlyPrice}만원`}
+                              {isMonthly ? `${plan.monthlyPrice}${t('settings.plan.krwUnits')}` : `${plan.yearlyPrice}${t('settings.plan.krwUnits')}`}
                             </p>
                           )}
-                          <p className='h9 fc-gray-800'>/월</p>
+                          <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
                         </div>
                         {planVisibilityList[plan.id - 1] && plan.litePlan ? (
                           <p
@@ -255,14 +257,14 @@ const Plans = () => {
                                 isMonthly || plan.litePlan.discount === 0 ? 'hidden' : 'visible',
                             }}
                           >
-                            -{plan.litePlan.discount}% 할인
+                            {t('settings.plan.discountDesc', { discount: plan.litePlan.discount })}
                           </p>
                         ) : (
                           <p
                             className='h9 fc-prim-800'
                             style={{ visibility: isMonthly ? 'hidden' : 'visible' }}
                           >
-                            -{plan.discount}% 할인
+                            {t('settings.plan.discountDesc', { discount: plan.discount })}
                           </p>
                         )}
                       </div>
@@ -288,8 +290,8 @@ const Plans = () => {
                       >
                         {plan.id === currentPlanId &&
                         planBillingType === (isMonthly ? 'MONTHLY' : 'ANNUAL')
-                          ? '사용중'
-                          : '결제하기'}
+                          ? t('settings.plan.inUse')
+                          : t('settings.plan.pay')}
                       </p>
                     </div>
                   </div>
@@ -299,7 +301,7 @@ const Plans = () => {
                 {/* 데이터 테이블 */}
                 <div className={plansStyle.PlanTable__Table__Wrap}>
                   <div className={plansStyle.PlanTable__Table__Title}>
-                    <p className='h6 fc-gray-600'>데이터</p>
+                    <p className='h6 fc-gray-600'>{t('settings.plan.data')}</p>
                   </div>
                   {dataSubTables.map((subTable) => (
                     <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
@@ -356,7 +358,7 @@ const Plans = () => {
                 {/* 콘솔 테이블 */}
                 <div className={plansStyle.PlanTable__Table__Wrap}>
                   <div className={plansStyle.PlanTable__Table__Title}>
-                    <p className='h6 fc-gray-600'>콘솔</p>
+                    <p className='h6 fc-gray-600'>{t('settings.plan.console')}</p>
                   </div>
                   {consoleSubTables.map((subTable) => (
                     <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>

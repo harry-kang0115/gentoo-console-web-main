@@ -6,8 +6,10 @@ import { getFormattedNumberValue } from '../../apis/api/utils';
 import style from '../../style/billing.module.css';
 import { BillingLoading } from '../Plans/BillingLoading';
 import Toast from '../Units/Toast';
+import { useTranslation } from 'react-i18next';
 
 const Billing = () => {
+  const { t } = useTranslation();
   const accessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
   const shopId = sessionStorage.getItem('sid');
@@ -37,7 +39,7 @@ const Billing = () => {
   const [isDownloadToastVisible, setIsDownloadToastVisible] = useState(false);
   const [invoiceDownloaded, setInvoiceDownloaded] = useState(false);
 
-  const billingTableColumns = ['날짜', '요금제', '결제 금액', '상태', '영수증', '인보이스'];
+  const billingTableColumns = [t('settings.billing.date'), t('settings.billing.plan'), t('settings.billing.amount'), t('settings.billing.status'), t('settings.billing.receipt'), t('settings.billing.invoice')];
 
   useEffect(() => {
     if (accessLevel === '3') {
@@ -138,14 +140,14 @@ const Billing = () => {
           <>
             <div className={style.Billing__UnitBox}>
               <div className={style.Billing__UsagePlan__Header}>
-                <p className='h6 fc-gray-600'>내 요금제</p>
+                <p className='h6 fc-gray-600'>{t('settings.billing.myPlan')}</p>
                 <div className='spacing-8' />
                 <div className={style.Billing__UsagePlan__PlanName}>
                   <p className='h3 fc-gray-800'>{planName}</p>
                   <div className='spacing-8' />
                   {accessLevel !== '0' && (
                     <div className={style.Billing__UsagePlan__PlanBadge}>
-                      <p className='h11 fc-gray-500'>{isMonthly ? '월 결제' : '연 결제'}</p>
+                      <p className='h11 fc-gray-500'>{isMonthly ? t('settings.billing.monthlyPayment') : t('settings.billing.annualPayment')}</p>
                     </div>
                   )}
                 </div>
@@ -155,8 +157,11 @@ const Billing = () => {
                     <>-</>
                   ) : (
                     <>
-                      {nextBillingDate.split('-')[0]}년 {nextBillingDate.split('-')[1]}월{' '}
-                      {nextBillingDate.split('-')[2]}일에 구독이 갱신됩니다
+                      {t('settings.billing.renewalDesc', {
+                        year: nextBillingDate.split('-')[0],
+                        month: nextBillingDate.split('-')[1],
+                        day: nextBillingDate.split('-')[2],
+                      })}
                     </>
                   )}
                 </p>
@@ -164,16 +169,16 @@ const Billing = () => {
             </div>
             <div className='spacing-24' />
             <div className={style.Billing__UnitBox}>
-              <p className='h6 fc-gray-600'>결제 방식</p>
+              <p className='h6 fc-gray-600'>{t('settings.billing.paymentMethod')}</p>
               <div className='spacing-32' />
               <div className={style.Billing__BillingContainer__Body}>
-                <p className='h7 fc-gray-600'>카드 정보</p>
+                <p className='h7 fc-gray-600'>{t('settings.billing.cardInfo')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
                   {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
                 </p>
                 <div className='spacing-16' />
-                <p className='h7 fc-gray-600'>이름</p>
+                <p className='h7 fc-gray-600'>{t('settings.billing.name')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
                   {accessLevel !== '0' && billingMethod?.name ? billingMethod.name : '-'}
@@ -187,7 +192,7 @@ const Billing = () => {
                     >
                       <img src='/img/units/icon-edit.png' alt='edit' width={16} height={16} />
                       <div className='spacing-4' />
-                      <p className='h7 fc-gray-600'>결제 방식 업데이트</p>
+                      <p className='h7 fc-gray-600'>{t('settings.billing.updatePaymentMethod')}</p>
                     </div>
                   </>
                 )}
@@ -195,7 +200,7 @@ const Billing = () => {
             </div>
             <div className='spacing-24' />
             <div className={style.Billing__UnitBox}>
-              <p className='h6 fc-gray-600'>결제 내역</p>
+              <p className='h6 fc-gray-600'>{t('settings.billing.paymentHistory')}</p>
               <div className='spacing-32' />
               <div className={style.Billing__BillingTable__TableContainer}>
                 <div className={style.Billing__BillingTable__TableHeader}>
@@ -245,7 +250,7 @@ const Billing = () => {
                           <p
                             className={`h11 ${data.status === 'SUCCESS' ? 'fc-positive-900' : 'fc-warning'}`}
                           >
-                            {data.status === 'SUCCESS' ? '결제됨' : '결제 실패'}
+                            {data.status === 'SUCCESS' ? t('settings.billing.paymentSuccess') : t('settings.billing.paymentFailed')}
                           </p>
                         </div>
                       </div>
@@ -300,7 +305,7 @@ const Billing = () => {
                     >
                       <img src='/img/units/custom-expand.png' alt='expand' width={16} height={16} />
                       <div className='spacing-8' />
-                      <p className='h7 fc-gray-600'>더보기</p>
+                      <p className='h7 fc-gray-600'>{t('settings.billing.more')}</p>
                     </div>
                   </>
                 )}
@@ -314,7 +319,7 @@ const Billing = () => {
         <div className={style.Toast__Container}>
           <Toast
             status={'error'}
-            message={'결제 방식 변경에 실패했습니다. 다시 시도해주세요'}
+            message={t('settings.billing.updatePaymentMethodFailed')}
             isLinkable={false}
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
@@ -324,7 +329,7 @@ const Billing = () => {
         <div className={style.Toast__Container}>
           <Toast
             status={'success'}
-            message={'결제 방식이 변경되었습니다'}
+            message={t('settings.billing.updatePaymentMethodSuccess')}
             isLinkable={false}
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
@@ -335,7 +340,7 @@ const Billing = () => {
         <div className={style.Toast__Container}>
           <Toast
             status={'success'}
-            message={'다운로드가 완료되었습니다'}
+            message={t('settings.billing.downloadInvoiceSuccess')}
             isLinkable={false}
             isVisible={isDownloadToastVisible}
             setIsVisible={setIsDownloadToastVisible}

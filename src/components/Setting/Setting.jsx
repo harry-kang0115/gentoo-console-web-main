@@ -4,8 +4,11 @@ import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
 import { TopNav } from '../Main/TopNav';
 import ScrollToTop from '../Units/ScrollToTop';
+import ZendeskController from '../ZendeskController';
+import { useTranslation } from 'react-i18next';
 
 const Setting = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const pathname = window.location.pathname;
@@ -19,28 +22,28 @@ const Setting = () => {
       {
         id: 0,
         path: '/setting',
-        name: '일반',
+        name: t('settings.general.title'),
         imgSrc: '/img/main/main-general.png',
         accessLevel: 0,
       },
       {
         id: 1,
         path: '/setting/plans',
-        name: '요금',
+        name: t('settings.plan.title'),
         imgSrc: '/img/main/main-plans.png',
         accessLevel: 0,
       },
       {
         id: 2,
         path: '/setting/usage',
-        name: '사용량',
+        name: t('settings.usage.title'),
         imgSrc: '/img/main/main-usage.png',
         accessLevel: 0,
       },
       {
         id: 3,
         path: '/setting/billing',
-        name: '구독 및 결제',
+        name: t('settings.billing.title'),
         imgSrc: '/img/main/main-billing.png',
         accessLevel: 0,
       },
@@ -49,7 +52,7 @@ const Setting = () => {
       {
         id: 0,
         path: '',
-        name: '로그아웃',
+        name: t('settings.logout.title'),
         imgSrc: '/img/main/main-logout.png',
         accessLevel: 0,
       },
@@ -82,11 +85,17 @@ const Setting = () => {
     } else {
       console.warn('StepBy SDK not found');
     }
+    if (window.zE) {
+      window.zE('messenger', 'logoutUser');
+    } else {
+      console.warn('Zendesk SDK not found');
+    }
     navigate('/login');
   };
 
   return (
     <>
+      <ZendeskController />
       <div className={mainStyle.Main__Background}>
         <div className={mainStyle.Main__Wrap}>
           <div className={mainStyle.Main__SideBar__Wrap}>
@@ -104,7 +113,7 @@ const Setting = () => {
                 >
                   <img width={18} height={18} src='/img/units/arrow-back.png' alt='arrow-back' />
                   <div className='spacing-16' />
-                  <p className='h9 fc-gray-600'>뒤로가기</p>
+                  <p className='h9 fc-gray-600'>{t('settings.back')}</p>
                 </div>
                 <div className='spacing-16' />
                 <div>
@@ -117,7 +126,7 @@ const Setting = () => {
                       alignItems: 'center',
                     }}
                   >
-                    <p className='h11 fc-gray-500'>설정</p>
+                    <p className='h11 fc-gray-500'>{t('settings.title')}</p>
                   </div>
                   {routes.top.map(
                     (route, idx) =>

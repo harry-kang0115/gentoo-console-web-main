@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { validateInput } from '../../apis/services/utils';
 import signupStyle from '../../style/login.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const InputField = (props) => {
   const {
@@ -18,7 +19,7 @@ export const InputField = (props) => {
   const [valRes, setValRes] = useState('');
   const [inputValue, setInputValue] = useState('');
   const [visibility, setVisibility] = useState(false);
-
+  const { t } = useTranslation();
   const handleInputChange = (e) => {
     const res = validateInput(name, e.currentTarget.value, password);
     setInputValue(e.currentTarget.value);
@@ -32,6 +33,31 @@ export const InputField = (props) => {
     setValRes('');
     callbackFunc('');
   }, [name]);
+
+  const getErrorMessages = (type) => {
+    let message;
+    switch (type) {
+      case 'email':
+        message = t('login.emailWarning');
+        break;
+      case 'password':
+        message = t('login.passwordWarning');
+        break;
+      case 'passwordConfirm':
+        message = t('login.passwordConfirmWarning');
+        break;
+      default:
+        return null;
+    }
+
+    return (
+      <div className={signupStyle.InputField__ErrorWrap}>
+        <img src='/img/units/input-error.png' width={13} height={13} alt='input-error' />
+        <div className='spacing-4' />
+        <p className='h13 fc-warning'>{message}</p>
+      </div>
+    );
+  };
 
   return (
     <>
@@ -141,30 +167,5 @@ export const CopyField = (props) => {
         )}
       </div>
     </>
-  );
-};
-
-const getErrorMessages = (type) => {
-  let message;
-  switch (type) {
-    case 'email':
-      message = '올바른 형식의 이메일 주소를 입력해 주세요';
-      break;
-    case 'password':
-      message = '8~16자 이내 영문, 숫자, 특수문자만 사용 가능합니다';
-      break;
-    case 'passwordConfirm':
-      message = '비밀번호가 일치하지 않습니다';
-      break;
-    default:
-      return;
-  }
-
-  return (
-    <div className={signupStyle.InputField__ErrorWrap}>
-      <img src='/img/units/input-error.png' width={13} height={13} alt='input-error' />
-      <div className='spacing-4' />
-      <p className='h13 fc-warning'>{message}</p>
-    </div>
   );
 };

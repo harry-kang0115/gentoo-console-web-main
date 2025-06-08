@@ -210,15 +210,15 @@ const CustomPrompt = (props) => {
           }}
         >
           <ConfirmModal
-            title={'정말 삭제하시겠습니까?'}
-            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+            title={t('customPrompt.deletePrompt')}
+            subText={t('customPrompt.deletePromptDesc')}
             submitFunc={() => {
               handleDeleteGuidelineClick(deleteTargetGuideline);
             }}
             cancelFunc={() => setIsDeleteModalVisible(false)}
             setIsModalVisible={setIsDeleteModalVisible}
-            confirmText={'삭제하기'}
-            cancelText={'취소하기'}
+            confirmText={t('customPrompt.deletePromptBtn')}
+            cancelText={t('customPrompt.deletePromptCancel')}
             buttonColor={'#EC3E48'}
           />
         </div>

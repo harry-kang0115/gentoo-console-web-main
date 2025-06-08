@@ -4,8 +4,10 @@ import { updateExperimentInfo } from '../../apis/services/create/api';
 import agentStyle from '../../style/agent.module.css';
 import expStyle from '../../style/experiment.module.css';
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const BetaFeatures = (props) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const {
     setIsContentOpen,
@@ -147,7 +149,7 @@ export const BetaFeatures = (props) => {
             setIsContentOpen(false);
           }}
         >
-          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>저장</p>
+          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>{t('general.cta.save')}</p>
         </button>
       </div>
     </>

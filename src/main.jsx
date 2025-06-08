@@ -21,10 +21,10 @@ import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
 import store from './redux/store.js';
 import reportWebVitals from './reportWebVitals.js';
-
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
+import { I18nProvider } from './i18n.jsx';
 
 const routes = [
   {
@@ -115,18 +115,19 @@ const routes = [
 
 const router = createBrowserRouter(routes);
 
+// Create root element
 const root = ReactDOM.createRoot(document.getElementById('root'));
+
+// Render app
 root.render(
-  // <React.StrictMode>
   <Provider store={store}>
-    <TanStackQueryProvider>
-      <RouterProvider router={router} />
-    </TanStackQueryProvider>
-  </Provider>,
-  // </React.StrictMode>
+    <I18nProvider>
+      <TanStackQueryProvider>
+        <RouterProvider router={router} />
+      </TanStackQueryProvider>
+    </I18nProvider>
+  </Provider>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+// Start performance monitoring
 reportWebVitals();

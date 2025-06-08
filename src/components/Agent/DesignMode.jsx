@@ -14,8 +14,10 @@ import { ConfirmModal } from '../Units/Modal';
 import Toast from '../Units/Toast';
 import { AgentCustom } from './AgentCustom.jsx';
 import { WidgetSet } from './WidgetSet';
+import { useTranslation } from 'react-i18next';
 
 const DesignMode = () => {
+  const { t } = useTranslation();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const shopId = sessionStorage.getItem('sid');
@@ -77,7 +79,7 @@ const DesignMode = () => {
   const sendQuery = () => {
     postScript(partnerId, chatbotId);
     console.log(initSettings);
-    updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
+    updateChatbotInfo(partnerId, chatbotId, initSettings).then(() => {
       setIsModalVisible(false);
       setIsToastVisible(true);
       setUnsavedChanges(false);
@@ -154,7 +156,7 @@ const DesignMode = () => {
     isVisible: isAgentNoticeBannerVisible,
     setIsVisible: setIsAgentNoticeBannerVisible,
     bannerType: 'warning',
-    text: '수정 필요',
+    text: t('designMode.needModification'),
   };
 
   return (
@@ -163,13 +165,13 @@ const DesignMode = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title={'페이지를 나가시겠습니까?'}
-              subText={'변경사항이 저장되지 않을 수 있습니다'}
+              title={t('general.infoMessage.saveChanges')}
+              subText={t('general.infoMessage.saveChangesDesc')}
               submitFunc={handleConfirm}
               cancelFunc={() => blocker.reset()}
               setIsModalVisible={() => {}}
-              confirmText={'나가기'}
-              cancelText={'취소'}
+              confirmText={t('general.cta.leave')}
+              cancelText={t('general.cta.cancel')}
             />
           </div>
         </div>
@@ -178,15 +180,13 @@ const DesignMode = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title={'변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?'}
-              subText={
-                '변경사항을 적용하지 않으면 작업 내용이 저장되지 않습니다. SDK 설치가 필요하다면 가이드를 참고해 주세요.'
-              }
+              title={t('designMode.deployConfirmModal.title')}
+              subText={t('designMode.deployConfirmModal.subText')}
               submitFunc={sendQuery}
               cancelFunc={() => window.open('https://gentoo.gitbook.io/gentoo/sdk-web', '_blank')}
               setIsModalVisible={setIsModalVisible}
-              confirmText={'네, 배포하기'}
-              cancelText={'아니요, 설치 가이드로 이동'}
+              confirmText={t('designMode.deployConfirmModal.confirmText')}
+              cancelText={t('designMode.deployConfirmModal.cancelText')}
             />
           </div>
         </div>
@@ -196,7 +196,7 @@ const DesignMode = () => {
           <div className={designModeStyle.Toast__Container}>
             <Toast
               status={'success'}
-              message={'변경 사항이 반영되었습니다'}
+              message={t('general.infoMessage.saveSuccess')}
               isLinkable={false}
               isVisible={isToastVisible}
               setIsVisible={setIsToastVisible}
@@ -205,7 +205,7 @@ const DesignMode = () => {
         )}
         <div className={designModeStyle.DesignMode__InterfaceSetting}>
           <TopAccodian
-            title={'채팅창 설정'}
+            title={t('designMode.titleStep1')}
             badgeText={'Step 1'}
             ContentComp={AgentCustom}
             noticeBannerProps={agentNoticeBannerProps}
@@ -213,7 +213,7 @@ const DesignMode = () => {
           />
           <div className='spacing-32' />
           <TopAccodian
-            title={'플로팅 버튼 설정'}
+            title={t('designMode.titleStep2')}
             badgeText={'Step 2'}
             ContentComp={WidgetSet}
             //subText={"쇼핑몰에서 사용하실 위젯의 종류를 모두 선택해 주세요"}

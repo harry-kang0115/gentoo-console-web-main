@@ -9,6 +9,7 @@ import {
   NameInput,
 } from '../Units/CustomSet';
 import { Preview } from '../Units/Preview';
+import { useTranslation } from 'react-i18next';
 
 export const AgentCustom = (props) => {
   const { compProps, noticeBannerProps } = props;
@@ -21,7 +22,7 @@ export const AgentCustom = (props) => {
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;
   const setSelectedAvatarId = compProps.setSelectedAvatarId;
-
+  const { t } = useTranslation();
   const userAccessLevel = sessionStorage.getItem('l');
   let example = localStorage.getItem('example');
   const partnerId = sessionStorage.getItem('ptid');
@@ -94,7 +95,7 @@ export const AgentCustom = (props) => {
                 setClickedButton([true, false]);
               }}
             >
-              <p className='h4 fc-white'>다음</p>
+              <p className='h4 fc-white'>{t('general.cta.next')}</p>
             </button>
           </div>
         </div>

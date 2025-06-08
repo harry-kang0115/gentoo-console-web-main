@@ -10,6 +10,7 @@ import {
 } from '../../data/chartData';
 import usageStyle from '../../style/usage.module.css';
 import { DropdownBasic } from '../Units/Dropdown';
+import { useTranslation } from 'react-i18next';
 
 const Usage = () => {
   const shopId = sessionStorage.getItem('sid');
@@ -22,7 +23,7 @@ const Usage = () => {
   const [periodOptions, setPeriodOptions] = useState([]); // format: '2024/12/08 - 2025/01/07'
   const [nextPaymentDate, setNextPaymentDate] = useState('');
   const [selectedUsageData, setSelectedUsageData] = useState(); // object
-
+  const { t } = useTranslation();
   useEffect(() => {
     if (Number(userAccessLevel) === 3) {
       setCurrentPlanName('Expert');
@@ -121,7 +122,7 @@ const Usage = () => {
         <>
           <div className={usageStyle.Usage__Settings}>
             <div className={usageStyle.Usage__PeriodSetting}>
-              <p className='h9 fc-gray-600'>기간 설정</p>
+              <p className='h9 fc-gray-600'>{t('settings.usage.dateRange')}</p>
               <div className='spacing-8' />
               <DropdownBasic
                 options={periodOptions}
@@ -131,7 +132,7 @@ const Usage = () => {
             </div>
             <div className='spacing-24' />
             <div className={usageStyle.Usage__CurrentPlan}>
-              <p className='h7 fc-gray-600'>구독중인 요금제</p>
+              <p className='h7 fc-gray-600'>{t('settings.usage.currentPlan')}</p>
               <div className='spacing-20' />
               <div className={usageStyle.Usage__CurrentPlan__Info}>
                 <p className='h6 fc-gray-800'>{currentPlanName}</p>
@@ -139,7 +140,7 @@ const Usage = () => {
                 {currentPlanName !== '무료' && (
                   <div className={usageStyle.Usage__CurrentPlan__Label}>
                     <p className='h12 fc-gray-600'>
-                      {planBillingType === 'MONTHLY' ? '월 결제' : '연 결제'}
+                      {planBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.annualPayment')}
                     </p>
                   </div>
                 )}
@@ -150,12 +151,12 @@ const Usage = () => {
           <div className={usageStyle.Usage__TopInfo}>
             <div className={usageStyle.Usage__TopInfo__Box}>
               <div className={usageStyle.Usage__TopInfo__Head}>
-                <p className='h6 fc-gray-600'>선택 기간 요금제 정보</p>
+                <p className='h6 fc-gray-600'>{t('settings.usage.subscriptionPeriod')}</p>
                 <div className='spacing-8' />
                 <div className={usageStyle.Usage__TopInfo__Head__PlanName}>
                   <p className='h3 fc-gray-800'>
                     {selectedUsageData?.subscriptionType === 'FREE'
-                      ? '무료'
+                      ? t('settings.usage.free')
                       : selectedUsageData?.subscriptionType.includes('_')
                         ? selectedUsageData?.subscriptionType
                             .split('_')
@@ -171,8 +172,8 @@ const Usage = () => {
                     <div className={usageStyle.Usage__TopInfo__Head__Label}>
                       <p className='h11 fc-gray-500'>
                         {selectedUsageData?.subscriptionPeriod === 'MONTHLY'
-                          ? '월 결제'
-                          : '연 결제'}
+                          ? t('settings.usage.monthlyPayment')
+                          : t('settings.usage.annualPayment')}
                       </p>
                     </div>
                   )}
@@ -181,7 +182,7 @@ const Usage = () => {
               <div style={{ height: '29px' }} />
               <div className={usageStyle.Usage__TopInfo__Body}>
                 <p className='h7 fc-gray-600'>
-                  요금제 적용 기간 :{' '}
+                  {t('settings.usage.subscriptionPeriod')} :{' '}
                   {selectedUsageData?.subscriptionType === 'FREE'
                     ? '-'
                     : periodOptions[selectedPeriod]}
@@ -189,31 +190,31 @@ const Usage = () => {
                 <div className='spacing-4' />
                 <p className='h7 fc-gray-600'>
                   {selectedPeriod !== 0 || selectedUsageData?.subscriptionType === 'FREE'
-                    ? '다음 결제일 : -'
-                    : `다음 결제일 : ${nextPaymentDate}`}
+                    ? `${t('settings.usage.nextPaymentDate')} : -`
+                    : `${t('settings.usage.nextPaymentDate')} : ${nextPaymentDate}`}
                 </p>
               </div>
             </div>
             <div className='spacing-24' />
             <div className={usageStyle.Usage__TopInfo__Box}>
               <div className={usageStyle.Usage__TopInfo__Head}>
-                <p className='h6 fc-gray-600'>선택 기간 총 사용량</p>
+                <p className='h6 fc-gray-600'>{t('settings.usage.selectedPeriodTotalUsage')}</p>
                 <div className='spacing-8' />
                 <div className={usageStyle.Usage__TopInfo__Head__Value}>
                   <p
                     className={`h3 ${selectedUsageData?.maxUsage && selectedUsageData?.rangeUsage > selectedUsageData?.maxUsage ? 'fc-warning' : 'fc-gray-800'}`}
                   >
                     {selectedUsageData?.subscriptionType === 'FREE'
-                      ? '0건'
-                      : `${selectedUsageData?.rangeUsage}건`}
+                      ? `0${t('settings.usage.units')}`
+                      : `${selectedUsageData?.rangeUsage}${t('settings.usage.units')}`}
                   </p>
                   <div className='spacing-6' />
                   <p className='h3 fc-gray-500'>/</p>
                   <div className='spacing-6' />
                   <p className='h3 fc-gray-500'>
                     {selectedUsageData?.subscriptionType === 'FREE'
-                      ? '0건'
-                      : `${selectedUsageData?.maxUsage}건`}
+                      ? `0${t('settings.usage.units')}`
+                      : `${selectedUsageData?.maxUsage}${t('settings.usage.units')}`}
                   </p>
                 </div>
               </div>
@@ -242,10 +243,10 @@ const Usage = () => {
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-500'>
                   {selectedUsageData?.subscriptionType === 'FREE'
-                    ? '사용량은 매월 -일에 초기화됩니다'
+                    ? t('settings.usage.usageResetInfo', { date: '-' })
                     : selectedPeriod !== 0
-                      ? `${periodOptions[selectedPeriod].split(' - ')[0].split('-').join('/')} - ${periodOptions[selectedPeriod].split(' - ')[1].split('-').join('/')} 기간의 사용량입니다`
-                      : `사용량은 매월 ${nextPaymentDate.split('/')[2]}일에 초기화됩니다`}
+                      ? t('settings.usage.usageInfo', { startDate: periodOptions[selectedPeriod].split(' - ')[0].split('-').join('/'), endDate: periodOptions[selectedPeriod].split(' - ')[1].split('-').join('/') })
+                      : t('settings.usage.usageResetInfo', { date: nextPaymentDate.split('/')[2] })}
                 </p>
               </div>
             </div>
@@ -253,7 +254,7 @@ const Usage = () => {
           <div className='spacing-24' />
           <div className={usageStyle.Usage__PerDay}>
             <div className={usageStyle.Usage__PerDay__Head}>
-              <p className='h4 fc-gray-600'>일별 사용량 추이</p>
+              <p className='h4 fc-gray-600'>{t('settings.usage.dailyUsageTrend')}</p>
             </div>
             <div className={usageStyle.Usage__PerDay__Body}>
               <UsagePerDayChart
@@ -274,7 +275,8 @@ const Usage = () => {
 
 const UsagePerDayChart = (props) => {
   const { data } = props;
-  const [series, setSeries] = useState([{ name: '일별 사용량 추이', data: [] }]);
+  const { t } = useTranslation();
+  const [series, setSeries] = useState([{ name: t('settings.usage.dailyUsageTrend'), data: [] }]);
   const [seriesStatus, setSeriesStatus] = useState(false);
   const [formattedStartDate, setFormattedStartDate] = useState('');
   const [formattedEndDate, setFormattedEndDate] = useState('');
@@ -286,7 +288,7 @@ const UsagePerDayChart = (props) => {
           {
             ...prev,
             data: data,
-            name: '일별 사용량 추이',
+            name: t('settings.usage.dailyUsageTrend'),
           },
         ];
       });
@@ -314,7 +316,7 @@ const UsagePerDayChart = (props) => {
           formattedDate,
           formattedValue,
           graphColors.primary_900,
-          '건',
+          t('settings.usage.units'),
           'suffix',
         );
       },

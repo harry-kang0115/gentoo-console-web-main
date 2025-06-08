@@ -2,10 +2,11 @@ import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useState } from 'react';
 import { requestBillingCustomerKey } from '../../apis/api/payment/api';
 import styles from '../../style/plans.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const CheckoutPage = ({ paymentInfo, setPaymentInfo }) => {
   const clientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_CLIENT_KEY;
-
+  const { t } = useTranslation();
   const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
   const [ready, setReady] = useState(false);
@@ -133,7 +134,7 @@ export const CheckoutPage = ({ paymentInfo, setPaymentInfo }) => {
               }
             }}
           >
-            결제하기
+            {t('settings.plan.pay')}
           </button>
         </div>
       </div>
@@ -147,7 +148,7 @@ export const BillingCheckoutPage = (props) => {
   const monthlyClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
   const annualClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
   const [customerKey, setCustomerKey] = useState(null);
-
+  const { t } = useTranslation();
   const { amount, shopId, itemName, orderId, setPaymentStatus, paymentKey } = paymentInfo;
 
   useEffect(() => {
@@ -196,7 +197,7 @@ export const BillingCheckoutPage = (props) => {
   return (
     // 카드 등록하기 버튼
     <button type='button' className='button' onClick={() => requestBillingAuth()}>
-      카드 등록하기
+      {t('settings.plan.registerCard')}
     </button>
   );
 };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { postPaymentConfirm } from '../../apis/api/payment/api';
 import styles from '../../style/plans.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
   const [isConfirmed, setIsConfirmed] = useState(false);
@@ -8,6 +9,7 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
   const orderId = paymentInfo.orderId;
   const amount = paymentInfo.amount;
   const setPaymentStatus = paymentInfo.setPaymentStatus;
+  const { t } = useTranslation();
 
   const confirmPayment = async () => {
     // TODO: API를 호출해서 서버에게 paymentKey, orderId, amount를 넘겨주세요.
@@ -36,22 +38,22 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
             height='120'
             alt='check-blue-spot-ending-frame'
           />
-          <h2 className={styles.Checkout__Title}>결제를 완료했어요</h2>
+          <h2 className={styles.Checkout__Title}>{t('settings.billing.success.title')}</h2>
           <div className={styles.Checkout__ResponseSection}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>결제 금액</span>
+              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.amount')}</span>
               <span id='amount' className={styles.Checkout__ResponseText}>
                 {amount}
               </span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>주문번호</span>
+              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.orderId')}</span>
               <span id='orderId' className={styles.Checkout__ResponseText}>
                 {orderId}
               </span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className={styles.Checkout__ResponseLabel}>paymentKey</span>
+              <span className={styles.Checkout__ResponseLabel}>{t('settings.billing.success.paymentKey')}</span>
               <span id='paymentKey' className={styles.Checkout__ResponseText}>
                 {paymentKey}
               </span>
@@ -64,7 +66,7 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
                 href='https://developers.tosspayments.com/sandbox'
                 style={{ textDecoration: 'none', textAlign: 'center' }}
               >
-                다시 테스트하기
+                {t('settings.billing.success.testRedirect')}
               </a>
               <a
                 className={styles.Checkout__Btn}
@@ -73,7 +75,7 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
                 rel='noopener noreferrer'
                 style={{ textDecoration: 'none', textAlign: 'center' }}
               >
-                결제 연동 문서가기
+                {t('settings.billing.success.doc')}
               </a>
             </div>
           </div>
@@ -88,10 +90,10 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
               alt='loading-spot-apng'
             />
             <h2 className={styles.Checkout__Title} style={{ textAlign: 'center' }}>
-              결제 요청까지 성공했어요.
+              {t('settings.billing.success.requestSuccess')}
             </h2>
             <h4 className={styles.Checkout__Description} style={{ textAlign: 'center' }}>
-              결제 승인하고 완료해보세요.
+              {t('settings.billing.success.requestDesc')}
             </h4>
           </div>
           <div style={{ width: '100%' }}>
@@ -100,7 +102,7 @@ export const SuccessPage = ({ paymentInfo, setPaymentInfo }) => {
               className={styles.Checkout__Btn__primary}
               onClick={confirmPayment}
             >
-              결제 승인하기
+              {t('settings.billing.success.approve')}
             </button>
           </div>
         </div>
