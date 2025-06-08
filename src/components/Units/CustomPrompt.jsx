@@ -15,6 +15,7 @@ const CustomPrompt = (props) => {
     updateEditingPrompt,
     updateGuildlineMutation,
     deleteGuildlineMutation,
+    isUnderWidthLimit,
   } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
@@ -65,6 +66,7 @@ const CustomPrompt = (props) => {
   };
 
   const handleEditGuildlineClick = (prevGuildline) => {
+    console.log('prevGuildline', prevGuildline);
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
     openPromptModal();
@@ -114,8 +116,8 @@ const CustomPrompt = (props) => {
         </div>
         {!isOverGuildlineCountLimit && (
           <AddButton
-            text={'가이드라인 추가'}
-            style={{ width: '180px' }}
+            text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+            style={{ width: isUnderWidthLimit ? 'fit-content' : '180px' }}
             onClick={openPromptModal}
             disabled={isOverGuildlineCountLimit}
           />

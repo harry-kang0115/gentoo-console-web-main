@@ -233,6 +233,7 @@ export const AgentBuilder = () => {
           updateEditingPrompt={updateEditingPrompt}
           updateGuildlineMutation={updateGuildlineMutation}
           deleteGuildlineMutation={deleteGuildlineMutation}
+          isUnderWidthLimit={isUnderWidthLimit}
         />
       </div>
       {getChatPreview()}
