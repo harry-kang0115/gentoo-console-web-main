@@ -77,13 +77,13 @@ export const ChatPreview = () => {
       return (
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
-            <p className='h4 fc-gray-600'>체험 기간이 종료되었습니다</p>
+            <p className='h4 fc-gray-600'>{t('agent.chatPreview.title')}</p>
             <div className='spacing-8' />
             <p className='h8 fc-gray-600'>
-              '유료 전환 신청하기' 버튼을 통해
+              {t('agent.chatPreview.subText1')}
               <br />
-              에이전트를 활성화할 수 있습니다
-            </p>
+              {t('agent.chatPreview.subText2')}
+            </p>    
             <div className='spacing-24' />
             <button
               type='button'
@@ -91,7 +91,7 @@ export const ChatPreview = () => {
               onClick={() => navigate('/setting/plans')}
             >
               <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
-                <p className='h6 fc-prim-800'>유료 전환 신청하기</p>
+                <p className='h6 fc-prim-800'>{t('agent.chatPreview.upgradeToPaid')}</p>
                 <div className='spacing-8' />
                 <img src='/img/units/send-prim.png' width={20} height={20} alt='send-prim' />
               </div>
@@ -170,7 +170,7 @@ export const ChatPreview = () => {
                 alt='icon-mobile'
               />
               <div className='spacing-4' />
-              <p className='h14 toggle-mobile'>모바일</p>
+              <p className='h14 toggle-mobile'>{t('designMode.mobile')}</p>
             </div>
             <div className={`${tabStatus[1]} toggle-desktop`} onClick={handleClickToggle}>
               <img
@@ -184,7 +184,7 @@ export const ChatPreview = () => {
                 alt='icon-desktop'
               />
               <div className='spacing-4' />
-              <p className='h14 toggle-desktop'>데스크탑</p>
+              <p className='h14 toggle-desktop'>{t('designMode.desktop')}</p>
             </div>
           </div>
         )}

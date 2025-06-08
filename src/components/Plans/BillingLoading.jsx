@@ -4,11 +4,13 @@ import { getAccountInfo } from '../../apis/api/auth/api';
 import { requestBillingKey, requestBillingKeyReplace } from '../../apis/api/payment/api';
 import { storeInitData } from '../../apis/services/init';
 import plansStyle from '../../style/plans.module.css';
+import { useTranslation } from 'react-i18next';
+
 export const BillingLoading = (props) => {
   const { billingReplace = false, setBillingLoadingDone, setBillingLoadingSuccess } = props;
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
-
+  const { t } = useTranslation();
   const customerKey = searchParams.get('customerKey');
   const authKey = searchParams.get('authKey');
   const shopId = sessionStorage.getItem('sid');
@@ -75,9 +77,9 @@ export const BillingLoading = (props) => {
       <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
       <div className='spacing-32' />
       <p className='h4 fc-gray-700'>
-        요청을 처리 중입니다.
+        {t('settings.plan.inProgress')}
         <br />
-        잠시만 기다려 주세요
+        {t('settings.plan.inProgressDesc')}
       </p>
     </div>
   );

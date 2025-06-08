@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 const Onboarding = (props) => {
   const { setIsOnboardingEnable } = props;
+  const { t } = useTranslation();
   const initializeState = sessionStorage.getItem('initializeState');
   const isAnalyticsReady = sessionStorage.getItem('isAnalyticsReady');
   const userAccessLevel = sessionStorage.getItem('l');
@@ -17,11 +19,11 @@ const Onboarding = (props) => {
 
   useEffect(() => {
     if (Number(initializeState) < 2) {
-      setButtonText('콘솔 둘러보기');
+      setButtonText(t('onboarding.goToConsole'));
     } else if (Number(initializeState) === 2 && Number(userAccessLevel) < 1) {
-      setButtonText('젠투 에이전트 사용하기');
+      setButtonText(t('onboarding.goToAgent'));
     } else {
-      setButtonText('젠투 에이전트 배포하러 가기');
+      setButtonText(t('onboarding.goToDeploy'));
     }
   }, []);
 
@@ -43,7 +45,7 @@ const Onboarding = (props) => {
               alt='onboarding-title'
             />
             <div className='spacing-8' />
-            <p className='h4 fc-gray-700'>젠투 도입 절차 안내</p>
+            <p className='h4 fc-gray-700'>{t('onboarding.guideTitle')}</p>
           </div>
           <img src='/img/units/close.png' width={19} height={19} className='pointer' alt='close' />
         </div>

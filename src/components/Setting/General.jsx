@@ -3,8 +3,10 @@ import settingStyle from '../../style/setting.module.css';
 import { TopAccodian } from '../Units/Accodian';
 import { CopyField } from '../Units/InputField';
 import Toast from '../Units/Toast';
+import { useTranslation } from 'react-i18next';
 
 const General = () => {
+  const { t } = useTranslation();
   const [isDefaultInfoOpen, setIsDefaultInfoOpen] = useState(true);
   const [isExternalKeyOpen, setIsExternalKeyOpen] = useState(true);
   const [isCopyToastVisible, setIsCopyToastVisible] = useState(false);
@@ -25,20 +27,20 @@ const General = () => {
       <div className={settingStyle.General__MinHeightWrap}>
         <div className={settingStyle.General__GeneralSetting}>
           <TopAccodian
-            title={'기본 정보'}
+            title={t('settings.general.headerTitle')}
             isBadgeText={false}
             badgeIcon={'/img/units/icon-default-info.png'}
             ContentComp={DefaultInfo}
-            subText={'쇼핑몰의 기본 정보를 관리할 수 있습니다'}
+            subText={t('settings.general.basicInfoDesc')}
             compProps={defaultInfoProps}
           />
           <div className='spacing-32' />
           <TopAccodian
-            title={'External Key'}
+            title={t('settings.general.externalKey')}
             isBadgeText={false}
             badgeIcon={'/img/units/icon-external-key.png'}
             ContentComp={ExternalKey}
-            subText={'SDK 연동 및 데이터 업로드를 위한 External key를 확인할 수 있습니다'}
+            subText={t('settings.general.externalKeyDesc')}
             compProps={externalKeyProps}
           />
         </div>
@@ -47,7 +49,7 @@ const General = () => {
         <div className={settingStyle.Toast__Container}>
           <Toast
             status={'copy'}
-            message={'클립보드에 복사되었습니다'}
+            message={t('general.toast.copy')}
             isLinkable={false}
             isVisible={isCopyToastVisible}
             setIsVisible={setIsCopyToastVisible}
@@ -60,6 +62,7 @@ const General = () => {
 
 export const DefaultInfo = () => {
   const email = sessionStorage.getItem('email');
+  const { t } = useTranslation();
 
   return (
     <>
@@ -68,7 +71,7 @@ export const DefaultInfo = () => {
           <CopyField
             name='email'
             type='text'
-            labelText='이메일(ID)'
+            labelText={t('settings.general.email')}
             value={email}
             copyIcon={false}
           />

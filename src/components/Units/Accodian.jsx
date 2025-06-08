@@ -3,6 +3,7 @@ import { updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial } from '../../data/promptData';
 import unitsStyle from '../../style/units.module.css';
 import { NoticeBannerSmall } from './NoticeBanner';
+import { useTranslation } from 'react-i18next';
 
 export const TopAccodian = (props) => {
   const {
@@ -279,7 +280,7 @@ export const SquaredAccodianList = (props) => {
               sessionStorage.removeItem('temp-input');
             }}
           >
-            <p className='h8 pointer fc-gray-500'>취소하기</p>
+            <p className='h8 pointer fc-gray-500'>{t('customPrompt.saveChangesCancel')}</p>
           </button>
           <div className='spacing-8' />
           <button
@@ -304,7 +305,7 @@ export const SquaredAccodianList = (props) => {
               sessionStorage.removeItem('temp-input');
             }}
           >
-            <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
+            <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>{t('customPrompt.saveChangesBtn')}</p>
           </button>
         </div>
       </>
@@ -312,6 +313,7 @@ export const SquaredAccodianList = (props) => {
   };
 
   const AccodianList = (props) => {
+    const { t } = useTranslation();
     const {
       configType,
       configLists,
@@ -436,7 +438,7 @@ export const SquaredAccodianList = (props) => {
                   });
                 }}
               >
-                <p className='h8 fc-white'>{list.condition.inputLabel} 추가하기</p>
+                <p className='h8 fc-white'>{list.condition.inputLabel} {t('customPrompt.add')}</p>
                 <img
                   src='/img/units/add-icon-white.png'
                   width={16}
@@ -466,8 +468,8 @@ export const SquaredAccodianList = (props) => {
                       }}
                       cancelFunc={() => setIsDeleteModalVisible(false)}
                       setIsModalVisible={setIsDeleteModalVisible}
-                      confirmText={'삭제하기'}
-                      cancelText={'취소하기'}
+                      confirmText={t('customPrompt.deletePromptBtn')}
+                      cancelText={t('customPrompt.deletePromptCancel')}
                       buttonColor={'#EC3E48'}
                     />
                   </div>
@@ -563,7 +565,7 @@ export const SquaredAccodianList = (props) => {
                 });
               }}
             >
-              <p className='h8 fc-white'>프롬프트 추가하기</p>
+              <p className='h8 fc-white'>{t('customPrompt.add')}</p>
               <img
                 src='/img/units/add-icon-white.png'
                 width={16}
