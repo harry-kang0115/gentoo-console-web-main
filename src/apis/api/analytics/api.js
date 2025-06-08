@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { toYMD } from '../utils.js';
+import { getFormattedDate, toYMD } from '../utils.js';
 
 export const fetchDialogueSummaries = async ({
   shopId,
@@ -61,6 +61,11 @@ export const downloadDialogueData = async ({
   isOnlyPdp,
   searchKeyword,
 }) => {
+  const formattedStartDate = getFormattedDate(startDate);
+  if (!endDate) {
+    return;
+  }
+  const formattedEndDate = getFormattedDate(endDate);
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/downloadData`;
 
   let dialogueFilter;
@@ -82,12 +87,15 @@ export const downloadDialogueData = async ({
 
   const response = await axios.get(url, { params, responseType: 'blob' });
 
-  const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([response.data], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  });
   const urlObj = window.URL.createObjectURL(blob);
 
   const disposition = response.headers['content-disposition'];
   const match = disposition?.match(/filename="?([^"]+)"?/);
-  const filename = match?.[1] || 'gentoo-dialogue-download.csv';
+  const fileName = `dialogue-download-${formattedStartDate}-${formattedEndDate}.xlsx`;
+  const filename = match?.[1] || fileName;
 
   const link = document.createElement('a');
   link.href = urlObj;
