@@ -201,7 +201,7 @@
         "recommendedProductClickRate": "CTR of Recommended Products",
         "recommendedProductClickRateTip": "Click-through rate of product carousels recommended by Gentoo",
         "purchaseAndCart": "Add to Cart, Purchase Results",
-        "purchaseAndCartTip": "purchases and add-to-cart events that occurred after engaging with Gentoo. Guest checkouts without login are excluded.",
+        "purchaseAndCartTip": "Purchases and add-to-cart events that occurred after engaging with Gentoo. Guest checkouts without login are excluded.",
         "explore": "Assisted",
         "exploreTip": "Purchases and add-to-cart events assisted by Gentoo through product inquiries",
         "recommend": "Recommended",

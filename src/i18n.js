@@ -12,8 +12,8 @@ i18n.use(initReactI18next).init({
       translation: ko,
     },
   },
-  lng: 'en',
-  fallbackLng: 'en',
+  lng: localStorage.getItem('lang') || 'ko',
+  fallbackLng: 'ko',
   interpolation: {
     escapeValue: false,
   },

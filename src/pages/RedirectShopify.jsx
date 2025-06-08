@@ -8,6 +8,7 @@ const RedirectShopify = () => {
   const [searchParams] = useSearchParams();
   const shopifySessionToken = searchParams.get('token');
   const shopifyAppName = searchParams.get('appName');
+  localStorage.setItem('lang', 'en');
 
   useEffect(() => {
     const checkShopifyRedirect = async () => {
