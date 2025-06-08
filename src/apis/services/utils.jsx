@@ -28,25 +28,25 @@ export const getErrorMessage = (location, t) => {
 
   const textData = {
     '/home': {
-      loading: t('general.errorMessage.loading'),
+      loading: "인공지능 점원 젠투가 만들어지는 동안, 예시 에이전트를 사용해 보세요",
       ready: null,
-      expired: t('general.errorMessage.expired'),
+      expired: "체험 기간이 종료되어 사용이 불가합니다. ‘유료 전환 신청하기’ 버튼을 통해 활성화할 수 있습니다",
       deployed: null,
     },
     '/home/dashboard': {
-      loading: t('general.errorMessage.deployed'),
-      ready: t('general.errorMessage.deployed'),
-      expired: t('general.errorMessage.deployed'),
+      loading: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
+      ready: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
+      expired: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
       deployed: null,
     },
     '/home/analytics': {
-      loading: t('general.errorMessage.deployed'),
-      ready: t('general.errorMessage.deployed'),
-      expired: t('general.errorMessage.deployed'),
+      loading: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
+      ready: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
+      expired: "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
       deployed: null,
     },
     '/home/experiment': {
-      loading: t('general.errorMessage.dataTraining'),
+      loading: "데이터 학습이 끝나면 실험실 기능을 활성화할 수 있습니다",
       ready: null,
       expired: null,
       deployed: null,
