@@ -1,4 +1,4 @@
-import { i18nInit } from './i18n.js';
+import { ensureI18nInitialized } from './i18n.js';
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import { Provider } from 'react-redux';
@@ -122,8 +122,8 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 // Initialize app after i18n is ready
 const initializeApp = async () => {
   try {
-    // Wait for i18n initialization
-    await i18nInit;
+    // Ensure i18n is initialized before rendering
+    await ensureI18nInitialized();
     
     // Render app
     root.render(
@@ -138,7 +138,17 @@ const initializeApp = async () => {
     reportWebVitals();
   } catch (error) {
     console.error('Failed to initialize app:', error);
-    // You might want to show an error UI here
+    // Show a user-friendly error message
+    root.render(
+      <div style={{ 
+        padding: '20px', 
+        textAlign: 'center',
+        fontFamily: 'Arial, sans-serif'
+      }}>
+        <h1>앱을 초기화하는 중 문제가 발생했습니다</h1>
+        <p>페이지를 새로고침하거나 잠시 후 다시 시도해주세요.</p>
+      </div>
+    );
   }
 };
 
