@@ -121,7 +121,7 @@ const Login = (props) => {
               name={'email'}
               type={'email'}
               labelText={t('login.email')}
-              placeholderText={'Please enter your email'}
+              placeholderText={t('login.emailPlaceholder')}
               callbackFunc={handleEnter}
               storeFunc={setInputId}
               validation={false}
@@ -133,7 +133,7 @@ const Login = (props) => {
               name={'password'}
               type={'password'}
               labelText={t('login.password')}
-              placeholderText={'Please enter your password'}
+              placeholderText={t('login.passwordPlaceholder')}
               callbackFunc={handleEnter}
               storeFunc={setInputPW}
               subText={t('login.forgotPassword')}
