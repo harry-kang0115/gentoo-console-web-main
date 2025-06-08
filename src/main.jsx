@@ -26,7 +26,6 @@ import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
-import i18nInitPromise from './i18n.js';
 
 const routes = [
   {
@@ -118,17 +117,15 @@ const routes = [
 const router = createBrowserRouter(routes);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-i18nInitPromise.then(() => {
-  root.render(
-    // <React.StrictMode>
-    <Provider store={store}>
-      <TanStackQueryProvider>
-        <RouterProvider router={router} />
-      </TanStackQueryProvider>
-    </Provider>,
-    // </React.StrictMode>
-  );
-})
+root.render(
+  // <React.StrictMode>
+  <Provider store={store}>
+    <TanStackQueryProvider>
+      <RouterProvider router={router} />
+    </TanStackQueryProvider>
+  </Provider>,
+  // </React.StrictMode>
+);
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
