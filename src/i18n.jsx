@@ -4,16 +4,8 @@ import { I18nextProvider } from 'react-i18next';
 import en from './data/locales/en/translation.json';
 import ko from './data/locales/ko/translation.json';
 
-// Get language from localStorage or default to 'ko'
-const getLanguage = () => {
-  try {
-    const storedLang = localStorage.getItem('lang');
-    return storedLang || 'ko';
-  } catch (error) {
-    console.warn('Failed to get language from localStorage:', error);
-    return 'ko';
-  }
-};
+console.log('lang @ i18n.js', localStorage.getItem('lang'));
+const lang = localStorage.getItem('lang') || 'ko';
 
 // Initialize i18n
 i18n
@@ -27,14 +19,10 @@ i18n
         translation: ko,
       },
     },
-    lng: getLanguage(),
+    lng: lang,
     fallbackLng: 'ko',
     interpolation: {
       escapeValue: false,
-    },
-    react: {
-      useSuspense: false,
-      transKeepBasicHtmlNodesFor: ['br', 'strong', 'i', 'p'],
     },
   });
 
