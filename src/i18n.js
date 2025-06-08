@@ -14,8 +14,8 @@ const getLanguage = () => {
   }
 };
 
-// Initialize i18n with a promise
-const i18nInit = i18n
+// Initialize i18n
+i18n
   .use(initReactI18next)
   .init({
     resources: {
@@ -35,24 +35,6 @@ const i18nInit = i18n
       useSuspense: false,
       transKeepBasicHtmlNodesFor: ['br', 'strong', 'i', 'p'],
     },
-    // Add these options to make initialization more robust
-    initImmediate: false,
-    keySeparator: false,
-    nsSeparator: false,
-    defaultNS: 'translation',
-    load: 'languageOnly',
-    // Ensure translations are loaded before the app starts
-    preload: ['en', 'ko'],
   });
 
-// Ensure i18n is initialized before any component tries to use it
-const ensureI18nInitialized = async () => {
-  if (!i18n.isInitialized) {
-    await i18nInit;
-  }
-  return i18n;
-};
-
-// Export both the i18n instance and the initialization promise
-export { i18nInit, ensureI18nInitialized };
 export default i18n;

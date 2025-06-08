@@ -53,7 +53,7 @@ const Transaction = () => {
     }
   }, []);
 
-  // return <ZendeskController />;
+  return <ZendeskController />;
 };
 
 export default Transaction;

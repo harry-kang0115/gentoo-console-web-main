@@ -1,4 +1,3 @@
-import { ensureI18nInitialized } from './i18n.js';
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import { Provider } from 'react-redux';
@@ -22,10 +21,10 @@ import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
 import store from './redux/store.js';
 import reportWebVitals from './reportWebVitals.js';
-
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
+import './i18n.js'; // Import i18n configuration
 
 const routes = [
   {
@@ -119,38 +118,14 @@ const router = createBrowserRouter(routes);
 // Create root element
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-// Initialize app after i18n is ready
-const initializeApp = async () => {
-  try {
-    // Ensure i18n is initialized before rendering
-    await ensureI18nInitialized();
-    
-    // Render app
-    root.render(
-      <Provider store={store}>
-        <TanStackQueryProvider>
-          <RouterProvider router={router} />
-        </TanStackQueryProvider>
-      </Provider>
-    );
+// Render app
+root.render(
+  <Provider store={store}>
+    <TanStackQueryProvider>
+      <RouterProvider router={router} />
+    </TanStackQueryProvider>
+  </Provider>
+);
 
-    // Start performance monitoring
-    reportWebVitals();
-  } catch (error) {
-    console.error('Failed to initialize app:', error);
-    // Show a user-friendly error message
-    root.render(
-      <div style={{ 
-        padding: '20px', 
-        textAlign: 'center',
-        fontFamily: 'Arial, sans-serif'
-      }}>
-        <h1>앱을 초기화하는 중 문제가 발생했습니다</h1>
-        <p>페이지를 새로고침하거나 잠시 후 다시 시도해주세요.</p>
-      </div>
-    );
-  }
-};
-
-// Start initialization
-initializeApp();
+// Start performance monitoring
+reportWebVitals();

@@ -99,7 +99,7 @@ const Login = (props) => {
 
   return (
     <>
-      {/* <ZendeskController /> */}
+      <ZendeskController />
       <div className={loginStyle.Login__Container}>
         <div className={loginStyle.Login__Left}>
           <div className={loginStyle.Login__ImageWrap}>
