@@ -6,12 +6,8 @@ export const ConsoleFooter = () => {
   return (
     <div className={style.ConsoleFooter__Container}>
       <div className='spacing-32' />
-      <p className='h13 fc-gray-500'>
-        {t('settings.plan.companyInfo1')}
-      </p>
-      <p className='h13 fc-gray-500'>
-        {t('settings.plan.companyInfo2')}
-      </p>
+      <p className='h13 fc-gray-500'>{t('settings.plan.companyInfo1')}</p>
+      <p className='h13 fc-gray-500'>{t('settings.plan.companyInfo2')}</p>
       <p className='h13 fc-gray-500'>
         <span
           onClick={() => {

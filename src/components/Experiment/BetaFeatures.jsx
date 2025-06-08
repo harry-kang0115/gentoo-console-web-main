@@ -149,7 +149,9 @@ export const BetaFeatures = (props) => {
             setIsContentOpen(false);
           }}
         >
-          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>{t('general.cta.save')}</p>
+          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>
+            {t('general.cta.save')}
+          </p>
         </button>
       </div>
     </>

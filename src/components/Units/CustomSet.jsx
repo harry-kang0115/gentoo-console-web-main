@@ -25,9 +25,7 @@ export const LogoInput = (props) => {
     <div className={customStyle.CustomSet__Container}>
       <div className={customStyle.CustomSet__Title}>
         <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.avatar')}</p>
-        <CustomTooltip
-          tipText={t('designMode.avatarTip')}
-        />
+        <CustomTooltip tipText={t('designMode.avatarTip')} />
       </div>
       <div className='spacing-8' />
       <div>
@@ -137,7 +135,11 @@ export const ColorInput = (props) => {
     t('designMode.buttonHoverColorTip'),
     t('designMode.buttonBgColorTip'),
   ];
-  const colorName = [t('designMode.mainColor'), t('designMode.buttonHoverColor'), t('designMode.buttonBgColor')];
+  const colorName = [
+    t('designMode.mainColor'),
+    t('designMode.buttonHoverColor'),
+    t('designMode.buttonBgColor'),
+  ];
 
   const handleChangeComplete = (e, idx) => {
     const newColor = {
@@ -489,9 +491,7 @@ export const ExamplesInput = (props) => {
     <div className={customStyle.CustomSet__Container}>
       <div className={customStyle.CustomSet__Title}>
         <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.startExampleButton')}</p>
-        <CustomTooltip
-          tipText={t('designMode.startExampleButtonTip')}
-        />
+        <CustomTooltip tipText={t('designMode.startExampleButtonTip')} />
       </div>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__ExInput__Wrap}>
@@ -684,9 +684,7 @@ export const CarouselTypeInput = (props) => {
                 <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>
                   {t('designMode.single')}
                 </p>
-                <CustomTooltip
-                  tipText={t('designMode.singleTip')}
-                />
+                <CustomTooltip tipText={t('designMode.singleTip')} />
               </div>
             </div>
             <div className='spacing-8' />
@@ -719,11 +717,7 @@ export const CarouselTypeInput = (props) => {
                 >
                   {t('designMode.list')}
                 </p>
-                <CustomTooltip
-                  tipText={
-                    t('designMode.listTip')
-                  }
-                />
+                <CustomTooltip tipText={t('designMode.listTip')} />
               </div>
             </div>
             <div className='spacing-8' />
@@ -756,11 +750,7 @@ export const CarouselTypeInput = (props) => {
                 >
                   {t('designMode.card')}
                 </p>
-                <CustomTooltip
-                  tipText={
-                    t('designMode.cardTip')
-                  }
-                />
+                <CustomTooltip tipText={t('designMode.cardTip')} />
               </div>
             </div>
           </div>

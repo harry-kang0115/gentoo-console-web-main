@@ -39,7 +39,14 @@ const Billing = () => {
   const [isDownloadToastVisible, setIsDownloadToastVisible] = useState(false);
   const [invoiceDownloaded, setInvoiceDownloaded] = useState(false);
 
-  const billingTableColumns = [t('settings.billing.date'), t('settings.billing.plan'), t('settings.billing.amount'), t('settings.billing.status'), t('settings.billing.receipt'), t('settings.billing.invoice')];
+  const billingTableColumns = [
+    t('settings.billing.date'),
+    t('settings.billing.plan'),
+    t('settings.billing.amount'),
+    t('settings.billing.status'),
+    t('settings.billing.receipt'),
+    t('settings.billing.invoice'),
+  ];
 
   useEffect(() => {
     if (accessLevel === '3') {
@@ -147,7 +154,11 @@ const Billing = () => {
                   <div className='spacing-8' />
                   {accessLevel !== '0' && (
                     <div className={style.Billing__UsagePlan__PlanBadge}>
-                      <p className='h11 fc-gray-500'>{isMonthly ? t('settings.billing.monthlyPayment') : t('settings.billing.annualPayment')}</p>
+                      <p className='h11 fc-gray-500'>
+                        {isMonthly
+                          ? t('settings.billing.monthlyPayment')
+                          : t('settings.billing.annualPayment')}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -250,7 +261,9 @@ const Billing = () => {
                           <p
                             className={`h11 ${data.status === 'SUCCESS' ? 'fc-positive-900' : 'fc-warning'}`}
                           >
-                            {data.status === 'SUCCESS' ? t('settings.billing.paymentSuccess') : t('settings.billing.paymentFailed')}
+                            {data.status === 'SUCCESS'
+                              ? t('settings.billing.paymentSuccess')
+                              : t('settings.billing.paymentFailed')}
                           </p>
                         </div>
                       </div>

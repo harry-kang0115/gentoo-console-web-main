@@ -51,7 +51,10 @@ const Dashboard = () => {
     t('dashboard.purchaseAmount'),
   ];
   const dbBarGraphLTextContents = [
-    { title: t('dashboard.startChatConversion'), description: t('dashboard.startChatConversionTip') },
+    {
+      title: t('dashboard.startChatConversion'),
+      description: t('dashboard.startChatConversionTip'),
+    },
     {
       title: t('dashboard.productClickConversion'),
       description: t('dashboard.productClickConversionTip'),
@@ -396,11 +399,7 @@ const Dashboard = () => {
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
             <p className='h4 fc-gray-800'>{t('dashboard.purchaseAndCart')}</p>
             <div className='spacing-4' />
-            <CustomTooltip
-              tipText={
-                t('dashboard.purchaseAndCartTip')
-              }
-            />
+            <CustomTooltip tipText={t('dashboard.purchaseAndCartTip')} />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div
@@ -411,9 +410,7 @@ const Dashboard = () => {
                 {t('dashboard.all')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={t('dashboard.allTip')}
-              />
+              <CustomTooltip tipText={t('dashboard.allTip')} />
             </div>
             <div className='spacing-8' />
             <div
@@ -424,9 +421,7 @@ const Dashboard = () => {
                 {t('dashboard.explore')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={t('dashboard.exploreTip')}
-              />
+              <CustomTooltip tipText={t('dashboard.exploreTip')} />
             </div>
             <div className='spacing-8' />
             <div
@@ -437,11 +432,7 @@ const Dashboard = () => {
                 {t('dashboard.recommend')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={
-                  t('dashboard.recommendTip')
-                }
-              />
+              <CustomTooltip tipText={t('dashboard.recommendTip')} />
             </div>
           </div>
         </div>
@@ -499,9 +490,7 @@ const Dashboard = () => {
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
             <p className='h4 fc-gray-800'>{t('dashboard.productFunnel')}</p>
             <div className='spacing-4' />
-            <CustomTooltip
-              tipText={t('dashboard.productFunnelTip')}
-            />
+            <CustomTooltip tipText={t('dashboard.productFunnelTip')} />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div

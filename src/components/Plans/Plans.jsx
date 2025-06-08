@@ -144,10 +144,7 @@ const Plans = () => {
       <div className={plansStyle.Plans__Container}>
         {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
           <>
-            <NoticeBanner
-              bannerType='warning'
-              text={t('settings.plan.paymentFailed')}
-            />
+            <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
             <div className='spacing-16' />
           </>
         ) : authKey && billingLoadingDone && billingLoadingSuccess ? (
@@ -173,7 +170,9 @@ const Plans = () => {
               <div className='spacing-24' />
               <div className={plansStyle.PlanToggle__Wrap}>
                 <div className={plansStyle.PlanToggle__Switch}>
-                  <p className={`h6 ${isMonthly ? 'fc-gray-800' : 'fc-gray-600'}`}>{t('settings.plan.monthly')}</p>
+                  <p className={`h6 ${isMonthly ? 'fc-gray-800' : 'fc-gray-600'}`}>
+                    {t('settings.plan.monthly')}
+                  </p>
                   <img
                     src={
                       isMonthly
@@ -186,7 +185,9 @@ const Plans = () => {
                     onClick={handleSwitchClick}
                     alt='toggle-switch'
                   />
-                  <p className={`h6 ${isMonthly ? 'fc-gray-600' : 'fc-gray-800'}`}>{t('settings.plan.yearly')}</p>
+                  <p className={`h6 ${isMonthly ? 'fc-gray-600' : 'fc-gray-800'}`}>
+                    {t('settings.plan.yearly')}
+                  </p>
                 </div>
                 <div
                   className={plansStyle.PlanToggle__DiscountLabel}
@@ -244,7 +245,9 @@ const Plans = () => {
                             </p>
                           ) : (
                             <p className='h4 fc-gray-800'>
-                              {isMonthly ? `${plan.monthlyPrice}${t('settings.plan.krwUnits')}` : `${plan.yearlyPrice}${t('settings.plan.krwUnits')}`}
+                              {isMonthly
+                                ? `${plan.monthlyPrice}${t('settings.plan.krwUnits')}`
+                                : `${plan.yearlyPrice}${t('settings.plan.krwUnits')}`}
                             </p>
                           )}
                           <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>

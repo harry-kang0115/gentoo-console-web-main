@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { updateCustomPrompt } from '../../apis/api/experiments/api';
 import { customPromptDataInitial } from '../../data/promptData';
 import unitsStyle from '../../style/units.module.css';
 import { NoticeBannerSmall } from './NoticeBanner';
@@ -137,9 +136,11 @@ export const SquaredAccodianList = (props) => {
   const AccodianEditor = (props) => {
     const { setPromptDataUpdateState } = props;
     const { t } = useTranslation();
-    const { configType, configList = {}, listIndex } = JSON.parse(
-      sessionStorage.getItem('clickedListInfo') || '{}'
-    );
+    const {
+      configType,
+      configList = {},
+      listIndex,
+    } = JSON.parse(sessionStorage.getItem('clickedListInfo') || '{}');
     const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed') || '{}');
     const tempInput = JSON.parse(sessionStorage.getItem('temp-input'))
       ? JSON.parse(sessionStorage.getItem('temp-input'))
@@ -167,13 +168,13 @@ export const SquaredAccodianList = (props) => {
         payload.condition = conditionInput;
         payload.answer = answerInput;
         promptDataDeployed[configType].push(payload);
-        updateCustomPrompt(configType, payload);
+        // updateCustomPrompt(configType, payload);
       } else {
         const payload = promptDataDeployed[configType][listIndex];
         payload.condition = conditionInput;
         payload.answer = answerInput;
         promptDataDeployed[configType][listIndex] = payload;
-        updateCustomPrompt(configType, payload);
+        // updateCustomPrompt(configType, payload);
       }
     };
 
@@ -303,7 +304,9 @@ export const SquaredAccodianList = (props) => {
               sessionStorage.removeItem('temp-input');
             }}
           >
-            <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>{t('customPrompt.saveChangesBtn')}</p>
+            <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>
+              {t('customPrompt.saveChangesBtn')}
+            </p>
           </button>
         </div>
       </>

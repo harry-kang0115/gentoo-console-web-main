@@ -310,7 +310,7 @@ export const LGSChart3 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-            <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.chatPair')}</p>
+          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.chatPair')}</p>
           <div className='spacing-4' />
           <CustomTooltip tipText={t('dashboard.chatPairTip')} />
         </div>
@@ -535,7 +535,9 @@ export const LGSChart5 = (props) => {
         const formattedNewVal = getFormattedNumberValue(formattedDecimalVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: t('dashboard.recommendedProductClickRate') }]);
+      setSeries([
+        { ...data[dbLineGraphSIdx].series, name: t('dashboard.recommendedProductClickRate') },
+      ]);
     }
   }, [data]);
 
@@ -543,7 +545,9 @@ export const LGSChart5 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.recommendedProductClickRate')}</p>
+          <p className='h6 fc-gray-600 w-fit-content'>
+            {t('dashboard.recommendedProductClickRate')}
+          </p>
           <div className='spacing-4' />
           <CustomTooltip tipText={t('dashboard.recommendedProductClickRateTip')} />
         </div>

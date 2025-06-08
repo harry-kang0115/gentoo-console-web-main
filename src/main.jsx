@@ -126,7 +126,7 @@ root.render(
         <RouterProvider router={router} />
       </TanStackQueryProvider>
     </I18nProvider>
-  </Provider>
+  </Provider>,
 );
 
 // Start performance monitoring
