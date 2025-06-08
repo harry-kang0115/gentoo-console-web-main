@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const fetchCustomPrompt = async (shopId) => {
+export const fetchGuildlines = async (shopId) => {
   try {
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
@@ -11,11 +11,11 @@ export const fetchCustomPrompt = async (shopId) => {
 
     return response.data;
   } catch (error) {
-    console.error(`Error while calling fetchCustomPrompt api: ${error}`);
+    console.error(`Error while calling fetchGuildlines api: ${error}`);
   }
 };
 
-export const updateCustomPrompt = async (type, payload, prevIntroducton, prevPersona) => {
+export const updateGuildlines = async (type, payload, prevIntroducton, prevPersona) => {
   const shopId = sessionStorage.getItem('sid');
   let basicPayload = {};
   if (payload.id === 'null') {
@@ -37,11 +37,11 @@ export const updateCustomPrompt = async (type, payload, prevIntroducton, prevPer
     });
     return response.data;
   } catch (error) {
-    console.error(`Error while calling updateCustomPrompt api: ${error}`);
+    console.error(`Error while calling updateGuildlines api: ${error}`);
   }
 };
 
-export const deleteCustomPrompt = async (id) => {
+export const deleteGuildlines = async (id) => {
   const shopId = sessionStorage.getItem('sid');
   try {
     const response = await axios.delete(
@@ -56,22 +56,44 @@ export const deleteCustomPrompt = async (id) => {
     );
     return response.data;
   } catch (error) {
-    console.error(`Error while calling deleteCustomPrompt api: ${error}`);
+    console.error(`Error while calling deleteGuildlines api: ${error}`);
   }
 };
 
-export const deployCustomPrompt = async () => {
-  const shopId = sessionStorage.getItem('sid');
+export const fetchGuildlineTemplates = async () => {
   try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
-      {},
-      {
-        headers: {},
-      },
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT}?locale=ko`,
+    );
+    return response.data.templates;
+  } catch (error) {
+    console.error(`Error while calling fetchPromptTemplates api: ${error}`);
+  }
+};
+
+export const fetchGuildlineTemplateDetail = async (templateCode) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT}/${templateCode}?locale=ko`,
     );
     return response.data;
   } catch (error) {
-    console.error(`Error while calling deployCustomPrompt api: ${error}`);
+    console.error(`Error while calling fetchGuildlineTemplateDetail api: ${error}`);
   }
 };
+
+// export const deployGuildlines = async () => {
+//   const shopId = sessionStorage.getItem('sid');
+//   try {
+//     const response = await axios.post(
+//       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
+//       {},
+//       {
+//         headers: {},
+//       },
+//     );
+//     return response.data;
+//   } catch (error) {
+//     console.error(`Error while calling deployGuildlines api: ${error}`);
+//   }
+// };

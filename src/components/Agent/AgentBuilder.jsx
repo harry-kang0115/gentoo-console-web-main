@@ -6,11 +6,7 @@ import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from '../Units/CustomPrompt';
 import Onboarding from '../Units/Onboarding';
 import { CreatePromptModal } from './CreatePromptModal';
-import {
-  fetchCustomPrompt,
-  updateCustomPrompt,
-  deleteCustomPrompt,
-} from '../../apis/api/experiments/api';
+import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
 
 const WIDTH_LIMIT = 1300;
 const INITIAL_EDITING_PROMPT = {
@@ -57,7 +53,7 @@ export const AgentBuilder = () => {
     isError,
   } = useQuery({
     queryKey: ['guidelines', shopId],
-    queryFn: () => fetchCustomPrompt(shopId),
+    queryFn: () => fetchGuildlines(shopId),
     enabled: !!shopId,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
@@ -67,7 +63,7 @@ export const AgentBuilder = () => {
 
   const updateGuildlineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
-      updateCustomPrompt(type, payload, prevIntroducton, prevPersona),
+      updateGuildlines(type, payload, prevIntroducton, prevPersona),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
@@ -78,7 +74,7 @@ export const AgentBuilder = () => {
   });
 
   const deleteGuildlineMutation = useMutation({
-    mutationFn: (id) => deleteCustomPrompt(id),
+    mutationFn: (id) => deleteGuildlines(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
     },

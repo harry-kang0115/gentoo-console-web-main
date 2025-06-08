@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
 import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
-// import { SquaredAccodianList } from './Accodian';
 import { ConfirmModal } from './Modal';
 import AddButton from './AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
@@ -68,7 +67,6 @@ const CustomPrompt = (props) => {
   };
 
   const handleEditGuildlineClick = (prevGuildline) => {
-    console.log('prevGuildline', prevGuildline);
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
     openPromptModal();
@@ -242,20 +240,22 @@ const GuildlineItem = (props) => {
         gap: '8px',
         cursor: 'pointer',
       }}
+      onClick={onClickGuildline}
     >
-      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }} onClick={onClickGuildline}>
+      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }}>
         {title}
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <p className='h10 fc-gray-600' onClick={onClickGuildline}>
-          {content.slice(0, 70)}
-        </p>
+        <p className='h10 fc-gray-600'>{content.slice(0, 70)}</p>
         <img
           src='/img/units/trashcan-icon-g500.png'
           width={20}
           height={20}
           className='pointer'
-          onClick={onClickDeleteButton}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClickDeleteButton();
+          }}
           alt='trashcan-icon'
         />
       </div>

@@ -4,6 +4,10 @@ import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
 import { PromptEditor } from './PromptEditor';
 import { TEMPLATE_ICON_MAP } from '../../data/promptData';
+import {
+  fetchGuildlineTemplates,
+  fetchGuildlineTemplateDetail,
+} from '../../apis/api/guildlines/api';
 
 export const CreatePromptModal = (props) => {
   const {
@@ -20,12 +24,11 @@ export const CreatePromptModal = (props) => {
   const [promptTemplates, setPromptTemplates] = useState([]);
 
   useEffect(() => {
-    const fetchPromptTemplates = async () => {
-      const response = await fetch('http://localhost:3000/api/custom-prompt-templates?locale=ko');
-      const data = await response.json();
-      setPromptTemplates(data.templates);
+    const fetchTemplates = async () => {
+      const response = await fetchGuildlineTemplates();
+      setPromptTemplates(response);
     };
-    fetchPromptTemplates();
+    fetchTemplates();
   }, []);
 
   const handlePromptDirectInput = () => {
@@ -82,10 +85,7 @@ export const PromptTemplates = (props) => {
   );
 
   const handleClickTemplate = async (template) => {
-    const response = await fetch(
-      `http://localhost:3000/api/custom-prompt-templates/${template.templateCode}?locale=ko`,
-    );
-    const templateData = await response.json();
+    const templateData = await fetchGuildlineTemplateDetail(template.templateCode);
     const isBasicGuidelineClicked =
       templateData?.type === 'company' || templateData?.type === 'persona';
 
