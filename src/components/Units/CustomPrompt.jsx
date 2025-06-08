@@ -112,12 +112,14 @@ const CustomPrompt = (props) => {
             </p>
           </div>
         </div>
-        <AddButton
-          text={'가이드라인 추가'}
-          style={{ width: '180px' }}
-          onClick={openPromptModal}
-          disabled={isOverGuildlineCountLimit}
-        />
+        {!isOverGuildlineCountLimit && (
+          <AddButton
+            text={'가이드라인 추가'}
+            style={{ width: '180px' }}
+            onClick={openPromptModal}
+            disabled={isOverGuildlineCountLimit}
+          />
+        )}
       </div>
       <div className='spacing-12' />
       <div className={unitsStyle.Divider} />
