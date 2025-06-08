@@ -22,6 +22,7 @@ const CustomPrompt = (props) => {
     id: null,
     type: null,
   });
+
   const openDeleteModal = () => {
     setIsDeleteModalVisible(true);
   };
@@ -38,7 +39,8 @@ const CustomPrompt = (props) => {
   const productPromptCount = productGuildlines?.length || 0;
   const customerServiceGuildlines = guildlines?.customerServiceSettingData;
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
-  const totalPromptCount = basicPromptCount + productPromptCount + customerServicePromptCount;
+  const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
+  const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -97,7 +99,7 @@ const CustomPrompt = (props) => {
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
             <p className='h6 fc-gray-700'>가이드라인</p>
             <p className='h12 fc-gray-500'>
-              {totalPromptCount}/{LIMIT_PROMPT_AMOUNT.total}
+              {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
             </p>
           </div>
           <div className='spacing-12' />
@@ -110,7 +112,12 @@ const CustomPrompt = (props) => {
             </p>
           </div>
         </div>
-        <AddButton text='가이드라인 추가' style={{ width: '180px' }} onClick={openPromptModal} />
+        <AddButton
+          text={'가이드라인 추가'}
+          style={{ width: '180px' }}
+          onClick={openPromptModal}
+          disabled={isOverGuildlineCountLimit}
+        />
       </div>
       <div className='spacing-12' />
       <div className={unitsStyle.Divider} />

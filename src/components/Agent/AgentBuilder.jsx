@@ -12,6 +12,7 @@ import {
   deleteCustomPrompt,
 } from '../../apis/api/experiments/api';
 
+const WIDTH_LIMIT = 1300;
 const INITIAL_EDITING_PROMPT = {
   id: '',
   templateCode: '',
@@ -29,6 +30,7 @@ export const AgentBuilder = () => {
   const [networkLog, setNetworkLog] = useState([]);
   const [editingPrompt, setEditingPrompt] = useState(INITIAL_EDITING_PROMPT);
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
+  const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
 
   if (isOnboardingDone === null) {
@@ -79,7 +81,6 @@ export const AgentBuilder = () => {
     mutationFn: (id) => deleteCustomPrompt(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
-      // 토스트 등 추가 처리
     },
     onError: (err) => {
       console.log('deleteGuildlineMutation error', err);
@@ -109,6 +110,14 @@ export const AgentBuilder = () => {
         setNetworkLog((prev) => [...prev, e.data.chatLog]);
       }
     });
+
+    const handleResize = () => {
+      setIsUnderWidthLimit(window.innerWidth < WIDTH_LIMIT);
+    };
+    window.addEventListener('resize', handleResize);
+    handleResize();
+
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
@@ -208,7 +217,7 @@ export const AgentBuilder = () => {
         maxWidth: '100%',
         height: '100%',
         display: 'flex',
-        flexDirection: 'row',
+        flexDirection: isUnderWidthLimit ? 'column' : 'row',
       }}
     >
       {isOnboardingEnable && !isDeployed && (

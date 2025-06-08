@@ -109,7 +109,9 @@ export const PromptTemplates = (props) => {
         가이드라인 템플릿
       </p>
       <div className='spacing-16' />
-      <p className='h7 fc-gray-600'>자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다</p>
+      <p className='h7 fc-gray-600'>
+        자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다
+      </p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
       <div>
