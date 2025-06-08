@@ -110,7 +110,7 @@ const Main = () => {
 
   return (
     <>
-      <ZendeskController />
+      {/* <ZendeskController /> */}
       <div className={mainStyle.Main__Background}>
         {!isLogin ? (
           navigate('/login')
@@ -283,7 +283,7 @@ const Main = () => {
           </div>
         )}
       </div>
-    </>
+    {/* </> */}
   );
 };
 
