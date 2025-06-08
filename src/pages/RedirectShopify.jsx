@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getShopifyRedirectLoginToken, postShopifyRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
-import i18n from '../i18n';
+import i18n from '../i18n.jsx';
 
 const RedirectShopify = () => {
   const navigate = useNavigate();
