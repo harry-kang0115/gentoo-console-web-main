@@ -100,7 +100,7 @@ export const PromptEditor = (props) => {
         className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
         style={{ height: '300px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
-        maxLength='300'
+        maxLength='500'
       />
       <div className='spacing-16' />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
