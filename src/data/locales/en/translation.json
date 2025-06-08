@@ -107,7 +107,7 @@
         "desc": "It takes 1-2 business days to complete training",
         "trial": "Trial period",
         "startSubscription": "Start paid subscription",
-        "remainingDays": "There are {remainingDay} days left in the trial period"
+        "remainingDays": "There are {{remainingDay}} days left in the trial period"
     },
     "customPrompt": {
         "setCustomPrompt": "Apply Custom Prompts",
