@@ -78,3 +78,16 @@ export const getFormattedNumberWithSuffix = (valNum) => {
     return `${valNum}`;
   }
 };
+
+export const switchGuildlineTypeForMutation = (type) => {
+  switch (type) {
+    case 'company':
+      return 'basicSettingData';
+    case 'persona':
+      return 'basicSettingData';
+    case 'product':
+      return 'productSettingData';
+    case 'cs':
+      return 'customerServiceSettingData';
+  }
+};

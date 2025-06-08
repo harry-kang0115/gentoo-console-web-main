@@ -1,11 +1,13 @@
 import axios from 'axios';
 
-export const fetchCustomPrompt = async () => {
-  const shopId = sessionStorage.getItem('sid');
+export const fetchCustomPrompt = async (shopId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`, {
-      headers: {},
-    });
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
+      {
+        headers: {},
+      },
+    );
 
     return response.data;
   } catch (error) {
@@ -13,24 +15,19 @@ export const fetchCustomPrompt = async () => {
   }
 };
 
-export const updateCustomPrompt = async (type, payload) => {
+export const updateCustomPrompt = async (type, payload, prevIntroducton, prevPersona) => {
   const shopId = sessionStorage.getItem('sid');
-  const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
   let basicPayload = {};
-  if (payload.id === 'null') payload.id = null;
+  if (payload.id === 'null') {
+    payload.id = null;
+  }
 
   if (type === 'basicSettingData') {
     basicPayload = {
       id: payload.id || null,
       activated: Boolean(payload.activated),
-      introduction:
-        payload.type === 'company'
-          ? payload.condition
-          : promptDataDeployed?.basicSettingData[0]?.condition,
-      persona:
-        payload.type === 'persona'
-          ? payload.condition
-          : promptDataDeployed?.basicSettingData[1]?.condition,
+      introduction: payload.type === 'company' ? payload.answer : prevIntroducton,
+      persona: payload.type === 'persona' ? payload.answer : prevPersona,
     };
   }
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;

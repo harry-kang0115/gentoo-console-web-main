@@ -1816,4 +1816,65 @@
   background: #ffeeee;
 }
 
+.Modal__DimBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Modal__Container {
+  width: 1280px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+}
+
+.Modal__Header {
+  width: 100%;
+  height: 72px;
+  padding: 24px;
+  border-bottom: 1px solid #e1e1e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.Modal__Title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Modal__HeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.Modal__Content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.Modal__Footer {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+  border-top: 1px solid #e1e1e1;
+}
+
 /*# sourceMappingURL=units.module.css.map */

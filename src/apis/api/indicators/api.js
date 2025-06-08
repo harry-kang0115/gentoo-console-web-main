@@ -11,39 +11,48 @@ export const fetchDashboardData = async (
   const dbResponses = [null, null, null];
 
   try {
-    const lineSresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/small`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
-        channel: channel,
-        shopId: sid,
+    const lineSresponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/small`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+          channel: channel,
+          shopId: sid,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
     dbResponses[0] = lineSresponse.data.data;
 
-    const lineLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
-        channel: channel,
-        shopId: sid,
-        tab: cartPurchaseToggleParameter,
+    const lineLresponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+          channel: channel,
+          shopId: sid,
+          tab: cartPurchaseToggleParameter,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
     dbResponses[1] = lineLresponse.data.data;
 
-    const barLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
-        channel: channel,
-        shopId: sid,
-        tab: funnelToggleParameter,
+    const barLresponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+          channel: channel,
+          shopId: sid,
+          tab: funnelToggleParameter,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
     dbResponses[2] = barLresponse.data.data;
 
     return dbResponses;
@@ -60,16 +69,19 @@ export const fetchCartPurchaseData = async (
   cartPurchaseToggleParameter,
 ) => {
   try {
-    const lineLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
-        channel: channel,
-        shopId: sid,
-        tab: cartPurchaseToggleParameter,
+    const lineLresponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/line/large`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+          channel: channel,
+          shopId: sid,
+          tab: cartPurchaseToggleParameter,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
     return lineLresponse.data.data;
   } catch (error) {
     console.error(`Error while calling getIndicator API: ${error}`);
@@ -78,16 +90,19 @@ export const fetchCartPurchaseData = async (
 
 export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelToggleParameter) => {
   try {
-    const barLresponse = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
-        channel: channel,
-        shopId: sid,
-        tab: funnelToggleParameter,
+    const barLresponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/bar/large`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+          channel: channel,
+          shopId: sid,
+          tab: funnelToggleParameter,
+        },
+        headers: {},
       },
-      headers: {},
-    });
+    );
     return barLresponse.data.data;
   } catch (error) {
     console.error(`Error while calling getIndicator API: ${error}`);
@@ -96,14 +111,17 @@ export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelTo
 
 export const fetchDownloadData = async (startDate, endDate, shopId) => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/download/${shopId}`, {
-      params: {
-        startDate: startDate,
-        endDate: endDate,
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_INDICATOR_ENDPOINT}/download/${shopId}`,
+      {
+        params: {
+          startDate: startDate,
+          endDate: endDate,
+        },
+        headers: {},
+        responseType: 'blob',
       },
-      headers: {},
-      responseType: 'blob',
-    });
+    );
     return response.data;
   } catch (error) {
     console.error(`Error while calling downloadData API: ${error}`);
