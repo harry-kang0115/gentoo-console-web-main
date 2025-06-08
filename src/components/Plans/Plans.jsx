@@ -240,14 +240,14 @@ const Plans = () => {
                           {planVisibilityList[plan.id - 1] && plan.litePlan ? (
                             <p className='h4 fc-gray-800'>
                               {isMonthly
-                                ? `${plan.litePlan.monthlyPrice}${t('settings.plan.krwUnits')}`
-                                : `${plan.litePlan.yearlyPrice}${t('settings.plan.krwUnits')}`}
+                                ? `${plan.litePlan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
+                                : `${plan.litePlan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
                             </p>
                           ) : (
                             <p className='h4 fc-gray-800'>
                               {isMonthly
-                                ? `${plan.monthlyPrice}${t('settings.plan.krwUnits')}`
-                                : `${plan.yearlyPrice}${t('settings.plan.krwUnits')}`}
+                                ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
+                                : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
                             </p>
                           )}
                           <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>

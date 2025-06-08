@@ -109,6 +109,15 @@
         "startSubscription": "Start paid subscription",
         "remainingDays": "There are {{remainingDay}} days left in the trial period"
     },
+    "topnav": {
+        "gentooAgent": "Gentoo Agent",
+        "designMode": "Design Mode",
+        "dashboard": "Dashboard",
+        "analytics": "Insights",
+        "devGuide": "Developer Guide",
+        "lab": "Labs",
+        "settings": "Settings"
+    },
     "customPrompt": {
         "setCustomPrompt": "Apply Custom Prompts",
         "setCustomPromptTip": "Click 'Apply' to instantly push your custom prompts live to the product.",
@@ -131,7 +140,8 @@
         "editPrompt": "Editing...",
         "editPromptDesc": "Editing another item. Please complete the edit and modify.",
         "editPromptBtn": "Confirm",
-        "success": "Successfully updated"
+        "success": "Successfully updated",
+        "add": "Add"
     },
     "designMode": {
         "titleStep1": "Chat Window Settings",
@@ -182,12 +192,15 @@
         "regenerateExample": "Regenerate Example",
         "generateError": "Failed to generate. Please try again.",
         "inputLengthError": "Please enter up to 30 characters",
-        "exceptKeyword": "Except Keyword"
+        "exceptKeyword": "Except Keyword",
+        "needModification": "Need Modification"
     },
     "dashboard": {
         "dateRange": "Date Range",
         "channel": "Access Channel",
         "all": "All",
+        "mobile": "Mobile",
+        "web": "Web",
         "allTip": "Purchases and add-to-cart events that occurred after engaging with Gentoo",
         "downloadData": "Download Data",
         "clickUser": "Gentoo Clicks Users",
