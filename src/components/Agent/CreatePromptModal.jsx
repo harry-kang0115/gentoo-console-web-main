@@ -16,7 +16,6 @@ export const CreatePromptModal = (props) => {
     updateGuildlineMutation,
     basicGuideline,
   } = props;
-
   const isEditingPrompt = editingPrompt.type !== '';
   const [promptTemplates, setPromptTemplates] = useState([]);
 
@@ -44,7 +43,7 @@ export const CreatePromptModal = (props) => {
       title={
         <>
           <img src='/img/units/onboarding-title.png' width={24} height={24} alt='test-title' />
-          <p className='h4 fc-gray-700'>Add Agent Guide Line</p>
+          <p className='h4 fc-gray-700'>가이드라인 추가</p>
         </>
       }
       headerChildren={
@@ -107,15 +106,15 @@ export const PromptTemplates = (props) => {
   return (
     <div style={{ padding: '10px 24px' }}>
       <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-        Guide Line Template
+        가이드라인 템플릿
       </p>
       <div className='spacing-16' />
-      <p className='h7 fc-gray-600'>Create agent guidelines easily with our best templates</p>
+      <p className='h7 fc-gray-600'>자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다</p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          Basic
+          기본
         </p>
         <div className={customPromptStyle.TemplateCardGrid}>
           {basicPromptTemplates?.map((template, index) => (
@@ -131,7 +130,7 @@ export const PromptTemplates = (props) => {
       <div className='spacing-16' />
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          Instructions
+          대화 지침
         </p>
         <div className={customPromptStyle.TemplateCardGrid}>
           {productPromptTemplates?.map((template, index) => (
@@ -147,7 +146,7 @@ export const PromptTemplates = (props) => {
       <div className='spacing-16' />
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          FAQ
+          자주 묻는 질문
         </p>
         <div className={customPromptStyle.TemplateCardGrid}>
           {csPromptTemplates?.map((template, index) => (
@@ -171,7 +170,7 @@ export const TemplateCard = (props) => {
   return (
     <button type='button' className={customPromptStyle.TemplateCard} onClick={onClick}>
       <div className={customPromptStyle.TemplateCard__IconWrap}>
-        <img src={iconSrc} width={20} height={20} alt='template-icon' />
+        <img src={iconSrc} width={22} height={22} alt='template-icon' />
       </div>
       <div className={customPromptStyle.TemplateCard__Content}>
         <p className={customPromptStyle.TemplateCard__Title}>{conditionText}</p>
