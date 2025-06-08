@@ -9,6 +9,7 @@ const RedirectShopify = () => {
   const shopifySessionToken = searchParams.get('token');
   const shopifyAppName = searchParams.get('appName');
   localStorage.setItem('lang', 'en');
+  console.log('lang', localStorage.getItem('lang'));
 
   useEffect(() => {
     const checkShopifyRedirect = async () => {
