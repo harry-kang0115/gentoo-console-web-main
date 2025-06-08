@@ -1,11 +1,12 @@
 import { ErrorMessage } from '../../components/Units/Alerts.jsx';
-import { useTranslation } from 'react-i18next';
 
-export const getErrorMessage = (location) => {
-  const { t } = useTranslation();
+export const getErrorMessage = (location, t) => {
+  // Return null if t is not defined
+  if (!t) return null;
+
   // temp exceptional for dlst
   const partnerType = sessionStorage.getItem('ptt');
-  if (partnerType === 'dlst') return;
+  if (partnerType === 'dlst') return null;
 
   let text;
   let state;
@@ -33,12 +34,9 @@ export const getErrorMessage = (location) => {
       deployed: null,
     },
     '/home/dashboard': {
-      loading:
-        t('general.errorMessage.deployed'),
-      ready:
-        t('general.errorMessage.deployed'),
-      expired:
-        t('general.errorMessage.deployed'),
+      loading: t('general.errorMessage.deployed'),
+      ready: t('general.errorMessage.deployed'),
+      expired: t('general.errorMessage.deployed'),
       deployed: null,
     },
     '/home/analytics': {
@@ -75,6 +73,7 @@ export const getErrorMessage = (location) => {
   if (text) {
     return <ErrorMessage text={text} />;
   }
+  return null;
 };
 
 export const validateInput = (type, value, password) => {

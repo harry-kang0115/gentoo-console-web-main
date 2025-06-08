@@ -52,7 +52,7 @@ export const TopNav = () => {
         setIcon('/img/main/main-gentoo-agent.png');
         break;
     }
-  }, [location]);
+  }, [location, t]);
 
   return (
     <div className={mainStyle.TopNav__Container}>
@@ -61,7 +61,7 @@ export const TopNav = () => {
         <div className='spacing-8' />
         <p className='h6 fc-gray-700'>{page}</p>
         <div className='spacing-24' />
-        {getErrorMessage(location)}
+        {getErrorMessage(location, t)}
       </div>
     </div>
   );

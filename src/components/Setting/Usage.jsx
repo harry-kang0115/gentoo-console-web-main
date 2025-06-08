@@ -122,7 +122,7 @@ const Usage = () => {
         <>
           <div className={usageStyle.Usage__Settings}>
             <div className={usageStyle.Usage__PeriodSetting}>
-              <p className='h9 fc-gray-600'>{t('settings.usage.periodSetting')}</p>
+              <p className='h9 fc-gray-600'>{t('settings.usage.dateRange')}</p>
               <div className='spacing-8' />
               <DropdownBasic
                 options={periodOptions}
@@ -140,7 +140,7 @@ const Usage = () => {
                 {currentPlanName !== '무료' && (
                   <div className={usageStyle.Usage__CurrentPlan__Label}>
                     <p className='h12 fc-gray-600'>
-                      {planBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.yearlyPayment')}
+                      {planBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.annualPayment')}
                     </p>
                   </div>
                 )}
@@ -151,7 +151,7 @@ const Usage = () => {
           <div className={usageStyle.Usage__TopInfo}>
             <div className={usageStyle.Usage__TopInfo__Box}>
               <div className={usageStyle.Usage__TopInfo__Head}>
-                <p className='h6 fc-gray-600'>{t('settings.usage.selectedPeriodPlanInfo')}</p>
+                <p className='h6 fc-gray-600'>{t('settings.usage.subscriptionPeriod')}</p>
                 <div className='spacing-8' />
                 <div className={usageStyle.Usage__TopInfo__Head__PlanName}>
                   <p className='h3 fc-gray-800'>
@@ -173,7 +173,7 @@ const Usage = () => {
                       <p className='h11 fc-gray-500'>
                         {selectedUsageData?.subscriptionPeriod === 'MONTHLY'
                           ? t('settings.usage.monthlyPayment')
-                          : t('settings.usage.yearlyPayment')}
+                          : t('settings.usage.annualPayment')}
                       </p>
                     </div>
                   )}
@@ -182,7 +182,7 @@ const Usage = () => {
               <div style={{ height: '29px' }} />
               <div className={usageStyle.Usage__TopInfo__Body}>
                 <p className='h7 fc-gray-600'>
-                  {t('settings.usage.planApplicationPeriod')} :{' '}
+                  {t('settings.usage.subscriptionPeriod')} :{' '}
                   {selectedUsageData?.subscriptionType === 'FREE'
                     ? '-'
                     : periodOptions[selectedPeriod]}

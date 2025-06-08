@@ -101,7 +101,7 @@ const Experiment = () => {
           <div className={expStyle.Experiment__Wrap}>
             <TopAccodian
               title={t('experiment.featureSettings')}
-              badgeText={t('experiment.betaGuide')}
+              badgeText={'beta'}
               ContentComp={BetaFeatures}
               subText={t('experiment.betaGuide')}
               compProps={betaProps}

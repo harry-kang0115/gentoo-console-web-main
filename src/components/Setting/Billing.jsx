@@ -147,7 +147,7 @@ const Billing = () => {
                   <div className='spacing-8' />
                   {accessLevel !== '0' && (
                     <div className={style.Billing__UsagePlan__PlanBadge}>
-                      <p className='h11 fc-gray-500'>{isMonthly ? t('settings.billing.monthlyPayment') : t('settings.billing.yearlyPayment')}</p>
+                      <p className='h11 fc-gray-500'>{isMonthly ? t('settings.billing.monthlyPayment') : t('settings.billing.annualPayment')}</p>
                     </div>
                   )}
                 </div>

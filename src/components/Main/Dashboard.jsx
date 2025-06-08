@@ -51,12 +51,12 @@ const Dashboard = () => {
     t('dashboard.purchaseAmount'),
   ];
   const dbBarGraphLTextContents = [
-    { title: t('dashboard.chatEngagementRate'), description: t('dashboard.chatEngagementRateTip') },
+    { title: t('dashboard.startChatConversion'), description: t('dashboard.startChatConversionTip') },
     {
-      title: t('dashboard.recommendedProductClickRate'),
-      description: t('dashboard.recommendedProductClickRateTip'),
+      title: t('dashboard.productClickConversion'),
+      description: t('dashboard.productClickConversionTip'),
     },
-    { title: t('dashboard.purchaseProductRate'), description: t('dashboard.purchaseProductRateTip') },
+    { title: t('dashboard.purchaseConversion'), description: t('dashboard.purchaseConversionTip') },
   ];
 
   const updateDashboardData = (key, newData) => {
@@ -482,13 +482,13 @@ const Dashboard = () => {
           <div className={dashboardStyle.DBGraphL__Legend}>
             <div className={dashboardStyle.DBGraphL__Marker__cart} />
             <div className='spacing-8' />
-            <p className='h7 fc-gray-700'>{t('dashboard.cartProductCount')}</p>
+            <p className='h7 fc-gray-700'>{t('dashboard.addToCartLabel')}</p>
           </div>
           <div className='spacing-8' />
           <div className={dashboardStyle.DBGraphL__Legend}>
             <div className={dashboardStyle.DBGraphL__Marker__purchase} />
             <div className='spacing-8' />
-            <p className='h7 fc-gray-700'>{t('dashboard.purchaseProductCount')}</p>
+            <p className='h7 fc-gray-700'>{t('dashboard.purchaseLabel')}</p>
           </div>
         </div>
       </div>
