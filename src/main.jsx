@@ -116,21 +116,31 @@ const routes = [
 
 const router = createBrowserRouter(routes);
 
-// Wait for i18n initialization before rendering
-i18nInit.then(() => {
-  const root = ReactDOM.createRoot(document.getElementById('root'));
-  root.render(
-    // <React.StrictMode>
-    <Provider store={store}>
-      <TanStackQueryProvider>
-        <RouterProvider router={router} />
-      </TanStackQueryProvider>
-    </Provider>,
-    // </React.StrictMode>
-  );
+// Create root element
+const root = ReactDOM.createRoot(document.getElementById('root'));
 
-  // If you want to start measuring performance in your app, pass a function
-  // to log results (for example: reportWebVitals(console.log))
-  // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-  reportWebVitals();
-});
+// Initialize app after i18n is ready
+const initializeApp = async () => {
+  try {
+    // Wait for i18n initialization
+    await i18nInit;
+    
+    // Render app
+    root.render(
+      <Provider store={store}>
+        <TanStackQueryProvider>
+          <RouterProvider router={router} />
+        </TanStackQueryProvider>
+      </Provider>
+    );
+
+    // Start performance monitoring
+    reportWebVitals();
+  } catch (error) {
+    console.error('Failed to initialize app:', error);
+    // You might want to show an error UI here
+  }
+};
+
+// Start initialization
+initializeApp();

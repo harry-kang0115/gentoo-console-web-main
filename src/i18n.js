@@ -3,8 +3,11 @@ import { initReactI18next } from 'react-i18next';
 import en from './data/locales/en/translation.json';
 import ko from './data/locales/ko/translation.json';
 
-console.log('lang @ i18n.js', localStorage.getItem('lang'));
-const lang = localStorage.getItem('lang') || 'ko';
+// Get language from localStorage or default to 'ko'
+const getLanguage = () => {
+  const storedLang = localStorage.getItem('lang');
+  return storedLang || 'ko';
+};
 
 // Initialize i18n with a promise
 const i18nInit = i18n
@@ -18,10 +21,14 @@ const i18nInit = i18n
         translation: ko,
       },
     },
-    lng: lang,
+    lng: getLanguage(),
     fallbackLng: 'ko',
     interpolation: {
       escapeValue: false,
+    },
+    react: {
+      useSuspense: false, // This is important to prevent the t undefined error
+      transKeepBasicHtmlNodesFor: ['br', 'strong', 'i', 'p'],
     },
   });
 
