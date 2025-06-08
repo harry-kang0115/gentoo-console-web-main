@@ -137,25 +137,25 @@ export const SquaredAccodianList = (props) => {
   const AccodianEditor = (props) => {
     const { setPromptDataUpdateState } = props;
     const { t } = useTranslation();
-    const { configType, configList, listIndex } = JSON.parse(
-      sessionStorage.getItem('clickedListInfo'),
+    const { configType, configList = {}, listIndex } = JSON.parse(
+      sessionStorage.getItem('clickedListInfo') || '{}'
     );
-    const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed'));
+    const promptDataDeployed = JSON.parse(sessionStorage.getItem('prompt-data-deployed') || '{}');
     const tempInput = JSON.parse(sessionStorage.getItem('temp-input'))
       ? JSON.parse(sessionStorage.getItem('temp-input'))
       : {};
     const [conditionInput, setConditionInput] = useState(
       tempInput.condition
         ? tempInput.condition
-        : promptDataDeployed[configType][listIndex]?.condition
-          ? promptDataDeployed[configType][listIndex]?.condition
+        : promptDataDeployed[configType]?.[listIndex]?.condition
+          ? promptDataDeployed[configType][listIndex].condition
           : '',
     );
     const [answerInput, setAnswerInput] = useState(
       tempInput.answer
         ? tempInput.answer
-        : promptDataDeployed[configType][listIndex]?.answer
-          ? promptDataDeployed[configType][listIndex]?.answer
+        : promptDataDeployed[configType]?.[listIndex]?.answer
+          ? promptDataDeployed[configType][listIndex].answer
           : '',
     );
     const [enableSave, setEnableSave] = useState(false);
@@ -190,22 +190,22 @@ export const SquaredAccodianList = (props) => {
         <div className={unitsStyle.SquaredAccodianList__ContentWrapper}>
           <div>
             <label htmlFor='condition-input' className='h11 fc-gray-700'>
-              {configList.condition.inputLabel}
+              {configList?.condition?.inputLabel || ''}
             </label>
-            {configList.recommendedText.length > 0 && (
-              <span className={`h11 ${configList.recommended ? 'fc-prim-800' : 'fc-gray-500'}`}>
+            {configList?.recommendedText?.length > 0 && (
+              <span className={`h11 ${configList?.recommended ? 'fc-prim-800' : 'fc-gray-500'}`}>
                 {' '}
-                [{configList.recommendedText}]
+                [{configList?.recommendedText}]
               </span>
             )}
           </div>
           <div className='spacing-8' />
           <textarea
             id='condition-input'
-            placeholder={configList.condition.placeholder}
+            placeholder={configList?.condition?.placeholder || ''}
             value={conditionInput}
             className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
-            style={{ height: configList.condition.height }}
+            style={{ height: configList?.condition?.height || '122px' }}
             onChange={(e) => {
               setConditionInput(e.target.value);
               sessionStorage.setItem(
@@ -216,23 +216,23 @@ export const SquaredAccodianList = (props) => {
                 }),
               );
             }}
-            maxLength={configList.condition.textLimit}
+            maxLength={configList?.condition?.textLimit || 1000}
           />
-          {configList.answer.visible && (
+          {configList?.answer?.visible && (
             <>
               <div className='spacing-16' />
               <div>
                 <label htmlFor='answer-input' className='h11 fc-gray-700'>
-                  {configList.answer.inputLabel}
+                  {configList?.answer?.inputLabel || ''}
                 </label>
               </div>
               <div className='spacing-8' />
               <textarea
                 id='answer-input'
-                placeholder={configList.answer.placeholder}
+                placeholder={configList?.answer?.placeholder || ''}
                 value={answerInput}
                 className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
-                style={{ height: configList.answer.height }}
+                style={{ height: configList?.answer?.height || '122px' }}
                 onChange={(e) => {
                   setAnswerInput(e.target.value);
                   sessionStorage.setItem(
@@ -243,21 +243,21 @@ export const SquaredAccodianList = (props) => {
                     }),
                   );
                 }}
-                maxLength={configList.answer.textLimit}
+                maxLength={configList?.answer?.textLimit || 1000}
               />
             </>
           )}
           <div className='spacing-8' />
           <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
-            {configList.answer.visible ? (
+            {configList?.answer?.visible ? (
               <>
                 <span className='h13 fc-gray-700'>{answerInput.length}</span>
-                <span className='h13 fc-gray-500'>/{configList.answer.textLimit}</span>
+                <span className='h13 fc-gray-500'>/{configList?.answer?.textLimit || 1000}</span>
               </>
             ) : (
               <>
                 <span className='h13 fc-gray-700'>{conditionInput.length}</span>
-                <span className='h13 fc-gray-500'>/{configList.condition.textLimit}</span>
+                <span className='h13 fc-gray-500'>/{configList?.condition?.textLimit || 1000}</span>
               </>
             )}
           </div>

@@ -13,6 +13,7 @@ import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
 
 const Main = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const pathname = window.location.pathname;
@@ -27,7 +28,6 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const adminRedirect = searchParams.get('adminRedirect');
-  const { t } = useTranslation();
   const routes = {
     top: [
       {
@@ -110,7 +110,7 @@ const Main = () => {
 
   return (
     <>
-      <ZendeskController />
+      {/* <ZendeskController /> */}
       <div className={mainStyle.Main__Background}>
         {!isLogin ? (
           navigate('/login')

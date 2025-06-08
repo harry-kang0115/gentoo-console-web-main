@@ -35,7 +35,7 @@ export const ChatPreview = () => {
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
-
+  const lang = localStorage.getItem('lang') || 'ko';
   const handleClickToggle = (e) => {
     const selectedId = e.target.className;
     if (selectedId.includes('toggle-mobile')) {
@@ -111,8 +111,8 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${localStorage.getItem('lang')}` // 쇼피파이는 externalKey만 가능
-                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${localStorage.getItem('lang')}`
+                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
               }
               // src={initializeState > 1 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
             />
@@ -134,8 +134,8 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true&lang=${localStorage.getItem('lang')}`
-                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${localStorage.getItem('lang')}`
+                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true&lang=${lang}`
+                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
               }
             />
           </div>

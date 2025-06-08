@@ -71,6 +71,7 @@ const TimeProgress = () => {
   const [percentage, setPercentage] = useState();
   const [remainingDay, setRemainingDay] = useState();
   const expirationTime = sessionStorage.getItem('expirationTime');
+  const { t } = useTranslation();
 
   useEffect(() => {
     const time = new Date(expirationTime);

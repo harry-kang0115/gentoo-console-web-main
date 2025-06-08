@@ -8,7 +8,7 @@ export const InputField = (props) => {
     name,
     type,
     labelText,
-    placeholderText,
+    placeholderText = '',
     callbackFunc = () => {},
     storeFunc = false,
     password = null,
