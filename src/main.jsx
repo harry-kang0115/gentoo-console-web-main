@@ -24,7 +24,7 @@ import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
-import './i18n.js'; // Import i18n configuration
+import { I18nProvider } from './i18n.js';
 
 const routes = [
   {
@@ -121,9 +121,11 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 // Render app
 root.render(
   <Provider store={store}>
-    <TanStackQueryProvider>
-      <RouterProvider router={router} />
-    </TanStackQueryProvider>
+    <I18nProvider>
+      <TanStackQueryProvider>
+        <RouterProvider router={router} />
+      </TanStackQueryProvider>
+    </I18nProvider>
   </Provider>
 );
 
