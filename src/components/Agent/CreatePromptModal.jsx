@@ -31,6 +31,7 @@ export const CreatePromptModal = (props) => {
   const handlePromptDirectInput = () => {
     setEditingPrompt((prev) => ({
       ...prev,
+      id: null,
       type: 'product',
     }));
   };

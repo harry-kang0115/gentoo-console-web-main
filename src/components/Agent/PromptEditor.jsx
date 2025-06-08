@@ -69,11 +69,15 @@ export const PromptEditor = (props) => {
 
   return (
     <div>
-      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>카테고리</p>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        카테고리
+      </p>
       <div className='spacing-12' />
       <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
       <div className='spacing-12' />
-      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>제목</p>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        제목
+      </p>
       <div className='spacing-12' />
       <textarea
         id={CONFIG.condition.label}
@@ -85,7 +89,9 @@ export const PromptEditor = (props) => {
         maxLength='100'
       />
       <div className='spacing-12' />
-      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>내용</p>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        내용
+      </p>
       <div className='spacing-12' />
       <textarea
         id={CONFIG.answer.label}
