@@ -31,13 +31,7 @@ const options = [
 ];
 
 export const PromptEditor = (props) => {
-  const {
-    editingPrompt,
-    setEditingPrompt,
-    resetEditingPrompt,
-    updateGuildlineMutation,
-    basicGuideline,
-  } = props;
+  const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -49,13 +43,7 @@ export const PromptEditor = (props) => {
 
   const handleChangeEditorTextArea = (e) => {
     const { id, value } = e.target;
-    const trimmedValue = value.trim();
-
-    if (trimmedValue.length > CONFIG[id].textLimit) {
-      return;
-    }
-
-    setPromptInput({ ...promptInput, [id]: trimmedValue });
+    setPromptInput({ ...promptInput, [id]: value });
   };
 
   const handleSaveEditor = () => {
@@ -64,7 +52,6 @@ export const PromptEditor = (props) => {
       ...promptInput,
       activated: true,
     };
-    console.log('저장', { type: promptSettinType, payload });
     updateGuildlineMutation.mutate({
       type: promptSettinType,
       payload,
@@ -74,7 +61,7 @@ export const PromptEditor = (props) => {
   };
 
   const handleChangePromptType = (type) => {
-    setEditingPrompt((prev) => ({
+    setPromptInput((prev) => ({
       ...prev,
       type,
     }));
@@ -82,8 +69,12 @@ export const PromptEditor = (props) => {
 
   return (
     <div>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>카테고리</p>
+      <div className='spacing-12' />
       <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
-      <div className='spacing-16' />
+      <div className='spacing-12' />
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>제목</p>
+      <div className='spacing-12' />
       <textarea
         id={CONFIG.condition.label}
         placeholder={CONFIG.condition.placeholder}
@@ -93,7 +84,9 @@ export const PromptEditor = (props) => {
         onChange={handleChangeEditorTextArea}
         maxLength='100'
       />
-      <div className='spacing-16' />
+      <div className='spacing-12' />
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>내용</p>
+      <div className='spacing-12' />
       <textarea
         id={CONFIG.answer.label}
         placeholder={CONFIG.answer.placeholder}
