@@ -10,6 +10,7 @@ import ScrollToTop from '../components/Units/ScrollToTop';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import ZendeskController from '../components/ZendeskController';
 import '../style/stepbywidget.css';
+import { useTranslation } from 'react-i18next';
 
 const Main = () => {
   const navigate = useNavigate();
@@ -26,64 +27,57 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const adminRedirect = searchParams.get('adminRedirect');
-
+  const { t } = useTranslation();
   const routes = {
     top: [
       {
         id: 0,
         path: '/home',
-        name: '젠투 에이전트',
+        name: t('sidebar.gentooAgent'),
         imgSrc: '/img/main/main-gentoo-agent.png',
         accessLevel: 0,
       },
       {
         id: 1,
         path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
-        name: '디자인 모드',
+        name: t('sidebar.designMode'),
         imgSrc: '/img/main/main-designmode.png',
         accessLevel: 0,
       },
       {
         id: 2,
         path: '/home/dashboard',
-        name: '대시보드',
+        name: t('sidebar.dashboard'),
         imgSrc: '/img/main/main-dashboard.png',
         accessLevel: 0,
       },
       {
         id: 3,
         path: '/home/analytics',
-        name: '분석',
+        name: t('sidebar.analytics'),
         imgSrc: '/img/main/main-analytics.png',
         accessLevel: 0,
-        // child: [
-        //     {
-        //         id: 0,
-        //         path: `/analytics`,
-        //         name: '젠투 에이전트 분석',
-        //     }
-        // ]
       },
     ],
     bottom: [
       {
         id: 5,
         path: 'https://gentoo.gitbook.io/gentoo',
-        name: '개발 가이드',
+        name: t('sidebar.devGuide'),
         imgSrc: '/img/main/main-guide.png',
         accessLevel: 0,
       },
       {
         id: 6,
         path: '/setting',
-        name: '설정',
+        name: t('sidebar.settings.title'),
         imgSrc: '/img/main/main-setting.png',
         accessLevel: 0,
       },
       {
         id: 7,
         path: '/home/experiment',
-        name: '실험실',
+        name: t('sidebar.lab'),
         imgSrc: '/img/main/main-experiment.png',
         accessLevel: 0,
       },
@@ -197,13 +191,6 @@ const Main = () => {
                           </div>
                         ),
                     )}
-                    {/* <div>
-                                                <button onClick={() => {
-                                                    window.StepBy.restartPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
-                                                }}>
-                                                    StepBy 튜토리얼 시작
-                                                </button>
-                                            </div> */}
                   </div>
                   <div className='spacing-16' />
                   <div
@@ -218,36 +205,6 @@ const Main = () => {
                   />
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                    {/* <div className={mainStyle.Main__List}>
-                                                <div className={unitStyle.Flex__HLeft}>
-                                                    <input
-                                                        className={mainStyle.Main__List__MenuInput}
-                                                        id={`menu${routes.bottom[0].id + 1}`}
-                                                        type='radio'
-                                                        name='menu'
-                                                        onClick={() => {
-                                                            handleNavigate(routes.bottom[0].path);
-                                                            if (routes.bottom[0].child) {
-                                                                handleToggleSubMenu(routes.bottom[0].id)
-                                                            }
-                                                        }}
-                                                        checked={!routes.bottom[0].child && pathname === routes.bottom[0].path}
-                                                        onChange={() => {}}
-                                                    />
-                                                    <label className={`${mainStyle.Main__List__MenuLabel} pointer`} htmlFor={`menu${routes.bottom[0].id + 1}`}>
-                                                        <img src={routes.bottom[0].imgSrc} width={18} />
-                                                        <div className='spacing-16' />
-                                                        <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                                                        {
-                                                            routes.bottom[0].child &&
-                                                            <>
-                                                                <div className='spacing-16' />
-                                                                <img src='/img/main/main-downarrow.png' width={24} height={24} />
-                                                            </>
-                                                        }
-                                                    </label>
-                                                </div>
-                                            </div> */}
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input

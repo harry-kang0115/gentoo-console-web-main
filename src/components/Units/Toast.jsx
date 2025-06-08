@@ -1,9 +1,10 @@
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 const Toast = (props) => {
   const { status, message, isLinkable, isVisible, setIsVisible } = props;
   let statusImg = '';
-
+  const { t } = useTranslation();
   switch (status) {
     case 'error':
       statusImg = '/img/units/toast-error.png';
@@ -29,7 +30,7 @@ const Toast = (props) => {
             <div className='spacing-16' />
             <a href='/'>
               <button type='button' className={unitsStyle.Toast__Button}>
-                <p className='h6'>바로가기</p>
+                <p className='h6'>{t('general.toast.goTo')}</p>
               </button>
             </a>
           </>

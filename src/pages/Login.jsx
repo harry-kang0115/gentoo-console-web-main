@@ -7,10 +7,11 @@ import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
 import ZendeskController from '../components/ZendeskController';
 import loginStyle from '../style/login.module.css';
+import { useTranslation } from 'react-i18next';
 
 const Login = (props) => {
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
 
@@ -25,9 +26,9 @@ const Login = (props) => {
   const handleEnter = (key) => {
     if (key === 'Enter') {
       if (inputId === '') {
-        alert('아이디를 입력하세요.');
+        alert(t('login.emailRequired'));
       } else if (inputPW === '') {
-        alert('비밀번호를 입력하세요.');
+        alert(t('login.passwordRequired'));
       } else {
         handleLogin();
       }
@@ -40,7 +41,7 @@ const Login = (props) => {
         if (res.statusCode === 302) {
           window.location.href = res.url;
         } else if (res.statusCode === 400) {
-          alert('아이디 또는 비밀번호를 다시 확인하세요.');
+          alert(t('login.loginFailed'));
         } else {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
@@ -112,15 +113,15 @@ const Login = (props) => {
         <div className={loginStyle.Login__Right}>
           <img src='/img/main/main-logo.png' width={180} alt='main-logo' />
           <div className='spacing-24' />
-          <p className='h4 fc-gray-700'>베테랑 점원처럼 이탈하려는 고객을</p>
-          <p className='h4 fc-gray-700'>구매로 전환하는 AI 에이전트, 젠투</p>
+          <p className='h4 fc-gray-700'>{t('login.titleTop')}</p>
+          <p className='h4 fc-gray-700'>{t('login.titleBottom')}</p>
           <div className='spacing-40' />
           <div className={loginStyle.Login__InputWrap}>
             <InputField
               name={'email'}
               type={'email'}
-              labelText={'이메일(ID)'}
-              placeholderText={'이메일을 입력해 주세요'}
+              labelText={t('login.email')}
+              placeholderText={t('login.emailPlaceholder')}
               callbackFunc={handleEnter}
               storeFunc={setInputId}
               validation={false}
@@ -131,11 +132,11 @@ const Login = (props) => {
             <InputField
               name={'password'}
               type={'password'}
-              labelText={'비밀번호'}
-              placeholderText={'비밀번호를 입력해 주세요'}
+              labelText={t('login.password')}
+              placeholderText={t('login.passwordPlaceholder')}
               callbackFunc={handleEnter}
               storeFunc={setInputPW}
-              subText={'비밀번호를 잊어버리셨나요?'}
+              subText={t('login.forgotPassword')}
               subFunc={() => navigate('/reset')}
               validation={false}
             />
@@ -143,7 +144,7 @@ const Login = (props) => {
           <div className='spacing-24' />
           <div className={loginStyle.Login__BtnWrap}>
             <DefaultButton
-              buttonText={'로그인'}
+              buttonText={t('login.login')}
               disabled={inputId.length === 0 || inputPW.length === 0}
               onClick={(e) => {
                 handleLogin(e);
@@ -157,7 +158,7 @@ const Login = (props) => {
           <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px' }}>
             <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
             <p className='h7 fc-gray-500' style={{ margin: '0 8px' }}>
-              또는
+              {t('login.or')}
             </p>
             <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
           </div>
@@ -170,7 +171,7 @@ const Login = (props) => {
               window.location.href = 'https://eclogin.cafe24.com/Shop';
             }}
           >
-            <p className='h6 fc-gray-800'>카페24 관리자페이지 바로가기 🚀</p>
+            <p className='h6 fc-gray-800'>{t('login.goToCafe24')}</p>
           </button>
           <div className='spacing-8' />
           <button
@@ -181,7 +182,7 @@ const Login = (props) => {
               window.location.href = 'https://waddlelab.cafe24.com/';
             }}
           >
-            <p className='h6 fc-gray-800'>젠투 데모 체험하기 🔥</p>
+            <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
           </button>
         </div>
       </div>

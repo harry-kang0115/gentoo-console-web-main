@@ -12,8 +12,10 @@ import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast';
 import { SquaredAccodianList } from './Accodian';
 import { ConfirmModal, InfoModal } from './Modal';
+import { useTranslation } from 'react-i18next';
 
 const CustomPrompt = (props) => {
+  const { t } = useTranslation();
   const [isDockOpen, setIsDockOpen] = useState(true);
   const [enabledDeploy, setEnabledDeploy] = useState(false);
   const [mode, setMode] = useState({
@@ -171,13 +173,13 @@ const CustomPrompt = (props) => {
           }}
         >
           <ConfirmModal
-            title={'변동사항을 저장하지 않고 이동하시겠습니까?'}
-            subText={'변경사항이 저장되지 않을 수 있습니다'}
+            title={t('customPrompt.saveChanges')}
+            subText={t('customPrompt.saveChangesDesc')}
             submitFunc={handleConfirm}
             cancelFunc={() => blocker.reset()}
             setIsModalVisible={() => {}}
-            confirmText={'이동하기'}
-            cancelText={'취소'}
+            confirmText={t('customPrompt.saveChangesBtn')}
+            cancelText={t('customPrompt.saveChangesCancel')}
           />
         </div>
       )}
@@ -197,8 +199,8 @@ const CustomPrompt = (props) => {
           }}
         >
           <ConfirmModal
-            title={'정말 삭제하시겠습니까?'}
-            subText={'프롬프트를 삭제하면 되돌릴 수 없습니다'}
+            title={t('customPrompt.deletePrompt')}
+            subText={t('customPrompt.deletePromptDesc')}
             submitFunc={() => {
               handleDeleteAccodian(clickedListInfo.configType, deleteListType, deleteListId);
               setDeleteListId(null);
@@ -206,8 +208,8 @@ const CustomPrompt = (props) => {
             }}
             cancelFunc={() => setIsDeleteModalVisible(false)}
             setIsModalVisible={setIsDeleteModalVisible}
-            confirmText={'삭제하기'}
-            cancelText={'취소하기'}
+            confirmText={t('customPrompt.deletePromptBtn')}
+            cancelText={t('customPrompt.deletePromptCancel')}
             buttonColor={'#EC3E48'}
           />
         </div>
@@ -228,10 +230,10 @@ const CustomPrompt = (props) => {
           }}
         >
           <InfoModal
-            title={'편집 중입니다.'}
-            subText={'다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요'}
+            title={t('customPrompt.editPrompt')}
+            subText={t('customPrompt.editPromptDesc')}
             setIsModalVisible={setIsEditModalVisible}
-            confirmText={'확인'}
+            confirmText={t('customPrompt.editPromptBtn')}
           />
         </div>
       )}
@@ -279,7 +281,7 @@ const CustomPrompt = (props) => {
                 alignItems: 'center',
               }}
             >
-              <p className='h6 fc-gray-700'>커스텀 프롬프트 설정하기</p>
+              <p className='h6 fc-gray-700'>{t('customPrompt.setCustomPrompt')}</p>
               <div className='spacing-4' />
               <div style={{ position: 'relative' }}>
                 <img
@@ -313,7 +315,7 @@ const CustomPrompt = (props) => {
                       className='h10 fc-gray-400'
                       style={{ width: '208px', wordBreak: 'keep-all', whiteSpace: 'pre-wrap' }}
                     >
-                      적용하기 버튼을 누르면 즉시 커스텀 프롬프트가 실제 프로덕트에 반영됩니다
+                      {t('customPrompt.setCustomPromptTip')}
                     </p>
                   </div>
                 )}
@@ -356,7 +358,7 @@ const CustomPrompt = (props) => {
         <div className={customPromptStyle.Toast__Container}>
           <Toast
             status={'success'}
-            message={'성공적으로 업데이트 되었습니다'}
+            message={t('customPrompt.success')}
             isLinkable={false}
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}

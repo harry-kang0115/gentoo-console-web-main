@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import crsStyle from '../../style/units.module.css';
 
 export const Carousel = (props) => {
@@ -19,6 +20,7 @@ export const Carousel = (props) => {
 };
 
 export const CarouselSingle = () => {
+  const { t } = useTranslation();
   return (
     <div className={crsStyle.Carousel__Wrap}>
       <div className={crsStyle.Carousel__ImageWrap}>
@@ -32,12 +34,12 @@ export const CarouselSingle = () => {
       <div className='spacing-16' />
       <div className={crsStyle.Carousel__ContentsWrap}>
         <div className='spacing-20' />
-        <p className='h10 fc-gray-800'>A 상품명 텍스트 상품명 텍스트 상품명 텍스트 상품명 텍스트</p>
+        <p className='h10 fc-gray-800'>{t('preview.carousel.single.title')}</p>
         <div style={{ height: '5px' }} />
         <div style={{ display: 'flex' }}>
-          <span className='h8 fc-warning'>26%</span>
+          <span className='h8 fc-warning'>{t('preview.carousel.single.discount')}</span>
           <div className='spacing-2' />
-          <span className='h8 fc-gray-800'>26,800원</span>
+          <span className='h8 fc-gray-800'>{t('preview.carousel.single.price')}</span>
         </div>
         <div className='spacing-4' />
         <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -48,13 +50,13 @@ export const CarouselSingle = () => {
             alt='carousel-star-gray'
           />
           <div className='spacing-2' />
-          <span className='h13 fc-gray-500'>4.9</span>
+          <span className='h13 fc-gray-500'>{t('preview.carousel.single.rating')}</span>
           <div className='spacing-4' />
-          <span className='h13 fc-gray-500'>리뷰 14</span>
+          <span className='h13 fc-gray-500'>{t('preview.carousel.single.review')}</span>
         </div>
         <div className='spacing-4' />
         <div className={crsStyle.Carousel__SingleButton}>
-          <p className='h12 fc-gray-600'>자세히 보기</p>
+          <p className='h12 fc-gray-600'>{t('preview.carousel.single.viewMore')}</p>
         </div>
       </div>
     </div>
@@ -62,6 +64,7 @@ export const CarouselSingle = () => {
 };
 
 export const CarouselListHorizontal = () => {
+  const { t } = useTranslation();
   return (
     <div className={crsStyle.Carousel__Horizontal__Wrap}>
       <div className={crsStyle.Carousel__Horizontal__ItemWrap}>
@@ -76,13 +79,13 @@ export const CarouselListHorizontal = () => {
         <div className='spacing-12' />
         <div>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <p className='h13 fc-gray-800'>A 상품명 예시 텍스트 예시 텍스트 예시 텍스트</p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title1')}</p>
           </div>
           <div className='spacing-4' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-warning'>26%</span>
+            <span className='h12 fc-warning'>{t('preview.carousel.list.discount1')}</span>
             <div className='spacing-2' />
-            <span className='h12 fc-gray-800'>26,800원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price1')}</span>
             <div className='spacing-8' />
             <img
               src='/img/units/carousel-star-gray.png'
@@ -91,9 +94,9 @@ export const CarouselListHorizontal = () => {
               alt='carousel-star-gray'
             />
             <div className='spacing-2' />
-            <span className='h13 fc-gray-500'>4.9</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.rating1')}</span>
             <div className='spacing-4' />
-            <span className='h13 fc-gray-500'>리뷰 14</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.review1')}</span>
           </div>
         </div>
       </div>
@@ -109,11 +112,11 @@ export const CarouselListHorizontal = () => {
         <div className='spacing-12' />
         <div>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <p className='h13 fc-gray-800'>B 상품명 예시 텍스트</p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title2')}</p>
           </div>
           <div className='spacing-4' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-gray-800'>15,300원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price2')}</span>
             <div className='spacing-8' />
             <img
               src='/img/units/carousel-star-gray.png'
@@ -122,9 +125,9 @@ export const CarouselListHorizontal = () => {
               alt='carousel-star-gray'
             />
             <div className='spacing-2' />
-            <span className='h13 fc-gray-500'>4.2</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.rating2')}</span>
             <div className='spacing-4' />
-            <span className='h13 fc-gray-500'>리뷰 226</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.review2')}</span>
           </div>
         </div>
       </div>
@@ -140,13 +143,13 @@ export const CarouselListHorizontal = () => {
         <div className='spacing-12' />
         <div>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <p className='h13 fc-gray-800'>C 상품명 예시 텍스트 예시 텍스트</p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title3')}</p>
           </div>
           <div className='spacing-4' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-warning'>26%</span>
+            <span className='h12 fc-warning'>{t('preview.carousel.list.discount3')}</span>
             <div className='spacing-2' />
-            <span className='h12 fc-gray-800'>8,100원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price3')}</span>
             <div className='spacing-8' />
             <img
               src='/img/units/carousel-star-gray.png'
@@ -155,9 +158,9 @@ export const CarouselListHorizontal = () => {
               alt='carousel-star-gray'
             />
             <div className='spacing-2' />
-            <span className='h13 fc-gray-500'>4.7</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.rating3')}</span>
             <div className='spacing-4' />
-            <span className='h13 fc-gray-500'>리뷰 85</span>
+            <span className='h13 fc-gray-500'>{t('preview.carousel.list.review3')}</span>
           </div>
         </div>
       </div>
@@ -166,6 +169,7 @@ export const CarouselListHorizontal = () => {
 };
 
 export const CarouselListVertical = () => {
+  const { t } = useTranslation();
   return (
     <div className={crsStyle.Carousel__Vertical__Wrap}>
       <div className={crsStyle.Carousel__Vertical__ItemWrap}>
@@ -181,14 +185,14 @@ export const CarouselListVertical = () => {
         <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
           <div className={crsStyle.Carousel__Vertical__NameWrap}>
             <p className='h13 fc-gray-800'>
-              A 상품명 텍스트 상품명 텍스트 상품명 텍스트 상품명 텍스트
+              {t('preview.carousel.list.title1')}
             </p>
           </div>
           <div className='spacing-2' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-warning'>26%</span>
+            <span className='h12 fc-warning'>{t('preview.carousel.list.discount1')}</span>
             <div className='spacing-2' />
-            <span className='h12 fc-gray-800'>26,800원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price1')}</span>
           </div>
         </div>
       </div>
@@ -204,11 +208,11 @@ export const CarouselListVertical = () => {
         <div className='spacing-2' />
         <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
           <div className={crsStyle.Carousel__Vertical__NameWrap}>
-            <p className='h13 fc-gray-800'>B 상품명 예시 텍스트 예시 텍스트</p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title2')}</p>
           </div>
           <div className='spacing-2' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-gray-800'>15,300원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price2')}</span>
           </div>
         </div>
       </div>
@@ -224,13 +228,13 @@ export const CarouselListVertical = () => {
         <div className='spacing-2' />
         <div className={crsStyle.Carousel__Vertical__ContentsWrap}>
           <div className={crsStyle.Carousel__Vertical__NameWrap}>
-            <p className='h13 fc-gray-800'>C 상품명 예시 텍스트 예시 텍스트</p>
+            <p className='h13 fc-gray-800'>{t('preview.carousel.list.title3')}</p>
           </div>
           <div className='spacing-2' />
           <div style={{ display: 'flex' }}>
-            <span className='h12 fc-warning'>26%</span>
+            <span className='h12 fc-warning'>{t('preview.carousel.list.discount3')}</span>
             <div className='spacing-2' />
-            <span className='h12 fc-gray-800'>8,100원</span>
+            <span className='h12 fc-gray-800'>{t('preview.carousel.list.price3')}</span>
           </div>
         </div>
       </div>
