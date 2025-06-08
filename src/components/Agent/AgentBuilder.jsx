@@ -220,22 +220,17 @@ export const AgentBuilder = () => {
         flexDirection: isUnderWidthLimit ? 'column' : 'row',
       }}
     >
-      {isOnboardingEnable && !isDeployed && (
-        <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
-      )}
-      <div className={chatPreviewStyle.AgentToggle__Container}>
-        <div className='spacing-48' />
-        <CustomPrompt
-          guildlines={guildlines}
-          openPromptModal={openPromptModal}
-          editingPrompt={editingPrompt}
-          setEditingPrompt={setEditingPrompt}
-          updateEditingPrompt={updateEditingPrompt}
-          updateGuildlineMutation={updateGuildlineMutation}
-          deleteGuildlineMutation={deleteGuildlineMutation}
-          isUnderWidthLimit={isUnderWidthLimit}
-        />
-      </div>
+      <div className='spacing-48' />
+      <CustomPrompt
+        guildlines={guildlines}
+        openPromptModal={openPromptModal}
+        editingPrompt={editingPrompt}
+        setEditingPrompt={setEditingPrompt}
+        updateEditingPrompt={updateEditingPrompt}
+        updateGuildlineMutation={updateGuildlineMutation}
+        deleteGuildlineMutation={deleteGuildlineMutation}
+        isUnderWidthLimit={isUnderWidthLimit}
+      />
       {getChatPreview()}
       {isPromptModalOpen && (
         <CreatePromptModal
@@ -249,6 +244,9 @@ export const AgentBuilder = () => {
           updateGuildlineMutation={updateGuildlineMutation}
           basicGuideline={basicGuideline}
         />
+      )}
+      {isOnboardingEnable && !isDeployed && (
+        <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>
   );

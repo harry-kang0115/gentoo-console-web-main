@@ -80,7 +80,7 @@ const CustomPrompt = (props) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1 }}>
+    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '32px 0' }}>
       <div
         style={{
           width: '100%',
@@ -128,11 +128,12 @@ const CustomPrompt = (props) => {
       <div
         style={{
           width: '100%',
-          height: 'fit-content',
+          maxHeight: '70vh',
           padding: '12px 32px',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
+          overflowY: 'auto',
         }}
       >
         {introductionGuildline && (
