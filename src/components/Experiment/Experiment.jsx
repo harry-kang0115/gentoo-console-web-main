@@ -9,8 +9,10 @@ import { TopAccodian } from '../Units/Accodian';
 import { ConfirmModal } from '../Units/Modal';
 import Toast from '../Units/Toast';
 import { BetaFeatures } from './BetaFeatures';
+import { useTranslation } from 'react-i18next';
 
 const Experiment = () => {
+  const { t } = useTranslation();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const userAccessLevel = sessionStorage.getItem('l');
@@ -83,13 +85,13 @@ const Experiment = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title='페이지를 나가시겠습니까?'
-              subText='변경사항이 저장되지 않을 수 있습니다'
+              title={t('general.infoMessage.saveChanges')}
+              subText={t('general.infoMessage.saveChangesDesc')}
               submitFunc={handleConfirm}
               cancelFunc={() => blocker.reset()}
               setIsModalVisible={() => {}}
-              confirmText={'나가기'}
-              cancelText={'취소'}
+              confirmText={t('general.cta.leave')}
+              cancelText={t('general.cta.cancel')}
             />
           </div>
         </div>
@@ -98,10 +100,10 @@ const Experiment = () => {
         <div className={expStyle.Experiment__MinHeightWrap}>
           <div className={expStyle.Experiment__Wrap}>
             <TopAccodian
-              title={'기능 설정'}
-              badgeText={'Beta'}
+              title={t('experiment.featureSettings')}
+              badgeText={'beta'}
               ContentComp={BetaFeatures}
-              subText={'출시 이전의 베타 기능을 먼저 체험해보세요'}
+              subText={t('experiment.betaGuide')}
               compProps={betaProps}
             />
           </div>
@@ -110,7 +112,7 @@ const Experiment = () => {
           <div className={expStyle.Toast__Container}>
             <Toast
               status={'success'}
-              message={'변경 사항이 반영되었습니다'}
+              message={t('general.infoMessage.saveSuccess')}
               isLinkable={false}
               isVisible={isToastVisible}
               setIsVisible={setIsToastVisible}

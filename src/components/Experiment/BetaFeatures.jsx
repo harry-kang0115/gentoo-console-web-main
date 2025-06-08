@@ -4,8 +4,10 @@ import { updateExperimentInfo } from '../../apis/services/create/api';
 import agentStyle from '../../style/agent.module.css';
 import expStyle from '../../style/experiment.module.css';
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const BetaFeatures = (props) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const {
     setIsContentOpen,
@@ -67,7 +69,7 @@ export const BetaFeatures = (props) => {
                     navigate('/home');
                   }}
                 >
-                  <p className='h6 fc-prim-800'>커스텀 프롬프트 설정</p>
+                  <p className='h6 fc-prim-800'>{t('experiment.customPrompts')}</p>
                   <div className='spacing-4' />
                   <img src='/img/units/export-icon-p800.png' width={20} height={20} alt='' />
                 </div>
@@ -190,7 +192,7 @@ export const BetaFeatures = (props) => {
             setIsContentOpen(false);
           }}
         >
-          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>저장</p>
+          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>{t('general.cta.save')}</p>
         </button>
       </div>
     </>

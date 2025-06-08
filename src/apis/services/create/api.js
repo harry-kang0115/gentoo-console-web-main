@@ -31,7 +31,7 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
   }
 };
 
-export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') => {
+export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) => {
   try {
     const response = await axios.put(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/${partnerId}/${chatbotId}`,
@@ -46,7 +46,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
         examples: settings.examples,
         position: settings.position,
         mobilePosition: settings.mobilePosition,
-        avatarId: settings.avatar.avatarId,
+        avatarId: settings.avatar?.avatarId || 'default',
       },
       {
         params: {
@@ -57,7 +57,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
       },
     );
   } catch (error) {
-    console.error(`Erro while calling updateChatbotInfo api: ${error}`);
+    console.error(`Error while calling updateChatbotInfo api: ${error}`);
   }
 };
 

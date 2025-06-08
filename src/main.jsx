@@ -1,3 +1,4 @@
+import './i18n.js';
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
 import { Provider } from 'react-redux';

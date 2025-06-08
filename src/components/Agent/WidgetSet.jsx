@@ -4,9 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
+import { useTranslation } from 'react-i18next';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
+  const { t } = useTranslation();
   const clickedButton = compProps.clickedButton;
   const setClickedButton = compProps.setClickedButton;
   const avatarList = compProps.avatarList;
@@ -38,6 +40,7 @@ export const PosCustom = (props) => {
   const deployBtnDisabled = compProps.deployBtnDisabled;
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;
+  const { t } = useTranslation();
 
   const [isMobile, setIsMobile] = useState(false);
   const [fbPos, setFbPos] = useState(
@@ -221,7 +224,7 @@ export const PosCustom = (props) => {
                   className={isMobile ? 'h9 fc-gray-500' : 'h8 fc-prim-800'}
                   style={{ textAlign: 'center' }}
                 >
-                  데스크탑
+                  {t('designMode.desktop')}
                 </p>
               </div>
             </div>
@@ -244,17 +247,17 @@ export const PosCustom = (props) => {
                   className={isMobile ? 'h8 fc-prim-800' : 'h9 fc-gray-500'}
                   style={{ textAlign: 'center' }}
                 >
-                  모바일
+                  {t('designMode.mobile')}
                 </p>
               </div>
             </div>
           </div>
           <div className='spacing-40' />
           <div className={widgetStyle.WidgetSet__FbPos__ControlWrap}>
-            <p className='h6 fc-gray-600'>위치 조정</p>
+            <p className='h6 fc-gray-600'>{t('designMode.positionAdjust')}</p>
             <div className='spacing-20' />
             <PositionRangeInput
-              label='가로'
+              label={t('designMode.horizontal')}
               axis='right'
               positions={isMobile ? mobileFbPos : fbPos}
               deployedPositions={isMobile ? deployedPositions[1] : deployedPositions[0]}
@@ -265,7 +268,7 @@ export const PosCustom = (props) => {
             />
             <div className='spacing-24' />
             <PositionRangeInput
-              label='세로'
+              label={t('designMode.vertical')}
               axis='bottom'
               positions={isMobile ? mobileFbPos : fbPos}
               deployedPositions={isMobile ? deployedPositions[1] : deployedPositions[0]}
@@ -294,7 +297,7 @@ export const PosCustom = (props) => {
             }
           }}
         >
-          <p className='h4 fc-prim-800'>미리보기</p>
+          <p className='h4 fc-prim-800'>{t('designMode.preview')}</p>
           <img
             src='/img/deployPreview/preview-open.png'
             width={24}
@@ -309,7 +312,7 @@ export const PosCustom = (props) => {
             className={agentStyle.AgentCustom__Button}
             onClick={() => navigate('/setting/plans')}
           >
-            <p className='h4 fc-white'>유료 전환하고 배포하기</p>
+            <p className='h4 fc-white'>{t('designMode.upgradeToPaid')}</p>
           </button>
         ) : (
           <button
@@ -325,7 +328,7 @@ export const PosCustom = (props) => {
               }
             }}
           >
-            <p className='h4 fc-white'>배포</p>
+            <p className='h4 fc-white'>{t('designMode.deploy')}</p>
           </button>
         )}
       </div>

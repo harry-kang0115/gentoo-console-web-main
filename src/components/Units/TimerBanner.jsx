@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   if (userAccessLevel > 0) {
     return;
   }
@@ -21,12 +22,12 @@ export const TimerBanner = (props) => {
             />
             <div className='spacing-8' />
             <p className='h8 fc-gray-700' style={{ textAlign: 'center' }}>
-              데이터 학습중
+              {t('timebanner.status')}
             </p>
           </div>
           <div className='spacing-8' />
           <p className='h12 fc-gray-600' style={{ textAlign: 'center' }}>
-            학습에는 1~2영업일이 소요됩니다
+            {t('timebanner.desc')}
           </p>
           <div className='spacing-12' />
           <div className={unitStyle.TimerBanner__Training__Gif}>
@@ -48,7 +49,7 @@ export const TimerBanner = (props) => {
               alt='onboard-trial-badge'
             />
             <div className='spacing-8' />
-            <p className='h8 fc-gray-700'>체험 기간</p>
+            <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p>
           </div>
           <div className='spacing-8' />
           <TimeProgress />
@@ -58,7 +59,7 @@ export const TimerBanner = (props) => {
             className={unitStyle.TimerBanner__Trial__CtaBtn}
             onClick={() => navigate('/setting/plans')}
           >
-            <p className='h8 fc-gray-800'>유료 구독 시작하기</p>
+            <p className='h8 fc-gray-800'>{t('timebanner.startSubscription')}</p>
           </button>
         </div>
       </div>
@@ -94,7 +95,7 @@ const TimeProgress = () => {
                 <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
             </div>
             <div className='spacing-8' /> */}
-      <p className='h12 fc-gray-600'>체험 기간이 {remainingDay}일 남았습니다</p>
+      <p className='h12 fc-gray-600'>{t('timebanner.remainingDays', { remainingDay })}</p>
     </>
   );
 };
