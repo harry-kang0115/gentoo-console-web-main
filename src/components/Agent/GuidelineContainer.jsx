@@ -86,7 +86,7 @@ const GuidelineContainer = (props) => {
           width: '100%',
           height: 'fit-content',
           display: 'flex',
-          justifyContent: 'space-between',
+          flexDirection: 'column',
           padding: '12px 32px',
         }}
       >
@@ -98,30 +98,32 @@ const GuidelineContainer = (props) => {
             flexDirection: 'column',
           }}
         >
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-            <p className='h6 fc-gray-700'>가이드라인</p>
-            <p className='h12 fc-gray-500'>
-              {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
-            </p>
-          </div>
-          <div className='spacing-12' />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <p className='h10 fc-gray-500'>
-              젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
-            </p>
-            <p className='h10 fc-gray-500'>
-              가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
-            </p>
+          <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
+              <p className='h6 fc-gray-700'>가이드라인</p>
+              <p className='h12 fc-gray-500'>
+                {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+              </p>
+            </div>
+            {!isOverGuildlineCountLimit && (
+              <AddButton
+                text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+                style={{ width: 'fit-content' }}
+                onClick={openPromptModal}
+                disabled={isOverGuildlineCountLimit}
+              />
+            )}
           </div>
         </div>
-        {!isOverGuildlineCountLimit && (
-          <AddButton
-            text={isUnderWidthLimit ? '' : '가이드라인 추가'}
-            style={{ width: isUnderWidthLimit ? 'fit-content' : '180px' }}
-            onClick={openPromptModal}
-            disabled={isOverGuildlineCountLimit}
-          />
-        )}
+        <div className='spacing-6' />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <p className='h10 fc-gray-500'>
+            젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+          </p>
+          <p className='h10 fc-gray-500'>
+            가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+          </p>
+        </div>
       </div>
       <div className='spacing-12' />
       <div className={unitsStyle.Divider} />

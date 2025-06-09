@@ -8,7 +8,7 @@ import Onboarding from '../Units/Onboarding';
 import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
 
-const WIDTH_LIMIT = 1300;
+const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
   id: '',
   templateCode: '',
