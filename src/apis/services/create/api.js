@@ -83,6 +83,8 @@ export const generateStartExample = async (partnerId, count = '3') => {
 };
 
 export const fetchExperimentInfo = async (partnerId, chatbotId) => {
+  const lang = localStorage.getItem('lang') || 'ko';
+  const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
   try {
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_EXPERIMENT_ENDPOINT}/${partnerId}/${chatbotId}`,
@@ -90,6 +92,7 @@ export const fetchExperimentInfo = async (partnerId, chatbotId) => {
         params: {
           partnerId: partnerId,
           chatbotId: chatbotId,
+          locale: locale,
         },
         headers: {},
       },
