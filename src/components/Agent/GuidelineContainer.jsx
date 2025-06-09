@@ -244,8 +244,8 @@ const GuildlineItem = (props) => {
       }}
       onClick={onClickGuildline}
     >
-      <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }}>
-        {title}
+      <p className='h10 fc-gray-800' style={{ marginRight: '12px', fontWeight: 'bold' }}>
+        {title.length > 50 ? `${title.slice(0, 50)}...` : title}
       </p>
       <div
         style={{
