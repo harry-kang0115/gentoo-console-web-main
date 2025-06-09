@@ -233,6 +233,7 @@ const GuildlineItem = (props) => {
   return (
     <div
       style={{
+        minWidth: '350px',
         border: '1px solid #E0E0E0',
         borderRadius: '8px',
         padding: '18px 12px',
@@ -246,7 +247,14 @@ const GuildlineItem = (props) => {
       <p className='h10 fc-gray-800' style={{ fontWeight: 'bold' }}>
         {title}
       </p>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+        }}
+      >
         <p className='h10 fc-gray-600'>
           {content.length > 60 ? `${content.slice(0, 60)}...` : content}
         </p>
