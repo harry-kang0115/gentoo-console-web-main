@@ -14,6 +14,7 @@ const Setting = () => {
   const pathname = window.location.pathname;
   const [activeSubMenu, setActiveSubMenu] = useState(null);
   const partnerId = sessionStorage.getItem('ptid');
+  const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
 
@@ -25,6 +26,7 @@ const Setting = () => {
         name: t('settings.general.title'),
         imgSrc: '/img/main/main-general.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 1,
@@ -32,6 +34,7 @@ const Setting = () => {
         name: t('settings.plan.title'),
         imgSrc: '/img/main/main-plans.png',
         accessLevel: 0,
+        exceptPartnerType: ['shopify'],
       },
       {
         id: 2,
@@ -39,6 +42,7 @@ const Setting = () => {
         name: t('settings.usage.title'),
         imgSrc: '/img/main/main-usage.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 3,
@@ -46,6 +50,7 @@ const Setting = () => {
         name: t('settings.billing.title'),
         imgSrc: '/img/main/main-billing.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
     ],
     bottom: [
@@ -55,6 +60,7 @@ const Setting = () => {
         name: t('settings.logout.title'),
         imgSrc: '/img/main/main-logout.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
     ],
   };
@@ -130,7 +136,8 @@ const Setting = () => {
                   </div>
                   {routes.top.map(
                     (route, idx) =>
-                      route.accessLevel <= Number(userAccessLevel) && (
+                      route.accessLevel <= Number(userAccessLevel) &&
+                      !route.exceptPartnerType.includes(partnerType) && (
                         <div className={mainStyle.Main__List} key={idx}>
                           <div className={unitStyle.Flex__HLeft}>
                             <input
