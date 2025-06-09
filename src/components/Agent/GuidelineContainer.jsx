@@ -249,7 +249,9 @@ const GuildlineItem = (props) => {
         {title}
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <p className='h10 fc-gray-600'>{content.slice(0, 70)}</p>
+        <p className='h10 fc-gray-600'>
+          {content.length > 60 ? `${content.slice(0, 60)}...` : content}
+        </p>
         <img
           src='/img/units/trashcan-icon-g500.png'
           width={20}

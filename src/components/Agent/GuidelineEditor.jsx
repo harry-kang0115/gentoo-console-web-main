@@ -98,7 +98,7 @@ export const GuidelineEditor = (props) => {
         placeholder={CONFIG.answer.placeholder}
         value={promptInput?.answer}
         className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
-        style={{ height: '300px', resize: 'none' }}
+        style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
       />
