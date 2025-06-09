@@ -42,7 +42,8 @@ export const Select = (props) => {
                 alt={value === option.value ? 'checked' : 'unchecked'}
                 style={{ marginRight: 8 }}
               />
-              {option.label}
+              {/* 추후 가이드라인 DB 타입 변경 후 함께 수정 필요 */}
+              {convertGuidelineTypeOptions(option.label)}
             </div>
           ))}
         </div>
