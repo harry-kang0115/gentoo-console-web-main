@@ -45,6 +45,9 @@ const GuidelineContainer = (props) => {
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
   const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
   const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
+  const productCsGuildlines = productGuildlines
+    ?.concat(customerServiceGuildlines)
+    ?.sort((a, b) => b.id.localeCompare(a.id));
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -173,16 +176,9 @@ const GuidelineContainer = (props) => {
             onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
           />
         )}
-        {productGuildlines && (
+        {productCsGuildlines && (
           <GuildlineList
-            items={productGuildlines}
-            onClickGuildline={handleEditGuildlineClick}
-            onClickDeleteButton={updateDeleteTargetGuideline}
-          />
-        )}
-        {customerServiceGuildlines && (
-          <GuildlineList
-            items={customerServiceGuildlines}
+            items={productCsGuildlines}
             onClickGuildline={handleEditGuildlineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
           />
