@@ -128,6 +128,7 @@ const GuidelineContainer = (props) => {
       <div className='spacing-12' />
       <div className={unitsStyle.Divider} />
       <div
+        className='show-scrollbar'
         style={{
           width: '100%',
           maxHeight: '70vh',
