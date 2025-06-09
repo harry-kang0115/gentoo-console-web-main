@@ -37,9 +37,11 @@ const GuidelineContainer = (props) => {
   const introductionGuildline = guildlines?.basicSettingData?.introduction;
   const personaGuildline = guildlines?.basicSettingData?.persona;
   const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
-  const productGuildlines = guildlines?.productSettingData;
+  const productGuildlines = guildlines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
   const productPromptCount = productGuildlines?.length || 0;
-  const customerServiceGuildlines = guildlines?.customerServiceSettingData;
+  const customerServiceGuildlines = guildlines?.customerServiceSettingData.sort((a, b) =>
+    b.id.localeCompare(a.id),
+  );
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
   const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
   const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;

@@ -26,8 +26,8 @@ const CONFIG = {
 const options = [
   { value: 'company', label: 'Company' },
   { value: 'persona', label: 'Persona' },
-  { value: 'cs', label: 'CS' },
   { value: 'product', label: 'Product' },
+  { value: 'cs', label: 'CS' },
 ];
 
 export const GuidelineEditor = (props) => {
