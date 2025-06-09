@@ -13,6 +13,7 @@ import { getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
 import DateRangePicker from '../Units/DateRangePicker';
 import { DropdownCheckbox } from '../Units/Dropdown';
 import TextFilter from './TextFilter';
+import { useTranslation } from 'react-i18next';
 
 const QUERY_LIMIT = 10;
 
@@ -25,6 +26,7 @@ const debounce = (fn, delay) => {
 };
 
 const Analytics = () => {
+  const { t } = useTranslation();
   const shopId = sessionStorage.getItem('sid');
   const oneWeekAgoDate = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
   const [startDate, setStartDate] = useState(oneWeekAgoDate);
@@ -32,9 +34,9 @@ const Analytics = () => {
   const [inputValue, setInputValue] = useState('');
   const [searchKeyword, setSearchKeyword] = useState('');
   const conversionOptions = [
-    { title: '전체', value: 'all' },
-    { title: '추천 상품을 클릭한 대화', value: 'onlyClickedItem' },
-    { title: '상세 페이지 진입 후 대화', value: 'onlyPdpItem' },
+    { title: t('analytics.all'), value: 'all' },
+    { title: t('analytics.recommendedProductClick'), value: 'onlyClickedItem' },
+    { title: t('analytics.recommendedProductClickTip'), value: 'onlyPdpItem' },
   ];
   const [selectedConversionOptions, setSelectedConversionOptions] = useState([
     conversionOptions[0],
@@ -155,7 +157,7 @@ const Analytics = () => {
   if (isDialogueSummariesError || isDialogueDetailsError) {
     return (
       <div style={{ textAlign: 'center', color: 'fc-gray-100', marginTop: '100px' }}>
-        오류가 발생했습니다. 잠시후 다시 시도해주세요.
+        {t('general.errorMessage.error')}
       </div>
     );
   }
@@ -174,7 +176,7 @@ const Analytics = () => {
     <div className={anlStyle.Analytics__Container}>
       <section className={anlStyle.Analytics__ControlPanel}>
         <div>
-          <p className='h6 fc-gray-600'>날짜 설정</p>
+          <p className='h6 fc-gray-600'>{t('analytics.dateSetting')}</p>
           <div className='spacing-8' />
           <DateRangePicker
             startDate={startDate}
@@ -184,7 +186,7 @@ const Analytics = () => {
           />
         </div>
         <div className={anlStyle.Analytics__Conversion}>
-          <p className='h6 fc-gray-600'>대화 필터</p>
+          <p className='h6 fc-gray-600'>{t('analytics.chatFilter')}</p>
           <div className='spacing-8' />
           <DropdownCheckbox
             options={conversionOptions}
@@ -195,7 +197,7 @@ const Analytics = () => {
           />
         </div>
         <div style={{ width: '30%' }}>
-          <p className='h6 fc-gray-600'>검색어 입력</p>
+          <p className='h6 fc-gray-600'>{t('analytics.searchInput')}</p>
           <div className='spacing-8' />
           <div style={{ position: 'relative', alignItems: 'center' }}>
             <TextFilter value={inputValue} onChange={handleInputChange} style={{ width: '100%' }} />
@@ -209,7 +211,7 @@ const Analytics = () => {
           </div>
         </div>
         <div className={anlStyle.Analytics__ControlPanel__DownloadCta} onClick={handleDownload}>
-          <p className='h10 fc-gray-700 w-fit-content'>데이터 다운로드</p>
+          <p className='h10 fc-gray-700 w-fit-content'>{t('analytics.downloadData')}</p>
           <div className='spacing-4' />
           <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
         </div>
@@ -218,8 +220,8 @@ const Analytics = () => {
       <div className={anlStyle.Analytics__Dialogues__Container}>
         <section className={anlStyle.Analytics__Dialogues}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <p className='h6 fc-gray-600'>대화 목록</p>
-            <p className='fc-gray-600'>총 {totalCount}개</p>
+            <p className='h6 fc-gray-600'>{t('analytics.chatList')}</p>
+            <p className='fc-gray-600'>{t('analytics.totalCount', { count: totalCount })}</p>
           </div>
           <div className='spacing-16' />
           <InfiniteScroll
@@ -236,9 +238,7 @@ const Analytics = () => {
             scrollableTarget='dialogueList'
           >
             <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
-              {dialogueList?.length === 0 && (
-                <p className='fc-gray-600'>조건에 맞는 대화 목록이 없습니다.</p>
-              )}
+              {dialogueList?.length === 0 && <p className='fc-gray-600'>{t('analytics.noChat')}</p>}
               {dialogueList?.map((dialogue, index) => {
                 const firstDialogue = dialogue.firstDialogueContext;
                 return (
@@ -290,9 +290,11 @@ const Analytics = () => {
                         fontSize: '14px',
                       }}
                     >
-                      <p>마지막 대화 {getFormattedDateTime(dialogue.lastDialogueTime)}</p>
                       <p>
-                        대화 유저 아이디{' '}
+                        {t('analytics.lastChat')} {getFormattedDateTime(dialogue.lastDialogueTime)}
+                      </p>
+                      <p>
+                        {t('analytics.chatUserId')}
                         {dialogue.userId.length > 15
                           ? `${dialogue.userId.slice(0, 15)}...`
                           : dialogue.userId}
@@ -305,7 +307,7 @@ const Analytics = () => {
           </InfiniteScroll>
         </section>
         <section className={anlStyle.Analytics__DialogueContent}>
-          <p className='h6 fc-gray-600'>대화 내용</p>
+          <p className='h6 fc-gray-600'>{t('analytics.chatContent')}</p>
           <div className='spacing-16' />
           <div className={anlStyle.Analytics__DialogueContent__List}>
             {dialogueDetails?.map((dialogue) => (
@@ -314,7 +316,7 @@ const Analytics = () => {
                   <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
                     {dialogue.content.includes('@pdp') ? (
                       <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
-                        상품 상세 페이지로 진입했습니다.
+                        {t('analytics.pdpEnter')}
                       </p>
                     ) : (
                       <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
@@ -329,7 +331,7 @@ const Analytics = () => {
                   <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
                     {dialogue.content === '' ? (
                       <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
-                        응답이 생성되지 않았습니다.
+                        {t('analytics.noResponse')}
                       </p>
                     ) : (
                       <div

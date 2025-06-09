@@ -15,13 +15,14 @@
     "apexcharts": "^4.5.0",
     "axios": "^1.4.0",
     "date-fns": "^3.3.1",
-    "env-cmd": "^10.1.0",
+    "i18next": "^25.2.1",
     "pikaday": "^1.8.2",
     "react": "^18.2.0",
     "react-apexcharts": "^1.7.0",
     "react-color": "^2.19.3",
     "react-datepicker": "^6.2.0",
     "react-dom": "^18.2.0",
+    "react-i18next": "^15.5.2",
     "react-infinite-scroll-component": "^6.1.0",
     "react-markdown": "^10.1.0",
     "react-redux": "^9.0.2",
@@ -37,32 +38,21 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.1/xlsx-0.20.1.tgz"
   },
   "scripts": {
-    "dev": "vercel env pull .env.local && vite",
+    "dev": "vercel env pull .env.local &&vite",
     "build": "vite build",
     "build:stage": "vite build --mode stage",
     "build:prod": "vite build --mode production",
     "preview": "vite preview",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "check": "biome check --apply ."
+    "check": "biome check --write ."
   },
   "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "extends": ["react-app", "react-app/jest"]
   },
   "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "production": [">0.2%", "not dead", "not op_mini all"],
+    "development": ["last 1 chrome version", "last 1 firefox version", "last 1 safari version"]
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",

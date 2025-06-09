@@ -3,6 +3,7 @@ import { generateStartExample } from '../../apis/services/create/api';
 import customStyle from '../../style/units.module.css';
 import { CustomColorPicker } from './CustomColorPicker';
 import { CustomRefreshTooltip, CustomTooltip } from './CustomTooltip';
+import { useTranslation } from 'react-i18next';
 
 export const LogoInput = (props) => {
   const {
@@ -14,7 +15,7 @@ export const LogoInput = (props) => {
     setPreviewState,
   } = props;
   const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
-
+  const { t } = useTranslation();
   const handlePickerClose = (e) => {
     e?.stopPropagation();
     setAvatarPickerVisible(false);
@@ -23,12 +24,8 @@ export const LogoInput = (props) => {
   return (
     <div className={customStyle.CustomSet__Container}>
       <div className={customStyle.CustomSet__Title}>
-        <p className='h6 fc-gray-600 w-fit-content'>아바타</p>
-        <CustomTooltip
-          tipText={
-            '아바타를 설정하면 플로팅 버튼, 프로필, 로딩 애니메이션까지 하나의 스타일로 자동 적용됩니다'
-          }
-        />
+        <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.avatar')}</p>
+        <CustomTooltip tipText={t('designMode.avatarTip')} />
       </div>
       <div className='spacing-8' />
       <div>
@@ -95,7 +92,7 @@ export const LogoInput = (props) => {
           )}
         </div>
         <div className='spacing-8' />
-        <p className='h12 fc-gray-500'>고객이 보게될 아바타를 설정해주세요</p>
+        <p className='h12 fc-gray-500'>{t('designMode.setAvatar')}</p>
       </div>
     </div>
   );
@@ -103,10 +100,11 @@ export const LogoInput = (props) => {
 
 export const NameInput = (props) => {
   const { initName, updateSetting, setPreviewState } = props;
+  const { t } = useTranslation();
 
   return (
     <div className={customStyle.CustomSet__Container}>
-      <p className='h6 fc-gray-600 w-fit-content'>에이전트 이름</p>
+      <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.agentName')}</p>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__TextInputWrap}>
         <input
@@ -130,13 +128,18 @@ export const ColorInput = (props) => {
   const [background, setBackground] = useState(initColor);
   const [openPicker, setOpenPicker] = useState([false, false, false]);
   const [selected, setSelected] = useState();
+  const { t } = useTranslation();
 
   const colorTooltipText = [
-    '사용자 발화 말풍선의 배경색과 예시 버튼의 텍스트 색 등 다양한 요소에 사용되는 대표 색상입니다. 가독성을 위해 명도가 높은 색상은 피하는 것을 권장합니다',
-    '예시 버튼에 마우스를 올렸을 때 변경되는 배경색으로 사용됩니다',
-    '예시 버튼의 배경색으로 사용됩니다',
+    t('designMode.mainColorTip'),
+    t('designMode.buttonHoverColorTip'),
+    t('designMode.buttonBgColorTip'),
   ];
-  const colorName = ['대표색', '버튼 호버색', '버튼 배경색'];
+  const colorName = [
+    t('designMode.mainColor'),
+    t('designMode.buttonHoverColor'),
+    t('designMode.buttonBgColor'),
+  ];
 
   const handleChangeComplete = (e, idx) => {
     const newColor = {
@@ -176,7 +179,7 @@ export const ColorInput = (props) => {
 
   return (
     <div className={customStyle.CustomSet__Container}>
-      <p className='h6 fc-gray-600 w-fit-content'>테마 색상</p>
+      <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.themeColor')}</p>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__ColorInput__Wrap}>
         {background?.map((data, idx) => {
@@ -231,10 +234,11 @@ export const ColorInput = (props) => {
 
 export const GreetingInput = (props) => {
   const { initGreeting, updateSetting, setPreviewState } = props;
+  const { t } = useTranslation();
 
   return (
     <div className={customStyle.CustomSet__Container}>
-      <p className='h6 fc-gray-600 w-fit-content'>시작 문구</p>
+      <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.startPhrase')}</p>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__TextInputWrap}>
         <input
@@ -268,7 +272,8 @@ export const ExamplesInput = (props) => {
       };
     }) || [],
   );
-  const generatingText = '문장을 조립하고 있습니다...';
+  const { t } = useTranslation();
+  const generatingText = t('designMode.generating');
   // example input 사이즈 조정 용도
   const textareaRefs = useRef(new Map());
   const hiddenDivRefs = useRef(new Map());
@@ -485,10 +490,8 @@ export const ExamplesInput = (props) => {
   return (
     <div className={customStyle.CustomSet__Container}>
       <div className={customStyle.CustomSet__Title}>
-        <p className='h6 fc-gray-600 w-fit-content'>시작 예시 버튼</p>
-        <CustomTooltip
-          tipText={'예시 버튼은 콘솔에 표시되는 순서와 관계없이 무작위로 보여집니다'}
-        />
+        <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.startExampleButton')}</p>
+        <CustomTooltip tipText={t('designMode.startExampleButtonTip')} />
       </div>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__ExInput__Wrap}>
@@ -563,7 +566,7 @@ export const ExamplesInput = (props) => {
                       }}
                     >
                       <CustomRefreshTooltip
-                        tipText='예시 문구 재생성'
+                        tipText={t('designMode.regenerateExample')}
                         isGenerating={ex.generating}
                       />
                     </div>
@@ -596,8 +599,8 @@ export const ExamplesInput = (props) => {
                       <div className='spacing-4' />
                       <p className='h13 fc-warning'>
                         {ex.error
-                          ? '생성에 실패했습니다. 다시 시도해 주세요'
-                          : '30자 이내로 입력해주세요'}
+                          ? t('designMode.generateError')
+                          : t('designMode.inputLengthError')}
                       </p>
                     </div>
                   </>
@@ -613,11 +616,11 @@ export const ExamplesInput = (props) => {
               className={customStyle.CustomSet__ExInput__AddBtn__default}
               onClick={handleAddExample}
             >
-              <p className='h7 fc-gray-800'>항목 추가</p>
+              <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
             </div>
           ) : (
             <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
-              <p className='h7 fc-gray-500'>항목 추가</p>
+              <p className='h7 fc-gray-500'>{t('designMode.addItem')}</p>
             </div>
           )}
         </div>
@@ -630,6 +633,7 @@ export const ExamplesInput = (props) => {
 export const CarouselTypeInput = (props) => {
   const { initCarouselType, updateSetting, setPreviewState } = props;
   const [selected, setSelected] = useState(initCarouselType);
+  const { t } = useTranslation();
 
   const handleClickInput = (e) => {
     e.stopPropagation();
@@ -646,8 +650,8 @@ export const CarouselTypeInput = (props) => {
   return (
     <div className={customStyle.CustomSet__Container}>
       <div className={customStyle.CustomSet__Title}>
-        <p className='h6 fc-gray-600 w-fit-content'>상품 표시 유형</p>
-        <CustomTooltip tipText={'고객이 상품 추천을 요청했을 때 사용되는 답변 형태입니다'} />
+        <p className='h6 fc-gray-600 w-fit-content'>{t('designMode.productDisplayType')}</p>
+        <CustomTooltip tipText={t('designMode.productDisplayTypeTip')} />
       </div>
       <div className='spacing-8' />
       <div className={customStyle.CustomSet__CrsTypeScrollWrap}>
@@ -678,11 +682,9 @@ export const CarouselTypeInput = (props) => {
               <div className='spacing-8' />
               <div className={customStyle.CustomSet__CrsType__NameWrap}>
                 <p className={`h7 ${selected === 'single' ? 'fc-prim-800' : 'fc-gray-600'}`}>
-                  단독형
+                  {t('designMode.single')}
                 </p>
-                <CustomTooltip
-                  tipText={'상품 N개를 추천하며, 한 화면에 1개만 표시해 집중도를 높입니다.'}
-                />
+                <CustomTooltip tipText={t('designMode.singleTip')} />
               </div>
             </div>
             <div className='spacing-8' />
@@ -713,13 +715,9 @@ export const CarouselTypeInput = (props) => {
                 <p
                   className={`h7 ${selected === 'carousel-horizontal' ? 'fc-prim-800' : 'fc-gray-600'}`}
                 >
-                  리스트형
+                  {t('designMode.list')}
                 </p>
-                <CustomTooltip
-                  tipText={
-                    '상품 N개를 추천하며, 화면에는 한 번에 3개씩 목록 형태로 표시합니다. 텍스트 위주로 상품을 보여주고자 할 때 적합합니다'
-                  }
-                />
+                <CustomTooltip tipText={t('designMode.listTip')} />
               </div>
             </div>
             <div className='spacing-8' />
@@ -750,13 +748,9 @@ export const CarouselTypeInput = (props) => {
                 <p
                   className={`h7 ${selected === 'carousel-vertical' ? 'fc-prim-800' : 'fc-gray-600'}`}
                 >
-                  카드형
+                  {t('designMode.card')}
                 </p>
-                <CustomTooltip
-                  tipText={
-                    '상품 N개를 추천하며, 화면에는 한 번에 3개씩 세로 형태로 표시합니다. 이미지 위주로 상품을 보여주고자 할 때 적합합니다'
-                  }
-                />
+                <CustomTooltip tipText={t('designMode.cardTip')} />
               </div>
             </div>
           </div>
@@ -772,6 +766,7 @@ export const ExceptKeyword = (props) => {
   const [isInputFocused, setisInputFocused] = useState(false);
   const [input, setInput] = useState('');
   const [inputArr, setInputArr] = useState(initKeywords);
+  const { t } = useTranslation();
 
   const handleFocusInput = () => {
     setisInputFocused(true);
@@ -805,7 +800,7 @@ export const ExceptKeyword = (props) => {
   return (
     <div className={customStyle.CustomSet__Container}>
       <p style={{ width: '56px' }} className='h6 fc-gray-600'>
-        제외 키워드
+        {t('designMode.exceptKeyword')}
       </p>
       <div className='spacing-32' />
       <div style={{ width: '100%' }}>

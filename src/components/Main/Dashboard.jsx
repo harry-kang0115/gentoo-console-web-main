@@ -23,17 +23,19 @@ import {
   LGSChart4,
   LGSChart5,
 } from './DashboardCharts';
+import { useTranslation } from 'react-i18next';
 
 const Dashboard = () => {
   const shopId = sessionStorage.getItem('sid');
+  const { t } = useTranslation();
   const [startDate, setStartDate] = useState(
     getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000),
   );
   const [endDate, setEndDate] = useState(getFormattedDate());
   const channels = [
-    { title: '전체', value: 'all' },
-    { title: '모바일', value: 'mobile' },
-    { title: '웹', value: 'web' },
+    { title: t('dashboard.all'), value: 'all' },
+    { title: t('dashboard.mobile'), value: 'mobile' },
+    { title: t('dashboard.web'), value: 'web' },
   ];
   const [selectedChannels, setSelectedChannels] = useState([channels[0]]);
   const [channelValues, setChannelValues] = useState([true, true, true]);
@@ -42,20 +44,22 @@ const Dashboard = () => {
   const [noData, setNoData] = useState([true, true, true]);
   const [cartPurchaseToggleId, setCartPurchaseToggleId] = useState(0); // 0, 1, 2
   const [funnelToggleId, setFunnelToggleId] = useState(0); // 0, 1
-
   const dbLineGraphLTextContents = [
-    '장바구니 담기 상품 수',
-    '장바구니 담기 금액',
-    '구매 상품 수',
-    '구매 상품 금액',
+    t('dashboard.cartProductCount'),
+    t('dashboard.cartAmount'),
+    t('dashboard.purchaseProductCount'),
+    t('dashboard.purchaseAmount'),
   ];
   const dbBarGraphLTextContents = [
-    { title: '채팅창 유입률', description: '젠투 노출 횟수 대비 채팅 유입 수' },
     {
-      title: '상품 클릭률',
-      description: '대화 세션 수 대비 클릭 상품 수 (같은 상품을 여러 번 클릭해도 1회로 집계)',
+      title: t('dashboard.startChatConversion'),
+      description: t('dashboard.startChatConversionTip'),
     },
-    { title: '상품 구매율', description: '상품 클릭 수 대비 상품 구매수' },
+    {
+      title: t('dashboard.productClickConversion'),
+      description: t('dashboard.productClickConversionTip'),
+    },
+    { title: t('dashboard.purchaseConversion'), description: t('dashboard.purchaseConversionTip') },
   ];
 
   const updateDashboardData = (key, newData) => {
@@ -299,7 +303,7 @@ const Dashboard = () => {
       <div className={dashboardStyle.Dashboard__ControlPanel}>
         <div className={dashboardStyle.Setting__Wrapper}>
           <div className={dashboardStyle.Setting__Date}>
-            <p className='h6 fc-gray-600'>날짜 설정</p>
+            <p className='h6 fc-gray-600'>{t('dashboard.dateRange')}</p>
             <div className='spacing-8' />
             <DateRangePicker
               startDate={startDate}
@@ -310,7 +314,7 @@ const Dashboard = () => {
           </div>
           <div className='spacing-24' />
           <div className={dashboardStyle.Setting__Channel}>
-            <p className='h6 fc-gray-600'>유입 채널</p>
+            <p className='h6 fc-gray-600'>{t('dashboard.channel')}</p>
             <div className='spacing-8' />
             <DropdownCheckbox
               options={channels}
@@ -322,7 +326,7 @@ const Dashboard = () => {
           </div>
         </div>
         <div className={dashboardStyle.Setting__DownloadCta} onClick={handleDownload}>
-          <p className='h10 fc-gray-700 w-fit-content'>데이터 다운로드</p>
+          <p className='h10 fc-gray-700 w-fit-content'>{t('dashboard.downloadData')}</p>
           <div className='spacing-4' />
           <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
         </div>
@@ -393,13 +397,9 @@ const Dashboard = () => {
       <div className={dashboardStyle.DBGraphL__Container}>
         <div className={dashboardStyle.DBGraphL__Header}>
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
-            <p className='h4 fc-gray-800'>구매, 장바구니 건수</p>
+            <p className='h4 fc-gray-800'>{t('dashboard.purchaseAndCart')}</p>
             <div className='spacing-4' />
-            <CustomTooltip
-              tipText={
-                '비회원 상태에서 상품 탐색  후 로그인하여 장바구니 담기 또는 결제를 진행한 경우 성과로 집계되지만, 비회원 상태에서 장바구니 담기 또는 결제를 진행하면 집계되지 않음'
-              }
-            />
+            <CustomTooltip tipText={t('dashboard.purchaseAndCartTip')} />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div
@@ -407,12 +407,10 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(0)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                전체
+                {t('dashboard.all')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={'상품 탐색 여정에서 젠투와의 대화 이후 발생한 구매 및 장바구니 담기 건수'}
-              />
+              <CustomTooltip tipText={t('dashboard.allTip')} />
             </div>
             <div className='spacing-8' />
             <div
@@ -420,14 +418,10 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(1)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                탐색
+                {t('dashboard.explore')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={
-                  '사용자가 직접 선택한 상품 상세 페이지에서 젠투와 대화한 후 발생한 구매·장바구니 담기 건수'
-                }
-              />
+              <CustomTooltip tipText={t('dashboard.exploreTip')} />
             </div>
             <div className='spacing-8' />
             <div
@@ -435,14 +429,10 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(2)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 2 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                추천
+                {t('dashboard.recommend')}
               </p>
               <div className='spacing-2' />
-              <CustomTooltip
-                tipText={
-                  '젠투가 추천하여 진입한 상품 상세 페이지에서 발생한 구매·장바구니 담기 건수'
-                }
-              />
+              <CustomTooltip tipText={t('dashboard.recommendTip')} />
             </div>
           </div>
         </div>
@@ -483,13 +473,13 @@ const Dashboard = () => {
           <div className={dashboardStyle.DBGraphL__Legend}>
             <div className={dashboardStyle.DBGraphL__Marker__cart} />
             <div className='spacing-8' />
-            <p className='h7 fc-gray-700'>총 장바구니 담기 건수</p>
+            <p className='h7 fc-gray-700'>{t('dashboard.addToCartLabel')}</p>
           </div>
           <div className='spacing-8' />
           <div className={dashboardStyle.DBGraphL__Legend}>
             <div className={dashboardStyle.DBGraphL__Marker__purchase} />
             <div className='spacing-8' />
-            <p className='h7 fc-gray-700'>총 구매건수</p>
+            <p className='h7 fc-gray-700'>{t('dashboard.purchaseLabel')}</p>
           </div>
         </div>
       </div>
@@ -498,11 +488,9 @@ const Dashboard = () => {
       <div className={dashboardStyle.DBGraphL__Container}>
         <div className={dashboardStyle.DBGraphL__Header}>
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
-            <p className='h4 fc-gray-800'>상품 탐색 퍼널</p>
+            <p className='h4 fc-gray-800'>{t('dashboard.productFunnel')}</p>
             <div className='spacing-4' />
-            <CustomTooltip
-              tipText={'사용자가 사이트를 방문해서 상품을 구매하기까지의 단계별 과정'}
-            />
+            <CustomTooltip tipText={t('dashboard.productFunnelTip')} />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div
@@ -510,7 +498,7 @@ const Dashboard = () => {
               onClick={() => setFunnelToggleId(0)}
             >
               <p className={`h8 ${funnelToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                세션 단위
+                {t('dashboard.sessionUnit')}
               </p>
               {/* <div className='spacing-2'/>
                             <CustomTooltip tipText={"사용자가 사이트를 방문해서 일정 시간 동안 머무르며 활동한 단위"} /> */}
@@ -521,7 +509,7 @@ const Dashboard = () => {
               onClick={() => setFunnelToggleId(1)}
             >
               <p className={`h8 ${funnelToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                유저 단위
+                {t('dashboard.userUnit')}
               </p>
               {/* <div className='spacing-2'/>
                             <CustomTooltip tipText={"일정 기간 동안 사이트를 방문한 유저 기준 분석. 한 유저가 여러번 방문해도 1로 카운트"} /> */}

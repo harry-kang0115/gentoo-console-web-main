@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import CustomPrompt from '../Units/CustomPrompt';
+import CustomPrompt from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
+import { useTranslation } from 'react-i18next';
 
 export const ChatPreview = () => {
+  const { t } = useTranslation();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -33,7 +35,7 @@ export const ChatPreview = () => {
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
-
+  const lang = localStorage.getItem('lang') || 'ko';
   const handleClickToggle = (e) => {
     const selectedId = e.target.className;
     if (selectedId.includes('toggle-mobile')) {
@@ -77,12 +79,12 @@ export const ChatPreview = () => {
       return (
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
-            <p className='h4 fc-gray-600'>체험 기간이 종료되었습니다</p>
+            <p className='h4 fc-gray-600'>{t('agent.chatPreview.title')}</p>
             <div className='spacing-8' />
             <p className='h8 fc-gray-600'>
-              '유료 전환 신청하기' 버튼을 통해
+              {t('agent.chatPreview.subText1')}
               <br />
-              에이전트를 활성화할 수 있습니다
+              {t('agent.chatPreview.subText2')}
             </p>
             <div className='spacing-24' />
             <button
@@ -91,7 +93,7 @@ export const ChatPreview = () => {
               onClick={() => navigate('/setting/plans')}
             >
               <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
-                <p className='h6 fc-prim-800'>유료 전환 신청하기</p>
+                <p className='h6 fc-prim-800'>{t('agent.chatPreview.upgradeToPaid')}</p>
                 <div className='spacing-8' />
                 <img src='/img/units/send-prim.png' width={20} height={20} alt='send-prim' />
               </div>
@@ -109,8 +111,8 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
-                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
+                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
               }
               // src={initializeState > 1 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
             />
@@ -132,8 +134,8 @@ export const ChatPreview = () => {
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={
                 initializeState > 1
-                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true`
-                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
+                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true&lang=${lang}`
+                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
               }
             />
           </div>
@@ -170,7 +172,7 @@ export const ChatPreview = () => {
                 alt='icon-mobile'
               />
               <div className='spacing-4' />
-              <p className='h14 toggle-mobile'>모바일</p>
+              <p className='h14 toggle-mobile'>{t('designMode.mobile')}</p>
             </div>
             <div className={`${tabStatus[1]} toggle-desktop`} onClick={handleClickToggle}>
               <img
@@ -184,7 +186,7 @@ export const ChatPreview = () => {
                 alt='icon-desktop'
               />
               <div className='spacing-4' />
-              <p className='h14 toggle-desktop'>데스크탑</p>
+              <p className='h14 toggle-desktop'>{t('designMode.desktop')}</p>
             </div>
           </div>
         )}

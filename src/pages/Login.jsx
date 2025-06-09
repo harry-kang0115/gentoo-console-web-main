@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../apis/api/auth/api';
 import { fetchExperimentInfo } from '../apis/services/create/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
+import ZendeskController from '../components/ZendeskController';
 import loginStyle from '../style/login.module.css';
+import { useTranslation } from 'react-i18next';
 
 const Login = (props) => {
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
 
@@ -24,9 +26,9 @@ const Login = (props) => {
   const handleEnter = (key) => {
     if (key === 'Enter') {
       if (inputId === '') {
-        alert('아이디를 입력하세요.');
+        alert(t('login.emailRequired'));
       } else if (inputPW === '') {
-        alert('비밀번호를 입력하세요.');
+        alert(t('login.passwordRequired'));
       } else {
         handleLogin();
       }
@@ -39,7 +41,7 @@ const Login = (props) => {
         if (res.statusCode === 302) {
           window.location.href = res.url;
         } else if (res.statusCode === 400) {
-          alert('아이디 또는 비밀번호를 다시 확인하세요.');
+          alert(t('login.loginFailed'));
         } else {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
@@ -55,11 +57,32 @@ const Login = (props) => {
             });
             const stepByGroupName = res.planType;
             window.StepBy.setGroup(stepByGroupName, {});
-            // window.StepBy.startPersonalizedChecklist("e4c895c4-2536-4163-a394-0ca5bdd307e4")
-            // window.StepBy.startPersonalizedChecklist("3932ddca-355a-4479-96d3-115e31f9b3de")
           } else {
             console.warn('StepBy SDK not found');
           }
+          // Zendesk
+          // if (window.zE) {
+          //   window.zE('messenger', 'loginUser',
+          //     /* function (callback) {
+          //       fetchJwtToken()
+          //         .then(token => {
+          //           callback(token)
+          //         })
+          //         .catch(error => {
+          //           console.error('Failed to fetch new JWT:', error);
+          //         });
+          //     }, */
+          //     function (callback) {
+          //       callback(res.zendeskJwtToken);
+          //     },
+          //     function loginCallback(error) {
+          //       if (error) {
+          //         const { type, reason, message } = error;
+          //         console.warn('Zendesk Login Error', type, reason, message);
+          //       }
+          //     },
+          //   );
+          // }
           fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId).then((res) => {
             sessionStorage.setItem('cptres', JSON.stringify(res));
             const customPromptFeature = res.find((feature) => feature.key === 'customPrompt');
@@ -75,92 +98,95 @@ const Login = (props) => {
   };
 
   return (
-    <div className={loginStyle.Login__Container}>
-      <div className={loginStyle.Login__Left}>
-        <div className={loginStyle.Login__ImageWrap}>
-          <img
-            src='/img/login/login-graphic.png'
-            className={loginStyle.Login__Image}
-            alt='login-graphic'
-          />
+    <>
+      {/* <ZendeskController /> */}
+      <div className={loginStyle.Login__Container}>
+        <div className={loginStyle.Login__Left}>
+          <div className={loginStyle.Login__ImageWrap}>
+            <img
+              src='/img/login/login-graphic.png'
+              className={loginStyle.Login__Image}
+              alt='login-graphic'
+            />
+          </div>
         </div>
-      </div>
-      <div className={loginStyle.Login__Right}>
-        <img src='/img/main/main-logo.png' width={180} alt='main-logo' />
-        <div className='spacing-24' />
-        <p className='h4 fc-gray-700'>베테랑 점원처럼 이탈하려는 고객을</p>
-        <p className='h4 fc-gray-700'>구매로 전환하는 AI 에이전트, 젠투</p>
-        <div className='spacing-40' />
-        <div className={loginStyle.Login__InputWrap}>
-          <InputField
-            name={'email'}
-            type={'email'}
-            labelText={'이메일(ID)'}
-            placeholderText={'이메일을 입력해 주세요'}
-            callbackFunc={handleEnter}
-            storeFunc={setInputId}
-            validation={false}
-          />
-        </div>
-        <div className='spacing-20' />
-        <div className={loginStyle.Login__InputWrap}>
-          <InputField
-            name={'password'}
-            type={'password'}
-            labelText={'비밀번호'}
-            placeholderText={'비밀번호를 입력해 주세요'}
-            callbackFunc={handleEnter}
-            storeFunc={setInputPW}
-            subText={'비밀번호를 잊어버리셨나요?'}
-            subFunc={() => navigate('/reset')}
-            validation={false}
-          />
-        </div>
-        <div className='spacing-24' />
-        <div className={loginStyle.Login__BtnWrap}>
-          <DefaultButton
-            buttonText={'로그인'}
-            disabled={inputId.length === 0 || inputPW.length === 0}
+        <div className={loginStyle.Login__Right}>
+          <img src='/img/main/main-logo.png' width={180} alt='main-logo' />
+          <div className='spacing-24' />
+          <p className='h4 fc-gray-700'>{t('login.titleTop')}</p>
+          <p className='h4 fc-gray-700'>{t('login.titleBottom')}</p>
+          <div className='spacing-40' />
+          <div className={loginStyle.Login__InputWrap}>
+            <InputField
+              name={'email'}
+              type={'email'}
+              labelText={t('login.email')}
+              placeholderText={t('login.emailPlaceholder')}
+              callbackFunc={handleEnter}
+              storeFunc={setInputId}
+              validation={false}
+            />
+          </div>
+          <div className='spacing-20' />
+          <div className={loginStyle.Login__InputWrap}>
+            <InputField
+              name={'password'}
+              type={'password'}
+              labelText={t('login.password')}
+              placeholderText={t('login.passwordPlaceholder')}
+              callbackFunc={handleEnter}
+              storeFunc={setInputPW}
+              subText={t('login.forgotPassword')}
+              subFunc={() => navigate('/reset')}
+              validation={false}
+            />
+          </div>
+          <div className='spacing-24' />
+          <div className={loginStyle.Login__BtnWrap}>
+            <DefaultButton
+              buttonText={t('login.login')}
+              disabled={inputId.length === 0 || inputPW.length === 0}
+              onClick={(e) => {
+                handleLogin(e);
+              }}
+              hasIcon={false}
+              disabledTextClassName={'h7 fc-gray-500'}
+              activeTextClassName={'h7 fc-white'}
+            />
+          </div>
+          <div className='spacing-48' />
+          <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px' }}>
+            <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
+            <p className='h7 fc-gray-500' style={{ margin: '0 8px' }}>
+              {t('login.or')}
+            </p>
+            <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
+          </div>
+          <div className='spacing-24' />
+          <button
+            type='button'
+            className={loginStyle.Login__DemoButton}
             onClick={(e) => {
-              handleLogin(e);
+              e.preventDefault();
+              window.location.href = 'https://eclogin.cafe24.com/Shop';
             }}
-            hasIcon={false}
-            disabledTextClassName={'h7 fc-gray-500'}
-            activeTextClassName={'h7 fc-white'}
-          />
+          >
+            <p className='h6 fc-gray-800'>{t('login.goToCafe24')}</p>
+          </button>
+          <div className='spacing-8' />
+          <button
+            type='button'
+            className={loginStyle.Login__DemoButton}
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = 'https://waddlelab.cafe24.com/';
+            }}
+          >
+            <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
+          </button>
         </div>
-        <div className='spacing-48' />
-        <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px' }}>
-          <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
-          <p className='h7 fc-gray-500' style={{ margin: '0 8px' }}>
-            또는
-          </p>
-          <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
-        </div>
-        <div className='spacing-24' />
-        <button
-          type='button'
-          className={loginStyle.Login__DemoButton}
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.href = 'https://eclogin.cafe24.com/Shop';
-          }}
-        >
-          <p className='h6 fc-gray-800'>카페24 관리자페이지 바로가기 🚀</p>
-        </button>
-        <div className='spacing-8' />
-        <button
-          type='button'
-          className={loginStyle.Login__DemoButton}
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.href = 'https://waddlelab.cafe24.com/';
-          }}
-        >
-          <p className='h6 fc-gray-800'>젠투 데모 체험하기 🔥</p>
-        </button>
       </div>
-    </div>
+    </>
   );
 };
 

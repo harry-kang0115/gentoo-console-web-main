@@ -4,8 +4,10 @@ import { updateExperimentInfo } from '../../apis/services/create/api';
 import agentStyle from '../../style/agent.module.css';
 import expStyle from '../../style/experiment.module.css';
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const BetaFeatures = (props) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const {
     setIsContentOpen,
@@ -52,49 +54,6 @@ export const BetaFeatures = (props) => {
   return (
     <>
       <div className={expStyle.BetaFeatures__Container}>
-        {/* 커스텀 프롬프트*/}
-        <div className={expStyle.BetaFeatures__Wrap}>
-          <div className={expStyle.BetaFeatures__TextWrap}>
-            <p className='h6 fc-gray-600'>{tempExpSettings?.customPrompt?.title}</p>
-            <div className='spacing-12' />
-            <p className='h10 fc-gray-500'>{tempExpSettings?.customPrompt?.description}</p>
-            {tempExpSettings?.customPrompt?.activated && (
-              <>
-                <div className='spacing-12' />
-                <div
-                  style={{ display: 'flex', cursor: 'pointer' }}
-                  onClick={() => {
-                    navigate('/home');
-                  }}
-                >
-                  <p className='h6 fc-prim-800'>커스텀 프롬프트 설정</p>
-                  <div className='spacing-4' />
-                  <img src='/img/units/export-icon-p800.png' width={20} height={20} alt='' />
-                </div>
-              </>
-            )}
-          </div>
-          <img
-            src={
-              dataTrainingState
-                ? '/img/units/switch-disabled-off.png'
-                : tempExpSettings?.customPrompt?.activated
-                  ? '/img/units/switch-active-on.png'
-                  : '/img/units/switch-active-off.png'
-            }
-            className={
-              dataTrainingState
-                ? expStyle.BetaFeatures__SwitchImg__disabled
-                : expStyle.BetaFeatures__SwitchImg__active
-            }
-            onClick={() => {
-              if (dataTrainingState) return;
-              handleSwitchClick('customPrompt');
-            }}
-            alt=''
-          />
-        </div>
-        <div className={unitsStyle.Divider} />
         <div className={expStyle.BetaFeatures__Wrap}>
           <div className={expStyle.BetaFeatures__TextWrap}>
             <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
@@ -190,7 +149,9 @@ export const BetaFeatures = (props) => {
             setIsContentOpen(false);
           }}
         >
-          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>저장</p>
+          <p className={dataTrainingState ? 'h4 fc-gray-500' : 'h4 fc-white'}>
+            {t('general.cta.save')}
+          </p>
         </button>
       </div>
     </>

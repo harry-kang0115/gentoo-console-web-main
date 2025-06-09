@@ -15,6 +15,7 @@ import dbChartsStyle from '../../style/dashboardCharts.module.css';
 import { CustomTooltip } from '../Units/CustomTooltip';
 import '../../style/apexcharts.css';
 import { getFormattedNumberValue, getFormattedNumberWithSuffix } from '../../apis/api/utils';
+import { useTranslation } from 'react-i18next';
 
 /* 첫번째 small line graph */
 export const LGSChart1 = (props) => {
@@ -23,6 +24,7 @@ export const LGSChart1 = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
+  const { t } = useTranslation();
 
   const chartOptions = createDBLineSmallOptions({
     colors: [graphColors.primary_800],
@@ -67,7 +69,7 @@ export const LGSChart1 = (props) => {
         const formattedNewVal = getFormattedNumberValue(newVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: '젠투 클릭 유저 수' }]);
+      setSeries([{ ...data[dbLineGraphSIdx].series, name: t('dashboard.clickUser') }]);
     }
   }, [data]);
 
@@ -75,9 +77,9 @@ export const LGSChart1 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>젠투 클릭 유저 수</p>
+          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.clickUser')}</p>
           <div className='spacing-4' />
-          <CustomTooltip tipText={'젠투 플로팅 버튼을 클릭한 고유 사용자 수 (중복 제외)'} />
+          <CustomTooltip tipText={t('dashboard.clickUserTip')} />
         </div>
         <div className='spacing-8' />
         {isLoading ? (
@@ -140,7 +142,7 @@ export const LGSChart2 = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   const chartOptions = createDBLineSmallOptions({
     colors: [graphColors.purple_800],
     tooltip: {
@@ -184,7 +186,7 @@ export const LGSChart2 = (props) => {
         const formattedNewVal = getFormattedNumberValue(newVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: '대화 유저 수' }]);
+      setSeries([{ ...data[dbLineGraphSIdx].series, name: t('dashboard.chatUser') }]);
     }
   }, [data]);
 
@@ -192,9 +194,9 @@ export const LGSChart2 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>대화 유저 수</p>
+          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.chatUser')}</p>
           <div className='spacing-4' />
-          <CustomTooltip tipText={'젠투와 대화한 고유 사용자 수 (중복 제외)'} />
+          <CustomTooltip tipText={t('dashboard.chatUserTip')} />
         </div>
         <div className='spacing-8' />
         {isLoading ? (
@@ -256,7 +258,7 @@ export const LGSChart3 = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   const chartOptions = createDBLineSmallOptions({
     colors: [graphColors.skyblue_900],
     tooltip: {
@@ -300,7 +302,7 @@ export const LGSChart3 = (props) => {
         const formattedNewVal = getFormattedNumberValue(newVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: '대화쌍 수' }]);
+      setSeries([{ ...data[dbLineGraphSIdx].series, name: t('dashboard.chatPair') }]);
     }
   }, [data]);
 
@@ -308,9 +310,9 @@ export const LGSChart3 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>대화쌍 수</p>
+          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.chatPair')}</p>
           <div className='spacing-4' />
-          <CustomTooltip tipText={'젠투와 대화를 주고받은 총 횟수'} />
+          <CustomTooltip tipText={t('dashboard.chatPairTip')} />
         </div>
         <div className='spacing-8' />
         {isLoading ? (
@@ -372,7 +374,7 @@ export const LGSChart4 = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   const chartOptions = createDBLineSmallOptions({
     colors: [graphColors.primary_900],
     tooltip: {
@@ -416,7 +418,7 @@ export const LGSChart4 = (props) => {
         const formattedNewVal = getFormattedNumberValue(newVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: '추천 상품 수' }]);
+      setSeries([{ ...data[dbLineGraphSIdx].series, name: t('dashboard.recommendedProduct') }]);
     }
   }, [data]);
 
@@ -424,13 +426,9 @@ export const LGSChart4 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>추천 상품 수</p>
+          <p className='h6 fc-gray-600 w-fit-content'>{t('dashboard.recommendedProduct')}</p>
           <div className='spacing-4' />
-          <CustomTooltip
-            tipText={
-              '젠투가 사용자에게 추천한 상품의 총 횟수 (같은 상품을 여러 번 추천한 경우에도 추천 횟수만큼 포함하여 집계)'
-            }
-          />
+          <CustomTooltip tipText={t('dashboard.recommendedProductTip')} />
         </div>
         <div className='spacing-8' />
         {isLoading ? (
@@ -492,7 +490,7 @@ export const LGSChart5 = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   const chartOptions = createDBLineSmallOptions({
     colors: [graphColors.tealgreen_700],
     tooltip: {
@@ -537,7 +535,9 @@ export const LGSChart5 = (props) => {
         const formattedNewVal = getFormattedNumberValue(formattedDecimalVal);
         return formattedNewVal;
       });
-      setSeries([{ ...data[dbLineGraphSIdx].series, name: '추천 상품 클릭률' }]);
+      setSeries([
+        { ...data[dbLineGraphSIdx].series, name: t('dashboard.recommendedProductClickRate') },
+      ]);
     }
   }, [data]);
 
@@ -545,9 +545,11 @@ export const LGSChart5 = (props) => {
     <div className={dbChartsStyle.DBLineGraphS__Container}>
       <div className={dbChartsStyle.DBLineGraphS__TextWrap}>
         <div className={dbChartsStyle.DBLineGraphS__Category}>
-          <p className='h6 fc-gray-600 w-fit-content'>추천 상품 클릭률</p>
+          <p className='h6 fc-gray-600 w-fit-content'>
+            {t('dashboard.recommendedProductClickRate')}
+          </p>
           <div className='spacing-4' />
-          <CustomTooltip tipText={'젠투가 추천한 상품을 사용자가 클릭한 비율'} />
+          <CustomTooltip tipText={t('dashboard.recommendedProductClickRateTip')} />
         </div>
         <div className='spacing-8' />
         {isLoading ? (
@@ -607,7 +609,7 @@ export const CartNPurchaseChart = (props) => {
   const formattedStartDate = formatStartEndDate(startDate);
   const formattedEndDate = formatStartEndDate(endDate);
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   //const series = data?.multiSeries;
 
   const options = {
@@ -689,7 +691,7 @@ export const CartNPurchaseChart = (props) => {
 export const FunnelChart = (props) => {
   const { isLoading, noData, data, startDate, endDate } = props;
   const [series, setSeries] = useState(null);
-
+  const { t } = useTranslation();
   const options = {
     ...DBBarGraphLOption,
     tooltip: {
@@ -711,7 +713,7 @@ export const FunnelChart = (props) => {
 
   useEffect(() => {
     if (data && Array.isArray(data[0].series.data)) {
-      setSeries([{ ...data[0].series, name: '상품 탐색 퍼널' }]);
+      setSeries([{ ...data[0].series, name: t('dashboard.productFunnel') }]);
       //setSeries([{name: '상품 탐색 퍼널', data: data[0].series.data}]);
       /* setTimeout(() => {
                 setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);

@@ -493,6 +493,25 @@ ol {
   background-color: rgba(0, 0, 0, 0);
 }
 
+.show-scrollbar {
+  &::-webkit-scrollbar {
+    width: 8px !important;
+    background: #f0f0f0 !important;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #c0c0c0 !important;
+    border-radius: 8px !important;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #b0b0b0 !important;
+  }
+  &::-webkit-scrollbar-track {
+    background: #f0f0f0 !important;
+  }
+  scrollbar-width: thin !important;
+  scrollbar-color: #c0c0c0 #f0f0f0 !important;
+}
+
 g:focus,
 path:focus {
   outline: none !important;

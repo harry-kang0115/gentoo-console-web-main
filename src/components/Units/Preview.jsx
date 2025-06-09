@@ -1,9 +1,19 @@
 import previewStyle from '../../style/units.module.css';
 import { Carousel } from './Carousel';
+import { useTranslation } from 'react-i18next';
 
 export const Preview = (props) => {
+  const { t, ready } = useTranslation();
   const { initSettings, previewState, avatarList, selectedAvatarId } = props;
-  const followUpQuestions = ['성분 확인하기', '비슷한 상품 추천받기', '섭취 방법 알려줘'];
+  const followUpQuestions = t('preview.followUpQuestions');
+
+  // Ensure followUpQuestions is an array before using map
+  const safeFollowUpQuestions = Array.isArray(followUpQuestions) ? followUpQuestions : [];
+
+  // Don't render until translations are ready
+  if (!ready) {
+    return null;
+  }
 
   return (
     <div className={previewStyle.Preview__Container}>
@@ -24,7 +34,7 @@ export const Preview = (props) => {
                       '--colorCode-0-a': initSettings?.colorCode[0].alpha,
                     }}
                   >
-                    <p className='h7 fc-white'>눈 건강에 좋은 영양제 추천해 주세요!</p>
+                    <p className='h7 fc-white'>{t('preview.greeting')}</p>
                   </div>
                 </div>
                 <div className='spacing-16' />
@@ -43,18 +53,11 @@ export const Preview = (props) => {
                     <p className='h13 fc-gray-500'>{initSettings?.name}</p>
                     <div className='spacing-4' />
                     <div className={previewStyle.Preview__Bubble__bot}>
-                      <p className='h7 fc-gray-800'>
-                        A,B,C 제품은 눈 건강을 위한 영양제로
-                        <b>루테인</b>과 <b>아스타잔틴</b>, 그리고 <b>헤마토코쿠스 추출물</b>이
-                        함유되어 있습니다. 해당 성분들은 시력 유지에 도움을 주고 눈의 피로도
-                        개선에도 효과적이라 추천드려요! 💪
-                      </p>
+                      <p className='h7 fc-gray-800'>{t('preview.exampleResponse')}</p>
                     </div>
                     <div className='spacing-4' />
                     <div className={previewStyle.Preview__Bubble__bot__followUp}>
-                      <p className='h7 fc-gray-800'>
-                        <b>A,B,C 제품</b>에 관해 더 자세한 설명이 필요하신가요?
-                      </p>
+                      <p className='h7 fc-gray-800'>{t('preview.exampleFollowUp')}</p>
                     </div>
                     <div className='spacing-16' />
                   </div>
@@ -92,7 +95,7 @@ export const Preview = (props) => {
                       '--colorCode-0-a': initSettings?.colorCode[0].alpha,
                     }}
                   >
-                    <p className='h7 fc-white'>사용자 발화 텍스트 미리보기입니다</p>
+                    <p className='h7 fc-white'>{t('preview.userPreviewText')}</p>
                   </div>
                 </div>
                 {previewState === 'loading' ? (
@@ -182,7 +185,7 @@ export const Preview = (props) => {
             <div className={previewStyle.Preview__ExampleWrap}>
               {/* 예시 섹션 */}
               {previewState === 'carousel'
-                ? followUpQuestions.map((question, idx) => {
+                ? safeFollowUpQuestions.map((question, idx) => {
                     return (
                       <div
                         className={previewStyle.Preview__Example}
@@ -239,7 +242,7 @@ export const Preview = (props) => {
               <img src='/img/units/preview-reset.png' width={32} height={32} alt='preview-reset' />
               <div className='spacing-8' />
               <div className={previewStyle.Preview__Input}>
-                <p className='h7 fc-gray-500'>무엇이든 물어보세요</p>
+                <p className='h7 fc-gray-500'>{t('preview.placeholder')}</p>
                 <img src='/img/units/preview-send.png' width={28} height={28} alt='preview-send' />
               </div>
             </div>

@@ -46,3 +46,62 @@
         z-index: 999;
     }
 }
+
+.TemplateCardGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.TemplateCard {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 8px 0 rgba(60, 60, 60, 0.04);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+
+    &:hover, &:focus {
+        border-color: #000000;
+        box-shadow: 0 4px 16px 0 rgba(21, 76, 202, 0.10);
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    &__IconWrap {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__Icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ece8fa;
+        color: #6c4ae4;
+        font-weight: 700;
+        font-size: 18px;
+        border-radius: 10px;
+        width: 40px;
+        height: 40px;
+    }
+    &__Content {
+        margin-bottom: 16px;
+    }
+    &__Title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #222;
+        margin: 0;
+        text-align: left;
+    }
+}

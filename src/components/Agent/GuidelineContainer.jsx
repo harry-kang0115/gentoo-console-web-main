@@ -1,0 +1,295 @@
+import { useState } from 'react';
+
+import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
+import customPromptStyle from '../../style/customPrompt.module.css';
+import Toast from '../Units/Toast.jsx';
+import { ConfirmModal } from '../Units/Modal.jsx';
+import AddButton from '../Units/AddButton.jsx';
+import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
+
+const GuidelineContainer = (props) => {
+  const {
+    guildlines,
+    openPromptModal,
+    updateEditingPrompt,
+    updateGuildlineMutation,
+    deleteGuildlineMutation,
+    isUnderWidthLimit,
+  } = props;
+  const { t } = useTranslation();
+  const [isToastVisible, setIsToastVisible] = useState(false);
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
+    id: null,
+    type: null,
+  });
+
+  const openDeleteModal = () => {
+    setIsDeleteModalVisible(true);
+  };
+  const updateDeleteTargetGuideline = (id, type) => {
+    openDeleteModal();
+    setDeleteTargetGuideline({ id, type });
+  };
+
+  const basicSettingData = guildlines?.basicSettingData;
+  const introductionGuildline = guildlines?.basicSettingData?.introduction;
+  const personaGuildline = guildlines?.basicSettingData?.persona;
+  const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
+  const productGuildlines = guildlines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
+  const productPromptCount = productGuildlines?.length || 0;
+  const customerServiceGuildlines = guildlines?.customerServiceSettingData.sort((a, b) =>
+    b.id.localeCompare(a.id),
+  );
+  const customerServicePromptCount = customerServiceGuildlines?.length || 0;
+  const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
+  const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
+  const productCsGuildlines = productGuildlines
+    ?.concat(customerServiceGuildlines)
+    ?.sort((a, b) => b.id.localeCompare(a.id));
+
+  const handleDeleteGuidelineClick = (deleteTarget) => {
+    const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
+
+    if (isBasicGuideline) {
+      const payload = {
+        id: deleteTarget.id,
+        type: deleteTarget.type,
+        condition: '',
+        answer: '',
+        activated: false,
+      };
+      updateGuildlineMutation.mutate({
+        type: 'basicSettingData',
+        payload,
+        prevIntroducton: basicSettingData?.introduction,
+        prevPersona: basicSettingData?.persona,
+      });
+    } else {
+      deleteGuildlineMutation.mutate(deleteTarget.id);
+    }
+  };
+
+  const handleEditGuildlineClick = (prevGuildline) => {
+    const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
+
+    openPromptModal();
+    updateEditingPrompt({
+      id: prevGuildline.id,
+      type: prevGuildline.type,
+      conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
+      answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
+      exampleText: isBasicGuildline ? prevGuildline.exampleText : prevGuildline.answer,
+    });
+  };
+
+  return (
+    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '32px 0' }}>
+      <div
+        style={{
+          width: '100%',
+          height: 'fit-content',
+          display: 'flex',
+          flexDirection: 'column',
+          padding: '12px 32px',
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            height: 'fit-content',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
+              <p className='h6 fc-gray-700'>가이드라인</p>
+              <p className='h12 fc-gray-500'>
+                {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+              </p>
+            </div>
+            {!isOverGuildlineCountLimit && (
+              <AddButton
+                text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+                style={{ width: 'fit-content' }}
+                onClick={openPromptModal}
+                disabled={isOverGuildlineCountLimit}
+              />
+            )}
+          </div>
+        </div>
+        <div className='spacing-6' />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <p className='h10 fc-gray-500'>
+            젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+          </p>
+          <p className='h10 fc-gray-500'>
+            가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+          </p>
+        </div>
+      </div>
+      <div className='spacing-12' />
+      <div className={unitsStyle.Divider} />
+      <div
+        className='show-scrollbar'
+        style={{
+          width: '100%',
+          maxHeight: '70vh',
+          padding: '12px 32px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          overflowY: 'auto',
+        }}
+      >
+        {introductionGuildline && (
+          <GuildlineItem
+            title='회사 소개'
+            content={introductionGuildline}
+            onClickGuildline={() =>
+              handleEditGuildlineClick({
+                id: basicSettingData.id,
+                type: 'company',
+                conditionText: '회사 소개',
+                answerText: introductionGuildline,
+                exampleText: introductionGuildline,
+              })
+            }
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'company')}
+          />
+        )}
+        {personaGuildline && (
+          <GuildlineItem
+            title='페르소나'
+            content={personaGuildline}
+            onClickGuildline={() =>
+              handleEditGuildlineClick({
+                id: basicSettingData.id,
+                type: 'persona',
+                conditionText: '페르소나',
+                answerText: personaGuildline,
+                exampleText: personaGuildline,
+              })
+            }
+            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
+          />
+        )}
+        {productCsGuildlines && (
+          <GuildlineList
+            items={productCsGuildlines}
+            onClickGuildline={handleEditGuildlineClick}
+            onClickDeleteButton={updateDeleteTargetGuideline}
+          />
+        )}
+      </div>
+      {isToastVisible && (
+        <div className={customPromptStyle.Toast__Container}>
+          <Toast
+            status={'success'}
+            message={'성공적으로 업데이트 되었습니다'}
+            isLinkable={false}
+            isVisible={isToastVisible}
+            setIsVisible={setIsToastVisible}
+          />
+        </div>
+      )}
+      {isDeleteModalVisible && deleteTargetGuideline.id && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ConfirmModal
+            title={t('customPrompt.deletePrompt')}
+            subText={t('customPrompt.deletePromptDesc')}
+            submitFunc={() => {
+              handleDeleteGuidelineClick(deleteTargetGuideline);
+            }}
+            cancelFunc={() => setIsDeleteModalVisible(false)}
+            setIsModalVisible={setIsDeleteModalVisible}
+            confirmText={t('customPrompt.deletePromptBtn')}
+            cancelText={t('customPrompt.deletePromptCancel')}
+            buttonColor={'#EC3E48'}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+const GuildlineItem = (props) => {
+  const { title, content, onClickGuildline, onClickDeleteButton } = props;
+  return (
+    <div
+      style={{
+        minWidth: '350px',
+        border: '1px solid #E0E0E0',
+        borderRadius: '8px',
+        padding: '18px 12px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+        cursor: 'pointer',
+      }}
+      onClick={onClickGuildline}
+    >
+      <p className='h10 fc-gray-800' style={{ marginRight: '12px', fontWeight: 'bold' }}>
+        {title.length > 50 ? `${title.slice(0, 50)}...` : title}
+      </p>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+        }}
+      >
+        <p className='h10 fc-gray-600'>
+          {content.length > 60 ? `${content.slice(0, 60)}...` : content}
+        </p>
+        <img
+          src='/img/units/trashcan-icon-g500.png'
+          width={20}
+          height={20}
+          className='pointer'
+          onClick={(e) => {
+            e.stopPropagation();
+            onClickDeleteButton();
+          }}
+          alt='trashcan-icon'
+        />
+      </div>
+    </div>
+  );
+};
+
+const GuildlineList = (props) => {
+  const { items, onClickGuildline, onClickDeleteButton } = props;
+  return (
+    <>
+      {items.map((item) => (
+        <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <GuildlineItem
+            title={item.condition}
+            content={item.answer}
+            onClickGuildline={() => onClickGuildline(item)}
+            onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
+          />
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default GuidelineContainer;

@@ -1,0 +1,183 @@
+import { useEffect, useState } from 'react';
+import customPromptStyle from '../../style/customPrompt.module.scss';
+import AddButton from '../Units/AddButton';
+import Modal from '../Units/Modal';
+import { GuidelineEditor } from './GuidelineEditor';
+import { TEMPLATE_ICON_MAP } from '../../data/promptData';
+import {
+  fetchGuildlineTemplates,
+  fetchGuildlineTemplateDetail,
+} from '../../apis/api/guildlines/api';
+
+export const CreateGuidelineModal = (props) => {
+  const {
+    editingPrompt,
+    setEditingPrompt,
+    updateEditingPrompt,
+    resetEditingPrompt,
+    isPromptModalOpen,
+    closePromptModal,
+    updateGuildlineMutation,
+    basicGuideline,
+  } = props;
+  const isEditingPrompt = editingPrompt.type !== '';
+  const [promptTemplates, setPromptTemplates] = useState([]);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      const response = await fetchGuildlineTemplates();
+      setPromptTemplates(response);
+    };
+    fetchTemplates();
+  }, []);
+
+  const handlePromptDirectInput = () => {
+    setEditingPrompt((prev) => ({
+      ...prev,
+      id: null,
+      type: 'product',
+    }));
+  };
+
+  return (
+    <Modal
+      isOpen={isPromptModalOpen}
+      onClose={closePromptModal}
+      height='800px'
+      title={
+        <>
+          <img src='/img/units/onboarding-title.png' width={24} height={24} alt='test-title' />
+          <p className='h4 fc-gray-700'>가이드라인 추가</p>
+        </>
+      }
+      headerChildren={
+        !isEditingPrompt && <AddButton text='직접 입력하기' onClick={handlePromptDirectInput} />
+      }
+    >
+      {isEditingPrompt ? (
+        <GuidelineEditor
+          editingPrompt={editingPrompt}
+          setEditingPrompt={setEditingPrompt}
+          resetEditingPrompt={resetEditingPrompt}
+          closePromptModal={closePromptModal}
+          updateGuildlineMutation={updateGuildlineMutation}
+          basicGuideline={basicGuideline}
+        />
+      ) : (
+        <PromptTemplates
+          promptTemplates={promptTemplates}
+          updateEditingPrompt={updateEditingPrompt}
+          basicGuideline={basicGuideline}
+        />
+      )}
+    </Modal>
+  );
+};
+
+export const PromptTemplates = (props) => {
+  const { promptTemplates, updateEditingPrompt, basicGuideline } = props;
+  const basicPromptTemplates = promptTemplates?.filter(
+    (template) => template?.type === 'company' || template?.type === 'persona',
+  );
+  const csPromptTemplates = promptTemplates?.filter((template) => template?.type === 'cs');
+  const productPromptTemplates = promptTemplates?.filter(
+    (template) => template?.type === 'product',
+  );
+
+  const handleClickTemplate = async (template) => {
+    const templateData = await fetchGuildlineTemplateDetail(template.templateCode);
+    const isBasicGuidelineClicked =
+      templateData?.type === 'company' || templateData?.type === 'persona';
+
+    updateEditingPrompt({
+      id: isBasicGuidelineClicked ? basicGuideline?.id : null,
+      templateCode: templateData?.templateCode,
+      type: templateData?.type,
+      conditionText: templateData?.conditionText,
+      exampleText: templateData?.exampleText,
+      answerText: templateData?.answerText,
+      slots: templateData?.slots,
+    });
+  };
+
+  if (!promptTemplates) {
+    return <div>No templates found</div>;
+  }
+
+  return (
+    <div style={{ padding: '10px 24px' }}>
+      <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
+        가이드라인 템플릿
+      </p>
+      <div className='spacing-16' />
+      <p className='h7 fc-gray-600'>
+        자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다
+      </p>
+      <div className='spacing-32' />
+      <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
+      <div>
+        <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
+          기본
+        </p>
+        <div className={customPromptStyle.TemplateCardGrid}>
+          {basicPromptTemplates?.map((template, index) => (
+            <TemplateCard
+              key={index}
+              templateCode={template?.templateCode}
+              conditionText={template?.conditionText}
+              onClick={() => handleClickTemplate(template)}
+            />
+          ))}
+        </div>
+      </div>
+      <div className='spacing-16' />
+      <div>
+        <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
+          대화 지침
+        </p>
+        <div className={customPromptStyle.TemplateCardGrid}>
+          {productPromptTemplates?.map((template, index) => (
+            <TemplateCard
+              key={index}
+              templateCode={template?.templateCode}
+              conditionText={template?.conditionText}
+              onClick={() => handleClickTemplate(template)}
+            />
+          ))}
+        </div>
+      </div>
+      <div className='spacing-16' />
+      <div>
+        <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
+          자주 묻는 질문
+        </p>
+        <div className={customPromptStyle.TemplateCardGrid}>
+          {csPromptTemplates?.map((template, index) => (
+            <TemplateCard
+              key={index}
+              templateCode={template?.templateCode}
+              conditionText={template?.conditionText}
+              onClick={() => handleClickTemplate(template)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const TemplateCard = (props) => {
+  const { conditionText, templateCode, onClick } = props;
+  const iconSrc = TEMPLATE_ICON_MAP[templateCode] || TEMPLATE_ICON_MAP.default;
+
+  return (
+    <button type='button' className={customPromptStyle.TemplateCard} onClick={onClick}>
+      <div className={customPromptStyle.TemplateCard__IconWrap}>
+        <img src={iconSrc} width={22} height={22} alt='template-icon' />
+      </div>
+      <div className={customPromptStyle.TemplateCard__Content}>
+        <p className={customPromptStyle.TemplateCard__Title}>{conditionText}</p>
+      </div>
+    </button>
+  );
+};

@@ -1,16 +1,13 @@
 import style from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const ConsoleFooter = () => {
+  const { t } = useTranslation();
   return (
     <div className={style.ConsoleFooter__Container}>
       <div className='spacing-32' />
-      <p className='h13 fc-gray-500'>
-        사업자등록번호 701-87-01364 | 통신판매신고 2019-대전유성-1152 | 주식회사 와들 | 대표 :
-        박지혁
-      </p>
-      <p className='h13 fc-gray-500'>
-        서울특별시 강남구 역삼로 172, 10층 C호 (역삼동, 마루360) | 042-716-0147
-      </p>
+      <p className='h13 fc-gray-500'>{t('settings.plan.companyInfo1')}</p>
+      <p className='h13 fc-gray-500'>{t('settings.plan.companyInfo2')}</p>
       <p className='h13 fc-gray-500'>
         <span
           onClick={() => {
@@ -21,7 +18,7 @@ export const ConsoleFooter = () => {
           }}
           className='pointer'
         >
-          이용 약관
+          {t('settings.plan.terms')}
         </span>
         <span> |</span>
         <span
@@ -31,7 +28,7 @@ export const ConsoleFooter = () => {
           className='pointer'
         >
           {' '}
-          개인정보처리방침{' '}
+          {t('settings.plan.privacy')}{' '}
         </span>
         <span>|</span>
         <span
@@ -44,7 +41,7 @@ export const ConsoleFooter = () => {
           className='pointer'
         >
           {' '}
-          결제 및 구독 정책
+          {t('settings.plan.billingPolicy')}
         </span>
       </p>
     </div>
