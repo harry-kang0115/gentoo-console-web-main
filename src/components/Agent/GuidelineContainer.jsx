@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
+import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.css';
-import Toast from '../Units/Toast';
-import { ConfirmModal } from './Modal';
-import AddButton from './AddButton.jsx';
+import Toast from '../Units/Toast.jsx';
+import { ConfirmModal } from '../Units/Modal.jsx';
+import AddButton from '../Units/AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 
-const CustomPrompt = (props) => {
+const GuidelineContainer = (props) => {
   const {
     guildlines,
     openPromptModal,
@@ -281,4 +281,4 @@ const GuildlineList = (props) => {
   );
 };
 
-export default CustomPrompt;
+export default GuidelineContainer;

@@ -30,7 +30,7 @@ const options = [
   { value: 'product', label: 'Product' },
 ];
 
-export const PromptEditor = (props) => {
+export const GuidelineEditor = (props) => {
   const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
