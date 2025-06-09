@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import customPromptStyle from '../../style/customPrompt.module.scss';
 import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
-import { PromptEditor } from './PromptEditor';
+import { GuidelineEditor } from './GuidelineEditor';
 import { TEMPLATE_ICON_MAP } from '../../data/promptData';
 import {
   fetchGuildlineTemplates,
   fetchGuildlineTemplateDetail,
 } from '../../apis/api/guildlines/api';
 
-export const CreatePromptModal = (props) => {
+export const CreateGuidelineModal = (props) => {
   const {
     editingPrompt,
     setEditingPrompt,
@@ -55,7 +55,7 @@ export const CreatePromptModal = (props) => {
       }
     >
       {isEditingPrompt ? (
-        <PromptEditor
+        <GuidelineEditor
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           resetEditingPrompt={resetEditingPrompt}

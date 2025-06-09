@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData';
+import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.css';
-import Toast from '../Units/Toast';
-import { ConfirmModal } from './Modal';
-import AddButton from './AddButton.jsx';
+import Toast from '../Units/Toast.jsx';
+import { ConfirmModal } from '../Units/Modal.jsx';
+import AddButton from '../Units/AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 
-const CustomPrompt = (props) => {
+const GuidelineContainer = (props) => {
   const {
     guildlines,
     openPromptModal,
@@ -37,12 +37,17 @@ const CustomPrompt = (props) => {
   const introductionGuildline = guildlines?.basicSettingData?.introduction;
   const personaGuildline = guildlines?.basicSettingData?.persona;
   const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
-  const productGuildlines = guildlines?.productSettingData;
+  const productGuildlines = guildlines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
   const productPromptCount = productGuildlines?.length || 0;
-  const customerServiceGuildlines = guildlines?.customerServiceSettingData;
+  const customerServiceGuildlines = guildlines?.customerServiceSettingData.sort((a, b) =>
+    b.id.localeCompare(a.id),
+  );
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
   const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
   const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
+  const productCsGuildlines = productGuildlines
+    ?.concat(customerServiceGuildlines)
+    ?.sort((a, b) => b.id.localeCompare(a.id));
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -86,7 +91,7 @@ const CustomPrompt = (props) => {
           width: '100%',
           height: 'fit-content',
           display: 'flex',
-          justifyContent: 'space-between',
+          flexDirection: 'column',
           padding: '12px 32px',
         }}
       >
@@ -98,34 +103,37 @@ const CustomPrompt = (props) => {
             flexDirection: 'column',
           }}
         >
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-            <p className='h6 fc-gray-700'>가이드라인</p>
-            <p className='h12 fc-gray-500'>
-              {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
-            </p>
-          </div>
-          <div className='spacing-12' />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <p className='h10 fc-gray-500'>
-              젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
-            </p>
-            <p className='h10 fc-gray-500'>
-              가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
-            </p>
+          <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
+              <p className='h6 fc-gray-700'>가이드라인</p>
+              <p className='h12 fc-gray-500'>
+                {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+              </p>
+            </div>
+            {!isOverGuildlineCountLimit && (
+              <AddButton
+                text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+                style={{ width: 'fit-content' }}
+                onClick={openPromptModal}
+                disabled={isOverGuildlineCountLimit}
+              />
+            )}
           </div>
         </div>
-        {!isOverGuildlineCountLimit && (
-          <AddButton
-            text={isUnderWidthLimit ? '' : '가이드라인 추가'}
-            style={{ width: isUnderWidthLimit ? 'fit-content' : '180px' }}
-            onClick={openPromptModal}
-            disabled={isOverGuildlineCountLimit}
-          />
-        )}
+        <div className='spacing-6' />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <p className='h10 fc-gray-500'>
+            젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+          </p>
+          <p className='h10 fc-gray-500'>
+            가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+          </p>
+        </div>
       </div>
       <div className='spacing-12' />
       <div className={unitsStyle.Divider} />
       <div
+        className='show-scrollbar'
         style={{
           width: '100%',
           maxHeight: '70vh',
@@ -168,16 +176,9 @@ const CustomPrompt = (props) => {
             onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
           />
         )}
-        {productGuildlines && (
+        {productCsGuildlines && (
           <GuildlineList
-            items={productGuildlines}
-            onClickGuildline={handleEditGuildlineClick}
-            onClickDeleteButton={updateDeleteTargetGuideline}
-          />
-        )}
-        {customerServiceGuildlines && (
-          <GuildlineList
-            items={customerServiceGuildlines}
+            items={productCsGuildlines}
             onClickGuildline={handleEditGuildlineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
           />
@@ -246,7 +247,9 @@ const GuildlineItem = (props) => {
         {title}
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <p className='h10 fc-gray-600'>{content.slice(0, 70)}</p>
+        <p className='h10 fc-gray-600'>
+          {content.length > 60 ? `${content.slice(0, 60)}...` : content}
+        </p>
         <img
           src='/img/units/trashcan-icon-g500.png'
           width={20}
@@ -281,4 +284,4 @@ const GuildlineList = (props) => {
   );
 };
 
-export default CustomPrompt;
+export default GuidelineContainer;
