@@ -36,7 +36,7 @@ const Usage = () => {
         setCurrentPlanName('Pro');
       }
     } else {
-      setCurrentPlanName('무료');
+      setCurrentPlanName('Free');
     }
 
     fetchUsagePeriods(shopId)
@@ -137,7 +137,7 @@ const Usage = () => {
               <div className={usageStyle.Usage__CurrentPlan__Info}>
                 <p className='h6 fc-gray-800'>{currentPlanName}</p>
                 <div className='spacing-4' />
-                {currentPlanName !== '무료' && (
+                {currentPlanName !== 'Free' && (
                   <div className={usageStyle.Usage__CurrentPlan__Label}>
                     <p className='h12 fc-gray-600'>
                       {planBillingType === 'MONTHLY'

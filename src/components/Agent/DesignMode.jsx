@@ -150,6 +150,7 @@ const DesignMode = () => {
     deployBtnDisabled: deployBtnDisabled,
     avatarList: avatarList,
     selectedAvatarId: selectedAvatarId,
+    updateChatbotInfo: updateChatbotInfo,
   };
 
   const agentNoticeBannerProps = {

@@ -241,7 +241,7 @@ export const AgentBuilder = () => {
           basicGuideline={basicGuideline}
         />
       )}
-      {isOnboardingEnable && !isDeployed && (
+      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>

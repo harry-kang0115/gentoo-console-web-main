@@ -60,7 +60,7 @@ const Billing = () => {
         setPlanName('Pro');
       }
     } else if (accessLevel === '0') {
-      setPlanName('무료');
+      setPlanName('Free');
     }
 
     getBillingHistory(shopId)

@@ -25,6 +25,7 @@ const Main = () => {
   const [activeSubMenu, setActiveSubMenu] = useState(null);
   const username = 'demo';
   const partnerId = sessionStorage.getItem('ptid');
+  const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const adminRedirect = searchParams.get('adminRedirect');
@@ -36,6 +37,7 @@ const Main = () => {
         name: t('sidebar.gentooAgent'),
         imgSrc: '/img/main/main-gentoo-agent.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 1,
@@ -43,6 +45,7 @@ const Main = () => {
         name: t('sidebar.designMode'),
         imgSrc: '/img/main/main-designmode.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 2,
@@ -50,6 +53,7 @@ const Main = () => {
         name: t('sidebar.dashboard'),
         imgSrc: '/img/main/main-dashboard.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 3,
@@ -57,6 +61,7 @@ const Main = () => {
         name: t('sidebar.analytics'),
         imgSrc: '/img/main/main-analytics.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
     ],
     bottom: [
@@ -66,6 +71,7 @@ const Main = () => {
         name: t('sidebar.devGuide'),
         imgSrc: '/img/main/main-guide.png',
         accessLevel: 0,
+        exceptPartnerType: ['shopify'],
       },
       {
         id: 6,
@@ -73,6 +79,7 @@ const Main = () => {
         name: t('sidebar.settings.title'),
         imgSrc: '/img/main/main-setting.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 7,
@@ -80,6 +87,7 @@ const Main = () => {
         name: t('sidebar.lab'),
         imgSrc: '/img/main/main-experiment.png',
         accessLevel: 0,
+        exceptPartnerType: [],
       },
     ],
   };
@@ -127,7 +135,8 @@ const Main = () => {
                     {routes.top.map(
                       (route, idx) =>
                         // accesslevel local test
-                        route.accessLevel <= Number(userAccessLevel) && (
+                        route.accessLevel <= Number(userAccessLevel) &&
+                        !route.exceptPartnerType.includes(partnerType) && (
                           <div className={mainStyle.Main__List} key={idx}>
                             <div className={unitStyle.Flex__HLeft}>
                               <input
@@ -205,27 +214,29 @@ const Main = () => {
                   />
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                    <div className={mainStyle.Main__List}>
-                      <div className={unitStyle.Flex__HLeft}>
-                        <input
-                          className={mainStyle.Main__List__MenuInput}
-                          id={`menu${routes.bottom[0].id + 1}`}
-                          type='radio'
-                          name='menu'
-                          onClick={() => {
-                            window.open(`${routes.bottom[0].path}`, '_blank');
-                          }}
-                        />
-                        <label
-                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                          htmlFor={`menu${routes.bottom[0].id + 1}`}
-                        >
-                          <img src={routes.bottom[0].imgSrc} width={18} alt='' />
-                          <div className='spacing-16' />
-                          <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                        </label>
+                    {partnerType !== 'shopify' &&
+                      <div className={mainStyle.Main__List}>
+                        <div className={unitStyle.Flex__HLeft}>
+                          <input
+                            className={mainStyle.Main__List__MenuInput}
+                            id={`menu${routes.bottom[0].id + 1}`}
+                            type='radio'
+                            name='menu'
+                            onClick={() => {
+                              window.open(`${routes.bottom[0].path}`, '_blank');
+                            }}
+                          />
+                          <label
+                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                            htmlFor={`menu${routes.bottom[0].id + 1}`}
+                          >
+                            <img src={routes.bottom[0].imgSrc} width={18} alt='' />
+                            <div className='spacing-16' />
+                            <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
+                          </label>
+                        </div>
                       </div>
-                    </div>
+                    }
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
