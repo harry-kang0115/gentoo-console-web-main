@@ -26,11 +26,11 @@ const CONFIG = {
 const options = [
   { value: 'company', label: 'Company' },
   { value: 'persona', label: 'Persona' },
-  { value: 'cs', label: 'CS' },
   { value: 'product', label: 'Product' },
+  { value: 'cs', label: 'CS' },
 ];
 
-export const PromptEditor = (props) => {
+export const GuidelineEditor = (props) => {
   const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
@@ -98,7 +98,7 @@ export const PromptEditor = (props) => {
         placeholder={CONFIG.answer.placeholder}
         value={promptInput?.answer}
         className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
-        style={{ height: '300px', resize: 'none' }}
+        style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
       />

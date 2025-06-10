@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import unitsStyle from '../../style/units.module.scss';
+import { convertGuidelineTypeOptions } from '../../apis/api/utils';
 
 export const Select = (props) => {
   const { options, value, onChange } = props;
   const [isOpen, setIsOpen] = useState(false);
+  const buttonValue = options.find((o) => o.value === value)?.label;
 
   const handleClickOption = (option) => {
     onChange(option.value);
@@ -17,7 +19,8 @@ export const Select = (props) => {
   return (
     <div className={unitsStyle.Select}>
       <button type='button' className={unitsStyle.Select__Button} onClick={handleClickSelectButton}>
-        {options.find((o) => o.value === value)?.label}
+        {/* 추후 가이드라인 DB 타입 변경 후 함께 수정 필요 */}
+        {convertGuidelineTypeOptions(buttonValue)}
         <span className={unitsStyle.Select__Arrow} />
       </button>
       {isOpen && (
@@ -39,7 +42,8 @@ export const Select = (props) => {
                 alt={value === option.value ? 'checked' : 'unchecked'}
                 style={{ marginRight: 8 }}
               />
-              {option.label}
+              {/* 추후 가이드라인 DB 타입 변경 후 함께 수정 필요 */}
+              {convertGuidelineTypeOptions(option.label)}
             </div>
           ))}
         </div>

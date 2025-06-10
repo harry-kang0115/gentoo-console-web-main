@@ -46,19 +46,21 @@ const Login = (props) => {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
           // StepBy
-          if (window.StepBy) {
-            window.StepBy.init(
-              '9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A',
-            );
-            window.StepBy.setUserProperties(res.partnerId, {
-              email: inputId,
-              shopId: res.shopId,
-              partnerType: res.partnerType,
-            });
-            const stepByGroupName = res.planType;
-            window.StepBy.setGroup(stepByGroupName, {});
-          } else {
-            console.warn('StepBy SDK not found');
+          if (res.partnerType !== 'shopify') {
+            if (window.StepBy) {
+              window.StepBy.init(
+                '9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A',
+              );
+              window.StepBy.setUserProperties(res.partnerId, {
+                email: inputId,
+                shopId: res.shopId,
+                partnerType: res.partnerType,
+              });
+              const stepByGroupName = res.planType;
+              window.StepBy.setGroup(stepByGroupName, {});
+            } else {
+              console.warn('StepBy SDK not found');
+            }
           }
           // Zendesk
           // if (window.zE) {

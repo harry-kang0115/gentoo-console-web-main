@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import CustomPrompt from '../Units/CustomPrompt';
+import CustomPrompt from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
 import { useTranslation } from 'react-i18next';
 

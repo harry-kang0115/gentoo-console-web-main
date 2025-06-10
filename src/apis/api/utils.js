@@ -91,3 +91,18 @@ export const switchGuildlineTypeForMutation = (type) => {
       return 'customerServiceSettingData';
   }
 };
+
+export const convertGuidelineTypeOptions = (type) => {
+  switch (type) {
+    case 'Company':
+      return 'Company';
+    case 'Persona':
+      return 'Persona';
+    case 'Product':
+      return 'Instruction';
+    case 'CS':
+      return 'FAQ';
+    default:
+      return 'instruction';
+  }
+};

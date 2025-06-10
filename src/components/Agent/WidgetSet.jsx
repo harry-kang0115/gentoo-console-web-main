@@ -34,12 +34,17 @@ export const PosCustom = (props) => {
   const initSettings = compProps.initSettings;
   const updateSetting = compProps.updateSetting;
   const setIsModalVisible = compProps.setIsModalVisible;
+  const partnerType = sessionStorage.getItem('ptt');
+  const partnerId = sessionStorage.getItem('ptid');
+  const chatbotId = sessionStorage.getItem('cbid');
+  console.log('partnerType @ WidgetSet', partnerType);
   const userAccessLevel = sessionStorage.getItem('l');
   const setUnsavedChanges = compProps.setUnsavedChanges;
   const navigate = useNavigate();
   const deployBtnDisabled = compProps.deployBtnDisabled;
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;
+  const updateChatbotInfo = compProps.updateChatbotInfo;
   const { t } = useTranslation();
 
   const [isMobile, setIsMobile] = useState(false);
@@ -306,15 +311,7 @@ export const PosCustom = (props) => {
           />
         </button>
         <div className='spacing-8' />
-        {Number(userAccessLevel) === 0 ? (
-          <button
-            type='button'
-            className={agentStyle.AgentCustom__Button}
-            onClick={() => navigate('/setting/plans')}
-          >
-            <p className='h4 fc-white'>{t('designMode.upgradeToPaid')}</p>
-          </button>
-        ) : (
+        {partnerType === 'shopify' && 
           <button
             type='button'
             className={
@@ -324,13 +321,43 @@ export const PosCustom = (props) => {
             }
             onClick={() => {
               if (!deployBtnDisabled) {
-                setIsModalVisible(true);
+                updateChatbotInfo(partnerId, chatbotId, initSettings).then(() => {
+                  setIsToastVisible(true);
+                  setUnsavedChanges(false);
+                });
               }
             }}
           >
-            <p className='h4 fc-white'>{t('designMode.deploy')}</p>
+            <p className='h4 fc-white'>{t('designMode.save')}</p>
           </button>
-        )}
+        }
+        {partnerType !== 'shopify' && 
+          (Number(userAccessLevel) === 0 ? (
+            <button
+              type='button'
+              className={agentStyle.AgentCustom__Button}
+              onClick={() => navigate('/setting/plans')}
+            >
+              <p className='h4 fc-white'>{t('designMode.upgradeToPaid')}</p>
+            </button>
+          ) : (
+            <button
+              type='button'
+              className={
+                deployBtnDisabled
+                  ? agentStyle.AgentCustom__Button__Inactive
+                  : agentStyle.AgentCustom__Button
+              }
+              onClick={() => {
+                if (!deployBtnDisabled) {
+                  setIsModalVisible(true);
+                }
+              }}
+            >
+              <p className='h4 fc-white'>{t('designMode.deploy')}</p>
+            </button>
+          ))
+        }
       </div>
       <div className='spacing-24' />
     </div>

@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
-import CustomPrompt from '../Units/CustomPrompt';
+import GuidelineContainer from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
-import { CreatePromptModal } from './CreatePromptModal';
+import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
 
-const WIDTH_LIMIT = 1300;
+const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
   id: '',
   templateCode: '',
@@ -213,11 +213,11 @@ export const AgentBuilder = () => {
         maxWidth: '100%',
         height: '100%',
         display: 'flex',
-        flexDirection: isUnderWidthLimit ? 'column' : 'row',
+        flexDirection: 'row',
       }}
     >
       <div className='spacing-48' />
-      <CustomPrompt
+      <GuidelineContainer
         guildlines={guildlines}
         openPromptModal={openPromptModal}
         editingPrompt={editingPrompt}
@@ -229,7 +229,7 @@ export const AgentBuilder = () => {
       />
       {getChatPreview()}
       {isPromptModalOpen && (
-        <CreatePromptModal
+        <CreateGuidelineModal
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           updateEditingPrompt={updateEditingPrompt}
@@ -241,7 +241,7 @@ export const AgentBuilder = () => {
           basicGuideline={basicGuideline}
         />
       )}
-      {isOnboardingEnable && !isDeployed && (
+      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>
