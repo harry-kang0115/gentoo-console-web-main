@@ -9,6 +9,14 @@ import {
   fetchGuildlineTemplateDetail,
 } from '../../apis/api/guildlines/api';
 
+const DEFAULT_TEMPLATE = {
+  id: 0,
+  templateCode: '',
+  type: '',
+  conditionText: '',
+  slots: [],
+};
+
 export const CreateGuidelineModal = (props) => {
   const {
     editingPrompt,
@@ -21,7 +29,7 @@ export const CreateGuidelineModal = (props) => {
     basicGuideline,
   } = props;
   const isEditingPrompt = editingPrompt.type !== '';
-  const [promptTemplates, setPromptTemplates] = useState([]);
+  const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
 
   useEffect(() => {
     const fetchTemplates = async () => {
@@ -115,7 +123,7 @@ export const PromptTemplates = (props) => {
       </p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
-      <div>
+      {/* <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
           기본
         </p>
@@ -129,8 +137,8 @@ export const PromptTemplates = (props) => {
             />
           ))}
         </div>
-      </div>
-      <div className='spacing-16' />
+      </div> */}
+      {/* <div className='spacing-16' /> */}
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
           대화 지침
@@ -171,7 +179,11 @@ export const TemplateCard = (props) => {
   const iconSrc = TEMPLATE_ICON_MAP[templateCode] || TEMPLATE_ICON_MAP.default;
 
   return (
-    <button type='button' className={customPromptStyle.TemplateCard} onClick={onClick}>
+    <button
+      type='button'
+      className={`${customPromptStyle.TemplateCard} bg-hover-gray`}
+      onClick={onClick}
+    >
       <div className={customPromptStyle.TemplateCard__IconWrap}>
         <img src={iconSrc} width={22} height={22} alt='template-icon' />
       </div>
