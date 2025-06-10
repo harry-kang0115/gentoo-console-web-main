@@ -4,6 +4,7 @@ import { ApplyButton } from '../Units/ApplyButton';
 import { CancelButton } from '../Units/CancelButton';
 import { Select } from '../Units/Select';
 import { switchGuildlineTypeForMutation } from '../../apis/api/utils';
+import { useTranslation } from 'react-i18next';
 
 const CONFIG = {
   condition: {
@@ -24,13 +25,12 @@ const CONFIG = {
 };
 
 const options = [
-  { value: 'company', label: 'Company' },
-  { value: 'persona', label: 'Persona' },
   { value: 'product', label: 'Product' },
   { value: 'cs', label: 'CS' },
 ];
 
 export const GuidelineEditor = (props) => {
+  const { t } = useTranslation();
   const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
@@ -40,6 +40,17 @@ export const GuidelineEditor = (props) => {
     activated: true,
   });
   const enableSave = promptInput?.condition && promptInput?.answer;
+  const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
+  const contentTitle = isBasicGuideline
+    ? promptInput?.type === 'company'
+      ? '회사 소개'
+      : '페르소나'
+    : '내용';
+  const contentPlaceholder = isBasicGuideline
+    ? promptInput?.type === 'company'
+      ? t('customPrompt.companyContentPlaceholder')
+      : t('customPrompt.personaContentPlaceholder')
+    : t('customPrompt.editorContentPlaceholder');
 
   const handleChangeEditorTextArea = (e) => {
     const { id, value } = e.target;
@@ -69,33 +80,37 @@ export const GuidelineEditor = (props) => {
 
   return (
     <div>
+      {!isBasicGuideline && (
+        <>
+          <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+            카테고리
+          </p>
+          <div className='spacing-12' />
+          <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
+          <div className='spacing-12' />
+          <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+            제목
+          </p>
+          <div className='spacing-12' />
+          <textarea
+            id={CONFIG.condition.label}
+            placeholder={t('customPrompt.editorTitlePlaceholder')}
+            value={promptInput?.condition}
+            className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+            style={{ height: '45px', resize: 'none' }}
+            onChange={handleChangeEditorTextArea}
+            maxLength='100'
+          />
+        </>
+      )}
+      <div className='spacing-12' />
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-        카테고리
-      </p>
-      <div className='spacing-12' />
-      <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
-      <div className='spacing-12' />
-      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-        제목
-      </p>
-      <div className='spacing-12' />
-      <textarea
-        id={CONFIG.condition.label}
-        placeholder={CONFIG.condition.placeholder}
-        value={promptInput?.condition}
-        className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
-        style={{ height: '45px', resize: 'none' }}
-        onChange={handleChangeEditorTextArea}
-        maxLength='100'
-      />
-      <div className='spacing-12' />
-      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-        내용
+        {contentTitle}
       </p>
       <div className='spacing-12' />
       <textarea
         id={CONFIG.answer.label}
-        placeholder={CONFIG.answer.placeholder}
+        placeholder={contentPlaceholder}
         value={promptInput?.answer}
         className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
         style={{ height: '250px', resize: 'none' }}
