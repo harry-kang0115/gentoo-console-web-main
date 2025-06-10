@@ -188,6 +188,7 @@ const GuidelineContainer = (props) => {
         {productCsGuildlines && (
           <GuildlineList
             items={productCsGuildlines}
+            openPromptModal={openPromptModal}
             onClickGuildline={handleEditGuildlineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
           />
@@ -357,7 +358,41 @@ const GuildlineItem = (props) => {
 };
 
 const GuildlineList = (props) => {
-  const { items, onClickGuildline, onClickDeleteButton } = props;
+  const { items, openPromptModal, onClickGuildline, onClickDeleteButton } = props;
+
+  if (!items || items.length === 0) {
+    return (
+      <div
+        className='bg-hover-gray'
+        style={{
+          width: '100%',
+          minWidth: '170px',
+          border: '1px dashed #E0E0E0',
+          borderRadius: '8px',
+          padding: '24px 0',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
+          cursor: 'pointer',
+        }}
+        onClick={openPromptModal}
+      >
+        <p className='h10 fc-gray-500' style={{ fontWeight: 'bold' }}>
+          가이드라인을 추가해주세요
+        </p>
+        <img
+          src='/img/units/add-icon-gray.png'
+          width={20}
+          height={20}
+          alt='add-guideline'
+          style={{ opacity: 0.5 }}
+        />
+      </div>
+    );
+  }
+
   return (
     <>
       {items.map((item) => (
