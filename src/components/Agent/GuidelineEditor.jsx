@@ -4,6 +4,7 @@ import { ApplyButton } from '../Units/ApplyButton';
 import { CancelButton } from '../Units/CancelButton';
 import { Select } from '../Units/Select';
 import { switchGuildlineTypeForMutation } from '../../apis/api/utils';
+import { useTranslation } from 'react-i18next';
 
 const CONFIG = {
   condition: {
@@ -29,6 +30,7 @@ const options = [
 ];
 
 export const GuidelineEditor = (props) => {
+  const { t } = useTranslation();
   const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
@@ -44,6 +46,11 @@ export const GuidelineEditor = (props) => {
       ? '회사 소개'
       : '페르소나'
     : '내용';
+  const contentPlaceholder = isBasicGuideline
+    ? promptInput?.type === 'company'
+      ? t('customPrompt.companyContentPlaceholder')
+      : t('customPrompt.personaContentPlaceholder')
+    : t('customPrompt.editorContentPlaceholder');
 
   const handleChangeEditorTextArea = (e) => {
     const { id, value } = e.target;
@@ -87,7 +94,7 @@ export const GuidelineEditor = (props) => {
           <div className='spacing-12' />
           <textarea
             id={CONFIG.condition.label}
-            placeholder={CONFIG.condition.placeholder}
+            placeholder={t('customPrompt.editorTitlePlaceholder')}
             value={promptInput?.condition}
             className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
             style={{ height: '45px', resize: 'none' }}
@@ -103,7 +110,7 @@ export const GuidelineEditor = (props) => {
       <div className='spacing-12' />
       <textarea
         id={CONFIG.answer.label}
-        placeholder={CONFIG.answer.placeholder}
+        placeholder={contentPlaceholder}
         value={promptInput?.answer}
         className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
         style={{ height: '250px', resize: 'none' }}
