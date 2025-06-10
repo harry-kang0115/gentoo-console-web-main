@@ -134,7 +134,7 @@
     "saveChangesBtn": "이동하기",
     "saveChangesCancel": "취소",
     "deletePrompt": "정말 삭제하시겠습니까?",
-    "deletePromptDesc": "가이드라인을 삭제하면 되돌릴 수 없습니다",
+    "deletePromptDesc": "삭제된 내용은 복구할 수 없습니다",
     "deletePromptBtn": "삭제하기",
     "deletePromptCancel": "취소",
     "editPrompt": "편집 중입니다.",
