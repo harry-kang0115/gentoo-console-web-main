@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
-import customPromptStyle from '../../style/customPrompt.module.css';
+import customPromptStyle from '../../style/customPrompt.module.scss';
 import Toast from '../Units/Toast.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import AddButton from '../Units/AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
+import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
 
 const GuidelineContainer = (props) => {
   const {
@@ -95,6 +96,46 @@ const GuidelineContainer = (props) => {
           padding: '12px 32px',
         }}
       >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
+            <p className='h6 fc-gray-700'>기본 설정</p>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
+            <BasicSettingItem
+              title='회사 소개'
+              content={introductionGuildline}
+              onClickGuildline={() =>
+                handleEditGuildlineClick({
+                  id: basicSettingData.id,
+                  type: 'company',
+                  conditionText: '회사 소개',
+                  answerText: introductionGuildline,
+                  exampleText: introductionGuildline,
+                })
+              }
+              onClickDeleteButton={() =>
+                updateDeleteTargetGuideline(basicSettingData.id, 'company')
+              }
+            />
+            <BasicSettingItem
+              title='페르소나'
+              content={personaGuildline}
+              onClickGuildline={() =>
+                handleEditGuildlineClick({
+                  id: basicSettingData.id,
+                  type: 'persona',
+                  conditionText: '페르소나',
+                  answerText: personaGuildline,
+                  exampleText: personaGuildline,
+                })
+              }
+              onClickDeleteButton={() =>
+                updateDeleteTargetGuideline(basicSettingData.id, 'persona')
+              }
+            />
+          </div>
+        </div>
+        <div className='spacing-32' />
         <div
           style={{
             width: '100%',
@@ -120,13 +161,13 @@ const GuidelineContainer = (props) => {
             )}
           </div>
         </div>
-        <div className='spacing-6' />
+        <div className='spacing-12' />
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <p className='h10 fc-gray-500'>
-            젠투 에이전트는 상품 데이터와 가이드라인을 참고하여 답변합니다
+            젠투 에이전트는 상품 데이터와 기본 설정, 가이드라인을 참고하여 답변합니다
           </p>
           <p className='h10 fc-gray-500'>
-            가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+            기본 설정, 가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
           </p>
         </div>
       </div>
@@ -144,38 +185,6 @@ const GuidelineContainer = (props) => {
           overflowY: 'auto',
         }}
       >
-        {introductionGuildline && (
-          <GuildlineItem
-            title='회사 소개'
-            content={introductionGuildline}
-            onClickGuildline={() =>
-              handleEditGuildlineClick({
-                id: basicSettingData.id,
-                type: 'company',
-                conditionText: '회사 소개',
-                answerText: introductionGuildline,
-                exampleText: introductionGuildline,
-              })
-            }
-            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'company')}
-          />
-        )}
-        {personaGuildline && (
-          <GuildlineItem
-            title='페르소나'
-            content={personaGuildline}
-            onClickGuildline={() =>
-              handleEditGuildlineClick({
-                id: basicSettingData.id,
-                type: 'persona',
-                conditionText: '페르소나',
-                answerText: personaGuildline,
-                exampleText: personaGuildline,
-              })
-            }
-            onClickDeleteButton={() => updateDeleteTargetGuideline(basicSettingData.id, 'persona')}
-          />
-        )}
         {productCsGuildlines && (
           <GuildlineList
             items={productCsGuildlines}
@@ -228,8 +237,63 @@ const GuidelineContainer = (props) => {
   );
 };
 
-const GuildlineItem = (props) => {
+const BasicSettingItem = (props) => {
   const { title, content, onClickGuildline, onClickDeleteButton } = props;
+  const hasContent = content?.length > 0;
+  const contentSlice = content?.length > 25 ? `${content.slice(0, 25)}...` : content;
+
+  return (
+    <div
+      style={{
+        width: '100%',
+        minWidth: '170px',
+        border: hasContent ? '1px solid #E0E0E0' : '1px dashed #E0E0E0',
+        borderRadius: '8px',
+        padding: '18px 12px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+        cursor: 'pointer',
+      }}
+      onClick={onClickGuildline}
+    >
+      <p
+        className={`h10 ${hasContent ? 'fc-gray-800' : 'fc-gray-500'}`}
+        style={{ marginRight: '12px', fontWeight: 'bold' }}
+      >
+        {title?.length > 10 ? `${title.slice(0, 10)}...` : title}
+      </p>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+        }}
+      >
+        <p className={`h10 ${hasContent ? 'fc-gray-600' : 'fc-gray-500'}`}>
+          {hasContent ? contentSlice : `${title}를 추가해주세요`}
+        </p>
+        {hasContent && (
+          <img
+            src='/img/units/trashcan-icon-g500.png'
+            width={20}
+            height={20}
+            className='pointer'
+            onClick={(e) => {
+              e.stopPropagation();
+              onClickDeleteButton();
+            }}
+            alt='trashcan-icon'
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
+const GuildlineItem = (props) => {
+  const { type, title, content, onClickGuildline, onClickDeleteButton } = props;
   return (
     <div
       style={{
@@ -244,9 +308,25 @@ const GuildlineItem = (props) => {
       }}
       onClick={onClickGuildline}
     >
-      <p className='h10 fc-gray-800' style={{ marginRight: '12px', fontWeight: 'bold' }}>
-        {title.length > 50 ? `${title.slice(0, 50)}...` : title}
-      </p>
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <span
+          style={{
+            display: 'inline-block',
+            background: '#F3F4F6',
+            color: '#6B7280',
+            borderRadius: '8px',
+            padding: '4px 8px',
+            fontSize: '12px',
+            fontWeight: 500,
+            verticalAlign: 'middle',
+          }}
+        >
+          {convertGuidelineTypeOptions(type)}
+        </span>
+        <p className='h10 fc-gray-800' style={{ display: 'inline', fontWeight: 'bold' }}>
+          {title.length > 50 ? `${title.slice(0, 50)}...` : title}
+        </p>
+      </div>
       <div
         style={{
           display: 'flex',
@@ -255,7 +335,7 @@ const GuildlineItem = (props) => {
           gap: '12px',
         }}
       >
-        <p className='h10 fc-gray-600'>
+        <p className='h10 fc-gray-600' style={{ paddingLeft: '4px' }}>
           {content.length > 60 ? `${content.slice(0, 60)}...` : content}
         </p>
         <img
@@ -281,6 +361,7 @@ const GuildlineList = (props) => {
       {items.map((item) => (
         <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <GuildlineItem
+            type={item.type}
             title={item.condition}
             content={item.answer}
             onClickGuildline={() => onClickGuildline(item)}
