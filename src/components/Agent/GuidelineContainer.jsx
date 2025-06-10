@@ -172,7 +172,9 @@ const GuidelineContainer = (props) => {
         </div>
       </div>
       <div className='spacing-12' />
-      <div className={unitsStyle.Divider} />
+      <div style={{ padding: '0 25px' }}>
+        <div className={unitsStyle.Divider} />
+      </div>
       <div
         className='show-scrollbar'
         style={{
