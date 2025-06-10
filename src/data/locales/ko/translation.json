@@ -134,14 +134,18 @@
     "saveChangesBtn": "이동하기",
     "saveChangesCancel": "취소",
     "deletePrompt": "정말 삭제하시겠습니까?",
-    "deletePromptDesc": "가이드라인을 삭제하면 되돌릴 수 없습니다",
+    "deletePromptDesc": "삭제된 내용은 복구할 수 없습니다",
     "deletePromptBtn": "삭제하기",
     "deletePromptCancel": "취소",
     "editPrompt": "편집 중입니다.",
     "editPromptDesc": "다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요",
     "editPromptBtn": "확인",
     "success": "성공적으로 업데이트 되었습니다",
-    "add": "추가하기"
+    "add": "추가하기",
+    "companyContentPlaceholder": "회사 소개를 입력해 주세요",
+    "personaContentPlaceholder": "페르소나를 입력해 주세요",
+    "editorTitlePlaceholder": "펭귄 스위치는 어린이용인가요?",
+    "editorContentPlaceholder": "펭귄 스위치는 어린이와 성인 모두에게 적합하며 다양한 게임을 제공합니다.\n∙ 펭귄 런과 펭귄 점프 외에도 피트니스 게임도 있어, 모든 연령대에 유용한 제품입니다."
   },
   "designMode": {
     "titleStep1": "채팅창 설정",

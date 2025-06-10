@@ -145,7 +145,11 @@
     "editPromptDesc": "Editing another item. Please complete the edit and modify.",
     "editPromptBtn": "Confirm",
     "success": "Successfully updated",
-    "add": "Add"
+    "add": "Add",
+    "companyContentPlaceholder": "Please enter the company introduction",
+    "personaContentPlaceholder": "Please enter the persona",
+    "editorTitlePlaceholder": "Is this product only for kids?",
+    "editorContentPlaceholder": "Penguin Switch is suitable for both children and adults, offering a variety of games.\n∙ Why recommend it for adults: Not only popular games like Penguin Run and Penguin Jump, but also fitness games are available.\n∙ It's a product that can be useful for all age groups!"
   },
   "designMode": {
     "titleStep1": "Chat Window Settings",
