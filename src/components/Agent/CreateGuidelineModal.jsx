@@ -9,6 +9,14 @@ import {
   fetchGuildlineTemplateDetail,
 } from '../../apis/api/guildlines/api';
 
+const DEFAULT_TEMPLATE = {
+  id: 0,
+  templateCode: '',
+  type: '',
+  conditionText: '',
+  slots: [],
+};
+
 export const CreateGuidelineModal = (props) => {
   const {
     editingPrompt,
@@ -21,7 +29,7 @@ export const CreateGuidelineModal = (props) => {
     basicGuideline,
   } = props;
   const isEditingPrompt = editingPrompt.type !== '';
-  const [promptTemplates, setPromptTemplates] = useState([]);
+  const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
 
   useEffect(() => {
     const fetchTemplates = async () => {

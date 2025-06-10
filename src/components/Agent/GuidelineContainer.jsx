@@ -177,7 +177,7 @@ const GuidelineContainer = (props) => {
         className='show-scrollbar'
         style={{
           width: '100%',
-          maxHeight: '70vh',
+          maxHeight: '55vh',
           padding: '12px 32px',
           display: 'flex',
           flexDirection: 'column',
@@ -240,7 +240,7 @@ const GuidelineContainer = (props) => {
 const BasicSettingItem = (props) => {
   const { title, content, onClickGuildline, onClickDeleteButton } = props;
   const hasContent = content?.length > 0;
-  const contentSlice = content?.length > 25 ? `${content.slice(0, 25)}...` : content;
+  const contentSlice = content?.length > 20 ? `${content.slice(0, 20)}...` : content;
 
   return (
     <div
