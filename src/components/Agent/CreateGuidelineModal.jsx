@@ -115,7 +115,7 @@ export const PromptTemplates = (props) => {
       </p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
-      <div>
+      {/* <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
           기본
         </p>
@@ -129,8 +129,8 @@ export const PromptTemplates = (props) => {
             />
           ))}
         </div>
-      </div>
-      <div className='spacing-16' />
+      </div> */}
+      {/* <div className='spacing-16' /> */}
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
           대화 지침
