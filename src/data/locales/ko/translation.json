@@ -179,6 +179,7 @@
     "vertical": "세로",
     "preview": "미리보기",
     "deploy": "배포",
+    "save": "저장",
     "upgradeToPaid": "유료 전환하고 배포하기",
     "deployConfirmModal": {
       "title": "변경사항을 쇼핑몰에 배포하려면 SDK 설치가 필요합니다. 설치를 완료하셨나요?",

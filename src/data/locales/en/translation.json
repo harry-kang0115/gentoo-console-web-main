@@ -183,6 +183,7 @@
     "vertical": "Y-axis",
     "preview": "Preview",
     "deploy": "Publish",
+    "save": "Save",
     "upgradeToPaid": "Upgrade to Paid and Deploy",
     "deployConfirmModal": {
       "title": "To deploy changes to your store, you need to install the SDK. Have you completed the installation?",

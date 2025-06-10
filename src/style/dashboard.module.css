@@ -90,7 +90,7 @@
 .DBGraphL__Header__TitleText {
   display: flex;
   width: fit-content;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 .DBGraphL__Header__TextToggle {
