@@ -171,7 +171,11 @@ export const TemplateCard = (props) => {
   const iconSrc = TEMPLATE_ICON_MAP[templateCode] || TEMPLATE_ICON_MAP.default;
 
   return (
-    <button type='button' className={customPromptStyle.TemplateCard} onClick={onClick}>
+    <button
+      type='button'
+      className={`${customPromptStyle.TemplateCard} bg-hover-gray`}
+      onClick={onClick}
+    >
       <div className={customPromptStyle.TemplateCard__IconWrap}>
         <img src={iconSrc} width={22} height={22} alt='template-icon' />
       </div>

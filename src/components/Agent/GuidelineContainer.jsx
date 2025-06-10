@@ -244,6 +244,7 @@ const BasicSettingItem = (props) => {
 
   return (
     <div
+      className='bg-hover-gray'
       style={{
         width: '100%',
         minWidth: '170px',
@@ -296,6 +297,7 @@ const GuildlineItem = (props) => {
   const { type, title, content, onClickGuildline, onClickDeleteButton } = props;
   return (
     <div
+      className='bg-hover-gray'
       style={{
         minWidth: '350px',
         border: '1px solid #E0E0E0',
