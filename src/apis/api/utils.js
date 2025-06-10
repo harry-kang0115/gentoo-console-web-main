@@ -99,8 +99,10 @@ export const convertGuidelineTypeOptions = (type) => {
     case 'Persona':
       return 'Persona';
     case 'Product':
+    case 'product':
       return 'Instruction';
     case 'CS':
+    case 'cs':
       return 'FAQ';
     default:
       return 'instruction';
