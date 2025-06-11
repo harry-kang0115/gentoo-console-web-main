@@ -311,7 +311,7 @@ export const PosCustom = (props) => {
           />
         </button>
         <div className='spacing-8' />
-        {partnerType === 'shopify' && 
+        {partnerType === 'shopify' && (
           <button
             type='button'
             className={
@@ -330,8 +330,8 @@ export const PosCustom = (props) => {
           >
             <p className='h4 fc-white'>{t('designMode.save')}</p>
           </button>
-        }
-        {partnerType !== 'shopify' && 
+        )}
+        {partnerType !== 'shopify' &&
           (Number(userAccessLevel) === 0 ? (
             <button
               type='button'
@@ -356,8 +356,7 @@ export const PosCustom = (props) => {
             >
               <p className='h4 fc-white'>{t('designMode.deploy')}</p>
             </button>
-          ))
-        }
+          ))}
       </div>
       <div className='spacing-24' />
     </div>
