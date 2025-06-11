@@ -10,7 +10,6 @@ export function useDialogueSummariesInfiniteQuery({
   searchKeyword,
   isOnlyClickedItem,
   isOnlyPdp,
-  enabled = true,
 }) {
   return useInfiniteQuery({
     queryKey: [
@@ -48,11 +47,11 @@ export function useDialogueSummariesInfiniteQuery({
     cacheTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
     keepPreviousData: true,
-    enabled,
+    enabled: !!shopId && !!startDate && !!endDate,
   });
 }
 
-export function useDialogueDetailsQuery({ selectedUserId, shopId, enabled = true }) {
+export function useDialogueDetailsQuery({ selectedUserId, shopId }) {
   return useQuery({
     queryKey: ['dialogueDetails', selectedUserId, shopId],
     queryFn: () =>
@@ -75,6 +74,6 @@ export function useDialogueDetailsQuery({ selectedUserId, shopId, enabled = true
     cacheTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
     keepPreviousData: true,
-    enabled: !!selectedUserId && enabled,
+    enabled: !!shopId && !!selectedUserId,
   });
 }

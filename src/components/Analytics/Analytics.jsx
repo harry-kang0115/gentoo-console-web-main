@@ -50,7 +50,6 @@ const Analytics = () => {
     searchKeyword,
     isOnlyClickedItem,
     isOnlyPdp,
-    enabled: !!startDate && !!endDate,
   });
 
   const dialogueList = dialogueSummaries?.dialogues;
@@ -60,7 +59,6 @@ const Analytics = () => {
   const { data: dialogueDetails, isError: isDialogueDetailsError } = useDialogueDetailsQuery({
     selectedUserId,
     shopId,
-    enabled: !!selectedUserId,
   });
 
   const debouncedSetSearchKeyword = useCallback(
