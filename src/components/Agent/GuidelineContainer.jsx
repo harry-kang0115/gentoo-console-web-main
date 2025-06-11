@@ -242,6 +242,7 @@ const BasicSettingItem = (props) => {
   const hasContent = content?.length > 0;
   const contentSlice = content?.length > 20 ? `${content.slice(0, 20)}...` : content;
   const { t } = useTranslation();
+  console.log(props);
 
   return (
     <div
@@ -274,7 +275,7 @@ const BasicSettingItem = (props) => {
         }}
       >
         <p className={`h10 ${hasContent ? 'fc-gray-600' : 'fc-gray-500'}`}>
-          {hasContent ? contentSlice : `${title} ${t('customPrompt.addGuidelines')}`}
+          {hasContent ? contentSlice : `${title === t('customPrompt.companyIntro') ? t('customPrompt.addCompanyIntro') : title === t('customPrompt.persona') ? t('customPrompt.addPersonaIntro') : t('customPrompt.addGuidelines')}`}
         </p>
         {hasContent && (
           <img

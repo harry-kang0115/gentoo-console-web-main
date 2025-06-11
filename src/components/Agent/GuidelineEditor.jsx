@@ -48,8 +48,8 @@ export const GuidelineEditor = (props) => {
     : t('customPrompt.content');
   const contentPlaceholder = isBasicGuideline
     ? promptInput?.type === 'company'
-      ? t('customPrompt.companyContentPlaceholder')
-      : t('customPrompt.personaContentPlaceholder')
+      ? t('customPrompt.addCompanyIntro')
+      : t('customPrompt.addPersonaIntro')
     : t('customPrompt.editorContentPlaceholder');
 
   const handleChangeEditorTextArea = (e) => {
