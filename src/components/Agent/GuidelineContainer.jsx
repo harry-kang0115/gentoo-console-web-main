@@ -93,7 +93,7 @@ const GuidelineContainer = (props) => {
           height: 'fit-content',
           display: 'flex',
           flexDirection: 'column',
-          padding: '12px 16px 12px 32px',
+          padding: '12px 32px',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -180,7 +180,7 @@ const GuidelineContainer = (props) => {
         style={{
           width: '100%',
           maxHeight: '55vh',
-          padding: '12px 16px 12px 32px',
+          padding: '12px 32px',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
