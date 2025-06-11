@@ -96,7 +96,7 @@ export const GuidelineEditor = (props) => {
             id={CONFIG.condition.label}
             placeholder={t('customPrompt.editorTitlePlaceholder')}
             value={promptInput?.condition}
-            className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+            className={`${unitsStyle.SquaredAccodianList__Textarea}`}
             style={{ height: '45px', resize: 'none' }}
             onChange={handleChangeEditorTextArea}
             maxLength='100'
@@ -112,7 +112,7 @@ export const GuidelineEditor = (props) => {
         id={CONFIG.answer.label}
         placeholder={contentPlaceholder}
         value={promptInput?.answer}
-        className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+        className={`${unitsStyle.SquaredAccodianList__Textarea}`}
         style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
