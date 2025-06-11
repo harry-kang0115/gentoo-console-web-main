@@ -210,7 +210,7 @@ export const AgentBuilder = () => {
   };
 
   return (
-<div className={isUnderWidthLimit ? agentStyle.AgentCustom__Container__mobile : agentStyle.AgentCustom__Container}>
+<div className={isUnderWidthLimit ? agentStyle.AgentBuilder__Container__mobile : agentStyle.AgentBuilder__Container}>
       <GuidelineContainer
         guildlines={guildlines}
         openPromptModal={openPromptModal}

@@ -79,7 +79,7 @@ export const GuidelineEditor = (props) => {
   };
 
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
       {!isBasicGuideline && (
         <>
           <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
