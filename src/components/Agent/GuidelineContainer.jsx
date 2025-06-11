@@ -77,7 +77,7 @@ const GuidelineContainer = (props) => {
 
     openPromptModal();
     updateEditingPrompt({
-      id: prevGuildline.id,
+      id: prevGuildline.id || null,
       type: prevGuildline.type,
       conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
       answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
@@ -106,7 +106,7 @@ const GuidelineContainer = (props) => {
               content={introductionGuildline}
               onClickGuildline={() =>
                 handleEditGuildlineClick({
-                  id: basicSettingData.id,
+                  id: basicSettingData?.id,
                   type: 'company',
                   conditionText: '회사 소개',
                   answerText: introductionGuildline,
@@ -114,7 +114,7 @@ const GuidelineContainer = (props) => {
                 })
               }
               onClickDeleteButton={() =>
-                updateDeleteTargetGuideline(basicSettingData.id, 'company')
+                updateDeleteTargetGuideline(basicSettingData?.id, 'company')
               }
             />
             <BasicSettingItem
@@ -122,7 +122,7 @@ const GuidelineContainer = (props) => {
               content={personaGuildline}
               onClickGuildline={() =>
                 handleEditGuildlineClick({
-                  id: basicSettingData.id,
+                  id: basicSettingData?.id,
                   type: 'persona',
                   conditionText: '페르소나',
                   answerText: personaGuildline,
@@ -130,7 +130,7 @@ const GuidelineContainer = (props) => {
                 })
               }
               onClickDeleteButton={() =>
-                updateDeleteTargetGuideline(basicSettingData.id, 'persona')
+                updateDeleteTargetGuideline(basicSettingData?.id, 'persona')
               }
             />
           </div>
