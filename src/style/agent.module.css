@@ -1,9 +1,25 @@
-.AgentCustom__Container {
+.AgentCustom__Container, .AgentCustom__Container__mobile {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
+  min-height: 100%;
   background: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 1010px;
+  max-width: 1108px;
   border-radius: 10px;
-  position: relative;
+  padding: 32px;
+}
+.AgentCustom__Container__mobile {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
 }
 .AgentCustom__Wrap {
   width: 100%;
@@ -21,6 +37,7 @@
   width: 100%;
   max-width: 529px;
   min-width: 0;
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -30,10 +47,9 @@
   width: 100%;
   border: 1px solid #efefef;
 }
-.AgentCustom__ButtonWrap,
-.AgentCustom__ButtonWrap__betaFeatures,
-.AgentCustom__ButtonWrap__col {
+.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
@@ -46,9 +62,10 @@
 .AgentCustom__ButtonWrap__betaFeatures {
   padding: 48px 0 12px 0;
 }
-.AgentCustom__Button,
-.AgentCustom__Button__Inactive {
+.AgentCustom__Button, .AgentCustom__Button__Inactive {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -61,6 +78,4 @@
 }
 .AgentCustom__Button__Inactive p {
   color: #999999;
-}
-
-/*# sourceMappingURL=agent.module.css.map */
+}/*# sourceMappingURL=agent.module.css.map */
