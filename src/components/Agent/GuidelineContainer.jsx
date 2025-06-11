@@ -86,7 +86,7 @@ const GuidelineContainer = (props) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '0' }}>
+    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '0', overflow: 'hidden' }}>
       <div
         style={{
           width: '100%',
@@ -176,7 +176,7 @@ const GuidelineContainer = (props) => {
         className='show-scrollbar'
         style={{
           width: '100%',
-          maxHeight: '55vh',
+          maxHeight: '50vh',
           padding: '12px 0',
           display: 'flex',
           flexDirection: 'column',
