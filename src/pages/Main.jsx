@@ -214,7 +214,7 @@ const Main = () => {
                   />
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                    {partnerType !== 'shopify' &&
+                    {partnerType !== 'shopify' && (
                       <div className={mainStyle.Main__List}>
                         <div className={unitStyle.Flex__HLeft}>
                           <input
@@ -236,7 +236,7 @@ const Main = () => {
                           </label>
                         </div>
                       </div>
-                    }
+                    )}
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
