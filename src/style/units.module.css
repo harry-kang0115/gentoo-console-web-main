@@ -1,5 +1,7 @@
 .Toast__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Toast__Background {
@@ -31,6 +33,7 @@
   justify-content: center;
 }
 .CustomTooltip__TipBox {
+  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -54,6 +57,7 @@
   height: 28px;
 }
 .CustomTooltip__RefreshTipBox {
+  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -67,10 +71,7 @@
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
 }
 
-.Button,
-.Button__cancel,
-.Button__secondary,
-.Button__primary {
+.Button, .Button__cancel, .Button__secondary, .Button__primary {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -99,18 +100,13 @@
   border-radius: 10px;
 }
 
-.Flex,
-.Flex__VCenter,
-.Flex__HCenter,
-.Flex__HLeft,
-.Flex__HRight {
+.Flex, .Flex__VCenter, .Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
-.Flex__HCenter,
-.Flex__HLeft,
-.Flex__HRight {
+.Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   align-items: center;
   justify-content: center;
 }
@@ -228,8 +224,8 @@
   display: flex;
   flex-direction: column;
 }
-.Preview__Bubble__bot,
-.Preview__Bubble__bot__followUp {
+.Preview__Bubble__bot, .Preview__Bubble__bot__followUp {
+  width: -moz-fit-content;
   width: fit-content;
   background: #efefef;
   border-radius: 10px;
@@ -244,13 +240,9 @@
   justify-content: flex-end;
 }
 .Preview__Bubble__user {
+  width: -moz-fit-content;
   width: fit-content;
-  background: rgba(
-    var(--colorCode-0-r),
-    var(--colorCode-0-g),
-    var(--colorCode-0-b),
-    var(--colorCode-0-a)
-  );
+  background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -266,42 +258,29 @@
   height: 0px;
 }
 .Preview__ExampleWrap {
+  width: -moz-fit-content;
   width: fit-content;
   padding: 0 16px 15px 16px;
   gap: 8px;
   display: flex;
 }
 .Preview__Example {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(
-    var(--colorCode-2-r),
-    var(--colorCode-2-g),
-    var(--colorCode-2-b),
-    var(--colorCode-2-a)
-  );
+  background: rgba(var(--colorCode-2-r), var(--colorCode-2-g), var(--colorCode-2-b), var(--colorCode-2-a));
   border-radius: 99px;
   padding: 6px 14px;
   cursor: pointer;
 }
 .Preview__Example p {
-  color: rgba(
-    var(--colorCode-0-r),
-    var(--colorCode-0-g),
-    var(--colorCode-0-b),
-    var(--colorCode-0-a)
-  );
+  color: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
   text-wrap: nowrap;
 }
 .Preview__Example:hover {
-  background: rgba(
-    var(--colorCode-1-r),
-    var(--colorCode-1-g),
-    var(--colorCode-1-b),
-    var(--colorCode-1-a)
-  );
+  background: rgba(var(--colorCode-1-r), var(--colorCode-1-g), var(--colorCode-1-b), var(--colorCode-1-a));
 }
 .Preview__InputContainer {
   width: 100%;
@@ -328,13 +307,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .CustomSet__Container {
   width: 100%;
   min-width: 0;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -402,6 +383,7 @@
   cursor: default;
 }
 .CustomSet__LogoInput__AvatarItems {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-shrink: 0;
@@ -409,9 +391,7 @@
   align-items: center;
   justify-content: center;
 }
-.CustomSet__LogoInput__AvatarItem,
-.CustomSet__LogoInput__AvatarItem__selected,
-.CustomSet__LogoInput__AvatarItem__default {
+.CustomSet__LogoInput__AvatarItem, .CustomSet__LogoInput__AvatarItem__selected, .CustomSet__LogoInput__AvatarItem__default {
   width: 60px;
   height: 60px;
   border-radius: 15px;
@@ -437,10 +417,6 @@
   width: 100%;
   padding-right: 36px;
 }
-.CustomSet__TextFilterWrap {
-  width: 100%;
-  padding-right: 32px;
-}
 .CustomSet__TextInput {
   width: 100%;
   height: 49px;
@@ -455,23 +431,10 @@
   font-weight: 400;
   line-height: 19px;
 }
-.CustomSet__TextFilter {
-  width: 100%;
-  height: 42px;
-  background: #f6f6f6;
-  border: 2px solid #e1e1e1;
-  border-radius: 10px;
-  padding: 0 16px;
-  font-family: "Pretendard", Arial, sans-serif;
-  color: #222222;
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 19px;
-}
 .CustomSet__CrsTypeScrollWrap {
   width: 100%;
   overflow: hidden;
+  height: -moz-fit-content;
   height: fit-content;
   padding-right: 36px;
 }
@@ -496,6 +459,7 @@
   background: transparent;
 }
 .CustomSet__CrsTypeItems {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-direction: row;
@@ -505,10 +469,7 @@
   text-align: center;
   flex-shrink: 0;
 }
-.CustomSet__CrsType,
-.CustomSet__CrsType__vertical,
-.CustomSet__CrsType__horizontal,
-.CustomSet__CrsType__single {
+.CustomSet__CrsType, .CustomSet__CrsType__vertical, .CustomSet__CrsType__horizontal, .CustomSet__CrsType__single {
   width: 146px;
   height: 162px;
   background: #f6f6f6;
@@ -548,8 +509,7 @@
   flex-direction: column;
   gap: 16px;
 }
-.CustomSet__ColorInput,
-.CustomSet__ColorInput__active {
+.CustomSet__ColorInput, .CustomSet__ColorInput__active {
   width: 90px;
   height: 54px;
   background: #f6f6f6;
@@ -627,9 +587,7 @@
   align-items: center;
   flex: 1 0 0;
 }
-.CustomSet__ExInput__ExBox,
-.CustomSet__ExInput__ExBox__error,
-.CustomSet__ExInput__ExBox__default {
+.CustomSet__ExInput__ExBox, .CustomSet__ExInput__ExBox__error, .CustomSet__ExInput__ExBox__default {
   display: flex;
   width: 100%;
   padding: 10px 16px;
@@ -660,6 +618,7 @@
 .CustomSet__ExInput__ExTextWrap {
   display: flex;
   align-items: center;
+  height: -moz-fit-content;
   height: fit-content;
   flex: 1 0 0;
   cursor: default;
@@ -700,9 +659,7 @@
   align-items: flex-start;
   align-self: stretch;
 }
-.CustomSet__ExInput__AddBtn,
-.CustomSet__ExInput__AddBtn__disabled,
-.CustomSet__ExInput__AddBtn__default {
+.CustomSet__ExInput__AddBtn, .CustomSet__ExInput__AddBtn__disabled, .CustomSet__ExInput__AddBtn__default {
   display: flex;
   width: 100%;
   padding: 12px 0;
@@ -734,7 +691,9 @@
   flex-wrap: wrap;
 }
 .CustomSet__ExKeywords__Keyword {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 14px 16px;
   background: #f6f6f6;
@@ -825,10 +784,12 @@
   border-radius: 4px;
   border: 1px solid #efefef;
   overflow: hidden;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -870,6 +831,7 @@
   -webkit-box-orient: vertical;
 }
 .Carousel__Vertical__ItemWrap {
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: flex-start;
@@ -880,6 +842,7 @@
 
 .TimerBanner__Container {
   width: 198px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -897,6 +860,7 @@
 }
 .TimerBanner__Training__Gif {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -936,6 +900,7 @@
 
 .Accodian__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #fff;
   border: 1px solid #efefef;
@@ -961,15 +926,13 @@
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
 }
-.Accodian__TopBadge,
-.SquaredAccodianList__TopBadge__secondary,
-.SquaredAccodianList__TopBadge__primary,
-.Accodian__TopBadge__secondary,
-.Accodian__TopBadge__primary {
+.Accodian__TopBadge, .SquaredAccodianList__TopBadge__secondary, .SquaredAccodianList__TopBadge__primary, .Accodian__TopBadge__secondary, .Accodian__TopBadge__primary {
+  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -983,6 +946,7 @@
 }
 .Accodian__BottomWrapper {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 36px 32px;
   padding-top: 0;
@@ -990,10 +954,12 @@
 
 .SquaredAccodianList__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .SquaredAccodianList__ListContainer {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -1011,6 +977,7 @@
 }
 .SquaredAccodianList__ContentWrapper {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .SquaredAccodianList__Textarea {
@@ -1021,8 +988,19 @@
   border-radius: 10px;
   padding: 14px 16px;
 }
+.SquaredAccodianList__Textarea::-moz-placeholder {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 19px;
+  letter-spacing: -0.025em;
+}
 .SquaredAccodianList__Textarea::placeholder {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   font-size: 15px;
   font-weight: 400;
@@ -1037,6 +1015,7 @@
   justify-content: center;
 }
 .SquaredAccodianList__TopBadge {
+  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -1050,6 +1029,7 @@
 }
 .SquaredAccodianList__BottomWrapper {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 20px 16px;
   display: flex;
@@ -1095,11 +1075,10 @@
   transition: 0.4s;
   border-radius: 50%;
 }
-.SquaredAccodianList__Button__applied,
-.SquaredAccodianList__Button__applied__disabled {
+.SquaredAccodianList__Button__applied, .SquaredAccodianList__Button__applied__disabled {
   width: 72px;
   height: 37px;
-  background-color: #e0e5f8;
+  background-color: #E0E5F8;
   border-radius: 10px;
   border: none;
 }
@@ -1119,12 +1098,13 @@
   gap: 8px;
 }
 .SquaredAccodianList__Button__add {
+  width: -moz-fit-content;
   width: fit-content;
   height: 37px;
   background-color: #222222;
   border-radius: 10px;
   border: none;
-  padding: 10px 12px;
+  padding: 10px 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1132,6 +1112,7 @@
 }
 .SquaredAccodianList__AccodianList__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: row;
@@ -1147,15 +1128,17 @@
 }
 
 .WidgetSet__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
-.WidgetSet__Button,
-.WidgetSet__Button__disabled,
-.WidgetSet__Button__active {
+.WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -1170,7 +1153,9 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -1185,12 +1170,11 @@
 }
 .WidgetSet__FbPos__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
-.WidgetSet__FbPos__ScreenBg,
-.WidgetSet__FbPos__ScreenBg__mo,
-.WidgetSet__FbPos__ScreenBg__dt {
+.WidgetSet__FbPos__ScreenBg, .WidgetSet__FbPos__ScreenBg__mo, .WidgetSet__FbPos__ScreenBg__dt {
   width: 600px;
   height: 540px;
   background: #efefef;
@@ -1204,9 +1188,7 @@
 .WidgetSet__FbPos__ScreenBg__mo {
   padding: 60px 180px 0px 180px;
 }
-.WidgetSet__FbPos__AppScreen,
-.WidgetSet__FbPos__AppScreen__mo,
-.WidgetSet__FbPos__AppScreen__dt {
+.WidgetSet__FbPos__AppScreen, .WidgetSet__FbPos__AppScreen__mo, .WidgetSet__FbPos__AppScreen__dt {
   border-radius: 0 0 30px 0;
   background: #ffffff;
   box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.15);
@@ -1221,9 +1203,7 @@
   height: 480px;
   border-radius: 20px 20px 0 0;
 }
-.WidgetSet__FbPos__FbImg,
-.WidgetSet__FbPos__FbImg__mo,
-.WidgetSet__FbPos__FbImg__dt {
+.WidgetSet__FbPos__FbImg, .WidgetSet__FbPos__FbImg__mo, .WidgetSet__FbPos__FbImg__dt {
   position: absolute;
   bottom: calc(var(--fb-pos-bottom) * 0.75px);
   right: calc(var(--fb-pos-right) * 0.75px);
@@ -1252,9 +1232,7 @@
   align-self: stretch;
   border-bottom: 1px solid #e1e1e1;
 }
-.WidgetSet__FbPos__TabWrap,
-.WidgetSet__FbPos__TabWrap__unselected,
-.WidgetSet__FbPos__TabWrap__selected {
+.WidgetSet__FbPos__TabWrap, .WidgetSet__FbPos__TabWrap__unselected, .WidgetSet__FbPos__TabWrap__selected {
   display: flex;
   width: 50%;
   padding-bottom: 2px;
@@ -1270,9 +1248,7 @@
   border-bottom: 4px solid transparent;
   cursor: pointer;
 }
-.WidgetSet__FbPos__Tab,
-.WidgetSet__FbPos__Tab__unselected,
-.WidgetSet__FbPos__Tab__selected {
+.WidgetSet__FbPos__Tab, .WidgetSet__FbPos__Tab__unselected, .WidgetSet__FbPos__Tab__selected {
   display: flex;
   padding: 8px 12px;
   justify-content: center;
@@ -1308,7 +1284,8 @@
   width: 100%;
   height: 10px;
   background: transparent;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   position: relative;
   z-index: 10;
@@ -1316,25 +1293,13 @@
 .CustomRange__Input::-webkit-slider-runnable-track {
   width: 100%;
   height: 10px;
-  background: linear-gradient(
-    to right,
-    #73ade5 0%,
-    #73ade5 var(--range-progress),
-    #e1e1e1 var(--range-progress),
-    #e1e1e1 100%
-  );
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
   border-radius: 10px;
 }
 .CustomRange__Input::-moz-range-track {
   width: 100%;
   height: 10px;
-  background: linear-gradient(
-    to right,
-    #73ade5 0%,
-    #73ade5 var(--range-progress),
-    #e1e1e1 var(--range-progress),
-    #e1e1e1 100%
-  );
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
   border-radius: 10px;
 }
 .CustomRange__Input::-webkit-slider-thumb {
@@ -1347,6 +1312,7 @@
   border-radius: 50%;
   cursor: pointer;
   margin-top: -7px;
+  -webkit-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input::-moz-range-thumb {
@@ -1356,28 +1322,17 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
+  -moz-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input:disabled {
   cursor: not-allowed;
 }
 .CustomRange__Input:disabled::-webkit-slider-runnable-track {
-  background: linear-gradient(
-    to right,
-    #999999 0%,
-    #999999 var(--range-progress),
-    #c0c0c0 var(--range-progress),
-    #c0c0c0 100%
-  );
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
 }
 .CustomRange__Input:disabled::-moz-range-track {
-  background: linear-gradient(
-    to right,
-    #999999 0%,
-    #999999 var(--range-progress),
-    #c0c0c0 var(--range-progress),
-    #c0c0c0 100%
-  );
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
 }
 .CustomRange__Input:disabled::-webkit-slider-thumb {
   background: #efefef;
@@ -1388,6 +1343,7 @@
   cursor: not-allowed;
 }
 .CustomRange__Tooltip {
+  width: -moz-fit-content;
   width: fit-content;
   height: 22px;
   position: absolute;
@@ -1420,6 +1376,7 @@
 .Dropdown__Container {
   position: relative;
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
 }
 .Dropdown__Input {
@@ -1445,9 +1402,7 @@
   top: 46px;
   z-index: 99;
 }
-.Dropdown__Item,
-.Dropdown__Item__selected,
-.Dropdown__Item__default {
+.Dropdown__Item, .Dropdown__Item__selected, .Dropdown__Item__default {
   display: flex;
   height: 42px;
   padding: 0 16px;
@@ -1471,8 +1426,8 @@
   display: flex;
   align-items: center;
 }
-.TabBar__Header__Tab,
-.TabBar__Header__Tab__selected {
+.TabBar__Header__Tab, .TabBar__Header__Tab__selected {
+  width: -moz-fit-content;
   width: fit-content;
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
@@ -1490,6 +1445,7 @@
 .TabBar__Header__RightSection {
   display: flex;
   position: relative;
+  width: -moz-fit-content;
   width: fit-content;
   min-width: 443px;
   height: 70px;
@@ -1503,17 +1459,21 @@
 }
 
 .Alerts__InfoMsg__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 10px 16px;
   background: #efefef;
   border-radius: 8px;
 }
 .Alerts__ErrorMsg__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 8px 16px;
-  background: #fdf1e7;
+  background: #FDF1E7;
   border-radius: 8px;
 }
 .Alerts__ErrorMsg__Wrap {
@@ -1522,11 +1482,13 @@
   align-items: center;
 }
 .Alerts__ErrorMsg__Text {
-  color: #c85824;
+  color: #C85824;
   white-space: pre-wrap;
 }
 .Alerts__ErrorText__Wrap {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -1583,6 +1545,7 @@
 
 .ConfirmModal__Container {
   width: 450px;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1596,7 +1559,9 @@
   justify-content: flex-end;
 }
 .ConfirmModal__CancelBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
@@ -1604,7 +1569,9 @@
   padding: 14px 16px;
 }
 .ConfirmModal__ConfirmBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
   border: none;
@@ -1614,6 +1581,7 @@
 
 .InfoModal__Container {
   width: 450px;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1627,7 +1595,9 @@
   justify-content: flex-end;
 }
 .InfoModal__CancelBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
@@ -1635,7 +1605,9 @@
   padding: 14px 16px;
 }
 .InfoModal__ConfirmBtn {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
   border: 1px solid #154cca;
@@ -1657,6 +1629,7 @@
 }
 .Onboarding__Container {
   width: 740px;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1684,6 +1657,7 @@
 }
 .Onboarding__Btn {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 48px;
   border: none;
@@ -1722,6 +1696,7 @@
 }
 .Prep__BetaCta {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   height: 50px;
   padding: 12px 20px;
@@ -1778,6 +1753,7 @@
 
 .ConsoleFooter__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -1789,9 +1765,7 @@
   height: 150px;
 }
 
-.NoticeBanner__Container,
-.NoticeBanner__Container__warning,
-.NoticeBanner__Container__success {
+.NoticeBanner__Container, .NoticeBanner__Container__warning, .NoticeBanner__Container__success {
   display: flex;
   width: 100%;
   padding: 16px;
@@ -1804,9 +1778,9 @@
 .NoticeBanner__Container__warning {
   background: #ffeeee;
 }
-.NoticeBanner__Small__Container,
-.NoticeBanner__Small__Container__warning {
+.NoticeBanner__Small__Container, .NoticeBanner__Small__Container__warning {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   padding: 7px 16px;
   align-items: center;
@@ -1816,65 +1790,56 @@
   background: #ffeeee;
 }
 
-.Modal__DimBg {
-  position: fixed;
-  top: 0;
+.Select {
+  position: relative;
+  width: 180px;
+}
+.Select__Button {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e1e1e1;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+}
+.Select__Arrow {
+  margin-left: 8px;
+  border: solid #888;
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  padding: 4px;
+  transform: rotate(45deg);
+}
+.Select__Dropdown {
+  position: absolute;
+  top: 110%;
   left: 0;
   width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
-  z-index: 999;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  padding: 8px 0;
+}
+.Select__Option {
+  padding: 10px 16px;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
+  font-size: 16px;
 }
-
-.Modal__Container {
-  width: 1280px;
-  max-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+.Select__Option:hover {
+  background: #f6f6f6;
 }
-
-.Modal__Header {
-  width: 100%;
-  height: 72px;
-  padding: 24px;
-  border-bottom: 1px solid #e1e1e1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.Modal__Title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.Modal__HeaderRight {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.Modal__Content {
-  padding: 24px;
-  overflow-y: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.Modal__Footer {
-  width: 100%;
-  height: 80px;
-  display: flex;
-  justify-content: flex-end;
-  padding: 16px;
-  border-top: 1px solid #e1e1e1;
-}
-
-/*# sourceMappingURL=units.module.css.map */
+.Select__Check {
+  color: #6c4ae4;
+  margin-right: 8px;
+  font-size: 16px;
+}/*# sourceMappingURL=units.module.css.map */

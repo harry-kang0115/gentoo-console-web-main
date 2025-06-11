@@ -87,7 +87,7 @@ const Main = () => {
         name: t('sidebar.lab'),
         imgSrc: '/img/main/main-experiment.png',
         accessLevel: 0,
-        exceptPartnerType: [],
+        exceptPartnerType: ['shopify'],
       },
     ],
   };
