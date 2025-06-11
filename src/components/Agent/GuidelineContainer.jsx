@@ -262,9 +262,9 @@ const BasicSettingItem = (props) => {
     >
       <p
         className={`h10 ${hasContent ? 'fc-gray-800' : 'fc-gray-500'}`}
-        style={{ marginRight: '12px', fontWeight: 'bold' }}
+        style={{ marginRight: '12px', fontWeight: 'bold', width: '240px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
       >
-        {title?.length > 10 ? `${title.slice(0, 10)}...` : title}
+        {title}
       </p>
       <div
         style={{
