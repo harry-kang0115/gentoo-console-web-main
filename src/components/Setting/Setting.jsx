@@ -101,7 +101,7 @@ const Setting = () => {
 
   return (
     <>
-      {/* <ZendeskController /> */}
+      <ZendeskController />
       <div className={mainStyle.Main__Background}>
         <div className={mainStyle.Main__Wrap}>
           <div className={mainStyle.Main__SideBar__Wrap}>

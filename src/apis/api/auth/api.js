@@ -67,7 +67,6 @@ export const login = async (email, password) => {
   }
   // og code part for login
   try {
-    console.log('import.meta.env.VITE_AUTH_ENDPOINT', import.meta.env.VITE_AUTH_ENDPOINT);
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_AUTH_ENDPOINT}`,
       {
@@ -78,7 +77,6 @@ export const login = async (email, password) => {
         headers: {},
       },
     );
-    console.log('response from login api', response);
     return response.data;
   } catch (error) {
     console.error(`Error while calling login api: ${error}`);
