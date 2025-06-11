@@ -251,7 +251,7 @@ const BasicSettingItem = (props) => {
       style={{
         width: '100%',
         minWidth: '170px',
-        border: hasContent ? '1px solid #E0E0E0' : '1px dashed #E0E0E0',
+        border: hasContent ? '1px solid #D1D5DB' : '1px dashed #E0E0E0',
         borderRadius: '8px',
         padding: '18px 12px',
         display: 'flex',
@@ -303,7 +303,7 @@ const GuildlineItem = (props) => {
       className='bg-hover-gray'
       style={{
         minWidth: '350px',
-        border: '1px solid #E0E0E0',
+        border: '1px solid #D1D5DB',
         borderRadius: '8px',
         padding: '18px 12px',
         display: 'flex',
