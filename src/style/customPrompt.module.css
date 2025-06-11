@@ -15,8 +15,7 @@
   border-left: 1px solid #efefef;
   overflow-y: scroll;
 }
-.CustomPrompt__Button__deploy,
-.CustomPrompt__Button__deploy__disabled {
+.CustomPrompt__Button__deploy, .CustomPrompt__Button__deploy__disabled {
   width: 92px;
   height: 37px;
   border-radius: 10px;
@@ -36,4 +35,53 @@
   z-index: 999;
 }
 
-/*# sourceMappingURL=customPrompt.module.css.map */
+.TemplateCardGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.TemplateCard {
+  border: 1.5px solid #e0e0e0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(60, 60, 60, 0.04);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+}
+.TemplateCard__IconWrap {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.TemplateCard__Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ece8fa;
+  color: #6c4ae4;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+}
+.TemplateCard__Content {
+  margin-bottom: 16px;
+}
+.TemplateCard__Title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+  text-align: left;
+}/*# sourceMappingURL=customPrompt.module.css.map */

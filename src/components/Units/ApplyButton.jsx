@@ -1,7 +1,9 @@
 import unitsStyle from '../../style/units.module.css';
+import { useTranslation } from 'react-i18next';
 
 export const ApplyButton = (props) => {
   const { enableSave, onClick } = props;
+  const { t } = useTranslation();
 
   const handleClickApplyButton = () => {
     if (!enableSave) {
@@ -20,7 +22,7 @@ export const ApplyButton = (props) => {
       }
       onClick={handleClickApplyButton}
     >
-      <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>적용하기</p>
+      <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>{t('general.cta.apply')}</p>
     </button>
   );
 };
