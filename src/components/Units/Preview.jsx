@@ -135,15 +135,7 @@ export const Preview = (props) => {
         {previewState === 'default' ? null : (
           <div className={previewStyle.Preview__Display}>
             <div className={previewStyle.Preview__Display__Divider} />
-            <div className={previewStyle.Preview__Display__Fold}>
-              <img
-                src='/img/display/display-close.png'
-                width={24}
-                height={24}
-                className={previewStyle.Preview__Display__Toggle}
-                alt='display-close'
-              />
-            </div>
+            <div className='spacing-12'/>
             {previewState === 'carousel' ? (
               <>
                 <div className={previewStyle.Preview__Display__Contents}>
