@@ -87,7 +87,7 @@ const Main = () => {
         name: t('sidebar.lab'),
         imgSrc: '/img/main/main-experiment.png',
         accessLevel: 0,
-        exceptPartnerType: [],
+        exceptPartnerType: ['shopify'],
       },
     ],
   };
@@ -202,10 +202,11 @@ const Main = () => {
                     )}
                   </div>
                   <div className='spacing-16' />
+                  {partnerType !== 'shopify' && (
                   <div
                     id='stepby-widget'
                     data-stepby-onboarding-id='3932ddca-355a-4479-96d3-115e31f9b3de'
-                  />
+                  />)}
                 </div>
                 <div>
                   <TimerBanner
@@ -237,6 +238,7 @@ const Main = () => {
                         </div>
                       </div>
                     )}
+                    {partnerType !== 'shopify' &&
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
@@ -258,6 +260,7 @@ const Main = () => {
                         </label>
                       </div>
                     </div>
+                    }
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
