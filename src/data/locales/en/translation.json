@@ -269,7 +269,8 @@
     "noChat": "No chat found",
     "pdpEnter": "Entered the product detail page",
     "noResponse": "No response generated",
-    "needModification": "Need Modification"
+    "needModification": "Need Modification",
+    "maxRange": "1 month limit for data"
   },
   "experiment": {
     "featureSettings": "Feature Settings",
