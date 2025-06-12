@@ -262,6 +262,7 @@
     "downloadData": "Download Data",
     "chatList": "Chat List",
     "totalCount": "Total {{count}}",
+    "dialogueCount": "Total {{count}} dialogues",
     "lastChat": "Last Chat",
     "chatUserId": "Chat User ID",
     "chatContent": "Chat Content",
