@@ -125,6 +125,7 @@ const Analytics = () => {
             endDate={endDate}
             setStartDate={setStartDate}
             setEndDate={setEndDate}
+            hasMaxRange={true}
           />
         </div>
         <div className={anlStyle.Analytics__Conversion}>
@@ -271,7 +272,10 @@ const Analytics = () => {
                         <ReactMarkdown>{dialogue.reqContent}</ReactMarkdown>
                       </div>
                     ) : (
-                      <p className='fc-gray-600' style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
+                      <p
+                        className='fc-gray-600'
+                        style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}
+                      >
                         {t('analytics.pdpEnter')}
                       </p>
                     )}
