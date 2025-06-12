@@ -176,7 +176,7 @@ const GuidelineContainer = (props) => {
         className='show-scrollbar'
         style={{
           width: '100%',
-          maxHeight: '50vh',
+          maxHeight: '53vh',
           padding: '12px 0',
           display: 'flex',
           flexDirection: 'column',
