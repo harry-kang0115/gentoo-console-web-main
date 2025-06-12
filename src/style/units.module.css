@@ -1005,11 +1005,14 @@
   border: none;
   border-radius: 10px;
   padding: 14px 16px;
+  font-family: "Pretendard", Arial, sans-serif;
+  font-size: 16px;
 }
 .SquaredAccodianList__Textarea::-moz-placeholder {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
+  font-family: "Pretendard", Arial, sans-serif;
   font-size: 16px;
   font-weight: 400;
   color: #999999;
@@ -1020,6 +1023,7 @@
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
+  font-family: "Pretendard", Arial, sans-serif;
   font-size: 16px;
   font-weight: 400;
   color: #999999;

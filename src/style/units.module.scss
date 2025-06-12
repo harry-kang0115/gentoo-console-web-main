@@ -1183,10 +1183,13 @@
         border: none;
         border-radius: 10px;
         padding: 14px 16px;
+        font-family: "Pretendard", Arial, sans-serif;
+        font-size: 16px;
 
         &::placeholder {
             width: 100%;
             height: fit-content;
+            font-family: "Pretendard", Arial, sans-serif;
             font-size: 16px;
             font-weight: 400;
             color: $color-gray-500;
