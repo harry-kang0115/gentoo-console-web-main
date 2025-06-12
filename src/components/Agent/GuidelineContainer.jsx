@@ -152,7 +152,7 @@ const GuidelineContainer = (props) => {
             </div>
             {!isOverGuildlineCountLimit && (
               <AddButton
-                text={isUnderWidthLimit ? '' : t('customPrompt.addGuidelines')}
+                text={isUnderWidthLimit ? '' : t('customPrompt.addPrompt')}
                 style={{ width: 'fit-content' }}
                 onClick={openPromptModal}
                 disabled={isOverGuildlineCountLimit}
@@ -327,8 +327,9 @@ const GuildlineItem = (props) => {
         >
           {convertGuidelineTypeOptions(type)}
         </span>
-        <p className='h10 fc-gray-800' style={{ display: 'inline', fontWeight: 'bold' }}>
-          {title.length > 50 ? `${title.slice(0, 50)}...` : title}
+        <p className='h10 fc-gray-800' style={{ display: 'inline', fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {/* {title.length > 50 ? `${title.slice(0, 50)}...` : title} */}
+          {title}
         </p>
       </div>
       <div
@@ -339,8 +340,9 @@ const GuildlineItem = (props) => {
           gap: '12px',
         }}
       >
-        <p className='h10 fc-gray-600' style={{ paddingLeft: '4px' }}>
-          {content.length > 60 ? `${content.slice(0, 60)}...` : content}
+        <p className='h10 fc-gray-600' style={{ paddingLeft: '4px', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+          {/* {content.length > 60 ? `${content.slice(0, 60)}...` : content} */}
+          {content}
         </p>
         <img
           src='/img/units/trashcan-icon-g500.png'
