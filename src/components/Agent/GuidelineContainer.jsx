@@ -86,7 +86,16 @@ const GuidelineContainer = (props) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '0', overflow: 'hidden' }}>
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        flexGrow: 1,
+        flexShrink: 1,
+        padding: '0',
+        overflow: 'hidden',
+      }}
+    >
       <div
         style={{
           width: '100%',
@@ -162,12 +171,8 @@ const GuidelineContainer = (props) => {
         </div>
         <div className='spacing-12' />
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <p className='h10 fc-gray-500'>
-            {t('customPrompt.guidelineDesc1')}
-          </p>
-          <p className='h10 fc-gray-500'>
-            {t('customPrompt.guidelineDesc2')}
-          </p>
+          <p className='h10 fc-gray-500'>{t('customPrompt.guidelineDesc1')}</p>
+          <p className='h10 fc-gray-500'>{t('customPrompt.guidelineDesc2')}</p>
         </div>
       </div>
       <div className='spacing-12' />
@@ -262,7 +267,14 @@ const BasicSettingItem = (props) => {
     >
       <p
         className={`h10 ${hasContent ? 'fc-gray-800' : 'fc-gray-500'}`}
-        style={{ marginRight: '12px', fontWeight: 'bold', width: '240px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+        style={{
+          marginRight: '12px',
+          fontWeight: 'bold',
+          width: '240px',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        }}
       >
         {title}
       </p>
@@ -275,7 +287,9 @@ const BasicSettingItem = (props) => {
         }}
       >
         <p className={`h10 ${hasContent ? 'fc-gray-600' : 'fc-gray-500'}`}>
-          {hasContent ? contentSlice : `${title === t('customPrompt.companyIntro') ? t('customPrompt.addCompanyIntro') : title === t('customPrompt.persona') ? t('customPrompt.addPersonaIntro') : t('customPrompt.addGuidelines')}`}
+          {hasContent
+            ? contentSlice
+            : `${title === t('customPrompt.companyIntro') ? t('customPrompt.addCompanyIntro') : title === t('customPrompt.persona') ? t('customPrompt.addPersonaIntro') : t('customPrompt.addGuidelines')}`}
         </p>
         {hasContent && (
           <img
@@ -327,7 +341,16 @@ const GuildlineItem = (props) => {
         >
           {convertGuidelineTypeOptions(type)}
         </span>
-        <p className='h10 fc-gray-800' style={{ display: 'inline', fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <p
+          className='h10 fc-gray-800'
+          style={{
+            display: 'inline',
+            fontWeight: 'bold',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+          }}
+        >
           {/* {title.length > 50 ? `${title.slice(0, 50)}...` : title} */}
           {title}
         </p>
@@ -340,7 +363,17 @@ const GuildlineItem = (props) => {
           gap: '12px',
         }}
       >
-        <p className='h10 fc-gray-600' style={{ paddingLeft: '4px', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+        <p
+          className='h10 fc-gray-600'
+          style={{
+            paddingLeft: '4px',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+          }}
+        >
           {/* {content.length > 60 ? `${content.slice(0, 60)}...` : content} */}
           {content}
         </p>
