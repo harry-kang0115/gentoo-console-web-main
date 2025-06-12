@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
 
 const GuidelineContainer = (props) => {
+  const { t } = useTranslation();
   const {
     guildlines,
     openPromptModal,
@@ -18,7 +19,6 @@ const GuidelineContainer = (props) => {
     deleteGuildlineMutation,
     isUnderWidthLimit,
   } = props;
-  const { t } = useTranslation();
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
@@ -77,7 +77,7 @@ const GuidelineContainer = (props) => {
 
     openPromptModal();
     updateEditingPrompt({
-      id: prevGuildline.id,
+      id: prevGuildline.id || null,
       type: prevGuildline.type,
       conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
       answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
@@ -86,51 +86,50 @@ const GuidelineContainer = (props) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '32px 0' }}>
+    <div style={{ width: '100%', height: '100%', flexGrow: 1, flexShrink: 1, padding: '0', overflow: 'hidden' }}>
       <div
         style={{
           width: '100%',
           height: 'fit-content',
           display: 'flex',
           flexDirection: 'column',
-          padding: '12px 32px',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
-            <p className='h6 fc-gray-700'>기본 설정</p>
+            <p className='h6 fc-gray-700'>{t('customPrompt.basicSettings')}</p>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
             <BasicSettingItem
-              title='회사 소개'
+              title={t('customPrompt.companyIntro')}
               content={introductionGuildline}
               onClickGuildline={() =>
                 handleEditGuildlineClick({
-                  id: basicSettingData.id,
+                  id: basicSettingData?.id,
                   type: 'company',
-                  conditionText: '회사 소개',
+                  conditionText: t('customPrompt.companyIntro'),
                   answerText: introductionGuildline,
                   exampleText: introductionGuildline,
                 })
               }
               onClickDeleteButton={() =>
-                updateDeleteTargetGuideline(basicSettingData.id, 'company')
+                updateDeleteTargetGuideline(basicSettingData?.id, 'company')
               }
             />
             <BasicSettingItem
-              title='페르소나'
+              title={t('customPrompt.persona')}
               content={personaGuildline}
               onClickGuildline={() =>
                 handleEditGuildlineClick({
-                  id: basicSettingData.id,
+                  id: basicSettingData?.id,
                   type: 'persona',
-                  conditionText: '페르소나',
+                  conditionText: t('customPrompt.persona'),
                   answerText: personaGuildline,
                   exampleText: personaGuildline,
                 })
               }
               onClickDeleteButton={() =>
-                updateDeleteTargetGuideline(basicSettingData.id, 'persona')
+                updateDeleteTargetGuideline(basicSettingData?.id, 'persona')
               }
             />
           </div>
@@ -146,14 +145,14 @@ const GuidelineContainer = (props) => {
         >
           <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
-              <p className='h6 fc-gray-700'>가이드라인</p>
+              <p className='h6 fc-gray-700'>{t('customPrompt.guidelines')}</p>
               <p className='h12 fc-gray-500'>
                 {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
               </p>
             </div>
             {!isOverGuildlineCountLimit && (
               <AddButton
-                text={isUnderWidthLimit ? '' : '가이드라인 추가'}
+                text={isUnderWidthLimit ? '' : t('customPrompt.addGuidelines')}
                 style={{ width: 'fit-content' }}
                 onClick={openPromptModal}
                 disabled={isOverGuildlineCountLimit}
@@ -164,23 +163,21 @@ const GuidelineContainer = (props) => {
         <div className='spacing-12' />
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <p className='h10 fc-gray-500'>
-            젠투 에이전트는 상품 데이터와 기본 설정, 가이드라인을 참고하여 답변합니다
+            {t('customPrompt.guidelineDesc1')}
           </p>
           <p className='h10 fc-gray-500'>
-            기본 설정, 가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다
+            {t('customPrompt.guidelineDesc2')}
           </p>
         </div>
       </div>
       <div className='spacing-12' />
-      <div style={{ padding: '0 25px' }}>
-        <div className={unitsStyle.Divider} />
-      </div>
+      <div className={unitsStyle.Divider} />
       <div
         className='show-scrollbar'
         style={{
           width: '100%',
           maxHeight: '55vh',
-          padding: '12px 32px',
+          padding: '12px 0',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
@@ -200,7 +197,7 @@ const GuidelineContainer = (props) => {
         <div className={customPromptStyle.Toast__Container}>
           <Toast
             status={'success'}
-            message={'성공적으로 업데이트 되었습니다'}
+            message={t('customPrompt.updateSuccess')}
             isLinkable={false}
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
@@ -244,6 +241,8 @@ const BasicSettingItem = (props) => {
   const { title, content, onClickGuildline, onClickDeleteButton } = props;
   const hasContent = content?.length > 0;
   const contentSlice = content?.length > 20 ? `${content.slice(0, 20)}...` : content;
+  const { t } = useTranslation();
+  console.log(props);
 
   return (
     <div
@@ -251,7 +250,7 @@ const BasicSettingItem = (props) => {
       style={{
         width: '100%',
         minWidth: '170px',
-        border: hasContent ? '1px solid #E0E0E0' : '1px dashed #E0E0E0',
+        border: hasContent ? '1px solid #D1D5DB' : '1px dashed #E0E0E0',
         borderRadius: '8px',
         padding: '18px 12px',
         display: 'flex',
@@ -263,9 +262,9 @@ const BasicSettingItem = (props) => {
     >
       <p
         className={`h10 ${hasContent ? 'fc-gray-800' : 'fc-gray-500'}`}
-        style={{ marginRight: '12px', fontWeight: 'bold' }}
+        style={{ marginRight: '12px', fontWeight: 'bold', width: '240px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
       >
-        {title?.length > 10 ? `${title.slice(0, 10)}...` : title}
+        {title}
       </p>
       <div
         style={{
@@ -276,7 +275,7 @@ const BasicSettingItem = (props) => {
         }}
       >
         <p className={`h10 ${hasContent ? 'fc-gray-600' : 'fc-gray-500'}`}>
-          {hasContent ? contentSlice : `${title}를 추가해주세요`}
+          {hasContent ? contentSlice : `${title === t('customPrompt.companyIntro') ? t('customPrompt.addCompanyIntro') : title === t('customPrompt.persona') ? t('customPrompt.addPersonaIntro') : t('customPrompt.addGuidelines')}`}
         </p>
         {hasContent && (
           <img
@@ -303,7 +302,7 @@ const GuildlineItem = (props) => {
       className='bg-hover-gray'
       style={{
         minWidth: '350px',
-        border: '1px solid #E0E0E0',
+        border: '1px solid #D1D5DB',
         borderRadius: '8px',
         padding: '18px 12px',
         display: 'flex',
@@ -361,7 +360,7 @@ const GuildlineItem = (props) => {
 
 const GuildlineList = (props) => {
   const { items, openPromptModal, onClickGuildline, onClickDeleteButton } = props;
-
+  const { t } = useTranslation();
   if (!items || items.length === 0) {
     return (
       <div
@@ -371,7 +370,7 @@ const GuildlineList = (props) => {
           minWidth: '170px',
           border: '1px dashed #E0E0E0',
           borderRadius: '8px',
-          padding: '24px 0',
+          padding: '0',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -382,7 +381,7 @@ const GuildlineList = (props) => {
         onClick={openPromptModal}
       >
         <p className='h10 fc-gray-500' style={{ fontWeight: 'bold' }}>
-          가이드라인을 추가해주세요
+          {t('customPrompt.addGuidelines')}
         </p>
         <img
           src='/img/units/add-icon-gray.png'

@@ -27,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 
 const Dashboard = () => {
   const shopId = sessionStorage.getItem('sid');
+  const partnerType = sessionStorage.getItem('ptt');
   const { t } = useTranslation();
   const [startDate, setStartDate] = useState(
     getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000),
@@ -397,9 +398,13 @@ const Dashboard = () => {
       <div className={dashboardStyle.DBGraphL__Container}>
         <div className={dashboardStyle.DBGraphL__Header}>
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
-            <p className='h4 fc-gray-800'>{t('dashboard.purchaseAndCart')}</p>
+            <div style={{display: 'flex', flexDirection: 'column'}}>
+            <p className='h4 fc-gray-800'>
+              {t('dashboard.purchaseAndCart')}
+            </p>
+            </div>
             <div className='spacing-4' />
-            <CustomTooltip tipText={t('dashboard.purchaseAndCartTip')} />
+            <CustomTooltip tipText={partnerType === 'shopify' ? t('dashboard.purchaseAndCartTipforShopify') : t('dashboard.purchaseAndCartTip')} />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div

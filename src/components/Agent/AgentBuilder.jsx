@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
+import agentStyle from '../../style/agent.module.css';
 import GuidelineContainer from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
 import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
+import { useTranslation } from 'react-i18next';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -20,6 +22,7 @@ const INITIAL_EDITING_PROMPT = {
 };
 
 export const AgentBuilder = () => {
+  const { t } = useTranslation();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -142,12 +145,12 @@ export const AgentBuilder = () => {
       return (
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
-            <p className='h4 fc-gray-600'>체험 기간이 종료되었습니다</p>
+            <p className='h4 fc-gray-600'>{t('agent.chatPreview.title')}</p>
             <div className='spacing-8' />
             <p className='h8 fc-gray-600'>
-              '유료 전환 신청하기' 버튼을 통해
+              {t('agent.chatPreview.subText1')}
               <br />
-              에이전트를 활성화할 수 있습니다
+              {t('agent.chatPreview.subText2')}
             </p>
             <div className='spacing-24' />
             <button
@@ -156,7 +159,7 @@ export const AgentBuilder = () => {
               onClick={() => navigate('/setting/plans')}
             >
               <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
-                <p className='h6 fc-prim-800'>유료 전환 신청하기</p>
+                  <p className='h6 fc-prim-800'>{t('agent.chatPreview.upgradeToPaid')}</p>
                 <div className='spacing-8' />
                 <img src='/img/units/send-prim.png' width={20} height={20} alt='send-prim' />
               </div>
@@ -207,16 +210,7 @@ export const AgentBuilder = () => {
   };
 
   return (
-    <div
-      style={{
-        width: '100%',
-        maxWidth: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'row',
-      }}
-    >
-      <div className='spacing-48' />
+<div className={agentStyle.AgentBuilder__Container}>
       <GuidelineContainer
         guildlines={guildlines}
         openPromptModal={openPromptModal}
@@ -233,7 +227,6 @@ export const AgentBuilder = () => {
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           updateEditingPrompt={updateEditingPrompt}
-          resetEditingPrompt={resetEditingPrompt}
           isPromptModalOpen={isPromptModalOpen}
           setIsPromptModalOpen={setIsPromptModalOpen}
           closePromptModal={closePromptModal}
@@ -241,7 +234,7 @@ export const AgentBuilder = () => {
           basicGuideline={basicGuideline}
         />
       )}
-      {isOnboardingEnable && !isDeployed && (
+      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>
