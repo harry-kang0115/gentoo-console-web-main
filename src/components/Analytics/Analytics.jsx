@@ -60,6 +60,8 @@ const Analytics = () => {
     selectedUserId,
     shopId,
   });
+  const dialogueDetailsList = dialogueDetails?.details;
+  const dialogueDetailsCount = dialogueDetails?.totalCount;
 
   const debouncedSetSearchKeyword = useCallback(
     debounce((val) => {
@@ -247,66 +249,122 @@ const Analytics = () => {
           </InfiniteScroll>
         </section>
         <section className={anlStyle.Analytics__DialogueContent}>
-          <p className='h6 fc-gray-600'>{t('analytics.chatContent')}</p>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <p className='h6 fc-gray-600'>{t('analytics.chatContent')}</p>
+            <p className='fc-gray-600'>
+              {t('analytics.dialogueCount', { count: dialogueDetailsCount ?? '-' })}
+            </p>
+          </div>
           <div className='spacing-16' />
           <div className={anlStyle.Analytics__DialogueContent__List}>
-            {dialogueDetails?.map((dialogue) => (
-              <div key={dialogue.id} className={anlStyle.Analytics__DialogueContent__List__Item}>
-                {dialogue.role === 'user' ? (
+            {dialogueDetailsList?.map((dialogue) => {
+              return (
+                <div
+                  key={dialogue.dialogueId}
+                  className={anlStyle.Analytics__DialogueContent__List__Item}
+                >
                   <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
-                    {dialogue.content.includes('@pdp') ? (
-                      <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
-                        {t('analytics.pdpEnter')}
-                      </p>
+                    {dialogue.reqContent ? (
+                      <div
+                        className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}
+                      >
+                        <ReactMarkdown>{dialogue.reqContent}</ReactMarkdown>
+                      </div>
                     ) : (
-                      <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
-                        {dialogue.content}
+                      <p className='fc-gray-600' style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
+                        {t('analytics.pdpEnter')}
                       </p>
                     )}
                     <p className={anlStyle.Analytics__DialogueContent__List__Item__User__Time}>
                       {getFormattedDateTime(dialogue.createdTimeUtc)}
                     </p>
                   </div>
-                ) : (
                   <div className={anlStyle.Analytics__DialogueContent__List__Item__Assistant}>
-                    {dialogue.content === '' ? (
-                      <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
-                        {t('analytics.noResponse')}
-                      </p>
-                    ) : (
-                      <div
-                        className={
-                          anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content
-                        }
-                        style={{ padding: '8px', borderRadius: '4px' }}
-                      >
-                        <ReactMarkdown>{dialogue.content}</ReactMarkdown>
-                      </div>
-                    )}
+                    <div
+                      className={
+                        anlStyle.Analytics__DialogueContent__List__Item__Assistant__Content
+                      }
+                      style={{
+                        borderLeft: dialogue.hasClick ? '3px solid #154cca' : 'none',
+                      }}
+                    >
+                      {dialogue.resContent ? (
+                        <ReactMarkdown>{dialogue.resContent}</ReactMarkdown>
+                      ) : (
+                        <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
+                          {t('analytics.noResponse')}
+                        </p>
+                      )}
+                    </div>
                     <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
                       {getFormattedDateTime(dialogue.createdTimeUtc)}
                     </p>
-                    {/* {dialogue.isClicked && (
-                      <div
-                        style={{
-                          marginTop: '8px',
-                          paddingLeft: '10px',
-                          borderLeft: '3px solid rgb(21, 76, 202)',
-                          fontSize: '14px',
-                        }}
-                      >
-                      <p style={{ fontWeight: 'bold', color: 'rgb(21, 76, 202)' }}>클릭된 상품</p>
-                      <ul style={{ listStyleType: 'disc', paddingLeft: '20px', margin: '4px 0' }}>
-                        {dialogue?.items?.map((item) => (
-                          <li style={{ marginBottom: '4px' }} key={item.id}>{item.name}</li>
-                        ))}
-                      </ul>
-                      </div>
-                    )} */}
                   </div>
-                )}
-              </div>
-            ))}
+                  {dialogue.items.length > 0 && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        gap: '12px',
+                      }}
+                    >
+                      {dialogue.items.map((item) => (
+                        <div
+                          key={item.itemId}
+                          style={{
+                            background: '#fff',
+                            border: item.clicked === 1 ? '2px solid #154cca' : 'none',
+                            borderRadius: '8px',
+                            padding: '12px',
+                            minWidth: '120px',
+                            maxWidth: '150px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            textAlign: 'left',
+                            gap: '12px',
+                          }}
+                        >
+                          <img
+                            src={item.itemImageUrl}
+                            alt={item.itemName}
+                            width={120}
+                            height={120}
+                            style={{
+                              borderRadius: '8px',
+                              objectFit: 'cover',
+                              boxShadow: '0 2px 4px rgba(0,0,0,0.06)',
+                            }}
+                          />
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                            <p
+                              style={{
+                                fontWeight: 500,
+                                fontSize: '12px',
+                                margin: '0 0 8px 0',
+                                color: '#222',
+                                textAlign: 'left',
+                              }}
+                            >
+                              {item.itemName}
+                            </p>
+                            <p
+                              style={{
+                                fontSize: '12px',
+                                textAlign: 'left',
+                              }}
+                            >
+                              {item?.clickedAtUtc &&
+                                `클릭 ${getFormattedDateTime(item?.clickedAtUtc)}`}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>
