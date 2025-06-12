@@ -180,7 +180,7 @@ const Analytics = () => {
             <div className={anlStyle.Analytics__Dialogues__List} id='dialogueList'>
               {dialogueList?.length === 0 && <p className='fc-gray-600'>{t('analytics.noChat')}</p>}
               {dialogueList?.map((dialogue, index) => {
-                const firstDialogue = dialogue.firstDialogueContext;
+                const firstContent = dialogue.firstDialogueContent;
                 return (
                   <div
                     key={dialogue.userId}
@@ -212,11 +212,11 @@ const Analytics = () => {
                         }}
                       >
                         <p>
-                          {firstDialogue.content === ''
+                          {firstContent === ''
                             ? '-'
-                            : firstDialogue.content.length > 15
-                              ? `${firstDialogue.content.slice(0, 15)}...`
-                              : firstDialogue.content}
+                            : firstContent.length > 15
+                              ? `${firstContent.slice(0, 15)}...`
+                              : firstContent}
                         </p>
                       </div>
                     </div>
