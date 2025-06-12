@@ -61,15 +61,6 @@ export function useDialogueDetailsQuery({ selectedUserId, shopId }) {
         limit: 1000,
         offset: 0,
       }),
-    select: (d) =>
-      d.data.map((item) => {
-        const isClicked = Array.isArray(item.items) && item.items.some((i) => i.clicked === 1);
-        let content = item.content;
-        if (item.role === 'user' && (content == null || content === '')) {
-          content = '@pdp';
-        }
-        return { ...item, isClicked, content };
-      }),
     staleTime: 1000 * 60 * 5,
     cacheTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
