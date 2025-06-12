@@ -311,7 +311,8 @@
     "pdpEnter": "Entered the product detail page",
     "noResponse": "No response generated",
     "needModification": "Need Modification",
-    "maxRange": "1 month limit for data"
+    "maxRange": "1 month limit for data",
+    "clicked": "clicked"
   },
   "experiment": {
     "featureSettings": "Feature Settings",

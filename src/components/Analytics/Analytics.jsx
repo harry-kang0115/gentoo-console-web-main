@@ -359,7 +359,7 @@ const Analytics = () => {
                               }}
                             >
                               {item?.clickedAtUtc &&
-                                `클릭 ${getFormattedDateTime(item?.clickedAtUtc)}`}
+                                `${t('analytics.clicked')} ${getFormattedDateTime(item?.clickedAtUtc)}`}
                             </p>
                           </div>
                         </div>
