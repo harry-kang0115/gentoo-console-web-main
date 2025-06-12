@@ -202,10 +202,11 @@ const Main = () => {
                     )}
                   </div>
                   <div className='spacing-16' />
+                  {partnerType !== 'shopify' && (
                   <div
                     id='stepby-widget'
                     data-stepby-onboarding-id='3932ddca-355a-4479-96d3-115e31f9b3de'
-                  />
+                  />)}
                 </div>
                 <div>
                   <TimerBanner
