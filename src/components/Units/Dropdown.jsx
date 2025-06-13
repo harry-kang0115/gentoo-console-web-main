@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import dropdownStyle from '../../style/units.module.css';
+import dropdownStyle from '../../style/units.module.scss';
 
 export const DropdownCheckbox = (props) => {
   const { options, optionValues, setOptionValues, selectedChannels, setSelectedChannels } = props;
@@ -95,7 +95,9 @@ export const DropdownCheckbox = (props) => {
                 alt=''
               />
               <div className='spacing-4' />
-              <p className='h10 fc-gray-700'>{option.title}</p>
+              <p className='h10 fc-gray-700' style={{ minWidth: 'fit-content' }}>
+                {option.title}
+              </p>
             </div>
           ))}
         </div>
