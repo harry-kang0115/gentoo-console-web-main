@@ -23,7 +23,7 @@ export const fetchDialogueSummaries = async ({
       isOnlyPdp,
     };
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues`,
       {
         params,
       },
@@ -47,7 +47,7 @@ export const fetchDialogueDetails = async ({ userId, shopId, limit = 10, offset 
   };
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/${userId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/${userId}`,
       {
         params,
       },
@@ -72,23 +72,15 @@ export const downloadDialogueData = async ({
     return;
   }
   const formattedEndDate = getFormattedDate(endDate);
-  const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/downloadData`;
-
-  let dialogueFilter;
-  if (isOnlyClickedItem) {
-    dialogueFilter = 'clicked';
-  } else if (isOnlyPdp) {
-    dialogueFilter = 'pdp';
-  } else {
-    dialogueFilter = 'all';
-  }
+  const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/downloadData`;
 
   const params = {
     shopId,
     startDate,
     endDate,
-    dialogueFilter,
     searchKeyword,
+    isOnlyClickedItem,
+    isOnlyPdp,
   };
 
   const response = await axios.get(url, { params, responseType: 'blob' });

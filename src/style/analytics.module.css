@@ -280,7 +280,8 @@
   border-radius: 10px 10px 0 0;
   overflow: hidden;
 }
-.Analytics__Table__Head, .Analytics__Table__Head__gray {
+.Analytics__Table__Head,
+.Analytics__Table__Head__gray {
   word-break: keep-all;
   padding: 16px 8px;
   text-align: center;
@@ -290,7 +291,8 @@
 .Analytics__Table__Head__gray {
   background: #f6f6f6;
 }
-.Analytics__Table__Body, .Analytics__Table__Body__underline {
+.Analytics__Table__Body,
+.Analytics__Table__Body__underline {
   word-break: break-all;
   padding: 24px 8px;
   text-align: center;
@@ -322,10 +324,10 @@
 }
 .Analytics__TopChart__InfoBox {
   width: 100%;
-  background: #E0E5F8;
-  border: 1px solid #AAB8ED;
+  background: #e0e5f8;
+  border: 1px solid #aab8ed;
   border-radius: 10px;
   display: flex;
   padding: 16px;
   align-items: center;
-}/*# sourceMappingURL=analytics.module.css.map */
+} /*# sourceMappingURL=analytics.module.css.map */

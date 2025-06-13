@@ -60,7 +60,9 @@ export const CreateGuidelineModal = (props) => {
         </>
       }
       headerChildren={
-        !isEditingPrompt && <AddButton text={t('customPrompt.directInput')} onClick={handlePromptDirectInput} />
+        !isEditingPrompt && (
+          <AddButton text={t('customPrompt.directInput')} onClick={handlePromptDirectInput} />
+        )
       }
     >
       {isEditingPrompt ? (
@@ -119,9 +121,7 @@ export const PromptTemplates = (props) => {
         {t('customPrompt.guidelineTemplate')}
       </p>
       <div className='spacing-16' />
-      <p className='h7 fc-gray-600'>
-        {t('customPrompt.templateDesc')}
-      </p>
+      <p className='h7 fc-gray-600'>{t('customPrompt.templateDesc')}</p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
       {/* <div>

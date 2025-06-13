@@ -203,10 +203,11 @@ const Main = () => {
                   </div>
                   <div className='spacing-16' />
                   {partnerType !== 'shopify' && (
-                  <div
-                    id='stepby-widget'
-                    data-stepby-onboarding-id='3932ddca-355a-4479-96d3-115e31f9b3de'
-                  />)}
+                    <div
+                      id='stepby-widget'
+                      data-stepby-onboarding-id='3932ddca-355a-4479-96d3-115e31f9b3de'
+                    />
+                  )}
                 </div>
                 <div>
                   <TimerBanner
@@ -238,29 +239,29 @@ const Main = () => {
                         </div>
                       </div>
                     )}
-                    {partnerType !== 'shopify' &&
-                    <div className={mainStyle.Main__List}>
-                      <div className={unitStyle.Flex__HLeft}>
-                        <input
-                          className={mainStyle.Main__List__MenuInput}
-                          id={`menu${routes.bottom[2].id + 1}`}
-                          type='radio'
-                          name='menu'
-                          onClick={() => {
-                            handleNavigate(routes.bottom[2].path);
-                          }}
-                        />
-                        <label
-                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                          htmlFor={`menu${routes.bottom[2].id + 1}`}
-                        >
-                          <img src={routes.bottom[2].imgSrc} width={18} alt='' />
-                          <div className='spacing-16' />
-                          <p className='h9 fc-gray-600'>{routes.bottom[2].name}</p>
-                        </label>
+                    {partnerType !== 'shopify' && (
+                      <div className={mainStyle.Main__List}>
+                        <div className={unitStyle.Flex__HLeft}>
+                          <input
+                            className={mainStyle.Main__List__MenuInput}
+                            id={`menu${routes.bottom[2].id + 1}`}
+                            type='radio'
+                            name='menu'
+                            onClick={() => {
+                              handleNavigate(routes.bottom[2].path);
+                            }}
+                          />
+                          <label
+                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                            htmlFor={`menu${routes.bottom[2].id + 1}`}
+                          >
+                            <img src={routes.bottom[2].imgSrc} width={18} alt='' />
+                            <div className='spacing-16' />
+                            <p className='h9 fc-gray-600'>{routes.bottom[2].name}</p>
+                          </label>
+                        </div>
                       </div>
-                    </div>
-                    }
+                    )}
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
