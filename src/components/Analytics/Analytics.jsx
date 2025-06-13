@@ -40,6 +40,7 @@ const Analytics = () => {
     fetchNextPage,
     hasNextPage,
     isLoading: isDialogueSummariesLoading,
+    isSuccess: isDialogueSummariesSuccess,
     isError: isDialogueSummariesError,
   } = useDialogueSummariesInfiniteQuery({
     shopId,
@@ -56,8 +57,9 @@ const Analytics = () => {
 
   const {
     data: dialogueDetails,
-    isError: isDialogueDetailsError,
     isLoading: isDialogueDetailsLoading,
+    isSuccess: isDialogueDetailsSuccess,
+    isError: isDialogueDetailsError,
   } = useDialogueDetailsQuery({
     selectedUserId,
     shopId,
@@ -142,6 +144,7 @@ const Analytics = () => {
           handleDialogueClick={handleDialogueClick}
           t={t}
           isLoading={isDialogueSummariesLoading}
+          isSuccess={isDialogueSummariesSuccess}
           fetchNextPage={fetchNextPage}
           hasNextPage={hasNextPage}
         />
@@ -149,6 +152,7 @@ const Analytics = () => {
           dialogueDetailsList={dialogueDetailsList}
           dialogueDetailsCount={dialogueDetailsCount}
           isLoading={isDialogueDetailsLoading}
+          isSuccess={isDialogueDetailsSuccess}
           t={t}
           getFormattedDateTime={getFormattedDateTime}
         />

@@ -3,21 +3,22 @@ import { DropdownCheckbox } from '../Units/Dropdown';
 import TextFilter from './TextFilter';
 import anlStyle from '../../style/analytics.module.scss';
 
-const AnalyticsHeader = ({
-  startDate,
-  endDate,
-  setStartDate,
-  setEndDate,
-  FILTER_OPTIONS,
-  filterValues,
-  setFilterValues,
-  selectedFilterOptions,
-  setSelectedFilterOptions,
-  inputValue,
-  handleInputChange,
-  handleDownload,
-  t,
-}) => {
+const AnalyticsHeader = (props) => {
+  const {
+    startDate,
+    endDate,
+    setStartDate,
+    setEndDate,
+    FILTER_OPTIONS,
+    filterValues,
+    setFilterValues,
+    selectedFilterOptions,
+    setSelectedFilterOptions,
+    inputValue,
+    handleInputChange,
+    handleDownload,
+    t,
+  } = props;
   return (
     <section className={anlStyle.Analytics__ControlPanel}>
       <div>
