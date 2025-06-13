@@ -40,6 +40,12 @@ const DialogueDetailList = (props) => {
   );
 };
 
+const IgnoreMarkdownLink = {
+  a: ({ node, ...props }) => (
+    <span style={{ color: 'inherit', textDecoration: 'none' }}>{props.children}</span>
+  ),
+};
+
 const DialogueMessage = (props) => {
   const { dialogue, t, getFormattedDateTime } = props;
 
@@ -48,7 +54,7 @@ const DialogueMessage = (props) => {
       <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
         {dialogue.reqContent ? (
           <div className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
-            <ReactMarkdown>{dialogue.reqContent}</ReactMarkdown>
+            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.reqContent}</ReactMarkdown>
           </div>
         ) : (
           <p
@@ -70,7 +76,7 @@ const DialogueMessage = (props) => {
           }}
         >
           {dialogue.resContent ? (
-            <ReactMarkdown>{dialogue.resContent}</ReactMarkdown>
+            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.resContent}</ReactMarkdown>
           ) : (
             <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
               {t('analytics.noResponse')}
