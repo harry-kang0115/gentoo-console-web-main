@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
+import { getFormattedDateTime } from '../../apis/api/utils';
 
 const DialogueDetailList = (props) => {
   const {
@@ -8,7 +9,6 @@ const DialogueDetailList = (props) => {
     isLoading,
     isSuccess,
     t,
-    getFormattedDateTime,
   } = props;
 
   return (
