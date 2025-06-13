@@ -312,7 +312,8 @@
     "noResponse": "No response generated",
     "needModification": "Need Modification",
     "maxRange": "1 month limit for data",
-    "clicked": "clicked"
+    "clicked": "clicked",
+    "productClicked": "Product Clicked"
   },
   "experiment": {
     "featureSettings": "Feature Settings",

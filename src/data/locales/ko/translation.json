@@ -307,7 +307,8 @@
     "pdpEnter": "상세 페이지로 진입했습니다.",
     "noResponse": "응답이 생성되지 않았습니다.",
     "maxRange": "최대 1개월까지 조회할 수 있습니다.",
-    "clicked": "클릭"
+    "clicked": "클릭",
+    "productClicked": "추천 상품 클릭됨"
   },
   "experiment": {
     "featureSettings": "기능 설정",
