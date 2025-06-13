@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import styles from '../style/units.module.scss';
 
 const ZendeskController = () => {
   const location = useLocation();
@@ -9,10 +10,10 @@ const ZendeskController = () => {
   useEffect(() => {
     const VALID_PATH_ENDS = ['/home', '/dashboard', '/analytics', '/plans'];
 
-    // 페이지 이동 시 일단 닫음
+    /* // 페이지 이동 시 일단 닫음
     if (window.zE) {
       window.zE('messenger', 'close');
-    }
+    } */
     
     const controlZendeskVisibility = () => {
       if (!window.zE) return;
@@ -21,8 +22,8 @@ const ZendeskController = () => {
       const currentPath = location.pathname;
       const isValidPath = VALID_PATH_ENDS.some(path => currentPath.endsWith(path));
       
-      if (ptid && isValidPath) {
-        // Show messenger only for logged-in users on valid pages
+      if (ptid) {
+        // Show messenger only for logged-in users
         window.zE('messenger', 'show');
         setIsZendeskVisible(true);
       } else {
@@ -35,6 +36,38 @@ const ZendeskController = () => {
   }, [location.pathname]);
 
   return (
+    <div className={styles.ZendeskController__Container}
+      onClick={() => {
+        if (window.zE && isZendeskVisible) {
+          window.zE('messenger', 'open');
+        }
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#103b9c',
+          padding: '4px 8px',
+          borderRadius: '8px',
+        }}>
+          <p className='h14 fc-white'>helpdesk</p>
+        </div>
+        <div className='spacing-8' />
+        <p className='h8 fc-gray-800'>문의하기</p>
+      </div>
+      <div className='spacing-8' />
+      <p className='h12 fc-gray-600'>콘솔 사용에 도움이 필요하신가요?</p>
+    </div>
+  )
+  /* return (
     <div 
       style={{ 
         position: 'fixed', 
@@ -63,6 +96,7 @@ const ZendeskController = () => {
       />
     </div>
   );
+ */
 };
 
 export default ZendeskController;

@@ -2265,3 +2265,23 @@
         border-top: 1px solid #e1e1e1;
     }
 }
+
+.ZendeskController {
+    &__Container {
+        width: 100%;
+        height: fit-content;
+        border: 1px solid #e1e1e1;
+        border-radius: 10px;
+        display: flex;
+        cursor: pointer;
+        padding: 12px 16px;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        background: #efefef;
+
+        &:hover {
+            background: #e1e1e1;
+        }
+    }
+}
