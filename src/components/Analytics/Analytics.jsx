@@ -40,7 +40,6 @@ const Analytics = () => {
     fetchNextPage,
     hasNextPage,
     isLoading: isDialogueSummariesLoading,
-    isSuccess: isDialogueSummariesSuccess,
     isError: isDialogueSummariesError,
   } = useDialogueSummariesInfiniteQuery({
     shopId,
@@ -144,7 +143,6 @@ const Analytics = () => {
           handleDialogueClick={handleDialogueClick}
           t={t}
           isLoading={isDialogueSummariesLoading}
-          isSuccess={isDialogueSummariesSuccess}
           fetchNextPage={fetchNextPage}
           hasNextPage={hasNextPage}
         />
