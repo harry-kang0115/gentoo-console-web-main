@@ -74,21 +74,13 @@ export const downloadDialogueData = async ({
   const formattedEndDate = getFormattedDate(endDate);
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/dialogues/downloadData`;
 
-  let dialogueFilter;
-  if (isOnlyClickedItem) {
-    dialogueFilter = 'clicked';
-  } else if (isOnlyPdp) {
-    dialogueFilter = 'pdp';
-  } else {
-    dialogueFilter = 'all';
-  }
-
   const params = {
     shopId,
     startDate,
     endDate,
-    dialogueFilter,
     searchKeyword,
+    isOnlyClickedItem,
+    isOnlyPdp,
   };
 
   const response = await axios.get(url, { params, responseType: 'blob' });

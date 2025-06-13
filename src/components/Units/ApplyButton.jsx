@@ -22,7 +22,9 @@ export const ApplyButton = (props) => {
       }
       onClick={handleClickApplyButton}
     >
-      <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>{t('general.cta.apply')}</p>
+      <p className={`h8 pointer ${enableSave ? 'fc-prim-800' : 'fc-gray-500'}`}>
+        {t('general.cta.apply')}
+      </p>
     </button>
   );
 };

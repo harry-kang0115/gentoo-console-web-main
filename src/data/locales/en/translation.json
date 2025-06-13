@@ -303,13 +303,17 @@
     "downloadData": "Download Data",
     "chatList": "Chat List",
     "totalCount": "Total {{count}}",
+    "dialogueCount": "Total {{count}} dialogues",
     "lastChat": "Last Chat",
     "chatUserId": "Chat User ID",
     "chatContent": "Chat Content",
     "noChat": "No chat found",
     "pdpEnter": "Entered the product detail page",
     "noResponse": "No response generated",
-    "needModification": "Need Modification"
+    "needModification": "Need Modification",
+    "maxRange": "1 month limit for data",
+    "clicked": "clicked",
+    "productClicked": "Product Clicked"
   },
   "experiment": {
     "featureSettings": "Feature Settings",

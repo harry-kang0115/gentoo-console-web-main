@@ -299,12 +299,16 @@
     "downloadData": "데이터 다운로드",
     "chatList": "대화 목록",
     "totalCount": "총 {{count}}개",
+    "dialogueCount": "대화 {{count}}건",
     "lastChat": "마지막 대화",
     "chatUserId": "대화 유저 아이디",
     "chatContent": "대화 내용",
     "noChat": "조건에 맞는 대화 목록이 없습니다.",
     "pdpEnter": "상세 페이지로 진입했습니다.",
-    "noResponse": "응답이 생성되지 않았습니다."
+    "noResponse": "응답이 생성되지 않았습니다.",
+    "maxRange": "최대 1개월까지 조회할 수 있습니다.",
+    "clicked": "클릭",
+    "productClicked": "추천 상품 클릭됨"
   },
   "experiment": {
     "featureSettings": "기능 설정",

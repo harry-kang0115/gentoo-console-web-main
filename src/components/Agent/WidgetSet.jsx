@@ -321,7 +321,7 @@ export const PosCustom = (props) => {
             }
             onClick={() => {
               if (!deployBtnDisabled) {
-                updateChatbotInfo(partnerId, chatbotId, initSettings).then(() => {
+                updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
                   setIsToastVisible(true);
                   setUnsavedChanges(false);
                 });

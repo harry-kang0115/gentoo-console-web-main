@@ -106,7 +106,9 @@
   border-radius: 10px;
   background: #efefef;
 }
-.DBGraphL__Header__TextToggleItem, .DBGraphL__Header__TextToggleItem__inactive, .DBGraphL__Header__TextToggleItem__active {
+.DBGraphL__Header__TextToggleItem,
+.DBGraphL__Header__TextToggleItem__inactive,
+.DBGraphL__Header__TextToggleItem__active {
   display: inline-flex;
   width: -moz-fit-content;
   width: fit-content;
@@ -145,7 +147,9 @@
   justify-content: center;
   cursor: default;
 }
-.DBGraphL__Body, .DBGraphL__Body__bar, .DBGraphL__Body__line {
+.DBGraphL__Body,
+.DBGraphL__Body__bar,
+.DBGraphL__Body__line {
   width: 100%;
 }
 .DBGraphL__Body__line {
@@ -172,7 +176,9 @@
   border-radius: 10px;
   border: 1px solid #e1e1e1;
 }
-.DBGraphL__Marker, .DBGraphL__Marker__purchase, .DBGraphL__Marker__cart {
+.DBGraphL__Marker,
+.DBGraphL__Marker__purchase,
+.DBGraphL__Marker__cart {
   width: 20px;
   height: 20px;
   border-radius: 4px;
@@ -181,5 +187,5 @@
   background: #bbc8e5;
 }
 .DBGraphL__Marker__purchase {
-  background: #0025E4;
-}/*# sourceMappingURL=dashboard.module.css.map */
+  background: #0025e4;
+} /*# sourceMappingURL=dashboard.module.css.map */

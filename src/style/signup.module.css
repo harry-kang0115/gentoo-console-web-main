@@ -67,7 +67,8 @@
   align-items: center;
   position: relative;
 }
-.Signup__Input, .Signup__Input__error {
+.Signup__Input,
+.Signup__Input__error {
   width: 100%;
   height: 48px;
   background: #f6f6f6;
@@ -99,7 +100,9 @@
   display: flex;
   width: 100%;
 }
-.Signup__Button, .Signup__Button__active, .Signup__Button__disabled {
+.Signup__Button,
+.Signup__Button__active,
+.Signup__Button__disabled {
   width: 100%;
   height: 100%;
   border: none;
@@ -116,4 +119,4 @@
 }
 .Signup__Button__active {
   background: #222222;
-}/*# sourceMappingURL=signup.module.css.map */
+} /*# sourceMappingURL=signup.module.css.map */

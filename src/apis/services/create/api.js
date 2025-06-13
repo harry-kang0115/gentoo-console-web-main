@@ -35,7 +35,7 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
   }
 };
 
-export const updateChatbotInfo = async (partnerId, chatbotId = '37', settings) => {
+export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') => {
   try {
     const response = await axios.put(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/${partnerId}/${chatbotId}`,

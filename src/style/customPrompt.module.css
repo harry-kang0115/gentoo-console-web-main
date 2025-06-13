@@ -15,7 +15,8 @@
   border-left: 1px solid #efefef;
   overflow-y: scroll;
 }
-.CustomPrompt__Button__deploy, .CustomPrompt__Button__deploy__disabled {
+.CustomPrompt__Button__deploy,
+.CustomPrompt__Button__deploy__disabled {
   width: 92px;
   height: 37px;
   border-radius: 10px;
@@ -84,4 +85,4 @@
   color: #222;
   margin: 0;
   text-align: left;
-}/*# sourceMappingURL=customPrompt.module.css.map */
+} /*# sourceMappingURL=customPrompt.module.css.map */

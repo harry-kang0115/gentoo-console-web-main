@@ -32,7 +32,7 @@ export const Select = (props) => {
               onClick={() => handleClickOption(option)}
             >
               <input
-                type="radio"
+                type='radio'
                 checked={value === option.value}
                 readOnly
                 style={{ marginRight: 8 }}
