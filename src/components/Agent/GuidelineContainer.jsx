@@ -247,7 +247,6 @@ const BasicSettingItem = (props) => {
   const hasContent = content?.length > 0;
   const contentSlice = content?.length > 20 ? `${content.slice(0, 20)}...` : content;
   const { t } = useTranslation();
-  console.log(props);
 
   return (
     <div

@@ -78,7 +78,6 @@ const DesignMode = () => {
 
   const sendQuery = () => {
     postScript(partnerId, chatbotId);
-    console.log(initSettings);
     updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
       setIsModalVisible(false);
       setIsToastVisible(true);
