@@ -31,15 +31,10 @@ export const Select = (props) => {
               className={unitsStyle.Select__Option}
               onClick={() => handleClickOption(option)}
             >
-              <img
-                src={
-                  value === option.value
-                    ? '/img/units/checkbox_checked.png'
-                    : '/img/units/checkbox_unchecked.png'
-                }
-                width={20}
-                height={20}
-                alt={value === option.value ? 'checked' : 'unchecked'}
+              <input
+                type='radio'
+                checked={value === option.value}
+                readOnly
                 style={{ marginRight: 8 }}
               />
               {/* 추후 가이드라인 DB 타입 변경 후 함께 수정 필요 */}

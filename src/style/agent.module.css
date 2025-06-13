@@ -1,9 +1,20 @@
-.AgentCustom__Container {
+.AgentCustom__Container,
+.AgentCustom__Container__mobile {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
+  min-height: 100%;
   background: #ffffff;
-  border-radius: 10px;
-  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+}
+.AgentCustom__Container__mobile {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
 }
 .AgentCustom__Wrap {
   width: 100%;
@@ -21,6 +32,7 @@
   width: 100%;
   max-width: 529px;
   min-width: 0;
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -34,6 +46,7 @@
 .AgentCustom__ButtonWrap__betaFeatures,
 .AgentCustom__ButtonWrap__col {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
@@ -48,7 +61,9 @@
 }
 .AgentCustom__Button,
 .AgentCustom__Button__Inactive {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -63,4 +78,26 @@
   color: #999999;
 }
 
-/*# sourceMappingURL=agent.module.css.map */
+.AgentBuilder__Container,
+.AgentBuilder__Container__mobile {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 1010px;
+  max-width: 1108px;
+  border-radius: 10px;
+  padding: 32px;
+}
+.AgentBuilder__Container__mobile {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+} /*# sourceMappingURL=agent.module.css.map */

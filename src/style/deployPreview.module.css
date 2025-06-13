@@ -41,6 +41,4 @@
   bottom: calc(var(--posY) * 1px);
   right: calc(var(--posX) * 1px);
   z-index: 5;
-}
-
-/*# sourceMappingURL=deployPreview.module.css.map */
+} /*# sourceMappingURL=deployPreview.module.css.map */

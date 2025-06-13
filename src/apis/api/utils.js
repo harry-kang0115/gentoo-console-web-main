@@ -1,5 +1,13 @@
 import { format, isValid, parseISO } from 'date-fns';
 
+export const debounce = (fn, delay) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+};
+
 export const getFormattedDate = (date = new Date(), type = 'full') => {
   // type: 'full', 'semi'
   const refDate = new Date(date);

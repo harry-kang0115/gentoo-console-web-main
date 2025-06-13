@@ -12,6 +12,7 @@
 }
 .Experiment__MinHeightWrap {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   min-height: 800px;
   display: flex;
@@ -68,6 +69,4 @@
   display: flex;
   width: 169px;
   height: 44px;
-}
-
-/*# sourceMappingURL=experiment.module.css.map */
+} /*# sourceMappingURL=experiment.module.css.map */

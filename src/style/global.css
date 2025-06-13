@@ -36,7 +36,7 @@ body,
 html {
   width: 100vw;
   height: 100vh;
-  font-family: "pretendard", sans-serif;
+  font-family: "pretendard";
   margin: 0;
   overflow-x: hidden;
   color: #222222;
@@ -466,14 +466,6 @@ ol {
   width: 100%;
 }
 
-/* global.css에 추가 */
-.bg-hover-gray {
-  transition: background 0.15s;
-}
-.bg-hover-gray:hover {
-  background: #f3f4f6;
-}
-
 /* width와 height는 스크롤바의 크기를 지정합니다. */
 /* thumb-radius는 스크롤바 위아래 버튼의 크기를 지정합니다. */
 /* track-color는 스크롤바 바탕 색상을 지정합니다. */
@@ -499,25 +491,6 @@ ol {
 
 ::-webkit-scrollbar-thumb:active {
   background-color: rgba(0, 0, 0, 0);
-}
-
-.show-scrollbar {
-  &::-webkit-scrollbar {
-    width: 8px !important;
-    background: #f0f0f0 !important;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: #c0c0c0 !important;
-    border-radius: 8px !important;
-  }
-  &::-webkit-scrollbar-thumb:hover {
-    background: #b0b0b0 !important;
-  }
-  &::-webkit-scrollbar-track {
-    background: #f0f0f0 !important;
-  }
-  scrollbar-width: thin !important;
-  scrollbar-color: #c0c0c0 #f0f0f0 !important;
 }
 
 g:focus,

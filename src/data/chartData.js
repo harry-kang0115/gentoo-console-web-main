@@ -503,7 +503,9 @@ export const DBLineGraphL_CustomTooltip = (w, seriesIndex, formattedX, formatted
     '<div style="width: 14px; height: 14px; border-radius: 4px; background:' +
     colors[0] +
     ';"></div>' +
-    '<p style="font-size: 12px; color: #666666; font-weight: 600">총 장바구니 담기 건수</p>' +
+    '<p style="font-size: 12px; color: #666666; font-weight: 600">' +
+    w.config.series[0].legend +
+    '</p>' +
     '</div>' +
     '<p style="font-size: 12px; color: #222222; font-weight: 600">' +
     formattedYs[0] +
@@ -514,7 +516,9 @@ export const DBLineGraphL_CustomTooltip = (w, seriesIndex, formattedX, formatted
     '<div style="width: 14px; height: 14px; border-radius: 4px; background: ' +
     colors[1] +
     ';"></div>' +
-    '<p style="font-size: 12px; color: #666666; font-weight: 600">총 구매건수</p>' +
+    '<p style="font-size: 12px; color: #666666; font-weight: 600">' +
+    w.config.series[1].legend +
+    '</p>' +
     '</div>' +
     '<p style="font-size: 12px; color: #222222; font-weight: 600">' +
     formattedYs[1] +

@@ -8,6 +8,7 @@ import {
   fetchGuildlineTemplates,
   fetchGuildlineTemplateDetail,
 } from '../../apis/api/guildlines/api';
+import { useTranslation } from 'react-i18next';
 
 const DEFAULT_TEMPLATE = {
   id: 0,
@@ -22,12 +23,12 @@ export const CreateGuidelineModal = (props) => {
     editingPrompt,
     setEditingPrompt,
     updateEditingPrompt,
-    resetEditingPrompt,
     isPromptModalOpen,
     closePromptModal,
     updateGuildlineMutation,
     basicGuideline,
   } = props;
+  const { t } = useTranslation();
   const isEditingPrompt = editingPrompt.type !== '';
   const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
 
@@ -55,18 +56,19 @@ export const CreateGuidelineModal = (props) => {
       title={
         <>
           <img src='/img/units/onboarding-title.png' width={24} height={24} alt='test-title' />
-          <p className='h4 fc-gray-700'>가이드라인 추가</p>
+          <p className='h4 fc-gray-700'>{t('customPrompt.addGuidelines')}</p>
         </>
       }
       headerChildren={
-        !isEditingPrompt && <AddButton text='직접 입력하기' onClick={handlePromptDirectInput} />
+        !isEditingPrompt && (
+          <AddButton text={t('customPrompt.directInput')} onClick={handlePromptDirectInput} />
+        )
       }
     >
       {isEditingPrompt ? (
         <GuidelineEditor
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
-          resetEditingPrompt={resetEditingPrompt}
           closePromptModal={closePromptModal}
           updateGuildlineMutation={updateGuildlineMutation}
           basicGuideline={basicGuideline}
@@ -84,6 +86,7 @@ export const CreateGuidelineModal = (props) => {
 
 export const PromptTemplates = (props) => {
   const { promptTemplates, updateEditingPrompt, basicGuideline } = props;
+  const { t } = useTranslation();
   const basicPromptTemplates = promptTemplates?.filter(
     (template) => template?.type === 'company' || template?.type === 'persona',
   );
@@ -115,12 +118,10 @@ export const PromptTemplates = (props) => {
   return (
     <div style={{ padding: '10px 24px' }}>
       <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-        가이드라인 템플릿
+        {t('customPrompt.guidelineTemplate')}
       </p>
       <div className='spacing-16' />
-      <p className='h7 fc-gray-600'>
-        자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다
-      </p>
+      <p className='h7 fc-gray-600'>{t('customPrompt.templateDesc')}</p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
       {/* <div>
@@ -141,7 +142,7 @@ export const PromptTemplates = (props) => {
       {/* <div className='spacing-16' /> */}
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          대화 지침
+          {t('customPrompt.conversationGuide')}
         </p>
         <div className={customPromptStyle.TemplateCardGrid}>
           {productPromptTemplates?.map((template, index) => (
@@ -157,7 +158,7 @@ export const PromptTemplates = (props) => {
       <div className='spacing-16' />
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          자주 묻는 질문
+          {t('customPrompt.faq')}
         </p>
         <div className={customPromptStyle.TemplateCardGrid}>
           {csPromptTemplates?.map((template, index) => (

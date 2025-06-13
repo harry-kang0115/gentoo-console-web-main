@@ -145,7 +145,47 @@
     "companyContentPlaceholder": "회사 소개를 입력해 주세요",
     "personaContentPlaceholder": "페르소나를 입력해 주세요",
     "editorTitlePlaceholder": "펭귄 스위치는 어린이용인가요?",
-    "editorContentPlaceholder": "펭귄 스위치는 어린이와 성인 모두에게 적합하며 다양한 게임을 제공합니다.\n∙ 펭귄 런과 펭귄 점프 외에도 피트니스 게임도 있어, 모든 연령대에 유용한 제품입니다."
+    "editorContentPlaceholder": "펭귄 스위치는 어린이와 성인 모두에게 적합하며 다양한 게임을 제공합니다.\n∙ 펭귄 런과 펭귄 점프 외에도 피트니스 게임도 있어, 모든 연령대에 유용한 제품입니다.",
+    "basicSettings": "기본 설정",
+    "companyIntro": "회사 소개",
+    "personaIntro": "페르소나 설정",
+    "addCompanyIntro": "회사 소개를 추가해주세요",
+    "addPersonaIntro": "페르소나를 추가해주세요",
+    "guidelines": "가이드라인",
+    "addGuidelines": "가이드라인을 추가해주세요",
+    "guidelineCount": "0/52",
+    "guidelineDesc1": "젠투 에이전트는 상품 데이터와 기본 설정, 가이드라인을 참고하여 답변합니다",
+    "guidelineDesc2": "기본 설정, 가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다",
+    "addGuideline": "가이드라인 추가",
+    "directInput": "직접 입력하기",
+    "guidelineTemplate": "가이드라인 템플릿",
+    "templateDesc": "자주 사용하는 템플릿을 통해 쉽게 가이드라인을 추가할 수 있습니다",
+    "conversationGuide": "대화 지침",
+    "faq": "자주 묻는 질문",
+    "templates": {
+      "categoryGuide": "카테고리별 필수 안내 사항",
+      "cautionInResponse": "답변 내 주의문구 포함",
+      "clothingSize": "의류 사이즈 안내",
+      "keywordFollowUp": "후속 질문을 통한 추천 상품 구체화",
+      "promotionCaution": "프로모션 안내 시 주의사항",
+      "promotionInfo": "프로모션 정보",
+      "productLineup": "제품 라인업 안내",
+      "noInfo": "고객의 질문과 관련된 정확한 정보가 없는 경우",
+      "keyTerms": "주요 용어 정리",
+      "shipping": "배송",
+      "return": "반품",
+      "refund": "환불",
+      "customerService": "고객센터",
+      "payment": "결제",
+      "phoneCall": "유선 전화 연결",
+      "asInquiry": "A/S 문의",
+      "signupGuide": "회원가입 안내"
+    },
+    "category": "카테고리",
+    "title": "제목",
+    "content": "내용",
+    "instruction": "Instruction",
+    "companyIntroduction": "회사 소개"
   },
   "designMode": {
     "titleStep1": "채팅창 설정",
@@ -220,6 +260,7 @@
     "recommendedProductClickRateTip": "젠투가 추천한 상품을 사용자가 클릭한 비율",
     "purchaseAndCart": "구매, 장바구니 건수",
     "purchaseAndCartTip": "비회원 상태에서 상품 탐색 후 로그인하여 장바구니 담기 또는 결제를 진행한 경우 성과로 집계되지만, 비회원 상태에서 장바구니 담기 또는 결제를 진행하면 집계되지 않음",
+    "purchaseAndCartTipforShopify": "Shopify에서는 add-to-cart 데이터를 확인할 수 없습니다",
     "explore": "탐색",
     "exploreTip": "사용자가 직접 선택한 상품 상세 페이지에서 젠투와 대화한 후 발생한 구매·장바구니 담기 건수",
     "recommend": "추천",
@@ -258,12 +299,16 @@
     "downloadData": "데이터 다운로드",
     "chatList": "대화 목록",
     "totalCount": "총 {{count}}개",
+    "dialogueCount": "대화 {{count}}건",
     "lastChat": "마지막 대화",
     "chatUserId": "대화 유저 아이디",
     "chatContent": "대화 내용",
     "noChat": "조건에 맞는 대화 목록이 없습니다.",
     "pdpEnter": "상세 페이지로 진입했습니다.",
-    "noResponse": "응답이 생성되지 않았습니다."
+    "noResponse": "응답이 생성되지 않았습니다.",
+    "maxRange": "최대 1개월까지 조회할 수 있습니다.",
+    "clicked": "클릭",
+    "productClicked": "추천 상품 클릭됨"
   },
   "experiment": {
     "featureSettings": "기능 설정",
@@ -425,15 +470,16 @@
     "errorMessage": {
       "error": "오류가 발생했습니다. 잠시후 다시 시도해주세요.",
       "loading": "인공지능 점원 젠투가 만들어지는 동안, 예시 에이전트를 사용해 보세요",
-      "expired": "체험 기간이 종료되어 사용이 불가합니다. ‘유료 전환 신청하기’ 버튼을 통해 활성화할 수 있습니다",
+      "expired": "체험 기간이 종료되어 사용이 불가합니다. '유료 전환 신청하기' 버튼을 통해 활성화할 수 있습니다",
       "deployed": "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
       "dataTraining": "데이터 학습이 끝나면 실험실 기능을 활성화할 수 있습니다"
     },
     "cta": {
       "leave": "나가기",
-      "cancel": "취소",
-      "save": "저장",
-      "next": "다음"
+      "cancel": "취소하기",
+      "save": "저장하기",
+      "next": "다음",
+      "apply": "적용하기"
     }
   }
 }

@@ -31,7 +31,7 @@ const options = [
 
 export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { editingPrompt, resetEditingPrompt, updateGuildlineMutation, basicGuideline } = props;
+  const { editingPrompt, closePromptModal, updateGuildlineMutation, basicGuideline } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -43,13 +43,13 @@ export const GuidelineEditor = (props) => {
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
   const contentTitle = isBasicGuideline
     ? promptInput?.type === 'company'
-      ? '회사 소개'
-      : '페르소나'
-    : '내용';
+      ? t('customPrompt.companyIntro')
+      : t('customPrompt.persona')
+    : t('customPrompt.content');
   const contentPlaceholder = isBasicGuideline
     ? promptInput?.type === 'company'
-      ? t('customPrompt.companyContentPlaceholder')
-      : t('customPrompt.personaContentPlaceholder')
+      ? t('customPrompt.addCompanyIntro')
+      : t('customPrompt.addPersonaIntro')
     : t('customPrompt.editorContentPlaceholder');
 
   const handleChangeEditorTextArea = (e) => {
@@ -79,24 +79,24 @@ export const GuidelineEditor = (props) => {
   };
 
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
       {!isBasicGuideline && (
         <>
           <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-            카테고리
+            {t('customPrompt.category')}
           </p>
           <div className='spacing-12' />
           <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
           <div className='spacing-12' />
           <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-            제목
+            {t('customPrompt.title')}
           </p>
           <div className='spacing-12' />
           <textarea
             id={CONFIG.condition.label}
             placeholder={t('customPrompt.editorTitlePlaceholder')}
             value={promptInput?.condition}
-            className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+            className={`${unitsStyle.SquaredAccodianList__Textarea}`}
             style={{ height: '45px', resize: 'none' }}
             onChange={handleChangeEditorTextArea}
             maxLength='100'
@@ -112,14 +112,14 @@ export const GuidelineEditor = (props) => {
         id={CONFIG.answer.label}
         placeholder={contentPlaceholder}
         value={promptInput?.answer}
-        className={`${unitsStyle.SquaredAccodianList__Textarea} textarea`}
+        className={`${unitsStyle.SquaredAccodianList__Textarea}`}
         style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
       />
       <div className='spacing-16' />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
-        <CancelButton onClick={resetEditingPrompt} />
+        <CancelButton onClick={closePromptModal} />
         <ApplyButton enableSave={enableSave} onClick={handleSaveEditor} />
       </div>
     </div>

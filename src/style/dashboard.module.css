@@ -18,6 +18,7 @@
 }
 
 .Setting__Wrapper {
+  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: start;
@@ -34,6 +35,7 @@
 }
 .Setting__DownloadCta {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   justify-content: center;
@@ -89,12 +91,14 @@
 }
 .DBGraphL__Header__TitleText {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 }
 .DBGraphL__Header__TextToggle {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   justify-content: center;
@@ -106,6 +110,7 @@
 .DBGraphL__Header__TextToggleItem__inactive,
 .DBGraphL__Header__TextToggleItem__active {
   display: inline-flex;
+  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   justify-content: center;
@@ -129,6 +134,7 @@
 .DBGraphL__TextWrap {
   display: flex;
   width: 35%;
+  min-width: -moz-fit-content;
   min-width: fit-content;
   flex-direction: column;
   align-items: center;
@@ -162,6 +168,7 @@
 }
 .DBGraphL__Legend {
   display: flex;
+  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   padding: 12px;
@@ -181,6 +188,4 @@
 }
 .DBGraphL__Marker__purchase {
   background: #0025e4;
-}
-
-/*# sourceMappingURL=dashboard.module.css.map */
+} /*# sourceMappingURL=dashboard.module.css.map */

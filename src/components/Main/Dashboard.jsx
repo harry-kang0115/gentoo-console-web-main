@@ -400,12 +400,15 @@ const Dashboard = () => {
           <div className={dashboardStyle.DBGraphL__Header__TitleText}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <p className='h4 fc-gray-800'>{t('dashboard.purchaseAndCart')}</p>
-              {partnerType === 'shopify' && (
-                <p className='h6 fc-gray-500'>add-to-cart data not avaliable in Shopify</p>
-              )}
             </div>
             <div className='spacing-4' />
-            <CustomTooltip tipText={t('dashboard.purchaseAndCartTip')} />
+            <CustomTooltip
+              tipText={
+                partnerType === 'shopify'
+                  ? t('dashboard.purchaseAndCartTipforShopify')
+                  : t('dashboard.purchaseAndCartTip')
+              }
+            />
           </div>
           <div className={dashboardStyle.DBGraphL__Header__TextToggle}>
             <div
