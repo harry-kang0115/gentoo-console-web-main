@@ -1,5 +1,6 @@
 import InfiniteScroll from 'react-infinite-scroll-component';
 import anlStyle from '../../style/analytics.module.scss';
+import { getFormattedDateTime } from '../../apis/api/utils';
 
 const DialogueSummaryList = (props) => {
   const {
@@ -85,7 +86,7 @@ const DialogueSummaryList = (props) => {
                   }}
                 >
                   <p>
-                    {t('analytics.lastChat')} {dialogue.lastDialogueTime}
+                    {t('analytics.lastChat')} {getFormattedDateTime(dialogue.lastDialogueTime)}
                   </p>
                   <p>
                     {t('analytics.chatUserId')}

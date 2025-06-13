@@ -1,15 +1,9 @@
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
+import { getFormattedDateTime } from '../../apis/api/utils';
 
 const DialogueDetailList = (props) => {
-  const {
-    dialogueDetailsList,
-    dialogueDetailsCount,
-    isLoading,
-    isSuccess,
-    t,
-    getFormattedDateTime,
-  } = props;
+  const { dialogueDetailsList, dialogueDetailsCount, isLoading, isSuccess, t } = props;
 
   return (
     <section className={anlStyle.Analytics__DialogueContent}>
@@ -28,12 +22,7 @@ const DialogueDetailList = (props) => {
         )}
         {isSuccess &&
           dialogueDetailsList?.map((dialogue) => (
-            <DialogueMessage
-              key={dialogue.dialogueId}
-              dialogue={dialogue}
-              t={t}
-              getFormattedDateTime={getFormattedDateTime}
-            />
+            <DialogueMessage key={dialogue.dialogueId} dialogue={dialogue} t={t} />
           ))}
       </div>
     </section>
@@ -54,7 +43,7 @@ const MarkdownComponents = {
 };
 
 const DialogueMessage = (props) => {
-  const { dialogue, t, getFormattedDateTime } = props;
+  const { dialogue, t } = props;
 
   return (
     <div className={anlStyle.Analytics__DialogueContent__List__Item}>
@@ -97,19 +86,13 @@ const DialogueMessage = (props) => {
           </p>
         </div>
       </div>
-      {dialogue.items?.length > 0 && (
-        <DialogueMessageProductList
-          items={dialogue.items}
-          t={t}
-          getFormattedDateTime={getFormattedDateTime}
-        />
-      )}
+      {dialogue.items?.length > 0 && <DialogueMessageProductList items={dialogue.items} t={t} />}
     </div>
   );
 };
 
 const DialogueMessageProductList = (props) => {
-  const { items, t, getFormattedDateTime } = props;
+  const { items, t } = props;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'row', gap: '12px' }}>
@@ -153,15 +136,24 @@ const DialogueMessageProductList = (props) => {
             >
               {item.itemName}
             </p>
-            <p
-              style={{
-                fontSize: '12px',
-                textAlign: 'left',
-              }}
-            >
-              {item?.clickedAtUtc &&
-                `${t('analytics.clicked')} ${getFormattedDateTime(item?.clickedAtUtc)}`}
-            </p>
+            {item?.clickedAtUtc && (
+              <span
+                style={{
+                  display: 'inline-block',
+                  background: '#F3F4F6',
+                  color: '#4B5563',
+                  borderRadius: '8px',
+                  padding: '2px 8px',
+                  width: 'fit-content',
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  verticalAlign: 'middle',
+                  marginTop: '2px',
+                }}
+              >
+                {t('analytics.clicked')}
+              </span>
+            )}
           </div>
         </div>
       ))}
