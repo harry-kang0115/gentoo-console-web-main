@@ -61,6 +61,15 @@ export function useDialogueDetailsQuery({ selectedUserId, shopId }) {
         limit: 1000,
         offset: 0,
       }),
+    select: (data) => {
+      if (!data || !data.details) return data;
+      return {
+        ...data,
+        details: [...data.details].sort(
+          (a, b) => new Date(a.createdTimeUtc) - new Date(b.createdTimeUtc),
+        ),
+      };
+    },
     staleTime: 1000 * 60 * 5,
     cacheTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
