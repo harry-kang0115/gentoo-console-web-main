@@ -300,9 +300,14 @@ const Analytics = () => {
                         </p>
                       )}
                     </div>
-                    <p className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}>
-                      {getFormattedDateTime(dialogue.createdTimeUtc)}
-                    </p>
+                    <div
+                      className={anlStyle.Analytics__DialogueContent__List__Item__Assistant__Time}
+                    >
+                      <p>{getFormattedDateTime(dialogue.createdTimeUtc)}</p>
+                      <p style={{ fontWeight: 700 }}>
+                        {dialogue.hasClick ? t('analytics.productClicked') : null}
+                      </p>
+                    </div>
                   </div>
                   {dialogue.items.length > 0 && (
                     <div
