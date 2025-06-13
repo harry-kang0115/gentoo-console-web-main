@@ -40,10 +40,17 @@ const DialogueDetailList = (props) => {
   );
 };
 
-const IgnoreMarkdownLink = {
+const MarkdownComponents = {
   a: ({ node, ...props }) => (
     <span style={{ color: 'inherit', textDecoration: 'none' }}>{props.children}</span>
   ),
+  ul: ({ node, ...props }) => (
+    <ul style={{ margin: '8px 0 8px 18px', paddingLeft: 6, listStyleType: 'disc' }}>
+      {props.children}
+    </ul>
+  ),
+  li: ({ node, ...props }) => <li style={{ marginBottom: 4, fontSize: 14 }}>{props.children}</li>,
+  strong: ({ node, ...props }) => <strong>{props.children}</strong>,
 };
 
 const DialogueMessage = (props) => {
@@ -54,7 +61,7 @@ const DialogueMessage = (props) => {
       <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
         {dialogue.reqContent ? (
           <div className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
-            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.reqContent}</ReactMarkdown>
+            <ReactMarkdown components={MarkdownComponents}>{dialogue.reqContent}</ReactMarkdown>
           </div>
         ) : (
           <p
@@ -76,7 +83,7 @@ const DialogueMessage = (props) => {
           }}
         >
           {dialogue.resContent ? (
-            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.resContent}</ReactMarkdown>
+            <ReactMarkdown components={MarkdownComponents}>{dialogue.resContent}</ReactMarkdown>
           ) : (
             <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
               {t('analytics.noResponse')}
