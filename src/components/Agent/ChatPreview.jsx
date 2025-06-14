@@ -5,6 +5,7 @@ import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
 import { useTranslation } from 'react-i18next';
+import LightCircle from '../Units/LightCircle';
 
 export const ChatPreview = () => {
   const { t } = useTranslation();
@@ -13,6 +14,7 @@ export const ChatPreview = () => {
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
   const navigate = useNavigate();
+  const mode = sessionStorage.getItem('mode');
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -109,10 +111,13 @@ export const ChatPreview = () => {
             <iframe
               title='chat-preview-mobile'
               className={chatPreviewStyle.ChatPreview__Block__iframe}
+              // src={
+              //   initializeState > 1
+              //     ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+              //     : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
+              // }
               src={
-                initializeState > 1
-                  ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
-                  : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
+                  `https://accio-webclient-git-gent-3585-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
               }
               // src={initializeState > 1 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
             />

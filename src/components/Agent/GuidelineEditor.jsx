@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import unitsStyle from '../../style/units.module.css';
 import { ApplyButton } from '../Units/ApplyButton';
 import { CancelButton } from '../Units/CancelButton';
@@ -29,9 +29,10 @@ const options = [
   { value: 'cs', label: 'CS' },
 ];
 
+
 export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { editingPrompt, closePromptModal, updateGuildlineMutation, basicGuideline } = props;
+  const { editingPrompt, closePromptModal, updateGuildlineMutation, basicGuideline, isAdminMode } = props;
   const [promptInput, setPromptInput] = useState({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -39,24 +40,26 @@ export const GuidelineEditor = (props) => {
     answer: editingPrompt?.exampleText,
     activated: true,
   });
+  const [contentStream, setContentStream] = useState('');
+  const [titleStream, setTitleStream] = useState('');
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
   const contentTitle = isBasicGuideline
-    ? promptInput?.type === 'company'
-      ? t('customPrompt.companyIntro')
-      : t('customPrompt.persona')
-    : t('customPrompt.content');
+  ? promptInput?.type === 'company'
+  ? t('customPrompt.companyIntro')
+  : t('customPrompt.persona')
+  : t('customPrompt.content');
   const contentPlaceholder = isBasicGuideline
-    ? promptInput?.type === 'company'
-      ? t('customPrompt.addCompanyIntro')
-      : t('customPrompt.addPersonaIntro')
-    : t('customPrompt.editorContentPlaceholder');
-
+  ? promptInput?.type === 'company'
+  ? t('customPrompt.addCompanyIntro')
+  : t('customPrompt.addPersonaIntro')
+  : t('customPrompt.editorContentPlaceholder');
+  
   const handleChangeEditorTextArea = (e) => {
     const { id, value } = e.target;
     setPromptInput({ ...promptInput, [id]: value });
   };
-
+  
   const handleSaveEditor = () => {
     const promptSettinType = switchGuildlineTypeForMutation(promptInput?.type);
     const payload = {
@@ -70,41 +73,87 @@ export const GuidelineEditor = (props) => {
       prevPersona: basicGuideline?.persona,
     });
   };
-
+  
   const handleChangePromptType = (type) => {
     setPromptInput((prev) => ({
       ...prev,
       type,
     }));
   };
-
+  
+  useEffect(() => {
+    const handler = (event) => {
+      if (event.data.type === 'guidelineContent') {
+        console.log('event.data.content @ GuidelineEditor', event.data.content);
+        setContentStream((prev) => {
+          const newContent = prev + event.data.content;
+          setPromptInput((old) => ({
+            ...old,
+            answer: newContent,
+          }));
+          return newContent;
+        });
+      }
+      if (event.data.type === 'guidelineTitle') {
+        console.log('event.data.title @ GuidelineEditor', event.data.title);
+        setTitleStream((prev) => {
+          const newTitle = prev + event.data.title;
+          setPromptInput((old) => ({
+            ...old,
+            condition: newTitle,
+          }));
+          return newTitle;
+        });
+      }
+    };
+    window.addEventListener('message', handler);
+    return () => window.removeEventListener('message', handler);
+  }, []);
+  
   return (
     <div style={{ position: 'relative' }}>
       {!isBasicGuideline && (
-        <>
-          <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-            {t('customPrompt.category')}
-          </p>
-          <div className='spacing-12' />
-          <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
-          <div className='spacing-12' />
-          <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
-            {t('customPrompt.title')}
-          </p>
-          <div className='spacing-12' />
-          <textarea
-            id={CONFIG.condition.label}
-            placeholder={t('customPrompt.editorTitlePlaceholder')}
-            value={promptInput?.condition}
-            className={`${unitsStyle.SquaredAccodianList__Textarea}`}
-            style={{ height: '45px', resize: 'none' }}
-            onChange={handleChangeEditorTextArea}
-            maxLength='100'
-          />
-        </>
+        <TemplateGuidelineEditor promptInput={promptInput} handleChangeEditorTextArea={handleChangeEditorTextArea} contentTitle={contentTitle} contentPlaceholder={contentPlaceholder} closePromptModal={closePromptModal} enableSave={enableSave} handleSaveEditor={handleSaveEditor} />
       )}
       <div className='spacing-12' />
+      <BasicGuidelineEditor promptInput={promptInput} handleChangeEditorTextArea={handleChangeEditorTextArea} handleChangePromptType={handleChangePromptType} contentTitle={contentTitle} contentPlaceholder={contentPlaceholder} closePromptModal={closePromptModal} enableSave={enableSave} handleSaveEditor={handleSaveEditor} />
+    </div>
+  );
+};
+
+const TemplateGuidelineEditor = (props) => {
+  const { t } = useTranslation();
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor } = props;
+  return (
+    <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        {t('customPrompt.category')}
+      </p>
+      <div className='spacing-12' />
+      <Select options={options} value={promptInput?.type} onChange={handleChangePromptType} />
+      <div className='spacing-12' />
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+        {t('customPrompt.title')}
+      </p>
+      <div className='spacing-12' />
+      <textarea
+        id={CONFIG.condition.label}
+        placeholder={t('customPrompt.editorTitlePlaceholder')}
+        value={promptInput?.condition}
+        className={`${unitsStyle.SquaredAccodianList__Textarea}`}
+        style={{ height: '45px', resize: 'none' }}
+        onChange={handleChangeEditorTextArea}
+        maxLength='100'
+      />
+    </>
+  )
+}
+
+const BasicGuidelineEditor = (props) => {
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor } = props;
+  return (
+    <>
+     <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
         {contentTitle}
       </p>
       <div className='spacing-12' />
@@ -122,6 +171,6 @@ export const GuidelineEditor = (props) => {
         <CancelButton onClick={closePromptModal} />
         <ApplyButton enableSave={enableSave} onClick={handleSaveEditor} />
       </div>
-    </div>
-  );
-};
+    </>
+  )
+}

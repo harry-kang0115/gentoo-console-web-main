@@ -27,6 +27,7 @@ export const CreateGuidelineModal = (props) => {
     closePromptModal,
     updateGuildlineMutation,
     basicGuideline,
+    isAdminMode,
   } = props;
   const { t } = useTranslation();
   const isEditingPrompt = editingPrompt.type !== '';
@@ -47,6 +48,8 @@ export const CreateGuidelineModal = (props) => {
       type: 'product',
     }));
   };
+
+  console.log('isAdminMode @ CreateGuidelineModal', isAdminMode);
 
   return (
     <Modal
@@ -70,6 +73,7 @@ export const CreateGuidelineModal = (props) => {
           closePromptModal={closePromptModal}
           updateGuildlineMutation={updateGuildlineMutation}
           basicGuideline={basicGuideline}
+          isAdminMode={isAdminMode}
         />
       ) : (
         <PromptTemplates

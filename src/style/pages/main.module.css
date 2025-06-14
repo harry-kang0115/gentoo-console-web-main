@@ -119,7 +119,7 @@
 }
 .Main__List__SubLabel__Content, .Main__List__SubLabel__Content__selected {
   width: 100%;
-  padding: 16px 8px 16px 56px;
+  padding: 8px 8px 8px 56px;
   display: flex;
   align-items: center;
   justify-content: flex-start;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
@@ -9,6 +9,8 @@ import Onboarding from '../Units/Onboarding';
 import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
+import { GuidelineEditor } from './GuidelineEditor';
+import LightCircle from '../Units/LightCircle';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -23,6 +25,7 @@ const INITIAL_EDITING_PROMPT = {
 
 export const AgentBuilder = () => {
   const { t } = useTranslation();
+  const { mode } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -31,6 +34,7 @@ export const AgentBuilder = () => {
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
   const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
+  const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -104,6 +108,10 @@ export const AgentBuilder = () => {
   };
 
   useEffect(() => {
+    setIsAdminMode(mode === 'admin');
+  }, [mode]);
+
+  useEffect(() => {
     window.addEventListener('message', (e) => {
       if (e.data.type === 'chatLog') {
         setNetworkLog((prev) => [...prev, e.data.chatLog]);
@@ -175,10 +183,13 @@ export const AgentBuilder = () => {
           <iframe
             title='chat-preview-mobile'
             className={chatPreviewStyle.ChatPreview__Block__iframe}
+            // src={
+            //   initializeState > 1
+            //     ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
+            //     : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
+            // }
             src={
-              initializeState > 1
-                ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
-                : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
+              `https://accio-webclient-git-gent-3585-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
             }
             // src={initializeState > 1 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
           />
@@ -209,19 +220,52 @@ export const AgentBuilder = () => {
     // }
   };
 
+  // getChatPreview()는 한 번만 렌더링
+  const chatPreview = getChatPreview();
+
   return (
-<div className={agentStyle.AgentBuilder__Container}>
-      <GuidelineContainer
-        guildlines={guildlines}
-        openPromptModal={openPromptModal}
-        editingPrompt={editingPrompt}
-        setEditingPrompt={setEditingPrompt}
-        updateEditingPrompt={updateEditingPrompt}
-        updateGuildlineMutation={updateGuildlineMutation}
-        deleteGuildlineMutation={deleteGuildlineMutation}
-        isUnderWidthLimit={isUnderWidthLimit}
-      />
-      {getChatPreview()}
+    <div
+      className={
+        agentStyle.AgentBuilder__Container + ' ' +
+        (isAdminMode ? 'admin-mode' : 'user-mode')
+      }
+    >
+      {/* Left: GuidelineContainer */}
+      <div
+        className={[
+          agentStyle.AgentBuilder__Pane,
+          agentStyle['AgentBuilder__Pane--left'],
+          isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--left'] : agentStyle['AgentBuilder__Pane--visible']
+        ].join(' ')}
+      >
+        <GuidelineContainer
+          guildlines={guildlines}
+          openPromptModal={openPromptModal}
+          editingPrompt={editingPrompt}
+          setEditingPrompt={setEditingPrompt}
+          updateEditingPrompt={updateEditingPrompt}
+          updateGuildlineMutation={updateGuildlineMutation}
+          deleteGuildlineMutation={deleteGuildlineMutation}
+          isUnderWidthLimit={isUnderWidthLimit}
+        />
+      </div>
+      {/* Center: ChatPreview */}
+      <div className={[
+        agentStyle.AgentBuilder__Pane,
+        agentStyle['AgentBuilder__Pane--center'],
+        isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
+      ].join(' ')}>
+        <LightCircle type={mode} />
+        {chatPreview}
+      </div>
+      {/* Right: GuidelineWindow */}
+      <div className={[
+        agentStyle.AgentBuilder__Pane,
+        agentStyle['AgentBuilder__Pane--right'],
+        !isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--right'] : agentStyle['AgentBuilder__Pane--visible']
+      ].join(' ')}>
+        <GuidelineEditor isAdminMode={isAdminMode} />
+      </div>
       {isPromptModalOpen && (
         <CreateGuidelineModal
           editingPrompt={editingPrompt}
@@ -232,6 +276,7 @@ export const AgentBuilder = () => {
           closePromptModal={closePromptModal}
           updateGuildlineMutation={updateGuildlineMutation}
           basicGuideline={basicGuideline}
+          isAdminMode={isAdminMode}
         />
       )}
       {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
