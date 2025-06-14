@@ -21,8 +21,8 @@ const DialogueDetailList = (props) => {
           </div>
         )}
         {isSuccess &&
-          dialogueDetailsList?.map((dialogue) => (
-            <DialogueMessage key={dialogue.dialogueId} dialogue={dialogue} t={t} />
+          dialogueDetailsList?.map((dialogue, index) => (
+            <DialogueMessage key={`${index}-${dialogue.dialogueId}`} dialogue={dialogue} t={t} />
           ))}
       </div>
     </section>
@@ -44,7 +44,6 @@ const MarkdownComponents = {
 
 const DialogueMessage = (props) => {
   const { dialogue, t } = props;
-
   return (
     <div className={anlStyle.Analytics__DialogueContent__List__Item}>
       <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
