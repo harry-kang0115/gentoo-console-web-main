@@ -5,7 +5,6 @@ import { fetchExperimentInfo } from '../apis/services/create/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
-import ZendeskController from '../components/ZendeskController';
 import loginStyle from '../style/login.module.css';
 import { useTranslation } from 'react-i18next';
 

@@ -1857,5 +1857,18 @@
 .ZendeskController__Container:hover {
   background: #e1e1e1;
 }
+.ZendeskController__Title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ZendeskController__Title__Label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #103b9c;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
 
 /*# sourceMappingURL=units.module.css.map */

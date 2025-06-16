@@ -4,7 +4,6 @@ import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
 import { TopNav } from '../Main/TopNav';
 import ScrollToTop from '../Units/ScrollToTop';
-import ZendeskController from '../ZendeskController';
 import { useTranslation } from 'react-i18next';
 
 const Setting = () => {

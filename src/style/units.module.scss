@@ -2270,7 +2270,7 @@
     &__Container {
         width: 100%;
         height: fit-content;
-        border: 1px solid #e1e1e1;
+        border: 1px solid $color-gray-300;
         border-radius: 10px;
         display: flex;
         cursor: pointer;
@@ -2278,10 +2278,25 @@
         align-items: flex-start;
         justify-content: center;
         flex-direction: column;
-        background: #efefef;
+        background: $color-gray-200;
 
         &:hover {
-            background: #e1e1e1;
+            background: $color-gray-300;
+        }
+    }
+
+    &__Title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &__Label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $color-prim-900;
+            padding: 4px 8px;
+            border-radius: 8px;
         }
     }
 }
