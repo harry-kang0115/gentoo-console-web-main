@@ -21,40 +21,42 @@ const AnalyticsHeader = (props) => {
   } = props;
   return (
     <section className={anlStyle.Analytics__ControlPanel}>
-      <div>
-        <p className='h6 fc-gray-600'>{t('analytics.dateSetting')}</p>
-        <div className='spacing-8' />
-        <DateRangePicker
-          startDate={startDate}
-          endDate={endDate}
-          setStartDate={setStartDate}
-          setEndDate={setEndDate}
-          hasMaxRange={true}
-        />
-      </div>
-      <div className={anlStyle.Analytics__Conversion}>
-        <p className='h6 fc-gray-600'>{t('analytics.chatFilter')}</p>
-        <div className='spacing-8' />
-        <DropdownCheckbox
-          options={FILTER_OPTIONS}
-          optionValues={filterValues}
-          setOptionValues={setFilterValues}
-          selectedChannels={selectedFilterOptions}
-          setSelectedChannels={setSelectedFilterOptions}
-        />
-      </div>
-      <div style={{ width: '30%' }}>
-        <p className='h6 fc-gray-600'>{t('analytics.searchInput')}</p>
-        <div className='spacing-8' />
-        <div style={{ position: 'relative', alignItems: 'center' }}>
-          <TextFilter value={inputValue} onChange={handleInputChange} style={{ width: '100%' }} />
-          <img
-            src='/img/units/magnifying-glass.png'
-            width={18}
-            height={18}
-            style={{ position: 'absolute', right: '48px', top: '12px' }}
-            alt='magnifying-glass'
+      <div style={{ display: 'flex', width: '100%', gap: '24px' }}>
+        <div>
+          <p className='h6 fc-gray-600'>{t('analytics.dateSetting')}</p>
+          <div className='spacing-8' />
+          <DateRangePicker
+            startDate={startDate}
+            endDate={endDate}
+            setStartDate={setStartDate}
+            setEndDate={setEndDate}
+            hasMaxRange={true}
           />
+        </div>
+        <div className={anlStyle.Analytics__Conversion}>
+          <p className='h6 fc-gray-600'>{t('analytics.chatFilter')}</p>
+          <div className='spacing-8' />
+          <DropdownCheckbox
+            options={FILTER_OPTIONS}
+            optionValues={filterValues}
+            setOptionValues={setFilterValues}
+            selectedChannels={selectedFilterOptions}
+            setSelectedChannels={setSelectedFilterOptions}
+          />
+        </div>
+        <div style={{ width: '280px' }}>
+          <p className='h6 fc-gray-600'>{t('analytics.searchInput')}</p>
+          <div className='spacing-8' />
+          <div style={{ position: 'relative', alignItems: 'center' }}>
+            <TextFilter value={inputValue} onChange={handleInputChange} style={{ width: '100%' }} />
+            <img
+              src='/img/units/magnifying-glass.png'
+              width={18}
+              height={18}
+              style={{ position: 'absolute', right: '48px', top: '12px' }}
+              alt='magnifying-glass'
+            />
+          </div>
         </div>
       </div>
       <div className={anlStyle.Analytics__ControlPanel__DownloadCta} onClick={handleDownload}>

@@ -16,13 +16,15 @@
 
     &__ControlPanel {
         display: flex;
+        justify-content: space-between;
+        gap: 26px;
         align-items: flex-end;
-        gap: $spacing24;
         width: 100%;
 
         &__DownloadCta {
             display: flex;
             width: fit-content;
+            min-width: fit-content;
             align-items: center;
             justify-content: center;
             padding: 11px $spacing16;
@@ -36,7 +38,7 @@
     &__Conversion {
         display: flex;
         flex-direction: column;
-        width: 200px;
+        min-width: fit-content;
         align-items: flex-start;
     }
     
@@ -49,7 +51,7 @@
     &__Dialogues {
         margin-right: $spacing32;
         width: 40%;
-        min-width: 30%;
+        min-width: 400px;
 
         &__List {
             display: flex;
@@ -96,7 +98,7 @@
 
     &__DialogueContent {
         width: 60%;
-        min-width: 50%;
+        min-width: 600px;
         min-height: 100%;
 
         &__List {

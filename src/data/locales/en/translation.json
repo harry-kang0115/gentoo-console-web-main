@@ -110,8 +110,8 @@
     "status": "Training...",
     "desc": "It takes 1-2 business days to complete training",
     "trial": "Trial period",
-    "startSubscription": "Start paid subscription",
-    "remainingDays": "There are {{remainingDay}} days left in the trial period"
+    "startSubscription": "Start subscription",
+    "remainingDays": "{{remainingDay}} days left"
   },
   "topnav": {
     "gentooAgent": "Gentoo Agent",
@@ -297,8 +297,8 @@
     "dateSetting": "Date Range",
     "chatFilter": "Chat Filter",
     "all": "All",
-    "recommendedProductClick": "Recommended Product Click",
-    "recommendedProductClickTip": "Chat after entering the product detail page",
+    "recommendedProductClick": "User clicked recommended product",
+    "recommendedProductClickTip": "Started chat in product page",
     "searchInput": "Search Input",
     "downloadData": "Download Data",
     "chatList": "Chat List",
@@ -475,7 +475,7 @@
     "errorMessage": {
       "error": "An error occurred. Please try again later.",
       "loading": "Gentoo is being created. Please use the example agent for now.",
-      "expired": "This feature is not available as the trial period has ended. You can activate it by clicking the 'Upgrade to Paid' button",
+      "expired": "This feature is not available as the trial period has ended. You can activate it by clicking the 'Start Subscription' button",
       "deployed": "This tab is available after deploying Gentoo. Until then, example data will be displayed.",
       "dataTraining": "You can activate the experiment feature after completing data training"
     },

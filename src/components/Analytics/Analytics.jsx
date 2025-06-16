@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import anlStyle from '../../style/analytics.module.scss';
 import '../../../node_modules/pikaday/css/pikaday.css';
 import { downloadDialogueData } from '../../apis/api/analytics/api';
-import { debounce, getFormattedDate, getFormattedDateTime } from '../../apis/api/utils';
+import { debounce, getFormattedDate } from '../../apis/api/utils';
 import { useTranslation } from 'react-i18next';
 import {
   useDialogueSummariesInfiniteQuery,
@@ -152,7 +152,6 @@ const Analytics = () => {
           isLoading={isDialogueDetailsLoading}
           isSuccess={isDialogueDetailsSuccess}
           t={t}
-          getFormattedDateTime={getFormattedDateTime}
         />
       </div>
     </div>

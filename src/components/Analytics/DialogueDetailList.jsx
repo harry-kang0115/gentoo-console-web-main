@@ -1,15 +1,9 @@
 import ReactMarkdown from 'react-markdown';
 import anlStyle from '../../style/analytics.module.scss';
+import { getFormattedDateTime } from '../../apis/api/utils';
 
 const DialogueDetailList = (props) => {
-  const {
-    dialogueDetailsList,
-    dialogueDetailsCount,
-    isLoading,
-    isSuccess,
-    t,
-    getFormattedDateTime,
-  } = props;
+  const { dialogueDetailsList, dialogueDetailsCount, isLoading, isSuccess, t } = props;
 
   return (
     <section className={anlStyle.Analytics__DialogueContent}>
@@ -27,34 +21,35 @@ const DialogueDetailList = (props) => {
           </div>
         )}
         {isSuccess &&
-          dialogueDetailsList?.map((dialogue) => (
-            <DialogueMessage
-              key={dialogue.dialogueId}
-              dialogue={dialogue}
-              t={t}
-              getFormattedDateTime={getFormattedDateTime}
-            />
+          dialogueDetailsList?.map((dialogue, index) => (
+            <DialogueMessage key={`${index}-${dialogue.dialogueId}`} dialogue={dialogue} t={t} />
           ))}
       </div>
     </section>
   );
 };
 
-const IgnoreMarkdownLink = {
+const MarkdownComponents = {
   a: ({ node, ...props }) => (
     <span style={{ color: 'inherit', textDecoration: 'none' }}>{props.children}</span>
   ),
+  ul: ({ node, ...props }) => (
+    <ul style={{ margin: '8px 0 8px 18px', paddingLeft: 6, listStyleType: 'disc' }}>
+      {props.children}
+    </ul>
+  ),
+  li: ({ node, ...props }) => <li style={{ marginBottom: 4, fontSize: 14 }}>{props.children}</li>,
+  strong: ({ node, ...props }) => <strong>{props.children}</strong>,
 };
 
 const DialogueMessage = (props) => {
-  const { dialogue, t, getFormattedDateTime } = props;
-
+  const { dialogue, t } = props;
   return (
     <div className={anlStyle.Analytics__DialogueContent__List__Item}>
       <div className={anlStyle.Analytics__DialogueContent__List__Item__User}>
         {dialogue.reqContent ? (
           <div className={anlStyle.Analytics__DialogueContent__List__Item__User__Content}>
-            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.reqContent}</ReactMarkdown>
+            <ReactMarkdown components={MarkdownComponents}>{dialogue.reqContent}</ReactMarkdown>
           </div>
         ) : (
           <p
@@ -76,7 +71,7 @@ const DialogueMessage = (props) => {
           }}
         >
           {dialogue.resContent ? (
-            <ReactMarkdown components={IgnoreMarkdownLink}>{dialogue.resContent}</ReactMarkdown>
+            <ReactMarkdown components={MarkdownComponents}>{dialogue.resContent}</ReactMarkdown>
           ) : (
             <p style={{ margin: '5px', fontStyle: 'italic', fontSize: '14px' }}>
               {t('analytics.noResponse')}
@@ -90,19 +85,13 @@ const DialogueMessage = (props) => {
           </p>
         </div>
       </div>
-      {dialogue.items?.length > 0 && (
-        <DialogueMessageProductList
-          items={dialogue.items}
-          t={t}
-          getFormattedDateTime={getFormattedDateTime}
-        />
-      )}
+      {dialogue.items?.length > 0 && <DialogueMessageProductList items={dialogue.items} t={t} />}
     </div>
   );
 };
 
 const DialogueMessageProductList = (props) => {
-  const { items, t, getFormattedDateTime } = props;
+  const { items, t } = props;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'row', gap: '12px' }}>
@@ -146,15 +135,24 @@ const DialogueMessageProductList = (props) => {
             >
               {item.itemName}
             </p>
-            <p
-              style={{
-                fontSize: '12px',
-                textAlign: 'left',
-              }}
-            >
-              {item?.clickedAtUtc &&
-                `${t('analytics.clicked')} ${getFormattedDateTime(item?.clickedAtUtc)}`}
-            </p>
+            {item?.clickedAtUtc && (
+              <span
+                style={{
+                  display: 'inline-block',
+                  background: '#F3F4F6',
+                  color: '#4B5563',
+                  borderRadius: '8px',
+                  padding: '2px 8px',
+                  width: 'fit-content',
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  verticalAlign: 'middle',
+                  marginTop: '2px',
+                }}
+              >
+                {t('analytics.clicked')}
+              </span>
+            )}
           </div>
         </div>
       ))}
