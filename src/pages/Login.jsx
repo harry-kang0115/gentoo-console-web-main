@@ -5,7 +5,6 @@ import { fetchExperimentInfo } from '../apis/services/create/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
-import ZendeskController from '../components/ZendeskController';
 import loginStyle from '../style/login.module.css';
 import { useTranslation } from 'react-i18next';
 
@@ -63,28 +62,28 @@ const Login = (props) => {
             }
           }
           // Zendesk
-          // if (window.zE) {
-          //   window.zE('messenger', 'loginUser',
-          //     /* function (callback) {
-          //       fetchJwtToken()
-          //         .then(token => {
-          //           callback(token)
-          //         })
-          //         .catch(error => {
-          //           console.error('Failed to fetch new JWT:', error);
-          //         });
-          //     }, */
-          //     function (callback) {
-          //       callback(res.zendeskJwtToken);
-          //     },
-          //     function loginCallback(error) {
-          //       if (error) {
-          //         const { type, reason, message } = error;
-          //         console.warn('Zendesk Login Error', type, reason, message);
-          //       }
-          //     },
-          //   );
-          // }
+          if (window.zE) {
+            window.zE('messenger', 'loginUser',
+              /* function (callback) {
+                fetchJwtToken()
+                  .then(token => {
+                    callback(token)
+                  })
+                  .catch(error => {
+                    console.error('Failed to fetch new JWT:', error);
+                  });
+              }, */
+              function (callback) {
+                callback(res.zendeskJwtToken);
+              },
+              function loginCallback(error) {
+                if (error) {
+                  const { type, reason, message } = error;
+                  console.warn('Zendesk Login Error', type, reason, message);
+                }
+              },
+            );
+          }
           fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId).then((res) => {
             sessionStorage.setItem('cptres', JSON.stringify(res));
             const customPromptFeature = res.find((feature) => feature.key === 'customPrompt');
@@ -101,7 +100,6 @@ const Login = (props) => {
 
   return (
     <>
-      {/* <ZendeskController /> */}
       <div className={loginStyle.Login__Container}>
         <div className={loginStyle.Login__Left}>
           <div className={loginStyle.Login__ImageWrap}>
