@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 const INITIAL_PROMPT_INPUT = {
   id: null,
-  type: 'product',
+  type: '',
   condition: '',
   answer: '',
   activated: true,
