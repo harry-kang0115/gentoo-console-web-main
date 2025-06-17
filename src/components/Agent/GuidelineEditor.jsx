@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 const INITIAL_PROMPT_INPUT = {
-  id: '',
+  id: null,
   type: '',
   condition: '',
   answer: '',
