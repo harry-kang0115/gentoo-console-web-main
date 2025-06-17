@@ -111,6 +111,7 @@
     }
   },
   "timebanner": {
+    "title": "Trial",
     "status": "Training...",
     "desc": "It takes 1-2 business days to complete training",
     "trial": "Preview period",

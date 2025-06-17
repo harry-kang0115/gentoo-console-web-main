@@ -107,6 +107,7 @@
     }
   },
   "timebanner": {
+    "title": "Trial",
     "status": "학습 중",
     "desc": "학습에는 1~2영업일이 소요됩니다",
     "trial": "체험 기간",

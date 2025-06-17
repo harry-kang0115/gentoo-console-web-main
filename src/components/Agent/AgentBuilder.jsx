@@ -129,10 +129,8 @@ export const AgentBuilder = () => {
 
     window.addEventListener('message', (e) => {
       if (e.data.isBuilder) {
-        console.log('e.data.isBuilder @ AgentBuilder', e.data.isBuilder);
-        setEditingPrompt({...INITIAL_EDITING_PROMPT});
         setIsAdminMode(true);
-        navigate('/home?mode=admin'); // 추후 추가 필요
+        navigate('/home?mode=admin');
       }
     });
 

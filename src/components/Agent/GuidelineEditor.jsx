@@ -157,7 +157,11 @@ export const GuidelineEditor = (props) => {
   // }, [promptInput.answer, promptInput.condition]);
   
   useEffect(() => {
+    console.log('[GuidelineEditor] useEffect');
     const handler = (event) => {
+      if (event.data.guidelineIntent !== 'none') {
+        setPromptInput({...INITIAL_PROMPT_INPUT});
+      }
       if (event.data.type === 'guidelineContent') {
         setPromptInput((prev) => ({
           ...prev,

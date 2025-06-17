@@ -1028,6 +1028,14 @@
             justify-content: center;
         }
 
+        &__Label {
+            width: 69px;
+            height: 21px;
+            background: $color-gray-100;
+            border-radius: 6px;
+            display: flex;
+        }
+
         &__Gif {
             width: 100%;
             height: fit-content;
@@ -1041,6 +1049,7 @@
         &__Box {
             width: 198px;
             border-radius: 10px;
+            border: 1px solid $color-gray-300;
             background: $color-gray-200;
             padding: $spacing12 $spacing16;
         }
@@ -1048,6 +1057,15 @@
         &__Title {
             display: flex;
             align-items: center;
+        }
+
+        &__Label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $color-prim-900;
+            padding: 4px 8px;
+            border-radius: 8px;
         }
 
         &__CtaBtn {
