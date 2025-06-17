@@ -9,7 +9,6 @@ const AddButton = ({ text, onClick, ...props }) => {
       {...props}
     >
       {text && <p className='h8 fc-white'>{text}</p>}
-      <img src='/img/units/add-icon-white.png' width={16} height={16} alt='add-icon-white' />
     </button>
   );
 };
