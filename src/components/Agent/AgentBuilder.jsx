@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
@@ -7,7 +7,7 @@ import agentStyle from '../../style/agent.module.css';
 import GuidelineContainer from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
 import { CreateGuidelineModal } from './CreateGuidelineModal';
-import { fetchGuildlines, updateGuildlines, deleteGuildlines } from '../../apis/api/guildlines/api';
+import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
 import LightCircle from '../Units/LightCircle';
@@ -48,6 +48,7 @@ export const AgentBuilder = () => {
 
   // params for chatUrl build-up
   const logRef = useRef(null);
+  const chatPreviewRef = useRef(null);
   const isDev =
     window.location.hostname !== 'console.gentooai.com' &&
     window.location.hostname !== 'stage-console.gentooai.com';
@@ -68,15 +69,15 @@ export const AgentBuilder = () => {
   });
   const basicGuideline = guildlines?.basicSettingData;
 
-  const updateGuildlineMutation = useMutation({
+  const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
-      updateGuildlines(type, payload, prevIntroducton, prevPersona),
+      updateGuidelines(type, payload, prevIntroducton, prevPersona),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
     },
     onError: (err) => {
-      console.log('updateGuildlineMutation error', err);
+      console.log('updateGuidelineMutation error', err);
     },
   });
 
@@ -91,6 +92,7 @@ export const AgentBuilder = () => {
   });
 
   const updateEditingPrompt = (prompt) => {
+    console.log('prompt @ updateEditingPrompt', prompt);
     setEditingPrompt((prev) => ({
       ...prev,
       ...prompt,
@@ -104,7 +106,7 @@ export const AgentBuilder = () => {
   };
   const closePromptModal = () => {
     setIsPromptModalOpen(false);
-    resetEditingPrompt();
+    // resetEditingPrompt();
   };
 
   useEffect(() => {
@@ -124,7 +126,22 @@ export const AgentBuilder = () => {
     window.addEventListener('resize', handleResize);
     handleResize();
 
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('message', (e) => {
+      if (e.data.isBuilder) {
+        console.log('e.data.isBuilder @ AgentBuilder', e.data.isBuilder);
+        setIsAdminMode(true);
+        navigate('/home?mode=admin'); // 추후 추가 필요
+      }
+    });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('message', (e) => {
+        if (e.data.isBuilder) {
+          setIsAdminMode(true);
+        }
+      });
+    };
   }, []);
 
   useEffect(() => {
@@ -181,6 +198,7 @@ export const AgentBuilder = () => {
       <div className={chatPreviewStyle.ChatPreview__Container}>
         <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
           <iframe
+            id='chat-preview-mobile'
             title='chat-preview-mobile'
             className={chatPreviewStyle.ChatPreview__Block__iframe}
             // src={
@@ -220,9 +238,6 @@ export const AgentBuilder = () => {
     // }
   };
 
-  // getChatPreview()는 한 번만 렌더링
-  const chatPreview = getChatPreview();
-
   return (
     <div
       className={
@@ -244,7 +259,7 @@ export const AgentBuilder = () => {
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           updateEditingPrompt={updateEditingPrompt}
-          updateGuildlineMutation={updateGuildlineMutation}
+          updateGuidelineMutation={updateGuidelineMutation}
           deleteGuildlineMutation={deleteGuildlineMutation}
           isUnderWidthLimit={isUnderWidthLimit}
         />
@@ -256,7 +271,7 @@ export const AgentBuilder = () => {
         isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
       ].join(' ')}>
         <LightCircle type={mode} />
-        {chatPreview}
+        {getChatPreview()}
       </div>
       {/* Right: GuidelineWindow */}
       <div className={[
@@ -264,7 +279,12 @@ export const AgentBuilder = () => {
         agentStyle['AgentBuilder__Pane--right'],
         !isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--right'] : agentStyle['AgentBuilder__Pane--visible']
       ].join(' ')}>
-        <GuidelineEditor isAdminMode={isAdminMode} />
+        <GuidelineEditor 
+          isAdminMode={isAdminMode} 
+          editingPrompt={editingPrompt} 
+          updateGuidelineMutation={updateGuidelineMutation}
+          basicGuideline={basicGuideline}
+        />
       </div>
       {isPromptModalOpen && (
         <CreateGuidelineModal
@@ -274,9 +294,10 @@ export const AgentBuilder = () => {
           isPromptModalOpen={isPromptModalOpen}
           setIsPromptModalOpen={setIsPromptModalOpen}
           closePromptModal={closePromptModal}
-          updateGuildlineMutation={updateGuildlineMutation}
+          updateGuidelineMutation={updateGuidelineMutation}
           basicGuideline={basicGuideline}
           isAdminMode={isAdminMode}
+          setIsAdminMode={setIsAdminMode}
         />
       )}
       {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (

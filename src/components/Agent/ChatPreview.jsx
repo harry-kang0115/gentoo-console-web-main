@@ -109,6 +109,7 @@ export const ChatPreview = () => {
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
             <iframe
+              id='chat-preview-mobile'
               title='chat-preview-mobile'
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               // src={
@@ -135,6 +136,7 @@ export const ChatPreview = () => {
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap}>
             <iframe
+              id='chat-preview-desktop'
               title='chat-preview-desktop'
               className={chatPreviewStyle.ChatPreview__Block__iframe}
               src={

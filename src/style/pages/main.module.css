@@ -91,6 +91,7 @@
   background: #e1e1e1;
   border: none;
   border-radius: 10px;
+  transition: all 0.3s ease;
 }
 .Main__List__MenuInput[type=radio]:checked + label p {
   color: #222222;

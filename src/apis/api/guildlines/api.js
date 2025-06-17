@@ -15,7 +15,7 @@ export const fetchGuildlines = async (shopId) => {
   }
 };
 
-export const updateGuildlines = async (type, payload, prevIntroducton, prevPersona) => {
+export const updateGuidelines = async (type, payload, prevIntroducton, prevPersona) => {
   const shopId = sessionStorage.getItem('sid');
   let basicPayload = {};
   if (payload.id === 'null') {
@@ -29,6 +29,7 @@ export const updateGuildlines = async (type, payload, prevIntroducton, prevPerso
       introduction: payload.type === 'company' ? payload.answer : prevIntroducton,
       persona: payload.type === 'persona' ? payload.answer : prevPersona,
     };
+    console.log('[updateGuidelines] basicPayload', basicPayload);
   }
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
   try {

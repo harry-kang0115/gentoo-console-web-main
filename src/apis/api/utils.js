@@ -79,7 +79,7 @@ export const getFormattedNumberWithSuffix = (valNum) => {
   }
 };
 
-export const switchGuildlineTypeForMutation = (type) => {
+export const switchGuidelineTypeForMutation = (type) => {
   switch (type) {
     case 'company':
       return 'basicSettingData';
