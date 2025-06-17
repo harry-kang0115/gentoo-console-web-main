@@ -110,6 +110,7 @@ export const AgentBuilder = () => {
   };
 
   useEffect(() => {
+    if (mode === 'agent') setEditingPrompt({...INITIAL_EDITING_PROMPT}); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
     setIsAdminMode(mode === 'admin');
   }, [mode]);
 
@@ -129,6 +130,7 @@ export const AgentBuilder = () => {
     window.addEventListener('message', (e) => {
       if (e.data.isBuilder) {
         console.log('e.data.isBuilder @ AgentBuilder', e.data.isBuilder);
+        setEditingPrompt({...INITIAL_EDITING_PROMPT});
         setIsAdminMode(true);
         navigate('/home?mode=admin'); // 추후 추가 필요
       }

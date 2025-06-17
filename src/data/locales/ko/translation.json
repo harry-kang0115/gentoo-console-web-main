@@ -86,7 +86,11 @@
     }
   },
   "sidebar": {
-    "gentooAgent": "에이전트 빌더",
+    "agentBuilder": {
+        "agentBuilder": "에이전트 빌더",
+        "guidelines": "가이드라인 목록",
+        "createGuideline": "가이드라인 작성"
+    },
     "designMode": "디자인 모드",
     "dashboard": "대시보드",
     "analytics": "분석",
@@ -110,7 +114,7 @@
     "remainingDays": "체험 기간이 {{remainingDay}}일 남았습니다"
   },
   "topnav": {
-    "gentooAgent": "젠투 에이전트",
+    "agentBuilder": "에이전트 빌더",
     "designMode": "디자인 모드",
     "dashboard": "대시보드",
     "analytics": "분석",
@@ -479,6 +483,13 @@
       "save": "저장하기",
       "next": "다음",
       "apply": "적용하기"
+    }
+  },
+  "other": {
+    "zendesk": {
+      "title": "Helpdesk",
+      "subTitle": "문의하기",
+      "desc": "콘솔 사용에 도움이 필요하신가요?"
     }
   }
 }

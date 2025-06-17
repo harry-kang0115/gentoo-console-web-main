@@ -1,7 +1,8 @@
 import styles from '../style/units.module.scss';
+import { useTranslation } from 'react-i18next';
 
 const ZendeskController = () => {
-
+  const { t } = useTranslation();
   return (
     <div className={styles.ZendeskController__Container}
       onClick={() => {
@@ -12,13 +13,13 @@ const ZendeskController = () => {
     >
       <div className={styles.ZendeskController__Title}>
         <div className={styles.ZendeskController__Title__Label}>
-          <p className='h14 fc-white'>Helpdesk</p>
+          <p className='h14 fc-white'>{t('other.zendesk.title')}</p>
         </div>
         <div className='spacing-8' />
-        <p className='h8 fc-gray-800'>문의하기</p>
+        <p className='h8 fc-gray-800'>{t('other.zendesk.subTitle')}</p>
       </div>
       <div className='spacing-8' />
-      <p className='h12 fc-gray-600'>콘솔 사용에 도움이 필요하신가요?</p>
+      <p className='h12 fc-gray-600'>{t('other.zendesk.desc')}</p>
     </div>
   )
 };

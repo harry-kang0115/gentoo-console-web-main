@@ -90,7 +90,11 @@
     }
   },
   "sidebar": {
-    "gentooAgent": "Agent Builder",
+    "agentBuilder": {
+        "agentBuilder": "Agent Builder",
+        "guidelines": "Guidelines",
+        "createGuideline": "Create Guideline"
+    },
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
     "analytics": "Insights",
@@ -114,7 +118,7 @@
     "remainingDays": "{{remainingDay}} days left"
   },
   "topnav": {
-    "gentooAgent": "Gentoo Agent",
+    "agentBuilder": "Agent Builder",
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
     "analytics": "Insights",
@@ -157,7 +161,7 @@
     "guidelines": "Guidelines",
     "addGuidelines": "Add Guidelines",
     "guidelineCount": "0/52",
-    "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data and registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
+    "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineDesc2": "",
     "addGuideline": "Add Guidelines",
     "directInput": "Create Manually",
@@ -484,6 +488,13 @@
       "save": "Save",
       "next": "Next",
       "apply": "Apply"
+    }
+  },
+  "other": {
+    "zendesk": {
+        "title": "Helpdesk",
+        "subTitle": "Contact",
+        "desc": "Need help with the console?"
     }
   }
 }
