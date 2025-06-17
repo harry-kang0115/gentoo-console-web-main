@@ -116,6 +116,7 @@ export const GuidelineEditor = (props) => {
     if (iframe) {
       iframe.contentWindow.postMessage({
         type: 'guidelineUpdate',
+        id: promptInput.id,
         content: promptInput.answer,
         title: promptInput.condition,
       }, '*');
@@ -159,16 +160,19 @@ export const GuidelineEditor = (props) => {
   useEffect(() => {
     console.log('[GuidelineEditor] useEffect');
     const handler = (event) => {
-      if (event.data.guidelineIntent !== 'none') {
+      if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
+        console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent);
         setPromptInput({...INITIAL_PROMPT_INPUT});
       }
       if (event.data.type === 'guidelineContent') {
+        console.log('[GuidelineEditor] useEffect guidelineContent', event.data.content);
         setPromptInput((prev) => ({
           ...prev,
           answer: prev.answer + event.data.content,
         }));
       }
       if (event.data.type === 'guidelineTitle') {
+        console.log('[GuidelineEditor] useEffect guidelineTitle', event.data.title);
         setPromptInput((prev) => ({
           ...prev,
           condition: prev.condition + event.data.title,
