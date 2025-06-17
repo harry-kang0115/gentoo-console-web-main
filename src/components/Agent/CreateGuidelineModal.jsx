@@ -9,6 +9,7 @@ import {
   fetchGuildlineTemplateDetail,
 } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const DEFAULT_TEMPLATE = {
   id: 0,
@@ -27,11 +28,12 @@ export const CreateGuidelineModal = (props) => {
     closePromptModal,
     updateGuildlineMutation,
     basicGuideline,
+    isAdminMode,
+    setIsAdminMode,
   } = props;
   const { t } = useTranslation();
   const isEditingPrompt = editingPrompt.type !== '';
   const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
-
   useEffect(() => {
     const fetchTemplates = async () => {
       const response = await fetchGuildlineTemplates();
@@ -65,13 +67,14 @@ export const CreateGuidelineModal = (props) => {
         )
       }
     >
-      {isEditingPrompt ? (
+      {/* {isEditingPrompt ? (
         <GuidelineEditor
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
           closePromptModal={closePromptModal}
           updateGuildlineMutation={updateGuildlineMutation}
           basicGuideline={basicGuideline}
+          isAdminMode={isAdminMode}
         />
       ) : (
         <PromptTemplates
@@ -79,14 +82,22 @@ export const CreateGuidelineModal = (props) => {
           updateEditingPrompt={updateEditingPrompt}
           basicGuideline={basicGuideline}
         />
-      )}
+      )} */}
+      <PromptTemplates
+        promptTemplates={promptTemplates}
+        updateEditingPrompt={updateEditingPrompt}
+        basicGuideline={basicGuideline}
+        closePromptModal={closePromptModal}
+        setIsAdminMode={setIsAdminMode}
+      />
     </Modal>
   );
 };
 
 export const PromptTemplates = (props) => {
-  const { promptTemplates, updateEditingPrompt, basicGuideline } = props;
+  const { promptTemplates, updateEditingPrompt, basicGuideline, closePromptModal, setIsAdminMode } = props;
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const basicPromptTemplates = promptTemplates?.filter(
     (template) => template?.type === 'company' || template?.type === 'persona',
   );
@@ -109,6 +120,10 @@ export const PromptTemplates = (props) => {
       answerText: templateData?.answerText,
       slots: templateData?.slots,
     });
+    console.log('templateData @ PromptTemplates', templateData);
+    closePromptModal();
+    setIsAdminMode(true);
+    navigate('/home?mode=admin');
   };
 
   if (!promptTemplates) {

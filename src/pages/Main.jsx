@@ -22,13 +22,14 @@ const Main = () => {
   const [isLogin, setIsLogin] = useState(false);
   const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
   const [clientWidth, setClientWidth] = useState(0);
-  const [activeSubMenu, setActiveSubMenu] = useState(null);
+  const [activeSubMenu, setActiveSubMenu] = useState(0);
   const username = 'demo';
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const adminRedirect = searchParams.get('adminRedirect');
+  const mode = searchParams.get('mode') || 'agent';
   const routes = {
     top: [
       {
@@ -38,6 +39,24 @@ const Main = () => {
         imgSrc: '/img/main/main-gentoo-agent.png',
         accessLevel: 0,
         exceptPartnerType: [],
+        child: [
+          {
+            id: 0,
+            path: '/home?mode=agent',
+            name: t('sidebar.gentooAgent'),
+            accessLevel: 0,
+            exceptPartnerType: [],
+            mode: 'agent',
+          },
+          {
+            id: 1,
+            path: '/home?mode=admin',
+            name: '가이드라인 작성',
+            accessLevel: 0,
+            exceptPartnerType: [],
+            mode: 'admin',
+          },
+        ],
       },
       {
         id: 1,
@@ -91,8 +110,6 @@ const Main = () => {
       },
     ],
   };
-
-  const [showAgentMenus, setShowAgentMenus] = useState(false);
 
   useEffect(() => {
     setClientWidth(document.getElementById('main-layout')?.clientWidth);
@@ -176,13 +193,14 @@ const Main = () => {
                               <div className={mainStyle.Main__SubMenu}>
                                 {route.child.map((subRoute, subIdx) => (
                                   <div className={mainStyle.Main__List} key={subIdx}>
+                                    <div className={unitStyle.Flex__HLeft} key={subIdx}>
                                     <input
                                       className={mainStyle.Main__List__MenuInput}
                                       id={`submenu${subRoute.id}`}
                                       type='radio'
                                       name='submenu'
                                       onClick={() => handleNavigate(subRoute.path)}
-                                      checked={pathname === subRoute.path}
+                                      checked={subRoute.path.includes(pathname) && subRoute.mode === mode}
                                       onChange={() => {}}
                                     />
                                     <label
@@ -190,8 +208,9 @@ const Main = () => {
                                       htmlFor={`submenu${subRoute.id}`}
                                     >
                                       <div className='spacing-16' />
-                                      <p className='h7 fc-gray-600'>{subRoute.name}</p>
+                                      <p className='h10 fc-gray-600'>{subRoute.name}</p>
                                     </label>
+                                  </div>
                                   </div>
                                 ))}
                               </div>
@@ -295,7 +314,7 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} />
+                <Outlet className={mainStyle.Main__Outlet} context={{ mode }}/>
               </div>
             </div>
           </div>

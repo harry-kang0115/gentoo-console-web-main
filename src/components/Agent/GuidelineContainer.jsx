@@ -8,14 +8,16 @@ import AddButton from '../Units/AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
+import { useNavigate } from 'react-router-dom';
 
 const GuidelineContainer = (props) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const {
     guildlines,
     openPromptModal,
     updateEditingPrompt,
-    updateGuildlineMutation,
+    updateGuidelineMutation,
     deleteGuildlineMutation,
     isUnderWidthLimit,
   } = props;
@@ -61,7 +63,7 @@ const GuidelineContainer = (props) => {
         answer: '',
         activated: false,
       };
-      updateGuildlineMutation.mutate({
+      updateGuidelineMutation.mutate({
         type: 'basicSettingData',
         payload,
         prevIntroducton: basicSettingData?.introduction,
@@ -72,10 +74,10 @@ const GuidelineContainer = (props) => {
     }
   };
 
-  const handleEditGuildlineClick = (prevGuildline) => {
+  const handleEditGuidelineClick = (prevGuildline) => {
     const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
 
-    openPromptModal();
+    // openPromptModal();
     updateEditingPrompt({
       id: prevGuildline.id || null,
       type: prevGuildline.type,
@@ -83,6 +85,7 @@ const GuidelineContainer = (props) => {
       answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
       exampleText: isBasicGuildline ? prevGuildline.exampleText : prevGuildline.answer,
     });
+    navigate(`/home?mode=admin`);
   };
 
   return (
@@ -113,7 +116,7 @@ const GuidelineContainer = (props) => {
               title={t('customPrompt.companyIntro')}
               content={introductionGuildline}
               onClickGuildline={() =>
-                handleEditGuildlineClick({
+                handleEditGuidelineClick({
                   id: basicSettingData?.id,
                   type: 'company',
                   conditionText: t('customPrompt.companyIntro'),
@@ -129,7 +132,7 @@ const GuidelineContainer = (props) => {
               title={t('customPrompt.persona')}
               content={personaGuildline}
               onClickGuildline={() =>
-                handleEditGuildlineClick({
+                handleEditGuidelineClick({
                   id: basicSettingData?.id,
                   type: 'persona',
                   conditionText: t('customPrompt.persona'),
@@ -193,7 +196,7 @@ const GuidelineContainer = (props) => {
           <GuildlineList
             items={productCsGuildlines}
             openPromptModal={openPromptModal}
-            onClickGuildline={handleEditGuildlineClick}
+            onClickGuildline={handleEditGuidelineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
           />
         )}
