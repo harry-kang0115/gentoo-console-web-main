@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 const INITIAL_PROMPT_INPUT = {
   id: null,
-  type: isBasicGuideline ? basicGuideline.type : 'product',
+  type: 'product',
   condition: '',
   answer: '',
   activated: true,
@@ -162,7 +162,10 @@ export const GuidelineEditor = (props) => {
     const handler = (event) => {
       if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
         console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent);
-        setPromptInput({...INITIAL_PROMPT_INPUT});
+        setPromptInput({
+          ...INITIAL_PROMPT_INPUT,
+          type: isBasicGuideline ? basicGuideline.type : 'product',
+        });
       }
       if (event.data.type === 'guidelineContent') {
         console.log('[GuidelineEditor] useEffect guidelineContent', event.data.content);
