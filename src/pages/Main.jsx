@@ -35,7 +35,7 @@ const Main = () => {
       {
         id: 0,
         path: '/home',
-        name: t('sidebar.gentooAgent'),
+        name: t('sidebar.agentBuilder.agentBuilder'),
         imgSrc: '/img/main/main-gentoo-agent.png',
         accessLevel: 0,
         exceptPartnerType: [],
@@ -43,7 +43,7 @@ const Main = () => {
           {
             id: 0,
             path: '/home?mode=agent',
-            name: t('sidebar.gentooAgent'),
+            name: t('sidebar.agentBuilder.guidelines'),
             accessLevel: 0,
             exceptPartnerType: [],
             mode: 'agent',
@@ -51,7 +51,7 @@ const Main = () => {
           {
             id: 1,
             path: '/home?mode=admin',
-            name: '가이드라인 작성',
+            name: t('sidebar.agentBuilder.createGuideline'),
             accessLevel: 0,
             exceptPartnerType: [],
             mode: 'admin',

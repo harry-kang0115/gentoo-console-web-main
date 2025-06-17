@@ -116,6 +116,7 @@ export const GuidelineEditor = (props) => {
     if (iframe) {
       iframe.contentWindow.postMessage({
         type: 'guidelineUpdate',
+        id: promptInput.id,
         content: promptInput.answer,
         title: promptInput.condition,
       }, '*');
@@ -157,12 +158,25 @@ export const GuidelineEditor = (props) => {
   // }, [promptInput.answer, promptInput.condition]);
   
   useEffect(() => {
+    console.log('[GuidelineEditor] useEffect');
     const handler = (event) => {
+      if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
+        console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent);
+        setPromptInput({...INITIAL_PROMPT_INPUT});
+      }
       if (event.data.type === 'guidelineContent') {
-        setContentStream((prev) => prev + event.data.content);
+        console.log('[GuidelineEditor] useEffect guidelineContent', event.data.content);
+        setPromptInput((prev) => ({
+          ...prev,
+          answer: prev.answer + event.data.content,
+        }));
       }
       if (event.data.type === 'guidelineTitle') {
-        setTitleStream((prev) => prev + event.data.title);
+        console.log('[GuidelineEditor] useEffect guidelineTitle', event.data.title);
+        setPromptInput((prev) => ({
+          ...prev,
+          condition: prev.condition + event.data.title,
+        }));
       }
     };
     window.addEventListener('message', handler);
@@ -187,29 +201,29 @@ export const GuidelineEditor = (props) => {
   //   }
   // }, [titleStream]);
 
-  useEffect(() => {
-    if (contentStream) {
-      setPromptInput((prev) => {
-        if (prev.answer === contentStream) return prev; // 값이 같으면 업데이트 안 함
-        return {
-          ...prev,
-          answer: contentStream,
-        };
-      });
-    }
-  }, [contentStream]);
+  // useEffect(() => {
+  //   if (contentStream) {
+  //     setPromptInput((prev) => {
+  //       if (prev.answer === contentStream) return prev; // 값이 같으면 업데이트 안 함
+  //       return {
+  //         ...prev,
+  //         answer: contentStream,
+  //       };
+  //     });
+  //   }
+  // }, [contentStream]);
   
-  useEffect(() => {
-    if (titleStream) {
-      setPromptInput((prev) => {
-        if (prev.condition === titleStream) return prev;
-        return {
-          ...prev,
-          condition: titleStream,
-        };
-      });
-    }
-  }, [titleStream]);
+  // useEffect(() => {
+  //   if (titleStream) {
+  //     setPromptInput((prev) => {
+  //       if (prev.condition === titleStream) return prev;
+  //       return {
+  //         ...prev,
+  //         condition: titleStream,
+  //       };
+  //     });
+  //   }
+  // }, [titleStream]);
   
   return (
     <div style={{ position: 'relative' }}>

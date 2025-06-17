@@ -17,7 +17,6 @@
     &__ControlPanel {
         display: flex;
         justify-content: space-between;
-        gap: 26px;
         align-items: flex-end;
         width: 100%;
 
@@ -51,7 +50,6 @@
     &__Dialogues {
         margin-right: $spacing32;
         width: 40%;
-        min-width: 400px;
 
         &__List {
             display: flex;
@@ -98,7 +96,6 @@
 
     &__DialogueContent {
         width: 60%;
-        min-width: 600px;
         min-height: 100%;
 
         &__List {

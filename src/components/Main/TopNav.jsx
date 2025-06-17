@@ -12,7 +12,7 @@ export const TopNav = () => {
   useEffect(() => {
     switch (true) {
       case location.includes('agent/chatpre'):
-        setPage(t('sidebar.gentooAgent'));
+        setPage(t('sidebar.agentBuilder.agentBuilder'));
         setIcon('/img/main/main-gentoo-agent.png');
         break;
       case location.includes('agent/custom'):
@@ -48,7 +48,7 @@ export const TopNav = () => {
         setIcon('/img/main/main-general.png');
         break;
       default:
-        setPage(t('sidebar.gentooAgent'));
+        setPage(t('sidebar.agentBuilder.agentBuilder'));
         setIcon('/img/main/main-gentoo-agent.png');
         break;
     }

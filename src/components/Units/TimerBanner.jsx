@@ -42,12 +42,9 @@ export const TimerBanner = (props) => {
       <div className={unitStyle.TimerBanner__Container}>
         <div className={unitStyle.TimerBanner__Trial__Box}>
           <div className={unitStyle.TimerBanner__Trial__Title}>
-            <img
-              src='/img/units/onboard-trial-badge.png'
-              width={50}
-              height={21}
-              alt='onboard-trial-badge'
-            />
+            <div className={unitStyle.TimerBanner__Trial__Label}>
+              <p className='h14 fc-white'>{t('timebanner.title')}</p>
+            </div>
             <div className='spacing-8' />
             <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p>
           </div>

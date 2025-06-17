@@ -164,7 +164,7 @@ const GuidelineContainer = (props) => {
             </div>
             {!isOverGuildlineCountLimit && (
               <AddButton
-                text={isUnderWidthLimit ? '' : t('customPrompt.addPrompt')}
+                text={t('customPrompt.addGuideline')}
                 style={{ width: 'fit-content' }}
                 onClick={openPromptModal}
                 disabled={isOverGuildlineCountLimit}
