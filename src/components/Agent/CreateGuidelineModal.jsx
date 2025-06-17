@@ -32,6 +32,7 @@ export const CreateGuidelineModal = (props) => {
     setIsAdminMode,
   } = props;
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const isEditingPrompt = editingPrompt.type !== '';
   const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
   useEffect(() => {
@@ -48,6 +49,9 @@ export const CreateGuidelineModal = (props) => {
       id: null,
       type: 'product',
     }));
+    closePromptModal();
+    setIsAdminMode(true);
+    navigate('/home?mode=admin');
   };
 
   return (

@@ -270,7 +270,6 @@ export const AgentBuilder = () => {
         agentStyle['AgentBuilder__Pane--center'],
         isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
       ].join(' ')}>
-        <LightCircle type={mode} />
         {getChatPreview()}
       </div>
       {/* Right: GuidelineWindow */}

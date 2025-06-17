@@ -56,6 +56,7 @@ export const GuidelineEditor = (props) => {
   const [titleStream, setTitleStream] = useState('');
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
+  console.log('[GuidelineEditor] isBasicGuideline', isBasicGuideline);
   const contentTitle = isBasicGuideline
   ? promptInput?.type === 'company'
   ? t('customPrompt.companyIntro')
@@ -158,24 +159,21 @@ export const GuidelineEditor = (props) => {
   // }, [promptInput.answer, promptInput.condition]);
   
   useEffect(() => {
-    console.log('[GuidelineEditor] useEffect');
     const handler = (event) => {
       if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
-        console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent);
+        console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent, 'basicGuideline', basicGuideline);
         setPromptInput({
           ...INITIAL_PROMPT_INPUT,
           type: isBasicGuideline ? basicGuideline.type : 'product',
         });
       }
       if (event.data.type === 'guidelineContent') {
-        console.log('[GuidelineEditor] useEffect guidelineContent', event.data.content);
         setPromptInput((prev) => ({
           ...prev,
           answer: prev.answer + event.data.content,
         }));
       }
       if (event.data.type === 'guidelineTitle') {
-        console.log('[GuidelineEditor] useEffect guidelineTitle', event.data.title);
         setPromptInput((prev) => ({
           ...prev,
           condition: prev.condition + event.data.title,
