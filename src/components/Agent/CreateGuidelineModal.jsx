@@ -10,6 +10,7 @@ import {
 } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils';
 
 const DEFAULT_TEMPLATE = {
   id: 0,
@@ -114,7 +115,7 @@ export const PromptTemplates = (props) => {
     const templateData = await fetchGuildlineTemplateDetail(template.templateCode);
     const isBasicGuidelineClicked =
       templateData?.type === 'company' || templateData?.type === 'persona';
-
+    handleSendGuidelineUpdate(templateData);
     updateEditingPrompt({
       id: isBasicGuidelineClicked ? basicGuideline?.id : null,
       templateCode: templateData?.templateCode,

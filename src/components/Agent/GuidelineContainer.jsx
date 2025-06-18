@@ -9,6 +9,7 @@ import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
 import { useNavigate } from 'react-router-dom';
+import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils.js';
 
 const GuidelineContainer = (props) => {
   const { t } = useTranslation();
@@ -81,10 +82,10 @@ const GuidelineContainer = (props) => {
   const handleEditGuidelineClick = (prevGuideline) => {
     console.log('[GuidelineContainer] handleEditGuidelineClick', prevGuideline);
     const isBasicGuideline = prevGuideline.type === 'company' || prevGuideline.type === 'persona';
-
+    handleSendGuidelineUpdate(prevGuideline);
     // openPromptModal();
     updateEditingPrompt({
-      id: prevGuideline.id || null,
+      id: prevGuideline.id || '',
       type: prevGuideline.type,
       conditionText: isBasicGuideline ? prevGuideline.conditionText : prevGuideline.condition,
       answerText: isBasicGuideline ? prevGuideline.answerText : prevGuideline.answer,

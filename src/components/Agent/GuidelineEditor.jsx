@@ -6,9 +6,10 @@ import { Select } from '../Units/Select';
 import { switchGuidelineTypeForMutation } from '../../apis/api/utils';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils';
 
 const INITIAL_PROMPT_INPUT = {
-  id: null,
+  id: '',
   type: '',
   condition: '',
   answer: '',
@@ -54,31 +55,32 @@ export const GuidelineEditor = (props) => {
   }));
   const [contentStream, setContentStream] = useState('');
   const [titleStream, setTitleStream] = useState('');
+  const promptInputRef = useRef(promptInput);
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
   const contentTitle = isBasicGuideline
-  ? promptInput?.type === 'company'
-  ? t('customPrompt.companyIntro')
-  : t('customPrompt.persona')
-  : t('customPrompt.content');
+    ? promptInput?.type === 'company'
+      ? t('customPrompt.companyIntro')
+      : t('customPrompt.persona')
+    : t('customPrompt.content');
   const contentPlaceholder = isBasicGuideline
-  ? promptInput?.type === 'company'
-  ? t('customPrompt.addCompanyIntro')
-  : t('customPrompt.addPersonaIntro')
-  : t('customPrompt.editorContentPlaceholder');
+    ? promptInput?.type === 'company'
+      ? t('customPrompt.addCompanyIntro')
+      : t('customPrompt.addPersonaIntro')
+    : t('customPrompt.editorContentPlaceholder');
 
   useEffect(() => {
     console.log('[GuidelineEditor] editingPrompt useEffect', editingPrompt);
-      setPromptInput({
-        id: editingPrompt?.id || '',
-        type: editingPrompt?.type || 'product',
-        condition: editingPrompt?.conditionText || '',
-        answer: editingPrompt?.exampleText || '',
-        activated: true,
-        templateCode: editingPrompt?.templateCode || '',
-      });
+    setPromptInput({
+      id: editingPrompt?.id || '',
+      type: editingPrompt?.type || 'product',
+      condition: editingPrompt?.conditionText || '',
+      answer: editingPrompt?.exampleText || '',
+      activated: true,
+      templateCode: editingPrompt?.templateCode || '',
+    });
   }, [editingPrompt]);
-  
+
   // const handleChangeEditorTextArea = (e) => {
   //   const { id, value } = e.target;
   //   setPromptInput({ ...promptInput, [id]: value });
@@ -94,9 +96,9 @@ export const GuidelineEditor = (props) => {
   //   const { id, value } = e.target;
   //   setPromptInput((prev) => {
   //     if (prev[id] === value) return prev;
-  
+
   //     const updated = { ...prev, [id]: value };
-      
+
   //     // guideline update to agent
   //     const iframe = document.getElementById('chat-preview-mobile');
   //     if (iframe) {
@@ -106,30 +108,30 @@ export const GuidelineEditor = (props) => {
   //         condition: id === 'condition' ? value : updated.condition,
   //       }, '*');
   //     }
-  
+
   //     return updated;
   //   });
   // };
 
-  const handleSendGuidelineUpdate = () => {
-    const iframe = document.getElementById('chat-preview-mobile');
-    console.log('[GuidelineEditor] handleSendGuidelineUpdate', promptInput);
-    if (iframe) {
-      iframe.contentWindow.postMessage({
-        type: 'guidelineUpdate',
-        id: promptInput.id,
-        content: promptInput.answer,
-        title: promptInput.condition,
-      }, '*');
-    }
-  };
-  
+  // const handleSendGuidelineUpdate = () => {
+  //   const iframe = document.getElementById('chat-preview-mobile');
+  //   if (iframe) {
+  //     iframe.contentWindow.postMessage({
+  //       type: 'guidelineUpdate',
+  //       id: promptInput.id,
+  //       content: promptInput.answer,
+  //       title: promptInput.condition,
+  //     }, '*');
+  //   }
+  // };
+
   const handleSaveEditor = () => {
     const promptSettinType = switchGuidelineTypeForMutation(promptInput?.type);
     const payload = {
       ...promptInput,
       activated: true,
     };
+    
     updateGuidelineMutation.mutate({
       type: promptSettinType,
       payload,
@@ -137,7 +139,7 @@ export const GuidelineEditor = (props) => {
       prevPersona: basicGuideline?.persona,
     });
   };
-  
+
   const handleChangePromptType = (type) => {
     setPromptInput((prev) => ({
       ...prev,
@@ -155,14 +157,19 @@ export const GuidelineEditor = (props) => {
   //     }, '*');
   //   }
   // }, [promptInput.answer, promptInput.condition]);
-  
+
+  useEffect(() => {
+    promptInputRef.current = promptInput;
+  }, [promptInput]);
+
   useEffect(() => {
     const handler = (event) => {
       if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
-        setPromptInput({
-          ...INITIAL_PROMPT_INPUT,
-          type: isBasicGuideline ? basicGuideline.type : 'product',
-        });
+        setPromptInput((prev) => ({
+          ...prev,
+          answer: '',
+          condition: '',
+        }));
       }
       if (event.data.type === 'guidelineContent') {
         setPromptInput((prev) => ({
@@ -175,6 +182,9 @@ export const GuidelineEditor = (props) => {
           ...prev,
           condition: prev.condition + event.data.title,
         }));
+      }
+      if (event.data.type === 'streamEnd') {
+        handleSendGuidelineUpdate(promptInputRef.current);
       }
     };
     window.addEventListener('message', handler);
@@ -210,7 +220,7 @@ export const GuidelineEditor = (props) => {
   //     });
   //   }
   // }, [contentStream]);
-  
+
   // useEffect(() => {
   //   if (titleStream) {
   //     setPromptInput((prev) => {
@@ -222,36 +232,34 @@ export const GuidelineEditor = (props) => {
   //     });
   //   }
   // }, [titleStream]);
-  
+
   return (
     <div style={{ position: 'relative' }}>
       {!isBasicGuideline && (
-        <TemplateGuidelineEditor 
-          promptInput={promptInput} 
-          handleChangeEditorTextArea={handleChangeEditorTextArea} 
+        <TemplateGuidelineEditor
+          promptInput={promptInput}
+          handleChangeEditorTextArea={handleChangeEditorTextArea}
           handleChangePromptType={handleChangePromptType}
-          contentTitle={contentTitle} 
-          contentPlaceholder={contentPlaceholder} 
-          closePromptModal={closePromptModal} 
-          enableSave={enableSave} 
-          handleSaveEditor={handleSaveEditor} 
-          handleSendGuidelineUpdate={handleSendGuidelineUpdate} 
+          contentTitle={contentTitle}
+          contentPlaceholder={contentPlaceholder}
+          closePromptModal={closePromptModal}
+          enableSave={enableSave}
+          handleSaveEditor={handleSaveEditor}
         />
       )}
       <div className='spacing-12' />
-      <BasicGuidelineEditor 
-        promptInput={promptInput} 
-        handleChangeEditorTextArea={handleChangeEditorTextArea} 
-        handleChangePromptType={handleChangePromptType} 
-        contentTitle={contentTitle} 
-        contentPlaceholder={contentPlaceholder} 
-        closePromptModal={closePromptModal} 
-        enableSave={enableSave} 
-        handleSaveEditor={handleSaveEditor} 
-        setPromptInput={setPromptInput} 
-        setContentStream={setContentStream} 
-        setTitleStream={setTitleStream} 
-        handleSendGuidelineUpdate={handleSendGuidelineUpdate}
+      <BasicGuidelineEditor
+        promptInput={promptInput}
+        handleChangeEditorTextArea={handleChangeEditorTextArea}
+        handleChangePromptType={handleChangePromptType}
+        contentTitle={contentTitle}
+        contentPlaceholder={contentPlaceholder}
+        closePromptModal={closePromptModal}
+        enableSave={enableSave}
+        handleSaveEditor={handleSaveEditor}
+        setPromptInput={setPromptInput}
+        setContentStream={setContentStream}
+        setTitleStream={setTitleStream}
       />
     </div>
   );
@@ -259,7 +267,7 @@ export const GuidelineEditor = (props) => {
 
 const TemplateGuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, handleSendGuidelineUpdate } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -280,7 +288,7 @@ const TemplateGuidelineEditor = (props) => {
         style={{ height: '45px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='100'
-        onBlur={handleSendGuidelineUpdate}
+        onBlur={() => handleSendGuidelineUpdate(promptInput)}
       />
     </>
   )
@@ -288,10 +296,10 @@ const TemplateGuidelineEditor = (props) => {
 
 const BasicGuidelineEditor = (props) => {
   const navigate = useNavigate();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, setPromptInput, setContentStream, setTitleStream, handleSendGuidelineUpdate } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, setPromptInput, setContentStream, setTitleStream } = props;
   return (
     <>
-     <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
+      <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
         {contentTitle}
       </p>
       <div className='spacing-12' />
@@ -303,19 +311,20 @@ const BasicGuidelineEditor = (props) => {
         style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
-        onBlur={handleSendGuidelineUpdate}
+        onBlur={() => handleSendGuidelineUpdate(promptInput)}
+        autoFocus={true}
       />
       <div className='spacing-16' />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
         <CancelButton onClick={() => {
-          setPromptInput({...INITIAL_PROMPT_INPUT});
+          setPromptInput({ ...INITIAL_PROMPT_INPUT });
           setContentStream('');
           setTitleStream('');
           navigate('/home?mode=agent');
         }} />
         <ApplyButton enableSave={enableSave} onClick={() => {
           handleSaveEditor();
-          setPromptInput({...INITIAL_PROMPT_INPUT});
+          setPromptInput({ ...INITIAL_PROMPT_INPUT });
           setContentStream('');
           setTitleStream('');
           navigate('/home?mode=agent');
