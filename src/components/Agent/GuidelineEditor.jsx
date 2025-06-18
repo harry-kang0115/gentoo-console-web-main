@@ -56,7 +56,6 @@ export const GuidelineEditor = (props) => {
   const [titleStream, setTitleStream] = useState('');
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
-  console.log('[GuidelineEditor] isBasicGuideline', isBasicGuideline);
   const contentTitle = isBasicGuideline
   ? promptInput?.type === 'company'
   ? t('customPrompt.companyIntro')
@@ -114,6 +113,7 @@ export const GuidelineEditor = (props) => {
 
   const handleSendGuidelineUpdate = () => {
     const iframe = document.getElementById('chat-preview-mobile');
+    console.log('[GuidelineEditor] handleSendGuidelineUpdate', promptInput);
     if (iframe) {
       iframe.contentWindow.postMessage({
         type: 'guidelineUpdate',
@@ -125,7 +125,6 @@ export const GuidelineEditor = (props) => {
   };
   
   const handleSaveEditor = () => {
-    console.log('[GuidelineEditor] handleSaveEditor', promptInput, 'basicGuideline', basicGuideline);
     const promptSettinType = switchGuidelineTypeForMutation(promptInput?.type);
     const payload = {
       ...promptInput,
@@ -140,7 +139,6 @@ export const GuidelineEditor = (props) => {
   };
   
   const handleChangePromptType = (type) => {
-    console.log('[GuidelineEditor] handleChangePromptType', type);
     setPromptInput((prev) => ({
       ...prev,
       type,
@@ -161,7 +159,6 @@ export const GuidelineEditor = (props) => {
   useEffect(() => {
     const handler = (event) => {
       if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
-        console.log('[GuidelineEditor] useEffect guidelineIntent', event.data.guidelineIntent, 'basicGuideline', basicGuideline);
         setPromptInput({
           ...INITIAL_PROMPT_INPUT,
           type: isBasicGuideline ? basicGuideline.type : 'product',
@@ -263,7 +260,6 @@ export const GuidelineEditor = (props) => {
 const TemplateGuidelineEditor = (props) => {
   const { t } = useTranslation();
   const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, handleSendGuidelineUpdate } = props;
-  console.log('[TemplateGuidelineEditor] promptInput', promptInput);
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>

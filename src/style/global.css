@@ -32,8 +32,7 @@ html {
   height: 100%;
 }
 
-body,
-html {
+body, html {
   width: 100vw;
   height: 100vh;
   font-family: "pretendard";
@@ -44,8 +43,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-body *,
-html * {
+body *, html * {
   box-sizing: border-box;
 }
 
@@ -53,23 +51,12 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-input::-moz-placeholder,
-textarea::-moz-placeholder {
+input::-moz-placeholder, textarea::-moz-placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-.label,
-span,
-input::placeholder,
-textarea::placeholder {
+h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder, textarea::placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
 }
@@ -186,8 +173,7 @@ textarea::placeholder {
   font-weight: 600;
 }
 
-button,
-a {
+button, a {
   cursor: pointer;
   -webkit-text-fill-color: inherit;
   color: inherit;
@@ -200,8 +186,7 @@ a:-webkit-any-link {
   color: inherit;
 }
 
-ul,
-ol {
+ul, ol {
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -216,11 +201,11 @@ ol {
 }
 
 .fc-prim-700 {
-  color: #0025e4;
+  color: #0025E4;
 }
 
 .fc-prim-300 {
-  color: #aab8ed;
+  color: #AAB8ED;
 }
 
 .fc-prim-200 {
@@ -228,7 +213,7 @@ ol {
 }
 
 .fc-prim-150 {
-  color: #e0e5f8;
+  color: #E0E5F8;
 }
 
 .fc-prim-100 {
@@ -496,4 +481,4 @@ ol {
 g:focus,
 path:focus {
   outline: none !important;
-} /*# sourceMappingURL=global.css.map */
+}/*# sourceMappingURL=global.css.map */

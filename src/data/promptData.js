@@ -25,7 +25,7 @@ export const LIMIT_PROMPT_AMOUNT = {
   basicSettingData: 2,
   productSettingData: 20,
   customerServiceSettingData: 30,
-  total: 52,
+  total: 50,
 };
 
 export const customPromptDataInitial = {

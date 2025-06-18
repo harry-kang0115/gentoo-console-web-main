@@ -124,7 +124,6 @@ export const PromptTemplates = (props) => {
       answerText: templateData?.answerText,
       slots: templateData?.slots,
     });
-    console.log('templateData @ PromptTemplates', templateData);
     closePromptModal();
     setIsAdminMode(true);
     navigate('/home?mode=admin');

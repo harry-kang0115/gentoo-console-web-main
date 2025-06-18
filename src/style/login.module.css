@@ -81,8 +81,7 @@
   background: #ffffff;
 }
 
-.Signup__Input,
-.Signup__Input__error {
+.Signup__Input, .Signup__Input__error {
   width: 100%;
   height: 48px;
   background: #f6f6f6;
@@ -133,4 +132,4 @@
   width: 100%;
   display: flex;
   margin-top: 6px;
-} /*# sourceMappingURL=login.module.css.map */
+}/*# sourceMappingURL=login.module.css.map */
