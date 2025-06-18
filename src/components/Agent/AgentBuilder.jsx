@@ -10,7 +10,6 @@ import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
-import LightCircle from '../Units/LightCircle';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -25,6 +24,7 @@ const INITIAL_EDITING_PROMPT = {
 
 export const AgentBuilder = () => {
   const { t } = useTranslation();
+  const lang = localStorage.getItem('lang');
   const { mode } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
@@ -35,6 +35,7 @@ export const AgentBuilder = () => {
   const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
+  const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -56,7 +57,7 @@ export const AgentBuilder = () => {
   const shopId = sessionStorage.getItem('sid');
   const queryClient = useQueryClient();
   const {
-    data: guildlines,
+    data: guidelines,
     isLoading,
     isError,
   } = useQuery({
@@ -67,7 +68,7 @@ export const AgentBuilder = () => {
     gcTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
   });
-  const basicGuideline = guildlines?.basicSettingData;
+  const basicGuideline = guidelines?.basicSettingData;
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -92,7 +93,6 @@ export const AgentBuilder = () => {
   });
 
   const updateEditingPrompt = (prompt) => {
-    console.log('prompt @ updateEditingPrompt', prompt);
     setEditingPrompt((prev) => ({
       ...prev,
       ...prompt,
@@ -203,8 +203,8 @@ export const AgentBuilder = () => {
             className={chatPreviewStyle.ChatPreview__Block__iframe}
             src={
               initializeState > 1
-                ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
-                : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
+                ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
             }
             // src={
             //   `https://accio-webclient-git-gent-3585-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true` // 쇼피파이는 externalKey만 가능
@@ -254,7 +254,7 @@ export const AgentBuilder = () => {
         ].join(' ')}
       >
         <GuidelineContainer
-          guildlines={guildlines}
+          guidelines={guidelines}
           openPromptModal={openPromptModal}
           editingPrompt={editingPrompt}
           setEditingPrompt={setEditingPrompt}
@@ -262,6 +262,8 @@ export const AgentBuilder = () => {
           updateGuidelineMutation={updateGuidelineMutation}
           deleteGuildlineMutation={deleteGuildlineMutation}
           isUnderWidthLimit={isUnderWidthLimit}
+          isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+          setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
         />
       </div>
       {/* Center: ChatPreview */}
@@ -270,7 +272,6 @@ export const AgentBuilder = () => {
         agentStyle['AgentBuilder__Pane--center'],
         isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
       ].join(' ')}>
-        <LightCircle type={mode} />
         {getChatPreview()}
       </div>
       {/* Right: GuidelineWindow */}

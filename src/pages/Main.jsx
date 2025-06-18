@@ -180,10 +180,10 @@ const Main = () => {
                                   <>
                                     <div className='spacing-16' />
                                     <img
-                                      src='/img/main/main-downarrow.png'
+                                      src={activeSubMenu === route.id ? '/img/main/main-uparrow.png' : '/img/main/main-downarrow.png'}
                                       width={24}
                                       height={24}
-                                      alt='main-downarrow'
+                                      alt='main-arrow'
                                     />
                                   </>
                                 )}
@@ -207,7 +207,6 @@ const Main = () => {
                                       className={`${mainStyle.Main__List__SubLabel__Content} pointer`}
                                       htmlFor={`submenu${subRoute.id}`}
                                     >
-                                      <div className='spacing-16' />
                                       <p className='h10 fc-gray-600'>{subRoute.name}</p>
                                     </label>
                                   </div>

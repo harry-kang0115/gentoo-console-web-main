@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.scss';
@@ -14,12 +14,13 @@ const GuidelineContainer = (props) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const {
-    guildlines,
+    guidelines,
     openPromptModal,
     updateEditingPrompt,
     updateGuidelineMutation,
     deleteGuildlineMutation,
-    isUnderWidthLimit,
+    isOverGuidelineCountLimit,
+    setIsOverGuidelineCountLimit,
   } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
@@ -36,21 +37,24 @@ const GuidelineContainer = (props) => {
     setDeleteTargetGuideline({ id, type });
   };
 
-  const basicSettingData = guildlines?.basicSettingData;
-  const introductionGuildline = guildlines?.basicSettingData?.introduction;
-  const personaGuildline = guildlines?.basicSettingData?.persona;
-  const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
-  const productGuildlines = guildlines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
+  const basicSettingData = guidelines?.basicSettingData;
+  const introductionGuildline = guidelines?.basicSettingData?.introduction;
+  const personaGuildline = guidelines?.basicSettingData?.persona;
+  const productGuildlines = guidelines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
   const productPromptCount = productGuildlines?.length || 0;
-  const customerServiceGuildlines = guildlines?.customerServiceSettingData.sort((a, b) =>
+  const customerServiceGuildlines = guidelines?.customerServiceSettingData.sort((a, b) =>
     b.id.localeCompare(a.id),
   );
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
-  const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
-  const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
+  const totalGuidelineCount = productPromptCount + customerServicePromptCount;
+  // const isOverGuidelineCountLimit = totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total;
   const productCsGuildlines = productGuildlines
     ?.concat(customerServiceGuildlines)
     ?.sort((a, b) => b.id.localeCompare(a.id));
+
+  useEffect(() => {
+    setIsOverGuidelineCountLimit(totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total);
+  }, [totalGuidelineCount]);
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -74,16 +78,17 @@ const GuidelineContainer = (props) => {
     }
   };
 
-  const handleEditGuidelineClick = (prevGuildline) => {
-    const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
+  const handleEditGuidelineClick = (prevGuideline) => {
+    console.log('[GuidelineContainer] handleEditGuidelineClick', prevGuideline);
+    const isBasicGuideline = prevGuideline.type === 'company' || prevGuideline.type === 'persona';
 
     // openPromptModal();
     updateEditingPrompt({
-      id: prevGuildline.id || null,
-      type: prevGuildline.type,
-      conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
-      answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
-      exampleText: isBasicGuildline ? prevGuildline.exampleText : prevGuildline.answer,
+      id: prevGuideline.id || null,
+      type: prevGuideline.type,
+      conditionText: isBasicGuideline ? prevGuideline.conditionText : prevGuideline.condition,
+      answerText: isBasicGuideline ? prevGuideline.answerText : prevGuideline.answer,
+      exampleText: isBasicGuideline ? prevGuideline.exampleText : prevGuideline.answer,
     });
     navigate(`/home?mode=admin`);
   };
@@ -159,15 +164,15 @@ const GuidelineContainer = (props) => {
             <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
               <p className='h6 fc-gray-700'>{t('customPrompt.guidelines')}</p>
               <p className='h12 fc-gray-500'>
-                {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+                {totalGuidelineCount}/{LIMIT_PROMPT_AMOUNT.total}
               </p>
             </div>
-            {!isOverGuildlineCountLimit && (
+            {!isOverGuidelineCountLimit && (
               <AddButton
                 text={t('customPrompt.addGuideline')}
                 style={{ width: 'fit-content' }}
                 onClick={openPromptModal}
-                disabled={isOverGuildlineCountLimit}
+                disabled={isOverGuidelineCountLimit}
               />
             )}
           </div>

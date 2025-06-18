@@ -155,9 +155,7 @@
   align-items: flex-start;
   align-self: stretch;
 }
-.PlanTable__SubTable__Title,
-.PlanTable__SubTable__Title__topBorder,
-.PlanTable__SubTable__Title__default {
+.PlanTable__SubTable__Title, .PlanTable__SubTable__Title__topBorder, .PlanTable__SubTable__Title__default {
   display: flex;
   padding: 16px;
   align-items: center;
@@ -254,8 +252,7 @@
   width: 100%;
   padding: 0 24px;
 }
-.Checkout__Btn,
-.Checkout__Btn__primary {
+.Checkout__Btn, .Checkout__Btn__primary {
   width: 100%;
   padding: 11px 22px;
   border: none;
@@ -355,4 +352,4 @@
   align-items: center;
   justify-content: center;
   padding: 64px 32px;
-} /*# sourceMappingURL=plans.module.css.map */
+}/*# sourceMappingURL=plans.module.css.map */
