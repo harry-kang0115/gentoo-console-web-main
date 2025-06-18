@@ -24,7 +24,7 @@ const INITIAL_EDITING_PROMPT = {
 
 export const AgentBuilder = () => {
   const { t } = useTranslation();
-  const lang = localStorage.getItem('lang');
+  const lang = localStorage.getItem('lang') || 'ko';
   const { mode } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
