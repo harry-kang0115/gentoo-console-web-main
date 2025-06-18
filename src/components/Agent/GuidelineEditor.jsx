@@ -6,6 +6,7 @@ import { Select } from '../Units/Select';
 import { switchGuidelineTypeForMutation } from '../../apis/api/utils';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils';
 
 const INITIAL_PROMPT_INPUT = {
   id: '',
@@ -54,6 +55,7 @@ export const GuidelineEditor = (props) => {
   }));
   const [contentStream, setContentStream] = useState('');
   const [titleStream, setTitleStream] = useState('');
+  const promptInputRef = useRef(promptInput);
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
   const contentTitle = isBasicGuideline
@@ -111,18 +113,17 @@ export const GuidelineEditor = (props) => {
   //   });
   // };
 
-  const handleSendGuidelineUpdate = () => {
-    const iframe = document.getElementById('chat-preview-mobile');
-    console.log('[GuidelineEditor] handleSendGuidelineUpdate', promptInput, '', promptInput.id);
-    if (iframe) {
-      iframe.contentWindow.postMessage({
-        type: 'guidelineUpdate',
-        id: promptInput.id,
-        content: promptInput.answer,
-        title: promptInput.condition,
-      }, '*');
-    }
-  };
+  // const handleSendGuidelineUpdate = () => {
+  //   const iframe = document.getElementById('chat-preview-mobile');
+  //   if (iframe) {
+  //     iframe.contentWindow.postMessage({
+  //       type: 'guidelineUpdate',
+  //       id: promptInput.id,
+  //       content: promptInput.answer,
+  //       title: promptInput.condition,
+  //     }, '*');
+  //   }
+  // };
 
   const handleSaveEditor = () => {
     const promptSettinType = switchGuidelineTypeForMutation(promptInput?.type);
@@ -130,6 +131,7 @@ export const GuidelineEditor = (props) => {
       ...promptInput,
       activated: true,
     };
+    
     updateGuidelineMutation.mutate({
       type: promptSettinType,
       payload,
@@ -157,6 +159,10 @@ export const GuidelineEditor = (props) => {
   // }, [promptInput.answer, promptInput.condition]);
 
   useEffect(() => {
+    promptInputRef.current = promptInput;
+  }, [promptInput]);
+
+  useEffect(() => {
     const handler = (event) => {
       if (event.data.guidelineIntent && event.data.guidelineIntent !== 'none') {
         setPromptInput((prev) => ({
@@ -176,6 +182,9 @@ export const GuidelineEditor = (props) => {
           ...prev,
           condition: prev.condition + event.data.title,
         }));
+      }
+      if (event.data.type === 'streamEnd') {
+        handleSendGuidelineUpdate(promptInputRef.current);
       }
     };
     window.addEventListener('message', handler);
@@ -236,7 +245,6 @@ export const GuidelineEditor = (props) => {
           closePromptModal={closePromptModal}
           enableSave={enableSave}
           handleSaveEditor={handleSaveEditor}
-          handleSendGuidelineUpdate={handleSendGuidelineUpdate}
         />
       )}
       <div className='spacing-12' />
@@ -252,7 +260,6 @@ export const GuidelineEditor = (props) => {
         setPromptInput={setPromptInput}
         setContentStream={setContentStream}
         setTitleStream={setTitleStream}
-        handleSendGuidelineUpdate={handleSendGuidelineUpdate}
       />
     </div>
   );
@@ -260,7 +267,7 @@ export const GuidelineEditor = (props) => {
 
 const TemplateGuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, handleSendGuidelineUpdate } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -281,7 +288,7 @@ const TemplateGuidelineEditor = (props) => {
         style={{ height: '45px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='100'
-        onBlur={handleSendGuidelineUpdate}
+        onBlur={() => handleSendGuidelineUpdate(promptInput)}
       />
     </>
   )
@@ -289,7 +296,7 @@ const TemplateGuidelineEditor = (props) => {
 
 const BasicGuidelineEditor = (props) => {
   const navigate = useNavigate();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, setPromptInput, setContentStream, setTitleStream, handleSendGuidelineUpdate } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, setPromptInput, setContentStream, setTitleStream } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -304,7 +311,7 @@ const BasicGuidelineEditor = (props) => {
         style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
-        onBlur={handleSendGuidelineUpdate}
+        onBlur={() => handleSendGuidelineUpdate(promptInput)}
         autoFocus={true}
       />
       <div className='spacing-16' />
