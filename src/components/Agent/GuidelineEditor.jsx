@@ -287,7 +287,6 @@ const TemplateGuidelineEditor = (props) => {
       <div className='spacing-12' />
       <textarea
         id={CONFIG.condition.label}
-        placeholder={t('customPrompt.editorTitlePlaceholder')}
         value={isOverGuidelineCountLimit && !isEditingGuideline ? '' : promptInput?.condition}
         className={`${unitsStyle.SquaredAccodianList__Textarea} ${isOverGuidelineCountLimit && !isEditingGuideline ? unitsStyle.SquaredAccodianList__Textarea__disabled : ''}`}
         style={{ height: '45px', resize: 'none' }}
@@ -326,7 +325,6 @@ const BasicGuidelineEditor = (props) => {
       <div className='spacing-12' />
       <textarea
         id={CONFIG.answer.label}
-        placeholder={contentPlaceholder}
         value={isOverGuidelineCountLimit && !isEditingGuideline ? '' : promptInput?.answer}
         className={`${unitsStyle.SquaredAccodianList__Textarea} ${isOverGuidelineCountLimit && !isEditingGuideline ? unitsStyle.SquaredAccodianList__Textarea__disabled : ''}`}
         style={{ height: '250px', resize: 'none' }}
