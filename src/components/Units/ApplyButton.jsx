@@ -24,7 +24,7 @@ export const ApplyButton = (props) => {
       disabled={isOverGuidelineCountLimit}
     >
       <p className={`h8 pointer ${enableSave && !isOverGuidelineCountLimit ? 'fc-prim-800' : 'fc-gray-500'}`}>
-        {!isOverGuidelineCountLimit ? t('general.cta.apply') : 'Max Amount Reached'}
+        {!isOverGuidelineCountLimit ? t('general.cta.apply') : t('general.cta.max')}
       </p>
     </button>
   );

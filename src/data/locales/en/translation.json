@@ -488,7 +488,8 @@
       "cancel": "Cancel",
       "save": "Save",
       "next": "Next",
-      "apply": "Apply"
+      "apply": "Apply",
+      "max": "Max Amount Reached"
     }
   },
   "other": {
