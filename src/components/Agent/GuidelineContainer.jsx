@@ -22,6 +22,7 @@ const GuidelineContainer = (props) => {
     deleteGuildlineMutation,
     isOverGuidelineCountLimit,
     setIsOverGuidelineCountLimit,
+    setIsEditingGuideline,
   } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
@@ -204,6 +205,7 @@ const GuidelineContainer = (props) => {
             openPromptModal={openPromptModal}
             onClickGuildline={handleEditGuidelineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
+            setIsEditingGuideline={setIsEditingGuideline}
           />
         )}
       </div>
@@ -303,7 +305,7 @@ const BasicSettingItem = (props) => {
 };
 
 const GuildlineItem = (props) => {
-  const { type, title, content, onClickGuildline, onClickDeleteButton } = props;
+  const { type, title, content, onClickGuildline, onClickDeleteButton, setIsEditingGuideline } = props;
   return (
     <div
       className='bg-hover-gray'
@@ -387,7 +389,7 @@ const GuildlineItem = (props) => {
 };
 
 const GuildlineList = (props) => {
-  const { items, openPromptModal, onClickGuildline, onClickDeleteButton } = props;
+  const { items, openPromptModal, onClickGuildline, onClickDeleteButton, setIsEditingGuideline } = props;
   const { t } = useTranslation();
   if (!items || items.length === 0) {
     return (
@@ -430,8 +432,12 @@ const GuildlineList = (props) => {
             type={item.type}
             title={item.condition}
             content={item.answer}
-            onClickGuildline={() => onClickGuildline(item)}
+            onClickGuildline={() => {
+              setIsEditingGuideline(true);
+              onClickGuildline(item);
+            }}
             onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
+            setIsEditingGuideline={setIsEditingGuideline}
           />
         </div>
       ))}

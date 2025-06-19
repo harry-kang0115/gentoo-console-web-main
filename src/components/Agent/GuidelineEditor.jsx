@@ -43,7 +43,7 @@ const options = [
 
 export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { editingPrompt, closePromptModal, updateGuidelineMutation, basicGuideline, isAdminMode } = props;
+  const { editingPrompt, closePromptModal, updateGuidelineMutation, basicGuideline, isOverGuidelineCountLimit, isEditingGuideline, setIsEditingGuideline } = props;
   console.log('[GuidelineEditor] editingPrompt', editingPrompt);
   const [promptInput, setPromptInput] = useState(() => ({
     id: editingPrompt?.id,
@@ -245,6 +245,8 @@ export const GuidelineEditor = (props) => {
           closePromptModal={closePromptModal}
           enableSave={enableSave}
           handleSaveEditor={handleSaveEditor}
+          isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+          isEditingGuideline={isEditingGuideline}
         />
       )}
       <div className='spacing-12' />
@@ -260,6 +262,9 @@ export const GuidelineEditor = (props) => {
         setPromptInput={setPromptInput}
         setContentStream={setContentStream}
         setTitleStream={setTitleStream}
+        isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+        isEditingGuideline={isEditingGuideline}
+        setIsEditingGuideline={setIsEditingGuideline}
       />
     </div>
   );
@@ -267,7 +272,7 @@ export const GuidelineEditor = (props) => {
 
 const TemplateGuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, isOverGuidelineCountLimit, isEditingGuideline } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -283,12 +288,13 @@ const TemplateGuidelineEditor = (props) => {
       <textarea
         id={CONFIG.condition.label}
         placeholder={t('customPrompt.editorTitlePlaceholder')}
-        value={promptInput?.condition}
-        className={`${unitsStyle.SquaredAccodianList__Textarea}`}
+        value={isOverGuidelineCountLimit && !isEditingGuideline ? '' : promptInput?.condition}
+        className={`${unitsStyle.SquaredAccodianList__Textarea} ${isOverGuidelineCountLimit && !isEditingGuideline ? unitsStyle.SquaredAccodianList__Textarea__disabled : ''}`}
         style={{ height: '45px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='100'
         onBlur={() => handleSendGuidelineUpdate(promptInput)}
+        disabled={isOverGuidelineCountLimit && !isEditingGuideline}
       />
     </>
   )
@@ -296,7 +302,22 @@ const TemplateGuidelineEditor = (props) => {
 
 const BasicGuidelineEditor = (props) => {
   const navigate = useNavigate();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, setPromptInput, setContentStream, setTitleStream } = props;
+  const { 
+    promptInput, 
+    handleChangeEditorTextArea, 
+    handleChangePromptType, 
+    contentTitle, 
+    contentPlaceholder, 
+    closePromptModal, 
+    enableSave, 
+    handleSaveEditor, 
+    setPromptInput, 
+    setContentStream, 
+    setTitleStream, 
+    isOverGuidelineCountLimit,
+    isEditingGuideline,
+    setIsEditingGuideline,
+  } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -306,13 +327,13 @@ const BasicGuidelineEditor = (props) => {
       <textarea
         id={CONFIG.answer.label}
         placeholder={contentPlaceholder}
-        value={promptInput?.answer}
-        className={`${unitsStyle.SquaredAccodianList__Textarea}`}
+        value={isOverGuidelineCountLimit && !isEditingGuideline ? '' : promptInput?.answer}
+        className={`${unitsStyle.SquaredAccodianList__Textarea} ${isOverGuidelineCountLimit && !isEditingGuideline ? unitsStyle.SquaredAccodianList__Textarea__disabled : ''}`}
         style={{ height: '250px', resize: 'none' }}
         onChange={handleChangeEditorTextArea}
         maxLength='500'
         onBlur={() => handleSendGuidelineUpdate(promptInput)}
-        autoFocus={true}
+        disabled={isOverGuidelineCountLimit && !isEditingGuideline}
       />
       <div className='spacing-16' />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
@@ -323,12 +344,16 @@ const BasicGuidelineEditor = (props) => {
           handleSendResetQuery();
           navigate('/home?mode=agent');
         }} />
-        <ApplyButton enableSave={enableSave} onClick={() => {
+        <ApplyButton 
+          enableSave={enableSave}
+          isOverGuidelineCountLimit={isOverGuidelineCountLimit && !isEditingGuideline}
+          onClick={() => {
           handleSaveEditor();
           setPromptInput({ ...INITIAL_PROMPT_INPUT });
           setContentStream('');
           setTitleStream('');
           handleSendResetQuery();
+          setIsEditingGuideline(false);
           navigate('/home?mode=agent');
         }} />
       </div>

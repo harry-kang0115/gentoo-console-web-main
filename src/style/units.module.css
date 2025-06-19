@@ -1014,7 +1014,7 @@
   height: -moz-fit-content;
   height: fit-content;
 }
-.SquaredAccodianList__Textarea {
+.SquaredAccodianList__Textarea, .SquaredAccodianList__Textarea__disabled {
   width: 100%;
   height: 122px;
   background: #f6f6f6;
@@ -1024,7 +1024,7 @@
   font-family: "Pretendard", Arial, sans-serif;
   font-size: 16px;
 }
-.SquaredAccodianList__Textarea::-moz-placeholder {
+.SquaredAccodianList__Textarea::-moz-placeholder, .SquaredAccodianList__Textarea__disabled::-moz-placeholder {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
@@ -1035,7 +1035,7 @@
   line-height: 19px;
   letter-spacing: -0.025em;
 }
-.SquaredAccodianList__Textarea::placeholder {
+.SquaredAccodianList__Textarea::placeholder, .SquaredAccodianList__Textarea__disabled::placeholder {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
@@ -1045,6 +1045,10 @@
   color: #999999;
   line-height: 19px;
   letter-spacing: -0.025em;
+}
+.SquaredAccodianList__Textarea__disabled {
+  background-color: #e1e1e1;
+  cursor: not-allowed;
 }
 .SquaredAccodianList__Title {
   display: flex;
@@ -1114,15 +1118,20 @@
   border-radius: 50%;
 }
 .SquaredAccodianList__Button__applied, .SquaredAccodianList__Button__applied__disabled {
-  width: 72px;
-  height: 37px;
+  min-width: 72px;
+  width: -moz-fit-content;
+  width: fit-content;
   background-color: #E0E5F8;
   border-radius: 10px;
   border: none;
+  padding: 8px 16px;
 }
 .SquaredAccodianList__Button__applied__disabled {
   background-color: #e1e1e1;
-  cursor: default;
+  cursor: not-allowed;
+}
+.SquaredAccodianList__Button__applied__disabled p {
+  cursor: not-allowed;
 }
 .SquaredAccodianList__Button__cancel {
   width: 72px;
