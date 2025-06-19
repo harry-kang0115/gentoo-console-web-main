@@ -44,7 +44,6 @@ const options = [
 export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
   const { editingPrompt, closePromptModal, updateGuidelineMutation, basicGuideline, isOverGuidelineCountLimit, isEditingGuideline, setIsEditingGuideline } = props;
-  console.log('[GuidelineEditor] editingPrompt', editingPrompt);
   const [promptInput, setPromptInput] = useState(() => ({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -70,7 +69,6 @@ export const GuidelineEditor = (props) => {
     : t('customPrompt.editorContentPlaceholder');
 
   useEffect(() => {
-    console.log('[GuidelineEditor] editingPrompt useEffect', editingPrompt);
     setPromptInput({
       id: editingPrompt?.id || '',
       type: editingPrompt?.type || 'product',

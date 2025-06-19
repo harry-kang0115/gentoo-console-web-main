@@ -4,7 +4,6 @@ import { I18nextProvider } from 'react-i18next';
 import en from './data/locales/en/translation.json';
 import ko from './data/locales/ko/translation.json';
 
-console.log('lang @ i18n.js', localStorage.getItem('lang'));
 const lang = localStorage.getItem('lang') || 'ko';
 
 // Initialize i18n

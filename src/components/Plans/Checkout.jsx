@@ -156,11 +156,9 @@ export const BillingCheckoutPage = (props) => {
       try {
         // First get the customer key
         const res = await requestBillingCustomerKey(shopId);
-        console.log('customerKey', res.customerKey);
         setCustomerKey(res.customerKey);
 
         // Then initialize payment with the customer key based on billingType
-        console.log('billingType', billingType);
         const tossPayments = await loadTossPayments(
           billingType === 'annual' ? annualClientKey : monthlyClientKey,
         );
