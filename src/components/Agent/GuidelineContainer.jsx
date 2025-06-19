@@ -219,20 +219,6 @@ const GuidelineContainer = (props) => {
         </div>
       )}
       {isDeleteModalVisible && deleteTargetGuideline.id && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
           <ConfirmModal
             title={t('customPrompt.deletePrompt')}
             subText={t('customPrompt.deletePromptDesc')}
@@ -245,7 +231,6 @@ const GuidelineContainer = (props) => {
             cancelText={t('customPrompt.deletePromptCancel')}
             buttonColor={'#EC3E48'}
           />
-        </div>
       )}
     </div>
   );

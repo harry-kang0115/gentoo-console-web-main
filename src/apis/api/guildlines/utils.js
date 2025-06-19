@@ -9,3 +9,12 @@ export const handleSendGuidelineUpdate = (promptInput) => {
         }, '*');
     }
 };
+
+export const handleSendResetQuery = () => {
+    const iframe = document.getElementById('chat-preview-mobile');
+    if (iframe) {
+        iframe.contentWindow.postMessage({
+            type: 'resetQuery',
+        }, '*');
+    }
+};

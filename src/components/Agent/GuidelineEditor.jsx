@@ -6,7 +6,7 @@ import { Select } from '../Units/Select';
 import { switchGuidelineTypeForMutation } from '../../apis/api/utils';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils';
+import { handleSendGuidelineUpdate, handleSendResetQuery } from '../../apis/api/guildlines/utils';
 
 const INITIAL_PROMPT_INPUT = {
   id: '',
@@ -320,6 +320,7 @@ const BasicGuidelineEditor = (props) => {
           setPromptInput({ ...INITIAL_PROMPT_INPUT });
           setContentStream('');
           setTitleStream('');
+          handleSendResetQuery();
           navigate('/home?mode=agent');
         }} />
         <ApplyButton enableSave={enableSave} onClick={() => {
@@ -327,6 +328,7 @@ const BasicGuidelineEditor = (props) => {
           setPromptInput({ ...INITIAL_PROMPT_INPUT });
           setContentStream('');
           setTitleStream('');
+          handleSendResetQuery();
           navigate('/home?mode=agent');
         }} />
       </div>
