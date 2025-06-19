@@ -35,6 +35,7 @@ export const AgentBuilder = () => {
   const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
+  const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
 
   if (isOnboardingDone === null) {
@@ -110,7 +111,10 @@ export const AgentBuilder = () => {
   };
 
   useEffect(() => {
-    if (mode === 'agent') setEditingPrompt({...INITIAL_EDITING_PROMPT}); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
+    if (mode === 'agent') {
+      setEditingPrompt({...INITIAL_EDITING_PROMPT}); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
+      setIsEditingGuideline(false);
+    }
     setIsAdminMode(mode === 'admin');
   }, [mode]);
 
@@ -264,6 +268,7 @@ export const AgentBuilder = () => {
           isUnderWidthLimit={isUnderWidthLimit}
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}
           setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
+          setIsEditingGuideline={setIsEditingGuideline}
         />
       </div>
       {/* Center: ChatPreview */}
@@ -285,6 +290,9 @@ export const AgentBuilder = () => {
           editingPrompt={editingPrompt} 
           updateGuidelineMutation={updateGuidelineMutation}
           basicGuideline={basicGuideline}
+          isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+          isEditingGuideline={isEditingGuideline}
+          setIsEditingGuideline={setIsEditingGuideline}
         />
       </div>
       {isPromptModalOpen && (
