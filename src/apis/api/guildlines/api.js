@@ -15,10 +15,10 @@ export const fetchGuildlines = async (shopId) => {
   }
 };
 
-export const updateGuildlines = async (type, payload, prevIntroducton, prevPersona) => {
+export const updateGuidelines = async (type, payload, prevIntroducton, prevPersona) => {
   const shopId = sessionStorage.getItem('sid');
   let basicPayload = {};
-  if (payload.id === 'null') {
+  if (payload.id === 'null' || payload.id.length === 0) {
     payload.id = null;
   }
 

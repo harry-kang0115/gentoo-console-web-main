@@ -109,6 +109,7 @@
                 background: $color-gray-300;
                 border: none;
                 border-radius: 10px;
+                transition: all 0.3s ease;
 
                 p {
                     color: $color-gray-800;
@@ -146,7 +147,7 @@
 
             &__Content {
                 width: 100%;
-                padding: $spacing16 $spacing8 $spacing16 $spacing56;
+                padding: $spacing8 $spacing16 $spacing8 50px;
                 display: flex;
                 align-items: center;
                 justify-content: flex-start;

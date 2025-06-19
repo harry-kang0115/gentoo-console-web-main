@@ -1,5 +1,4 @@
-.AgentCustom__Container,
-.AgentCustom__Container__mobile {
+.AgentCustom__Container, .AgentCustom__Container__mobile {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
@@ -42,9 +41,7 @@
   width: 100%;
   border: 1px solid #efefef;
 }
-.AgentCustom__ButtonWrap,
-.AgentCustom__ButtonWrap__betaFeatures,
-.AgentCustom__ButtonWrap__col {
+.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
   width: 100%;
   height: -moz-fit-content;
   height: fit-content;
@@ -59,8 +56,7 @@
 .AgentCustom__ButtonWrap__betaFeatures {
   padding: 48px 0 12px 0;
 }
-.AgentCustom__Button,
-.AgentCustom__Button__Inactive {
+.AgentCustom__Button, .AgentCustom__Button__Inactive {
   width: -moz-fit-content;
   width: fit-content;
   height: -moz-fit-content;
@@ -78,8 +74,7 @@
   color: #999999;
 }
 
-.AgentBuilder__Container,
-.AgentBuilder__Container__mobile {
+.AgentBuilder__Container, .AgentBuilder__Container__mobile {
   width: 100%;
   height: 100%;
   min-height: 100%;
@@ -94,10 +89,72 @@
   max-width: 1108px;
   border-radius: 10px;
   padding: 32px;
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.AgentBuilder__Container__Pane {
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .AgentBuilder__Container__mobile {
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-width: 100%;
-} /*# sourceMappingURL=agent.module.css.map */
+}
+.AgentBuilder__Pane {
+  min-width: 0;
+  width: 160%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.AgentBuilder__Pane--left {
+  flex: 2 1 0;
+  max-width: 600px;
+  z-index: 2;
+  transform: translateX(0);
+}
+.AgentBuilder__Pane--center {
+  flex: 1 1 0;
+  min-width: 448px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+.AgentBuilder__Pane--right {
+  flex: 2 1 0;
+  max-width: 600px;
+  z-index: 2;
+  transform: translateX(0);
+}
+.AgentBuilder__Pane--hidden--left, .AgentBuilder__Pane--hidden--right {
+  flex: 0 0 0;
+  opacity: 0;
+  transform: translateX(-60%);
+  pointer-events: none;
+  transition: all 0.4s ease-in-out;
+}
+.AgentBuilder__Pane--hidden--right {
+  transform: translateX(60%);
+  transition: all 0.4s ease-in-out;
+}
+.AgentBuilder__Pane--visible {
+  opacity: 1;
+  transform: translateX(0%);
+  pointer-events: auto;
+  transition: all 0.4s ease-in-out;
+}
+.AgentBuilder__Pane--center-user {
+  transform: translateX(10%);
+  transition: transform 0.4s ease-in-out;
+}
+.AgentBuilder__Pane--center-admin {
+  transform: translateX(-10%);
+  transition: transform 0.4s ease-in-out;
+}/*# sourceMappingURL=agent.module.css.map */

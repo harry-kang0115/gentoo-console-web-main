@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import unitsStyle from '../../style/units.module.css';
+import ReactDOM from 'react-dom';
 
 const Modal = ({
   isOpen,
@@ -83,37 +84,53 @@ export const ConfirmModal = (props) => {
     buttonColor = '#154cca',
   } = props;
 
-  return (
-    <div className={unitsStyle.ConfirmModal__Container}>
-      <p className='h4 fc-gray-700'>{title}</p>
-      <div className='spacing-12' />
-      <p className='h7 fc-gray-700'>{subText}</p>
-      <div className='spacing-32' />
-      <div className={unitsStyle.ConfirmModal__BtnWrap}>
-        <button
-          type='button'
-          className={unitsStyle.ConfirmModal__CancelBtn}
-          onClick={() => {
-            cancelFunc();
-            setIsModalVisible(false);
-          }}
-        >
-          <p className='h6 fc-gray-600'>{cancelText}</p>
-        </button>
-        <div className='spacing-8' />
-        <button
-          type='button'
-          className={unitsStyle.ConfirmModal__ConfirmBtn}
-          style={{ backgroundColor: buttonColor }}
-          onClick={() => {
-            submitFunc();
-            setIsModalVisible(false);
-          }}
-        >
-          <p className='h6 fc-white'>{confirmText}</p>
-        </button>
+  return ReactDOM.createPortal(
+    <div
+      style={{
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        width: '100%',
+        height: '100%',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        zIndex: 1000,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div className={unitsStyle.ConfirmModal__Container}>
+        <p className='h4 fc-gray-700'>{title}</p>
+        <div className='spacing-12' />
+        <p className='h7 fc-gray-700'>{subText}</p>
+        <div className='spacing-32' />
+        <div className={unitsStyle.ConfirmModal__BtnWrap}>
+          <button
+            type='button'
+            className={unitsStyle.ConfirmModal__CancelBtn}
+            onClick={() => {
+              cancelFunc();
+              setIsModalVisible(false);
+            }}
+          >
+            <p className='h6 fc-gray-600'>{cancelText}</p>
+          </button>
+          <div className='spacing-8' />
+          <button
+            type='button'
+            className={unitsStyle.ConfirmModal__ConfirmBtn}
+            style={{ backgroundColor: buttonColor }}
+            onClick={() => {
+              submitFunc();
+              setIsModalVisible(false);
+            }}
+          >
+            <p className='h6 fc-white'>{confirmText}</p>
+          </button>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

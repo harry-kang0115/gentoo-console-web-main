@@ -90,7 +90,11 @@
     }
   },
   "sidebar": {
-    "gentooAgent": "Agent Builder",
+    "agentBuilder": {
+        "agentBuilder": "Agent Builder",
+        "guidelines": "Guidelines",
+        "createGuideline": "Create Guideline"
+    },
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
     "analytics": "Insights",
@@ -107,14 +111,15 @@
     }
   },
   "timebanner": {
+    "title": "Trial",
     "status": "Training...",
     "desc": "It takes 1-2 business days to complete training",
-    "trial": "Trial period",
+    "trial": "Preview period",
     "startSubscription": "Start subscription",
     "remainingDays": "{{remainingDay}} days left"
   },
   "topnav": {
-    "gentooAgent": "Gentoo Agent",
+    "agentBuilder": "Agent Builder",
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
     "analytics": "Insights",
@@ -132,7 +137,6 @@
     "cs": "Customer Support",
     "addCompany": "Add Company Info",
     "addPersona": "Add Persona Settings",
-    "addPrompt": "Add Prompt",
     "saveChanges": "Save Changes without saving changes",
     "saveChangesDesc": "Changes may not be saved",
     "saveChangesBtn": "Move",
@@ -158,9 +162,9 @@
     "guidelines": "Guidelines",
     "addGuidelines": "Add Guidelines",
     "guidelineCount": "0/52",
-    "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data and registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
+    "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineDesc2": "",
-    "addGuideline": "Add Guideline",
+    "addGuideline": "Add Guidelines",
     "directInput": "Create Manually",
     "guidelineTemplate": "Guideline Template",
     "templateDesc": "Easily add guidelines using frequently used templates",
@@ -475,7 +479,7 @@
     "errorMessage": {
       "error": "An error occurred. Please try again later.",
       "loading": "Gentoo is being created. Please use the example agent for now.",
-      "expired": "This feature is not available as the trial period has ended. You can activate it by clicking the 'Start Subscription' button",
+      "expired": "This feature is not available as the preview period has ended. You can activate it by clicking the 'Start Subscription' button",
       "deployed": "This tab is available after deploying Gentoo. Until then, example data will be displayed.",
       "dataTraining": "You can activate the experiment feature after completing data training"
     },
@@ -484,7 +488,15 @@
       "cancel": "Cancel",
       "save": "Save",
       "next": "Next",
-      "apply": "Apply"
+      "apply": "Apply",
+      "max": "Max Amount Reached"
+    }
+  },
+  "other": {
+    "zendesk": {
+        "title": "Helpdesk",
+        "subTitle": "Contact",
+        "desc": "Need help with the console?"
     }
   }
 }

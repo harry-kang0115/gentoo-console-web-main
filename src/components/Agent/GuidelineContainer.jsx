@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.scss';
@@ -8,16 +8,21 @@ import AddButton from '../Units/AddButton.jsx';
 import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
+import { useNavigate } from 'react-router-dom';
+import { handleSendGuidelineUpdate } from '../../apis/api/guildlines/utils.js';
 
 const GuidelineContainer = (props) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const {
-    guildlines,
+    guidelines,
     openPromptModal,
     updateEditingPrompt,
-    updateGuildlineMutation,
+    updateGuidelineMutation,
     deleteGuildlineMutation,
-    isUnderWidthLimit,
+    isOverGuidelineCountLimit,
+    setIsOverGuidelineCountLimit,
+    setIsEditingGuideline,
   } = props;
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
@@ -34,21 +39,24 @@ const GuidelineContainer = (props) => {
     setDeleteTargetGuideline({ id, type });
   };
 
-  const basicSettingData = guildlines?.basicSettingData;
-  const introductionGuildline = guildlines?.basicSettingData?.introduction;
-  const personaGuildline = guildlines?.basicSettingData?.persona;
-  const basicPromptCount = (introductionGuildline ? 1 : 0) + (personaGuildline ? 1 : 0);
-  const productGuildlines = guildlines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
+  const basicSettingData = guidelines?.basicSettingData;
+  const introductionGuildline = guidelines?.basicSettingData?.introduction;
+  const personaGuildline = guidelines?.basicSettingData?.persona;
+  const productGuildlines = guidelines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
   const productPromptCount = productGuildlines?.length || 0;
-  const customerServiceGuildlines = guildlines?.customerServiceSettingData.sort((a, b) =>
+  const customerServiceGuildlines = guidelines?.customerServiceSettingData.sort((a, b) =>
     b.id.localeCompare(a.id),
   );
   const customerServicePromptCount = customerServiceGuildlines?.length || 0;
-  const totalGuildlineCount = basicPromptCount + productPromptCount + customerServicePromptCount;
-  const isOverGuildlineCountLimit = totalGuildlineCount >= LIMIT_PROMPT_AMOUNT.total;
+  const totalGuidelineCount = productPromptCount + customerServicePromptCount;
+  // const isOverGuidelineCountLimit = totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total;
   const productCsGuildlines = productGuildlines
     ?.concat(customerServiceGuildlines)
     ?.sort((a, b) => b.id.localeCompare(a.id));
+
+  useEffect(() => {
+    setIsOverGuidelineCountLimit(totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total);
+  }, [totalGuidelineCount]);
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -61,7 +69,7 @@ const GuidelineContainer = (props) => {
         answer: '',
         activated: false,
       };
-      updateGuildlineMutation.mutate({
+      updateGuidelineMutation.mutate({
         type: 'basicSettingData',
         payload,
         prevIntroducton: basicSettingData?.introduction,
@@ -72,17 +80,19 @@ const GuidelineContainer = (props) => {
     }
   };
 
-  const handleEditGuildlineClick = (prevGuildline) => {
-    const isBasicGuildline = prevGuildline.type === 'company' || prevGuildline.type === 'persona';
-
-    openPromptModal();
+  const handleEditGuidelineClick = (prevGuideline) => {
+    console.log('[GuidelineContainer] handleEditGuidelineClick', prevGuideline);
+    const isBasicGuideline = prevGuideline.type === 'company' || prevGuideline.type === 'persona';
+    handleSendGuidelineUpdate(prevGuideline);
+    // openPromptModal();
     updateEditingPrompt({
-      id: prevGuildline.id || null,
-      type: prevGuildline.type,
-      conditionText: isBasicGuildline ? prevGuildline.conditionText : prevGuildline.condition,
-      answerText: isBasicGuildline ? prevGuildline.answerText : prevGuildline.answer,
-      exampleText: isBasicGuildline ? prevGuildline.exampleText : prevGuildline.answer,
+      id: prevGuideline.id || '',
+      type: prevGuideline.type,
+      conditionText: isBasicGuideline ? prevGuideline.conditionText : prevGuideline.condition,
+      answerText: isBasicGuideline ? prevGuideline.answerText : prevGuideline.answer,
+      exampleText: isBasicGuideline ? prevGuideline.exampleText : prevGuideline.answer,
     });
+    navigate(`/home?mode=admin`);
   };
 
   return (
@@ -113,7 +123,7 @@ const GuidelineContainer = (props) => {
               title={t('customPrompt.companyIntro')}
               content={introductionGuildline}
               onClickGuildline={() =>
-                handleEditGuildlineClick({
+                handleEditGuidelineClick({
                   id: basicSettingData?.id,
                   type: 'company',
                   conditionText: t('customPrompt.companyIntro'),
@@ -129,7 +139,7 @@ const GuidelineContainer = (props) => {
               title={t('customPrompt.persona')}
               content={personaGuildline}
               onClickGuildline={() =>
-                handleEditGuildlineClick({
+                handleEditGuidelineClick({
                   id: basicSettingData?.id,
                   type: 'persona',
                   conditionText: t('customPrompt.persona'),
@@ -156,15 +166,15 @@ const GuidelineContainer = (props) => {
             <div style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
               <p className='h6 fc-gray-700'>{t('customPrompt.guidelines')}</p>
               <p className='h12 fc-gray-500'>
-                {totalGuildlineCount}/{LIMIT_PROMPT_AMOUNT.total}
+                {totalGuidelineCount}/{LIMIT_PROMPT_AMOUNT.total}
               </p>
             </div>
-            {!isOverGuildlineCountLimit && (
+            {!isOverGuidelineCountLimit && (
               <AddButton
-                text={isUnderWidthLimit ? '' : t('customPrompt.addPrompt')}
+                text={t('customPrompt.addGuideline')}
                 style={{ width: 'fit-content' }}
                 onClick={openPromptModal}
-                disabled={isOverGuildlineCountLimit}
+                disabled={isOverGuidelineCountLimit}
               />
             )}
           </div>
@@ -193,8 +203,9 @@ const GuidelineContainer = (props) => {
           <GuildlineList
             items={productCsGuildlines}
             openPromptModal={openPromptModal}
-            onClickGuildline={handleEditGuildlineClick}
+            onClickGuildline={handleEditGuidelineClick}
             onClickDeleteButton={updateDeleteTargetGuideline}
+            setIsEditingGuideline={setIsEditingGuideline}
           />
         )}
       </div>
@@ -210,20 +221,6 @@ const GuidelineContainer = (props) => {
         </div>
       )}
       {isDeleteModalVisible && deleteTargetGuideline.id && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
           <ConfirmModal
             title={t('customPrompt.deletePrompt')}
             subText={t('customPrompt.deletePromptDesc')}
@@ -236,7 +233,6 @@ const GuidelineContainer = (props) => {
             cancelText={t('customPrompt.deletePromptCancel')}
             buttonColor={'#EC3E48'}
           />
-        </div>
       )}
     </div>
   );
@@ -309,7 +305,7 @@ const BasicSettingItem = (props) => {
 };
 
 const GuildlineItem = (props) => {
-  const { type, title, content, onClickGuildline, onClickDeleteButton } = props;
+  const { type, title, content, onClickGuildline, onClickDeleteButton, setIsEditingGuideline } = props;
   return (
     <div
       className='bg-hover-gray'
@@ -393,7 +389,7 @@ const GuildlineItem = (props) => {
 };
 
 const GuildlineList = (props) => {
-  const { items, openPromptModal, onClickGuildline, onClickDeleteButton } = props;
+  const { items, openPromptModal, onClickGuildline, onClickDeleteButton, setIsEditingGuideline } = props;
   const { t } = useTranslation();
   if (!items || items.length === 0) {
     return (
@@ -436,8 +432,12 @@ const GuildlineList = (props) => {
             type={item.type}
             title={item.condition}
             content={item.answer}
-            onClickGuildline={() => onClickGuildline(item)}
+            onClickGuildline={() => {
+              setIsEditingGuideline(true);
+              onClickGuildline(item);
+            }}
             onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
+            setIsEditingGuideline={setIsEditingGuideline}
           />
         </div>
       ))}
