@@ -73,7 +73,8 @@ export const AgentBuilder = () => {
   const basicGuideline = guidelines?.basicSettingData;
 
   // tutorial status check & update
-  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId);
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
   const updateGuidelineMutation = useMutation({
@@ -317,7 +318,7 @@ export const AgentBuilder = () => {
           setIsAdminMode={setIsAdminMode}
         />
       )}
-      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
+      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && partnerType !== 'cafe24' && (
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>

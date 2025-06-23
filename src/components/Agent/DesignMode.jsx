@@ -15,12 +15,16 @@ import Toast from '../Units/Toast';
 import { AgentCustom } from './AgentCustom.jsx';
 import { WidgetSet } from './WidgetSet';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const DesignMode = () => {
   const { t } = useTranslation();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const shopId = sessionStorage.getItem('sid');
+  const initializeState = sessionStorage.getItem('initializeState');
+  const partnerType = sessionStorage.getItem('ptt');
+  const userAccessLevel = sessionStorage.getItem('l');
   const [initSettings, setInitSettings] = useState();
   //const [isContentOpen, setIsContentOpen] = useState([true, false]);
   const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
@@ -31,9 +35,11 @@ const DesignMode = () => {
   const [unsavedChanges, setUnsavedChanges] = useState(false);
   const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
   const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
-  const deployBtnDisabled = isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
+  const deployBtnDisabled = (Number(initializeState) < 2) || isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
   const [avatarList, setAvatarList] = useState([]);
   const [selectedAvatarId, setSelectedAvatarId] = useState();
+  const [deployConfirmModalType, setDeployConfirmModalType] = useState('designMode.deployConfirmModal');
+  const navigate = useNavigate();
 
   // 창 닫기 (document navigation) 감지 blocker
   usePreventClose({ unsavedChanges });
@@ -126,6 +132,16 @@ const DesignMode = () => {
     });
   }, []);
 
+  useEffect(() => {
+    if ((partnerType !== 'shopify') && (partnerType !== 'cafe24')) {
+      if (Number(userAccessLevel) === 0) {
+        setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
+      } else {
+        setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
+      }
+    }
+  }, [partnerType, userAccessLevel]);
+
   const chatProps = {
     initSettings: initSettings,
     updateSetting: updateSetting,
@@ -183,13 +199,27 @@ const DesignMode = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title={t('designMode.deployConfirmModal.title')}
-              subText={t('designMode.deployConfirmModal.subText')}
-              submitFunc={sendQuery}
-              cancelFunc={() => window.open('https://gentoo.gitbook.io/gentoo/sdk-web', '_blank')}
+              title={t(`${deployConfirmModalType}.title`)} 
+              subText={t(`${deployConfirmModalType}.subText`)}
+              submitFunc={() => {
+                if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.free') {
+                  navigate('/setting/plans');
+                } else {
+                  sendQuery();
+                }
+              }}
+              cancelFunc={() => {
+                if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.paid') {
+                  setIsModalVisible(false);
+                } else if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.free') {
+                  setIsModalVisible(false);
+                } else {
+                  window.open('https://gentoo.gitbook.io/gentoo/sdk-web', '_blank')
+                }
+              }}
               setIsModalVisible={setIsModalVisible}
-              confirmText={t('designMode.deployConfirmModal.confirmText')}
-              cancelText={t('designMode.deployConfirmModal.cancelText')}
+              confirmText={t(`${deployConfirmModalType}.confirmText`)}
+              cancelText={t(`${deployConfirmModalType}.cancelText`)}
             />
           </div>
         </div>

@@ -247,7 +247,21 @@
       "title": "To deploy changes to your store, you need to install the SDK. Have you completed the installation?",
       "subText": "If you don't apply the changes, your work will not be saved. If you need to install the SDK, please refer to the guide.",
       "confirmText": "Yes, deploy",
-      "cancelText": "No, go to installation guide"
+      "cancelText": "No, go to installation guide",
+      "pttGentoo": {
+        "paid": {
+          "title": "Save changes to your store?",
+          "subText": "Changes will be saved, but will not be applied to your store if the SDK is not installed. If the SDK is installed, the changes will be applied to your store immediately.",
+          "confirmText": "Yes, save",
+          "cancelText": "No"
+        },
+        "free": {
+          "title": "Upgrade to paid plan to save changes",
+          "subText": "Your customization can be saved after upgrading to a paid plan. Would you like to upgrade your plan now?",
+          "confirmText": "Yes, upgrade",
+          "cancelText": "No"
+        }
+      }
     },
     "generating": "Assembling sentences...",
     "startExampleButton": "Start Example Button",
