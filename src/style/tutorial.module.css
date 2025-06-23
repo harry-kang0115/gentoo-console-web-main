@@ -1,0 +1,108 @@
+.Tutorial__Container {
+  width: 100%;
+  max-width: 1108px;
+  min-width: 1010px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  position: relative;
+}
+.Tutorial__Step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.Tutorial__Step__Text {
+  display: flex;
+  flex-direction: column;
+}
+.Tutorial__Board {
+  width: 100%;
+  height: 550px;
+  display: flex;
+  align-items: flex-start;
+  border-radius: 20px;
+  border: 1px solid #efefef;
+  background: #ffffff;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+}
+.Tutorial__Menu {
+  display: flex;
+  width: 350px;
+  height: 100%;
+  padding: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  border-right: 1px solid #efefef;
+  gap: 8px;
+}
+.Tutorial__Menu__Tab, .Tutorial__Menu__Tab__active {
+  width: 100%;
+  display: flex;
+  padding: 14px 12px;
+  align-items: center;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Tutorial__Menu__Tab__active {
+  background: #efefef;
+  cursor: default;
+}
+.Tutorial__Menu__ProgressStepper, .Tutorial__Menu__ProgressStepper__active {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.Tutorial__Menu__ProgressStepper__active {
+  background: #154cca;
+  border: none;
+}
+.Tutorial__Menu__ProgressBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.Tutorial__Menu__ProgressBar__defaultBar {
+  width: 10%;
+  height: 4px;
+  border-radius: 2px;
+  background: #e1e1e1;
+}
+.Tutorial__Menu__ProgressBar__activeBar {
+  width: 10%;
+  height: 4px;
+  border-radius: 2px;
+  background: #444444;
+}
+.Tutorial__View {
+  display: flex;
+  padding: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
+.Tutorial__View__Content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.Tutorial__View__CtaGroup {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+}
+
+/*# sourceMappingURL=tutorial.module.css.map */

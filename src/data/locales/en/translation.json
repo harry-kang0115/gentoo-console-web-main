@@ -24,6 +24,12 @@
     "goToAgent": "Use Gentoo Agent",
     "goToDeploy": "Go to Deploy Gentoo Agent"
   },
+  "tutorial": {
+    "step": {
+      "title": "Get Started",
+      "subText": "Don’t hesitate — just take the first step"
+    }
+  },
   "agent": {
     "chatPreview": {
       "title": "Experience period has ended",
@@ -99,6 +105,7 @@
     "dashboard": "Dashboard",
     "analytics": "Insights",
     "devGuide": "Developer Guide",
+    "tutorial": "Get Started",
     "lab": "Labs",
     "settings": {
       "back": "Back",

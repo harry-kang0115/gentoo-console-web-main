@@ -9,6 +9,7 @@ import { TopNav } from '../components/Main/TopNav';
 import ScrollToTop from '../components/Units/ScrollToTop';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import ZendeskController from '../components/ZendeskController';
+import ProgressCircle from '../components/Units/ProgressCircle';
 import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
 
@@ -84,13 +85,21 @@ const Main = () => {
       },
     ],
     bottom: [
-      {
+      /* {
         id: 5,
         path: 'https://gentoo.gitbook.io/gentoo',
         name: t('sidebar.devGuide'),
         imgSrc: '/img/main/main-guide.png',
         accessLevel: 0,
         exceptPartnerType: ['shopify'],
+      }, */
+      {
+        id: 5,
+        path: '/home/tutorial',
+        name: t('sidebar.tutorial'),
+        imgSrc: '/img/main/main-tutorial.png',
+        accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 6,
@@ -237,29 +246,44 @@ const Main = () => {
                   />
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                    {partnerType !== 'shopify' && (
-                      <div className={mainStyle.Main__List}>
-                        <div className={unitStyle.Flex__HLeft}>
-                          <input
-                            className={mainStyle.Main__List__MenuInput}
-                            id={`menu${routes.bottom[0].id + 1}`}
-                            type='radio'
-                            name='menu'
-                            onClick={() => {
-                              window.open(`${routes.bottom[0].path}`, '_blank');
-                            }}
-                          />
-                          <label
-                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                            htmlFor={`menu${routes.bottom[0].id + 1}`}
-                          >
-                            <img src={routes.bottom[0].imgSrc} width={18} alt='' />
-                            <div className='spacing-16' />
-                            <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                          </label>
-                        </div>
+                    {/* 튜토리얼 */}
+                    <div className={mainStyle.Main__List}>
+                      <div className={unitStyle.Flex__HLeft}>
+                        <input
+                          className={mainStyle.Main__List__MenuInput}
+                          id={`menu${routes.bottom[0].id + 1}`}
+                          type='radio'
+                          name='menu'
+                          onClick={() => {
+                            if (partnerType === 'shopify' || partnerType === 'cafe24') {
+                              handleNavigate(routes.bottom[0].path);
+                            } else {
+                              window.open('https://gentoo.gitbook.io/gentoo', '_blank');
+                            }
+                          }}
+                        />
+                        <label
+                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                          htmlFor={`menu${routes.bottom[0].id + 1}`}
+                        >
+                          <img src={routes.bottom[0].imgSrc} width={18} alt='' />
+                          <div className='spacing-16' />
+                          <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
+                          <div style={{ display: 'flex', flexGrow: 1 }}/>
+                          {(partnerType === 'shopify' || partnerType === 'cafe24') 
+                            && <ProgressCircle 
+                                percentage={50} 
+                                size={18} 
+                                strokeWidth={3} 
+                                color="#0CBD48" 
+                                backgroundColor="#C0C0C0"
+                                textVisible={false}
+                              />
+                          }
+                        </label>
                       </div>
-                    )}
+                    </div>
+                    {/* 실험실 */}
                     {partnerType !== 'shopify' && (
                       <div className={mainStyle.Main__List}>
                         <div className={unitStyle.Flex__HLeft}>

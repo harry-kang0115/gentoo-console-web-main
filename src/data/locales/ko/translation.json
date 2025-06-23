@@ -24,6 +24,12 @@
     "goToAgent": "젠투 에이전트 사용하기",
     "goToDeploy": "젠투 에이전트 배포하러 가기"
   },
+  "tutorial": {
+    "step": {
+      "title": "젠투와 친해지기",
+      "subText": "하나씩 차근차근, 누구나 할 수 있어요"
+    }
+  },
   "agent": {
     "chatPreview": {
       "title": "체험 기간이 종료되었습니다",
@@ -96,6 +102,7 @@
     "analytics": "분석",
     "devGuide": "개발 가이드",
     "lab": "실험실",
+    "tutorial": "젠투 튜토리얼",
     "settings": {
       "back": "뒤로가기",
       "title": "설정",
