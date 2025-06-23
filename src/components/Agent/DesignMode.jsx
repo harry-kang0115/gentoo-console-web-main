@@ -78,10 +78,13 @@ const DesignMode = () => {
 
   const sendQuery = () => {
     postScript(partnerId, chatbotId);
-    updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
-      setIsModalVisible(false);
-      setIsToastVisible(true);
-      setUnsavedChanges(false);
+    updateChatbotInfo(partnerId, initSettings, chatbotId)
+    .then((res) => {
+      if (res.status === 200) {
+        setIsModalVisible(false);
+        setIsToastVisible(true);
+        setUnsavedChanges(false);
+      }
     });
     sessionStorage.setItem('set', initSettings);
   };

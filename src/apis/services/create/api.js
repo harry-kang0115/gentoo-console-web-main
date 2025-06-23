@@ -60,6 +60,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
         headers: {},
       },
     );
+    return response;
   } catch (error) {
     console.error(`Error while calling updateChatbotInfo api: ${error}`);
   }

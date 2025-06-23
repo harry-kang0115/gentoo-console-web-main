@@ -12,6 +12,7 @@ import ZendeskController from '../components/ZendeskController';
 import ProgressCircle from '../components/Units/ProgressCircle';
 import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
+import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -29,6 +30,10 @@ const Main = () => {
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
+  
+  // Use TanStack Query for tutorial status
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const adminRedirect = searchParams.get('adminRedirect');
   const mode = searchParams.get('mode') || 'agent';
   const routes = {
@@ -126,11 +131,18 @@ const Main = () => {
       postAdminRedirect(adminRedirect)
         .then((res) => {
           storeInitData(res);
-          navigate('/home');
+          if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+            navigate('/home/tutorial');
+          } else {
+            navigate('/home');
+          }
         })
         .catch((error) => alert(error));
     } else if (partnerId) {
       setIsLogin(true);
+    } else {
+      // Navigate to login if not logged in
+      navigate('/login');
     }
   }, []);
 
@@ -145,9 +157,7 @@ const Main = () => {
   return (
     <>
       <div className={mainStyle.Main__Background}>
-        {!isLogin ? (
-          navigate('/login')
-        ) : (
+        {isLogin && (
           <div className={mainStyle.Main__Wrap}>
             <div className={mainStyle.Main__SideBar__Wrap}>
               <div className={mainStyle.Main__SideBar}>
@@ -261,6 +271,8 @@ const Main = () => {
                               window.open('https://gentoo.gitbook.io/gentoo', '_blank');
                             }
                           }}
+                          checked={pathname === routes.bottom[0].path}
+                          onChange={() => {}}
                         />
                         <label
                           className={`${mainStyle.Main__List__MenuLabel} pointer`}
@@ -272,7 +284,7 @@ const Main = () => {
                           <div style={{ display: 'flex', flexGrow: 1 }}/>
                           {(partnerType === 'shopify' || partnerType === 'cafe24') 
                             && <ProgressCircle 
-                                percentage={50} 
+                                percentage={tutorialStatus?.progress} 
                                 size={18} 
                                 strokeWidth={3} 
                                 color="#0CBD48" 
@@ -295,6 +307,8 @@ const Main = () => {
                             onClick={() => {
                               handleNavigate(routes.bottom[2].path);
                             }}
+                            checked={pathname === routes.bottom[2].path}
+                            onChange={() => {}}
                           />
                           <label
                             className={`${mainStyle.Main__List__MenuLabel} pointer`}
@@ -318,6 +332,8 @@ const Main = () => {
                             sessionStorage.setItem('previousPath', location.pathname);
                             handleNavigate(routes.bottom[1].path);
                           }}
+                          checked={pathname === routes.bottom[1].path}
+                          onChange={() => {}}
                         />
                         <label
                           className={`${mainStyle.Main__List__MenuLabel} pointer`}

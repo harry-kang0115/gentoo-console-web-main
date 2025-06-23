@@ -5,30 +5,86 @@ import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData
 import { DefaultButton } from '../Units/Button';
 import ProgressCircle from '../Units/ProgressCircle';
 import { useNavigate } from 'react-router-dom';
+import { useTutorialData, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 
 const TutorialPage = () => {
   const { t } = useTranslation();
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
+  
+  const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
+  
   const navigate = useNavigate();
-  const [currentStepId, setCurrentStepId] = useState(1);
-  const [currentStepData, setCurrentStepData] = useState();
-  const [progressBarStatus, setProgressBarStatus] = useState(1);  // 임시, 0 ~ 10 까지
+  const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
+  const [clickedStepData, setClickedStepData] = useState();
+  const [currentStepId, setCurrentStepId] = useState(1);      // 현재 진행 중인 단계
+  const [progressBarStatus, setProgressBarStatus] = useState(1);  
   const [exploreButtonDisabled, setExploreButtonDisabled] = useState(false);
+  const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+
+  useEffect(() => {
+    if (tutorialStatus) {
+      setClickedStepId(tutorialStatus.currentStep);
+      setCurrentStepId(tutorialStatus.currentStep);
+    }
+  }, [tutorialStatus]);
+
+  useEffect(() => {
+    if (trainingStatus) {
+      setProgressBarStatus(trainingStatus.data.currentStep);
+    }
+  }, [trainingStatus]);
 
   useEffect(() => {
     if (partnerType === 'shopify') {
-      setCurrentStepData(tutorialDataShopify[currentStepId - 1]);
+      setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
     } else if (partnerType === 'cafe24') {
-      setCurrentStepData(tutorialDataCafe24[currentStepId - 1]);
+      setClickedStepData(tutorialDataCafe24[clickedStepId - 1]);
     }
-  }, [currentStepId]);
+  }, [clickedStepId]);
+
+  useEffect(() => {
+    if (partnerType === 'shopify') {
+      if (currentStepId === 4) {
+        setIsSkipButtonVisible(false);
+        setExploreButtonDisabled(false);
+      } else if (currentStepId > 1) {
+        setIsSkipButtonVisible(true);
+        setExploreButtonDisabled(false)
+      } else {
+        setIsSkipButtonVisible(false);
+        if (clickedStepId === 1) {
+          setExploreButtonDisabled(false);
+        } else {
+          setExploreButtonDisabled(true);
+        }
+      }
+    }
+  }, [tutorialStatus, clickedStepId]);
+
+  // Handle loading state (just in case)
+  if (isLoading) {
+    return (
+      <div className={style.Tutorial__Container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
+        <div className={style.Tutorial__Board}>
+          <img
+              src='/img/units/loading-ani-L.gif'
+              width={839}
+              height={472}
+              style={{ objectFit: 'cover' }}
+              alt='loading-ani-L'
+            />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={style.Tutorial__Container}>
         <div className={style.Tutorial__Step}>
             <ProgressCircle 
-              percentage={50} 
+              percentage={tutorialStatus?.progress} 
               size={50} 
               strokeWidth={7.5} 
               color="#0CBD48" 
@@ -50,25 +106,38 @@ const TutorialPage = () => {
                 tutorialDataShopify.map(step => (
                   <div 
                     key={step.stepId} 
-                    className={currentStepId === step.stepId ? style.Tutorial__Menu__Tab__active : style.Tutorial__Menu__Tab}
-                    onClick={() => setCurrentStepId(step.stepId)}
+                    className={clickedStepId === step.stepId ? style.Tutorial__Menu__Tab__active : style.Tutorial__Menu__Tab}
+                    onClick={() => setClickedStepId(step.stepId)}
                   >
-                    <div className={currentStepId === step.stepId ? style.Tutorial__Menu__ProgressStepper__active : style.Tutorial__Menu__ProgressStepper}>
-                      <p className={currentStepId === step.stepId ? 'h14 fc-white' : 'h14 fc-gray-700'}>{step.stepId}</p>
-                    </div>
+                    {
+                      ((tutorialStatus?.progress === 100) || (currentStepId > step.stepId)) ? (
+                        <img src='/img/units/check-progress-completed.png' width={24} height={24} alt='completed' />
+                      )
+                      : (
+                        <div className={clickedStepId === step.stepId ? style.Tutorial__Menu__ProgressStepper__active : style.Tutorial__Menu__ProgressStepper}>
+                          <p className={clickedStepId === step.stepId ? 'h14 fc-white' : 'h14 fc-gray-700'}>{step.stepId}</p>
+                        </div>
+                      )
+                    }
                     <div className='spacing-12'/>
                     {
                       step.stepId === 1 ? (
                         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center' }}>
                           <p className='h9 fc-gray-700'>{step.stepTitle}</p>
-                          <div className='spacing-12'/>
-                          <div className={style.Tutorial__Menu__ProgressBar}>
-                            {
-                              Array.from({ length: 10 }).map((_, index) => (
-                                <div key={index} className={index < progressBarStatus ? style.Tutorial__Menu__ProgressBar__activeBar : style.Tutorial__Menu__ProgressBar__defaultBar}/>
-                              ))
-                            }
-                          </div>
+                          {
+                            (tutorialStatus.steps[0].status === 'inProgress') && (
+                              <>
+                              <div className='spacing-12'/>
+                              <div className={style.Tutorial__Menu__ProgressBar}>
+                                {
+                                  Array.from({ length: 10 }).map((_, index) => (
+                                    <div key={index} className={index < progressBarStatus ? style.Tutorial__Menu__ProgressBar__activeBar : style.Tutorial__Menu__ProgressBar__defaultBar}/>
+                                  ))
+                                }
+                              </div>
+                              </>
+                            )
+                          }
                         </div>
                       )
                       : (
@@ -80,10 +149,12 @@ const TutorialPage = () => {
             }
           </div>
           <div className={style.Tutorial__View}>
-            <div style={{ width: '100%', height: '260px', background: '#222', borderRadius: '10px'}}/>
+            <div className={`${style[`Tutorial__View__ImageContainer__${clickedStepData?.imgSrc.split('-')[1]}`]}`}>
+              <img src={clickedStepData?.imgSrc} width={532} height={260} alt='tutorial img' />
+            </div>
             <div className='spacing-16'/>
             <div className={style.Tutorial__View__Content}>
-              { currentStepId === 1 && (
+              { ((clickedStepId === 1) && (tutorialStatus.steps[0].status === 'inProgress')) && (
                   <>
                   <div className={style.Tutorial__Menu__ProgressBar}>
                     {
@@ -97,16 +168,46 @@ const TutorialPage = () => {
                   <div className='spacing-12'/>
                   </>
                 )}
-                <p className='h4 fc-gray-700'>{currentStepData?.stepTitle}</p>
+                <div className={style.Tutorial__View__TitleWrap}>
+                  <p className='h4 fc-gray-700'>{clickedStepData?.stepTitle}</p>
+                  {
+                    ((tutorialStatus?.progress === 100) || (currentStepId > clickedStepId)) && (
+                      <div className={style.Tutorial__View__Badge__completed}>
+                        <p className='h11 fc-positive-900'>{t('tutorial.label.completed')}</p>
+                      </div>
+                    )
+                  }
+                </div>
                 <div className='spacing-8'/>
-                <p className='h10 fc-gray-600'>{currentStepData?.stepSubText}</p>
+                <p className='h10 fc-gray-600'>{clickedStepData?.stepSubText}</p>
                 <div className='spacing-24'/>
                 <div className={style.Tutorial__View__CtaGroup}>
                   <DefaultButton 
-                    buttonText={currentStepData?.exploreCta} 
+                    buttonText={clickedStepData?.exploreCta} 
                     disabled={exploreButtonDisabled}
                     buttonType='primary' 
-                    onClick={() => {}}
+                    onClick={() => {
+                      if (clickedStepData?.exploreCtaRoute) {
+                        let route = clickedStepData.exploreCtaRoute.replace(':partnerId', partnerId);
+                        route = route.replace(':shopName', shopifyTheme?.shopify_mall_id);
+                        route = route.replace(':themeId', shopifyTheme?.themeId);
+                        if (clickedStepId === 4) {
+                          window.open(route, '_blank');
+                          if (currentStepId > 1 && tutorialStatus?.steps[3].status === 'notStarted') {
+                            updateTutorialStatusMutation.mutate({ 
+                              partnerId, 
+                              stepTitle: clickedStepData.shortTitle, 
+                              stepSeq: clickedStepId, 
+                              binaryStatus: clickedStepData.binaryStatus, 
+                              statusValue: "completed", 
+                              required: clickedStepData.required 
+                            });
+                          }
+                        } else {
+                          navigate(route);
+                        }
+                      }
+                    }}
                     hasIcon={true}
                     iconSrc='/img/units/arrow-forward.png'
                     iconWidth={16}
@@ -115,12 +216,23 @@ const TutorialPage = () => {
                     disabledTextClassName='h8 fc-gray-500'
                   />
                   {
-                    currentStepData?.skipCtaVisible && (
+                    clickedStepData?.skipCtaVisible && isSkipButtonVisible && (
                       <DefaultButton 
                         buttonText='Skip for now' 
                         buttonType='minimal' 
                         disabled={false}
-                        onClick={() => {}}
+                        onClick={() => {
+                          if (currentStepId > 1 && tutorialStatus?.steps[clickedStepId - 1].status === 'notStarted') {
+                            updateTutorialStatusMutation.mutate({ 
+                              partnerId, 
+                              stepTitle: clickedStepData.shortTitle, 
+                              stepSeq: clickedStepId, 
+                              binaryStatus: clickedStepData.binaryStatus, 
+                              statusValue: "completed", 
+                              required: clickedStepData.required 
+                            });
+                          }
+                        }}
                         hasIcon={false}
                         activeTextClassName='h8 fc-gray-500'
                       />
@@ -139,11 +251,11 @@ const TutorialPage = () => {
                 tutorialDataCafe24.map(step => (
                   <div 
                     key={step.stepId} 
-                    className={currentStepId === step.stepId ? style.Tutorial__Menu__Tab__active : style.Tutorial__Menu__Tab}
-                    onClick={() => setCurrentStepId(step.stepId)}
+                    className={clickedStepId === step.stepId ? style.Tutorial__Menu__Tab__active : style.Tutorial__Menu__Tab}
+                    onClick={() => setClickedStepId(step.stepId)}
                   >
-                    <div className={currentStepId === step.stepId ? style.Tutorial__Menu__ProgressStepper__active : style.Tutorial__Menu__ProgressStepper}>
-                      <p className={currentStepId === step.stepId ? 'h14 fc-white' : 'h14 fc-gray-700'}>{step.stepId}</p>
+                    <div className={clickedStepId === step.stepId ? style.Tutorial__Menu__ProgressStepper__active : style.Tutorial__Menu__ProgressStepper}>
+                      <p className={clickedStepId === step.stepId ? 'h14 fc-white' : 'h14 fc-gray-700'}>{step.stepId}</p>
                     </div>
                     <div className='spacing-12'/>
                     {
@@ -169,10 +281,12 @@ const TutorialPage = () => {
             }
           </div>
           <div className={style.Tutorial__View}>
-            <div style={{ width: '100%', height: '260px', background: '#222', borderRadius: '10px'}}/>
+            <div className={`${style[`Tutorial__View__ImageContainer__${clickedStepData?.imgSrc.split('-')[1]}`]}`}>
+              <img src={clickedStepData?.imgSrc} width={532} height={260} alt='tutorial img' />
+            </div>
             <div className='spacing-16'/>
             <div className={style.Tutorial__View__Content}>
-              { currentStepId === 1 && (
+              { clickedStepId === 1 && (
                   <>
                   <div className={style.Tutorial__Menu__ProgressBar}>
                     {
@@ -186,18 +300,18 @@ const TutorialPage = () => {
                   <div className='spacing-12'/>
                   </>
                 )}
-                <p className='h4 fc-gray-700'>{currentStepData?.stepTitle}</p>
+                <p className='h4 fc-gray-700'>{clickedStepData?.stepTitle}</p>
                 <div className='spacing-8'/>
-                <p className='h10 fc-gray-600'>{currentStepData?.stepSubText}</p>
+                <p className='h10 fc-gray-600'>{clickedStepData?.stepSubText}</p>
                 <div className='spacing-24'/>
                 <div className={style.Tutorial__View__CtaGroup}>
                   <DefaultButton 
-                    buttonText={currentStepData?.exploreCta} 
+                    buttonText={clickedStepData?.exploreCta} 
                     disabled={exploreButtonDisabled}
                     buttonType='primary' 
                     onClick={() => {
-                      if (currentStepData?.exploreCtaRoute) {
-                        const route = currentStepData.exploreCtaRoute.replace(':partnerId', partnerId);
+                      if (clickedStepData?.exploreCtaRoute) {
+                        const route = clickedStepData.exploreCtaRoute.replace(':partnerId', partnerId);
                         navigate(route);
                       }
                     }}
@@ -209,7 +323,7 @@ const TutorialPage = () => {
                     disabledTextClassName='h8 fc-gray-500'
                   />
                   {
-                    currentStepData?.skipCtaVisible && (
+                    clickedStepData?.skipCtaVisible && (
                       <DefaultButton 
                         buttonText='다음에 하기' 
                         buttonType='minimal' 

@@ -5,6 +5,7 @@ import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
 import { useTranslation } from 'react-i18next';
+import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
@@ -46,6 +47,9 @@ export const PosCustom = (props) => {
   const selectedAvatarId = compProps.selectedAvatarId;
   const updateChatbotInfo = compProps.updateChatbotInfo;
   const { t } = useTranslation();
+
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId);
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
   const [isMobile, setIsMobile] = useState(false);
   const [fbPos, setFbPos] = useState(
@@ -321,9 +325,23 @@ export const PosCustom = (props) => {
             }
             onClick={() => {
               if (!deployBtnDisabled) {
-                updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
-                  setIsToastVisible(true);
-                  setUnsavedChanges(false);
+                updateChatbotInfo(partnerId, initSettings, chatbotId)
+                .then((res) => {
+                  if (res.status === 200) {
+                    setIsToastVisible(true);
+                    setUnsavedChanges(false);
+                    console.log(tutorialStatus);
+                    if (tutorialStatus?.currentStep === 2 && tutorialStatus?.steps[1].status === 'notStarted') {
+                      updateTutorialStatusMutation.mutate({
+                        partnerId,
+                        stepTitle: "Customize",
+                        stepSeq: 2,
+                        binaryStatus: true,
+                        statusValue: "completed",
+                        required: true
+                      });
+                    }
+                  }
                 });
               }
             }}

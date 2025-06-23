@@ -28,6 +28,9 @@
     "step": {
       "title": "젠투와 친해지기",
       "subText": "하나씩 차근차근, 누구나 할 수 있어요"
+    },
+    "label": {
+      "completed": "완료"
     }
   },
   "agent": {

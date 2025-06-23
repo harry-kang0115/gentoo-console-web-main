@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { login } from '../apis/api/auth/api';
 import { fetchExperimentInfo } from '../apis/services/create/api';
+import { getTutorialStatus, getTrainingStatus, getShopifyTheme } from '../apis/api/tutorial/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
@@ -11,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 const Login = (props) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
 
@@ -44,13 +47,15 @@ const Login = (props) => {
         } else {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
+          const partnerType = res.partnerType;
+          const partnerId = res.partnerId;
           // StepBy
           if (res.partnerType !== 'shopify') {
             if (window.StepBy) {
               window.StepBy.init(
                 '9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A',
               );
-              window.StepBy.setUserProperties(res.partnerId, {
+              window.StepBy.setUserProperties(partnerId, {
                 email: inputId,
                 shopId: res.shopId,
                 partnerType: res.partnerType,
@@ -84,15 +89,28 @@ const Login = (props) => {
               },
             );
           }
-          fetchExperimentInfo(res.partnerId, res.chatBotList[0].chatBotId).then((res) => {
+          fetchExperimentInfo(partnerId, res.chatBotList[0].chatBotId)
+          .then((res) => {
             sessionStorage.setItem('cptres', JSON.stringify(res));
             const customPromptFeature = res.find((feature) => feature.key === 'customPrompt');
             const customPromptActivated = customPromptFeature
               ? customPromptFeature.activated
               : false;
             sessionStorage.setItem('cpt', customPromptActivated);
-            navigate('/home');
           });
+          // Prefetch tutorial data for shopify and cafe24 partners
+          if (partnerType === 'shopify' || partnerType === 'cafe24') {
+            queryClient.prefetchQuery({
+              queryKey: ['tutorialStatus', partnerId],
+              queryFn: () => getTutorialStatus(partnerId),
+              staleTime: 1000 * 60 * 5,
+            });
+          }
+          if (partnerType === 'shopify' || partnerType === 'cafe24') {
+            navigate('/home/tutorial');
+          } else {
+            navigate('/home');
+          }
         }
       })
       .catch((error) => alert(error));

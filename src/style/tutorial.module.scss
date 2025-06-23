@@ -1,5 +1,17 @@
 @use './guideVar.scss' as *;
 
+@keyframes linear-gradient-animation {
+    0% {
+        background-position: 100% 0;
+    }
+    75% {
+        background-position: 0% 0;
+    }
+    100% {
+        background-position: 0% 0;
+    }
+}
+
 .Tutorial {
 
     &__Container {
@@ -98,7 +110,9 @@
                 width: 10%;
                 height: 4px;
                 border-radius: 2px;
-                background: $color-gray-700;
+                background: linear-gradient(90deg, #3D4F40 0%, #5C7357 25%, #88A889 50%, #5C7357 75%, #3D4F40 100%);
+                background-size: 300% 100%;
+                animation: linear-gradient-animation 4s infinite;
             }
         }
     }
@@ -109,6 +123,55 @@
         flex-direction: column;
         align-items: flex-start;
         flex: 1 0 0;
+
+        &__TitleWrap {
+            display: flex;
+            align-items: center;
+            gap: $spacing8;
+        }
+
+        &__Badge {
+            display: flex;
+            padding: $spacing4 $spacing8;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+
+            &__completed {
+                @extend .Tutorial__View__Badge;
+                background: $color-positive-300;
+            }
+        }
+
+        &__ImageContainer {
+            width: 100%;
+            min-width: 532px;
+            height: 260px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &__train {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #F9FDF5 0%, #D8EED7 100%);
+            }
+
+            &__custom {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #F8F5FD 0%, #E8D7EE 100%);               
+            }
+
+            &__guideline {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #F5F6FD 0%, #D8D8FD 100%);
+            }
+
+            &__embed {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #FDF7F5 0%, #FFD9CD 100%);
+            }
+        }
 
         &__Content {
             display: flex;

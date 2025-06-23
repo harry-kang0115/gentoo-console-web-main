@@ -35,6 +35,10 @@ export const TopNav = () => {
         setPage(t('sidebar.lab'));
         setIcon('/img/main/main-experiment.png');
         break;
+      case location.includes('tutorial'):
+        setPage(t('sidebar.tutorial'));
+        setIcon('/img/main/main-tutorial.png');
+        break;
       case location.includes('usage'):
         setPage(t('sidebar.settings.usage'));
         setIcon('/img/main/main-usage.png');

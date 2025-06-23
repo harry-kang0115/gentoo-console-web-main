@@ -27,7 +27,10 @@
   "tutorial": {
     "step": {
       "title": "Get Started",
-      "subText": "Don’t hesitate — just take the first step"
+      "subText": "Don't hesitate — just take the first step"
+    },
+    "label": {
+      "completed": "Completed"
     }
   },
   "agent": {
