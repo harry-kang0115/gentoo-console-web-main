@@ -1,0 +1,43 @@
+import axios from 'axios';
+
+export const getTutorialStatus = async (partnerId) => {
+    try {
+        const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TUTORIAL_ENDPOINT}/status/${partnerId}`);
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling getTutorialStatus api: ${error}`);
+    }
+}
+
+export const getTrainingStatus = async (externalKey) => {
+    try {
+        const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOP_ENDPOINT}/check/progress/${externalKey}`);
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling getTrainingStatus api: ${error}`);
+    }
+}
+
+export const getShopifyTheme = async (partnerId) => {
+    try {
+        const response = await axios.get(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOPIFY_THEME_ENDPOINT}/info/${partnerId}`);
+        return response.data;
+    } catch (error) {
+        console.error(`Error while calling getShopifyTheme api: ${error}`);
+    }
+}
+
+export const updateTutorialStatus = async (partnerId, stepTitle, stepSeq, binaryStatus, statusValue, required) => {
+    try {
+        const response = await axios.patch(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TUTORIAL_ENDPOINT}/status/${partnerId}/${stepTitle}`, {
+            stepSeq: stepSeq,
+            binaryStatus: binaryStatus,
+            status: statusValue,
+            required: required,
+        });
+        return response.status;
+    } catch (error) {
+        console.error(`Error while calling updateTutorialStatus api: ${error}`);
+    }
+}
+

@@ -377,7 +377,11 @@ const SignupButton = (props) => {
               alert('아이디 또는 비밀번호를 다시 확인하세요.');
             } else {
               storeInitData(res);
-              navigate('/home');
+              if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+                navigate('/home/tutorial');
+              } else {
+                navigate('/home');
+              }
             }
           })
           .catch((error) => alert(error));
