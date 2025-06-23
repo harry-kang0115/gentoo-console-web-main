@@ -85,6 +85,8 @@ export const AgentBuilder = () => {
       closePromptModal();
       if (partnerType === 'shopify' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
         updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 3, binaryStatus: true, statusValue: "completed", required: true });
+      } else if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[1].status === 'notStarted') {
+        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 2, binaryStatus: true, statusValue: "completed", required: true });
       }
     },
     onError: (err) => {

@@ -333,7 +333,6 @@ export const PosCustom = (props) => {
                   if (res.status === 200) {
                     setIsToastVisible(true);
                     setUnsavedChanges(false);
-                    console.log(tutorialStatus);
                     if (tutorialStatus?.currentStep === 2 && tutorialStatus?.steps[1].status === 'notStarted') {
                       updateTutorialStatusMutation.mutate({
                         partnerId,
@@ -354,31 +353,22 @@ export const PosCustom = (props) => {
         )}
         {/* cafe24 배포 버튼 */}
         {partnerType === 'cafe24' &&
-          (Number(userAccessLevel) === 0 ? (
-            <button
-              type='button'
-              className={agentStyle.AgentCustom__Button}
-              onClick={() => navigate('/setting/plans')}
-            >
-              <p className='h4 fc-white'>{t('designMode.upgradeToPaid')}</p>
-            </button>
-          ) : (
-            <button
-              type='button'
-              className={
-                deployBtnDisabled
-                  ? agentStyle.AgentCustom__Button__Inactive
-                  : agentStyle.AgentCustom__Button
+          (<button
+            type='button'
+            className={
+              deployBtnDisabled
+                ? agentStyle.AgentCustom__Button__Inactive
+                : agentStyle.AgentCustom__Button
+            }
+            onClick={() => {
+              if (!deployBtnDisabled) {
+                setIsModalVisible(true);
               }
-              onClick={() => {
-                if (!deployBtnDisabled) {
-                  setIsModalVisible(true);
-                }
-              }}
-            >
-              <p className='h4 fc-white'>{t('designMode.deploy')}</p>
-            </button>
-          ))}
+            }}
+          >
+            <p className='h4 fc-white'>{t('designMode.deploy')}</p>
+          </button>
+        )}
         {/* 일반 고객 배포 버튼 */}
         {((partnerType !== 'shopify') && (partnerType !== 'cafe24')) &&
           (

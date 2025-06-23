@@ -261,6 +261,20 @@
           "confirmText": "Yes, upgrade",
           "cancelText": "No"
         }
+      },
+      "pttCafe24": {
+        "paid": {
+          "title": "Apply changes to your store?",
+          "subText": "If you don't apply the changes, your work will not be saved.",
+          "confirmText": "Yes, deploy",
+          "cancelText": "No"
+        },
+        "free": { 
+          "title": "Upgrade to paid plan to apply changes to your store",
+          "subText": "Your customization can be saved and deployed after upgrading to a paid plan. Would you like to upgrade your plan now?",
+          "confirmText": "Yes, upgrade",
+          "cancelText": "No"
+        }
       }
     },
     "generating": "Assembling sentences...",

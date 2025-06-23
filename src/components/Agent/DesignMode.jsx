@@ -16,6 +16,7 @@ import { AgentCustom } from './AgentCustom.jsx';
 import { WidgetSet } from './WidgetSet';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 
 const DesignMode = () => {
   const { t } = useTranslation();
@@ -40,6 +41,11 @@ const DesignMode = () => {
   const [selectedAvatarId, setSelectedAvatarId] = useState();
   const [deployConfirmModalType, setDeployConfirmModalType] = useState('designMode.deployConfirmModal');
   const navigate = useNavigate();
+
+  // tutorial status check & update
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
   // 창 닫기 (document navigation) 감지 blocker
   usePreventClose({ unsavedChanges });
@@ -90,6 +96,16 @@ const DesignMode = () => {
         setIsModalVisible(false);
         setIsToastVisible(true);
         setUnsavedChanges(false);
+        if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
+          updateTutorialStatusMutation.mutate({
+            partnerId,
+            stepTitle: "Deployed",
+            stepSeq: 3,
+            binaryStatus: true,
+            statusValue: "completed",
+            required: true
+          });
+        }
       }
     });
     sessionStorage.setItem('set', initSettings);
@@ -133,7 +149,13 @@ const DesignMode = () => {
   }, []);
 
   useEffect(() => {
-    if ((partnerType !== 'shopify') && (partnerType !== 'cafe24')) {
+    if (partnerType === 'cafe24') {
+      if (Number(userAccessLevel) === 0) {
+        setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.free');
+      } else {
+        setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
+      }
+    } else if (partnerType !== 'shopify') {
       if (Number(userAccessLevel) === 0) {
         setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
       } else {
@@ -202,19 +224,17 @@ const DesignMode = () => {
               title={t(`${deployConfirmModalType}.title`)} 
               subText={t(`${deployConfirmModalType}.subText`)}
               submitFunc={() => {
-                if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.free') {
+                if (deployConfirmModalType.includes('free')) {
                   navigate('/setting/plans');
                 } else {
                   sendQuery();
                 }
               }}
               cancelFunc={() => {
-                if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.paid') {
-                  setIsModalVisible(false);
-                } else if (deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.free') {
+                if (deployConfirmModalType.includes('pttGentoo') || deployConfirmModalType.includes('pttCafe24')) {
                   setIsModalVisible(false);
                 } else {
-                  window.open('https://gentoo.gitbook.io/gentoo/sdk-web', '_blank')
+                  window.open('https://gentoo.gitbook.io/gentoo/sdk-web/init', '_blank')
                 }
               }}
               setIsModalVisible={setIsModalVisible}
