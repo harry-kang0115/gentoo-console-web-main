@@ -231,11 +231,7 @@ const DesignMode = () => {
                 }
               }}
               cancelFunc={() => {
-                if (deployConfirmModalType.includes('pttGentoo') || deployConfirmModalType.includes('pttCafe24')) {
-                  setIsModalVisible(false);
-                } else {
-                  window.open('https://gentoo.gitbook.io/gentoo/sdk-web/init', '_blank')
-                }
+                setIsModalVisible(false);
               }}
               setIsModalVisible={setIsModalVisible}
               confirmText={t(`${deployConfirmModalType}.confirmText`)}

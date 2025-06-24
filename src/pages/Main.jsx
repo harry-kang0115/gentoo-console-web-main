@@ -268,7 +268,7 @@ const Main = () => {
                             if (partnerType === 'shopify' || partnerType === 'cafe24') {
                               handleNavigate(routes.bottom[0].path);
                             } else {
-                              window.open('https://gentoo.gitbook.io/gentoo', '_blank');
+                              window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
                             }
                           }}
                           checked={pathname === routes.bottom[0].path}
