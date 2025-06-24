@@ -69,10 +69,10 @@ export const LogoInput = (props) => {
                   <div
                     className={customStyle.CustomSet__LogoInput__AvatarItem__default}
                     onClick={() => {
-                      if (partnerType === 'cafe24') {
-                        window.open('https://gentoo.gitbook.io/gentoo/tutorial/design/custom', '_blank');
-                      } else {
+                      if (partnerType === 'gentoo') {
                         window.open('https://gentoo.gitbook.io/gentoo/self-hosted/tutorial/design/custom', '_blank');
+                      } else {
+                        window.open('https://gentoo.gitbook.io/gentoo/tutorial/design/custom', '_blank');
                       }
                     }}
                   >
