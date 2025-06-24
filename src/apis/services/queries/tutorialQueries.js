@@ -107,8 +107,9 @@ export function useTutorialData(partnerId, partnerType) {
     const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
     const firstStep = tutorialQuery.data.steps[0];
     
-    if (firstStep.stepTitle && firstStep.stepSeq !== undefined) {
+    if (firstStep.stepTitle && firstStep.stepSeq === 1) {
       if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
+        console.log("!!!trainQstatus === 'pending' && tutQstatus !== 'notStarted'");
         updateTutorialStatusMutation.mutate({
           partnerId: partnerId,
           stepTitle: firstStep.stepTitle,
@@ -118,6 +119,7 @@ export function useTutorialData(partnerId, partnerType) {
           required: true,
         });
       } else if (trainQstatus === 'running' && tutQstatus !== 'inProgress') {
+        console.log("!!!trainQstatus === 'running' && tutQstatus !== 'inProgress'");
         updateTutorialStatusMutation.mutate({
           partnerId: partnerId,
           stepTitle: firstStep.stepTitle,
@@ -127,6 +129,7 @@ export function useTutorialData(partnerId, partnerType) {
           required: true,
         });
       } else if (trainQstatus === 'success' && tutQstatus !== 'completed') {
+        console.log("!!!trainQstatus === 'success' && tutQstatus !== 'completed'");
         updateTutorialStatusMutation.mutate({
           partnerId: partnerId,
           stepTitle: firstStep.stepTitle,
