@@ -6,7 +6,7 @@ import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData
 import { DefaultButton } from '../Units/Button';
 import ProgressCircle from '../Units/ProgressCircle';
 import { useNavigate } from 'react-router-dom';
-import { useTutorialData, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
 
 const TutorialPage = () => {
   const { t } = useTranslation();
@@ -19,17 +19,21 @@ const TutorialPage = () => {
   const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
   const [clickedStepData, setClickedStepData] = useState();
   const [currentStepId, setCurrentStepId] = useState(1);      // 현재 진행 중인 단계
+  const [completedStepIds, setCompletedStepIds] = useState([]);
   const [progressBarStatus, setProgressBarStatus] = useState(1);  
   const [exploreButtonDisabled, setExploreButtonDisabled] = useState(false);
   const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
-  const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(true);
+  const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(false);
   const [dotLottieRef, setDotLottieRef] = useState(null);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+  const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
   useEffect(() => {
     if (tutorialStatus) {
       setClickedStepId(tutorialStatus.currentStep);
       setCurrentStepId(tutorialStatus.currentStep);
+      setCompletedStepIds(tutorialStatus.steps.filter(step => step.status === 'completed').map(step => step.stepSeq));
+      setIsUpdateAnimationVisible(tutorialStatus.stepUpdate);
     }
   }, [tutorialStatus]);
 
@@ -84,6 +88,7 @@ const TutorialPage = () => {
   useEffect(() => {
     const onComplete = () => {
       setIsUpdateAnimationVisible(false);
+      updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
     }
 
     if (dotLottieRef) {
@@ -118,6 +123,11 @@ const TutorialPage = () => {
     );
   }
 
+  if (isError) {
+    navigate('/home');
+    return;
+  }
+
   return (
     <>
     <div className={style.Tutorial__Container}>
@@ -149,7 +159,7 @@ const TutorialPage = () => {
                     onClick={() => setClickedStepId(step.stepId)}
                   >
                     {
-                      ((tutorialStatus?.progress === 100) || (currentStepId > step.stepId)) ? (
+                      ((tutorialStatus?.progress === 100) || (completedStepIds.includes(step.stepId))) ? (
                         <img src='/img/units/check-progress-completed.png' width={24} height={24} alt='completed' />
                       )
                       : (
@@ -210,7 +220,7 @@ const TutorialPage = () => {
                 <div className={style.Tutorial__View__TitleWrap}>
                   <p className='h4 fc-gray-700'>{clickedStepData?.stepTitle}</p>
                   {
-                    ((tutorialStatus?.progress === 100) || (currentStepId > clickedStepId)) && (
+                    ((tutorialStatus?.progress === 100) || (completedStepIds.includes(clickedStepId))) && (
                       <div className={style.Tutorial__View__Badge__completed}>
                         <p className='h11 fc-positive-900'>{t('tutorial.label.completed')}</p>
                       </div>
@@ -255,7 +265,7 @@ const TutorialPage = () => {
                     disabledTextClassName='h8 fc-gray-500'
                   />
                   {
-                    clickedStepData?.skipCtaVisible && isSkipButtonVisible && (
+                    clickedStepData?.skipCtaVisible && isSkipButtonVisible && (!completedStepIds.includes(clickedStepId)) && (
                       <DefaultButton 
                         buttonText='Skip for now' 
                         buttonType='minimal' 
@@ -294,7 +304,7 @@ const TutorialPage = () => {
                     onClick={() => setClickedStepId(step.stepId)}
                   >
                     {
-                      ((tutorialStatus?.progress === 100) || (currentStepId > step.stepId)) ? (
+                      ((tutorialStatus?.progress === 100) || (completedStepIds.includes(step.stepId))) ? (
                         <img src='/img/units/check-progress-completed.png' width={24} height={24} alt='completed' />
                       )
                       : (
@@ -355,7 +365,7 @@ const TutorialPage = () => {
                 <div className={style.Tutorial__View__TitleWrap}>
                   <p className='h4 fc-gray-700'>{clickedStepData?.stepTitle}</p>
                   {
-                    ((tutorialStatus?.progress === 100) || (currentStepId > clickedStepId)) && (
+                    ((tutorialStatus?.progress === 100) || (completedStepIds.includes(clickedStepId))) && (
                       <div className={style.Tutorial__View__Badge__completed}>
                         <p className='h11 fc-positive-900'>{t('tutorial.label.completed')}</p>
                       </div>
@@ -384,7 +394,7 @@ const TutorialPage = () => {
                     disabledTextClassName='h8 fc-gray-500'
                   />
                   {
-                    clickedStepData?.skipCtaVisible && isSkipButtonVisible && (
+                    clickedStepData?.skipCtaVisible && isSkipButtonVisible && (!completedStepIds.includes(clickedStepId)) && (
                       <DefaultButton 
                         buttonText='다음에 하기' 
                         buttonType='minimal' 

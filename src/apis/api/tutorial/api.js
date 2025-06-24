@@ -41,3 +41,14 @@ export const updateTutorialStatus = async (partnerId, stepTitle, stepSeq, binary
     }
 }
 
+export const updateTutorialStepUpdate = async (partnerId, value) => {
+    try {
+        const stepUpdate = typeof value === 'boolean' ? value : Boolean(value);
+        const response = await axios.patch(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TUTORIAL_ENDPOINT}/status/step-update/${partnerId}`, {
+            stepUpdate: stepUpdate,
+        });
+        return response.status;
+    } catch (error) {
+        console.error(`Error while calling updateTutorialStepUpdate api: ${error}`);
+    }
+}
