@@ -11,9 +11,37 @@ export const DefaultButton = (props) => {
     iconHeight,
     disabledTextClassName,
     activeTextClassName,
+    buttonType = 'tertiary',
   } = props;
+
+  const activeButtonStyle = (() => {
+    switch (buttonType) {
+      case 'primary':
+        return buttonStyle.DefaultButton__Active__primary;
+      case 'tertiary':
+        return buttonStyle.DefaultButton__Active__tertiary;
+      case 'minimal':
+        return buttonStyle.DefaultButton__Active__minimal;
+      default:
+        return buttonStyle.DefaultButton__Active__tertiary;
+    }
+  })();
+
+  const disabledButtonStyle = (() => {
+    switch (buttonType) {
+      case 'primary':
+        return buttonStyle.DefaultButton__Disabled__primary;
+      case 'tertiary':
+        return buttonStyle.DefaultButton__Disabled__tertiary;
+      case 'minimal':
+        return buttonStyle.DefaultButton__Disabled__minimal;
+      default:
+        return buttonStyle.DefaultButton__Disabled__tertiary;
+    }
+  })();
+
   return disabled ? (
-    <button type='button' className={buttonStyle.DefaultButton__Disabled} disabled={true}>
+    <button type='button' className={disabledButtonStyle} disabled={true}>
       <p className={disabledTextClassName}>{buttonText}</p>
       {hasIcon && (
         <>
@@ -32,7 +60,7 @@ export const DefaultButton = (props) => {
       )}
     </button>
   ) : (
-    <button type='button' className={buttonStyle.DefaultButton__Active} onClick={onClick}>
+    <button type='button' className={activeButtonStyle} onClick={onClick}>
       <p className={activeTextClassName}>{buttonText}</p>
       {hasIcon && (
         <>

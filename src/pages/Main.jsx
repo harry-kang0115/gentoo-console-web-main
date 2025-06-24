@@ -9,8 +9,10 @@ import { TopNav } from '../components/Main/TopNav';
 import ScrollToTop from '../components/Units/ScrollToTop';
 import { TimerBanner } from '../components/Units/TimerBanner';
 import ZendeskController from '../components/ZendeskController';
+import ProgressCircle from '../components/Units/ProgressCircle';
 import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
+import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -28,6 +30,10 @@ const Main = () => {
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
+  
+  // Use TanStack Query for tutorial status
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const adminRedirect = searchParams.get('adminRedirect');
   const mode = searchParams.get('mode') || 'agent';
   const routes = {
@@ -84,13 +90,21 @@ const Main = () => {
       },
     ],
     bottom: [
-      {
+      /* {
         id: 5,
         path: 'https://gentoo.gitbook.io/gentoo',
         name: t('sidebar.devGuide'),
         imgSrc: '/img/main/main-guide.png',
         accessLevel: 0,
         exceptPartnerType: ['shopify'],
+      }, */
+      {
+        id: 5,
+        path: '/home/tutorial',
+        name: t('sidebar.tutorial'),
+        imgSrc: '/img/main/main-tutorial.png',
+        accessLevel: 0,
+        exceptPartnerType: [],
       },
       {
         id: 6,
@@ -117,11 +131,18 @@ const Main = () => {
       postAdminRedirect(adminRedirect)
         .then((res) => {
           storeInitData(res);
-          navigate('/home');
+          if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+            navigate('/home/tutorial');
+          } else {
+            navigate('/home');
+          }
         })
         .catch((error) => alert(error));
     } else if (partnerId) {
       setIsLogin(true);
+    } else {
+      // Navigate to login if not logged in
+      navigate('/login');
     }
   }, []);
 
@@ -136,9 +157,7 @@ const Main = () => {
   return (
     <>
       <div className={mainStyle.Main__Background}>
-        {!isLogin ? (
-          navigate('/login')
-        ) : (
+        {isLogin && (
           <div className={mainStyle.Main__Wrap}>
             <div className={mainStyle.Main__SideBar__Wrap}>
               <div className={mainStyle.Main__SideBar}>
@@ -237,29 +256,46 @@ const Main = () => {
                   />
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
-                    {partnerType !== 'shopify' && (
-                      <div className={mainStyle.Main__List}>
-                        <div className={unitStyle.Flex__HLeft}>
-                          <input
-                            className={mainStyle.Main__List__MenuInput}
-                            id={`menu${routes.bottom[0].id + 1}`}
-                            type='radio'
-                            name='menu'
-                            onClick={() => {
-                              window.open(`${routes.bottom[0].path}`, '_blank');
-                            }}
-                          />
-                          <label
-                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                            htmlFor={`menu${routes.bottom[0].id + 1}`}
-                          >
-                            <img src={routes.bottom[0].imgSrc} width={18} alt='' />
-                            <div className='spacing-16' />
-                            <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                          </label>
-                        </div>
+                    {/* 튜토리얼 */}
+                    <div className={mainStyle.Main__List}>
+                      <div className={unitStyle.Flex__HLeft}>
+                        <input
+                          className={mainStyle.Main__List__MenuInput}
+                          id={`menu${routes.bottom[0].id + 1}`}
+                          type='radio'
+                          name='menu'
+                          onClick={() => {
+                            if (partnerType === 'shopify' || partnerType === 'cafe24') {
+                              handleNavigate(routes.bottom[0].path);
+                            } else {
+                              window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
+                            }
+                          }}
+                          checked={pathname === routes.bottom[0].path}
+                          onChange={() => {}}
+                        />
+                        <label
+                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                          htmlFor={`menu${routes.bottom[0].id + 1}`}
+                        >
+                          <img src={routes.bottom[0].imgSrc} width={18} alt='' />
+                          <div className='spacing-16' />
+                          <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
+                          <div style={{ display: 'flex', flexGrow: 1 }}/>
+                          {(partnerType === 'shopify' || partnerType === 'cafe24') 
+                            && <ProgressCircle 
+                                percentage={tutorialStatus?.progress} 
+                                size={18} 
+                                strokeWidth={3} 
+                                color="#0CBD48" 
+                                backgroundColor="#C0C0C0"
+                                textVisible={false}
+                              />
+                          }
+                        </label>
                       </div>
-                    )}
+                    </div>
+                    {/* 실험실 */}
                     {partnerType !== 'shopify' && (
                       <div className={mainStyle.Main__List}>
                         <div className={unitStyle.Flex__HLeft}>
@@ -271,6 +307,8 @@ const Main = () => {
                             onClick={() => {
                               handleNavigate(routes.bottom[2].path);
                             }}
+                            checked={pathname === routes.bottom[2].path}
+                            onChange={() => {}}
                           />
                           <label
                             className={`${mainStyle.Main__List__MenuLabel} pointer`}
@@ -294,6 +332,8 @@ const Main = () => {
                             sessionStorage.setItem('previousPath', location.pathname);
                             handleNavigate(routes.bottom[1].path);
                           }}
+                          checked={pathname === routes.bottom[1].path}
+                          onChange={() => {}}
                         />
                         <label
                           className={`${mainStyle.Main__List__MenuLabel} pointer`}

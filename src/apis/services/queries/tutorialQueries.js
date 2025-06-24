@@ -1,0 +1,163 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialStatus, updateTutorialStepUpdate } from '../../api/tutorial/api';
+
+export function useTutorialStatusQuery(partnerId, enabled = true) {
+  return useQuery({
+    queryKey: ['tutorialStatus', partnerId],
+    queryFn: () => getTutorialStatus(partnerId),
+    enabled: !!partnerId && enabled,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    gcTime: 1000 * 60 * 10, // 10 minutes
+    refetchOnWindowFocus: false,
+    select: (data) => {
+      if (!data) return data;
+      
+      // Convert steps object to array
+      const stepsArray = Object.values(data.steps || {});
+      
+      const progress = Math.round(
+        stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+      );
+      const uncompletedSteps = stepsArray.filter((step) => step.status !== 'completed');
+      if (uncompletedSteps.length > 0) {
+        const currentStep = uncompletedSteps[0].stepSeq;
+        return { ...data, steps: stepsArray, progress, currentStep, stepUpdate: data.stepUpdate };
+      } else {
+        return { ...data, steps: stepsArray, progress, currentStep: stepsArray.length, stepUpdate: data.stepUpdate };
+      }
+    },
+  });
+}
+
+export function useTrainingStatusQuery(partnerId, enabled = true) {
+  return useQuery({
+    queryKey: ['trainingStatus', partnerId],
+    queryFn: () => getTrainingStatus(partnerId),
+    enabled: !!partnerId && enabled,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 10,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useShopifyThemeQuery(partnerId, enabled = true) {
+  return useQuery({
+    queryKey: ['shopifyTheme', partnerId],
+    queryFn: () => getShopifyTheme(partnerId),
+    enabled: !!partnerId && enabled,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 10,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useUpdateTutorialStatusMutation() {
+  const queryClient = useQueryClient();
+  const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
+  
+  return useMutation({
+    mutationFn: ({ partnerId, stepTitle, stepSeq, binaryStatus, statusValue, required }) =>
+      updateTutorialStatus(partnerId, stepTitle, stepSeq, binaryStatus, statusValue, required),
+    onSuccess: (data, variables) => {
+      if ((variables.stepSeq === 1) && (variables.statusValue !== 'completed')) {
+        // Invalidate and refetch tutorial status query for this partner
+        queryClient.invalidateQueries({
+          queryKey: ['tutorialStatus', variables.partnerId]
+        });
+      } else {
+        updateTutorialStepUpdateMutation.mutate({
+          partnerId: variables.partnerId,
+          value: true,
+        });
+      }
+    },
+    onError: (error) => {
+      console.error('Error updating tutorial status:', error);
+    },
+  });
+}
+
+export function useUpdateTutorialStepUpdateMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ partnerId, value }) => updateTutorialStepUpdate(partnerId, value),
+    onSuccess: (data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['tutorialStatus', variables.partnerId]
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating tutorial step update:', error);
+    },
+  });
+}
+
+// Combined hook for tutorial page that fetches all necessary data
+export function useTutorialData(partnerId, partnerType) {
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  
+  const tutorialQuery = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const trainingQuery = useTrainingStatusQuery(partnerId, shouldFetchTutorial);
+  
+  // update training status to tutorial status
+  if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
+    const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
+    const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
+    const firstStep = tutorialQuery.data.steps[0];
+    
+    if (firstStep.stepTitle && firstStep.stepSeq === 1) {
+      if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
+        console.log("!!!trainQstatus === 'pending' && tutQstatus !== 'notStarted'");
+        updateTutorialStatusMutation.mutate({
+          partnerId: partnerId,
+          stepTitle: firstStep.stepTitle,
+          stepSeq: firstStep.stepSeq,
+          binaryStatus: false,
+          statusValue: 'notStarted',
+          required: true,
+        });
+      } else if (trainQstatus === 'running' && tutQstatus !== 'inProgress') {
+        console.log("!!!trainQstatus === 'running' && tutQstatus !== 'inProgress'");
+        updateTutorialStatusMutation.mutate({
+          partnerId: partnerId,
+          stepTitle: firstStep.stepTitle,
+          stepSeq: firstStep.stepSeq,
+          binaryStatus: false,
+          statusValue: 'inProgress',
+          required: true,
+        });
+      } else if (trainQstatus === 'success' && tutQstatus !== 'completed') {
+        console.log("!!!trainQstatus === 'success' && tutQstatus !== 'completed'");
+        updateTutorialStatusMutation.mutate({
+          partnerId: partnerId,
+          stepTitle: firstStep.stepTitle,
+          stepSeq: firstStep.stepSeq,
+          binaryStatus: false,
+          statusValue: 'completed', 
+          required: true,
+        });
+      }
+    }
+  }
+
+  // Only fetch shopify theme for shopify partners
+  const shouldFetchShopifyTheme = partnerType === 'shopify' && !!partnerId;
+  const shopifyThemeQuery = useShopifyThemeQuery(partnerId, shouldFetchShopifyTheme);
+
+  console.log("tutorialQuery.data", tutorialQuery.data);
+  console.log("trainingQuery.data", trainingQuery.data);
+  console.log("shopifyThemeQuery.data", shopifyThemeQuery.data);
+
+  return {
+    tutorialStatus: tutorialQuery.data,
+    trainingStatus: trainingQuery.data,
+    shopifyTheme: shopifyThemeQuery.data,
+    isLoading: tutorialQuery.isLoading || 
+               trainingQuery.isLoading ||
+               (shouldFetchShopifyTheme && shopifyThemeQuery.isLoading),
+    isError: tutorialQuery.isError || trainingQuery.isError || shopifyThemeQuery.isError,
+    error: tutorialQuery.error || trainingQuery.error || shopifyThemeQuery.error,
+  };
+} 

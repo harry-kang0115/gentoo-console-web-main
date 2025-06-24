@@ -35,7 +35,13 @@ const Transaction = () => {
       sessionStorage.setItem('ptid', partnerId);
       getAccountInfo(partnerId)
         .then((res) => storeInitData(res))
-        .then(navigate('/home'));
+        .then(() => {
+          if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+            navigate('/home/tutorial');
+          } else {
+            navigate('/home');
+          }
+        });
     } else if (accountObj.isRedirect) {
       if (accountObj.isPartner) {
         navigate('/login');

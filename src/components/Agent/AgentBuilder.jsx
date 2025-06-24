@@ -10,6 +10,7 @@ import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
+import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -71,12 +72,22 @@ export const AgentBuilder = () => {
   });
   const basicGuideline = guidelines?.basicSettingData;
 
+  // tutorial status check & update
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
       updateGuidelines(type, payload, prevIntroducton, prevPersona),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
+      if (partnerType === 'shopify' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
+        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 3, binaryStatus: true, statusValue: "completed", required: true });
+      } else if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[1].status === 'notStarted') {
+        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 2, binaryStatus: true, statusValue: "completed", required: true });
+      }
     },
     onError: (err) => {
       console.log('updateGuidelineMutation error', err);
@@ -309,7 +320,7 @@ export const AgentBuilder = () => {
           setIsAdminMode={setIsAdminMode}
         />
       )}
-      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && (
+      {isOnboardingEnable && !isDeployed && partnerType !== 'shopify' && partnerType !== 'cafe24' && (
         <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
       )}
     </div>

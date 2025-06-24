@@ -15,6 +15,7 @@ export const LogoInput = (props) => {
     setPreviewState,
   } = props;
   const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
+  const partnerType = sessionStorage.getItem('ptt');
   const { t } = useTranslation();
   const handlePickerClose = (e) => {
     e?.stopPropagation();
@@ -68,7 +69,11 @@ export const LogoInput = (props) => {
                   <div
                     className={customStyle.CustomSet__LogoInput__AvatarItem__default}
                     onClick={() => {
-                      window.open('https://gentoo.gitbook.io/gentoo/onboarding/images', '_blank');
+                      if (partnerType === 'cafe24') {
+                        window.open('https://gentoo.gitbook.io/gentoo/tutorial/design/custom', '_blank');
+                      } else {
+                        window.open('https://gentoo.gitbook.io/gentoo/self-hosted/tutorial/design/custom', '_blank');
+                      }
                     }}
                   >
                     <img
