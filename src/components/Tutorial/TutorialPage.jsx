@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import style from '../../style/tutorial.module.css';
 import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData';
 import { DefaultButton } from '../Units/Button';
@@ -21,6 +22,8 @@ const TutorialPage = () => {
   const [progressBarStatus, setProgressBarStatus] = useState(1);  
   const [exploreButtonDisabled, setExploreButtonDisabled] = useState(false);
   const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
+  const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(true);
+  const [dotLottieRef, setDotLottieRef] = useState(null);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
   useEffect(() => {
@@ -78,6 +81,26 @@ const TutorialPage = () => {
     }
   }, [tutorialStatus, clickedStepId]);
 
+  useEffect(() => {
+    const onComplete = () => {
+      setIsUpdateAnimationVisible(false);
+    }
+
+    if (dotLottieRef) {
+      dotLottieRef.addEventListener('complete', onComplete);
+    }
+
+    return () => {
+      if (dotLottieRef) {
+        dotLottieRef.removeEventListener('complete', onComplete);
+      }
+    }
+  }, [dotLottieRef]);
+
+  const dotLottieRefCallback = (dotLottie) => {
+    setDotLottieRef(dotLottie);
+  };
+
   // Handle loading state (just in case)
   if (isLoading) {
     return (
@@ -96,6 +119,7 @@ const TutorialPage = () => {
   }
 
   return (
+    <>
     <div className={style.Tutorial__Container}>
         <div className={style.Tutorial__Step}>
             <ProgressCircle 
@@ -388,6 +412,23 @@ const TutorialPage = () => {
         </div>
         )}
     </div>
+    {
+      isUpdateAnimationVisible && (
+        <div className={style.Tutorial__UpdateAnimationWrap}>
+          <DotLottieReact
+            src={'/img/tutorial/update-animation.lottie'}
+            autoplay={true}
+            loop={false}
+            dotLottieRefCallback={dotLottieRefCallback}
+            style={{
+              width: 800,
+              height: 800,
+            }}
+          />
+        </div>
+      )
+    }
+    </>
   );
 };
 
