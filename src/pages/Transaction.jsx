@@ -35,7 +35,10 @@ const Transaction = () => {
       sessionStorage.setItem('ptid', partnerId);
       console.log('[DEBUG] partnerId @ transaction', partnerId);
       getAccountInfo(partnerId)
-        .then((res) => storeInitData(res))
+        .then((res) => {
+          console.log('[DEBUG] res from transaction', res);
+          storeInitData(res);
+        })
         .then(() => {
           console.log('[DEBUG] res from transaction', res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
