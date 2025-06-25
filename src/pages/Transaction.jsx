@@ -33,11 +33,11 @@ const Transaction = () => {
   useEffect(() => {
     if (partnerId) {
       sessionStorage.setItem('ptid', partnerId);
-      console.log('[DEBUT] partnerId @ transaction', partnerId);
+      console.log('[DEBUG] partnerId @ transaction', partnerId);
       getAccountInfo(partnerId)
         .then((res) => storeInitData(res))
         .then(() => {
-          console.log('[DEBUT] res from transaction', res);
+          console.log('[DEBUG] res from transaction', res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
             navigate('/home/tutorial');
           } else {
