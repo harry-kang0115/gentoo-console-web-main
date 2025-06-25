@@ -24,7 +24,7 @@ export const storeInitData = (obj) => {
   sessionStorage.setItem('initializeState', obj.initializeState);
   sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
   sessionStorage.setItem('isDeployed', obj.isDeployed);
-  sessionStorage.setItem('durl', obj.dashboardURL);
+  // sessionStorage.setItem('durl', obj.dashboardURL);
   sessionStorage.setItem('expirationTime', obj.planExpirationTime);
   sessionStorage.setItem('ca', obj.chatBotList[0].chatAgent);
   sessionStorage.setItem(
