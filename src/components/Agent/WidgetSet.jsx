@@ -362,6 +362,9 @@ export const PosCustom = (props) => {
             }
             onClick={() => {
               if (!deployBtnDisabled) {
+                if (Number(userAccessLevel) === 0) {
+                  setUnsavedChanges(false);
+                }
                 setIsModalVisible(true);
               }
             }}
@@ -370,7 +373,7 @@ export const PosCustom = (props) => {
           </button>
         )}
         {/* 일반 고객 배포 버튼 */}
-        {((partnerType !== 'shopify') && (partnerType !== 'cafe24')) &&
+        {partnerType === 'gentoo' &&
           (
             <button
               type='button'

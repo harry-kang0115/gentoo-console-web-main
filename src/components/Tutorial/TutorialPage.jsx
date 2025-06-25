@@ -83,7 +83,7 @@ const TutorialPage = () => {
         }
       }
     }
-  }, [tutorialStatus, clickedStepId]);
+  }, [currentStepId, clickedStepId]);
 
   useEffect(() => {
     const onComplete = () => {
@@ -172,7 +172,7 @@ const TutorialPage = () => {
                     {
                       step.stepId === 1 ? (
                         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center' }}>
-                          <p className='h9 fc-gray-700'>{step.stepTitle}</p>
+                          <p className={completedStepIds.includes(step.stepId) ? 'h9 fc-gray-500' : 'h9 fc-gray-700'}>{step.stepTitle}</p>
                           {
                             (tutorialStatus.steps[0].status === 'inProgress') && (
                               <>
@@ -190,7 +190,7 @@ const TutorialPage = () => {
                         </div>
                       )
                       : (
-                        <p className='h9 fc-gray-700'>{step.stepTitle}</p>
+                        <p className={completedStepIds.includes(step.stepId) ? 'h9 fc-gray-500' : 'h9 fc-gray-700'}>{step.stepTitle}</p>
                       )
                     }
                   </div>
@@ -317,7 +317,7 @@ const TutorialPage = () => {
                     {
                       step.stepId === 1 ? (
                         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center' }}>
-                          <p className='h9 fc-gray-700'>{step.stepTitle}</p>
+                          <p className={completedStepIds.includes(step.stepId) ? 'h9 fc-gray-500' : 'h9 fc-gray-700'}>{step.stepTitle}</p>
                           {
                             (tutorialStatus.steps[0].status === 'inProgress') && (
                               <>
@@ -335,7 +335,7 @@ const TutorialPage = () => {
                         </div>
                       )
                       : (
-                        <p className='h9 fc-gray-700'>{step.stepTitle}</p>
+                        <p className={completedStepIds.includes(step.stepId) ? 'h9 fc-gray-500' : 'h9 fc-gray-700'}>{step.stepTitle}</p>
                       )
                     }
                   </div>

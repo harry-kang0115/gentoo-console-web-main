@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialStatus, updateTutorialStepUpdate } from '../../api/tutorial/api';
+import { useEffect } from 'react';
 
 export function useTutorialStatusQuery(partnerId, enabled = true) {
   return useQuery({
@@ -8,7 +9,8 @@ export function useTutorialStatusQuery(partnerId, enabled = true) {
     enabled: !!partnerId && enabled,
     staleTime: 1000 * 60 * 5, // 5 minutes
     gcTime: 1000 * 60 * 10, // 10 minutes
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    refetchOnMount: "always",
     select: (data) => {
       if (!data) return data;
       
@@ -36,7 +38,8 @@ export function useTrainingStatusQuery(partnerId, enabled = true) {
     enabled: !!partnerId && enabled,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    refetchOnMount: "always",
   });
 }
 
@@ -45,7 +48,7 @@ export function useShopifyThemeQuery(partnerId, enabled = true) {
     queryKey: ['shopifyTheme', partnerId],
     queryFn: () => getShopifyTheme(partnerId),
     enabled: !!partnerId && enabled,
-    staleTime: 1000 * 60 * 5,
+    staleTime: Infinity,
     gcTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
   });
@@ -101,46 +104,48 @@ export function useTutorialData(partnerId, partnerType) {
   const tutorialQuery = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const trainingQuery = useTrainingStatusQuery(partnerId, shouldFetchTutorial);
   
-  // update training status to tutorial status
-  if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
-    const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
-    const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
-    const firstStep = tutorialQuery.data.steps[0];
-    
-    if (firstStep.stepTitle && firstStep.stepSeq === 1) {
-      if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
-        console.log("!!!trainQstatus === 'pending' && tutQstatus !== 'notStarted'");
-        updateTutorialStatusMutation.mutate({
-          partnerId: partnerId,
-          stepTitle: firstStep.stepTitle,
-          stepSeq: firstStep.stepSeq,
-          binaryStatus: false,
-          statusValue: 'notStarted',
-          required: true,
-        });
-      } else if (trainQstatus === 'running' && tutQstatus !== 'inProgress') {
-        console.log("!!!trainQstatus === 'running' && tutQstatus !== 'inProgress'");
-        updateTutorialStatusMutation.mutate({
-          partnerId: partnerId,
-          stepTitle: firstStep.stepTitle,
-          stepSeq: firstStep.stepSeq,
-          binaryStatus: false,
-          statusValue: 'inProgress',
-          required: true,
-        });
-      } else if (trainQstatus === 'success' && tutQstatus !== 'completed') {
-        console.log("!!!trainQstatus === 'success' && tutQstatus !== 'completed'");
-        updateTutorialStatusMutation.mutate({
-          partnerId: partnerId,
-          stepTitle: firstStep.stepTitle,
-          stepSeq: firstStep.stepSeq,
-          binaryStatus: false,
-          statusValue: 'completed', 
-          required: true,
-        });
+  useEffect(() => {
+    // update training status to tutorial status
+    if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
+      const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
+      const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
+      const firstStep = tutorialQuery.data.steps[0];
+      
+      if (firstStep.stepTitle && firstStep.stepSeq === 1) {
+        if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
+          console.log("!!!trainQstatus === 'pending' && tutQstatus !== 'notStarted'");
+          updateTutorialStatusMutation.mutate({
+            partnerId: partnerId,
+            stepTitle: firstStep.stepTitle,
+            stepSeq: firstStep.stepSeq,
+            binaryStatus: false,
+            statusValue: 'notStarted',
+            required: true,
+          });
+        } else if (trainQstatus === 'running' && tutQstatus !== 'inProgress') {
+          console.log("!!!trainQstatus === 'running' && tutQstatus !== 'inProgress'");
+          updateTutorialStatusMutation.mutate({
+            partnerId: partnerId,
+            stepTitle: firstStep.stepTitle,
+            stepSeq: firstStep.stepSeq,
+            binaryStatus: false,
+            statusValue: 'inProgress',
+            required: true,
+          });
+        } else if (trainQstatus === 'success' && tutQstatus !== 'completed') {
+          console.log("!!!trainQstatus === 'success' && tutQstatus !== 'completed'");
+          updateTutorialStatusMutation.mutate({
+            partnerId: partnerId,
+            stepTitle: firstStep.stepTitle,
+            stepSeq: firstStep.stepSeq,
+            binaryStatus: false,
+            statusValue: 'completed', 
+            required: true,
+          });
+        }
       }
     }
-  }
+  }, [tutorialQuery.data, trainingQuery.data]);
 
   // Only fetch shopify theme for shopify partners
   const shouldFetchShopifyTheme = partnerType === 'shopify' && !!partnerId;
