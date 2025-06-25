@@ -14,7 +14,7 @@ const TutorialPage = () => {
   const partnerId = sessionStorage.getItem('ptid');
   console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
   
-  const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
+  // const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
   const navigate = useNavigate();
   const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
   const [clickedStepData, setClickedStepData] = useState();
