@@ -275,6 +275,8 @@ const Usage = () => {
                     y: item.count,
                   };
                 })}
+                selectedPeriod={selectedPeriod}
+                periodOptions={periodOptions}
               />
             </div>
           </div>
@@ -285,7 +287,7 @@ const Usage = () => {
 };
 
 const UsagePerDayChart = (props) => {
-  const { data } = props;
+  const { data, selectedPeriod, periodOptions } = props;
   const { t } = useTranslation();
   const [series, setSeries] = useState([{ name: t('settings.usage.dailyUsageTrend'), data: [] }]);
   const [seriesStatus, setSeriesStatus] = useState(false);
@@ -293,7 +295,7 @@ const UsagePerDayChart = (props) => {
   const [formattedEndDate, setFormattedEndDate] = useState('');
 
   useEffect(() => {
-    if (data) {
+    if (data && data.length > 0) {
       setSeries((prev) => {
         return [
           {
@@ -305,6 +307,39 @@ const UsagePerDayChart = (props) => {
       });
       setFormattedStartDate(formatStartEndDate(data[0].x));
       setFormattedEndDate(formatStartEndDate(data[data.length - 1].x));
+      if (!seriesStatus) {
+        setSeriesStatus(true);
+      }
+    } else if (data && data.length === 0 && periodOptions && periodOptions[selectedPeriod]) {
+      // Create dummy data when no data is available using selected period dates
+      const periodString = periodOptions[selectedPeriod];
+      const [startDateStr, endDateStr] = periodString.split(' - ');
+      
+      const startDate = startDateStr.split('/').join('-');
+      const endDate = endDateStr.split('/').join('-');
+      
+      const dummyData = [
+        {
+          x: startDate,
+          y: 0,
+        },
+        {
+          x: endDate,
+          y: 0,
+        },
+      ];
+      
+      setSeries((prev) => {
+        return [
+          {
+            ...prev,
+            data: dummyData,
+            name: t('settings.usage.dailyUsageTrend'),
+          },
+        ];
+      });
+      setFormattedStartDate(formatStartEndDate(dummyData[0].x));
+      setFormattedEndDate(formatStartEndDate(dummyData[dummyData.length - 1].x));
       if (!seriesStatus) {
         setSeriesStatus(true);
       }
