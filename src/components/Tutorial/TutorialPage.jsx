@@ -1,117 +1,117 @@
-import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import style from '../../style/tutorial.module.css';
-import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData';
-import { DefaultButton } from '../Units/Button';
-import ProgressCircle from '../Units/ProgressCircle';
-import { useNavigate } from 'react-router-dom';
+// import { useState, useEffect } from 'react';
+// import { useTranslation } from 'react-i18next';
+// import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+// import style from '../../style/tutorial.module.css';
+// import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData';
+// import { DefaultButton } from '../Units/Button';
+// import ProgressCircle from '../Units/ProgressCircle';
+// import { useNavigate } from 'react-router-dom';
 // import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
 
 const TutorialPage = () => {
-  const { t } = useTranslation();
-  const partnerType = sessionStorage.getItem('ptt');
-  const partnerId = sessionStorage.getItem('ptid');
-  console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
+  // const { t } = useTranslation();
+  // const partnerType = sessionStorage.getItem('ptt');
+  // const partnerId = sessionStorage.getItem('ptid');
+  // console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
   
   // const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
-  const navigate = useNavigate();
-  const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
-  const [clickedStepData, setClickedStepData] = useState();
-  const [currentStepId, setCurrentStepId] = useState(1);      // 현재 진행 중인 단계
-  const [completedStepIds, setCompletedStepIds] = useState([]);
-  const [progressBarStatus, setProgressBarStatus] = useState(1);  
-  const [exploreButtonDisabled, setExploreButtonDisabled] = useState(false);
-  const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
-  const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(false);
-  const [dotLottieRef, setDotLottieRef] = useState(null);
+  // const navigate = useNavigate();
+  // const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
+  // const [clickedStepData, setClickedStepData] = useState();
+  // const [currentStepId, setCurrentStepId] = useState(1);      // 현재 진행 중인 단계
+  // const [completedStepIds, setCompletedStepIds] = useState([]);
+  // const [progressBarStatus, setProgressBarStatus] = useState(1);  
+  // const [exploreButtonDisabled, setExploreButtonDisabled] = useState(false);
+  // const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
+  // const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(false);
+  // const [dotLottieRef, setDotLottieRef] = useState(null);
   // const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
   // const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
-  useEffect(() => {
-    console.log('useEffect 1 tutorialStatus: ', tutorialStatus);
-    if (tutorialStatus) {
-      setClickedStepId(tutorialStatus.currentStep);
-      setCurrentStepId(tutorialStatus.currentStep);
-      setCompletedStepIds(tutorialStatus.steps.filter(step => step.status === 'completed').map(step => step.stepSeq));
-      setIsUpdateAnimationVisible(tutorialStatus.stepUpdate);
-    }
-  }, [tutorialStatus]);
+  // useEffect(() => {
+  //   console.log('useEffect 1 tutorialStatus: ', tutorialStatus);
+  //   if (tutorialStatus) {
+  //     setClickedStepId(tutorialStatus.currentStep);
+  //     setCurrentStepId(tutorialStatus.currentStep);
+  //     setCompletedStepIds(tutorialStatus.steps.filter(step => step.status === 'completed').map(step => step.stepSeq));
+  //     setIsUpdateAnimationVisible(tutorialStatus.stepUpdate);
+  //   }
+  // }, [tutorialStatus]);
 
-  useEffect(() => {
-    console.log('useEffect 2 trainingStatus: ', trainingStatus);
-    if (trainingStatus) {
-      setProgressBarStatus(trainingStatus.data.currentStep);
-    }
-  }, [trainingStatus]);
+  // useEffect(() => {
+  //   console.log('useEffect 2 trainingStatus: ', trainingStatus);
+  //   if (trainingStatus) {
+  //     setProgressBarStatus(trainingStatus.data.currentStep);
+  //   }
+  // }, [trainingStatus]);
 
-  useEffect(() => {
-    console.log('useEffect 3 clickedStepId: ', clickedStepId);
-    if (partnerType === 'shopify') {
-      setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
-    } else if (partnerType === 'cafe24') {
-      setClickedStepData(tutorialDataCafe24[clickedStepId - 1]);
-    }
-  }, [clickedStepId]);
+  // useEffect(() => {
+  //   console.log('useEffect 3 clickedStepId: ', clickedStepId);
+  //   if (partnerType === 'shopify') {
+  //     setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
+  //   } else if (partnerType === 'cafe24') {
+  //     setClickedStepData(tutorialDataCafe24[clickedStepId - 1]);
+  //   }
+  // }, [clickedStepId]);
 
-  useEffect(() => {
-    console.log('useEffect 4 currentStepId: ', currentStepId);
-    if (partnerType === 'shopify') {
-      if (currentStepId === 4) {
-        setIsSkipButtonVisible(false);
-        setExploreButtonDisabled(false);
-      } else if (currentStepId > 1) {
-        setIsSkipButtonVisible(true);
-        setExploreButtonDisabled(false)
-      } else {
-        setIsSkipButtonVisible(false);
-        if (clickedStepId === 1) {
-          setExploreButtonDisabled(false);
-        } else {
-          setExploreButtonDisabled(true);
-        }
-      }
-    } else if (partnerType === 'cafe24') {
-      if (currentStepId === 3) {
-        setIsSkipButtonVisible(false);
-        setExploreButtonDisabled(false);
-      } else if (currentStepId > 1) {
-        setIsSkipButtonVisible(true);
-        setExploreButtonDisabled(false);
-      } else {
-        setIsSkipButtonVisible(false);
-        if (clickedStepId === 1) {
-          setExploreButtonDisabled(false);
-        } else {
-          setExploreButtonDisabled(true);
-        }
-      }
-    }
-  }, [currentStepId, clickedStepId]);
+  // useEffect(() => {
+  //   console.log('useEffect 4 currentStepId: ', currentStepId);
+  //   if (partnerType === 'shopify') {
+  //     if (currentStepId === 4) {
+  //       setIsSkipButtonVisible(false);
+  //       setExploreButtonDisabled(false);
+  //     } else if (currentStepId > 1) {
+  //       setIsSkipButtonVisible(true);
+  //       setExploreButtonDisabled(false)
+  //     } else {
+  //       setIsSkipButtonVisible(false);
+  //       if (clickedStepId === 1) {
+  //         setExploreButtonDisabled(false);
+  //       } else {
+  //         setExploreButtonDisabled(true);
+  //       }
+  //     }
+  //   } else if (partnerType === 'cafe24') {
+  //     if (currentStepId === 3) {
+  //       setIsSkipButtonVisible(false);
+  //       setExploreButtonDisabled(false);
+  //     } else if (currentStepId > 1) {
+  //       setIsSkipButtonVisible(true);
+  //       setExploreButtonDisabled(false);
+  //     } else {
+  //       setIsSkipButtonVisible(false);
+  //       if (clickedStepId === 1) {
+  //         setExploreButtonDisabled(false);
+  //       } else {
+  //         setExploreButtonDisabled(true);
+  //       }
+  //     }
+  //   }
+  // }, [currentStepId, clickedStepId]);
 
-  useEffect(() => {
-    console.log('useEffect 5 dotLottieRef: ', dotLottieRef);
-    const onComplete = () => {
-      setIsUpdateAnimationVisible(false);
-      // updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
-    }
+  // useEffect(() => {
+  //   console.log('useEffect 5 dotLottieRef: ', dotLottieRef);
+  //   const onComplete = () => {
+  //     setIsUpdateAnimationVisible(false);
+  //     updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
+  //   }
 
-    if (dotLottieRef) {
-      dotLottieRef.addEventListener('complete', onComplete);
-    }
+  //   if (dotLottieRef) {
+  //     dotLottieRef.addEventListener('complete', onComplete);
+  //   }
 
-    return () => {
-      if (dotLottieRef) {
-        dotLottieRef.removeEventListener('complete', onComplete);
-      }
-    }
-  }, [dotLottieRef]);
+  //   return () => {
+  //     if (dotLottieRef) {
+  //       dotLottieRef.removeEventListener('complete', onComplete);
+  //     }
+  //   }
+  // }, [dotLottieRef]);
 
-  const dotLottieRefCallback = (dotLottie) => {
-    setDotLottieRef(dotLottie);
-  };
+  // const dotLottieRefCallback = (dotLottie) => {
+  //   setDotLottieRef(dotLottie);
+  // };
 
-  // Handle loading state (just in case)
+  // // Handle loading state (just in case)
   // if (isLoading) {
   //   console.log('isLoading');
   //   return (
