@@ -16,7 +16,7 @@ const Plans = () => {
   const ptid = sessionStorage.getItem('ptid');
   const shopId = sessionStorage.getItem('sid');
   const ptt = sessionStorage.getItem('ptt');
-  const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
+  const [planVisibility] = useState(() => JSON.parse(sessionStorage.getItem('planVisibility')));
   const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
   const [currentPlanId, setCurrentPlanId] = useState(0); // 현재 이용 중인 요금제 id
   const [planVisibilityList, setPlanVisibilityList] = useState([]); // 3개 plan 각각의 lite plan 노출여부

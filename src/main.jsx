@@ -24,6 +24,7 @@ import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
+import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 
 const routes = [
@@ -54,6 +55,10 @@ const routes = [
       {
         path: 'experiment',
         element: <Experiment />,
+      },
+      {
+        path: 'tutorial',
+        element: <TutorialPage />,
       },
     ],
   },

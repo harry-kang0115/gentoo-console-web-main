@@ -33,7 +33,7 @@ const RedirectShopify = () => {
       const partnerData = await postShopifyRedirect(consoleLoginToken);
       if (partnerData) {
         storeInitData(partnerData);
-        navigate('/home');
+        navigate('/home/tutorial');
         return;
       }
     };

@@ -10,8 +10,8 @@ export const TimerBanner = (props) => {
     return;
   }
   if (initializeState < 2) {
-    return (
-      <div className={unitStyle.TimerBanner__Container}>
+    return;
+      {/* <div className={unitStyle.TimerBanner__Container}>
         <div className={unitStyle.TimerBanner__Training__Box}>
           <div className={unitStyle.TimerBanner__Training__Title}>
             <img
@@ -34,8 +34,7 @@ export const TimerBanner = (props) => {
             <img src='/img/units/loading-ani-S.gif' width={81} height={23} alt='loading-ani-S' />
           </div>
         </div>
-      </div>
-    );
+      </div> */}
   }
   if (userAccessLevel === 0 && initializeState > 1) {
     return (
