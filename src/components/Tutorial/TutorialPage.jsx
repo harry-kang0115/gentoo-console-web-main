@@ -12,6 +12,7 @@ const TutorialPage = () => {
   const { t } = useTranslation();
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
+  console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
   
   const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
   

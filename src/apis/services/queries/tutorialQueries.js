@@ -3,6 +3,7 @@ import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialSt
 import { useEffect } from 'react';
 
 export function useTutorialStatusQuery(partnerId, enabled = true) {
+  console.log('useTutorialStatusQuery partnerId, enabled: ', partnerId, enabled)
   return useQuery({
     queryKey: ['tutorialStatus', partnerId],
     queryFn: () => getTutorialStatus(partnerId),
@@ -40,6 +41,7 @@ export function useTutorialStatusQuery(partnerId, enabled = true) {
 }
 
 export function useTrainingStatusQuery(partnerId, enabled = true) {
+  console.log('useTrainingStatusQuery partnerId, enabled: ', partnerId, enabled)
   return useQuery({
     queryKey: ['trainingStatus', partnerId],
     queryFn: () => getTrainingStatus(partnerId),
@@ -107,6 +109,7 @@ export function useUpdateTutorialStepUpdateMutation() {
 
 // Combined hook for tutorial page that fetches all necessary data
 export function useTutorialData(partnerId, partnerType) {
+  console.log('useTutorialData partnerId, partnerType: ', partnerId, partnerType)
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   
