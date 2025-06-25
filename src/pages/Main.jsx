@@ -130,6 +130,7 @@ const Main = () => {
     if (adminRedirect) {
       postAdminRedirect(adminRedirect)
         .then((res) => {
+          console.log('[DEBUT] res from adminRedirect', res);
           storeInitData(res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
             navigate('/home/tutorial');

@@ -98,6 +98,7 @@ const Login = (props) => {
               : false;
             sessionStorage.setItem('cpt', customPromptActivated);
           });
+          console.log('[DEBUT] partnerType @ login', partnerType);
           // Prefetch tutorial data for shopify and cafe24 partners
           if (partnerType === 'shopify' || partnerType === 'cafe24') {
             queryClient.prefetchQuery({
