@@ -7,10 +7,10 @@ export function useTutorialStatusQuery(partnerId, enabled = true) {
     queryKey: ['tutorialStatus', partnerId],
     queryFn: () => getTutorialStatus(partnerId),
     enabled: !!partnerId && enabled,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    gcTime: 1000 * 60 * 10, // 10 minutes
+    staleTime: 1000 * 60 * 1, // 1 minute
+    gcTime: 1000 * 60 * 2, // 2 minutes
     refetchOnWindowFocus: true,
-    refetchOnMount: "always",
+    refetchOnMount: true,
     select: (data) => {
       if (!data) return data;
       
@@ -36,10 +36,11 @@ export function useTrainingStatusQuery(partnerId, enabled = true) {
     queryKey: ['trainingStatus', partnerId],
     queryFn: () => getTrainingStatus(partnerId),
     enabled: !!partnerId && enabled,
-    staleTime: 1000 * 60 * 5,
-    gcTime: 1000 * 60 * 10,
+    staleTime: 1000 * 60 * 1,       // 1 minute cache
+    gcTime: 1000 * 60 * 2,          // 2 minutes cache
     refetchOnWindowFocus: true,
-    refetchOnMount: "always",
+    refetchOnMount: true,
+    refetchInterval: 1000 * 60 * 1, // 1 minute refetch
   });
 }
 
