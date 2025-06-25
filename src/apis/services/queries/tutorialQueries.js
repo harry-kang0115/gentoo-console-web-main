@@ -21,6 +21,14 @@ export function useTutorialStatusQuery(partnerId, enabled = true) {
         stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
       );
       const uncompletedSteps = stepsArray.filter((step) => step.status !== 'completed');
+
+      // check if training is finished and update initState if needed
+      if ((stepsArray[0].status === 'completed') && (sessionStorage.getItem('initializeState') !== null) && (Number(sessionStorage.getItem('initializeState')) !== 2)) {
+        sessionStorage.setItem('initializeState', 2);
+      } else if ((stepsArray[0].status === 'inProgress') && (sessionStorage.getItem('initializeState') !== null) && (Number(sessionStorage.getItem('initializeState')) === 0)) {
+        sessionStorage.setItem('initializeState', 1);
+      }
+
       if (uncompletedSteps.length > 0) {
         const currentStep = uncompletedSteps[0].stepSeq;
         return { ...data, steps: stepsArray, progress, currentStep, stepUpdate: data.stepUpdate };
