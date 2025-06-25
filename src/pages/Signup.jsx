@@ -376,7 +376,6 @@ const SignupButton = (props) => {
             if (res.partnerId === undefined) {
               alert('아이디 또는 비밀번호를 다시 확인하세요.');
             } else {
-              console.log('[DEBUT] res from signup', res);
               storeInitData(res);
               if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
                 navigate('/home/tutorial');

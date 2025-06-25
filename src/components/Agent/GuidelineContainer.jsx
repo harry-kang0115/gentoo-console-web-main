@@ -81,7 +81,6 @@ const GuidelineContainer = (props) => {
   };
 
   const handleEditGuidelineClick = (prevGuideline) => {
-    console.log('[GuidelineContainer] handleEditGuidelineClick', prevGuideline);
     const isBasicGuideline = prevGuideline.type === 'company' || prevGuideline.type === 'persona';
     handleSendGuidelineUpdate(prevGuideline);
     // openPromptModal();
