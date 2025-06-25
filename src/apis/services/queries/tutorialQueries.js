@@ -3,7 +3,6 @@ import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialSt
 import { useEffect } from 'react';
 
 export function useTutorialStatusQuery(partnerId, enabled = true) {
-  console.log('useTutorialStatusQuery partnerId, enabled: ', partnerId, enabled)
   return useQuery({
     queryKey: ['tutorialStatus', partnerId],
     queryFn: () => getTutorialStatus(partnerId),
@@ -41,7 +40,6 @@ export function useTutorialStatusQuery(partnerId, enabled = true) {
 }
 
 export function useTrainingStatusQuery(partnerId, enabled = true) {
-  console.log('useTrainingStatusQuery partnerId, enabled: ', partnerId, enabled)
   return useQuery({
     queryKey: ['trainingStatus', partnerId],
     queryFn: () => getTrainingStatus(partnerId),
@@ -109,7 +107,6 @@ export function useUpdateTutorialStepUpdateMutation() {
 
 // Combined hook for tutorial page that fetches all necessary data
 export function useTutorialData(partnerId, partnerType) {
-  console.log('useTutorialData partnerId, partnerType: ', partnerId, partnerType)
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   
@@ -119,6 +116,8 @@ export function useTutorialData(partnerId, partnerType) {
   useEffect(() => {
     // update training status to tutorial status
     if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
+      console.log('useTutorialData tutorialQuery.data', tutorialQuery.data);
+      console.log('useTutorialData trainingQuery.data', trainingQuery.data);
       const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
       const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
       const firstStep = tutorialQuery.data.steps[0];
@@ -159,10 +158,6 @@ export function useTutorialData(partnerId, partnerType) {
   // Only fetch shopify theme for shopify partners
   const shouldFetchShopifyTheme = partnerType === 'shopify' && !!partnerId;
   const shopifyThemeQuery = useShopifyThemeQuery(partnerId, shouldFetchShopifyTheme);
-
-  console.log("tutorialQuery.data", tutorialQuery.data);
-  console.log("trainingQuery.data", trainingQuery.data);
-  console.log("shopifyThemeQuery.data", shopifyThemeQuery.data);
 
   return {
     tutorialStatus: tutorialQuery.data,
