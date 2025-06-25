@@ -12,7 +12,6 @@ const TutorialPage = () => {
   const { t } = useTranslation();
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
-  console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
   
   const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
   const navigate = useNavigate();
@@ -29,7 +28,6 @@ const TutorialPage = () => {
   const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
   useEffect(() => {
-    console.log('useEffect 1 tutorialStatus: ', tutorialStatus);
     if (tutorialStatus) {
       setClickedStepId(tutorialStatus.currentStep);
       setCurrentStepId(tutorialStatus.currentStep);
@@ -39,14 +37,12 @@ const TutorialPage = () => {
   }, [tutorialStatus]);
 
   useEffect(() => {
-    console.log('useEffect 2 trainingStatus: ', trainingStatus);
     if (trainingStatus) {
       setProgressBarStatus(trainingStatus.data.currentStep);
     }
   }, [trainingStatus]);
 
   useEffect(() => {
-    console.log('useEffect 3 clickedStepId: ', clickedStepId);
     if (partnerType === 'shopify') {
       setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
     } else if (partnerType === 'cafe24') {
@@ -55,7 +51,6 @@ const TutorialPage = () => {
   }, [clickedStepId]);
 
   useEffect(() => {
-    console.log('useEffect 4 currentStepId: ', currentStepId);
     if (partnerType === 'shopify') {
       if (currentStepId === 4) {
         setIsSkipButtonVisible(false);
@@ -90,7 +85,6 @@ const TutorialPage = () => {
   }, [currentStepId, clickedStepId]);
 
   useEffect(() => {
-    console.log('useEffect 5 dotLottieRef: ', dotLottieRef);
     const onComplete = () => {
       setIsUpdateAnimationVisible(false);
       updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
@@ -113,7 +107,6 @@ const TutorialPage = () => {
 
   // Handle loading state (just in case)
   if (isLoading) {
-    console.log('isLoading');
     return (
       <div className={style.Tutorial__Container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
         <div className={style.Tutorial__Board}>
@@ -181,7 +174,7 @@ const TutorialPage = () => {
                         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center' }}>
                           <p className={completedStepIds.includes(step.stepId) ? 'h9 fc-gray-500' : 'h9 fc-gray-700'}>{step.stepTitle}</p>
                           {
-                            (tutorialStatus.steps[0].status === 'inProgress') && (
+                            (tutorialStatus.steps[0].status === 'inProgress' || tutorialStatus.steps[0].status === 'notStarted') && (
                               <>
                               <div className='spacing-12'/>
                               <div className={style.Tutorial__Menu__ProgressBar}>
@@ -210,7 +203,7 @@ const TutorialPage = () => {
             </div>
             <div className='spacing-16'/>
             <div className={style.Tutorial__View__Content}>
-              { ((clickedStepId === 1) && (tutorialStatus.steps[0].status === 'inProgress')) && (
+              { ((clickedStepId === 1) && (tutorialStatus.steps[0].status === 'inProgress' || tutorialStatus.steps[0].status === 'notStarted')) && (
                   <>
                   <div className={style.Tutorial__Menu__ProgressBar}>
                     {
@@ -220,7 +213,7 @@ const TutorialPage = () => {
                     }
                   </div>
                   <div className='spacing-4'/>
-                  <p className='h14 fc-gray-500'>{`${progressBarStatus}/10 completed`}</p>
+                  <p className='h14 fc-gray-500'>{`${progressBarStatus ? progressBarStatus : 0}/10 completed`}</p>
                   <div className='spacing-12'/>
                   </>
                 )}
@@ -355,7 +348,7 @@ const TutorialPage = () => {
             </div>
             <div className='spacing-16'/>
             <div className={style.Tutorial__View__Content}>
-              { ((clickedStepId === 1) && (tutorialStatus.steps[0].status === 'inProgress')) && (
+              { ((clickedStepId === 1) && (tutorialStatus.steps[0].status === 'inProgress' || tutorialStatus.steps[0].status === 'notStarted')) && (
                   <>
                   <div className={style.Tutorial__Menu__ProgressBar}>
                     {
@@ -365,7 +358,7 @@ const TutorialPage = () => {
                     }
                   </div>
                   <div className='spacing-4'/>
-                  <p className='h14 fc-gray-500'>{`${progressBarStatus}/10 완료`}</p>
+                  <p className='h14 fc-gray-500'>{`${progressBarStatus ? progressBarStatus : 0}/10 완료`}</p>
                   <div className='spacing-12'/>
                   </>
                 )}

@@ -16,7 +16,6 @@ export const TestRedirectSuccess = () => {
   useEffect(() => {
     requestBillingKey(shopId, authKey, customerKey, billingType)
       .then((res) => {
-        console.log(res);
         setBillingKey(res);
       })
       .catch((err) => {

@@ -93,7 +93,6 @@ export const getAccountInfo = async (partnerId) => {
         headers: {},
       },
     );
-    console.log('[DEBUG] response from getAccountInfo', response, response.data, 'request: ', partnerId);
     return response.data;
   } catch (error) {
     console.error(`Error while calling getAccountInfo api: ${error}`);
@@ -201,7 +200,6 @@ export const postAdminRedirect = async (token) => {
         headers: {},
       },
     );
-    console.log('[DEBUG] response from postAdminRedirect', response, response.data, 'request: ', token);
     return response.data;
   } catch (error) {
     console.error(`Error while calling postAdminRedirect API: ${error}`);
