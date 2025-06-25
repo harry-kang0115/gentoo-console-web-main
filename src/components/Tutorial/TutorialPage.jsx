@@ -131,8 +131,15 @@ const TutorialPage = () => {
 
   if (isError) {
     console.log('isError');
-    navigate('/home');
-    return;
+    // navigate('/home');
+    // return;
+    return (
+      <div>
+        <h2>에러가 발생했습니다.</h2>
+        <pre>{error?.message || 'Unknown error'}</pre>
+        <button onClick={() => navigate('/home')}>홈으로 이동</button>
+      </div>
+    );
   }
 
   return (
