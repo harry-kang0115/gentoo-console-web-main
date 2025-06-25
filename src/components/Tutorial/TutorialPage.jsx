@@ -112,28 +112,28 @@ const TutorialPage = () => {
   };
 
   // Handle loading state (just in case)
-  if (isLoading) {
-    console.log('isLoading');
-    return (
-      <div className={style.Tutorial__Container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
-        <div className={style.Tutorial__Board}>
-          <img
-              src='/img/units/loading-ani-L.gif'
-              width={839}
-              height={472}
-              style={{ objectFit: 'cover' }}
-              alt='loading-ani-L'
-            />
-        </div>
-      </div>
-    );
-  }
+  // if (isLoading) {
+  //   console.log('isLoading');
+  //   return (
+  //     <div className={style.Tutorial__Container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
+  //       <div className={style.Tutorial__Board}>
+  //         <img
+  //             src='/img/units/loading-ani-L.gif'
+  //             width={839}
+  //             height={472}
+  //             style={{ objectFit: 'cover' }}
+  //             alt='loading-ani-L'
+  //           />
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
-  if (isError) {
-    console.log('isError');
-    navigate('/home');
-    return;
-  }
+  // if (isError) {
+  //   console.log('isError');
+  //   navigate('/home');
+  //   return;
+  // }
 
   return (
     <div>
