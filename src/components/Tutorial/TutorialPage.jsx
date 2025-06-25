@@ -15,7 +15,6 @@ const TutorialPage = () => {
   console.log('tutorial rendered. partnerType: ', partnerType, partnerId);
   
   const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
-  
   const navigate = useNavigate();
   const [clickedStepId, setClickedStepId] = useState(1);      // 클릭하여 보고있는 단계
   const [clickedStepData, setClickedStepData] = useState();
@@ -30,6 +29,7 @@ const TutorialPage = () => {
   const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
   useEffect(() => {
+    console.log('useEffect 1 tutorialStatus: ', tutorialStatus);
     if (tutorialStatus) {
       setClickedStepId(tutorialStatus.currentStep);
       setCurrentStepId(tutorialStatus.currentStep);
@@ -39,12 +39,14 @@ const TutorialPage = () => {
   }, [tutorialStatus]);
 
   useEffect(() => {
+    console.log('useEffect 2 trainingStatus: ', trainingStatus);
     if (trainingStatus) {
       setProgressBarStatus(trainingStatus.data.currentStep);
     }
   }, [trainingStatus]);
 
   useEffect(() => {
+    console.log('useEffect 3 clickedStepId: ', clickedStepId);
     if (partnerType === 'shopify') {
       setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
     } else if (partnerType === 'cafe24') {
@@ -53,6 +55,7 @@ const TutorialPage = () => {
   }, [clickedStepId]);
 
   useEffect(() => {
+    console.log('useEffect 4 currentStepId: ', currentStepId);
     if (partnerType === 'shopify') {
       if (currentStepId === 4) {
         setIsSkipButtonVisible(false);
@@ -87,6 +90,7 @@ const TutorialPage = () => {
   }, [currentStepId, clickedStepId]);
 
   useEffect(() => {
+    console.log('useEffect 5 dotLottieRef: ', dotLottieRef);
     const onComplete = () => {
       setIsUpdateAnimationVisible(false);
       updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
@@ -109,6 +113,7 @@ const TutorialPage = () => {
 
   // Handle loading state (just in case)
   if (isLoading) {
+    console.log('isLoading');
     return (
       <div className={style.Tutorial__Container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
         <div className={style.Tutorial__Board}>
@@ -125,6 +130,7 @@ const TutorialPage = () => {
   }
 
   if (isError) {
+    console.log('isError');
     navigate('/home');
     return;
   }

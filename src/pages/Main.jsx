@@ -133,6 +133,7 @@ const Main = () => {
           console.log('[DEBUT] res from adminRedirect', res);
           storeInitData(res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+            console.log('[DEBUG] navigate to tutorial');
             navigate('/home/tutorial');
           } else {
             navigate('/home');
