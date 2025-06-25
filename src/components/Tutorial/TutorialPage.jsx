@@ -6,7 +6,7 @@ import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData
 import { DefaultButton } from '../Units/Button';
 import ProgressCircle from '../Units/ProgressCircle';
 import { useNavigate } from 'react-router-dom';
-import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
+// import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
 
 const TutorialPage = () => {
   const { t } = useTranslation();
@@ -25,8 +25,8 @@ const TutorialPage = () => {
   const [isSkipButtonVisible, setIsSkipButtonVisible] = useState(false);
   const [isUpdateAnimationVisible, setIsUpdateAnimationVisible] = useState(false);
   const [dotLottieRef, setDotLottieRef] = useState(null);
-  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
-  const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
+  // const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+  // const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
   useEffect(() => {
     console.log('useEffect 1 tutorialStatus: ', tutorialStatus);
@@ -93,7 +93,7 @@ const TutorialPage = () => {
     console.log('useEffect 5 dotLottieRef: ', dotLottieRef);
     const onComplete = () => {
       setIsUpdateAnimationVisible(false);
-      updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
+      // updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
     }
 
     if (dotLottieRef) {
