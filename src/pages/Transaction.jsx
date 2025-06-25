@@ -39,7 +39,7 @@ const Transaction = () => {
           console.log('[DEBUG] res from transaction', res);
           storeInitData(res);
         })
-        .then(() => {
+        .then((res) => {
           console.log('[DEBUG] res from transaction', res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
             navigate('/home/tutorial');
