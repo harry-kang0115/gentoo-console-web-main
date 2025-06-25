@@ -5,6 +5,7 @@ import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
 import { useTranslation } from 'react-i18next';
+import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
@@ -37,8 +38,8 @@ export const PosCustom = (props) => {
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
-  console.log('partnerType @ WidgetSet', partnerType);
   const userAccessLevel = sessionStorage.getItem('l');
+  const initializeState = sessionStorage.getItem('initializeState');
   const setUnsavedChanges = compProps.setUnsavedChanges;
   const navigate = useNavigate();
   const deployBtnDisabled = compProps.deployBtnDisabled;
@@ -46,6 +47,11 @@ export const PosCustom = (props) => {
   const selectedAvatarId = compProps.selectedAvatarId;
   const updateChatbotInfo = compProps.updateChatbotInfo;
   const { t } = useTranslation();
+
+  // tutorial status check & update
+  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
   const [isMobile, setIsMobile] = useState(false);
   const [fbPos, setFbPos] = useState(
@@ -311,6 +317,7 @@ export const PosCustom = (props) => {
           />
         </button>
         <div className='spacing-8' />
+        {/* shopify 배포 버튼 */}
         {partnerType === 'shopify' && (
           <button
             type='button'
@@ -321,9 +328,22 @@ export const PosCustom = (props) => {
             }
             onClick={() => {
               if (!deployBtnDisabled) {
-                updateChatbotInfo(partnerId, initSettings, chatbotId).then(() => {
-                  setIsToastVisible(true);
-                  setUnsavedChanges(false);
+                updateChatbotInfo(partnerId, initSettings, chatbotId)
+                .then((res) => {
+                  if (res.status === 200) {
+                    setIsToastVisible(true);
+                    setUnsavedChanges(false);
+                    if (tutorialStatus?.currentStep === 2 && tutorialStatus?.steps[1].status === 'notStarted') {
+                      updateTutorialStatusMutation.mutate({
+                        partnerId,
+                        stepTitle: "Customize",
+                        stepSeq: 2,
+                        binaryStatus: true,
+                        statusValue: "completed",
+                        required: true
+                      });
+                    }
+                  }
                 });
               }
             }}
@@ -331,16 +351,30 @@ export const PosCustom = (props) => {
             <p className='h4 fc-white'>{t('designMode.save')}</p>
           </button>
         )}
-        {partnerType !== 'shopify' &&
-          (Number(userAccessLevel) === 0 ? (
-            <button
-              type='button'
-              className={agentStyle.AgentCustom__Button}
-              onClick={() => navigate('/setting/plans')}
-            >
-              <p className='h4 fc-white'>{t('designMode.upgradeToPaid')}</p>
-            </button>
-          ) : (
+        {/* cafe24 배포 버튼 */}
+        {partnerType === 'cafe24' &&
+          (<button
+            type='button'
+            className={
+              deployBtnDisabled
+                ? agentStyle.AgentCustom__Button__Inactive
+                : agentStyle.AgentCustom__Button
+            }
+            onClick={() => {
+              if (!deployBtnDisabled) {
+                if (Number(userAccessLevel) === 0) {
+                  setUnsavedChanges(false);
+                }
+                setIsModalVisible(true);
+              }
+            }}
+          >
+            <p className='h4 fc-white'>{t('designMode.deploy')}</p>
+          </button>
+        )}
+        {/* 일반 고객 배포 버튼 */}
+        {partnerType === 'gentoo' &&
+          (
             <button
               type='button'
               className={
@@ -354,9 +388,10 @@ export const PosCustom = (props) => {
                 }
               }}
             >
-              <p className='h4 fc-white'>{t('designMode.deploy')}</p>
+              <p className='h4 fc-white'>{t('designMode.save')}</p>
             </button>
-          ))}
+          )
+        }
       </div>
       <div className='spacing-24' />
     </div>
