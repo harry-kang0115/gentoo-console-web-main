@@ -391,7 +391,7 @@ const SignupButton = (props) => {
                   const progress = Math.round(
                     stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
                   );
-                  if (progress === 100) {
+                  if ((progress === 100) && (res.stepUpdate === false)) {
                     navigate('/home');
                   } else {
                     navigate('/home/tutorial');

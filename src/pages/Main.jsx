@@ -136,7 +136,6 @@ const Main = () => {
           storeInitData(res);
           setIsLogin(true);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-            console.log('res', res);
             queryClient.fetchQuery({
               queryKey: ['tutorialStatus', res.partnerId],
               queryFn: () => getTutorialStatus(res.partnerId),
@@ -147,7 +146,7 @@ const Main = () => {
               const progress = Math.round(
                 stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
               );
-              if (progress === 100) {
+              if ((progress === 100) && (res.stepUpdate === false)) {
                 navigate('/home');
               } else {
                 navigate('/home/tutorial');
