@@ -165,4 +165,145 @@
   align-items: center;
 }
 
+.Modal__Bubble {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 100;
+  bottom: calc(var(--bottom) * 1px);
+  left: calc(var(--left) * 1px);
+}
+.Modal__Bubble__Tail {
+  display: flex;
+  padding: 48px 0px;
+  align-items: flex-end;
+  align-self: stretch;
+  z-index: 100;
+}
+.Modal__Bubble__Tail__Arrow {
+  width: 0;
+  height: 0;
+  border-right: 8px solid #ffffff;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 0;
+}
+.Modal__Bubble__Container {
+  display: flex;
+  padding: 24px 20px;
+  width: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0px 2px 20px 0px rgba(0, 0, 0, 0.25);
+  z-index: 80;
+  position: relative;
+}
+.Modal__Step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.Modal__Step__Texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.Modal__MenuTabs {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.Modal__Tab, .Modal__Tab__done, .Modal__Tab__inProgress, .Modal__Tab__disabled {
+  display: flex;
+  padding: 12px;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #e1e1e1;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Modal__Tab__disabled {
+  border: 1px solid #f6f6f6;
+  background: #ffffff;
+  cursor: default;
+}
+.Modal__Tab__disabled p {
+  color: #999999;
+}
+.Modal__Tab__inProgress {
+  border: 1px solid #e1e1e1;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Modal__Tab__inProgress p {
+  color: #444444;
+}
+.Modal__Tab__inProgress:hover {
+  background: #f6f6f6;
+}
+.Modal__Tab__done {
+  border: 1px solid #f6f6f6;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Modal__Tab__done p {
+  color: #999999;
+}
+.Modal__Tab__Texts {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.Modal__ProgressStepper, .Modal__ProgressStepper__default, .Modal__ProgressStepper__disabled {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+}
+.Modal__ProgressStepper__disabled {
+  background: transparent;
+  border: 1px solid #efefef;
+}
+.Modal__ProgressStepper__disabled p {
+  color: #999999;
+}
+.Modal__ProgressStepper__default {
+  background: transparent;
+  border: 1px solid #e1e1e1;
+}
+.Modal__ProgressStepper__default p {
+  color: #444444;
+}
+.Modal__CloseButton {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 36px;
+  height: 36px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+.Modal__CloseButton:hover {
+  background: #f6f6f6;
+}
+
 /*# sourceMappingURL=tutorial.module.css.map */

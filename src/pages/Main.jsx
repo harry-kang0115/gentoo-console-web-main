@@ -1,7 +1,7 @@
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { postAdminRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
@@ -13,6 +13,10 @@ import ProgressCircle from '../components/Units/ProgressCircle';
 import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { useQueryClient } from '@tanstack/react-query';
+import TutorialModal from '../components/Tutorial/TutorialModal';
+import ReactDOM from 'react-dom';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -30,10 +34,26 @@ const Main = () => {
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
+  const queryClient = useQueryClient();
   
+  // Tutorial modal positioning
+  const tutorialMenuRef = useRef(null);
+  const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
+  const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(true);
+  const [tutorialModalType, setTutorialModalType] = useState('hover');
+  const [tutorialProgressVisible, setTutorialProgressVisible] = useState(true);
+  const [isHoveringTutorialMenu, setIsHoveringTutorialMenu] = useState(false);
+  const [isHoveringTutorialModal, setIsHoveringTutorialModal] = useState(false);
+
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
-  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const { data: tutorialStatus } = useTutorialStatusQuery(
+    partnerId, 
+    shouldFetchTutorial, 
+    setTutorialModalType, 
+    setIsTutorialModalVisible, 
+    pathname
+  );
   const adminRedirect = searchParams.get('adminRedirect');
   const mode = searchParams.get('mode') || 'agent';
   const routes = {
@@ -125,6 +145,44 @@ const Main = () => {
     ],
   };
 
+  // Calculate modal position
+  const calculateModalPosition = () => {
+    if (tutorialMenuRef.current && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+      const rect = tutorialMenuRef.current.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const viewHeight = window.innerHeight;
+        setModalPosition({
+          bottom: viewHeight - rect.bottom - 34, 
+          left: rect.right + 8   
+        });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (isLogin && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+      const timeoutId = setTimeout(() => {
+        requestAnimationFrame(() => {
+          calculateModalPosition();
+        });
+      }, 0);
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [isLogin, tutorialStatus]);
+
+  // Handle window resize
+  useEffect(() => {
+    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      const handleResize = () => {
+        calculateModalPosition();
+      };
+
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }
+  }, []);
+
   useEffect(() => {
     setClientWidth(document.getElementById('main-layout')?.clientWidth);
     if (adminRedirect) {
@@ -133,7 +191,22 @@ const Main = () => {
           storeInitData(res);
           setIsLogin(true);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-            navigate('/home/tutorial');
+            queryClient.fetchQuery({
+              queryKey: ['tutorialStatus', res.partnerId],
+              queryFn: () => getTutorialStatus(res.partnerId),
+              staleTime: 1000 * 60 * 1,
+              gcTime: 1000 * 60 * 2,
+            }).then((res) => {
+              const stepsArray = Object.values(res.steps || {});
+              const progress = Math.round(
+                stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+              );
+              if ((progress === 100) && (res.stepUpdate === false)) {
+                navigate('/home');
+              } else {
+                navigate('/home/tutorial');
+              }
+            })
           } else {
             navigate('/home');
           }
@@ -146,6 +219,31 @@ const Main = () => {
       navigate('/login');
     }
   }, []);
+
+  useEffect(() => {
+    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      if ((tutorialStatus?.progress !== 100) || (tutorialStatus?.stepUpdate === true)) {
+        setTutorialProgressVisible(true);
+      } else {
+        setTutorialProgressVisible(false);
+      }
+    }
+  }, [tutorialStatus]);
+
+  useEffect(() => {
+    if (isHoveringTutorialMenu || isHoveringTutorialModal) {
+      setIsTutorialModalVisible(true);
+    } else {
+      setIsTutorialModalVisible(false);
+    }
+  }, [isHoveringTutorialMenu, isHoveringTutorialModal]);
+
+  useEffect(() => {
+    if ((tutorialModalType === 'fixed') && isTutorialModalVisible && pathname.includes('tutorial')) {
+      setIsTutorialModalVisible(false);
+      setTutorialModalType('hover');
+    }
+  }, [tutorialModalType, isTutorialModalVisible, pathname]);
 
   const handleNavigate = (path, state) => {
     navigate(path, state);
@@ -258,7 +356,20 @@ const Main = () => {
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
-                    <div className={mainStyle.Main__List}>
+                    <div 
+                      className={mainStyle.Main__List} 
+                      ref={tutorialMenuRef}
+                      onMouseEnter={() => {
+                        if (tutorialModalType === 'hover') {
+                          setIsHoveringTutorialMenu(true);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (tutorialModalType === 'hover') {
+                          setIsHoveringTutorialMenu(false);
+                        }
+                      }}
+                    >
                       <div className={unitStyle.Flex__HLeft}>
                         <input
                           className={mainStyle.Main__List__MenuInput}
@@ -283,18 +394,30 @@ const Main = () => {
                           <div className='spacing-16' />
                           <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
                           <div style={{ display: 'flex', flexGrow: 1 }}/>
-                          {(partnerType === 'shopify' || partnerType === 'cafe24') 
-                            && <ProgressCircle 
-                                percentage={tutorialStatus?.progress} 
-                                size={18} 
-                                strokeWidth={3} 
-                                color="#0CBD48" 
-                                backgroundColor="#C0C0C0"
-                                textVisible={false}
-                              />
+                          {tutorialProgressVisible && 
+                            <ProgressCircle 
+                              percentage={tutorialStatus?.progress} 
+                              size={18} 
+                              strokeWidth={3} 
+                              color="#0CBD48" 
+                              backgroundColor="#C0C0C0"
+                              textVisible={false}
+                            />
                           }
                         </label>
                       </div>
+                      {tutorialProgressVisible && ReactDOM.createPortal(
+                        <TutorialModal 
+                          position={modalPosition}
+                          modalType={tutorialModalType}
+                          setModalType={setTutorialModalType}
+                          isVisible={isTutorialModalVisible}
+                          setIsVisible={setIsTutorialModalVisible}
+                          isHovering={isHoveringTutorialModal}
+                          setIsHovering={setIsHoveringTutorialModal}
+                        />,
+                        document.body
+                      )}
                     </div>
                     {/* 실험실 */}
                     {partnerType !== 'shopify' && (
