@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getAccountInfo } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { useQueryClient } from '@tanstack/react-query';
 
 const Transaction = () => {
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
-
+  const queryClient = useQueryClient();
+  
   const accountObj = {
     provider: searchParams.get('provider'),
     isPartner: JSON.parse(searchParams.get('isPartner')),
@@ -37,7 +40,22 @@ const Transaction = () => {
         .then((res) => {
           storeInitData(res);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-            navigate('/home/tutorial');
+            queryClient.fetchQuery({
+              queryKey: ['tutorialStatus', partnerId],
+              queryFn: () => getTutorialStatus(partnerId),
+              staleTime: 1000 * 60 * 1,
+              gcTime: 1000 * 60 * 2,
+            }).then((res) => {
+              const stepsArray = Object.values(res.steps || {});
+              const progress = Math.round(
+                stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+              );
+              if (progress === 100) {
+                navigate('/home');
+              } else {
+                navigate('/home/tutorial');
+              }
+            })
           } else {
             navigate('/home');
           }

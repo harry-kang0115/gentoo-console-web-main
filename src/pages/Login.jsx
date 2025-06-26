@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { login } from '../apis/api/auth/api';
 import { fetchExperimentInfo } from '../apis/services/create/api';
-import { getTutorialStatus, getTrainingStatus, getShopifyTheme } from '../apis/api/tutorial/api';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
@@ -100,14 +100,22 @@ const Login = (props) => {
           });
           // Prefetch tutorial data for shopify and cafe24 partners
           if (partnerType === 'shopify' || partnerType === 'cafe24') {
-            queryClient.prefetchQuery({
+            queryClient.fetchQuery({
               queryKey: ['tutorialStatus', partnerId],
               queryFn: () => getTutorialStatus(partnerId),
-              staleTime: 1000 * 60 * 5,
-            });
-          }
-          if (partnerType === 'shopify' || partnerType === 'cafe24') {
-            navigate('/home/tutorial');
+              staleTime: 1000 * 60 * 1,
+              gcTime: 1000 * 60 * 2,
+            }).then((res) => {
+              const stepsArray = Object.values(res.steps || {});
+              const progress = Math.round(
+                stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+              );
+              if (progress === 100) {
+                navigate('/home');
+              } else {
+                navigate('/home/tutorial');
+              }
+            })
           } else {
             navigate('/home');
           }
