@@ -47,7 +47,13 @@ const Main = () => {
 
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
-  const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
+  const { data: tutorialStatus } = useTutorialStatusQuery(
+    partnerId, 
+    shouldFetchTutorial, 
+    setTutorialModalType, 
+    setIsTutorialModalVisible, 
+    pathname
+  );
   const adminRedirect = searchParams.get('adminRedirect');
   const mode = searchParams.get('mode') || 'agent';
   const routes = {
@@ -232,6 +238,13 @@ const Main = () => {
     }
   }, [isHoveringTutorialMenu, isHoveringTutorialModal]);
 
+  useEffect(() => {
+    if ((tutorialModalType === 'fixed') && isTutorialModalVisible && pathname.includes('tutorial')) {
+      setIsTutorialModalVisible(false);
+      setTutorialModalType('hover');
+    }
+  }, [tutorialModalType, isTutorialModalVisible, pathname]);
+
   const handleNavigate = (path, state) => {
     navigate(path, state);
   };
@@ -347,10 +360,14 @@ const Main = () => {
                       className={mainStyle.Main__List} 
                       ref={tutorialMenuRef}
                       onMouseEnter={() => {
-                        setIsHoveringTutorialMenu(true);
+                        if (tutorialModalType === 'hover') {
+                          setIsHoveringTutorialMenu(true);
+                        }
                       }}
                       onMouseLeave={() => {
-                        setIsHoveringTutorialMenu(false);
+                        if (tutorialModalType === 'hover') {
+                          setIsHoveringTutorialMenu(false);
+                        }
                       }}
                     >
                       <div className={unitStyle.Flex__HLeft}>
@@ -393,6 +410,7 @@ const Main = () => {
                         <TutorialModal 
                           position={modalPosition}
                           modalType={tutorialModalType}
+                          setModalType={setTutorialModalType}
                           isVisible={isTutorialModalVisible}
                           setIsVisible={setIsTutorialModalVisible}
                           isHovering={isHoveringTutorialModal}

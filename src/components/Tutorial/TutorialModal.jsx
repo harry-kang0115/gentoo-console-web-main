@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 const TutorialModal = (props) => {
-    const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering } = props;
+    const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering, setModalType } = props;
     const partnerType = sessionStorage.getItem('ptt');
     const partnerId = sessionStorage.getItem('ptid');
     const { t } = useTranslation();
@@ -71,6 +71,10 @@ const TutorialModal = (props) => {
                     navigate(route);
                 }
             }
+        }
+        if (modalType === 'fixed') {
+            setIsVisible(false);
+            setModalType('hover');
         }
     }
 
@@ -221,7 +225,10 @@ const TutorialModal = (props) => {
                     modalType === 'fixed' && (
                         <div 
                             className={style.Modal__CloseButton}
-                            onClick={() => setIsVisible(false)}
+                            onClick={() => {
+                                setIsVisible(false)
+                                setModalType('hover');
+                            }}
                         >
                             <img src='/img/units/close.png' width={12} height={12} alt='close' />
                         </div>    
@@ -240,10 +247,14 @@ const TutorialModal = (props) => {
                     pointerEvents: 'auto',
                 }}
                 onMouseEnter={() => {
-                    setIsHovering(true);
+                    if (modalType === 'hover') {
+                        setIsHovering(true);
+                    }
                 }}
                 onMouseLeave={() => {
-                    setIsHovering(false);
+                    if (modalType === 'hover') {
+                        setIsHovering(false);
+                    }
                 }}
             />
             </div>
