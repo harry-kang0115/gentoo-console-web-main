@@ -25,6 +25,10 @@
     "goToDeploy": "Go to Deploy Gentoo Agent"
   },
   "tutorial": {
+    "modal": {
+      "title": "You’re on your way!",
+      "subText": "Check your progress so far."
+    },
     "step": {
       "title": "Get Started",
       "subText": "Don't hesitate — just take the first step"

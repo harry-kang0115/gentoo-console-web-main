@@ -1,7 +1,7 @@
 import mainStyle from '../style/pages/main.module.css';
 import unitStyle from '../style/units.module.css';
 import '../style/global.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { postAdminRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
@@ -15,6 +15,8 @@ import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
+import TutorialModal from '../components/Tutorial/TutorialModal';
+import ReactDOM from 'react-dom';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -33,6 +35,11 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const queryClient = useQueryClient();
+  
+  // Tutorial modal positioning
+  const tutorialMenuRef = useRef(null);
+  const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
+  const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(true);
 
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
@@ -127,6 +134,44 @@ const Main = () => {
       },
     ],
   };
+
+  // Calculate modal position
+  const calculateModalPosition = () => {
+    if (tutorialMenuRef.current && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+      const rect = tutorialMenuRef.current.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const viewHeight = window.innerHeight;
+        setModalPosition({
+          bottom: viewHeight - rect.bottom - 34, 
+          left: rect.right + 8   
+        });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (isLogin && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+      const timeoutId = setTimeout(() => {
+        requestAnimationFrame(() => {
+          calculateModalPosition();
+        });
+      }, 0);
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [isLogin, tutorialStatus]);
+
+  // Handle window resize
+  useEffect(() => {
+    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      const handleResize = () => {
+        calculateModalPosition();
+      };
+
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }
+  }, []);
 
   useEffect(() => {
     setClientWidth(document.getElementById('main-layout')?.clientWidth);
@@ -276,7 +321,7 @@ const Main = () => {
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
-                    <div className={mainStyle.Main__List}>
+                    <div className={mainStyle.Main__List} ref={tutorialMenuRef}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input
                           className={mainStyle.Main__List__MenuInput}
@@ -313,6 +358,14 @@ const Main = () => {
                           }
                         </label>
                       </div>
+                      {(partnerType === 'shopify' || partnerType === 'cafe24') && ReactDOM.createPortal(
+                        <TutorialModal 
+                          position={modalPosition}
+                          isVisible={isTutorialModalVisible}
+                          setIsVisible={setIsTutorialModalVisible}
+                        />,
+                        document.body
+                      )}
                     </div>
                     {/* 실험실 */}
                     {partnerType !== 'shopify' && (
