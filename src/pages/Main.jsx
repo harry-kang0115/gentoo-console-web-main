@@ -13,6 +13,8 @@ import ProgressCircle from '../components/Units/ProgressCircle';
 import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { useQueryClient } from '@tanstack/react-query';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -30,7 +32,8 @@ const Main = () => {
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
-  
+  const queryClient = useQueryClient();
+
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
@@ -133,7 +136,23 @@ const Main = () => {
           storeInitData(res);
           setIsLogin(true);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-            navigate('/home/tutorial');
+            console.log('res', res);
+            queryClient.fetchQuery({
+              queryKey: ['tutorialStatus', res.partnerId],
+              queryFn: () => getTutorialStatus(res.partnerId),
+              staleTime: 1000 * 60 * 1,
+              gcTime: 1000 * 60 * 2,
+            }).then((res) => {
+              const stepsArray = Object.values(res.steps || {});
+              const progress = Math.round(
+                stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+              );
+              if (progress === 100) {
+                navigate('/home');
+              } else {
+                navigate('/home/tutorial');
+              }
+            })
           } else {
             navigate('/home');
           }
