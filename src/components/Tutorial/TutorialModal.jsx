@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import style from '../../style/tutorial.module.css';
 import ProgressCircle from '../Units/ProgressCircle';
 import { useTutorialData, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 const TutorialModal = (props) => {
-    const { modalType = 'fixed', isVisible, setIsVisible, position } = props;
+    const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering } = props;
     const partnerType = sessionStorage.getItem('ptt');
     const partnerId = sessionStorage.getItem('ptid');
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [completedStepIds, setCompletedStepIds] = useState([]);
-    const [progressBarStatus, setProgressBarStatus] = useState(); 
+    const [progressBarStatus, setProgressBarStatus] = useState();
 
     const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
     const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
@@ -75,17 +75,21 @@ const TutorialModal = (props) => {
     }
 
     return (
-        isVisible && (
         <div 
             className={style.Modal__Bubble} 
             style={{
                 '--bottom': position.bottom,
-                '--left': position.left
+                '--left': position.left,
+                opacity: isVisible ? 1 : 0,
+                visibility: isVisible ? 'visible' : 'hidden',
+                transition: 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                pointerEvents: isVisible ? 'auto' : 'none'
             }}
         >
             <div className={style.Modal__Bubble__Tail} >
                 <div className={style.Modal__Bubble__Tail__Arrow} />
             </div>
+            <div style ={{ position: 'relative', width: 'fit-content', height: 'fit-content'}}>
             <div className={style.Modal__Bubble__Container}>
                 <div className={style.Modal__Step}>
                     <ProgressCircle 
@@ -224,8 +228,26 @@ const TutorialModal = (props) => {
                     )
                 }
             </div>
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: '-100px',
+                    right: 0,
+                    bottom: 0,
+                    background: 'transparent',
+                    zIndex: 60,
+                    pointerEvents: 'auto',
+                }}
+                onMouseEnter={() => {
+                    setIsHovering(true);
+                }}
+                onMouseLeave={() => {
+                    setIsHovering(false);
+                }}
+            />
+            </div>
         </div>
-        )
     )
 }
 

@@ -40,6 +40,10 @@ const Main = () => {
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(true);
+  const [tutorialModalType, setTutorialModalType] = useState('hover');
+  const [tutorialProgressVisible, setTutorialProgressVisible] = useState(true);
+  const [isHoveringTutorialMenu, setIsHoveringTutorialMenu] = useState(false);
+  const [isHoveringTutorialModal, setIsHoveringTutorialModal] = useState(false);
 
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
@@ -210,6 +214,24 @@ const Main = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      if ((tutorialStatus?.progress !== 100) || (tutorialStatus?.stepUpdate === true)) {
+        setTutorialProgressVisible(true);
+      } else {
+        setTutorialProgressVisible(false);
+      }
+    }
+  }, [tutorialStatus]);
+
+  useEffect(() => {
+    if (isHoveringTutorialMenu || isHoveringTutorialModal) {
+      setIsTutorialModalVisible(true);
+    } else {
+      setIsTutorialModalVisible(false);
+    }
+  }, [isHoveringTutorialMenu, isHoveringTutorialModal]);
+
   const handleNavigate = (path, state) => {
     navigate(path, state);
   };
@@ -321,7 +343,16 @@ const Main = () => {
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
-                    <div className={mainStyle.Main__List} ref={tutorialMenuRef}>
+                    <div 
+                      className={mainStyle.Main__List} 
+                      ref={tutorialMenuRef}
+                      onMouseEnter={() => {
+                        setIsHoveringTutorialMenu(true);
+                      }}
+                      onMouseLeave={() => {
+                        setIsHoveringTutorialMenu(false);
+                      }}
+                    >
                       <div className={unitStyle.Flex__HLeft}>
                         <input
                           className={mainStyle.Main__List__MenuInput}
@@ -346,23 +377,26 @@ const Main = () => {
                           <div className='spacing-16' />
                           <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
                           <div style={{ display: 'flex', flexGrow: 1 }}/>
-                          {(partnerType === 'shopify' || partnerType === 'cafe24') 
-                            && <ProgressCircle 
-                                percentage={tutorialStatus?.progress} 
-                                size={18} 
-                                strokeWidth={3} 
-                                color="#0CBD48" 
-                                backgroundColor="#C0C0C0"
-                                textVisible={false}
-                              />
+                          {tutorialProgressVisible && 
+                            <ProgressCircle 
+                              percentage={tutorialStatus?.progress} 
+                              size={18} 
+                              strokeWidth={3} 
+                              color="#0CBD48" 
+                              backgroundColor="#C0C0C0"
+                              textVisible={false}
+                            />
                           }
                         </label>
                       </div>
-                      {(partnerType === 'shopify' || partnerType === 'cafe24') && ReactDOM.createPortal(
+                      {tutorialProgressVisible && ReactDOM.createPortal(
                         <TutorialModal 
                           position={modalPosition}
+                          modalType={tutorialModalType}
                           isVisible={isTutorialModalVisible}
                           setIsVisible={setIsTutorialModalVisible}
+                          isHovering={isHoveringTutorialModal}
+                          setIsHovering={setIsHoveringTutorialModal}
                         />,
                         document.body
                       )}
