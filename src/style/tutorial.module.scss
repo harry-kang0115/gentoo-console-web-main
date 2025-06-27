@@ -200,3 +200,183 @@
         align-items: center;
     }
 }
+
+.Modal {
+    &__Bubble {
+        position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        z-index: 100;
+        bottom: calc(var(--bottom) * 1px);
+        left: calc(var(--left) * 1px);
+
+        &__WrapWithBridge {
+            position: relative;
+            width: 378px;
+            height: fit-content;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        &__Tail {
+            display: flex;
+            padding: 48px 0px;
+            align-items: flex-end;
+            align-self: stretch;
+            z-index: 100;
+
+            &__Arrow {
+                width: 0;
+                height: 0;
+                border-right: 8px solid $color-white;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                border-left: 0;
+            }
+        }
+
+        &__Container {
+            display: flex;
+            padding: 24px 20px;
+            width: 270px;
+            flex-direction: column;
+            align-items: flex-start;
+            border-radius: 10px;
+            background: $color-white;
+            box-shadow: 0px 2px 20px 0px rgba(0, 0, 0, 0.25);
+            z-index: 80;
+            position: relative;
+        }
+    }
+
+    &__Step {
+        display: flex;
+        align-items: center;
+        width: 100%;
+
+        &__Texts {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    &__MenuTabs {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing8;
+    }
+
+    &__Tab {
+        display: flex;
+        padding: $spacing12;
+        align-items: center;
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid $color-gray-300;
+        background: $color-white;
+        cursor: pointer;
+
+        &__disabled {
+            @extend .Modal__Tab;
+            border: 1px solid $color-gray-100;
+            background: $color-white;
+            cursor: default;
+
+            p {
+                color: $color-gray-500;
+            }
+        }
+
+        &__inProgress {
+            @extend .Modal__Tab;
+            border: 1px solid $color-gray-300;
+            background: $color-white;
+            cursor: pointer;
+
+            p {
+                color: $color-gray-700;
+            }
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
+
+        &__done {
+            @extend .Modal__Tab;
+            border: 1px solid $color-gray-100;
+            background: $color-white;
+            cursor: pointer;
+
+            p {
+                color: $color-gray-500;
+            }
+        }
+
+        &__Texts {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+    }
+
+    &__ProgressStepper {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%; 
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1/1;
+
+        &__disabled {
+            @extend .Modal__ProgressStepper;
+            background: transparent;
+            border: 1px solid $color-gray-200;
+
+            p {
+                color: $color-gray-500;
+            }
+        }
+
+        &__default {
+            @extend .Modal__ProgressStepper;
+            background: transparent;
+            border: 1px solid $color-gray-300;
+
+            p {
+                color: $color-gray-700;
+            }
+        }
+    }
+
+    &__CloseButton {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 36px;
+        height: 36px;
+        background: $color-white;
+        border-radius: 50%;
+        border: 1px solid $color-gray-200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+    }
+}
