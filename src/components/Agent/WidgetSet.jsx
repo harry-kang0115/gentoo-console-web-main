@@ -318,7 +318,7 @@ export const PosCustom = (props) => {
         </button>
         <div className='spacing-8' />
         {/* shopify 배포 버튼 */}
-        {partnerType === 'shopify' && (
+        {((partnerType === 'shopify') || (partnerType === 'shopifyTest')) && (
           <button
             type='button'
             className={
