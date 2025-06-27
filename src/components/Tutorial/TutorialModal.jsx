@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import style from '../../style/tutorial.module.css';
 import ProgressCircle from '../Units/ProgressCircle';
-import { useTutorialData, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
 import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -17,6 +17,7 @@ const TutorialModal = (props) => {
 
     const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
     const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+    const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
 
     useEffect(() => {
         if (tutorialStatus) {
@@ -35,9 +36,18 @@ const TutorialModal = (props) => {
     }
 
     const handleStepClick = (stepId) => {
+        if (!completedStepIds.includes(1) && stepId !== 1) {
+            return;     // disabled steps
+        }
+        setIsVisible(false);
+        if (modalType === 'fixed') {
+            if (tutorialStatus.stepUpdate) {
+                updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
+            }
+        }
         if (partnerType === 'shopify') {
-            if (!completedStepIds.includes(1) && stepId !== 1) {
-                return;     // disabled steps
+            if (completedStepIds.includes(stepId)) {
+                navigate('/home/tutorial');
             } else {
                 const clickedStepData = tutorialDataShopify[stepId - 1];
                 if (clickedStepData && clickedStepData.exploreCtaRoute) {
@@ -62,8 +72,8 @@ const TutorialModal = (props) => {
                 }
             }
         } else if (partnerType === 'cafe24') {
-            if (!completedStepIds.includes(1) && stepId !== 1) {
-                return;     // disabled steps
+            if (completedStepIds.includes(stepId)) {
+                navigate('/home/tutorial');
             } else {
                 const clickedStepData = tutorialDataCafe24[stepId - 1];
                 if (clickedStepData && clickedStepData.exploreCtaRoute) {
@@ -71,10 +81,6 @@ const TutorialModal = (props) => {
                     navigate(route);
                 }
             }
-        }
-        if (modalType === 'fixed') {
-            setIsVisible(false);
-            setModalType('hover');
         }
     }
 
@@ -90,10 +96,22 @@ const TutorialModal = (props) => {
                 pointerEvents: isVisible ? 'auto' : 'none'
             }}
         >
+            <div 
+                className={style.Modal__Bubble__WrapWithBridge}
+                onMouseEnter={() => {
+                    if (modalType === 'hover') {
+                        setIsHovering(true);
+                    }
+                }}
+                onMouseLeave={() => {
+                    if (modalType === 'hover') {
+                        setIsHovering(false);
+                    }
+                }}
+            >
             <div className={style.Modal__Bubble__Tail} >
                 <div className={style.Modal__Bubble__Tail__Arrow} />
             </div>
-            <div style ={{ position: 'relative', width: 'fit-content', height: 'fit-content'}}>
             <div className={style.Modal__Bubble__Container}>
                 <div className={style.Modal__Step}>
                     <ProgressCircle 
@@ -108,7 +126,7 @@ const TutorialModal = (props) => {
                     <div className={style.Modal__Step__Texts}>
                         <p className='h6 fc-gray-700'>{t('tutorial.modal.title')}</p>
                         <div className='spacing-4'/>
-                        <p className='h7 fc-gray-600'>{t('tutorial.modal.subText')}</p>
+                        <p className='h13 fc-gray-600'>{t('tutorial.modal.subText')}</p>
                     </div>
                 </div>
                 <div className='spacing-16'/>
@@ -228,6 +246,7 @@ const TutorialModal = (props) => {
                             onClick={() => {
                                 setIsVisible(false)
                                 setModalType('hover');
+                                updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
                             }}
                         >
                             <img src='/img/units/close.png' width={12} height={12} alt='close' />
@@ -235,28 +254,6 @@ const TutorialModal = (props) => {
                     )
                 }
             </div>
-            <div
-                style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: '-100px',
-                    right: 0,
-                    bottom: 0,
-                    background: 'transparent',
-                    zIndex: 60,
-                    pointerEvents: 'auto',
-                }}
-                onMouseEnter={() => {
-                    if (modalType === 'hover') {
-                        setIsHovering(true);
-                    }
-                }}
-                onMouseLeave={() => {
-                    if (modalType === 'hover') {
-                        setIsHovering(false);
-                    }
-                }}
-            />
             </div>
         </div>
     )

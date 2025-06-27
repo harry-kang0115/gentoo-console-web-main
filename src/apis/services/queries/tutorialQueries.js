@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialStatus, updateTutorialStepUpdate } from '../../api/tutorial/api';
 import { useEffect } from 'react';
 
-export function useTutorialStatusQuery(partnerId, enabled = true, setModalType = null, setIsModalVisible = null, currentPath = null) {
+export function useTutorialStatusQuery(partnerId, enabled = true, modalType = null, setModalType = null, setIsModalVisible = null, currentPath = null) {
   const query = useQuery({
     queryKey: ['tutorialStatus', partnerId],
     queryFn: () => getTutorialStatus(partnerId),
@@ -43,8 +43,11 @@ export function useTutorialStatusQuery(partnerId, enabled = true, setModalType =
     if (query.data?.stepUpdate && setModalType && setIsModalVisible && currentPath && !currentPath.includes('tutorial')) {
       setModalType('fixed');
       setIsModalVisible(true);
+    } else if (!query.data?.stepUpdate && modalType === 'fixed') {
+      setModalType('hover');
+      setIsModalVisible(false);
     }
-  }, [query.data, currentPath]);
+  }, [query.data, currentPath, modalType]);
 
   return query;
 }

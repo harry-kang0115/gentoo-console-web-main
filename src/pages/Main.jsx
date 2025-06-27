@@ -39,9 +39,9 @@ const Main = () => {
   // Tutorial modal positioning
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
-  const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(true);
+  const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
   const [tutorialModalType, setTutorialModalType] = useState('hover');
-  const [tutorialProgressVisible, setTutorialProgressVisible] = useState(true);
+  const [tutorialProgressVisible, setTutorialProgressVisible] = useState(false);
   const [isHoveringTutorialMenu, setIsHoveringTutorialMenu] = useState(false);
   const [isHoveringTutorialModal, setIsHoveringTutorialModal] = useState(false);
 
@@ -50,6 +50,7 @@ const Main = () => {
   const { data: tutorialStatus } = useTutorialStatusQuery(
     partnerId, 
     shouldFetchTutorial, 
+    tutorialModalType,
     setTutorialModalType, 
     setIsTutorialModalVisible, 
     pathname
@@ -153,7 +154,7 @@ const Main = () => {
         const viewHeight = window.innerHeight;
         setModalPosition({
           bottom: viewHeight - rect.bottom - 34, 
-          left: rect.right + 8   
+          left: rect.right + 8 - 100      // 100px is invisible bridge
         });
       }
     }
@@ -221,29 +222,33 @@ const Main = () => {
   }, []);
 
   useEffect(() => {
-    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+    if (shouldFetchTutorial) {
       if ((tutorialStatus?.progress !== 100) || (tutorialStatus?.stepUpdate === true)) {
         setTutorialProgressVisible(true);
       } else {
         setTutorialProgressVisible(false);
       }
     }
-  }, [tutorialStatus]);
+  }, [tutorialStatus, shouldFetchTutorial]);
 
   useEffect(() => {
-    if (isHoveringTutorialMenu || isHoveringTutorialModal) {
-      setIsTutorialModalVisible(true);
-    } else {
-      setIsTutorialModalVisible(false);
+    if (shouldFetchTutorial) {
+      if (isHoveringTutorialMenu || isHoveringTutorialModal) {
+        setIsTutorialModalVisible(true);
+      } else {
+        setIsTutorialModalVisible(false);
+      }
     }
-  }, [isHoveringTutorialMenu, isHoveringTutorialModal]);
+  }, [isHoveringTutorialMenu, isHoveringTutorialModal, shouldFetchTutorial]);
 
   useEffect(() => {
-    if ((tutorialModalType === 'fixed') && isTutorialModalVisible && pathname.includes('tutorial')) {
-      setIsTutorialModalVisible(false);
-      setTutorialModalType('hover');
+    if (shouldFetchTutorial) {
+      if ((tutorialModalType === 'fixed') && isTutorialModalVisible && pathname.includes('tutorial')) {
+        setIsTutorialModalVisible(false);
+        setTutorialModalType('hover');
+      }
     }
-  }, [tutorialModalType, isTutorialModalVisible, pathname]);
+  }, [tutorialModalType, isTutorialModalVisible, pathname, shouldFetchTutorial]);
 
   const handleNavigate = (path, state) => {
     navigate(path, state);
