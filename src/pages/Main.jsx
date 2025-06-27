@@ -258,6 +258,14 @@ const Main = () => {
     setActiveSubMenu(activeSubMenu === id ? null : id);
   };
 
+  const handleClickTutorialMenu = () => {
+    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      handleNavigate(routes.bottom[0].path);
+    } else {
+      window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
+    }
+  }
+
   return (
     <>
       <div className={mainStyle.Main__Background}>
@@ -381,13 +389,7 @@ const Main = () => {
                           id={`menu${routes.bottom[0].id + 1}`}
                           type='radio'
                           name='menu'
-                          onClick={() => {
-                            if (partnerType === 'shopify' || partnerType === 'cafe24') {
-                              handleNavigate(routes.bottom[0].path);
-                            } else {
-                              window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
-                            }
-                          }}
+                          onClick={handleClickTutorialMenu}
                           checked={pathname === routes.bottom[0].path}
                           onChange={() => {}}
                         />
@@ -398,7 +400,7 @@ const Main = () => {
                           <img src={routes.bottom[0].imgSrc} width={18} alt='' />
                           <div className='spacing-16' />
                           <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                          <div style={{ display: 'flex', flexGrow: 1 }}/>
+                          <div style={{ display: 'flex', flexGrow: 1}}/>
                           {tutorialProgressVisible && 
                             <ProgressCircle 
                               percentage={tutorialStatus?.progress} 
@@ -420,6 +422,7 @@ const Main = () => {
                           setIsVisible={setIsTutorialModalVisible}
                           isHovering={isHoveringTutorialModal}
                           setIsHovering={setIsHoveringTutorialModal}
+                          handleClickTutorialMenu={handleClickTutorialMenu}
                         />,
                         document.body
                       )}
