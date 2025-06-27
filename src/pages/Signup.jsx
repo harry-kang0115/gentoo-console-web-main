@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { login, signup } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import signupStyle from '../style/signup.module.css';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { useQueryClient } from '@tanstack/react-query';
 
 const Signup = () => {
   // auto-fill
@@ -360,6 +362,7 @@ const InputComp = (props) => {
 const SignupButton = (props) => {
   const { isActive, signup, inputList, accountObj } = props;
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const handleSubmit = () => {
     signup(
@@ -378,7 +381,22 @@ const SignupButton = (props) => {
             } else {
               storeInitData(res);
               if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-                navigate('/home/tutorial');
+                queryClient.fetchQuery({
+                  queryKey: ['tutorialStatus', res.partnerId],
+                  queryFn: () => getTutorialStatus(res.partnerId),
+                  staleTime: 1000 * 60 * 1,
+                  gcTime: 1000 * 60 * 2,
+                }).then((res) => {
+                  const stepsArray = Object.values(res.steps || {});
+                  const progress = Math.round(
+                    stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+                  );
+                  if ((progress === 100) && (res.stepUpdate === false)) {
+                    navigate('/home');
+                  } else {
+                    navigate('/home/tutorial');
+                  }
+                })
               } else {
                 navigate('/home');
               }

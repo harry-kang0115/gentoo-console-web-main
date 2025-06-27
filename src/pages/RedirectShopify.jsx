@@ -3,6 +3,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getShopifyRedirectLoginToken, postShopifyRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import i18n from '../i18n.jsx';
+import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { useQueryClient } from '@tanstack/react-query';
 
 const RedirectShopify = () => {
   const navigate = useNavigate();
@@ -11,6 +13,7 @@ const RedirectShopify = () => {
   const shopifyAppName = searchParams.get('appName');
   localStorage.setItem('lang', 'en');
   i18n.changeLanguage('en');
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const checkShopifyRedirect = async () => {
@@ -33,7 +36,22 @@ const RedirectShopify = () => {
       const partnerData = await postShopifyRedirect(consoleLoginToken);
       if (partnerData) {
         storeInitData(partnerData);
-        navigate('/home/tutorial');
+        queryClient.fetchQuery({
+          queryKey: ['tutorialStatus', partnerData.partnerId],
+          queryFn: () => getTutorialStatus(partnerData.partnerId),
+          staleTime: 1000 * 60 * 1,
+          gcTime: 1000 * 60 * 2,
+        }).then((res) => {
+          const stepsArray = Object.values(res.steps || {});
+          const progress = Math.round(
+            stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
+          );
+          if ((progress === 100) && (res.stepUpdate === false)) {
+            navigate('/home');
+          } else {
+            navigate('/home/tutorial');
+          }
+        })
         return;
       }
     };
