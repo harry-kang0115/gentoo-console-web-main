@@ -1051,7 +1051,7 @@
             border-radius: 10px;
             border: 1px solid $color-gray-300;
             background: $color-gray-200;
-            padding: $spacing12 $spacing16;
+            padding: $spacing8 $spacing12;
         }
 
         &__Title {
@@ -1063,16 +1063,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: $color-prim-900;
+            background: $color-white;
             padding: 4px 8px;
             border-radius: 8px;
         }
 
         &__CtaBtn {
             width: 100%;
-            padding: 9px 0;
-            border: 1px solid $color-gray-300;
-            background: $color-white;
+            padding: 6px 0;
+            // border: 1px solid $color-gray-300;
+            border: none;
+            background: $color-prim-800;
             border-radius: 8px;
         }
     }
@@ -2342,15 +2343,15 @@
     &__Container {
         width: 100%;
         height: fit-content;
-        border: 1px solid $color-gray-300;
+        // border: 1px solid $color-gray-300;
         border-radius: 10px;
         display: flex;
         cursor: pointer;
-        padding: 12px 16px;
+        padding: 6px 12px;
         align-items: flex-start;
         justify-content: center;
         flex-direction: column;
-        background: $color-gray-200;
+        background: $color-white;
 
         &:hover {
             background: $color-gray-300;
@@ -2358,6 +2359,7 @@
     }
 
     &__Title {
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2366,7 +2368,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: $color-prim-900;
+            background: $color-white;
             padding: 4px 8px;
             border-radius: 8px;
         }

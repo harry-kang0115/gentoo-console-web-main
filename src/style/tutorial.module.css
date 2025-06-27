@@ -149,6 +149,7 @@
 }
 .Tutorial__View__CtaGroup {
   display: inline-flex;
+  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   gap: 8px;
@@ -178,6 +179,7 @@
 .Modal__Bubble__WrapWithBridge {
   position: relative;
   width: 378px;
+  height: -moz-fit-content;
   height: fit-content;
   background: transparent;
   display: flex;
@@ -313,6 +315,4 @@
 }
 .Modal__CloseButton:hover {
   background: #f6f6f6;
-}
-
-/*# sourceMappingURL=tutorial.module.css.map */
+}/*# sourceMappingURL=tutorial.module.css.map */

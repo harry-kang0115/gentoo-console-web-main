@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
+import ZendeskController from '../ZendeskController';
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
   const navigate = useNavigate();
@@ -42,21 +43,22 @@ export const TimerBanner = (props) => {
         <div className={unitStyle.TimerBanner__Trial__Box}>
           <div className={unitStyle.TimerBanner__Trial__Title}>
             <div className={unitStyle.TimerBanner__Trial__Label}>
-              <p className='h14 fc-white'>{t('timebanner.title')}</p>
+              <p className='h14 fc-gray-800'>{t('timebanner.title')}</p>
             </div>
             <div className='spacing-8' />
-            <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p>
+            {/* <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p> */}
+            <TimeProgress />
           </div>
-          <div className='spacing-8' />
-          <TimeProgress />
           <div className='spacing-8' />
           <button
             type='button'
             className={unitStyle.TimerBanner__Trial__CtaBtn}
             onClick={() => navigate('/setting/plans')}
           >
-            <p className='h8 fc-gray-800'>{t('timebanner.startSubscription')}</p>
+            <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
           </button>
+          {/* <div className='spacing-8' />
+          <ZendeskController /> */}
         </div>
       </div>
     );
@@ -92,7 +94,7 @@ const TimeProgress = () => {
                 <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
             </div>
             <div className='spacing-8' /> */}
-      <p className='h12 fc-gray-600'>{t('timebanner.remainingDays', { remainingDay })}</p>
+      <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay })}</p>
     </>
   );
 };

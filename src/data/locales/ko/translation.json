@@ -531,7 +531,7 @@
   },
   "other": {
     "zendesk": {
-      "title": "Helpdesk",
+      "title": "Ask",
       "subTitle": "문의하기",
       "desc": "콘솔 사용에 도움이 필요하신가요?"
     }

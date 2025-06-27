@@ -536,8 +536,8 @@
   },
   "other": {
     "zendesk": {
-        "title": "Helpdesk",
-        "subTitle": "Contact",
+        "title": "Ask",
+        "subTitle": "Contact Team",
         "desc": "Need help with the console?"
     }
   }
