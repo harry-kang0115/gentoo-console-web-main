@@ -404,7 +404,7 @@ const Dashboard = () => {
             <div className='spacing-4' />
             <CustomTooltip
               tipText={
-                partnerType === 'shopify'
+                (partnerType === 'shopify' || partnerType === 'shopifyTest')
                   ? t('dashboard.purchaseAndCartTipforShopify')
                   : t('dashboard.purchaseAndCartTip')
               }

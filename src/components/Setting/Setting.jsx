@@ -33,7 +33,7 @@ const Setting = () => {
         name: t('settings.plan.title'),
         imgSrc: '/img/main/main-plans.png',
         accessLevel: 0,
-        exceptPartnerType: ['shopify'],
+        exceptPartnerType: ['shopify', 'shopifyTest'],
       },
       {
         id: 2,

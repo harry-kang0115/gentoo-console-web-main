@@ -26,6 +26,7 @@ import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
 import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
+import LoginRedirect from './pages/LoginRedirect.jsx';
 
 const routes = [
   {
@@ -95,6 +96,12 @@ const routes = [
   {
     path: 'login',
     element: <Login />,
+    children: [
+      {
+        path: ':lang',
+        element: <LoginRedirect />,
+      },
+    ],
   },
   {
     path: 'signup',
