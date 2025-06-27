@@ -212,6 +212,16 @@
         bottom: calc(var(--bottom) * 1px);
         left: calc(var(--left) * 1px);
 
+        &__WrapWithBridge {
+            position: relative;
+            width: 378px;
+            height: fit-content;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
         &__Tail {
             display: flex;
             padding: 48px 0px;

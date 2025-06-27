@@ -175,6 +175,15 @@
   bottom: calc(var(--bottom) * 1px);
   left: calc(var(--left) * 1px);
 }
+.Modal__Bubble__WrapWithBridge {
+  position: relative;
+  width: 378px;
+  height: fit-content;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
 .Modal__Bubble__Tail {
   display: flex;
   padding: 48px 0px;
