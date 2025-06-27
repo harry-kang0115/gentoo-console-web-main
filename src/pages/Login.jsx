@@ -9,6 +9,8 @@ import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
 import loginStyle from '../style/login.module.css';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+import i18n from '../i18n.jsx';
 
 const Login = (props) => {
   const navigate = useNavigate();
@@ -16,6 +18,15 @@ const Login = (props) => {
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
+  const [searchParams] = useSearchParams();
+  const lang = searchParams.get('lang');
+
+  useEffect(() => {
+    if (lang) {
+      localStorage.setItem('lang', lang);
+      i18n.changeLanguage(lang);
+    }
+  }, [lang]);
 
   const handleInputId = (e) => {
     setInputId(e.target.value);
@@ -50,7 +61,7 @@ const Login = (props) => {
           const partnerType = res.partnerType;
           const partnerId = res.partnerId;
           // StepBy
-          if (res.partnerType !== 'shopify') {
+          if (res.partnerType !== 'shopify' && res.partnerType !== 'shopifyTest') {
             if (window.StepBy) {
               window.StepBy.init(
                 '9ZoFtSZGxOue1RrCXx9igGOQAcN7ops-gag2If0lWIfVeVlAzxAfmeuY2iqm0Cucty1GN34atAyRmWOPDqSA1A',

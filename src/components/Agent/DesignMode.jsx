@@ -155,7 +155,7 @@ const DesignMode = () => {
       } else {
         setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
       }
-    } else if (partnerType !== 'shopify') {
+    } else if (partnerType !== 'shopify' && partnerType !== 'shopifyTest') {
       if (Number(userAccessLevel) === 0) {
         setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
       } else {

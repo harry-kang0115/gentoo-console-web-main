@@ -125,7 +125,7 @@ const Main = () => {
         name: t('sidebar.tutorial'),
         imgSrc: '/img/main/main-tutorial.png',
         accessLevel: 0,
-        exceptPartnerType: [],
+        exceptPartnerType: ['shopifyTest'],
       },
       {
         id: 6,
@@ -369,6 +369,7 @@ const Main = () => {
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
+                    {partnerType !== 'shopifyTest' && (
                     <div 
                       className={mainStyle.Main__List} 
                       ref={tutorialMenuRef}
@@ -426,9 +427,9 @@ const Main = () => {
                         />,
                         document.body
                       )}
-                    </div>
+                    </div>)}
                     {/* 실험실 */}
-                    {partnerType !== 'shopify' && (
+                    {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && (
                       <div className={mainStyle.Main__List}>
                         <div className={unitStyle.Flex__HLeft}>
                           <input
