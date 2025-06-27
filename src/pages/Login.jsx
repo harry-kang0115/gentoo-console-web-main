@@ -19,7 +19,7 @@ const Login = (props) => {
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
   const [searchParams] = useSearchParams();
-  const lang = searchParams.get('lang');
+  const lang = searchParams.get('lang') || 'ko';
 
   useEffect(() => {
     if (lang) {
@@ -141,7 +141,7 @@ const Login = (props) => {
         <div className={loginStyle.Login__Left}>
           <div className={loginStyle.Login__ImageWrap}>
             <img
-              src='/img/login/login-graphic.png'
+              src={lang === 'ko' ? '/img/login/login-graphic.png' : '/img/login/login-graphic-en.png'}
               className={loginStyle.Login__Image}
               alt='login-graphic'
             />
@@ -191,36 +191,41 @@ const Login = (props) => {
               activeTextClassName={'h7 fc-white'}
             />
           </div>
-          <div className='spacing-48' />
-          <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px' }}>
-            <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
-            <p className='h7 fc-gray-500' style={{ margin: '0 8px' }}>
-              {t('login.or')}
-            </p>
-            <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
-          </div>
-          <div className='spacing-24' />
-          <button
-            type='button'
-            className={loginStyle.Login__DemoButton}
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = 'https://eclogin.cafe24.com/Shop';
-            }}
-          >
-            <p className='h6 fc-gray-800'>{t('login.goToCafe24')}</p>
-          </button>
-          <div className='spacing-8' />
-          <button
-            type='button'
-            className={loginStyle.Login__DemoButton}
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = 'https://waddlelab.cafe24.com/';
-            }}
-          >
-            <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
-          </button>
+          {
+            lang === 'ko' &&
+            <>
+              <div className='spacing-48' />
+              <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '320px' }}>
+                <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
+                <p className='h7 fc-gray-500' style={{ margin: '0 8px' }}>
+                  {t('login.or')}
+                </p>
+                <div style={{ flexGrow: 1, height: '1px', backgroundColor: '#e1e1e1' }} />
+              </div>
+              <div className='spacing-24' />
+              <button
+                type='button'
+                className={loginStyle.Login__DemoButton}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.href = 'https://eclogin.cafe24.com/Shop';
+                }}
+              >
+                <p className='h6 fc-gray-800'>{t('login.goToCafe24')}</p>
+              </button>
+              <div className='spacing-8' />
+              <button
+                type='button'
+                className={loginStyle.Login__DemoButton}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.href = 'https://waddlelab.cafe24.com/';
+                }}
+              >
+                <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
+              </button>
+            </>
+          }
         </div>
       </div>
     </>
