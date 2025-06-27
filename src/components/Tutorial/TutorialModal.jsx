@@ -7,13 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 const TutorialModal = (props) => {
-    const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering, setModalType } = props;
+    const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering, setModalType, handleClickTutorialMenu = null } = props;
     const partnerType = sessionStorage.getItem('ptt');
     const partnerId = sessionStorage.getItem('ptid');
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [completedStepIds, setCompletedStepIds] = useState([]);
     const [progressBarStatus, setProgressBarStatus] = useState();
+    const [pointerCursor, setPointerCursor] = useState('default');
 
     const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
     const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
@@ -93,7 +94,8 @@ const TutorialModal = (props) => {
                 opacity: isVisible ? 1 : 0,
                 visibility: isVisible ? 'visible' : 'hidden',
                 transition: 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                pointerEvents: isVisible ? 'auto' : 'none'
+                pointerEvents: isVisible ? 'auto' : 'none',
+                cursor: pointerCursor
             }}
         >
             <div 
@@ -106,6 +108,22 @@ const TutorialModal = (props) => {
                 onMouseLeave={() => {
                     if (modalType === 'hover') {
                         setIsHovering(false);
+                    }
+                }}
+                onMouseMove={(e) => {
+                    const viewHeight = window.innerHeight;
+                    if ((viewHeight - e.clientY < position.bottom + 76) && (e.clientX < position.left + 92)) {
+                        setPointerCursor('pointer');
+                    } else {
+                        setPointerCursor('default');
+                    }
+                }}
+                onClick={(e) => {
+                    const viewHeight = window.innerHeight;
+                    if ((viewHeight - e.clientY < position.bottom + 76) && (e.clientX < position.left + 92)) {
+                        if (handleClickTutorialMenu) {
+                            handleClickTutorialMenu();
+                        } 
                     }
                 }}
             >
