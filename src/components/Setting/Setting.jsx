@@ -51,6 +51,14 @@ const Setting = () => {
         accessLevel: 0,
         exceptPartnerType: [],
       },
+      {
+        id: 4,
+        path: '/setting/experiment',
+        name: t('sidebar.lab'),
+        imgSrc: '/img/main/main-experiment.png',
+        accessLevel: 0,
+        exceptPartnerType: ['shopify'],
+      },
     ],
     bottom: [
       {

@@ -143,6 +143,14 @@ const Main = () => {
         accessLevel: 0,
         exceptPartnerType: ['shopify'],
       },
+      {
+        id: 8,
+        path: '#',
+        name: t('other.zendesk.subTitle'),
+        imgSrc: '/img/main/main-zendesk.png',
+        accessLevel: 0,
+        exceptPartnerType: [],
+      }
     ],
   };
 
@@ -358,14 +366,14 @@ const Main = () => {
                     />
                   )} */}
                   {/* Zendesk CTA */}
-                  <div className='spacing-16' />
-                  <ZendeskController />
                 </div>
                 <div>
                   <TimerBanner
                     userAccessLevel={Number(userAccessLevel)}
                     initializeState={Number(initializeState)}
                   />
+                  {/* <div className='spacing-16' />
+                  <ZendeskController /> */}
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
@@ -429,7 +437,7 @@ const Main = () => {
                       )}
                     </div>)}
                     {/* 실험실 */}
-                    {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && (
+                    {/* {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && (
                       <div className={mainStyle.Main__List}>
                         <div className={unitStyle.Flex__HLeft}>
                           <input
@@ -453,7 +461,33 @@ const Main = () => {
                           </label>
                         </div>
                       </div>
-                    )}
+                    )} */}
+                    {/* zendesk */}
+                    <div className={mainStyle.Main__List}>
+                      <div className={unitStyle.Flex__HLeft}>
+                        <input
+                          className={mainStyle.Main__List__MenuInput}
+                          id={`menu${routes.bottom[3].id + 1}`}
+                          type='radio'
+                          name='menu'
+                          onClick={() => {
+                            if (window.zE) {
+                              window.zE('messenger', 'open');
+                            }
+                          }}
+                          checked={pathname === routes.bottom[3].path}
+                          onChange={() => {}}
+                        />
+                        <label
+                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                          htmlFor={`menu${routes.bottom[3].id + 1}`}
+                        >
+                          <img src={routes.bottom[3].imgSrc} width={18} alt='' />
+                          <div className='spacing-16' />
+                          <p className='h9 fc-gray-600'>{routes.bottom[3].name}</p>
+                        </label>
+                      </div>
+                    </div>
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>
                         <input

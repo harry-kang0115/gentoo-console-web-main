@@ -40,9 +40,8 @@
   "agent": {
     "chatPreview": {
       "title": "체험 기간이 종료되었습니다",
-      "subText1": "유료 전환 신청하기 버튼을 통해",
-      "subText2": "에이전트를 활성화할 수 있습니다",
-      "upgradeToPaid": "유료 전환 신청하기"
+      "subText1": "구독 시작하기 버튼을 통해",
+      "subText2": "에이전트를 활성화할 수 있습니다"
     }
   },
   "preview": {
@@ -125,8 +124,9 @@
     "status": "학습 중",
     "desc": "학습에는 1~2영업일이 소요됩니다",
     "trial": "체험 기간",
-    "startSubscription": "유료 구독 시작하기",
-    "remainingDays": "체험 기간이 {{remainingDay}}일 남았습니다"
+    "startSubscription": "구독 시작하기",
+    "remainingDays": "체험 기간이 {{remainingDay}} 남았어요",
+    "expired": "체험 기간이 종료되었습니다"
   },
   "topnav": {
     "agentBuilder": "에이전트 빌더",
@@ -529,9 +529,13 @@
       "max": "최대 개수 제한"
     }
   },
+  "units": {
+    "day": "일",
+    "days": "일"
+  },
   "other": {
     "zendesk": {
-      "title": "Helpdesk",
+      "title": "Ask",
       "subTitle": "문의하기",
       "desc": "콘솔 사용에 도움이 필요하신가요?"
     }

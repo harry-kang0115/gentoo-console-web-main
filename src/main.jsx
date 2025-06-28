@@ -53,10 +53,6 @@ const routes = [
         element: <Analytics />,
       },
       {
-        path: 'experiment',
-        element: <Experiment />,
-      },
-      {
         path: 'tutorial',
         element: <TutorialPage />,
       },
@@ -89,6 +85,10 @@ const routes = [
       {
         path: 'usage',
         element: <Usage />,
+      },
+      {
+        path: 'experiment',
+        element: <Experiment />,
       },
     ],
   },

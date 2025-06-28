@@ -2,16 +2,19 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
+import ZendeskController from '../ZendeskController';
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [isHover, setIsHover] = useState(false);
+  const [isExp, setIsExp] = useState(false);
   if (userAccessLevel > 0) {
     return;
   }
   if (initializeState < 2) {
     return;
-      {/* <div className={unitStyle.TimerBanner__Container}>
+    {/* <div className={unitStyle.TimerBanner__Container}>
         <div className={unitStyle.TimerBanner__Training__Box}>
           <div className={unitStyle.TimerBanner__Training__Title}>
             <img
@@ -38,37 +41,63 @@ export const TimerBanner = (props) => {
   }
   if (userAccessLevel === 0 && initializeState > 1) {
     return (
-      <div className={unitStyle.TimerBanner__Container}>
-        <div className={unitStyle.TimerBanner__Trial__Box}>
-          <div className={unitStyle.TimerBanner__Trial__Title}>
-            <div className={unitStyle.TimerBanner__Trial__Label}>
-              <p className='h14 fc-white'>{t('timebanner.title')}</p>
+      <div
+        onMouseOver={() => { setIsHover(true) }}
+        onMouseLeave={() => { setIsHover(false) }}
+        className={unitStyle.TimerBanner__Container}
+      >
+
+        {
+          isHover && !isExp ?
+            // <div
+            //   className={unitStyle.TimerBanner__Trial__Box__Hover}
+            // >
+            <button
+              type='button'
+              // className={unitStyle.TimerBanner__Trial__CtaBtn}
+              className={unitStyle.TimerBanner__Trial__Box__Hover}
+              onClick={() => navigate('/setting/plans')}
+            >
+              <p className='h6 fc-white'>{t('timebanner.startSubscription')}</p>
+            </button> :
+            // </div>
+            <div
+              className={unitStyle.TimerBanner__Trial__Box}
+            >
+              {/* <div className={unitStyle.TimerBanner__Trial__Title}> */}
+              {/* <div className={unitStyle.TimerBanner__Trial__Label}>
+                <p className='h14 fc-gray-800'>{t('timebanner.title')}</p>
+              </div>
+              <div className='spacing-8' /> */}
+              {/* <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p> */}
+              <TimeProgress setIsExp={setIsExp} />
+              {/* </div> */}
             </div>
-            <div className='spacing-8' />
-            <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p>
-          </div>
-          <div className='spacing-8' />
-          <TimeProgress />
-          <div className='spacing-8' />
+        }
+        {/* <div className='spacing-8' />
           <button
             type='button'
             className={unitStyle.TimerBanner__Trial__CtaBtn}
             onClick={() => navigate('/setting/plans')}
           >
-            <p className='h8 fc-gray-800'>{t('timebanner.startSubscription')}</p>
-          </button>
-        </div>
+            <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
+          </button> */}
+        {/* <div className='spacing-8' />
+          <ZendeskController /> */}
+
       </div>
     );
   }
 };
 
-const TimeProgress = () => {
+const TimeProgress = (props) => {
+  const { setIsExp } = props;
   const [percentage, setPercentage] = useState();
   const [remainingDay, setRemainingDay] = useState();
   const expirationTime = sessionStorage.getItem('expirationTime');
   const { t } = useTranslation();
-
+  const navigate = useNavigate();
+  
   useEffect(() => {
     const time = new Date(expirationTime);
     const now = new Date();
@@ -79,20 +108,37 @@ const TimeProgress = () => {
     if (remainingTime <= 0) {
       setPercentage(0);
       sessionStorage.setItem('isExp', true);
+      setIsExp(true);
     } else {
       const percent = (remainingTime / totalDuration) * 100;
       setPercentage(percent.toFixed(2)); // 소수점 두 자리까지 표시
       sessionStorage.setItem('isExp', false);
+      setIsExp(false);
     }
   }, []);
 
   return (
     <>
-      {/* <div className={unitStyle.TimeProgress__Container}>
-                <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
-            </div>
-            <div className='spacing-8' /> */}
-      <p className='h12 fc-gray-600'>{t('timebanner.remainingDays', { remainingDay })}</p>
+      {
+        percentage > 0 ?
+        <>
+          <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? `1 ${t('units.day')}` : `${remainingDay} ${t('units.days')}` })}</p>
+          <div className='spacing-8' />
+          <div className={unitStyle.TimeProgress__Container}>
+            <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
+          </div>
+        </> :
+        <>
+          <p className='h8 fc-gray-600'>{t('timebanner.expired')}</p>
+          <div className='spacing-8' />
+          <div 
+            className={unitStyle.TimerBanner__Trial__Box__Inside}
+            onClick={() => navigate('/setting/plans')}
+          >
+            <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
+          </div>
+        </>
+      }
     </>
   );
 };
