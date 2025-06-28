@@ -373,7 +373,7 @@ export const PosCustom = (props) => {
           </button>
         )}
         {/* 일반 고객 배포 버튼 */}
-        {partnerType === 'gentoo' &&
+        {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && partnerType !== 'cafe24' &&
           (
             <button
               type='button'
