@@ -185,8 +185,10 @@ export const AgentBuilder = () => {
       return (
         <div className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
+            <img src='/img/units/prep-img.png' alt='prep-img' width={200} />
+            <div className='spacing-48' />
             <p className='h4 fc-gray-600'>{t('agent.chatPreview.title')}</p>
-            <div className='spacing-8' />
+            <div className='spacing-12' />
             <p className='h8 fc-gray-600'>
               {t('agent.chatPreview.subText1')}
               <br />
@@ -199,7 +201,7 @@ export const AgentBuilder = () => {
               onClick={() => navigate('/setting/plans')}
             >
               <div className={chatPreviewStyle.ChatPreview__Block__textWrap}>
-                <p className='h6 fc-prim-800'>{t('agent.chatPreview.upgradeToPaid')}</p>
+                <p className='h6 fc-prim-800'>{t('timebanner.startSubscription')}</p>
                 <div className='spacing-8' />
                 <img src='/img/units/send-prim.png' width={20} height={20} alt='send-prim' />
               </div>

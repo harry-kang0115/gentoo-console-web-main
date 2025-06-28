@@ -41,8 +41,7 @@
     "chatPreview": {
       "title": "Experience period has ended",
       "subText1": "You can activate the agent",
-      "subText2": "by clicking the 'Upgrade to Paid' button",
-      "upgradeToPaid": "Upgrade to Paid"
+      "subText2": "by clicking the 'Start Subscription' button"
     }
   },
   "preview": {
