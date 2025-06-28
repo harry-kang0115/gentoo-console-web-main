@@ -125,7 +125,7 @@
     "desc": "학습에는 1~2영업일이 소요됩니다",
     "trial": "체험 기간",
     "startSubscription": "구독 시작하기",
-    "remainingDays": "체험 기간이 {{remainingDay}} 남았어요",
+    "remainingDays": "체험 기간이 <1>{{remainingDay}}</1> 남았어요",
     "expired": "체험 기간이 종료되었습니다"
   },
   "topnav": {

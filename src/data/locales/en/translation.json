@@ -26,7 +26,7 @@
   },
   "tutorial": {
     "modal": {
-      "title": "You’re on your way!",
+      "title": "You're on your way!",
       "subText": "Check your progress so far."
     },
     "step": {
@@ -129,7 +129,7 @@
     "desc": "It takes 1-2 business days to complete training",
     "trial": "Preview period",
     "startSubscription": "Start subscription",
-    "remainingDays": "Trial {{remainingDay}} left",
+    "remainingDays": "Trial <1>{{remainingDay}}</1> left",
     "expired": "Trial period expired"
   },
   "topnav": {
