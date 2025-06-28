@@ -125,7 +125,7 @@
     "desc": "학습에는 1~2영업일이 소요됩니다",
     "trial": "체험 기간",
     "startSubscription": "구독 시작하기",
-    "remainingDays": "체험 기간이 {{remainingDay}}일 남았습니다",
+    "remainingDays": "체험 기간이 {{remainingDay}} 남았어요",
     "expired": "체험 기간이 종료되었습니다"
   },
   "topnav": {
@@ -528,6 +528,10 @@
       "apply": "적용하기",
       "max": "최대 개수 제한"
     }
+  },
+  "units": {
+    "day": "일",
+    "days": "일"
   },
   "other": {
     "zendesk": {

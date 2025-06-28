@@ -121,7 +121,7 @@ const TimeProgress = (props) => {
       {
         percentage > 0 ?
           <>
-            <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? '1 day' : `${remainingDay} days` })}</p>
+            <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? `1 ${t('units.day')}` : `${remainingDay} ${t('units.days')}` })}</p>
             <div className='spacing-8' />
             <div className={unitStyle.TimeProgress__Container}>
               <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />

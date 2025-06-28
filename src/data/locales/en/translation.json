@@ -534,6 +534,10 @@
       "max": "Max Amount Reached"
     }
   },
+  "units": {
+    "day": "day",
+    "days": "days"
+  },
   "other": {
     "zendesk": {
         "title": "Ask",
