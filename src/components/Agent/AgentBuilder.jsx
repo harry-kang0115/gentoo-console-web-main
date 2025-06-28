@@ -189,7 +189,7 @@ export const AgentBuilder = () => {
             <div className='spacing-48' />
             <p className='h4 fc-gray-600'>{t('agent.chatPreview.title')}</p>
             <div className='spacing-12' />
-            <p className='h8 fc-gray-600'>
+            <p className='h8 fc-gray-600' style={{ textAlign: 'center' }}>
               {t('agent.chatPreview.subText1')}
               <br />
               {t('agent.chatPreview.subText2')}
@@ -223,36 +223,10 @@ export const AgentBuilder = () => {
                 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
                 : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
             }
-            // src={
-            //   `https://accio-webclient-git-gent-3724-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
-            // }
-            // src={initializeState > 1 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${partnerId}&ch=${true}` : `http://localhost:3000/chatroute/dummy?ptid=6718be2310310e41ab5276ef`}
           />
         </div>
-        {
-          // isDev &&
-          // <LogMonitor logRef={logRef} networkLog={networkLog} />
-        }
       </div>
     );
-    // }
-    // else {
-    //   return (
-    //     <div className={chatPreviewStyle.ChatPreview__Container}>
-    //       <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap}>
-    //         <iframe
-    //           title='chat-preview-desktop'
-    //           className={chatPreviewStyle.ChatPreview__Block__iframe}
-    //           src={
-    //             initializeState > 1
-    //               ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${false}&isConsole=true`
-    //               : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true`
-    //           }
-    //         />
-    //       </div>
-    //     </div>
-    //   );
-    // }
   };
 
   return (
