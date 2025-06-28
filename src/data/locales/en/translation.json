@@ -130,7 +130,7 @@
     "desc": "It takes 1-2 business days to complete training",
     "trial": "Preview period",
     "startSubscription": "Start subscription",
-    "remainingDays": "Trial {{remainingDay}} days left",
+    "remainingDays": "Trial {{remainingDay}} left",
     "expired": "Trial period expired"
   },
   "topnav": {
