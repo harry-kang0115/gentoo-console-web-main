@@ -1048,15 +1048,43 @@
 
         &__Box {
             width: 198px;
+            min-height: 60px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
             border-radius: 10px;
             border: 1px solid $color-gray-300;
             background: $color-gray-200;
-            padding: $spacing8 $spacing12;
+            padding: $spacing12 $spacing16;
+
+            &__Inside {
+                @extend .TimerBanner__Trial__Box;
+                background: $color-prim-800;
+                width: 100%;
+                min-height: 0px;
+                align-items: center;
+                height: fit-content;
+                border: none;
+                padding: $spacing8 $spacing12;
+                cursor: pointer;
+            }
+            
+            &__Hover {
+                @extend .TimerBanner__Trial__Box;
+                background: $color-prim-800;
+                align-items: center;
+                cursor: pointer;
+            }
         }
 
+
         &__Title {
+            width: 100%;
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         &__Label {
@@ -1073,7 +1101,7 @@
             padding: 6px 0;
             // border: 1px solid $color-gray-300;
             border: none;
-            background: $color-prim-800;
+            background: transparent;
             border-radius: 8px;
         }
     }

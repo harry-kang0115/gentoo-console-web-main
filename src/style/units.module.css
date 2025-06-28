@@ -890,16 +890,41 @@
   display: flex;
   justify-content: center;
 }
-.TimerBanner__Trial__Box {
+.TimerBanner__Trial__Box, .TimerBanner__Trial__Box__Hover, .TimerBanner__Trial__Box__Inside {
   width: 198px;
+  min-height: 60px;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   border-radius: 10px;
   border: 1px solid #e1e1e1;
   background: #efefef;
+  padding: 12px 16px;
+}
+.TimerBanner__Trial__Box__Inside {
+  background: #154cca;
+  width: 100%;
+  min-height: 0px;
+  align-items: center;
+  height: -moz-fit-content;
+  height: fit-content;
+  border: none;
   padding: 8px 12px;
+  cursor: pointer;
+}
+.TimerBanner__Trial__Box__Hover {
+  background: #154cca;
+  align-items: center;
+  cursor: pointer;
 }
 .TimerBanner__Trial__Title {
+  width: 100%;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .TimerBanner__Trial__Label {
   display: flex;
@@ -913,7 +938,7 @@
   width: 100%;
   padding: 6px 0;
   border: none;
-  background: #154cca;
+  background: transparent;
   border-radius: 8px;
 }
 
