@@ -96,7 +96,8 @@ const TimeProgress = (props) => {
   const [remainingDay, setRemainingDay] = useState();
   const expirationTime = sessionStorage.getItem('expirationTime');
   const { t } = useTranslation();
-
+  const navigate = useNavigate();
+  
   useEffect(() => {
     const time = new Date(expirationTime);
     const now = new Date();
@@ -120,20 +121,23 @@ const TimeProgress = (props) => {
     <>
       {
         percentage > 0 ?
-          <>
-            <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? `1 ${t('units.day')}` : `${remainingDay} ${t('units.days')}` })}</p>
-            <div className='spacing-8' />
-            <div className={unitStyle.TimeProgress__Container}>
-              <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
-            </div>
-          </> :
-          <>
-            <p className='h8 fc-gray-600'>{t('timebanner.expired')}</p>
-            <div className='spacing-8' />
-            <div className={unitStyle.TimerBanner__Trial__Box__Inside}>
-              <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
-            </div>
-          </>
+        <>
+          <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? `1 ${t('units.day')}` : `${remainingDay} ${t('units.days')}` })}</p>
+          <div className='spacing-8' />
+          <div className={unitStyle.TimeProgress__Container}>
+            <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
+          </div>
+        </> :
+        <>
+          <p className='h8 fc-gray-600'>{t('timebanner.expired')}</p>
+          <div className='spacing-8' />
+          <div 
+            className={unitStyle.TimerBanner__Trial__Box__Inside}
+            onClick={() => navigate('/setting/plans')}
+          >
+            <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
+          </div>
+        </>
       }
     </>
   );
