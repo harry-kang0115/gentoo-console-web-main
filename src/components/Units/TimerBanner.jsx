@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import ZendeskController from '../ZendeskController';
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
@@ -122,14 +122,22 @@ const TimeProgress = (props) => {
       {
         percentage > 0 ?
         <>
-          <p className='h8 fc-gray-700'>{t('timebanner.remainingDays', { remainingDay: remainingDay === 1 ? `1 ${t('units.day')}` : `${remainingDay} ${t('units.days')}` })}</p>
+          <p className='h11 fc-gray-600'>
+            <Trans
+              i18nKey="timebanner.remainingDays"
+              components={{ 1: <span className='h11 fc-prim-900' /> }}
+              values={{
+                remainingDay: remainingDay === 1 ? `1${t('units.day')}` : `${remainingDay}${t('units.days')}`
+              }}
+            />
+          </p>
           <div className='spacing-8' />
           <div className={unitStyle.TimeProgress__Container}>
             <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
           </div>
         </> :
         <>
-          <p className='h8 fc-gray-600'>{t('timebanner.expired')}</p>
+          <p className='h11 fc-gray-600'>{t('timebanner.expired')}</p>
           <div className='spacing-8' />
           <div 
             className={unitStyle.TimerBanner__Trial__Box__Inside}
