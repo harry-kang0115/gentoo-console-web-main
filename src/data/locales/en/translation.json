@@ -41,8 +41,7 @@
     "chatPreview": {
       "title": "Experience period has ended",
       "subText1": "You can activate the agent",
-      "subText2": "by clicking the 'Upgrade to Paid' button",
-      "upgradeToPaid": "Upgrade to Paid"
+      "subText2": "by clicking the 'Start Subscription' button"
     }
   },
   "preview": {
@@ -130,7 +129,8 @@
     "desc": "It takes 1-2 business days to complete training",
     "trial": "Preview period",
     "startSubscription": "Start subscription",
-    "remainingDays": "{{remainingDay}} days left"
+    "remainingDays": "Trial {{remainingDay}} left",
+    "expired": "Trial period expired"
   },
   "topnav": {
     "agentBuilder": "Agent Builder",
@@ -536,8 +536,8 @@
   },
   "other": {
     "zendesk": {
-        "title": "Helpdesk",
-        "subTitle": "Contact",
+        "title": "Ask",
+        "subTitle": "Contact Team",
         "desc": "Need help with the console?"
     }
   }
