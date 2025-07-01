@@ -179,7 +179,7 @@ const TutorialModal = (props) => {
                                     {
                                         step.stepId === 1 ? (
                                         <div className={style.Modal__Tab__Texts}>
-                                            <p className='h12'>{step.stepTitle}</p>
+                                            <p className='h12'>{t(step.stepTitle)}</p>
                                             {
                                                 (tutorialStatus.steps[0]?.status === 'inProgress' || tutorialStatus.steps[0]?.status === 'notStarted') && (
                                                     <>
@@ -196,7 +196,7 @@ const TutorialModal = (props) => {
                                             }
                                         </div>
                                         ) : (
-                                            <p className='h12'>{step.stepTitle}</p>
+                                            <p className='h12'>{t(step.stepTitle)}</p>
                                         )
                                     }
                                 </div>
@@ -232,7 +232,7 @@ const TutorialModal = (props) => {
                                     {
                                         step.stepId === 1 ? (
                                         <div className={style.Modal__Tab__Texts}>
-                                            <p className='h12'>{step.stepTitle}</p>
+                                            <p className='h12'>{t(step.stepTitle)}</p>
                                             {
                                                 (tutorialStatus.steps[0]?.status === 'inProgress' || tutorialStatus.steps[0]?.status === 'notStarted') && (
                                                     <>
@@ -249,7 +249,7 @@ const TutorialModal = (props) => {
                                             }
                                         </div>
                                         ) : (
-                                            <p className='h12'>{step.stepTitle}</p>
+                                            <p className='h12'>{t(step.stepTitle)}</p>
                                         )
                                     }
                                 </div>

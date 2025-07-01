@@ -31,10 +31,60 @@
     },
     "step": {
       "title": "Get Started",
-      "subText": "Don't hesitate — just take the first step"
+      "subText": "Don't hesitate — just take the first step",
+      "skipCta": "Skip for now"
     },
     "label": {
       "completed": "Completed"
+    },
+    "progressBar": {
+      "completed": "completed"
+    },
+    "shopify": {
+      "1": {
+        "stepTitle": "Training your store data...",
+        "stepSubText": "This process typically takes 1 to 2 hours, but if you have a large amount of product data, it may take up to 24 hours. You will receive an email notification once Gentoo has finished training.",
+        "exploreCta": "Explore the Console",
+        "imgSrc": "/img/tutorial/tutorial-train-all.png"
+      },
+      "2": {
+        "stepTitle": "Customize Gentoo to match your brand",
+        "stepSubText": "Easily customize the colors, profile, carousel, welcome message, prompt suggestions and other elements customers will see — just the way you want.",
+        "exploreCta": "Start Customizing",
+        "imgSrc": "/img/tutorial/tutorial-custom-eng.png"
+      },
+      "3": {
+        "stepTitle": "Turn Gentoo into your dedicated store concierge",
+        "stepSubText": "Set up the guidelines to help Gentoo serve as a true concierge for your store. It will instantly learn from your input and tailor its responses accordingly.",
+        "exploreCta": "Set up Guidelines",
+        "imgSrc": "/img/tutorial/tutorial-guideline-eng.png"
+      },
+      "4": {
+        "stepTitle": "Activate the Gentoo on your store",
+        "stepSubText": "To make Gentoo visible to visitors on your store : <br/> 1. Click ‘Complete Gentoo Setup’ to open the Shopify App embeds section. <br/> 2. There, turn on ‘Gentoo AI Concierge’. <br/> 3. Click the 'Save' button at the top right to apply the changes.",
+        "exploreCta": "Complete Gentoo Setup",
+        "imgSrc": "/img/tutorial/tutorial-embed-all.png"
+      }
+    },
+    "cafe24": {
+      "1": {
+        "stepTitle": "Training your store data...",
+        "stepSubText": "Gentoo is training your data. This process takes 1-2 business days, and you will receive an email notification once Gentoo has finished training.",
+        "exploreCta": "Explore the Console",
+        "imgSrc": "/img/tutorial/tutorial-train-all.png"
+      },
+      "2": {
+        "stepTitle": "Turn Gentoo into your dedicated store concierge",
+        "stepSubText": "Set up the basic settings and guidelines to help Gentoo serve as a true concierge for your store. It will instantly learn from your input and tailor its responses accordingly.",
+        "exploreCta": "Set up Guidelines",
+        "imgSrc": "/img/tutorial/tutorial-guideline-eng.png"
+      },
+      "3": {
+        "stepTitle": "Customize and deploy Gentoo",
+        "stepSubText": "Easily customize the colors, profile, carousel, welcome message, prompt suggestions and other elements to match your brand. Once you're done, hit the Deploy button and Gentoo will be live on your store and ready to serve your customers around the clock.",
+        "exploreCta": "Deploy Gentoo",
+        "imgSrc": "/img/tutorial/tutorial-custom-eng.png"
+      }
     }
   },
   "agent": {

@@ -31,10 +31,60 @@
     },
     "step": {
       "title": "젠투와 친해지기",
-      "subText": "하나씩 차근차근, 누구나 할 수 있어요"
+      "subText": "하나씩 차근차근, 누구나 할 수 있어요",
+      "skipCta": "다음에 하기"
     },
     "label": {
       "completed": "완료"
+    },
+    "progressBar": {
+      "completed": "완료"
+    },
+    "shopify": {
+      "1": {
+        "stepTitle": "데이터 연동하기",
+        "stepSubText": "젠투가 데이터를 학습하고 있습니다. 학습에는 일반적으로 1~2시간 정도 소요되며, 제품 데이터가 많은 경우에는 최대 24시간이 소요될 수 있습니다. 젠투 에이전트의 학습이 완료되면 이메일로 안내드리겠습니다.",
+        "exploreCta": "콘솔 둘러보기",
+        "imgSrc": "/img/tutorial/tutorial-train-all.png"
+      },
+      "2": {
+        "stepTitle": "젠투 커스터마이징",
+        "stepSubText": "젠투의 색상, 프로필, 캐러셀, 시작 문구, 예시 버튼 등 고객이 보게 될 요소를 자유롭게 설정해보세요.",
+        "exploreCta": "커스터마이징 시작하기",
+        "imgSrc": "/img/tutorial/tutorial-custom-kor.png"
+      },
+      "3": {
+        "stepTitle": "젠투를 내 쇼핑몰 전담 직원으로 키우기",
+        "stepSubText": "젠투가 내 쇼핑몰의 점원 역할을 잘 수행할 수 있도록 가이드라인을 등록해 주세요. 등록한 내용은 젠투 에이전트가 즉시 학습해 대화에 반영합니다.",
+        "exploreCta": "가이드라인 설정하기",
+        "imgSrc": "/img/tutorial/tutorial-guideline-kor.png"
+      },
+      "4": {
+        "stepTitle": "내 쇼핑몰에서 젠투 활성화하기",
+        "stepSubText": "내 쇼핑몰에서 젠투를 방문자에게 보여주기 위해서는 다음 순서대로 진행해 주세요 : <br/> 1. ‘젠투 설정 완료하기’ 버튼을 클릭하여 Shopify App embeds 설정 페이지를 열어주세요. <br/> 2. 해당 페이지에서 ‘젠투 AI 컨시어지’를 켜주세요. <br/> 3. 변경사항을 적용하기 위해 오른쪽 상단의 ‘저장’ 버튼을 클릭해 주세요.",
+        "exploreCta": "젠투 설정 완료하기",
+        "imgSrc": "/img/tutorial/tutorial-embed-all.png"
+      }
+    },
+    "cafe24": {
+      "1": {
+        "stepTitle": "데이터 연동하기",
+        "stepSubText": "젠투가 데이터를 학습하고 있습니다. 학습에는 1-2 영업일이 소요되며, 젠투 에이전트의 학습이 완료되면 이메일로 안내드리겠습니다.",
+        "exploreCta": "콘솔 둘러보기",
+        "imgSrc": "/img/tutorial/tutorial-train-all.png"
+      },
+      "2": {
+        "stepTitle": "젠투를 내 쇼핑몰 전담 직원으로 키우기",
+        "stepSubText": "젠투가 내 쇼핑몰의 점원 역할을 잘 수행할 수 있도록, 기본 설정과 가이드라인을 등록해 주세요. 등록한 내용은 젠투 에이전트가 즉시 학습해 대화에 반영합니다.",
+        "exploreCta": "가이드라인 설정하기",
+        "imgSrc": "/img/tutorial/tutorial-guideline-kor.png"
+      },
+      "3": {
+        "stepTitle": "젠투 커스터마이징 및 배포하기",
+        "stepSubText": "나의 브랜드에 맞게 젠투의 색상, 캐러셀, 시작 문구, 예시 버튼 등을 자유롭게 설정해보세요. 설정을 마친 후 배포 버튼을 누르면, 쇼핑몰에 젠투가 적용되고 24시간 고객 응대가 시작됩니다.",
+        "exploreCta": "젠투 배포하기",
+        "imgSrc": "/img/tutorial/tutorial-custom-kor.png"
+      }
     }
   },
   "agent": {
