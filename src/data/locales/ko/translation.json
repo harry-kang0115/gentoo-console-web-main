@@ -84,6 +84,12 @@
         "stepSubText": "나의 브랜드에 맞게 젠투의 색상, 캐러셀, 시작 문구, 예시 버튼 등을 자유롭게 설정해보세요. 설정을 마친 후 배포 버튼을 누르면, 쇼핑몰에 젠투가 적용되고 24시간 고객 응대가 시작됩니다.",
         "exploreCta": "젠투 배포하기",
         "imgSrc": "/img/tutorial/tutorial-custom-kor.png"
+      },
+      "4": {  
+        "stepTitle": "내 쇼핑몰에서 젠투 확인하기",
+        "stepSubText": "설정한 모습 그대로 젠투가 쇼핑몰에 잘 적용되었는지 확인해보세요. <br/> 젠투가 실제로 쇼핑몰에 활성화된 상태여야 이 단계를 완료할 수 있습니다.",
+        "exploreCta": "내 쇼핑몰 바로가기",
+        "imgSrc": "/img/tutorial/tutorial-shop-all.png"
       }
     }
   },

@@ -32,4 +32,5 @@ export const storeInitData = (obj) => {
     obj.planBillingType || (getAccessLevel(obj.planType) > 0 ? 'MONTHLY' : null),
   ); // 결제고객인데 null 일 때 기본값은 일단 월결제
   sessionStorage.setItem('planVisibility', JSON.stringify(obj.planVisibility));
+  sessionStorage.setItem('shopUrl', obj.shopUrl);
 };

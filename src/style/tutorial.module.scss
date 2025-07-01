@@ -171,6 +171,11 @@
                 @extend .Tutorial__View__ImageContainer;
                 background: linear-gradient(180deg, #FDF7F5 0%, #FFD9CD 100%);
             }
+
+            &__shop {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #F5FAFD 0%, #DFEDFA 100%);
+            }
         }
 
         &__Content {
