@@ -15,6 +15,9 @@ const Toast = (props) => {
     case 'copy':
       statusImg = '/img/units/toast-copy.png';
       break;
+    case 'warning':
+      statusImg = '/img/units/toast-warning.png';
+      break;
     default:
       statusImg = '/img/units/toast-error.png';
   }

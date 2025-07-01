@@ -6,7 +6,9 @@ import { tutorialDataShopify, tutorialDataCafe24 } from '../../data/tutorialData
 import { DefaultButton } from '../Units/Button';
 import ProgressCircle from '../Units/ProgressCircle';
 import { useNavigate } from 'react-router-dom';
+import Toast from '../Units/Toast';
 import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
+import { updateTrainingToastShown } from '../../apis/api/tutorial/api';
 
 const TutorialPage = () => {
   const { t } = useTranslation();
@@ -26,6 +28,7 @@ const TutorialPage = () => {
   const [dotLottieRef, setDotLottieRef] = useState(null);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
   const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
+  const [isToastVisible, setIsToastVisible] = useState(false);
 
   useEffect(() => {
     if (tutorialStatus) {
@@ -39,6 +42,9 @@ const TutorialPage = () => {
   useEffect(() => {
     if (trainingStatus) {
       setProgressBarStatus(trainingStatus.data.currentStep);
+      if (trainingStatus.data.status === 'running' && trainingStatus.data.restarted && !trainingStatus.data.toastShown) {
+        setIsToastVisible(true);
+      }
     }
   }, [trainingStatus]);
 
@@ -104,6 +110,13 @@ const TutorialPage = () => {
   const dotLottieRefCallback = (dotLottie) => {
     setDotLottieRef(dotLottie);
   };
+
+  const handleToastClose = (f) => {
+    if (!f) {
+      setIsToastVisible(false);
+      updateTrainingToastShown(partnerId, true);
+    }
+  }
 
   // Handle loading state (just in case)
   if (isLoading) {
@@ -442,6 +455,17 @@ const TutorialPage = () => {
         </div>
       )
     }
+    {isToastVisible && (
+      <div className={style.Toast__Container}>
+        <Toast
+          status={'warning'}
+          message={t('general.toast.trainingError')}
+          isLinkable={false}
+          isVisible={isToastVisible}
+          setIsVisible={handleToastClose}
+        />
+      </div>
+    )}
     </>
   );
 };

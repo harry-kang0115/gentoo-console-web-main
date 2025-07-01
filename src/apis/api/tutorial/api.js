@@ -52,3 +52,15 @@ export const updateTutorialStepUpdate = async (partnerId, value) => {
         console.error(`Error while calling updateTutorialStepUpdate api: ${error}`);
     }
 }
+
+export const updateTrainingToastShown = async (partnerId, toastShown) => {
+    try {
+        const response = await axios.put(`${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SHOP_ENDPOINT}/progress/toast`, {
+            externalKey: partnerId,
+            toastShown: toastShown,
+        });
+        return response.status;
+    } catch (error) {
+        console.error(`Error while calling updateTrainingToastShown api: ${error}`);
+    }
+}

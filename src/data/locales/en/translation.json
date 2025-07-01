@@ -561,7 +561,8 @@
       "success": "Successfully updated",
       "copy": "Copied",
       "goTo": "Go to",
-      "save": "Save"
+      "save": "Save",
+      "trainingError": "Training error occurred. Restarted automatically"
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
