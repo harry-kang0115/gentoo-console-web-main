@@ -568,12 +568,15 @@
       "copy": "Copied",
       "goTo": "Go to",
       "save": "Save",
-      "trainingError": "Training error occurred. Restarted automatically"
+      "trainingError": "Training error occurred. Restarted automatically",
+      "contactSupport": "Support"
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
       "saveChangesDesc": "Changes may not be saved",
-      "saveChanges": "Are you sure you want to leave?"
+      "saveChanges": "Are you sure you want to leave?",
+      "deploying": "Deploying... First deploy will take about 5 minutes.",
+      "deployError": "Failed to deploy. <br/>Please try again or contact support."
     },
     "errorMessage": {
       "error": "An error occurred. Please try again later.",
