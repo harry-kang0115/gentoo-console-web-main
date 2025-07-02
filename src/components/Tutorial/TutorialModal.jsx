@@ -10,6 +10,7 @@ const TutorialModal = (props) => {
     const { modalType = 'fixed', isVisible, setIsVisible, position, isHovering, setIsHovering, setModalType, handleClickTutorialMenu = null } = props;
     const partnerType = sessionStorage.getItem('ptt');
     const partnerId = sessionStorage.getItem('ptid');
+    const shopUrl = sessionStorage.getItem('shopUrl');
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [completedStepIds, setCompletedStepIds] = useState([]);
@@ -75,6 +76,19 @@ const TutorialModal = (props) => {
         } else if (partnerType === 'cafe24') {
             if (completedStepIds.includes(stepId)) {
                 navigate('/home/tutorial');
+            } else if (stepId === 4) {
+                window.open(shopUrl, '_blank');
+                const clickedStepData = tutorialDataCafe24[stepId - 1];
+                if (completedStepIds.includes(1) && tutorialStatus?.steps[3].status === 'notStarted') {
+                    updateTutorialStatusMutation.mutate({ 
+                        partnerId, 
+                        stepTitle: clickedStepData.shortTitle, 
+                        stepSeq: stepId, 
+                        binaryStatus: clickedStepData.binaryStatus, 
+                        statusValue: "completed", 
+                        required: clickedStepData.required 
+                    });
+                }
             } else {
                 const clickedStepData = tutorialDataCafe24[stepId - 1];
                 if (clickedStepData && clickedStepData.exploreCtaRoute) {

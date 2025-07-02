@@ -14,6 +14,7 @@ const TutorialPage = () => {
   const { t } = useTranslation();
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
+  const shopUrl = sessionStorage.getItem('shopUrl');
   
   const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(partnerId, partnerType);
   const navigate = useNavigate();
@@ -47,6 +48,12 @@ const TutorialPage = () => {
       }
     }
   }, [trainingStatus]);
+
+  useEffect(() => {
+    if (isToastVisible) {
+      updateTrainingToastShown(partnerId, true);
+    }
+  }, [isToastVisible]);
 
   useEffect(() => {
     if (partnerType === 'shopify') {
@@ -110,13 +117,6 @@ const TutorialPage = () => {
   const dotLottieRefCallback = (dotLottie) => {
     setDotLottieRef(dotLottie);
   };
-
-  const handleToastClose = (f) => {
-    if (!f) {
-      setIsToastVisible(false);
-      updateTrainingToastShown(partnerId, true);
-    }
-  }
 
   // Handle loading state (just in case)
   if (isLoading) {
@@ -398,7 +398,19 @@ const TutorialPage = () => {
                     disabled={exploreButtonDisabled}
                     buttonType='primary' 
                     onClick={() => {
-                      if (clickedStepData?.exploreCtaRoute) {
+                      if (clickedStepId === 4) {
+                        window.open(shopUrl, '_blank');
+                        if (currentStepId > 1 && tutorialStatus?.steps[3].status === 'notStarted') {
+                          updateTutorialStatusMutation.mutate({ 
+                            partnerId, 
+                            stepTitle: clickedStepData.shortTitle, 
+                            stepSeq: clickedStepId, 
+                            binaryStatus: clickedStepData.binaryStatus, 
+                            statusValue: "completed", 
+                            required: clickedStepData.required 
+                          });
+                        }
+                      } else if (clickedStepData?.exploreCtaRoute) {
                         const route = clickedStepData.exploreCtaRoute.replace(':partnerId', partnerId);
                         navigate(route);
                       }
@@ -462,7 +474,7 @@ const TutorialPage = () => {
           message={t('general.toast.trainingError')}
           isLinkable={false}
           isVisible={isToastVisible}
-          setIsVisible={handleToastClose}
+          setIsVisible={setIsToastVisible}
         />
       </div>
     )}
