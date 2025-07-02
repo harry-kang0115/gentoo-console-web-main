@@ -131,7 +131,7 @@ export const getScript = async (partnerId) => {
       },
     );
   } catch (error) {
-    console.error(`Error while calling getScriptTest api: ${error}`);
+    console.error(`Error while calling getScript api: ${error}`);
   }
 };
 

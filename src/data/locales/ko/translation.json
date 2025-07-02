@@ -335,7 +335,7 @@
     },
     "generating": "문장을 조립하고 있습니다...",
     "startExampleButton": "시작 예시 버튼",
-    "startExampleButtonTip": "예시 버튼은 콘솔에 표시되는 순서와 관계없이 무작위로 보여집니다",
+    "startExampleButtonTip": "시작 예시 버튼은 콘솔에 표시되는 순서와 관계없이 무작위로 5개만 보여집니다",
     "regenerateExample": "예시 문구 재생성",
     "generateError": "생성에 실패했습니다. 다시 시도해 주세요",
     "inputLengthError": "30자 이내로 입력해주세요",

@@ -338,8 +338,8 @@
       }
     },
     "generating": "Assembling sentences...",
-    "startExampleButton": "Start Example Button",
-    "startExampleButtonTip": "The example button is displayed in a random order regardless of the order displayed in the console",
+    "startExampleButton": "Prompt suggestions",
+    "startExampleButtonTip": "A random set of up to five prompt suggestions will be shown, regardless of the console order",
     "regenerateExample": "Regenerate Example",
     "generateError": "Failed to generate. Please try again.",
     "inputLengthError": "Please enter up to 30 characters",
