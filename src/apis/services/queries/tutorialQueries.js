@@ -134,8 +134,8 @@ export function useTutorialData(partnerId, partnerType) {
       const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
       const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
       const firstStep = tutorialQuery.data.steps[0];
-      console.log('trainQstatus', trainQstatus);
-      console.log('tutQstatus', tutQstatus);
+      //console.log('trainQstatus', trainQstatus);
+      //console.log('tutQstatus', tutQstatus);
       
       if (firstStep.stepTitle && firstStep.stepSeq === 1) {
         if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
@@ -148,7 +148,6 @@ export function useTutorialData(partnerId, partnerType) {
             required: true,
           });
         } else if (trainQstatus === 'running' && tutQstatus !== 'inProgress') {
-          console.log('updateTutorialStatusMutation.mutate', trainQstatus, tutQstatus);
           updateTutorialStatusMutation.mutate({
             partnerId: partnerId,
             stepTitle: firstStep.stepTitle,

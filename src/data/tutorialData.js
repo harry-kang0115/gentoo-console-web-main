@@ -87,4 +87,16 @@ export const tutorialDataCafe24 = [
         binaryStatus: true,
         required: true,
     },
+    {
+        stepId: 4,
+        stepTitle: 'tutorial.cafe24.4.stepTitle',
+        shortTitle: 'Visited',
+        stepSubText: 'tutorial.cafe24.4.stepSubText',
+        exploreCta: 'tutorial.cafe24.4.exploreCta',
+        exploreCtaRoute: '',
+        skipCtaVisible: false,
+        imgSrc: 'tutorial.cafe24.4.imgSrc',
+        binaryStatus: true,
+        required: true,
+    }
 ]

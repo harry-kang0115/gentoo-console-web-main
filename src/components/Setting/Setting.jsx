@@ -5,6 +5,7 @@ import unitStyle from '../../style/units.module.css';
 import { TopNav } from '../Main/TopNav';
 import ScrollToTop from '../Units/ScrollToTop';
 import { useTranslation } from 'react-i18next';
+import { useGlobalToast } from '../../context/GlobalToastProvider';
 
 const Setting = () => {
   const { t } = useTranslation();
@@ -15,6 +16,7 @@ const Setting = () => {
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
+  const { hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const initializeState = sessionStorage.getItem('initializeState');
 
   const routes = {
@@ -102,6 +104,9 @@ const Setting = () => {
       window.zE('messenger', 'logoutUser');
     } else {
       console.warn('Zendesk SDK not found');
+    }
+    if (isLoadingToastVisible) {
+      hideLoadingToast();
     }
     navigate('/login');
   };

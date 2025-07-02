@@ -203,7 +203,9 @@ export const Preview = (props) => {
                   })
                 : previewState === 'loading'
                   ? null
-                  : initSettings?.examples?.map((exam, idx) => {
+                  : initSettings?.examples?.filter((exam, idx) => {
+                    return idx < 5;
+                  }).map((exam, idx) => {
                       return (
                         <div
                           className={previewStyle.Preview__Example}

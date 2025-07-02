@@ -21,6 +21,9 @@ i18n.use(initReactI18next).init({
   interpolation: {
     escapeValue: false,
   },
+  react: {
+    transWrapTextNodes: 'span',
+  }
 });
 
 // Create I18nProvider component

@@ -17,9 +17,11 @@ import { WidgetSet } from './WidgetSet';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import { useGlobalToast } from '../../context/GlobalToastProvider';
 
 const DesignMode = () => {
   const { t } = useTranslation();
+  const { showLoadingToast, hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const shopId = sessionStorage.getItem('sid');
@@ -31,7 +33,8 @@ const DesignMode = () => {
   const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
   const [isWidgetSetOpen, setIsWidgetSetOpen] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isToastVisible, setIsToastVisible] = useState(false);
+  const [isToastVisible, setIsToastVisible] = useState(false);            // 배포 성공 토스트
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);  // 배포 실패 토스트
   const [clickedButton, setClickedButton] = useState([false, false]);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
   const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
@@ -89,26 +92,65 @@ const DesignMode = () => {
   };
 
   const sendQuery = () => {
-    postScript(partnerId, chatbotId);
-    updateChatbotInfo(partnerId, initSettings, chatbotId)
-    .then((res) => {
-      if (res.status === 200) {
-        setIsModalVisible(false);
-        setIsToastVisible(true);
-        setUnsavedChanges(false);
-        if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
-          updateTutorialStatusMutation.mutate({
-            partnerId,
-            stepTitle: "Deployed",
-            stepSeq: 3,
-            binaryStatus: true,
-            statusValue: "completed",
-            required: true
-          });
+    if (partnerType === 'cafe24') {
+      updateChatbotInfo(partnerId, initSettings, chatbotId);
+      postScript(partnerId, chatbotId)
+      .then((res) => {
+        console.log(res);
+        if (res.status === 201) {
+          setIsModalVisible(false);
+          // 최초 배포 시
+          if (tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
+            if (!isLoadingToastVisible) {
+              showLoadingToast(t('general.infoMessage.deploying'), () => {
+                console.log('Deployment toast timed out after 5 minutes');
+                updateTutorialStatusMutation.mutate({
+                  partnerId,
+                  stepTitle: "Deployed",
+                  stepSeq: 3,
+                  binaryStatus: true,
+                  statusValue: "completed",
+                  required: true
+                });
+                setIsToastVisible(true);
+              });
+  
+              setUnsavedChanges(false);
+              sessionStorage.setItem('set', initSettings);
+            }
+          } // 최초 배포 아닐 시
+          else {
+            setIsToastVisible(true);
+            setUnsavedChanges(false);
+            sessionStorage.setItem('set', initSettings);
+          }
+          /* if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
+            updateTutorialStatusMutation.mutate({
+              partnerId,
+              stepTitle: "Deployed",
+              stepSeq: 3,
+              binaryStatus: true,
+              statusValue: "completed",
+              required: true
+            });
+          } */
+        } else {
+          setIsModalVisible(false);
+          setIsErrorToastVisible(true);
+          setUnsavedChanges(false);
         }
-      }
-    });
-    sessionStorage.setItem('set', initSettings);
+      });
+    } else {
+      updateChatbotInfo(partnerId, initSettings, chatbotId)
+      .then((res) => {
+        if (res.status === 200) {
+          setIsModalVisible(false);
+          setIsToastVisible(true);
+          setUnsavedChanges(false);
+          sessionStorage.setItem('set', initSettings);
+        }
+      });
+    }
   };
 
   useEffect(() => {
@@ -200,6 +242,13 @@ const DesignMode = () => {
     text: t('designMode.needModification'),
   };
 
+  const handleContactSupportLinkClick = () => {
+    if (window.zE) {
+      window.zE('messenger', 'open');
+      setIsErrorToastVisible(false);
+    }
+  };
+
   return (
     <div className={designModeStyle.DesignMode__Wrap}>
       {blocker.state === 'blocked' && (
@@ -249,6 +298,20 @@ const DesignMode = () => {
               isLinkable={false}
               isVisible={isToastVisible}
               setIsVisible={setIsToastVisible}
+            />
+          </div>
+        )}
+
+        {isErrorToastVisible && (
+          <div className={designModeStyle.Toast__Container}>
+            <Toast
+              status={'error'}
+              message={t('general.infoMessage.deployError')}
+              isLinkable={true}
+              isVisible={isErrorToastVisible}
+              setIsVisible={setIsErrorToastVisible}
+              linkText={t('general.toast.contactSupport')}
+              handleLinkClick={handleContactSupportLinkClick}
             />
           </div>
         )}

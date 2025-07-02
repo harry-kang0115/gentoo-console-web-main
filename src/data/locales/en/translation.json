@@ -84,6 +84,12 @@
         "stepSubText": "Easily customize the colors, profile, carousel, welcome message, prompt suggestions and other elements to match your brand. Once you're done, hit the Deploy button and Gentoo will be live on your store and ready to serve your customers around the clock.",
         "exploreCta": "Deploy Gentoo",
         "imgSrc": "/img/tutorial/tutorial-custom-eng.png"
+      },
+      "4": {
+        "stepTitle": "Check Gentoo on your store",
+        "stepSubText": "Check if Gentoo is applied to your store as you set it up. You can only complete this step if Gentoo is actually active on your store.",
+        "exploreCta": "Go to my store",
+        "imgSrc": "/img/tutorial/tutorial-shop-all.png"
       }
     }
   },
@@ -332,8 +338,8 @@
       }
     },
     "generating": "Assembling sentences...",
-    "startExampleButton": "Start Example Button",
-    "startExampleButtonTip": "The example button is displayed in a random order regardless of the order displayed in the console",
+    "startExampleButton": "Prompt suggestions",
+    "startExampleButtonTip": "A random set of up to five prompt suggestions will be shown, regardless of the console order",
     "regenerateExample": "Regenerate Example",
     "generateError": "Failed to generate. Please try again.",
     "inputLengthError": "Please enter up to 30 characters",
@@ -562,12 +568,15 @@
       "copy": "Copied",
       "goTo": "Go to",
       "save": "Save",
-      "trainingError": "Training error occurred. Restarted automatically"
+      "trainingError": "Training error occurred. Restarted automatically",
+      "contactSupport": "Support"
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
       "saveChangesDesc": "Changes may not be saved",
-      "saveChanges": "Are you sure you want to leave?"
+      "saveChanges": "Are you sure you want to leave?",
+      "deploying": "Deploying... First deploy will take about 5 minutes.",
+      "deployError": "Failed to deploy. <br/>Please try again or contact support."
     },
     "errorMessage": {
       "error": "An error occurred. Please try again later.",
