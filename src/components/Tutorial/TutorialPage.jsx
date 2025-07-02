@@ -80,19 +80,28 @@ const TutorialPage = () => {
         }
       }
     } else if (partnerType === 'cafe24') {
-      if (currentStepId === 3) {
-        setIsSkipButtonVisible(false);
-        setExploreButtonDisabled(false);
-      } else if (currentStepId > 1) {
-        setIsSkipButtonVisible(true);
-        setExploreButtonDisabled(false);
-      } else {
-        setIsSkipButtonVisible(false);
+      if (!completedStepIds.includes(1)) {
         if (clickedStepId === 1) {
+          setIsSkipButtonVisible(false);
           setExploreButtonDisabled(false);
         } else {
+          setIsSkipButtonVisible(false);
           setExploreButtonDisabled(true);
         }
+      } else if (!completedStepIds.includes(3)) {
+        if (clickedStepId === 4) {
+          setIsSkipButtonVisible(false);
+          setExploreButtonDisabled(true);
+        } else if (clickedStepId === 2) {
+          setIsSkipButtonVisible(true);
+          setExploreButtonDisabled(false);
+        } else {
+          setIsSkipButtonVisible(false);
+          setExploreButtonDisabled(false);
+        }
+      } else {
+        setIsSkipButtonVisible(false);
+        setExploreButtonDisabled(false);
       }
     }
   }, [currentStepId, clickedStepId]);

@@ -96,7 +96,6 @@ const DesignMode = () => {
       updateChatbotInfo(partnerId, initSettings, chatbotId);
       postScript(partnerId, chatbotId)
       .then((res) => {
-        console.log(res);
         if (res.status === 201) {
           setIsModalVisible(false);
           // 최초 배포 시
