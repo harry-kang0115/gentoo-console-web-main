@@ -119,7 +119,7 @@ const Signup = () => {
     <div className={signupStyle.Signup__Container}>
       <div className={signupStyle.Signup__Wrap}>
         <div className={signupStyle.Signup__Header}>
-          <img src='/img/units/gentoo-symbol.png' width={56} height={56} alt='gentoo-symbol' />
+          <img src='/img/units/gentoo-symbol-v2.png' width={56} height={56} alt='gentoo-symbol' />
           <div className='spacing-24' />
           <p className='h4 fc-gray-700'>회원 정보를 입력해주세요</p>
           <div className='spacing-8' />

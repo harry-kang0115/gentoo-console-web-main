@@ -171,6 +171,11 @@
                 @extend .Tutorial__View__ImageContainer;
                 background: linear-gradient(180deg, #FDF7F5 0%, #FFD9CD 100%);
             }
+
+            &__shop {
+                @extend .Tutorial__View__ImageContainer;
+                background: linear-gradient(180deg, #F5FAFD 0%, #DFEDFA 100%);
+            }
         }
 
         &__Content {
@@ -378,5 +383,15 @@
         &:hover {
             background: $color-gray-100;
         }
+    }
+}
+
+.Toast {
+    &__Container {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
     }
 }

@@ -26,6 +26,7 @@ import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
 import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
+import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 
 const routes = [
   {
@@ -128,7 +129,9 @@ root.render(
   <Provider store={store}>
     <I18nProvider>
       <TanStackQueryProvider>
-        <RouterProvider router={router} />
+        <GlobalToastProvider>
+          <RouterProvider router={router} />
+        </GlobalToastProvider>
       </TanStackQueryProvider>
     </I18nProvider>
   </Provider>,
