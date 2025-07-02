@@ -120,7 +120,7 @@
 .Tutorial__View__Badge__completed {
   background: #d6eddc;
 }
-.Tutorial__View__ImageContainer, .Tutorial__View__ImageContainer__embed, .Tutorial__View__ImageContainer__guideline, .Tutorial__View__ImageContainer__custom, .Tutorial__View__ImageContainer__train {
+.Tutorial__View__ImageContainer, .Tutorial__View__ImageContainer__shop, .Tutorial__View__ImageContainer__embed, .Tutorial__View__ImageContainer__guideline, .Tutorial__View__ImageContainer__custom, .Tutorial__View__ImageContainer__train {
   width: 100%;
   min-width: 532px;
   height: 260px;
@@ -141,6 +141,9 @@
 .Tutorial__View__ImageContainer__embed {
   background: linear-gradient(180deg, #FDF7F5 0%, #FFD9CD 100%);
 }
+.Tutorial__View__ImageContainer__shop {
+  background: linear-gradient(180deg, #F5FAFD 0%, #DFEDFA 100%);
+}
 .Tutorial__View__Content {
   display: flex;
   width: 100%;
@@ -149,7 +152,6 @@
 }
 .Tutorial__View__CtaGroup {
   display: inline-flex;
-  width: -moz-fit-content;
   width: fit-content;
   align-items: center;
   gap: 8px;
@@ -179,7 +181,6 @@
 .Modal__Bubble__WrapWithBridge {
   position: relative;
   width: 378px;
-  height: -moz-fit-content;
   height: fit-content;
   background: transparent;
   display: flex;
@@ -315,4 +316,14 @@
 }
 .Modal__CloseButton:hover {
   background: #f6f6f6;
-}/*# sourceMappingURL=tutorial.module.css.map */
+}
+
+.Toast__Container {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+
+/*# sourceMappingURL=tutorial.module.css.map */
