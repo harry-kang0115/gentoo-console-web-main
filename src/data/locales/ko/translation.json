@@ -382,7 +382,7 @@
     "startChatConversion": "대화 시작률",
     "startChatConversionTip": "{대화 시작} / {플로팅 버튼 클릭}",
     "purchaseConversion": "구매 전환률",
-    "purchaseConversionTip": "{구매 수} / {추천 상품 수}",
+    "purchaseConversionTip": "{구매 전환} / {추천 상품}",
     "gentooImpressions": "젠투 노출",
     "chatEntries": "채팅창 유입",
     "chatSessions": "대화 세션",
