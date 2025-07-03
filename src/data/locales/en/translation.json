@@ -595,8 +595,8 @@
     }
   },
   "units": {
-    "day": "day",
-    "days": "days"
+    "day": " day",
+    "days": " days"
   },
   "other": {
     "zendesk": {
@@ -611,6 +611,10 @@
       "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray-en.png",
       "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble-en.png",
       "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray-en.png"
+    },
+    "deployPreview": {
+      "background": "/img/deployPreview/background-en.svg",
+      "backgroundMobile": "/img/deployPreview/background-mobile-en.svg"
     }
   }
 }

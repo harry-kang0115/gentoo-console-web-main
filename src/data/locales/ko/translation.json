@@ -377,7 +377,7 @@
     "productFunnelTip": "퍼널 데이터는 세션 단위로 계산됩니다. 세션 단위로 표시됩니다.",
     "sessionUnit": "세션 단위",
     "userUnit": "유저 단위",
-    "gentooClickRate": "젠투 클릭률",
+    "gentooClickRate": "젠투 버튼 클릭률",
     "gentooClickRateTip": "{플로팅 버튼 클릭} / {플로팅 버튼 노출}",
     "startChatConversion": "대화 시작률",
     "startChatConversionTip": "{대화 시작} / {플로팅 버튼 클릭}",
@@ -607,6 +607,10 @@
       "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray.png",
       "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble.png",
       "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray.png"
+    },
+    "deployPreview": {
+      "background": "/img/deployPreview/background.svg",
+      "backgroundMobile": "/img/deployPreview/background-mobile.svg"
     }
   }
 }
