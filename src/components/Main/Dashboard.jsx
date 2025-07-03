@@ -53,12 +53,12 @@ const Dashboard = () => {
   ];
   const dbBarGraphLTextContents = [
     {
-      title: t('dashboard.startChatConversion'),
-      description: t('dashboard.startChatConversionTip'),
+      title: t('dashboard.gentooClickRate'),
+      description: t('dashboard.gentooClickRateTip'),
     },
     {
-      title: t('dashboard.productClickConversion'),
-      description: t('dashboard.productClickConversionTip'),
+      title: t('dashboard.startChatConversion'),
+      description: t('dashboard.startChatConversionTip'),
     },
     { title: t('dashboard.purchaseConversion'), description: t('dashboard.purchaseConversionTip') },
   ];
