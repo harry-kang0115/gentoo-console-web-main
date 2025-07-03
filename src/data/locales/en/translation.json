@@ -604,5 +604,13 @@
         "subTitle": "Contact Team",
         "desc": "Need help with the console?"
     }
+  },
+  "imgSrc": {
+    "widgetSet": {
+      "floatingBubble": "/img/units/designmode-fb-dt-bubble-en.png",
+      "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray-en.png",
+      "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble-en.png",
+      "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray-en.png"
+    }
   }
 }

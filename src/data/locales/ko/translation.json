@@ -600,5 +600,13 @@
       "subTitle": "문의하기",
       "desc": "콘솔 사용에 도움이 필요하신가요?"
     }
+  },
+  "imgSrc": {
+    "widgetSet": {
+      "floatingBubble": "/img/units/designmode-fb-dt-bubble.png",
+      "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray.png",
+      "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble.png",
+      "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray.png"
+    }
   }
 }
