@@ -102,7 +102,6 @@ const DesignMode = () => {
           if (tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
             if (!isLoadingToastVisible) {
               showLoadingToast(t('general.infoMessage.deploying'), () => {
-                console.log('Deployment toast timed out after 5 minutes');
                 updateTutorialStatusMutation.mutate({
                   partnerId,
                   stepTitle: "Deployed",
