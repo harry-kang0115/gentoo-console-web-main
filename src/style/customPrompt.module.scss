@@ -1,4 +1,5 @@
 @use './guideVar.scss' as *;
+@use './global.scss' as *;
 
 .CustomPrompt {
     &__Container {
@@ -97,5 +98,148 @@
         color: #222;
         margin: 0;
         text-align: left;
+    }
+}
+
+.GuidelineContainer {
+
+    &__Wrap {
+        width: 100%;
+        height: 100%;
+        flex-grow: 1;
+        flex-shrink: 1;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__BasicSettings {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: $spacing12;
+
+        &__Body {
+            display: flex;
+            align-items: center;
+            gap: $spacing8;
+            width: 100%;
+        }
+    }
+
+    &__GuidelineSettings {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: $spacing12;
+
+        &__Head {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $spacing12;
+
+            &__Text {
+                display: flex;
+                align-items: center;
+            }
+
+            &__Stuff {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        &__FilterWrap {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+        }
+
+        &__Filter {
+            display: inline-flex;
+            padding: $spacing8 $spacing12;
+            align-items: center;
+            border-radius: 99px;
+
+            &__selected {
+                @extend .GuidelineContainer__GuidelineSettings__Filter;
+                background: $color-gray-200;
+                cursor: default;
+
+                p {
+                    @extend .h9;
+                    color: $color-gray-700;
+                }
+            }
+
+            &__default {
+                @extend .GuidelineContainer__GuidelineSettings__Filter;
+                background: $color-white;
+                cursor: pointer;
+
+                p {
+                    @extend .h9;
+                    color: $color-gray-500;
+                }
+
+                &:hover {
+                    background: $color-gray-200;
+                }
+            }
+        }
+
+        &__Body {
+            display: flex;
+        }
+    }
+}
+
+.BasicSettingItem {
+
+    &__Item {
+        width: 100%;
+        display: flex;
+        padding: $spacing16 $spacing24 $spacing16 $spacing16;
+        background: $color-white;
+        align-items: center;
+        border-radius: 8px;
+        gap: $spacing20;
+        cursor: pointer;
+
+        &__active {
+            @extend .BasicSettingItem__Item;
+            border: 1px solid $color-gray-200;
+            box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.10);
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
+
+        &__disabled {
+            @extend .BasicSettingItem__Item;
+            border: 1px dashed $color-gray-300;
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
+    }
+
+    &__TextWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing8;
+        flex: 1 0 0;
     }
 }

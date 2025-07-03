@@ -231,6 +231,7 @@
     "addPersonaIntro": "Introduce the persona of Gentoo.",
     "guidelines": "Guidelines",
     "addGuidelines": "Add Guidelines",
+    "guidelineTooltip": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineCount": "0/52",
     "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineDesc2": "",

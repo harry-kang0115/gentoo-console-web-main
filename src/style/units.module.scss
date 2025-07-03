@@ -1389,7 +1389,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+
+            &:hover {
+                background-color: $color-gray-600
+            }
         }
     }
 

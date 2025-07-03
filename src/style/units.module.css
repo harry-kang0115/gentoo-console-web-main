@@ -1149,7 +1149,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+}
+.SquaredAccodianList__Button__add:hover {
+  background-color: #666666;
 }
 .SquaredAccodianList__AccodianList__Container {
   width: 100%;
