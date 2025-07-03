@@ -41,9 +41,9 @@
 .Toast {
     &__Container {
         position: fixed;
-        bottom: 40px;
+        bottom: 80px;
         left: 50%;
-        transform: translateX(-50%);
+        transform: translateX(50%);
         z-index: 999;
     }
 }
@@ -113,7 +113,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     &__BasicSettings {
@@ -125,7 +125,7 @@
 
         &__Body {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: $spacing8;
             width: 100%;
         }
@@ -137,6 +137,7 @@
         width: 100%;
         align-items: flex-start;
         gap: $spacing12;
+        overflow-y: hidden;
 
         &__Head {
             display: flex;
@@ -199,6 +200,7 @@
 
         &__Body {
             display: flex;
+            overflow-y: hidden;
         }
     }
 }
@@ -241,5 +243,59 @@
         align-items: flex-start;
         gap: $spacing8;
         flex: 1 0 0;
+    }
+}
+
+.GuidelineList {
+
+    &__Wrap {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        gap: $spacing8;
+        overflow-y: auto;
+    }
+}
+
+.GuidelineItem {
+
+    &__Container {
+        display: flex;
+        padding: $spacing16 $spacing24 $spacing16 $spacing16;
+        gap: $spacing20;
+        align-items: center;
+        background: $color-white;
+        border-radius: 8px;
+        border: 1px solid $color-gray-200;
+        box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.02);
+        cursor: pointer;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+    }
+
+    &__Table {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing8;
+        flex: 1 0 0;
+
+        &__Head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: $spacing8;
+        }
+    }
+
+    &__Label {
+        display: inline-flex;
+        padding: $spacing4 $spacing8;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 8px;
+        background: $color-gray-200;
     }
 }

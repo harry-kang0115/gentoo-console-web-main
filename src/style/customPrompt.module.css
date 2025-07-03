@@ -508,9 +508,9 @@ path:focus {
 
 .Toast__Container {
   position: fixed;
-  bottom: 40px;
+  bottom: 80px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(50%);
   z-index: 999;
 }
 
@@ -575,7 +575,7 @@ path:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 .GuidelineContainer__BasicSettings {
   display: flex;
@@ -586,7 +586,7 @@ path:focus {
 }
 .GuidelineContainer__BasicSettings__Body {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   width: 100%;
 }
@@ -596,6 +596,7 @@ path:focus {
   width: 100%;
   align-items: flex-start;
   gap: 12px;
+  overflow-y: hidden;
 }
 .GuidelineContainer__GuidelineSettings__Head {
   display: flex;
@@ -644,6 +645,7 @@ path:focus {
 }
 .GuidelineContainer__GuidelineSettings__Body {
   display: flex;
+  overflow-y: hidden;
 }
 
 .BasicSettingItem__Item, .BasicSettingItem__Item__disabled, .BasicSettingItem__Item__active {
@@ -675,6 +677,50 @@ path:focus {
   align-items: flex-start;
   gap: 8px;
   flex: 1 0 0;
+}
+
+.GuidelineList__Wrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.GuidelineItem__Container {
+  display: flex;
+  padding: 16px 24px 16px 16px;
+  gap: 20px;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #efefef;
+  box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+}
+.GuidelineItem__Container:hover {
+  background: #f6f6f6;
+}
+.GuidelineItem__Table {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 0 0;
+}
+.GuidelineItem__Table__Head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.GuidelineItem__Label {
+  display: inline-flex;
+  padding: 4px 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 8px;
+  background: #efefef;
 }
 
 /*# sourceMappingURL=customPrompt.module.css.map */
