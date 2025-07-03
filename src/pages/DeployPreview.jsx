@@ -3,8 +3,10 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchDesignModeSetting } from '../apis/services/create/api';
 import deployPreviewStyle from '../style/deployPreview.module.css';
+import { useTranslation } from 'react-i18next';
 
 const DeployPreview = () => {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const shopId = sessionStorage.getItem('sid');
   const isMobile = searchParams.get('isMobile') === 'true';
@@ -28,7 +30,7 @@ const DeployPreview = () => {
       {isLoading ? null : isMobile ? (
         <div className={deployPreviewStyle.Mobile__Container}>
           <img
-            src='/img/deployPreview/background-mobile.png'
+            src={t('imgSrc.deployPreview.backgroundMobile')}
             className={deployPreviewStyle.Mobile__Background}
             alt='background'
           />
@@ -42,8 +44,8 @@ const DeployPreview = () => {
             <img
               src={
                 selectedAvatar?.type === 'GENTOO'
-                  ? '/img/units/designmode-fb-mb-bubble.png'
-                  : '/img/units/designmode-fb-mb-bubble-gray.png'
+                  ? t('imgSrc.widgetSet.floatingBubbleMobile')
+                  : t('imgSrc.widgetSet.floatingBubbleMobileGray')
               }
               alt='gentoo-floating-preview'
               width={140}
@@ -76,7 +78,7 @@ const DeployPreview = () => {
       ) : (
         <div className={deployPreviewStyle.Desktop__Container}>
           <img
-            src='/img/deployPreview/background.svg'
+            src={t('imgSrc.deployPreview.background')}
             className={deployPreviewStyle.Desktop__Background}
             alt='background'
           />
@@ -90,8 +92,8 @@ const DeployPreview = () => {
             <img
               src={
                 selectedAvatar?.type === 'GENTOO'
-                  ? '/img/units/designmode-fb-dt-bubble.png'
-                  : '/img/units/designmode-fb-dt-bubble-gray.png'
+                  ? t('imgSrc.widgetSet.floatingBubble')
+                  : t('imgSrc.widgetSet.floatingBubbleGray')
               }
               alt='gentoo-floating-preview'
               width={180}
