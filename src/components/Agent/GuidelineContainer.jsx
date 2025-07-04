@@ -365,6 +365,7 @@ const GuildlineList = (props) => {
     const handleScroll = () => {
       if (guidelineListRef.current) {
         const { scrollTop, scrollHeight, clientHeight } = guidelineListRef.current;
+        console.log(scrollTop, scrollHeight, clientHeight);
         if (scrollHeight === clientHeight) {
           setIsAtTop(true);
           setIsAtBottom(true);
@@ -377,12 +378,13 @@ const GuildlineList = (props) => {
       }
     };
 
-    if (guidelineListRef.current) {
+    const currentRef = guidelineListRef.current;
+    if (currentRef) {
       handleScroll();
-      guidelineListRef.current.addEventListener('scroll', handleScroll);
+      currentRef.addEventListener('scroll', handleScroll);
       
       return () => {
-        guidelineListRef.current.removeEventListener('scroll', handleScroll);
+        currentRef.removeEventListener('scroll', handleScroll);
       };
     }
   }, [items])
