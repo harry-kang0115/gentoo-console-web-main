@@ -129,13 +129,13 @@ export function useTutorialData(partnerId, partnerType) {
   useEffect(() => {
     // update training status to tutorial status
     if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
+
       //console.log('useTutorialData tutorialQuery.data', tutorialQuery.data);
       //console.log('useTutorialData trainingQuery.data', trainingQuery.data);
+
       const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
       const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
       const firstStep = tutorialQuery.data.steps[0];
-      //console.log('trainQstatus', trainQstatus);
-      //console.log('tutQstatus', tutQstatus);
       
       if (firstStep.stepTitle && firstStep.stepSeq === 1) {
         if (trainQstatus === 'pending' && tutQstatus !== 'notStarted') {
