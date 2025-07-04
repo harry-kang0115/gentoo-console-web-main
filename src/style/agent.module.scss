@@ -94,7 +94,7 @@
     &__Container {
         width: 100%;
         height: 100%;
-        min-height: 100%;
+        min-height: 580px;
         background: $color-white;
         display: flex;
         flex-direction: row;
@@ -106,6 +106,7 @@
         max-width: calc(1044px + 32px * 2);
         border-radius: 10px;
         padding: $spacing32;
+        gap: $spacing32;
 
         // 애니메이션 부드럽게
         transition: all 1s cubic-bezier(0.4,0,0.2,1);
@@ -146,7 +147,7 @@
         // transition: all 0.7s cubic-bezier(0.4,0,0.2,1);
         // overflow: hidden;
         min-width: 0;
-        width: 160%;
+        //width: 160%;
         height: 100%;
         position: relative;
         display: flex;
@@ -160,12 +161,14 @@
         transform: translateX(0);
     }
     &__Pane--center {
-        flex: 1 1 0;
-        min-width: 448px;
+        flex-shrink: 0;
+        width: 470px;
+        padding: 0 40px;
         z-index: 1;
         display: flex;
-        // align-items: stretch;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
     }
     &__Pane--right {
         flex: 2 1 0;
@@ -197,11 +200,11 @@
     }
     // center 패널 애니메이션
     &__Pane--center-user {
-        transform: translateX(10%);
+        //transform: translateX(10%);
         transition: transform 0.4s ease-in-out;
     }
     &__Pane--center-admin {
-        transform: translateX(-10%);
+        //transform: translateX(-10%);
         transition: transform 0.4s ease-in-out;
     }
 }
