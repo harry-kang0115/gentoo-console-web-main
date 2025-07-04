@@ -651,13 +651,17 @@ path:focus {
 }
 
 .BasicSettingItem__Item, .BasicSettingItem__Item__disabled, .BasicSettingItem__Item__active {
-  width: 100%;
+  width: calc(50% - 4px);
   display: flex;
   padding: 16px 24px 16px 16px;
   background: #ffffff;
   align-items: center;
   border-radius: 8px;
   gap: 20px;
+  height: 74px;
+  min-height: 74px;
+  max-height: 74px;
+  flex: 1 1 0;
   cursor: pointer;
 }
 .BasicSettingItem__Item__active {
@@ -678,6 +682,8 @@ path:focus {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  width: 100%;
+  overflow: hidden;
   flex: 1 0 0;
 }
 
@@ -743,6 +749,10 @@ path:focus {
 
 .GuidelineItem__Container {
   display: flex;
+  width: 100%;
+  height: 79px;
+  min-height: 79px;
+  max-height: 79px;
   padding: 16px 24px 16px 16px;
   gap: 20px;
   align-items: center;
@@ -750,6 +760,7 @@ path:focus {
   border-radius: 8px;
   border: 1px solid #efefef;
   box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
   cursor: pointer;
 }
 .GuidelineItem__Container:hover {
@@ -760,6 +771,8 @@ path:focus {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  width: 100%;
+  overflow: hidden;
   flex: 1 0 0;
 }
 .GuidelineItem__Table__Head {

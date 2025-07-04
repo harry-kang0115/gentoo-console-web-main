@@ -33,6 +33,32 @@ const GuidelineContainer = (props) => {
     id: null,
     type: null,
   });
+  
+  const lastToastTrigger = useRef(null);
+
+  // Track which toast was most recently triggered
+  useEffect(() => {
+    if (isDeletedToastVisible) {
+      lastToastTrigger.current = 'delete';
+    }
+  }, [isDeletedToastVisible]);
+
+  useEffect(() => {
+    if (isUpdatedToastVisible) {
+      lastToastTrigger.current = 'update';
+    }
+  }, [isUpdatedToastVisible]);
+
+  // 토스트 겹치는 경우 handling
+  useEffect(() => {
+    if (isDeletedToastVisible && isUpdatedToastVisible) {
+      if (lastToastTrigger.current === 'delete') {
+        setIsUpdatedToastVisible(false);
+      } else {
+        setIsDeletedToastVisible(false);
+      }
+    }
+  }, [isDeletedToastVisible, isUpdatedToastVisible, setIsUpdatedToastVisible]);
 
   const openDeleteModal = () => {
     setIsDeleteModalVisible(true);
@@ -66,10 +92,7 @@ const GuidelineContainer = (props) => {
     setIsOverGuidelineCountLimit(totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total);
   }, [totalGuidelineCount]);
 
-  // debug log
-  useEffect(() => {
-    console.log(guidelines);
-    
+  useEffect(() => {    
     if (!guidelines) {
       return;
     }
@@ -97,7 +120,6 @@ const GuidelineContainer = (props) => {
       
     setProductCsGuildlines(newProductCsGuildlines);
     
-    // Update filtered guidelines based on current filter
     if (selectedFilter === 0) {
       setFilteredGuidelines(newProductCsGuildlines);
     } else if (selectedFilter === 1) {
@@ -110,9 +132,9 @@ const GuidelineContainer = (props) => {
     setFilterList([{
       id: 0, name: 'All', visible: true
     }, {
-      id: 1, name: 'Instruction', visible: newProductPromptCount > 0
+      id: 1, name: 'Instruction', visible: ((newProductPromptCount > 0) && (newCustomerServicePromptCount > 0))
     }, {
-      id: 2, name: 'FAQ', visible: newCustomerServicePromptCount > 0
+      id: 2, name: 'FAQ', visible: ((newProductPromptCount > 0) && (newCustomerServicePromptCount > 0))
     }]);
   }, [guidelines, selectedFilter]);
 
@@ -240,26 +262,24 @@ const GuidelineContainer = (props) => {
         </div>
       </div>
       {isDeletedToastVisible && (
-        <div className={customPromptStyle.Toast__Container}>
-          <Toast
-            status={'success'}
-            message={t('customPrompt.deleteSuccess')}
-            isLinkable={false}
-            isVisible={isDeletedToastVisible}
-            setIsVisible={setIsDeletedToastVisible}
-          />
-        </div>
+        <Toast
+          status={'success'}
+          message={t('customPrompt.deleteSuccess')}
+          isLinkable={false}
+          hasCloseButton={false}
+          isVisible={isDeletedToastVisible}
+          setIsVisible={setIsDeletedToastVisible}
+        />
       )}
       {isUpdatedToastVisible && (
-        <div className={customPromptStyle.Toast__Container}>
-          <Toast
-            status={'success'}
-            message={t('customPrompt.changeApplied')}
-            isLinkable={false}
-            isVisible={isUpdatedToastVisible}
-            setIsVisible={setIsUpdatedToastVisible}
-          />
-        </div>
+        <Toast
+          status={'success'}
+          message={t('customPrompt.changeApplied')}
+          isLinkable={false}
+          hasCloseButton={false}
+          isVisible={isUpdatedToastVisible}
+          setIsVisible={setIsUpdatedToastVisible}
+        />
       )}
       {isDeleteModalVisible && deleteTargetGuideline.id && (
           <ConfirmModal
@@ -294,7 +314,7 @@ const BasicSettingItem = (props) => {
         <p className={`h8 ${hasContent ? 'fc-gray-800' : 'fc-gray-500'}`}>
           {title}
         </p>
-        <p className='h10 fc-gray-500'>
+        <p className='h10 fc-gray-500' style={{ width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {hasContent
             ? contentSlice
             : `${title === t('customPrompt.companyIntro') ? t('customPrompt.addCompanyIntro') : title === t('customPrompt.persona') ? t('customPrompt.addPersonaIntro') : t('customPrompt.addGuidelines')}`}
@@ -335,7 +355,7 @@ const GuildlineItem = (props) => {
           {title}
           </p>
         </div>
-        <p className='h10 fc-gray-500'>
+        <p className='h10 fc-gray-500' style={{ width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {content}
         </p>
       </div>
@@ -365,7 +385,6 @@ const GuildlineList = (props) => {
     const handleScroll = () => {
       if (guidelineListRef.current) {
         const { scrollTop, scrollHeight, clientHeight } = guidelineListRef.current;
-        console.log(scrollTop, scrollHeight, clientHeight);
         if (scrollHeight === clientHeight) {
           setIsAtTop(true);
           setIsAtBottom(true);

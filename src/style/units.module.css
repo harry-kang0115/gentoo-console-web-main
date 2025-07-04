@@ -1,6 +1,21 @@
-.Toast__Container {
+.Toast__Container, .Toast__Container__exiting, .Toast__Container__visible, .Toast__Container__entering {
   width: fit-content;
   height: fit-content;
+  position: fixed;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  z-index: 10000;
+}
+.Toast__Container__entering {
+  animation: slideIn 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+.Toast__Container__visible {
+  bottom: 80px;
+}
+.Toast__Container__exiting {
+  bottom: 80px;
+  animation: slideOut 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
 }
 .Toast__Background {
   width: fit-content;
@@ -10,6 +25,7 @@
   border-radius: 10px;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: nowrap;
   box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
 }
@@ -36,6 +52,22 @@
   min-width: fit-content;
 }
 
+@keyframes slideIn {
+  from {
+    bottom: -80px;
+  }
+  to {
+    bottom: 80px;
+  }
+}
+@keyframes slideOut {
+  from {
+    bottom: 80px;
+  }
+  to {
+    bottom: -80px;
+  }
+}
 .CustomTooltip__Wrap {
   position: relative;
 }

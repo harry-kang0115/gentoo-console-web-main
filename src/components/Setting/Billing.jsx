@@ -329,7 +329,7 @@ const Billing = () => {
         )}
       </div>
       {isToastVisible && !billingLoadingSuccess ? (
-        <div className={style.Toast__Container}>
+        //<div className={style.Toast__Container}>
           <Toast
             status={'error'}
             message={t('settings.billing.updatePaymentMethodFailed')}
@@ -337,9 +337,9 @@ const Billing = () => {
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
           />
-        </div>
+        //</div>
       ) : isToastVisible && billingLoadingSuccess ? (
-        <div className={style.Toast__Container}>
+        //<div className={style.Toast__Container}>
           <Toast
             status={'success'}
             message={t('settings.billing.updatePaymentMethodSuccess')}
@@ -347,10 +347,10 @@ const Billing = () => {
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
           />
-        </div>
+        //</div>
       ) : null}{' '}
       {isDownloadToastVisible && invoiceDownloaded ? (
-        <div className={style.Toast__Container}>
+        //<div className={style.Toast__Container}>
           <Toast
             status={'success'}
             message={t('settings.billing.downloadInvoiceSuccess')}
@@ -358,7 +358,7 @@ const Billing = () => {
             isVisible={isDownloadToastVisible}
             setIsVisible={setIsDownloadToastVisible}
           />
-        </div>
+        //</div>
       ) : null}
     </div>
   );

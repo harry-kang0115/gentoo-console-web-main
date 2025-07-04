@@ -290,7 +290,7 @@ const DesignMode = () => {
       )}
       <div className={designModeStyle.DesignMode__Container}>
         {isToastVisible && (
-          <div className={designModeStyle.Toast__Container}>
+          //<div className={designModeStyle.Toast__Container}>
             <Toast
               status={'success'}
               message={t('general.infoMessage.saveSuccess')}
@@ -298,11 +298,11 @@ const DesignMode = () => {
               isVisible={isToastVisible}
               setIsVisible={setIsToastVisible}
             />
-          </div>
+          //</div>
         )}
 
         {isErrorToastVisible && (
-          <div className={designModeStyle.Toast__Container}>
+          //<div className={designModeStyle.Toast__Container}>
             <Toast
               status={'error'}
               message={t('general.infoMessage.deployError')}
@@ -312,7 +312,7 @@ const DesignMode = () => {
               linkText={t('general.toast.contactSupport')}
               handleLinkClick={handleContactSupportLinkClick}
             />
-          </div>
+          //</div>
         )}
         <div className={designModeStyle.DesignMode__InterfaceSetting}>
           <TopAccodian
