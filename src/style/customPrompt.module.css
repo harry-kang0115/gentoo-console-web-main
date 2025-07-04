@@ -510,7 +510,7 @@ path:focus {
   position: fixed;
   bottom: 80px;
   left: 50%;
-  transform: translateX(50%);
+  transform: translateX(-50%);
   z-index: 999;
 }
 
@@ -774,12 +774,14 @@ path:focus {
   width: 100%;
   overflow: hidden;
   flex: 1 0 0;
+  width: 100%;
 }
 .GuidelineItem__Table__Head {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  width: 100%;
 }
 .GuidelineItem__Label {
   display: inline-flex;

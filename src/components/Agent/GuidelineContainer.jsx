@@ -276,7 +276,7 @@ const GuidelineContainer = (props) => {
           status={'success'}
           message={t('customPrompt.changeApplied')}
           isLinkable={false}
-          hasCloseButton={false}
+          hasCloseButton={true}
           isVisible={isUpdatedToastVisible}
           setIsVisible={setIsUpdatedToastVisible}
         />
@@ -351,7 +351,7 @@ const GuildlineItem = (props) => {
               {convertGuidelineTypeOptions(type)}
             </p>
           </div>
-          <p className='h8 fc-gray-800'>
+          <p className='h8 fc-gray-800' style={{ width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {title}
           </p>
         </div>

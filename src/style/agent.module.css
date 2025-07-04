@@ -113,7 +113,6 @@
   flex: 2 1 0;
   max-width: 600px;
   z-index: 2;
-  transform: translateX(0);
 }
 .AgentBuilder__Pane--center {
   flex-shrink: 0;
@@ -129,7 +128,6 @@
   flex: 2 1 0;
   max-width: 600px;
   z-index: 2;
-  transform: translateX(0);
 }
 .AgentBuilder__Pane--hidden--left, .AgentBuilder__Pane--hidden--right {
   flex: 0 0 0;
@@ -144,7 +142,6 @@
 }
 .AgentBuilder__Pane--visible {
   opacity: 1;
-  transform: translateX(0%);
   pointer-events: auto;
   transition: all 0.4s ease-in-out;
 }

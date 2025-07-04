@@ -158,7 +158,7 @@
         max-width: 600px;
         // min-width: 320px;
         z-index: 2;
-        transform: translateX(0);
+        //transform: translateX(0);
     }
     &__Pane--center {
         flex-shrink: 0;
@@ -175,7 +175,7 @@
         max-width: 600px;
         // min-width: 320px;
         z-index: 2;
-        transform: translateX(0);
+        //transform: translateX(0);
     }
     // 슬라이드 애니메이션 및 visibility
     &__Pane--hidden--left {
@@ -194,7 +194,7 @@
 
     &__Pane--visible {
         opacity: 1;
-        transform: translateX(0%);
+        //transform: translateX(0%);
         pointer-events: auto;
         transition: all 0.4s ease-in-out;
     }
