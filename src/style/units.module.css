@@ -1030,9 +1030,23 @@
   background: #f6f6f6;
   border: none;
   border-radius: 10px;
-  padding: 14px 16px;
+  padding: 16px 4px 16px 16px;
   font-family: "Pretendard", Arial, sans-serif;
   font-size: 16px;
+  overflow-y: auto;
+}
+.SquaredAccodianList__Textarea::-webkit-scrollbar, .SquaredAccodianList__Textarea__disabled::-webkit-scrollbar {
+  width: 13px;
+}
+.SquaredAccodianList__Textarea::-webkit-scrollbar-thumb, .SquaredAccodianList__Textarea__disabled::-webkit-scrollbar-thumb {
+  background: #999999;
+  border: 4px solid #f6f6f6;
+  border-radius: 10px;
+}
+.SquaredAccodianList__Textarea::-webkit-scrollbar-track, .SquaredAccodianList__Textarea__disabled::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+  margin: 4px 0;
 }
 .SquaredAccodianList__Textarea::placeholder, .SquaredAccodianList__Textarea__disabled::placeholder {
   width: 100%;
@@ -1149,7 +1163,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+}
+.SquaredAccodianList__Button__add:hover {
+  background-color: #666666;
 }
 .SquaredAccodianList__AccodianList__Container {
   width: 100%;

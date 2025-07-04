@@ -1,4 +1,5 @@
 @use './guideVar.scss' as *;
+@use './global.scss' as *;
 
 .CustomPrompt {
     &__Container {
@@ -40,9 +41,9 @@
 .Toast {
     &__Container {
         position: fixed;
-        bottom: 40px;
+        bottom: 80px;
         left: 50%;
-        transform: translateX(-50%);
+        transform: translateX(50%);
         z-index: 999;
     }
 }
@@ -97,5 +98,268 @@
         color: #222;
         margin: 0;
         text-align: left;
+    }
+}
+
+.GuidelineContainer {
+
+    &__Wrap {
+        width: 100%;
+        height: 100%;
+        flex-grow: 1;
+        flex-shrink: 1;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    &__BasicSettings {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: $spacing12;
+
+        &__Body {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing8;
+            width: 100%;
+        }
+    }
+
+    &__GuidelineSettings {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: $spacing12;
+        overflow-y: hidden;
+
+        &__Head {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $spacing12;
+
+            &__Text {
+                display: flex;
+                align-items: center;
+            }
+
+            &__Stuff {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        &__FilterWrap {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+        }
+
+        &__Filter {
+            display: inline-flex;
+            padding: $spacing8 $spacing12;
+            align-items: center;
+            border-radius: 99px;
+
+            &__selected {
+                @extend .GuidelineContainer__GuidelineSettings__Filter;
+                background: $color-gray-200;
+                cursor: default;
+
+                p {
+                    @extend .h9;
+                    color: $color-gray-700;
+                }
+            }
+
+            &__default {
+                @extend .GuidelineContainer__GuidelineSettings__Filter;
+                background: $color-white;
+                cursor: pointer;
+
+                p {
+                    @extend .h9;
+                    color: $color-gray-500;
+                }
+
+                &:hover {
+                    background: $color-gray-200;
+                }
+            }
+        }
+
+        &__Body {
+            display: flex;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+    }
+}
+
+.BasicSettingItem {
+
+    &__Item {
+        width: 100%;
+        display: flex;
+        padding: $spacing16 $spacing24 $spacing16 $spacing16;
+        background: $color-white;
+        align-items: center;
+        border-radius: 8px;
+        gap: $spacing20;
+        cursor: pointer;
+
+        &__active {
+            @extend .BasicSettingItem__Item;
+            border: 1px solid $color-gray-200;
+            box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.10);
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
+
+        &__disabled {
+            @extend .BasicSettingItem__Item;
+            border: 1px dashed $color-gray-300;
+
+            &:hover {
+                background: $color-gray-100;
+            }
+        }
+    }
+
+    &__TextWrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing8;
+        flex: 1 0 0;
+    }
+}
+
+.GuidelineList {
+
+    &__Wrap {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        gap: $spacing8;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+            width: 11px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $color-gray-500;
+            border: 2px solid $color-white;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+    }
+
+    &__ContainerFade {
+        &__top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            flex-shrink: 0;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        &__bottom { 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            flex-shrink: 0;
+            background: linear-gradient(to top, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+            z-index: 10;
+            pointer-events: none;
+        }
+    }
+
+    &__Empty {
+        display: flex;
+        width: 100%;
+        padding: 80px 0px;
+        flex-direction: column;
+        align-items: center;
+        background: $color-white;
+        border-radius: 10px;
+        border: 1px dashed $color-gray-300;
+        cursor: pointer;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+
+        &__Button {
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+
+.GuidelineItem {
+
+    &__Container {
+        display: flex;
+        padding: $spacing16 $spacing24 $spacing16 $spacing16;
+        gap: $spacing20;
+        align-items: center;
+        background: $color-white;
+        border-radius: 8px;
+        border: 1px solid $color-gray-200;
+        box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.02);
+        cursor: pointer;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+    }
+
+    &__Table {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing8;
+        flex: 1 0 0;
+
+        &__Head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: $spacing8;
+        }
+    }
+
+    &__Label {
+        display: inline-flex;
+        padding: $spacing4 $spacing8;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 8px;
+        background: $color-gray-200;
     }
 }

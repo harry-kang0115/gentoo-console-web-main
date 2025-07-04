@@ -223,7 +223,7 @@ const TutorialModal = (props) => {
                                     key={step.stepId} 
                                     className={completedStepIds.includes(step.stepId) 
                                         ? style.Modal__Tab__done 
-                                        : (!completedStepIds.includes(1) && step.stepId !== 1)
+                                        : ((!completedStepIds.includes(1) && step.stepId !== 1) || (!completedStepIds.includes(3) && step.stepId === 4))
                                         ? style.Modal__Tab__disabled 
                                         : style.Modal__Tab__inProgress
                                     }

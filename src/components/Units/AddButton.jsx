@@ -1,6 +1,6 @@
 import unitsStyle from '../../style/units.module.css';
 
-const AddButton = ({ text, onClick, ...props }) => {
+const AddButton = ({ text, onClick, hasIcon = false, ...props }) => {
   return (
     <button
       type='button'
@@ -9,6 +9,12 @@ const AddButton = ({ text, onClick, ...props }) => {
       {...props}
     >
       {text && <p className='h8 fc-white'>{text}</p>}
+      {hasIcon && 
+        <>
+        <div className='spacing-2'/>
+        <img src={'/img/units/add-icon-white.png'} alt='add' width={16} height={16} />
+        </>
+      }
     </button>
   );
 };

@@ -1246,9 +1246,26 @@
         background: $color-gray-100;
         border: none;
         border-radius: 10px;
-        padding: 14px 16px;
+        padding: $spacing16 $spacing4 $spacing16 $spacing16;
         font-family: "Pretendard", Arial, sans-serif;
         font-size: 16px;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+            width: 13px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $color-gray-500;
+            border: 4px solid $color-gray-100;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+            margin: $spacing4 0;
+        }
 
         &::placeholder {
             width: 100%;
@@ -1389,7 +1406,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+
+            &:hover {
+                background-color: $color-gray-600
+            }
         }
     }
 

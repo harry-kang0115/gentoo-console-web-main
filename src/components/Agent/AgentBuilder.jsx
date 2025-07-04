@@ -71,6 +71,7 @@ export const AgentBuilder = () => {
     refetchOnWindowFocus: false,
   });
   const basicGuideline = guidelines?.basicSettingData;
+  const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
 
   // tutorial status check & update
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
@@ -256,6 +257,8 @@ export const AgentBuilder = () => {
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}
           setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
           setIsEditingGuideline={setIsEditingGuideline}
+          isUpdatedToastVisible={isUpdatedToastVisible}
+          setIsUpdatedToastVisible={setIsUpdatedToastVisible}
         />
       </div>
       {/* Center: ChatPreview */}
@@ -280,6 +283,7 @@ export const AgentBuilder = () => {
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}
           isEditingGuideline={isEditingGuideline}
           setIsEditingGuideline={setIsEditingGuideline}
+          setIsUpdatedToastVisible={setIsUpdatedToastVisible}
         />
       </div>
       {isPromptModalOpen && (
