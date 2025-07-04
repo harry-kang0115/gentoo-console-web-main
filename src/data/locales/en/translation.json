@@ -215,10 +215,12 @@
     "deletePromptDesc": "Once deleted, it cannot be recovered",
     "deletePromptBtn": "Delete",
     "deletePromptCancel": "Cancel",
+    "deleteSuccess": "Item deleted",
     "editPrompt": "Editing...",
     "editPromptDesc": "Editing another item. Please complete the edit and modify.",
     "editPromptBtn": "Confirm",
     "success": "Successfully updated",
+    "changeApplied": "Changes have been applied",
     "add": "Add",
     "companyContentPlaceholder": "Provide Gentoo with the basic information about your shop.",
     "personaContentPlaceholder": "Please enter the persona",
@@ -227,10 +229,11 @@
     "basicSettings": "Basic Settings",
     "companyIntro": "Store Description",
     "personaIntro": "Persona Settings",
-    "addCompanyIntro": " Provide Gentoo with the basic information about your shop.",
-    "addPersonaIntro": "Introduce the persona of Gentoo.",
+    "addCompanyIntro": "Add basic shop info",
+    "addPersonaIntro": "Add a persona",
     "guidelines": "Guidelines",
     "addGuidelines": "Add Guidelines",
+    "guidelineTooltip": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineCount": "0/52",
     "guidelineDesc1": "Gentoo Agent responds based on both uploaded product data, registered settings and guidelines, which are applied instantly and reflected in the chat on the right",
     "guidelineDesc2": "",
@@ -381,12 +384,12 @@
     "productFunnelTip": "Step-by-step journey from visiting the site to completing a purchase",
     "sessionUnit": "by Session",
     "userUnit": "by User",
+    "gentooClickRate": "Gentoo Click Rate",
+    "gentooClickRateTip": "{Gentoo Clicked} / {Gentoo Impressions}",
     "startChatConversion": "Start Chat Conversion",
-    "startChatConversionTip": "Conversion rate from users who opened the Gentoo chat to those who started a chat",
-    "productClickConversion": "Product Click Conversion",
-    "productClickConversionTip": "Conversion rate from product recommendations to clicks",
+    "startChatConversionTip": "{Chat Started} / {Gento Clicked}",
     "purchaseConversion": "Purchase Conversion",
-    "purchaseConversionTip": "Conversion rate from product clicks to purchases",
+    "purchaseConversionTip": "{Purchased} / {Recommended Products}",
     "gentooImpressions": "Gentoo Impressions",
     "chatEntries": "Chat Entries",
     "chatSessions": "Chat Sessions",
@@ -595,14 +598,26 @@
     }
   },
   "units": {
-    "day": "day",
-    "days": "days"
+    "day": " day",
+    "days": " days"
   },
   "other": {
     "zendesk": {
         "title": "Ask",
         "subTitle": "Contact Team",
         "desc": "Need help with the console?"
+    }
+  },
+  "imgSrc": {
+    "widgetSet": {
+      "floatingBubble": "/img/units/designmode-fb-dt-bubble-en.png",
+      "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray-en.png",
+      "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble-en.png",
+      "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray-en.png"
+    },
+    "deployPreview": {
+      "background": "/img/deployPreview/background-en.svg",
+      "backgroundMobile": "/img/deployPreview/background-mobile-en.svg"
     }
   }
 }

@@ -16,6 +16,7 @@ const Setting = () => {
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
+  const lang = localStorage.getItem('lang');
   const { hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const initializeState = sessionStorage.getItem('initializeState');
 
@@ -108,7 +109,7 @@ const Setting = () => {
     if (isLoadingToastVisible) {
       hideLoadingToast();
     }
-    navigate('/login');
+    navigate(`/login?lang=${lang}`);
   };
 
   return (

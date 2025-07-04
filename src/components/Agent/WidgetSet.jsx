@@ -113,8 +113,8 @@ export const PosCustom = (props) => {
                   src={
                     avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)?.type ===
                     'GENTOO'
-                      ? '/img/units/designmode-fb-mb-bubble.png'
-                      : '/img/units/designmode-fb-mb-bubble-gray.png'
+                      ? t('imgSrc.widgetSet.floatingBubbleMobile')
+                      : t('imgSrc.widgetSet.floatingBubbleMobileGray')
                   }
                   width={105}
                   height={46.5}
@@ -166,8 +166,8 @@ export const PosCustom = (props) => {
                   src={
                     avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)?.type ===
                     'GENTOO'
-                      ? '/img/units/designmode-fb-dt-bubble.png'
-                      : '/img/units/designmode-fb-dt-bubble-gray.png'
+                      ? t('imgSrc.widgetSet.floatingBubble')
+                      : t('imgSrc.widgetSet.floatingBubbleGray')
                   }
                   width={135}
                   style={

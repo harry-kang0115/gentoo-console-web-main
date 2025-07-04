@@ -477,7 +477,7 @@ const TutorialPage = () => {
       )
     }
     {isToastVisible && (
-      <div className={style.Toast__Container}>
+      //<div className={style.Toast__Container}>
         <Toast
           status={'warning'}
           message={t('general.toast.trainingError')}
@@ -485,7 +485,7 @@ const TutorialPage = () => {
           isVisible={isToastVisible}
           setIsVisible={setIsToastVisible}
         />
-      </div>
+      //</div>
     )}
     </>
   );

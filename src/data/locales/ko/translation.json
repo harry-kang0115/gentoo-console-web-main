@@ -211,10 +211,12 @@
     "deletePromptDesc": "삭제된 내용은 복구할 수 없습니다",
     "deletePromptBtn": "삭제하기",
     "deletePromptCancel": "취소",
+    "deleteSuccess": "항목이 삭제되었습니다",
     "editPrompt": "편집 중입니다.",
     "editPromptDesc": "다른 항목을 편집 중입니다. 편집을 완료하고 수정해주세요",
     "editPromptBtn": "확인",
     "success": "성공적으로 업데이트 되었습니다",
+    "changeApplied": "변경사항이 반영되었습니다",
     "add": "추가하기",
     "companyContentPlaceholder": "회사 소개를 입력해 주세요",
     "personaContentPlaceholder": "페르소나를 입력해 주세요",
@@ -228,6 +230,7 @@
     "guidelines": "가이드라인",
     "addGuidelines": "가이드라인을 추가해주세요",
     "guidelineCount": "0/52",
+    "guidelineTooltip": "젠투 에이전트는 상품 데이터와 기본 설정, 가이드라인을 참고하여 답변합니다. 기본 설정, 가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다",
     "guidelineDesc1": "젠투 에이전트는 상품 데이터와 기본 설정, 가이드라인을 참고하여 답변합니다",
     "guidelineDesc2": "기본 설정, 가이드라인을 등록하면 젠투 에이전트가 바로 학습하여 대화에 반영합니다",
     "addGuideline": "가이드라인 추가하기",
@@ -377,12 +380,12 @@
     "productFunnelTip": "퍼널 데이터는 세션 단위로 계산됩니다. 세션 단위로 표시됩니다.",
     "sessionUnit": "세션 단위",
     "userUnit": "유저 단위",
-    "startChatConversion": "채팅 시작 전환률",
-    "startChatConversionTip": "젠투 노출 횟수 대비 채팅 유입 수",
-    "productClickConversion": "상품 클릭률",
-    "productClickConversionTip": "대화 세션 수 대비 클릭 상품 수 (같은 상품을 여러 번 클릭해도 1회로 집계)",
+    "gentooClickRate": "젠투 버튼 클릭률",
+    "gentooClickRateTip": "{플로팅 버튼 클릭} / {플로팅 버튼 노출}",
+    "startChatConversion": "대화 시작률",
+    "startChatConversionTip": "{대화 시작} / {플로팅 버튼 클릭}",
     "purchaseConversion": "구매 전환률",
-    "purchaseConversionTip": "상품 클릭 수 대비 상품 구매 수",
+    "purchaseConversionTip": "{구매 전환} / {추천 상품}",
     "gentooImpressions": "젠투 노출",
     "chatEntries": "채팅창 유입",
     "chatSessions": "대화 세션",
@@ -599,6 +602,18 @@
       "title": "Ask",
       "subTitle": "문의하기",
       "desc": "콘솔 사용에 도움이 필요하신가요?"
+    }
+  },
+  "imgSrc": {
+    "widgetSet": {
+      "floatingBubble": "/img/units/designmode-fb-dt-bubble.png",
+      "floatingBubbleGray": "/img/units/designmode-fb-dt-bubble-gray.png",
+      "floatingBubbleMobile": "/img/units/designmode-fb-mb-bubble.png",
+      "floatingBubbleMobileGray": "/img/units/designmode-fb-mb-bubble-gray.png"
+    },
+    "deployPreview": {
+      "background": "/img/deployPreview/background.svg",
+      "backgroundMobile": "/img/deployPreview/background-mobile.svg"
     }
   }
 }

@@ -43,7 +43,16 @@ const options = [
 
 export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { editingPrompt, closePromptModal, updateGuidelineMutation, basicGuideline, isOverGuidelineCountLimit, isEditingGuideline, setIsEditingGuideline } = props;
+  const { 
+    editingPrompt, 
+    closePromptModal, 
+    updateGuidelineMutation, 
+    basicGuideline, 
+    isOverGuidelineCountLimit, 
+    isEditingGuideline, 
+    setIsEditingGuideline, 
+    setIsUpdatedToastVisible 
+  } = props;
   const [promptInput, setPromptInput] = useState(() => ({
     id: editingPrompt?.id,
     type: editingPrompt?.type,
@@ -136,6 +145,7 @@ export const GuidelineEditor = (props) => {
       prevIntroducton: basicGuideline?.introduction,
       prevPersona: basicGuideline?.persona,
     });
+    setIsUpdatedToastVisible(true);
   };
 
   const handleChangePromptType = (type) => {
@@ -287,7 +297,7 @@ const TemplateGuidelineEditor = (props) => {
         id={CONFIG.condition.label}
         value={isOverGuidelineCountLimit && !isEditingGuideline ? '' : promptInput?.condition}
         className={`${unitsStyle.SquaredAccodianList__Textarea} ${isOverGuidelineCountLimit && !isEditingGuideline ? unitsStyle.SquaredAccodianList__Textarea__disabled : ''}`}
-        style={{ height: '45px', resize: 'none' }}
+        style={{ height: '45px', resize: 'none', padding: '13px 16px' }}
         onChange={handleChangeEditorTextArea}
         maxLength='100'
         onBlur={() => handleSendGuidelineUpdate(promptInput)}
