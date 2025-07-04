@@ -646,6 +646,8 @@ path:focus {
 .GuidelineContainer__GuidelineSettings__Body {
   display: flex;
   overflow-y: hidden;
+  position: relative;
+  width: 100%;
 }
 
 .BasicSettingItem__Item, .BasicSettingItem__Item__disabled, .BasicSettingItem__Item__active {
@@ -685,6 +687,58 @@ path:focus {
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
+}
+.GuidelineList__Wrap::-webkit-scrollbar {
+  width: 11px;
+}
+.GuidelineList__Wrap::-webkit-scrollbar-thumb {
+  background: #999999;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+}
+.GuidelineList__Wrap::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+.GuidelineList__ContainerFade__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, rgb(255, 255, 255), rgba(255, 255, 255, 0));
+  z-index: 10;
+  pointer-events: none;
+}
+.GuidelineList__ContainerFade__bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  flex-shrink: 0;
+  background: linear-gradient(to top, rgb(255, 255, 255), rgba(255, 255, 255, 0));
+  z-index: 10;
+  pointer-events: none;
+}
+.GuidelineList__Empty {
+  display: flex;
+  width: 100%;
+  padding: 80px 0px;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px dashed #e1e1e1;
+  cursor: pointer;
+}
+.GuidelineList__Empty:hover {
+  background: #f6f6f6;
+}
+.GuidelineList__Empty__Button {
+  display: flex;
+  align-items: center;
 }
 
 .GuidelineItem__Container {

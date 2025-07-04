@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.css';
@@ -42,29 +42,25 @@ const GuidelineContainer = (props) => {
     setDeleteTargetGuideline({ id, type });
   };
 
-  const basicSettingData = guidelines?.basicSettingData;
-  const introductionGuildline = guidelines?.basicSettingData?.introduction;
-  const personaGuildline = guidelines?.basicSettingData?.persona;
-  const productGuildlines = guidelines?.productSettingData.sort((a, b) => b.id.localeCompare(a.id));
-  const productPromptCount = productGuildlines?.length || 0;
-  const customerServiceGuildlines = guidelines?.customerServiceSettingData.sort((a, b) =>
-    b.id.localeCompare(a.id),
-  );
-  const customerServicePromptCount = customerServiceGuildlines?.length || 0;
-  const totalGuidelineCount = productPromptCount + customerServicePromptCount;
+  const [basicSettingData, setBasicSettingData] = useState(null);
+  const [introductionGuildline, setIntroductionGuildline] = useState('');
+  const [personaGuildline, setPersonaGuildline] = useState('');
+  const [productGuildlines, setProductGuildlines] = useState([]);
+  const [customerServiceGuildlines, setCustomerServiceGuildlines] = useState([]);
+  const [productPromptCount, setProductPromptCount] = useState(0);
+  const [customerServicePromptCount, setCustomerServicePromptCount] = useState(0);
+  const [totalGuidelineCount, setTotalGuidelineCount] = useState(0);
+  const [productCsGuildlines, setProductCsGuildlines] = useState([]);
   // const isOverGuidelineCountLimit = totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total;
-  const productCsGuildlines = productGuildlines
-    ?.concat(customerServiceGuildlines)
-    ?.sort((a, b) => b.id.localeCompare(a.id));
   const [filterList, setFilterList] = useState([{
     id: 0, name: 'All', visible: true
   }, {
-    id: 1, name: 'Instruction', visible: productPromptCount > 0
+    id: 1, name: 'Instruction', visible: false
   }, {
-    id: 2, name: 'FAQ', visible: customerServicePromptCount > 0
+    id: 2, name: 'FAQ', visible: false
   }]);
   const [selectedFilter, setSelectedFilter] = useState(0);
-  const [filteredGuidelines, setFilteredGuidelines] = useState(productCsGuildlines);
+  const [filteredGuidelines, setFilteredGuidelines] = useState([]);
 
   useEffect(() => {
     setIsOverGuidelineCountLimit(totalGuidelineCount >= LIMIT_PROMPT_AMOUNT.total);
@@ -73,17 +69,52 @@ const GuidelineContainer = (props) => {
   // debug log
   useEffect(() => {
     console.log(guidelines);
-  }, [guidelines]);
-
-  useEffect(() => {
-    if (selectedFilter === 0) {
-      setFilteredGuidelines(productCsGuildlines);
-    } else if (selectedFilter === 1) {
-      setFilteredGuidelines(productGuildlines);
-    } else if (selectedFilter === 2) {
-      setFilteredGuidelines(customerServiceGuildlines);
+    
+    if (!guidelines) {
+      return;
     }
-  }, [selectedFilter]);
+    
+    setBasicSettingData(guidelines?.basicSettingData);
+    setIntroductionGuildline(guidelines?.basicSettingData?.introduction);
+    setPersonaGuildline(guidelines?.basicSettingData?.persona);
+    
+    const newProductGuildlines = guidelines?.productSettingData?.sort((a, b) => b.id.localeCompare(a.id)) || [];
+    const newCustomerServiceGuildlines = guidelines?.customerServiceSettingData?.sort((a, b) => b.id.localeCompare(a.id)) || [];
+    
+    setProductGuildlines(newProductGuildlines);
+    setCustomerServiceGuildlines(newCustomerServiceGuildlines);
+    
+    const newProductPromptCount = newProductGuildlines.length;
+    const newCustomerServicePromptCount = newCustomerServiceGuildlines.length;
+    
+    setProductPromptCount(newProductPromptCount);
+    setCustomerServicePromptCount(newCustomerServicePromptCount);
+    setTotalGuidelineCount(newProductPromptCount + newCustomerServicePromptCount);
+    
+    const newProductCsGuildlines = newProductGuildlines
+      .concat(newCustomerServiceGuildlines)
+      .sort((a, b) => b.id.localeCompare(a.id));
+      
+    setProductCsGuildlines(newProductCsGuildlines);
+    
+    // Update filtered guidelines based on current filter
+    if (selectedFilter === 0) {
+      setFilteredGuidelines(newProductCsGuildlines);
+    } else if (selectedFilter === 1) {
+      setFilteredGuidelines(newProductGuildlines);
+    } else if (selectedFilter === 2) {
+      setFilteredGuidelines(newCustomerServiceGuildlines);
+    }
+    
+    // Update filter visibility
+    setFilterList([{
+      id: 0, name: 'All', visible: true
+    }, {
+      id: 1, name: 'Instruction', visible: newProductPromptCount > 0
+    }, {
+      id: 2, name: 'FAQ', visible: newCustomerServicePromptCount > 0
+    }]);
+  }, [guidelines, selectedFilter]);
 
   const handleDeleteGuidelineClick = (deleteTarget) => {
     const isBasicGuideline = deleteTarget.type === 'company' || deleteTarget.type === 'persona';
@@ -326,56 +357,78 @@ const GuildlineItem = (props) => {
 const GuildlineList = (props) => {
   const { items, openPromptModal, onClickGuildline, onClickDeleteButton, setIsEditingGuideline } = props;
   const { t } = useTranslation();
+  const guidelineListRef = useRef(null);
+  const [isAtTop, setIsAtTop] = useState(true);
+  const [isAtBottom, setIsAtBottom] = useState(false);
 
-  if (!items || items.length === 0) {
-    return (
-      <div
-        className='bg-hover-gray'
-        style={{
-          width: '100%',
-          minWidth: '170px',
-          border: '1px dashed #E0E0E0',
-          borderRadius: '8px',
-          padding: '0',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '8px',
-          cursor: 'pointer',
-        }}
-        onClick={openPromptModal}
-      >
-        <p className='h10 fc-gray-500' style={{ fontWeight: 'bold' }}>
-          {t('customPrompt.addGuidelines')}
-        </p>
-        <img
-          src='/img/units/add-icon-gray.png'
-          width={20}
-          height={20}
-          alt='add-guideline'
-          style={{ opacity: 0.5 }}
-        />
-      </div>
-    );
-  }
+  useEffect(() => {
+    const handleScroll = () => {
+      if (guidelineListRef.current) {
+        const { scrollTop, scrollHeight, clientHeight } = guidelineListRef.current;
+        if (scrollHeight === clientHeight) {
+          setIsAtTop(true);
+          setIsAtBottom(true);
+          return;
+        }
+        const atTop = scrollTop <= 1;
+        setIsAtTop(atTop);
+        const atBottom = scrollTop + clientHeight >= scrollHeight - 1;
+        setIsAtBottom(atBottom);
+      }
+    };
+
+    if (guidelineListRef.current) {
+      handleScroll();
+      guidelineListRef.current.addEventListener('scroll', handleScroll);
+      
+      return () => {
+        guidelineListRef.current.removeEventListener('scroll', handleScroll);
+      };
+    }
+  }, [items])
 
   return (
-    <div className={customPromptStyle.GuidelineList__Wrap}>
-      {items.map((item) => (
-          <GuildlineItem
-            key={item.id}
-            type={item.type}
-            title={item.condition}
-            content={item.answer}
-            onClickGuildline={() => {
-              setIsEditingGuideline(true);
-              onClickGuildline(item);
-            }}
-            onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
-            setIsEditingGuideline={setIsEditingGuideline}
-          />
-      ))}
+    <div 
+      className={customPromptStyle.GuidelineList__Wrap}
+      ref={guidelineListRef}
+    >
+      {(!items || items.length === 0) ? (
+        <div 
+          className={customPromptStyle.GuidelineList__Empty}
+          onClick={openPromptModal}
+        >
+          <img src='/img/units/empty.png' alt='empty-icon' width={64} height={33} />
+          <div className='spacing-4' />
+          <p className='h7 fc-gray-500'>No Guidelines found</p>
+          <div className='spacing-12' />
+          <div className={customPromptStyle.GuidelineList__Empty__Button}>
+            <p className='h6 fc-gray-500'>
+              {t('customPrompt.addGuidelines')}
+            </p>
+            <div className='spacing-2' />
+            <img src='/img/units/add-icon-gray.png' alt='add-icon' width={16} height={16} />
+          </div>
+        </div>
+      ) : (
+        <>
+        {items.map((item) => (
+            <GuildlineItem
+              key={item.id}
+              type={item.type}
+              title={item.condition}
+              content={item.answer}
+              onClickGuildline={() => {
+                setIsEditingGuideline(true);
+                onClickGuildline(item);
+              }}
+              onClickDeleteButton={() => onClickDeleteButton(item.id, item.type)}
+              setIsEditingGuideline={setIsEditingGuideline}
+            />
+        ))}
+        {!isAtTop && <div className={customPromptStyle.GuidelineList__ContainerFade__top} />}
+        {!isAtBottom && <div className={customPromptStyle.GuidelineList__ContainerFade__bottom} />}
+        </>
+    )}
     </div>
   );
 };
