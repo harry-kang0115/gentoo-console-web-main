@@ -407,6 +407,7 @@
     "searchInput": "Search Input",
     "downloadData": "Download Data",
     "chatList": "Chat List",
+    "chatSessionList": "Chat Session List",
     "totalCount": "Total {{count}}",
     "dialogueCount": "Total {{count}} dialogues",
     "lastChat": "Last Chat",

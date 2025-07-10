@@ -403,6 +403,7 @@
     "searchInput": "검색어 입력",
     "downloadData": "데이터 다운로드",
     "chatList": "대화 목록",
+    "chatSessionList": "대화 세션 목록",
     "totalCount": "총 {{count}}개",
     "dialogueCount": "대화 {{count}}건",
     "lastChat": "마지막 대화",

@@ -17,7 +17,7 @@ const DialogueSummaryList = (props) => {
   return (
     <section className={anlStyle.Analytics__Dialogues}>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <p className='h6 fc-gray-600'>{t('analytics.chatList')}</p>
+        <p className='h6 fc-gray-600'>{t('analytics.chatSessionList')}</p>
         <p className='fc-gray-600'>{t('analytics.totalCount', { count: totalCount })}</p>
       </div>
       <div className='spacing-16' />
