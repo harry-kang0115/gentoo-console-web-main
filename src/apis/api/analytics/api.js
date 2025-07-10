@@ -45,7 +45,7 @@ export const fetchDialogueDetailsBySession = async ({ dialogueId, shopId }) => {
   };
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/${dialogueId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/sessions/${dialogueId}`,
       {
         params,
       },
