@@ -85,7 +85,7 @@
         "exploreCta": "젠투 배포하기",
         "imgSrc": "/img/tutorial/tutorial-custom-kor.png"
       },
-      "4": {  
+      "4": {
         "stepTitle": "내 쇼핑몰에서 젠투 확인하기",
         "stepSubText": "설정한 모습 그대로 젠투가 쇼핑몰에 잘 적용되었는지 확인해보세요. <br/> 젠투가 실제로 쇼핑몰에 활성화된 상태여야 이 단계를 완료할 수 있습니다.",
         "exploreCta": "내 쇼핑몰 바로가기",
@@ -155,9 +155,9 @@
   },
   "sidebar": {
     "agentBuilder": {
-        "agentBuilder": "에이전트 빌더",
-        "guidelines": "가이드라인 목록",
-        "createGuideline": "가이드라인 작성"
+      "agentBuilder": "에이전트 빌더",
+      "guidelines": "가이드라인 목록",
+      "createGuideline": "가이드라인 작성"
     },
     "designMode": "디자인 모드",
     "dashboard": "대시보드",
@@ -397,18 +397,22 @@
   "analytics": {
     "dateSetting": "날짜 설정",
     "chatFilter": "대화 필터",
+    "chatSessionFilter": "대화 세션 필터",
     "all": "전체",
     "recommendedProductClick": "유저가 추천 상품을 클릭함",
     "recommendedProductClickTip": "상세 페이지에서 대화 시작함",
     "searchInput": "검색어 입력",
     "downloadData": "데이터 다운로드",
     "chatList": "대화 목록",
+    "chatSessionList": "대화 세션 목록",
+    "chatSessionListTip": "세션은 연속된 대화의 단위입니다. 한 사용자가 여러 개의 세션을 가질 수 있습니다.",
     "totalCount": "총 {{count}}개",
     "dialogueCount": "대화 {{count}}건",
     "lastChat": "마지막 대화",
     "chatUserId": "대화 유저 아이디",
     "chatContent": "대화 내용",
     "noChat": "조건에 맞는 대화 목록이 없습니다.",
+    "pdpEnterSummary": "상세 페이지 진입",
     "pdpEnter": "상세 페이지로 진입했습니다.",
     "noResponse": "응답이 생성되지 않았습니다.",
     "maxRange": "최대 1개월까지 조회할 수 있습니다.",
@@ -582,6 +586,7 @@
       "loading": "인공지능 점원 젠투가 만들어지는 동안, 예시 에이전트를 사용해 보세요",
       "expired": "체험 기간이 종료되어 사용이 불가합니다. '유료 전환 신청하기' 버튼을 통해 활성화할 수 있습니다",
       "deployed": "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 그 전까진 예시 데이터가 표시됩니다.",
+      "deployedAnalytics": "인공지능 점원 젠투를 배포한 후에 이용할 수 있는 탭입니다. 데이터는 1시간 이내에 업데이트 됩니다.",
       "dataTraining": "데이터 학습이 끝나면 실험실 기능을 활성화할 수 있습니다"
     },
     "cta": {

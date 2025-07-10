@@ -37,9 +37,9 @@ export const getErrorMessage = (location, t) => {
       deployed: null,
     },
     '/home/analytics': {
-      loading: t('general.errorMessage.deployed'),
-      ready: t('general.errorMessage.deployed'),
-      expired: t('general.errorMessage.deployed'),
+      loading: t('general.errorMessage.deployedAnalytics'),
+      ready: t('general.errorMessage.deployedAnalytics'),
+      expired: t('general.errorMessage.deployedAnalytics'),
       deployed: null,
     },
     '/home/experiment': {

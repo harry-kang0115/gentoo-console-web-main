@@ -159,9 +159,9 @@
   },
   "sidebar": {
     "agentBuilder": {
-        "agentBuilder": "Agent Builder",
-        "guidelines": "Guidelines",
-        "createGuideline": "Create Guideline"
+      "agentBuilder": "Agent Builder",
+      "guidelines": "Guidelines",
+      "createGuideline": "Create Guideline"
     },
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
@@ -332,7 +332,7 @@
           "confirmText": "Yes, deploy",
           "cancelText": "No"
         },
-        "free": { 
+        "free": {
           "title": "Upgrade to paid plan to apply changes to your store",
           "subText": "Your customization can be saved and deployed after upgrading to a paid plan. Would you like to upgrade your plan now?",
           "confirmText": "Yes, upgrade",
@@ -401,18 +401,22 @@
   "analytics": {
     "dateSetting": "Date Range",
     "chatFilter": "Chat Filter",
+    "chatSessionFilter": "Chat Session Filter",
     "all": "All",
     "recommendedProductClick": "User clicked recommended product",
     "recommendedProductClickTip": "Started chat in product page",
     "searchInput": "Search Input",
     "downloadData": "Download Data",
     "chatList": "Chat List",
+    "chatSessionList": "Chat Session List",
+    "chatSessionListTip": "A session is a unit of consecutive conversations. A single user can have multiple sessions.",
     "totalCount": "Total {{count}}",
     "dialogueCount": "Total {{count}} dialogues",
     "lastChat": "Last Chat",
     "chatUserId": "Chat User ID",
     "chatContent": "Chat Content",
     "noChat": "No chat found",
+    "pdpEnterSummary": "Product Detail Page Entered",
     "pdpEnter": "Entered the product detail page",
     "noResponse": "No response generated",
     "needModification": "Need Modification",
@@ -586,6 +590,7 @@
       "loading": "Gentoo is being created. Please use the example agent for now.",
       "expired": "This feature is not available as the preview period has ended. You can activate it by clicking the 'Start Subscription' button",
       "deployed": "This tab is available after deploying Gentoo. Until then, example data will be displayed.",
+      "deployedAnalytics": "This tab is available after deploying Gentoo. Data will be updated within 1 hour.",
       "dataTraining": "You can activate the experiment feature after completing data training"
     },
     "cta": {
@@ -603,9 +608,9 @@
   },
   "other": {
     "zendesk": {
-        "title": "Ask",
-        "subTitle": "Contact Team",
-        "desc": "Need help with the console?"
+      "title": "Ask",
+      "subTitle": "Contact Team",
+      "desc": "Need help with the console?"
     }
   },
   "imgSrc": {

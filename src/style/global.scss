@@ -45,14 +45,13 @@ body, html {
   margin: 0;
   overflow-x: hidden;
   color: $color-gray-800;
-
-  * {
-    box-sizing: border-box;
-  }
   
   -webkit-text-size-adjust: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  * {
+    box-sizing: border-box;
+  }
 }
 
 code {

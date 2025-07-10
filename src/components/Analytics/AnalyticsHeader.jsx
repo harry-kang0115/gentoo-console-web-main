@@ -34,7 +34,7 @@ const AnalyticsHeader = (props) => {
           />
         </div>
         <div className={anlStyle.Analytics__Conversion}>
-          <p className='h6 fc-gray-600'>{t('analytics.chatFilter')}</p>
+          <p className='h6 fc-gray-600'>{t('analytics.chatSessionFilter')}</p>
           <div className='spacing-8' />
           <DropdownCheckbox
             options={FILTER_OPTIONS}
