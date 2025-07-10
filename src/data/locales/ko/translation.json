@@ -412,6 +412,7 @@
     "chatUserId": "대화 유저 아이디",
     "chatContent": "대화 내용",
     "noChat": "조건에 맞는 대화 목록이 없습니다.",
+    "pdpEnterSummary": "상세 페이지 진입",
     "pdpEnter": "상세 페이지로 진입했습니다.",
     "noResponse": "응답이 생성되지 않았습니다.",
     "maxRange": "최대 1개월까지 조회할 수 있습니다.",

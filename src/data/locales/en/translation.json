@@ -416,6 +416,7 @@
     "chatUserId": "Chat User ID",
     "chatContent": "Chat Content",
     "noChat": "No chat found",
+    "pdpEnterSummary": "Product Detail Page Entered",
     "pdpEnter": "Entered the product detail page",
     "noResponse": "No response generated",
     "needModification": "Need Modification",
