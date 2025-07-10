@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { fetchDialogueSummaries, fetchDialogueDetails } from '../../api/analytics/api';
+import { fetchDialogueSummaryBySession, fetchDialogueDetailsBySession } from '../../api/analytics/api';
 
 const QUERY_LIMIT = 10;
 
@@ -21,7 +21,7 @@ export function useDialogueSummariesInfiniteQuery({
       isOnlyPdp,
     ],
     queryFn: ({ pageParam = 0 }) =>
-      fetchDialogueSummaries({
+      fetchDialogueSummaryBySession({
         shopId,
         limit: QUERY_LIMIT,
         offset: pageParam,
@@ -51,15 +51,13 @@ export function useDialogueSummariesInfiniteQuery({
   });
 }
 
-export function useDialogueDetailsQuery({ selectedUserId, shopId }) {
+export function useDialogueDetailsQuery({ selectedDialogueId, shopId }) {
   return useQuery({
-    queryKey: ['dialogueDetails', selectedUserId, shopId],
+    queryKey: ['dialogueDetails', selectedDialogueId, shopId],
     queryFn: () =>
-      fetchDialogueDetails({
-        userId: selectedUserId,
+      fetchDialogueDetailsBySession({
+        dialogueId: selectedDialogueId,
         shopId,
-        limit: 1000,
-        offset: 0,
       }),
     select: (data) => {
       if (!data || !data.details) return data;
@@ -74,6 +72,6 @@ export function useDialogueDetailsQuery({ selectedUserId, shopId }) {
     cacheTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
     keepPreviousData: true,
-    enabled: !!shopId && !!selectedUserId,
+    enabled: !!shopId && !!selectedDialogueId,
   });
 }

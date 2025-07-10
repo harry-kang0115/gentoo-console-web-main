@@ -1,6 +1,62 @@
 import axios from 'axios';
 import { getFormattedDate, toYMD } from '../utils.js';
 
+export const fetchDialogueSummaryBySession = async ({
+  shopId,
+  limit = 10,
+  offset = 0,
+  startDate,
+  endDate,
+  searchKeyword,
+  isOnlyClickedItem,
+  isOnlyPdp,
+}) => {
+  try {
+    const params = {
+      shopId,
+      limit,
+      offset,
+      startDate: toYMD(startDate),
+      endDate: toYMD(endDate),
+      searchKeyword,
+      isOnlyClickedItem,
+      isOnlyPdp,
+    };
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/sessions`,
+      {
+        params,
+      },
+    );
+    return {
+      dialogues: response.data.dialogues,
+      totalCount: response.data.totalCount,
+    };
+  } catch (error) {
+    console.error('Error fetching dialogue summaries:', error);
+    throw error;
+  }
+};
+
+export const fetchDialogueDetailsBySession = async ({ dialogueId, shopId }) => {
+  const params = {
+    dialogueId,
+    shopId,
+  };
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT_V2}/dialogues/${dialogueId}`,
+      {
+        params,
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching dialogue details:', error);
+    throw error;
+  }
+};
+
 export const fetchDialogueSummaries = async ({
   shopId,
   limit = 10,

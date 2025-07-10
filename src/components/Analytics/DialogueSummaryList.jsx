@@ -38,7 +38,7 @@ const DialogueSummaryList = (props) => {
             const firstContent = dialogue.firstDialogueContent;
             return (
               <div
-                key={dialogue.userId}
+                key={dialogue.dialogueId}
                 className={anlStyle.Analytics__Dialogues__List__Item}
                 style={
                   index === selectedDialogueIndex
