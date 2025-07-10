@@ -1,5 +1,8 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { fetchDialogueSummaryBySession, fetchDialogueDetailsBySession } from '../../api/analytics/api';
+import {
+  fetchDialogueSummaryBySession,
+  fetchDialogueDetailsBySession,
+} from '../../api/analytics/api';
 
 const QUERY_LIMIT = 10;
 

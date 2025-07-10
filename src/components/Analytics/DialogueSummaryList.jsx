@@ -1,6 +1,7 @@
 import InfiniteScroll from 'react-infinite-scroll-component';
 import anlStyle from '../../style/analytics.module.scss';
 import { getFormattedDateTime } from '../../apis/api/utils';
+import { CustomTooltip } from '../Units/CustomTooltip';
 
 const DialogueSummaryList = (props) => {
   const {
@@ -17,7 +18,10 @@ const DialogueSummaryList = (props) => {
   return (
     <section className={anlStyle.Analytics__Dialogues}>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <p className='h6 fc-gray-600'>{t('analytics.chatSessionList')}</p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <p className='h6 fc-gray-600'>{t('analytics.chatSessionList')}</p>
+          <CustomTooltip tipText={t('analytics.chatSessionListTip')} />
+        </div>
         <p className='fc-gray-600'>{t('analytics.totalCount', { count: totalCount })}</p>
       </div>
       <div className='spacing-16' />
