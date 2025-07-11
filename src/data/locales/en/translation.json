@@ -409,7 +409,7 @@
     "downloadData": "Download Data",
     "chatList": "Chat List",
     "chatSessionList": "Chat Session List",
-    "chatSessionListTip": "A session is a unit of consecutive conversations. A single user can have multiple sessions.",
+    "chatSessionListTip": "A session is a unit of consecutive conversations. A single user can have multiple sessions. Recent conversations are reflected in the list within about an hour.",
     "totalCount": "Total {{count}}",
     "dialogueCount": "Total {{count}} dialogues",
     "lastChat": "Last Chat",

@@ -405,7 +405,7 @@
     "downloadData": "데이터 다운로드",
     "chatList": "대화 목록",
     "chatSessionList": "대화 세션 목록",
-    "chatSessionListTip": "세션은 연속된 대화의 단위입니다. 한 사용자가 여러 개의 세션을 가질 수 있습니다.",
+    "chatSessionListTip": "세션은 연속된 대화의 단위입니다. 한 사용자가 여러 개의 세션을 가질 수 있습니다. 최신 대화는 약 1시간 내 목록에 반영됩니다.",
     "totalCount": "총 {{count}}개",
     "dialogueCount": "대화 {{count}}건",
     "lastChat": "마지막 대화",
