@@ -28,7 +28,7 @@ const Setting = () => {
         name: t('settings.general.title'),
         imgSrc: '/img/main/main-general.png',
         accessLevel: 0,
-        exceptPartnerType: [],
+        exceptPartnerType: ['shopify', 'shopifyTest'],
       },
       {
         id: 1,
@@ -52,7 +52,7 @@ const Setting = () => {
         name: t('settings.billing.title'),
         imgSrc: '/img/main/main-billing.png',
         accessLevel: 0,
-        exceptPartnerType: [],
+        exceptPartnerType: ['shopify', 'shopifyTest'],
       },
       {
         id: 4,
