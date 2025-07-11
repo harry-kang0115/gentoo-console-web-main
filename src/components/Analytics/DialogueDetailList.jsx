@@ -7,7 +7,7 @@ const DialogueDetailList = (props) => {
 
   return (
     <section className={anlStyle.Analytics__DialogueContent}>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', height: '24px' }}>
         <p className='h6 fc-gray-600'>{t('analytics.chatContent')}</p>
         <p className='fc-gray-600'>
           {t('analytics.dialogueCount', { count: dialogueDetailsCount ?? '-' })}

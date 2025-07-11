@@ -1,6 +1,7 @@
 import InfiniteScroll from 'react-infinite-scroll-component';
 import anlStyle from '../../style/analytics.module.scss';
 import { getFormattedDateTime } from '../../apis/api/utils';
+import { CustomTooltip } from '../Units/CustomTooltip';
 
 const DialogueSummaryList = (props) => {
   const {
@@ -16,8 +17,11 @@ const DialogueSummaryList = (props) => {
 
   return (
     <section className={anlStyle.Analytics__Dialogues}>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <p className='h6 fc-gray-600'>{t('analytics.chatList')}</p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', height: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <p className='h6 fc-gray-600'>{t('analytics.chatSessionList')}</p>
+          <CustomTooltip tipText={t('analytics.chatSessionListTip')} />
+        </div>
         <p className='fc-gray-600'>{t('analytics.totalCount', { count: totalCount })}</p>
       </div>
       <div className='spacing-16' />
@@ -36,9 +40,10 @@ const DialogueSummaryList = (props) => {
           {dialogueList?.length === 0 && <p className='fc-gray-600'>{t('analytics.noChat')}</p>}
           {dialogueList?.map((dialogue, index) => {
             const firstContent = dialogue.firstDialogueContent;
+            const isPdp = firstContent === '';
             return (
               <div
-                key={dialogue.userId}
+                key={dialogue.dialogueId}
                 className={anlStyle.Analytics__Dialogues__List__Item}
                 style={
                   index === selectedDialogueIndex
@@ -61,18 +66,22 @@ const DialogueSummaryList = (props) => {
                     style={{
                       display: 'flex',
                       alignItems: 'flex-end',
-                      gap: '8px',
+                      gap: '6px',
                       fontWeight: 'bold',
-                      fontSize: '16px',
+                      fontSize: '14px',
                     }}
                   >
-                    <p>
-                      {firstContent === ''
-                        ? '-'
-                        : firstContent?.length > 15
+                    {isPdp ? (
+                      <p className='fc-gray-600' style={{ fontWeight: 400 }}>
+                        {t('analytics.pdpEnterSummary')}
+                      </p>
+                    ) : (
+                      <p>
+                        {firstContent?.length > 15
                           ? `${firstContent?.slice(0, 15)}...`
                           : firstContent}
-                    </p>
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div
@@ -90,8 +99,9 @@ const DialogueSummaryList = (props) => {
                   </p>
                   <p>
                     {t('analytics.chatUserId')}
-                    {dialogue.userId?.length > 15
-                      ? `${dialogue.userId?.slice(0, 15)}...`
+                    {" "}
+                    {dialogue.userId?.length > 10
+                      ? `${dialogue.userId?.slice(0, 10)}...`
                       : dialogue?.userId}
                   </p>
                 </div>

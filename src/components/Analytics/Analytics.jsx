@@ -52,7 +52,7 @@ const Analytics = () => {
 
   const dialogueList = dialogueSummaries?.dialogues;
   const totalCount = dialogueSummaries?.totalCount;
-  const selectedUserId = dialogueList?.[selectedDialogueIndex]?.userId;
+  const selectedDialogueId = dialogueList?.[selectedDialogueIndex]?.dialogueId;
 
   const {
     data: dialogueDetails,
@@ -60,7 +60,7 @@ const Analytics = () => {
     isSuccess: isDialogueDetailsSuccess,
     isError: isDialogueDetailsError,
   } = useDialogueDetailsQuery({
-    selectedUserId,
+    selectedDialogueId,
     shopId,
   });
   const dialogueDetailsList = dialogueDetails?.details;
