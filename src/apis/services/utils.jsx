@@ -30,18 +30,6 @@ export const getErrorMessage = (location, t) => {
       expired: t('general.errorMessage.expired'),
       deployed: null,
     },
-    '/home/dashboard': {
-      loading: t('general.errorMessage.deployed'),
-      ready: t('general.errorMessage.deployed'),
-      expired: t('general.errorMessage.deployed'),
-      deployed: null,
-    },
-    '/home/analytics': {
-      loading: t('general.errorMessage.deployedAnalytics'),
-      ready: t('general.errorMessage.deployedAnalytics'),
-      expired: t('general.errorMessage.deployedAnalytics'),
-      deployed: null,
-    },
     '/home/experiment': {
       loading: t('general.errorMessage.dataTraining'),
       ready: null,
@@ -53,12 +41,6 @@ export const getErrorMessage = (location, t) => {
   switch (location) {
     case '/home':
       text = textData['/home'][state];
-      break;
-    case '/home/dashboard':
-      text = textData['/home/dashboard'][state];
-      break;
-    case '/home/analytics':
-      text = textData['/home/analytics'][state];
       break;
     case '/home/experiment':
       text = textData['/home/experiment'][state];
