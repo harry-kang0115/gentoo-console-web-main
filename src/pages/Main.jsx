@@ -129,7 +129,7 @@ const Main = () => {
       },
       {
         id: 6,
-        path: '/setting',
+        path: partnerType === 'shopify' || partnerType === 'shopifyTest' ? '/setting/usage' : '/setting',
         name: t('sidebar.settings.title'),
         imgSrc: '/img/main/main-setting.png',
         accessLevel: 0,
