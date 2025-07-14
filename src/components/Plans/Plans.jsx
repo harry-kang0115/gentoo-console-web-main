@@ -1,5 +1,5 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { requestBillingCustomerKey } from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
@@ -17,7 +17,9 @@ const Plans = () => {
   const shopId = sessionStorage.getItem('sid');
   const ptt = sessionStorage.getItem('ptt');
   const [planVisibility] = useState(() => JSON.parse(sessionStorage.getItem('planVisibility')));
+  const planType = sessionStorage.getItem('planType');
   const [isMonthlyView, setIsMonthlyView] = useState(planBillingType === 'MONTHLY');
+  const viewBillingType = isMonthlyView ? 'MONTHLY' : 'ANNUAL';
   const [currentPlanId, setCurrentPlanId] = useState(0); // 현재 이용 중인 요금제 id
   const [planVisibilityList, setPlanVisibilityList] = useState([]); // 3개 plan 각각의 lite plan 노출여부
   // 토스 정기결제 카드등록 process 용
@@ -37,6 +39,15 @@ const Plans = () => {
   });
   const [hasNewAuthKey, setHasNewAuthKey] = useState(false);
   const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
+  const plansForDisplay = useMemo(() => {
+    if (planVisibility?.PRO_LITE) {
+      const pro = usagePlans.find((plan) => plan.name === 'Pro');
+      const proLite = { id: pro.id, ...pro.litePlan, isLite: true };
+      const advanced = usagePlans.find((plan) => plan.name === 'Advanced');
+      return [proLite, pro, advanced];
+    }
+    return usagePlans;
+  }, [planVisibility, usagePlans]);
 
   useEffect(() => {
     if (Number(userAccessLevel) > 3) {
@@ -86,15 +97,11 @@ const Plans = () => {
     }
   }, [authKey, billingLoadingDone, billingLoadingSuccess]);
 
-  const getPlanOptionsCtaText = (currentPlanId, plan, planBillingType, isMonthlyView) => {
-    const isCurrentPlan = plan.id === currentPlanId;
-    const currentViewType = isMonthlyView ? 'MONTHLY' : 'ANNUAL';
-    const isCurrentPlanBillingType = planBillingType && planBillingType === currentViewType;
-
+  const getPlanOptionsCtaText = (plan) => {
     if (currentPlanId === 0) {
       return t('settings.plan.pay');
     }
-    if (isCurrentPlan && isCurrentPlanBillingType) {
+    if (checkIsCurrentPlan(plan, planType, planBillingType, viewBillingType)) {
       return t('settings.plan.inUse');
     }
     return t('settings.plan.change');
@@ -128,29 +135,29 @@ const Plans = () => {
     setIsMonthlyView(!isMonthlyView);
   };
 
-  const handleCtaClick = (planId) => {
-    if (planId) {
-      const plan = usagePlans.find((plan) => plan.id === planId);
-      if (planVisibilityList[planId - 1] && plan.litePlan) {
-        sessionStorage.setItem(
-          'clickedCtaInfo',
-          JSON.stringify({
-            planType: plan.litePlan.name.split(' ').join('_').toUpperCase(),
-            billingType: isMonthlyView ? 'MONTHLY' : 'ANNUAL',
-          }),
-        );
-      } else {
-        sessionStorage.setItem(
-          'clickedCtaInfo',
-          JSON.stringify({
-            planType: plan.name.toUpperCase(),
-            billingType: isMonthlyView ? 'MONTHLY' : 'ANNUAL',
-          }),
-        );
-      }
-      setSearchParams({}, { replace: true });
-      requestBillingAuth();
+  const checkIsCurrentPlan = (plan, planType, planBillingType, viewBillingType) => {
+    return (
+      plan.name.replace(' ', '_').toUpperCase() === planType && planBillingType === viewBillingType
+    );
+  };
+
+  const handleCtaClick = (clickedPlan) => {
+    if (
+      !clickedPlan.id ||
+      checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType)
+    ) {
+      return;
     }
+
+    sessionStorage.setItem(
+      'clickedCtaInfo',
+      JSON.stringify({
+        planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+        billingType: viewBillingType,
+      }),
+    );
+    setSearchParams({}, { replace: true });
+    requestBillingAuth();
   };
 
   return (
@@ -217,97 +224,81 @@ const Plans = () => {
                 <div className={plansStyle.PlanCards__CateCard}>
                   <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
                 </div>
-                {usagePlans.map((plan) => (
-                  <div
-                    className={`${plansStyle.PlanCards__Card} ${plan.id === currentPlanId ? plansStyle.selectedPlan__title : ''}`}
-                    key={plan.id}
-                  >
-                    <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
-                      <div className={plansStyle.PlanCards__PlanInfo__Description}>
-                        <div className={plansStyle.PlanCards__PlanInfo__Name}>
-                          <p
-                            className={`h4 ${plan.id === currentPlanId ? 'fc-gray-600' : 'fc-gray-500'}`}
-                          >
-                            {planVisibilityList[plan.id - 1] && plan.litePlan
-                              ? plan.litePlan.name
-                              : plan.name}
-                          </p>
-                          <img
-                            src={
-                              plan.id === currentPlanId
-                                ? '/img/units/checkcircle-active-select.png'
-                                : '/img/units/checkcircle-active-unselect.png'
-                            }
-                            alt='check'
-                            width={24}
-                            height={24}
-                          />
-                        </div>
-                        <p
-                          className={`h12 ${plan.id === currentPlanId ? 'fc-gray-500' : 'fc-gray-400'}`}
-                        >
-                          {plan.description}
-                        </p>
-                      </div>
-                      <div className={plansStyle.PlanCards__PlanInfo__Details}>
-                        <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                          {planVisibilityList[plan.id - 1] && plan.litePlan ? (
-                            <p className='h4 fc-gray-800'>
-                              {isMonthlyView
-                                ? `${plan.litePlan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
-                                : `${plan.litePlan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
+                {plansForDisplay.map((plan) => {
+                  const isCurrentPlanAndType = checkIsCurrentPlan(
+                    plan,
+                    planType,
+                    planBillingType,
+                    viewBillingType,
+                  );
+                  return (
+                    <div
+                      className={`${plansStyle.PlanCards__Card} ${isCurrentPlanAndType ? plansStyle.selectedPlan__title : ''}`}
+                      key={`${plan.id}-${plan.name}`}
+                    >
+                      <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
+                        <div className={plansStyle.PlanCards__PlanInfo__Description}>
+                          <div className={plansStyle.PlanCards__PlanInfo__Name}>
+                            <p
+                              className={`h4 ${isCurrentPlanAndType ? 'fc-gray-600' : 'fc-gray-500'}`}
+                            >
+                              {plan.name}
                             </p>
-                          ) : (
+                            <img
+                              src={
+                                isCurrentPlanAndType
+                                  ? '/img/units/checkcircle-active-select.png'
+                                  : '/img/units/checkcircle-active-unselect.png'
+                              }
+                              alt='check'
+                              width={24}
+                              height={24}
+                            />
+                          </div>
+                          <p
+                            className={`h12 ${isCurrentPlanAndType ? 'fc-gray-500' : 'fc-gray-400'}`}
+                          >
+                            {plan.description}
+                          </p>
+                        </div>
+                        <div className={plansStyle.PlanCards__PlanInfo__Details}>
+                          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
                             <p className='h4 fc-gray-800'>
                               {isMonthlyView
                                 ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
                                 : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
                             </p>
-                          )}
-                          <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
-                        </div>
-                        {planVisibilityList[plan.id - 1] && plan.litePlan ? (
+                            <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
+                          </div>
                           <p
                             className='h9 fc-prim-800'
                             style={{
                               visibility:
-                                isMonthlyView || plan.litePlan.discount === 0 ? 'hidden' : 'visible',
+                                isMonthlyView || plan.discount === 0 ? 'hidden' : 'visible',
                             }}
-                          >
-                            {t('settings.plan.discountDesc', { discount: plan.litePlan.discount })}
-                          </p>
-                        ) : (
-                          <p
-                            className='h9 fc-prim-800'
-                            style={{ visibility: isMonthlyView ? 'hidden' : 'visible' }}
                           >
                             {t('settings.plan.discountDesc', { discount: plan.discount })}
                           </p>
-                        )}
+                        </div>
+                      </div>
+                      <div
+                        className={`${plansStyle.PlanCards__PlanCta} ${isCurrentPlanAndType ? plansStyle.selectedPlan__cta : ''}`}
+                        onClick={() => handleCtaClick(plan)}
+                      >
+                        <p
+                          className={
+                            isCurrentPlanAndType &&
+                            planBillingType === (isMonthlyView ? 'MONTHLY' : 'ANNUAL')
+                              ? 'h6 fc-gray-500'
+                              : 'h6 fc-white'
+                          }
+                        >
+                          {getPlanOptionsCtaText(plan)}
+                        </p>
                       </div>
                     </div>
-                    <div
-                      className={`${plansStyle.PlanCards__PlanCta} ${plan.id === currentPlanId && planBillingType === (isMonthlyView ? 'MONTHLY' : 'ANNUAL') ? plansStyle.selectedPlan__cta : ''}`}
-                      onClick={() =>
-                        handleCtaClick(
-                          plan.id === currentPlanId &&
-                          planBillingType === (isMonthlyView ? null : plan.id)
-                        )
-                      }
-                    >
-                      <p
-                        className={
-                          plan.id === currentPlanId &&
-                          planBillingType === (isMonthlyView ? 'MONTHLY' : 'ANNUAL')
-                            ? 'h6 fc-gray-500'
-                            : 'h6 fc-white'
-                        }
-                      >
-                        {getPlanOptionsCtaText(currentPlanId, plan, planBillingType, isMonthlyView)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               <div className={plansStyle.PlanTable__Container}>
                 {/* 데이터 테이블 */}
