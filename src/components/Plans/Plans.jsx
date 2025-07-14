@@ -3,11 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { requestBillingCustomerKey } from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
-import plansStyle from '../../style/plans.module.css';
+import plansStyle from '../../style/plans.module.scss';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { NoticeBanner } from '../Units/NoticeBanner.jsx';
 import { BillingLoading } from './BillingLoading.jsx';
 import { useTranslation } from 'react-i18next';
+import PlanToggle from './PlanToggle.jsx';
 
 const Plans = () => {
   const { t } = useTranslation();
@@ -97,6 +98,12 @@ const Plans = () => {
     }
   }, [authKey, billingLoadingDone, billingLoadingSuccess]);
 
+  const checkIsCurrentPlan = (plan, planType, planBillingType, viewBillingType) => {
+    return (
+      plan.name.replace(' ', '_').toUpperCase() === planType && planBillingType === viewBillingType
+    );
+  };
+
   const getPlanOptionsCtaText = (plan) => {
     if (currentPlanId === 0) {
       return t('settings.plan.pay');
@@ -133,12 +140,6 @@ const Plans = () => {
 
   const handleSwitchClick = () => {
     setIsMonthlyView(!isMonthlyView);
-  };
-
-  const checkIsCurrentPlan = (plan, planType, planBillingType, viewBillingType) => {
-    return (
-      plan.name.replace(' ', '_').toUpperCase() === planType && planBillingType === viewBillingType
-    );
   };
 
   const handleCtaClick = (clickedPlan) => {
@@ -189,34 +190,7 @@ const Plans = () => {
                 {t('settings.plan.headerTitle')}
               </p>
               <div className='spacing-24' />
-              <div className={plansStyle.PlanToggle__Wrap}>
-                <div className={plansStyle.PlanToggle__Switch}>
-                  <p className={`h6 ${isMonthlyView ? 'fc-gray-800' : 'fc-gray-600'}`}>
-                    {t('settings.plan.monthly')}
-                  </p>
-                  <img
-                    src={
-                      isMonthlyView
-                        ? '/img/units/switch-active-off.png'
-                        : '/img/units/switch-active-on.png'
-                    }
-                    width={50}
-                    height={30}
-                    style={{ cursor: 'pointer' }}
-                    onClick={handleSwitchClick}
-                    alt='toggle-switch'
-                  />
-                  <p className={`h6 ${isMonthlyView ? 'fc-gray-600' : 'fc-gray-800'}`}>
-                    {t('settings.plan.yearly')}
-                  </p>
-                </div>
-                <div
-                  className={plansStyle.PlanToggle__DiscountLabel}
-                  style={{ visibility: isMonthlyView ? 'hidden' : 'visible' }}
-                >
-                  <p className='h8 fc-prim-800'>-20%</p>
-                </div>
-              </div>
+              <PlanToggle isMonthlyView={isMonthlyView} handleSwitchClick={handleSwitchClick} />
             </div>
             <div className='spacing-24' />
             <div className={plansStyle.Plans__PlanBody}>
