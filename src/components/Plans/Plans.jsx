@@ -138,7 +138,10 @@ const Plans = () => {
       });
   }
 
-  const handleSwitchClick = () => {
+  const handleMonthlyViewToggle = () => {
+    if (planBillingType === 'ANNUAL') {
+      return setIsMonthlyView(false);
+    }
     setIsMonthlyView(!isMonthlyView);
   };
 
@@ -190,7 +193,10 @@ const Plans = () => {
                 {t('settings.plan.headerTitle')}
               </p>
               <div className='spacing-24' />
-              <PlanToggle isMonthlyView={isMonthlyView} handleSwitchClick={handleSwitchClick} />
+              <PlanToggle
+                isMonthlyView={isMonthlyView}
+                handleMonthlyViewToggle={handleMonthlyViewToggle}
+              />
             </div>
             <div className='spacing-24' />
             <div className={plansStyle.Plans__PlanBody}>

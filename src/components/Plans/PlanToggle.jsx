@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import plansStyle from '../../style/plans.module.scss';
 
 export default function PlanToggle(props) {
-  const { isMonthlyView, handleSwitchClick } = props;
+  const { isMonthlyView, handleMonthlyViewToggle } = props;
   const { t } = useTranslation();
 
   return (
@@ -18,7 +18,7 @@ export default function PlanToggle(props) {
           width={50}
           height={30}
           style={{ cursor: 'pointer' }}
-          onClick={handleSwitchClick}
+          onClick={handleMonthlyViewToggle}
           alt='toggle-switch'
         />
         <p className={`h6 ${isMonthlyView ? 'fc-gray-600' : 'fc-gray-800'}`}>
