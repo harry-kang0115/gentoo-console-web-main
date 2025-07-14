@@ -148,7 +148,8 @@ const Plans = () => {
   const handleCtaClick = (clickedPlan) => {
     if (
       !clickedPlan.id ||
-      checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType)
+      checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType) ||
+      (planBillingType === 'ANNUAL' && viewBillingType === 'MONTHLY')
     ) {
       return;
     }
