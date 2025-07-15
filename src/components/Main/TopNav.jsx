@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getErrorMessage } from '../../apis/services/utils';
-import mainStyle from '../../style/pages/main.module.css';
+import mainStyle from '../../style/pages/main.module.scss';
 import { useTranslation } from 'react-i18next';
 import { getAccountInfo } from '../../apis/api/auth/api';
 
@@ -83,7 +83,6 @@ export const TopNav = () => {
       <div
         style={{
           display: 'flex',
-          width: '136px',
           maxWidth: '169px',
           padding: '6px 8px',
           alignItems: 'center',
@@ -97,9 +96,13 @@ export const TopNav = () => {
           className='h12 fc-gray-700'
           style={{
             display: 'inline-flex',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             alignItems: 'center',
+            width: '100%',
             gap: '10px',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',        
           }}
         >
           {shopName}

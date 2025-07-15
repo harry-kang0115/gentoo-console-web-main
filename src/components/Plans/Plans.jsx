@@ -9,6 +9,7 @@ import { NoticeBanner } from '../Units/NoticeBanner.jsx';
 import { BillingLoading } from './BillingLoading.jsx';
 import { useTranslation } from 'react-i18next';
 import PlanToggle from './PlanToggle.jsx';
+// import { ConfirmModal } from '../Units/Modal.jsx';
 
 const Plans = () => {
   const { t } = useTranslation();
@@ -119,6 +120,7 @@ const Plans = () => {
   async function requestBillingAuth() {
     // initialize payment
     const res = await requestBillingCustomerKey(shopId);
+    console.log('res', res); // customerKey 확인용
     const tossPayments = await loadTossPayments(isMonthlyView ? monthlyClientKey : annualClientKey);
     const payment = tossPayments.payment({
       customerKey: res.customerKey,
@@ -145,7 +147,7 @@ const Plans = () => {
     setIsMonthlyView(!isMonthlyView);
   };
 
-  const handleCtaClick = (clickedPlan) => {
+  const handlePlanOptionCtaClick = (clickedPlan) => {
     if (
       !clickedPlan.id ||
       checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType) ||
@@ -167,6 +169,18 @@ const Plans = () => {
 
   return (
     <>
+      {/* <ConfirmModal
+        title={t('settings.billing.updateConfirm.upgrade.title')}
+        subText={t('settings.billing.updateConfirm.upgrade.subText', { planType: 'Advanced' })} // 하드코딩 수정 필요
+        submitFunc={() => {
+          // handleDeleteGuidelineClick(deleteTargetGuideline);
+        }}
+        // cancelFunc={() => setIsDeleteModalVisible(false)}
+        // setIsModalVisible={setIsDeleteModalVisible}
+        confirmText={t('settings.billing.updateConfirm.upgrade.confirmText')}
+        cancelText={t('settings.billing.updateConfirm.upgrade.cancelText')}
+        buttonColor={'#154cca'}
+      /> */}
       <div className={plansStyle.Plans__Container}>
         {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
           <>
@@ -264,7 +278,7 @@ const Plans = () => {
                       </div>
                       <div
                         className={`${plansStyle.PlanCards__PlanCta} ${isCurrentPlanAndType ? plansStyle.selectedPlan__cta : ''}`}
-                        onClick={() => handleCtaClick(plan)}
+                        onClick={() => handlePlanOptionCtaClick(plan)}
                       >
                         <p
                           className={
