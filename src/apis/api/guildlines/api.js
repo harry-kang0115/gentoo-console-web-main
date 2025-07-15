@@ -62,9 +62,10 @@ export const deleteGuildlines = async (id) => {
 
 export const fetchGuildlineTemplates = async () => {
   const lang = localStorage.getItem('lang') || 'ko';
+  const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT}?locale=${lang}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT_V2}?locale=${locale}`,
     );
     return response.data.templates;
   } catch (error) {
@@ -74,9 +75,10 @@ export const fetchGuildlineTemplates = async () => {
 
 export const fetchGuildlineTemplateDetail = async (templateCode) => {
   const lang = localStorage.getItem('lang') || 'ko';
+  const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT}/${templateCode}?locale=${lang}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GUIDELINE_TEMPLATE_ENDPOINT_V2}/${templateCode}?locale=${locale}`,
     );
     return response.data;
   } catch (error) {
