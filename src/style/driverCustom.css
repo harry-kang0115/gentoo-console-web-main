@@ -1,0 +1,83 @@
+/* 팝오버 전체 */
+.driver-popover {
+  background: #232323;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  font-family: 'Pretendard', sans-serif;
+  padding: 32px 28px 24px 28px;
+  min-width: 340px;
+  max-width: 420px;
+  color: #fff;
+}
+
+.driver-popover-title {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.driver-popover-tip-badge {
+  background: #444851;
+  color: #dbeafe;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 2px 14px;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.driver-popover-description {
+  font-size: 22px;
+  color: #e5e7eb;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.driver-popover-step {
+  font-size: 18px;
+  color: #bdbdbd;
+  margin-bottom: 18px;
+}
+
+.driver-popover-footer {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.driver-popover-footer button {
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border: none;
+  background: #fff;
+  color: #232323;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.driver-popover-footer button.driver-next-btn,
+.driver-popover-footer button.driver-done-btn {
+  background: #fff;
+  color: #232323;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.driver-popover-footer button:hover {
+  background: #e5e7eb;
+}
+
+.driver-popover-close-btn {
+  top: 24px;
+  right: 24px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+} 

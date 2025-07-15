@@ -11,6 +11,7 @@ import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import DriverTest from '../DriverTest';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -244,6 +245,7 @@ export const AgentBuilder = () => {
           isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--left'] : agentStyle['AgentBuilder__Pane--visible']
         ].join(' ')}
       >
+        <DriverTest />
         <GuidelineContainer
           guidelines={guidelines}
           openPromptModal={openPromptModal}
