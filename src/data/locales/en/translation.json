@@ -550,6 +550,22 @@
       "more": "More",
       "updatePaymentMethodFailed": "Failed to update payment method. Please try again",
       "updatePaymentMethodSuccess": "Payment method updated successfully",
+      "updateConfirm": {
+        "instantRefund": {
+          "title": "Do you want to change your plan?",
+          "subText": "Your plan will switch to {{newPlanType}} {{newPaymentPeriod}} immediately. Any unused portion of your current plan will be refunded based on your usage.",
+          "confirmText": "Yes, change my plan",
+          "cancelText": "No"
+        },
+        "noInstantRefund": {
+          "title": "Are you sure you want to change your plan?",
+          "subText": "Your plan will change to {{newPlanType}} after your current subscription period ends. After that, features exclusive to your current plan will no longer be available.",
+          "confirmText": "Yes, change my plan",
+          "cancelText": "No"
+        }
+      },
+      "monthly": "(Monthly)",
+      "annual": "(Yearly)",
       "downloadInvoiceSuccess": "Download completed",
       "success": {
         "title": "Payment completed",

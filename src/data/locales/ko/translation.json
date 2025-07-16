@@ -547,20 +547,21 @@
       "updatePaymentMethodFailed": "결제 방식 변경에 실패했습니다. 다시 시도해주세요",
       "updatePaymentMethodSuccess": "결제 방식이 변경되었습니다",
       "updateConfirm": {
-        "upgrade": {
-          "title": "더 뛰어난 젠투로 업그레이드 하시겠어요?",
-          "subText": "즉시 {{planType}} 요금제로 변경되며, 기존 요금제의 잔여 기간에 해당하는 요금은 일할 계산 후 환불 처리됩니다.",
-          "subText2": "즉시 {{planType}} 요금제로 변경되며, 기존 요금제의 잔여 기간에 해당하는 요금은 일할 계산 후 환불 처리됩니다. 남은 기간 만큼 일할 계산하여 환불됩니다.",
-          "confirmText": "네, 업그레이드 할게요",
+        "instantRefund": {
+          "title": "요금제를 변경하시겠어요?",
+          "subText": "즉시 {{newPlanType}} {{newPaymentPeriod}} 요금제로 변경되며, 기존 요금제의 잔여 기간에 해당하는 요금은 사용량에 비례하여 환불 처리됩니다.",
+          "confirmText": "네, 변경할게요",
           "cancelText": "아니요"
         },
-        "downgrade": {
+        "noInstantRefund": {
           "title": "정말로 요금제를 변경하시겠어요?",
-          "subText": "현재 구독 기간 이후 {{planType}}으로 변경되며, 이후 상위 요금제에만 제공하는 기능들을 더 이상 사용하실 수 없게 됩니다.",
-          "confirmText": "네",
+          "subText": "현재 구독 기간 이후 {{newPlanType}}으로 변경되며, 이후 기존 요금제에만 제공하는 기능들을 더 이상 사용하실 수 없게 됩니다.",
+          "confirmText": "네, 변경할게요",
           "cancelText": "아니요"
         }
       },
+      "monthly": "(월간)",
+      "annual": "(연간)",
       "downloadInvoiceSuccess": "다운로드가 완료되었습니다",
       "success": {
         "title": "결제를 완료했어요",
