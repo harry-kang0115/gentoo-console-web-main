@@ -112,6 +112,17 @@ export const getBillingHistory = async (shopId) => {
   }
 };
 
+export const getRefundAmount = async (shopId) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order/refund-amount/${shopId}`,
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling getRefundAmount api: ${error}`);
+  }
+}
+
 // export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
 //   try {
 //     const response = await axios.post(

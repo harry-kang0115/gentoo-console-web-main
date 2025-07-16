@@ -19,7 +19,6 @@ export const BillingLoading = (props) => {
   const ptid = sessionStorage.getItem('ptid');
   const clickedCtaInfo = JSON.parse(sessionStorage.getItem('clickedCtaInfo')) || null;
   const isPaymentFlow = !!clickedCtaInfo;
-  console.log('@@ BillingLoading: 결제 플로우', isPaymentFlow);
   const currentBillingType = sessionStorage.getItem('planBillingType');
 
   useEffect(() => {
