@@ -104,7 +104,7 @@ export const ConfirmModal = (props) => {
         <p className='h4 fc-gray-700'>{title}</p>
         <div className='spacing-12' />
         {infoSection}
-        {infoSection && <div className='spacing-12' />}
+        {infoSection && <div className='spacing-8' />}
         <p className='h7 fc-gray-700'>{subText}</p>
         <div className='spacing-32' />
         <div className={unitsStyle.ConfirmModal__BtnWrap}>
