@@ -221,34 +221,40 @@ const Plans = () => {
     }
   };
 
-  const infoSection = () => {
+  const infoSection = (changeInfo) => {
     return (
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          margin: '8px 0',
-        }}
-      >
-        <ul style={{ paddingLeft: '20px', margin: 0 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        margin: '4px 0',
+      }}
+    >
+      <ul style={{ paddingLeft: '20px', margin: 0 }}>
+        <li
+          className='h7 fc-gray-600'
+          style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
+        >
+          {t('settings.billing.updateConfirm.instantRefund.infoSection.startDate', {
+            date: changeInfo.startDate,
+          })}
+        </li>
+        {changeInfo.isInstantRefund && (
           <li
             className='h7 fc-gray-600'
             style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
           >
-            새로운 요금제 적용일: <span className='fc-gray-600'>{changePlanOnly.startDate}</span>
-          </li>
-          <li className='h7 fc-gray-600' style={{ margin: 0, listStyleType: 'disc' }}>
-            환불 금액:{' '}
-            <span className='fc-gray-600'>
-              {changePlanOnly.refundAmount.toLocaleString('ko-KR', {
+            {t('settings.billing.updateConfirm.instantRefund.infoSection.refundAmount', {
+              amount: changeInfo.refundAmount.toLocaleString('ko-KR', {
                 style: 'currency',
                 currency: 'KRW',
-              })}
-            </span>
+              }),
+            })}
           </li>
-        </ul>
-      </div>
-    );
+        )}
+      </ul>
+    </div>
+  );
   };
 
   return (
@@ -261,7 +267,7 @@ const Plans = () => {
                 ? t('settings.billing.updateConfirm.instantRefund.title')
                 : t('settings.billing.updateConfirm.noInstantRefund.title')
             }
-            infoSection={infoSection()}
+            infoSection={infoSection(changePlanOnly)}
             subText={
               changePlanOnly.isInstantRefund
                 ? t('settings.billing.updateConfirm.instantRefund.subText', {
