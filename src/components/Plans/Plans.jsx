@@ -1,7 +1,7 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getBillingHistory, requestBillingCustomerKey } from '../../apis/api/payment/api';
+import { requestBillingCustomerKey, requestOrder } from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
 import plansStyle from '../../style/plans.module.scss';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
@@ -9,9 +9,12 @@ import { NoticeBanner } from '../Units/NoticeBanner.jsx';
 import { BillingLoading } from './BillingLoading.jsx';
 import { useTranslation } from 'react-i18next';
 import PlanToggle from './PlanToggle.jsx';
-// import { ConfirmModal } from '../Units/Modal.jsx';
+import { ConfirmModal } from '../Units/Modal.jsx';
+import { getAccountInfo } from '../../apis/api/auth/api.js';
+import { storeInitData } from '../../apis/services/init.js';
 
 const Plans = () => {
+  console.log('@@ Plans Rendering');
   const { t } = useTranslation();
   const [userAccessLevel, setUserAccessLevel] = useState(sessionStorage.getItem('l'));
   const [planBillingType, setPlanBillingType] = useState(sessionStorage.getItem('planBillingType'));
@@ -120,7 +123,6 @@ const Plans = () => {
   async function requestTossBillingAuth() {
     // initialize payment
     const res = await requestBillingCustomerKey(shopId);
-    console.log('res', res); // customerKey 확인용
     const tossPayments = await loadTossPayments(isMonthlyView ? monthlyClientKey : annualClientKey);
     const payment = tossPayments.payment({
       customerKey: res.customerKey,
@@ -155,40 +157,92 @@ const Plans = () => {
     ) {
       return;
     }
-    const billingHistory = await getBillingHistory(shopId);
-    console.log('billingHistory', billingHistory);
-    const currentLivePlan = billingHistory.planData;
-    console.log('currentLivePlan', currentLivePlan);
-    if (currentLivePlan.billingType === viewBillingType) {
-      // 바로 결제
+
+    if (planBillingType === viewBillingType) {
+      console.log('@@ 바로 결제');
+      // 1-1. 나중 환불 (= 나중 변경) -> 요금제가 낮아지는 케이스 모두.
+      // 1-2. 즉시 환불 (= 즉시 변경) -> 그외는 모두 즉시 환불 가능.
+      const currentPlan = usagePlans
+        .flatMap((plan) => [plan, plan.litePlan].filter(Boolean))
+        .find((plan) => plan.name.replace(' ', '_').toUpperCase() === planType);
+      const isInstantRefund = clickedPlan.tier > (currentPlan?.tier ?? 0);
+      setIsConfirmModalOpen(true);
+      setChangePlanOnly({
+        clickedPlan: {
+          planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+          billingType: viewBillingType,
+        },
+        isInstantRefund,
+      });
     } else {
-      // 카드 등록 후 결제
-      // sessionStorage.setItem(
-      //   'clickedCtaInfo',
-      //   JSON.stringify({
-      //     planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
-      //     billingType: viewBillingType,
-      //   }),
-      // );
-      // setSearchParams({}, { replace: true });
-      // requestTossBillingAuth();
+      console.log('@@ 카드 등록 후 결제');
+      sessionStorage.setItem(
+        'clickedCtaInfo',
+        JSON.stringify({
+          planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+          billingType: viewBillingType,
+        }),
+      );
+      setSearchParams({}, { replace: true });
+      requestTossBillingAuth();
     }
   };
+  const handleOrderConfirmModalSubmit = async () => {
+    const clickedPlanType = changePlanOnly.clickedPlan.planType;
+    const clickedPlanBillingType = changePlanOnly.clickedPlan.billingType;
+    try {
+      const resOrder = await requestOrder(shopId, clickedPlanType, clickedPlanBillingType, true);
+      if (resOrder.orderId) {
+        const res = await getAccountInfo(ptid);
+        storeInitData(res);
+        setUserAccessLevel(res.planLevel); // 예시: 실제 필드명에 맞게 수정
+        setPlanBillingType(res.planBillingType); // 예시: 실제 필드명에 맞게 수정  
+      }
+    } catch (err) {
+      console.log('requestDirectOrder error: ', err);
+    }
+  };
+  const [changePlanOnly, setChangePlanOnly] = useState({
+    clickedPlan: {
+      planType: '',
+      billingType: '',
+    },
+    isInstantRefund: false,
+  });
+  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
 
   return (
     <>
-      {/* <ConfirmModal
-        title={t('settings.billing.updateConfirm.upgrade.title')}
-        subText={t('settings.billing.updateConfirm.upgrade.subText', { planType: 'Advanced' })} // 하드코딩 수정 필요
-        submitFunc={() => {
-          // handleDeleteGuidelineClick(deleteTargetGuideline);
-        }}
-        // cancelFunc={() => setIsDeleteModalVisible(false)}
-        // setIsModalVisible={setIsDeleteModalVisible}
-        confirmText={t('settings.billing.updateConfirm.upgrade.confirmText')}
-        cancelText={t('settings.billing.updateConfirm.upgrade.cancelText')}
-        buttonColor={'#154cca'}
-      /> */}
+      {isConfirmModalOpen && (
+        <ConfirmModal
+          title={
+            changePlanOnly.isInstantRefund
+              ? t('settings.billing.updateConfirm.instantRefund.title')
+              : t('settings.billing.updateConfirm.noInstantRefund.title')
+          }
+          subText={
+            changePlanOnly.isInstantRefund
+              ? t('settings.billing.updateConfirm.instantRefund.subText', {
+                  newPlanType: changePlanOnly.clickedPlan.planType,
+                  newPaymentPeriod:
+                    changePlanOnly.clickedPlan.billingType === 'MONTHLY'
+                      ? t('settings.billing.monthly')
+                      : t('settings.billing.annual'),
+                })
+              : t('settings.billing.updateConfirm.noInstantRefund.subText', {
+                  newPlanType: changePlanOnly.clickedPlan.planType,
+                })
+          }
+          submitFunc={() => {
+            handleOrderConfirmModalSubmit();
+          }}
+          cancelFunc={() => setIsConfirmModalOpen(false)}
+          setIsModalVisible={setIsConfirmModalOpen}
+          confirmText={t('settings.billing.updateConfirm.instantRefund.confirmText')}
+          cancelText={t('settings.billing.updateConfirm.instantRefund.cancelText')}
+          buttonColor={'#154cca'}
+        />
+      )}
       <div className={plansStyle.Plans__Container}>
         {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
           <>

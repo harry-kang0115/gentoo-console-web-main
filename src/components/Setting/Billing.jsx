@@ -139,7 +139,6 @@ const Billing = () => {
       <div ref={minHeightWrapRef} className={style.Billing__MinHeightWrap}>
         {authKey && !billingLoadingDone && hasNewAuthKey ? (
           <BillingLoading
-            billingReplace={true}
             setBillingLoadingDone={setBillingLoadingDone}
             setBillingLoadingSuccess={setBillingLoadingSuccess}
           />
