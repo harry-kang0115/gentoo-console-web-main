@@ -56,15 +56,15 @@ export const requestBillingCustomerKey = async (shopId) => {
   }
 };
 
-export const requestBillingKey = async (shopId, authKey, customerKey, planType, billingType) => {
+export const requestBillingKey = async (shopId, authKey, customerKey, billingType) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/${billingType}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key`,
       {
         shopId: shopId,
         authKey: authKey,
         customerKey: customerKey,
-        planType: planType,
+        billingCycle: billingType,
       },
       {
         headers: {},
@@ -76,22 +76,25 @@ export const requestBillingKey = async (shopId, authKey, customerKey, planType, 
   }
 };
 
-export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
+export const requestOrder = async (
+  shopId,
+  planType,
+  billingCycle,
+  ignoreRefundableAmount = false,
+) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/replace`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order`,
       {
-        shopId: shopId,
-        authKey: authKey,
-        customerKey: customerKey,
-      },
-      {
-        headers: {},
+        shopId,
+        planType,
+        billingCycle,
+        ignoreRefundableAmount,
       },
     );
     return response.data;
   } catch (error) {
-    console.error(`Error while calling requestBillingKeyReplace api: ${error}`);
+    console.error(`Error while calling requestOrder api: ${error}`);
   }
 };
 
@@ -108,3 +111,22 @@ export const getBillingHistory = async (shopId) => {
     console.error(`Error while calling getBillingHistory api: ${error}`);
   }
 };
+
+// export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
+//   try {
+//     const response = await axios.post(
+//       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/replace`,
+//       {
+//         shopId: shopId,
+//         authKey: authKey,
+//         customerKey: customerKey,
+//       },
+//       {
+//         headers: {},
+//       },
+//     );
+//     return response.data;
+//   } catch (error) {
+//     console.error(`Error while calling requestBillingKeyReplace api: ${error}`);
+//   }
+// };
