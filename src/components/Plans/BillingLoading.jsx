@@ -26,7 +26,7 @@ export const BillingLoading = (props) => {
       .then(async (res) => {
         if (res.success) {
           if (isPaymentFlow) {
-            await requestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType, true)
+            await requestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType)
           }
           setTimeout(() => {
             setBillingLoadingDone(true);

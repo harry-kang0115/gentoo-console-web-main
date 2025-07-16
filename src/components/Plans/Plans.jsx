@@ -1,7 +1,12 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { requestBillingCustomerKey, requestOrder } from '../../apis/api/payment/api';
+import {
+  getBillingHistory,
+  getRefundAmount,
+  requestBillingCustomerKey,
+  requestOrder,
+} from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
 import plansStyle from '../../style/plans.module.scss';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
@@ -13,10 +18,20 @@ import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
 
+const initialChangePlanOnly = {
+  clickedPlan: {
+    planType: '',
+    billingType: '',
+  },
+  isInstantRefund: false,
+  refundAmount: 0,
+  startDate: '',
+};
+
 const Plans = () => {
-  console.log('@@ Plans Rendering');
   const { t } = useTranslation();
   const [userAccessLevel, setUserAccessLevel] = useState(sessionStorage.getItem('l'));
+  const l = sessionStorage.getItem('l');
   const [planBillingType, setPlanBillingType] = useState(sessionStorage.getItem('planBillingType'));
   const ptid = sessionStorage.getItem('ptid');
   const shopId = sessionStorage.getItem('sid');
@@ -43,15 +58,12 @@ const Plans = () => {
     return `${date.getMonth() + 1}월 ${date.getDate()}일`;
   });
   const [hasNewAuthKey, setHasNewAuthKey] = useState(false);
-  const [changePlanOnly, setChangePlanOnly] = useState({
-    clickedPlan: {
-      planType: '',
-      billingType: '',
-    },
-    isInstantRefund: false,
-    refundAmount: 0,
-    startDate: '',
+  const [isChangePlanStatus, setIsChangePlanStatus] = useState({
+    isLoading: false,
+    isSuccess: false,
+    isError: false,
   });
+  const [changePlanOnly, setChangePlanOnly] = useState(initialChangePlanOnly);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
   const plansForDisplay = useMemo(() => {
@@ -198,12 +210,14 @@ const Plans = () => {
     }
   };
 
-  const handleOrderConfirmModalSubmit = async () => {
+  const handleChangePlanOnlySubmit = async () => {
     const clickedPlanType = changePlanOnly.clickedPlan.planType;
     const clickedPlanBillingType = changePlanOnly.clickedPlan.billingType;
     try {
-      const resOrder = await requestOrder(shopId, clickedPlanType, clickedPlanBillingType, true);
+      setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: true });
+      const resOrder = await requestOrder(shopId, clickedPlanType, clickedPlanBillingType);
       if (resOrder.orderId) {
+        setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false });
         const res = await getAccountInfo(ptid);
         storeInitData(res);
         const newAccessLevel = sessionStorage.getItem('l');
@@ -215,14 +229,331 @@ const Plans = () => {
         }
         setUserAccessLevel(newAccessLevel);
         setPlanBillingType(newPlanBillingType);
+        setChangePlanOnly(initialChangePlanOnly);
+        setIsChangePlanStatus({ ...isChangePlanStatus, isSuccess: true });
+        setTimeout(() => {
+          setIsChangePlanStatus({ ...isChangePlanStatus, isSuccess: false });
+        }, 3000);
       }
     } catch (err) {
+      setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false, isError: true });
       console.log('requestDirectOrder error: ', err);
     }
   };
 
-  const infoSection = (changeInfo) => {
+  if (isChangePlanStatus.isLoading) {
     return (
+      <div className={plansStyle.Plans__Container}>
+        <div className={plansStyle.BillingLoading__Container}>
+      <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
+      <div className='spacing-32' />
+      <p className='h4 fc-gray-700'>
+        {t('settings.plan.inProgress')}
+        <br />
+        {t('settings.plan.inProgressDesc')}
+      </p>
+    </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={plansStyle.Plans__Container}>
+      {isConfirmModalOpen && (
+        <ConfirmModal
+          title={
+            changePlanOnly.isInstantRefund
+              ? t('settings.billing.updateConfirm.instantRefund.title')
+              : t('settings.billing.updateConfirm.noInstantRefund.title')
+          }
+          infoSection={infoSection(changePlanOnly, t)}
+          subText={
+            changePlanOnly.isInstantRefund
+              ? t('settings.billing.updateConfirm.instantRefund.subText', {
+                  newPlanType: changePlanOnly.clickedPlan.planType,
+                  newPaymentPeriod:
+                    changePlanOnly.clickedPlan.billingType === 'MONTHLY'
+                      ? t('settings.billing.monthly')
+                      : t('settings.billing.annual'),
+                })
+              : t('settings.billing.updateConfirm.noInstantRefund.subText', {
+                  newPlanType: changePlanOnly.clickedPlan.planType,
+                })
+          }
+          submitFunc={() => {
+            handleChangePlanOnlySubmit();
+          }}
+          cancelFunc={() => setIsConfirmModalOpen(false)}
+          setIsModalVisible={setIsConfirmModalOpen}
+          confirmText={t('settings.billing.updateConfirm.instantRefund.confirmText')}
+          cancelText={t('settings.billing.updateConfirm.instantRefund.cancelText')}
+          buttonColor={'#154cca'}
+        />
+      )}
+      {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
+        <>
+          <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
+          <div className='spacing-16' />
+        </>
+      ) : (authKey && billingLoadingDone && billingLoadingSuccess) || isChangePlanStatus.isSuccess ? (
+        <>
+          <NoticeBanner
+            bannerType='success'
+            text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
+          />
+          <div className='spacing-16' />
+        </>
+      ) : null}
+      {authKey && !billingLoadingDone && hasNewAuthKey ? (
+        <BillingLoading
+          setBillingLoadingDone={setBillingLoadingDone}
+          setBillingLoadingSuccess={setBillingLoadingSuccess}
+        />
+      ) : (
+        <div className={plansStyle.Plans__Plan}>
+          <div className={plansStyle.Plans__PlanTitle}>
+            <p className='h2 fc-gray-700' style={{ textAlign: 'center' }}>
+              {t('settings.plan.headerTitle')}
+            </p>
+            <div className='spacing-24' />
+            <PlanToggle
+              isMonthlyView={isMonthlyView}
+              handleMonthlyViewToggle={handleMonthlyViewToggle}
+            />
+          </div>
+          <div className='spacing-24' />
+          <div className={plansStyle.Plans__PlanBody}>
+            <div className={plansStyle.PlanCards__Container}>
+              <div className={plansStyle.PlanCards__CateCard}>
+                <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
+              </div>
+              {plansForDisplay.map((plan) => {
+                const isCurrentPlanAndType = checkIsCurrentPlan(
+                  plan,
+                  planType,
+                  planBillingType,
+                  viewBillingType,
+                );
+                return (
+                  <div
+                    className={`${plansStyle.PlanCards__Card} ${isCurrentPlanAndType ? plansStyle.selectedPlan__title : ''}`}
+                    key={`${plan.id}-${plan.name}`}
+                  >
+                    <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
+                      <div className={plansStyle.PlanCards__PlanInfo__Description}>
+                        <div className={plansStyle.PlanCards__PlanInfo__Name}>
+                          <p
+                            className={`h4 ${isCurrentPlanAndType ? 'fc-gray-600' : 'fc-gray-500'}`}
+                          >
+                            {plan.name}
+                          </p>
+                          <img
+                            src={
+                              isCurrentPlanAndType
+                                ? '/img/units/checkcircle-active-select.png'
+                                : '/img/units/checkcircle-active-unselect.png'
+                            }
+                            alt='check'
+                            width={24}
+                            height={24}
+                          />
+                        </div>
+                        <p
+                          className={`h12 ${isCurrentPlanAndType ? 'fc-gray-500' : 'fc-gray-400'}`}
+                        >
+                          {plan.description}
+                        </p>
+                      </div>
+                      <div className={plansStyle.PlanCards__PlanInfo__Details}>
+                        <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                          <p className='h4 fc-gray-800'>
+                            {isMonthlyView
+                              ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
+                              : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
+                          </p>
+                          <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
+                        </div>
+                        <p
+                          className='h9 fc-prim-800'
+                          style={{
+                            visibility: isMonthlyView || plan.discount === 0 ? 'hidden' : 'visible',
+                          }}
+                        >
+                          {t('settings.plan.discountDesc', { discount: plan.discount })}
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      className={`${plansStyle.PlanCards__PlanCta} ${isCurrentPlanAndType ? plansStyle.selectedPlan__cta : ''}`}
+                      onClick={() => handlePlanOptionCtaClick(plan)}
+                    >
+                      <p
+                        className={
+                          isCurrentPlanAndType &&
+                          planBillingType === (isMonthlyView ? 'MONTHLY' : 'ANNUAL')
+                            ? 'h6 fc-gray-500'
+                            : 'h6 fc-white'
+                        }
+                      >
+                        {getPlanOptionsCtaText(plan)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className={plansStyle.PlanTable__Container}>
+              {/* 데이터 테이블 */}
+              <div className={plansStyle.PlanTable__Table__Wrap}>
+                <div className={plansStyle.PlanTable__Table__Title}>
+                  <p className='h6 fc-gray-600'>{t('settings.plan.data')}</p>
+                </div>
+                {dataSubTables.map((subTable) => (
+                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
+                    <div
+                      className={
+                        subTable.id > 1
+                          ? plansStyle.PlanTable__SubTable__Title__topBorder
+                          : plansStyle.PlanTable__SubTable__Title__default
+                      }
+                    >
+                      <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
+                    </div>
+                    <div className={plansStyle.PlanTable__SubTable__Columns}>
+                      {subTable.subTableItems.map((item) => {
+                        return (
+                          <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                            <div className={plansStyle.PlanTable__SubTable__Row}>
+                              <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                            </div>
+                            {item.itemValueIsText
+                              ? item.subTableItemList.map((i) => {
+                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                  const selectedId =
+                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                      ? currentPlanId + 1
+                                      : currentPlanId;
+                                  return (
+                                    <div
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={i.id}
+                                    >
+                                      <p className='h7 fc-gray-600'>
+                                        {planVisibilityList[subTable.id - 1] && i.liteValue
+                                          ? i.liteValue
+                                          : i.value}
+                                      </p>
+                                    </div>
+                                  );
+                                })
+                              : item.subTableItemList.map((i) => {
+                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                  const selectedId =
+                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                      ? currentPlanId + 1
+                                      : currentPlanId;
+                                  return (
+                                    <div
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={i.id}
+                                    >
+                                      {i.value && (
+                                        <img
+                                          src='/img/units/check.png'
+                                          alt='check'
+                                          width={24}
+                                          height={24}
+                                        />
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className='spacing-32' />
+              {/* 콘솔 테이블 */}
+              <div className={plansStyle.PlanTable__Table__Wrap}>
+                <div className={plansStyle.PlanTable__Table__Title}>
+                  <p className='h6 fc-gray-600'>{t('settings.plan.console')}</p>
+                </div>
+                {consoleSubTables.map((subTable) => (
+                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
+                    <div
+                      className={
+                        subTable.id > 1
+                          ? plansStyle.PlanTable__SubTable__Title__topBorder
+                          : plansStyle.PlanTable__SubTable__Title__default
+                      }
+                    >
+                      <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
+                    </div>
+                    <div className={plansStyle.PlanTable__SubTable__Columns}>
+                      {subTable.subTableItems.map((item) => (
+                        <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                          <div className={plansStyle.PlanTable__SubTable__Row}>
+                            <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                          </div>
+                          {item.itemValueIsText
+                            ? item.subTableItemList.map((i) => {
+                                // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                const selectedId =
+                                  planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                    ? currentPlanId + 1
+                                    : currentPlanId;
+                                return (
+                                  <div
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                    key={i.id}
+                                  >
+                                    <p className='h7 fc-gray-600'>{i.value}</p>
+                                  </div>
+                                );
+                              })
+                            : item.subTableItemList.map((i) => {
+                                // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                const selectedId =
+                                  planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                    ? currentPlanId + 1
+                                    : currentPlanId;
+                                return (
+                                  <div
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                    key={i.id}
+                                  >
+                                    {i.value && (
+                                      <img
+                                        src='/img/units/check.png'
+                                        alt='check'
+                                        width={24}
+                                        height={24}
+                                      />
+                                    )}
+                                  </div>
+                                );
+                              })}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      <ConsoleFooterSpacer />
+      <ConsoleFooter />
+    </div>
+  );
+};
+
+const infoSection = (changeInfo, t) => {
+  return (
     <div
       style={{
         display: 'flex',
@@ -254,304 +585,6 @@ const Plans = () => {
         )}
       </ul>
     </div>
-  );
-  };
-
-  return (
-    <>
-      <div className={plansStyle.Plans__Container}>
-        {isConfirmModalOpen && (
-          <ConfirmModal
-            title={
-              changePlanOnly.isInstantRefund
-                ? t('settings.billing.updateConfirm.instantRefund.title')
-                : t('settings.billing.updateConfirm.noInstantRefund.title')
-            }
-            infoSection={infoSection(changePlanOnly)}
-            subText={
-              changePlanOnly.isInstantRefund
-                ? t('settings.billing.updateConfirm.instantRefund.subText', {
-                    newPlanType: changePlanOnly.clickedPlan.planType,
-                    newPaymentPeriod:
-                      changePlanOnly.clickedPlan.billingType === 'MONTHLY'
-                        ? t('settings.billing.monthly')
-                        : t('settings.billing.annual'),
-                  })
-                : t('settings.billing.updateConfirm.noInstantRefund.subText', {
-                    newPlanType: changePlanOnly.clickedPlan.planType,
-                  })
-            }
-            submitFunc={() => {
-              handleOrderConfirmModalSubmit();
-            }}
-            cancelFunc={() => setIsConfirmModalOpen(false)}
-            setIsModalVisible={setIsConfirmModalOpen}
-            confirmText={t('settings.billing.updateConfirm.instantRefund.confirmText')}
-            cancelText={t('settings.billing.updateConfirm.instantRefund.cancelText')}
-            buttonColor={'#154cca'}
-          />
-        )}
-        {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
-          <>
-            <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
-            <div className='spacing-16' />
-          </>
-        ) : authKey && billingLoadingDone && billingLoadingSuccess ? (
-          <>
-            <NoticeBanner
-              bannerType='success'
-              text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
-            />
-            <div className='spacing-16' />
-          </>
-        ) : null}
-        {authKey && !billingLoadingDone && hasNewAuthKey ? (
-          <BillingLoading
-            setBillingLoadingDone={setBillingLoadingDone}
-            setBillingLoadingSuccess={setBillingLoadingSuccess}
-          />
-        ) : (
-          <div className={plansStyle.Plans__Plan}>
-            <div className={plansStyle.Plans__PlanTitle}>
-              <p className='h2 fc-gray-700' style={{ textAlign: 'center' }}>
-                {t('settings.plan.headerTitle')}
-              </p>
-              <div className='spacing-24' />
-              <PlanToggle
-                isMonthlyView={isMonthlyView}
-                handleMonthlyViewToggle={handleMonthlyViewToggle}
-              />
-            </div>
-            <div className='spacing-24' />
-            <div className={plansStyle.Plans__PlanBody}>
-              <div className={plansStyle.PlanCards__Container}>
-                <div className={plansStyle.PlanCards__CateCard}>
-                  <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
-                </div>
-                {plansForDisplay.map((plan) => {
-                  const isCurrentPlanAndType = checkIsCurrentPlan(
-                    plan,
-                    planType,
-                    planBillingType,
-                    viewBillingType,
-                  );
-                  return (
-                    <div
-                      className={`${plansStyle.PlanCards__Card} ${isCurrentPlanAndType ? plansStyle.selectedPlan__title : ''}`}
-                      key={`${plan.id}-${plan.name}`}
-                    >
-                      <div className={plansStyle.PlanCards__PlanInfo__Wrap}>
-                        <div className={plansStyle.PlanCards__PlanInfo__Description}>
-                          <div className={plansStyle.PlanCards__PlanInfo__Name}>
-                            <p
-                              className={`h4 ${isCurrentPlanAndType ? 'fc-gray-600' : 'fc-gray-500'}`}
-                            >
-                              {plan.name}
-                            </p>
-                            <img
-                              src={
-                                isCurrentPlanAndType
-                                  ? '/img/units/checkcircle-active-select.png'
-                                  : '/img/units/checkcircle-active-unselect.png'
-                              }
-                              alt='check'
-                              width={24}
-                              height={24}
-                            />
-                          </div>
-                          <p
-                            className={`h12 ${isCurrentPlanAndType ? 'fc-gray-500' : 'fc-gray-400'}`}
-                          >
-                            {plan.description}
-                          </p>
-                        </div>
-                        <div className={plansStyle.PlanCards__PlanInfo__Details}>
-                          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                            <p className='h4 fc-gray-800'>
-                              {isMonthlyView
-                                ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
-                                : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
-                            </p>
-                            <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
-                          </div>
-                          <p
-                            className='h9 fc-prim-800'
-                            style={{
-                              visibility:
-                                isMonthlyView || plan.discount === 0 ? 'hidden' : 'visible',
-                            }}
-                          >
-                            {t('settings.plan.discountDesc', { discount: plan.discount })}
-                          </p>
-                        </div>
-                      </div>
-                      <div
-                        className={`${plansStyle.PlanCards__PlanCta} ${isCurrentPlanAndType ? plansStyle.selectedPlan__cta : ''}`}
-                        onClick={() => handlePlanOptionCtaClick(plan)}
-                      >
-                        <p
-                          className={
-                            isCurrentPlanAndType &&
-                            planBillingType === (isMonthlyView ? 'MONTHLY' : 'ANNUAL')
-                              ? 'h6 fc-gray-500'
-                              : 'h6 fc-white'
-                          }
-                        >
-                          {getPlanOptionsCtaText(plan)}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className={plansStyle.PlanTable__Container}>
-                {/* 데이터 테이블 */}
-                <div className={plansStyle.PlanTable__Table__Wrap}>
-                  <div className={plansStyle.PlanTable__Table__Title}>
-                    <p className='h6 fc-gray-600'>{t('settings.plan.data')}</p>
-                  </div>
-                  {dataSubTables.map((subTable) => (
-                    <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
-                      <div
-                        className={
-                          subTable.id > 1
-                            ? plansStyle.PlanTable__SubTable__Title__topBorder
-                            : plansStyle.PlanTable__SubTable__Title__default
-                        }
-                      >
-                        <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
-                      </div>
-                      <div className={plansStyle.PlanTable__SubTable__Columns}>
-                        {subTable.subTableItems.map((item) => {
-                          return (
-                            <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
-                              <div className={plansStyle.PlanTable__SubTable__Row}>
-                                <p className='h7 fc-gray-600'>{item.subTableRow}</p>
-                              </div>
-                              {item.itemValueIsText
-                                ? item.subTableItemList.map((i) => {
-                                    // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                    const selectedId =
-                                      planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                        ? currentPlanId + 1
-                                        : currentPlanId;
-                                    return (
-                                      <div
-                                        className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                        key={i.id}
-                                      >
-                                        <p className='h7 fc-gray-600'>
-                                          {planVisibilityList[subTable.id - 1] && i.liteValue
-                                            ? i.liteValue
-                                            : i.value}
-                                        </p>
-                                      </div>
-                                    );
-                                  })
-                                : item.subTableItemList.map((i) => {
-                                    // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                    const selectedId =
-                                      planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                        ? currentPlanId + 1
-                                        : currentPlanId;
-                                    return (
-                                      <div
-                                        className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                        key={i.id}
-                                      >
-                                        {i.value && (
-                                          <img
-                                            src='/img/units/check.png'
-                                            alt='check'
-                                            width={24}
-                                            height={24}
-                                          />
-                                        )}
-                                      </div>
-                                    );
-                                  })}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className='spacing-32' />
-                {/* 콘솔 테이블 */}
-                <div className={plansStyle.PlanTable__Table__Wrap}>
-                  <div className={plansStyle.PlanTable__Table__Title}>
-                    <p className='h6 fc-gray-600'>{t('settings.plan.console')}</p>
-                  </div>
-                  {consoleSubTables.map((subTable) => (
-                    <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
-                      <div
-                        className={
-                          subTable.id > 1
-                            ? plansStyle.PlanTable__SubTable__Title__topBorder
-                            : plansStyle.PlanTable__SubTable__Title__default
-                        }
-                      >
-                        <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
-                      </div>
-                      <div className={plansStyle.PlanTable__SubTable__Columns}>
-                        {subTable.subTableItems.map((item) => (
-                          <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
-                            <div className={plansStyle.PlanTable__SubTable__Row}>
-                              <p className='h7 fc-gray-600'>{item.subTableRow}</p>
-                            </div>
-                            {item.itemValueIsText
-                              ? item.subTableItemList.map((i) => {
-                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                  const selectedId =
-                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                      ? currentPlanId + 1
-                                      : currentPlanId;
-                                  return (
-                                    <div
-                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                      key={i.id}
-                                    >
-                                      <p className='h7 fc-gray-600'>{i.value}</p>
-                                    </div>
-                                  );
-                                })
-                              : item.subTableItemList.map((i) => {
-                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                  const selectedId =
-                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                      ? currentPlanId + 1
-                                      : currentPlanId;
-                                  return (
-                                    <div
-                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                      key={i.id}
-                                    >
-                                      {i.value && (
-                                        <img
-                                          src='/img/units/check.png'
-                                          alt='check'
-                                          width={24}
-                                          height={24}
-                                        />
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-        <ConsoleFooterSpacer />
-        <ConsoleFooter />
-      </div>
-    </>
   );
 };
 
