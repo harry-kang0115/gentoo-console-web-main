@@ -195,8 +195,15 @@ const Plans = () => {
       if (resOrder.orderId) {
         const res = await getAccountInfo(ptid);
         storeInitData(res);
-        setUserAccessLevel(res.planLevel); // 예시: 실제 필드명에 맞게 수정
-        setPlanBillingType(res.planBillingType); // 예시: 실제 필드명에 맞게 수정  
+        const newAccessLevel = sessionStorage.getItem('l');
+        const newPlanBillingType = sessionStorage.getItem('planBillingType');
+        if (Number(newAccessLevel) > 3) {
+          setCurrentPlanId(0);
+        } else {
+          setCurrentPlanId(Number(newAccessLevel));
+        }
+        setUserAccessLevel(newAccessLevel);
+        setPlanBillingType(newPlanBillingType);
       }
     } catch (err) {
       console.log('requestDirectOrder error: ', err);
@@ -210,7 +217,6 @@ const Plans = () => {
     isInstantRefund: false,
   });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
-
   return (
     <>
       {isConfirmModalOpen && (
@@ -375,41 +381,57 @@ const Plans = () => {
                         <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
                       </div>
                       <div className={plansStyle.PlanTable__SubTable__Columns}>
-                        {subTable.subTableItems.map((item) => (
-                          <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
-                            <div className={plansStyle.PlanTable__SubTable__Row}>
-                              <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                        {subTable.subTableItems.map((item) => {
+                          return (
+                            <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                              <div className={plansStyle.PlanTable__SubTable__Row}>
+                                <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                              </div>
+                              {item.itemValueIsText
+                                ? item.subTableItemList.map((i) => {
+                                    // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                    const selectedId =
+                                      planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                        ? currentPlanId + 1
+                                        : currentPlanId;
+                                    return (
+                                      <div
+                                        className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                        key={i.id}
+                                      >
+                                        <p className='h7 fc-gray-600'>
+                                          {planVisibilityList[subTable.id - 1] && i.liteValue
+                                            ? i.liteValue
+                                            : i.value}
+                                        </p>
+                                      </div>
+                                    );
+                                  })
+                                : item.subTableItemList.map((i) => {
+                                    // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                    const selectedId =
+                                      planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                        ? currentPlanId + 1
+                                        : currentPlanId;
+                                    return (
+                                      <div
+                                        className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                        key={i.id}
+                                      >
+                                        {i.value && (
+                                          <img
+                                            src='/img/units/check.png'
+                                            alt='check'
+                                            width={24}
+                                            height={24}
+                                          />
+                                        )}
+                                      </div>
+                                    );
+                                  })}
                             </div>
-                            {item.itemValueIsText
-                              ? item.subTableItemList.map((i) => (
-                                  <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
-                                  >
-                                    <p className='h7 fc-gray-600'>
-                                      {planVisibilityList[subTable.id - 1] && i.liteValue
-                                        ? i.liteValue
-                                        : i.value}
-                                    </p>
-                                  </div>
-                                ))
-                              : item.subTableItemList.map((i) => (
-                                  <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
-                                  >
-                                    {i.value && (
-                                      <img
-                                        src='/img/units/check.png'
-                                        alt='check'
-                                        width={24}
-                                        height={24}
-                                      />
-                                    )}
-                                  </div>
-                                ))}
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   ))}
@@ -438,29 +460,43 @@ const Plans = () => {
                               <p className='h7 fc-gray-600'>{item.subTableRow}</p>
                             </div>
                             {item.itemValueIsText
-                              ? item.subTableItemList.map((i) => (
-                                  <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
-                                  >
-                                    <p className='h7 fc-gray-600'>{i.value}</p>
-                                  </div>
-                                ))
-                              : item.subTableItemList.map((i) => (
-                                  <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
-                                  >
-                                    {i.value && (
-                                      <img
-                                        src='/img/units/check.png'
-                                        alt='check'
-                                        width={24}
-                                        height={24}
-                                      />
-                                    )}
-                                  </div>
-                                ))}
+                              ? item.subTableItemList.map((i) => {
+                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                  const selectedId =
+                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                      ? currentPlanId + 1
+                                      : currentPlanId;
+                                  return (
+                                    <div
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={i.id}
+                                    >
+                                      <p className='h7 fc-gray-600'>{i.value}</p>
+                                    </div>
+                                  );
+                                })
+                              : item.subTableItemList.map((i) => {
+                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
+                                  const selectedId =
+                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
+                                      ? currentPlanId + 1
+                                      : currentPlanId;
+                                  return (
+                                    <div
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={i.id}
+                                    >
+                                      {i.value && (
+                                        <img
+                                          src='/img/units/check.png'
+                                          alt='check'
+                                          width={24}
+                                          height={24}
+                                        />
+                                      )}
+                                    </div>
+                                  );
+                                })}
                           </div>
                         ))}
                       </div>
