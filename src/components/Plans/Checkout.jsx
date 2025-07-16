@@ -176,7 +176,7 @@ export const BillingCheckoutPage = (props) => {
 
   // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
   // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
-  async function requestBillingAuth() {
+  async function requestTossBillingAuth() {
     // 결제를 요청하기 전에 orderId, amount를 서버에 저장하세요.
     // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
     await payment
@@ -194,7 +194,7 @@ export const BillingCheckoutPage = (props) => {
 
   return (
     // 카드 등록하기 버튼
-    <button type='button' className='button' onClick={() => requestBillingAuth()}>
+    <button type='button' className='button' onClick={() => requestTossBillingAuth()}>
       {t('settings.plan.registerCard')}
     </button>
   );

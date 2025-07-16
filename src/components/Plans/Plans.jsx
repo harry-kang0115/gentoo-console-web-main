@@ -1,7 +1,7 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { requestBillingCustomerKey } from '../../apis/api/payment/api';
+import { getBillingHistory, requestBillingCustomerKey } from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
 import plansStyle from '../../style/plans.module.scss';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
@@ -117,7 +117,7 @@ const Plans = () => {
 
   // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
   // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
-  async function requestBillingAuth() {
+  async function requestTossBillingAuth() {
     // initialize payment
     const res = await requestBillingCustomerKey(shopId);
     console.log('res', res); // customerKey 확인용
@@ -147,7 +147,7 @@ const Plans = () => {
     setIsMonthlyView(!isMonthlyView);
   };
 
-  const handlePlanOptionCtaClick = (clickedPlan) => {
+  const handlePlanOptionCtaClick = async (clickedPlan) => {
     if (
       !clickedPlan.id ||
       checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType) ||
@@ -155,16 +155,24 @@ const Plans = () => {
     ) {
       return;
     }
-
-    sessionStorage.setItem(
-      'clickedCtaInfo',
-      JSON.stringify({
-        planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
-        billingType: viewBillingType,
-      }),
-    );
-    setSearchParams({}, { replace: true });
-    requestBillingAuth();
+    const billingHistory = await getBillingHistory(shopId);
+    console.log('billingHistory', billingHistory);
+    const currentLivePlan = billingHistory.planData;
+    console.log('currentLivePlan', currentLivePlan);
+    if (currentLivePlan.billingType === viewBillingType) {
+      // 바로 결제
+    } else {
+      // 카드 등록 후 결제
+      // sessionStorage.setItem(
+      //   'clickedCtaInfo',
+      //   JSON.stringify({
+      //     planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+      //     billingType: viewBillingType,
+      //   }),
+      // );
+      // setSearchParams({}, { replace: true });
+      // requestTossBillingAuth();
+    }
   };
 
   return (
