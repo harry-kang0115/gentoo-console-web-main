@@ -23,7 +23,7 @@ export const toLocalDate = (dateInput, hour, min, sec) => {
       sec,
     );
   }
-  throw new Error('유효하지 않은 날짜 입력');
+  console.error('유효하지 않은 날짜 입력');
 };
 
 export const getLocalDateRangeISO = (start, end) => {
@@ -31,7 +31,7 @@ export const getLocalDateRangeISO = (start, end) => {
   const endDate = toLocalDate(end, 23, 59, 59);
 
   if (Number.isNaN(startDate) || Number.isNaN(endDate)) {
-    throw new Error('유효하지 않은 날짜 형식');
+    console.error('유효하지 않은 날짜 형식');
   }
 
   return {
