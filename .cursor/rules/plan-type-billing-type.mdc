@@ -1,0 +1,21 @@
+# Plan Type & Billing Type Rule (Gentoo Console Web)
+
+## 1. Key Concepts
+- **planType**: The subscription plan itself (e.g., PRO_LITE, PRO, ADVANCED, EXPERT)
+- **billingType**: The payment cycle (MONTHLY, ANNUAL)
+- These are always handled as separate concepts in both UI and backend logic.
+
+## 2. Plan Visibility Logic
+- There are 4 total plans: PRO_LITE, PRO, ADVANCED, EXPERT
+- **PRO_LITE** is not always visible. Its visibility is controlled by the user's `planVisibility` value (from sessionStorage or backend).
+  - If `planVisibility.PRO_LITE` is true: show **PRO_LITE - PRO - ADVANCED**
+  - If false: show **PRO - ADVANCED - EXPERT**
+- See [usagePlans.js](mdc:src/data/usagePlans.js) for the plan data structure and visibility logic.
+
+## References
+- [usagePlans.js](mdc:src/data/usagePlans.js)
+- [Plans.jsx](mdc:src/components/Plans/Plans.jsx)
+description:
+globs:
+alwaysApply: false
+---

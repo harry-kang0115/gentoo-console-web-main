@@ -99,7 +99,7 @@ const Billing = () => {
     }
   }, [code, message, authKey, billingLoadingDone]);
 
-  async function requestBillingAuthReplace() {
+  async function requestTossBillingAuthReplace() {
     // clear parameters first
     setSearchParams({}, { replace: true });
     // initialize payment
@@ -139,7 +139,6 @@ const Billing = () => {
       <div ref={minHeightWrapRef} className={style.Billing__MinHeightWrap}>
         {authKey && !billingLoadingDone && hasNewAuthKey ? (
           <BillingLoading
-            billingReplace={true}
             setBillingLoadingDone={setBillingLoadingDone}
             setBillingLoadingSuccess={setBillingLoadingSuccess}
           />
@@ -199,7 +198,7 @@ const Billing = () => {
                     <div className='spacing-32' />
                     <div
                       className={style.Billing__BillingContainer__EditButton}
-                      onClick={requestBillingAuthReplace}
+                      onClick={requestTossBillingAuthReplace}
                     >
                       <img src='/img/units/icon-edit.png' alt='edit' width={16} height={16} />
                       <div className='spacing-4' />

@@ -20,6 +20,7 @@ export const storeInitData = (obj) => {
   sessionStorage.setItem('sid', obj.shopId);
   sessionStorage.setItem('ptt', obj.partnerType);
   sessionStorage.setItem('l', getAccessLevel(obj.planType));
+  sessionStorage.setItem('planType', obj.planType);
   sessionStorage.setItem('cbid', obj.chatBotList[0]?.chatBotId);
   sessionStorage.setItem('initializeState', obj.initializeState);
   sessionStorage.setItem('isAnalyticsReady', obj.isAnalyticsReady);
