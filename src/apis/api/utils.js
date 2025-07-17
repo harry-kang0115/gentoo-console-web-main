@@ -8,6 +8,38 @@ export const debounce = (fn, delay) => {
   };
 };
 
+export const toLocalDate = (dateInput, hour, min, sec) => {
+  if (typeof dateInput === 'string') {
+    const [y, m, d] = dateInput.split('-').map(Number);
+    return new Date(y, m - 1, d, hour, min, sec);
+  }
+  if (dateInput instanceof Date) {
+    return new Date(
+      dateInput.getFullYear(),
+      dateInput.getMonth(),
+      dateInput.getDate(),
+      hour,
+      min,
+      sec,
+    );
+  }
+  throw new Error('유효하지 않은 날짜 입력');
+};
+
+export const getLocalDateRangeISO = (start, end) => {
+  const startDate = toLocalDate(start, 0, 0, 0);
+  const endDate = toLocalDate(end, 23, 59, 59);
+
+  if (Number.isNaN(startDate) || Number.isNaN(endDate)) {
+    throw new Error('유효하지 않은 날짜 형식');
+  }
+
+  return {
+    startTime: startDate.toISOString(),
+    endTime: endDate.toISOString(),
+  };
+};
+
 export const getFormattedDate = (date = new Date(), type = 'full') => {
   // type: 'full', 'semi'
   const refDate = new Date(date);
@@ -41,6 +73,7 @@ export const getRecentMonday = () => {
 };
 
 export const toYMD = (input) => {
+  console.log('toYMD input', input);
   if (!input) {
     return undefined;
   }
