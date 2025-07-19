@@ -121,7 +121,26 @@ export const getRefundAmount = async (shopId) => {
   } catch (error) {
     console.error(`Error while calling getRefundAmount api: ${error}`);
   }
-}
+};
+
+export const getCalculatedOrderInfo = async (shopId, planType, billingCycle) => {
+  try {
+    const params = {
+      shopId,
+      planType,
+      billingCycle,
+    };
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order/calculate/${shopId}`,
+      {
+        params,
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling getCalculatedOrderInfo api: ${error}`);
+  }
+};
 
 // export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
 //   try {

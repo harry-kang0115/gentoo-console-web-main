@@ -2,8 +2,7 @@ import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  getBillingHistory,
-  getRefundAmount,
+  getCalculatedOrderInfo,
   requestBillingCustomerKey,
   requestOrder,
 } from '../../apis/api/payment/api';
@@ -25,7 +24,7 @@ const initialChangePlanOnly = {
   },
   isInstantRefund: false,
   refundAmount: 0,
-  startDate: '',
+  nextPaymentDate: '',
 };
 
 const Plans = () => {
@@ -185,8 +184,11 @@ const Plans = () => {
         .flatMap((plan) => [plan, plan.litePlan].filter(Boolean))
         .find((plan) => plan.name.replace(' ', '_').toUpperCase() === planType);
       const isInstantRefund = clickedPlan.tier > (currentPlan?.tier ?? 0);
-      const refundAmount = await getRefundAmount(shopId);
-      const history = await getBillingHistory(shopId);
+      const calculatedOrderInfo = await getCalculatedOrderInfo(
+        shopId,
+        clickedPlan.name.replace(' ', '_').toUpperCase(),
+        viewBillingType,
+      );
       setIsConfirmModalOpen(true);
       setChangePlanOnly({
         clickedPlan: {
@@ -194,8 +196,8 @@ const Plans = () => {
           billingType: viewBillingType,
         },
         isInstantRefund,
-        refundAmount: refundAmount.amount ?? 0,
-        startDate: history.planData?.nextBillingDate ?? '',
+        refundAmount: calculatedOrderInfo?.amount ?? 0,
+        nextPaymentDate: calculatedOrderInfo?.nextPaymentDate ?? '',
       });
     } else {
       sessionStorage.setItem(
@@ -245,14 +247,14 @@ const Plans = () => {
     return (
       <div className={plansStyle.Plans__Container}>
         <div className={plansStyle.BillingLoading__Container}>
-      <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
-      <div className='spacing-32' />
-      <p className='h4 fc-gray-700'>
-        {t('settings.plan.inProgress')}
-        <br />
-        {t('settings.plan.inProgressDesc')}
-      </p>
-    </div>
+          <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
+          <div className='spacing-32' />
+          <p className='h4 fc-gray-700'>
+            {t('settings.plan.inProgress')}
+            <br />
+            {t('settings.plan.inProgressDesc')}
+          </p>
+        </div>
       </div>
     );
   }
@@ -295,12 +297,19 @@ const Plans = () => {
           <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
           <div className='spacing-16' />
         </>
-      ) : (authKey && billingLoadingDone && billingLoadingSuccess) || isChangePlanStatus.isSuccess ? (
+      ) : authKey && billingLoadingDone && billingLoadingSuccess ? (
         <>
           <NoticeBanner
             bannerType='success'
             text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
           />
+          <div className='spacing-16' />
+        </>
+      ) : null}
+      {/* 성공 배너 - 즉시 결제 성공 (토스 결제가 없었을 때만) */}
+      {!authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError ? (
+        <>
+          <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
           <div className='spacing-16' />
         </>
       ) : null}
@@ -566,8 +575,11 @@ const infoSection = (changeInfo, t) => {
           className='h7 fc-gray-600'
           style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
         >
-          {t('settings.billing.updateConfirm.instantRefund.infoSection.startDate', {
-            date: changeInfo.startDate,
+          {t('settings.billing.updateConfirm.instantRefund.infoSection.nextPaymentDate', {
+            date:
+              changeInfo.nextPaymentDate === ''
+                ? new Date().toISOString().slice(0, 10)
+                : changeInfo.nextPaymentDate,
           })}
         </li>
         {changeInfo.isInstantRefund && (
