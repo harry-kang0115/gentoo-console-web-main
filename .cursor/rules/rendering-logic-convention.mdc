@@ -1,0 +1,209 @@
+# React 렌더링 로직 개선 컨벤션
+
+// 현재 이 컨벤션은 tao가 작성 중이라 자동 적용되지 않고, 수동으로 참고/적용해야 합니다.
+// 본 컨벤션의 목적은 React 컴포넌트의 렌더링 로직을 명확하고 예측 가능하게 만드는 데 있습니다.
+// - JSX 내부에서 복잡한 조건문, 삼항 연산자 체인, 중첩된 논리 연산자 사용을 지양합니다.
+// - 조건부 렌더링은 최대한 컴포넌트 상단에서 분기(Early Return)로 처리해 가독성과 유지보수성을 높입니다.
+// - 이로써 코드 리뷰, 디버깅, 신규 기능 추가 시 혼란을 줄이고, 팀 내 일관된 코드 스타일을 유지할 수 있습니다.
+// 필요한 내용이나 개선점이 있으면 여기 같이 쌓아나가요!
+
+## 🚫 금지사항
+
+### 1. JSX 내부 삼항 연산자 체인 금지
+```javascript
+// ❌ 나쁜 예시
+{authKey && !billingLoadingDone && hasNewAuthKey ? (
+  <BillingLoading />
+) : (
+  <>
+    {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+    {isToastVisible && !billingLoadingSuccess ? (
+      <Toast status={'error'} />
+    ) : isToastVisible && billingLoadingSuccess ? (
+      <Toast status={'success'} />
+    ) : null}
+  </>
+)}
+```
+
+### 2. JSX 내부 복잡한 조건부 렌더링 금지
+```javascript
+// ❌ 나쁜 예시
+<p className='h7 fc-gray-800'>
+  {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+</p>
+```
+
+## ✅ 권장사항
+
+### 1. Early Return 패턴 사용
+```javascript
+// ✅ 좋은 예시
+const Billing = () => {
+  // Early return for loading state
+  if (authKey && !billingLoadingDone && hasNewAuthKey) {
+    return (
+      <div className={style.Billing__Container}>
+        <BillingLoading />
+      </div>
+    );
+  }
+
+  return (
+    <div className={style.Billing__Container}>
+      {/* 메인 컨텐츠 */}
+    </div>
+  );
+};
+```
+
+### 2. 렌더링 함수 분리
+```javascript
+// ✅ 좋은 예시
+const Billing = () => {
+  const renderCardInfo = () => {
+    if (accessLevel === '0') return '-';
+    return billingMethod?.cardInfo || '-';
+  };
+
+  const renderToast = () => {
+    if (!isToastVisible) return null;
+    
+    if (!billingLoadingSuccess) {
+      return (
+        <Toast
+          status={'error'}
+          message={t('settings.billing.updatePaymentMethodFailed')}
+          isVisible={isToastVisible}
+          setIsVisible={setIsToastVisible}
+        />
+      );
+    }
+    
+    return (
+      <Toast
+        status={'success'}
+        message={t('settings.billing.updatePaymentMethodSuccess')}
+        isVisible={isToastVisible}
+        setIsVisible={setIsToastVisible}
+      />
+    );
+  };
+
+  return (
+    <div className={style.Billing__Container}>
+      <p className='h7 fc-gray-800'>{renderCardInfo()}</p>
+      {renderToast()}
+    </div>
+  );
+};
+```
+
+### 3. 조건부 렌더링 컴포넌트 분리
+```javascript
+// ✅ 좋은 예시
+const BillingContent = ({ accessLevel, billingMethod, isToastVisible, billingLoadingSuccess }) => {
+  if (accessLevel === '0') {
+    return <FreePlanContent />;
+  }
+  
+  return <PaidPlanContent billingMethod={billingMethod} />;
+};
+
+const ToastContainer = ({ isToastVisible, billingLoadingSuccess, ...props }) => {
+  if (!isToastVisible) return null;
+  
+  const status = billingLoadingSuccess ? 'success' : 'error';
+  const message = billingLoadingSuccess 
+    ? t('settings.billing.updatePaymentMethodSuccess')
+    : t('settings.billing.updatePaymentMethodFailed');
+    
+  return <Toast status={status} message={message} {...props} />;
+};
+```
+
+## 📋 적용 가이드라인
+
+### 1. 복잡한 조건부 렌더링 감지 기준
+- 삼항 연산자가 2개 이상 중첩된 경우
+- JSX 내부에 `&&` 연산자가 3개 이상 연결된 경우
+- 조건부 렌더링 로직이 3줄 이상인 경우
+
+### 2. 리팩토링 우선순위
+1. **Early Return**: 로딩/에러 상태를 먼저 처리
+2. **함수 분리**: 복잡한 조건부 렌더링을 별도 함수로 추출
+3. **컴포넌트 분리**: 재사용 가능한 부분을 별도 컴포넌트로 분리
+
+### 3. 네이밍 컨벤션
+- 렌더링 함수: `render{ComponentName}()` 형식
+- 조건부 컴포넌트: `{Condition}{ComponentName}` 형식
+- 예: `renderCardInfo()`, `LoadingBillingContent`
+
+## 🔧 실제 적용 예시
+
+### Before (문제가 있는 코드)
+```javascript
+// [Billing.jsx](mdc:src/components/Setting/Billing.jsx) 140-150번째 줄
+{authKey && !billingLoadingDone && hasNewAuthKey ? (
+  <BillingLoading />
+) : (
+  <>
+    <div className={style.Billing__UnitBox}>
+      {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+    </div>
+    {isToastVisible && !billingLoadingSuccess ? (
+      <Toast status={'error'} />
+    ) : isToastVisible && billingLoadingSuccess ? (
+      <Toast status={'success'} />
+    ) : null}
+  </>
+)}
+```
+
+### After (개선된 코드)
+```javascript
+// Early return 적용
+if (authKey && !billingLoadingDone && hasNewAuthKey) {
+  return <BillingLoading />;
+}
+
+// 렌더링 함수 분리
+const renderCardInfo = () => {
+  if (accessLevel === '0') return '-';
+  return billingMethod?.cardInfo || '-';
+};
+
+const renderToast = () => {
+  if (!isToastVisible) return null;
+  
+  const status = billingLoadingSuccess ? 'success' : 'error';
+  const message = billingLoadingSuccess 
+    ? t('settings.billing.updatePaymentMethodSuccess')
+    : t('settings.billing.updatePaymentMethodFailed');
+    
+  return <Toast status={status} message={message} />;
+};
+
+return (
+  <>
+    <div className={style.Billing__UnitBox}>
+      {renderCardInfo()}
+    </div>
+    {renderToast()}
+  </>
+);
+```
+
+## 📝 체크리스트
+
+코드 리뷰 시 다음 사항을 확인하세요:
+
+- [ ] JSX 내부에 복잡한 삼항 연산자가 있는가?
+- [ ] Early Return 패턴을 사용할 수 있는가?
+- [ ] 렌더링 로직을 별도 함수로 분리할 수 있는가?
+- [ ] 조건부 렌더링이 3줄 이상인가?
+- [ ] 재사용 가능한 컴포넌트로 분리할 수 있는가?
+description:
+globs:
+alwaysApply: false
+---
