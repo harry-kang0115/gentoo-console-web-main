@@ -506,7 +506,7 @@
       "krwUnits": "만원",
       "perMonth": "/month",
       "discountDesc": "-{{discount}}%",
-      "paymentFailed": "Payment failed. Please try again.",
+      "paymentFailedRetry": "Payment failed. Please try again.",
       "paymentSuccess": "Payment completed",
       "registerCardDesc": "Card registration completed. The fee will be automatically charged on {{paymentDate}}.",
       "registerCard": "Register Card",
