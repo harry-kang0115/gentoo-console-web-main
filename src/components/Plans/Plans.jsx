@@ -16,6 +16,7 @@ import PlanToggle from './PlanToggle.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
+import { getFormattedDate } from '../../apis/api/utils.js';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -180,15 +181,12 @@ const Plans = () => {
     }
     const hasBillingKey = planBillingType === viewBillingType;
     if (hasBillingKey) {
-      const currentPlan = usagePlans
-        .flatMap((plan) => [plan, plan.litePlan].filter(Boolean))
-        .find((plan) => plan.name.replace(' ', '_').toUpperCase() === planType);
-      const isInstantRefund = clickedPlan.tier > (currentPlan?.tier ?? 0);
       const calculatedOrderInfo = await getCalculatedOrderInfo(
         shopId,
         clickedPlan.name.replace(' ', '_').toUpperCase(),
         viewBillingType,
       );
+      const isInstantRefund = !calculatedOrderInfo.isDelayed;
       setIsConfirmModalOpen(true);
       setChangePlanOnly({
         clickedPlan: {
@@ -239,7 +237,7 @@ const Plans = () => {
       }
     } catch (err) {
       setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false, isError: true });
-      console.log('requestDirectOrder error: ', err);
+      console.log('ChangePlanOnlySubmit error: ', err);
     }
   };
 
@@ -292,27 +290,16 @@ const Plans = () => {
           buttonColor={'#154cca'}
         />
       )}
-      {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
-        <>
-          <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
-          <div className='spacing-16' />
-        </>
-      ) : authKey && billingLoadingDone && billingLoadingSuccess ? (
-        <>
-          <NoticeBanner
-            bannerType='success'
-            text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
-          />
-          <div className='spacing-16' />
-        </>
-      ) : null}
-      {/* 성공 배너 - 즉시 결제 성공 (토스 결제가 없었을 때만) */}
-      {!authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError ? (
-        <>
-          <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
-          <div className='spacing-16' />
-        </>
-      ) : null}
+      <PaymentStatusBanner
+        code={code}
+        message={message}
+        authKey={authKey}
+        billingLoadingDone={billingLoadingDone}
+        billingLoadingSuccess={billingLoadingSuccess}
+        isChangePlanStatus={isChangePlanStatus}
+        ptt={ptt}
+        paymentDate={paymentDate}
+      />
       {authKey && !billingLoadingDone && hasNewAuthKey ? (
         <BillingLoading
           setBillingLoadingDone={setBillingLoadingDone}
@@ -561,7 +548,60 @@ const Plans = () => {
   );
 };
 
+const PaymentStatusBanner = ({
+  code,
+  message,
+  authKey,
+  billingLoadingDone,
+  billingLoadingSuccess,
+  isChangePlanStatus,
+  ptt,
+  paymentDate,
+}) => {
+  const { t } = useTranslation();
+
+  const isTossPaymentFailed =
+    (code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess);
+  const isDirectPaymentFailed = !authKey && isChangePlanStatus.isError;
+  if (isTossPaymentFailed || isDirectPaymentFailed) {
+    return (
+      <>
+        <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailedRetry')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  const isTossPaymentSuccess = authKey && billingLoadingDone && billingLoadingSuccess;
+  const isDirectPaymentSuccess =
+    !authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError;
+  if (isTossPaymentSuccess) {
+    return (
+      <>
+        <NoticeBanner
+          bannerType='success'
+          text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
+        />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  if (isDirectPaymentSuccess) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  return null;
+};
+
 const infoSection = (changeInfo, t) => {
+  const today = getFormattedDate(new Date(), 'full');
+  const nextPaymentSlice = changeInfo.nextPaymentDate.slice(0, 10);
   return (
     <div
       style={{
@@ -576,10 +616,7 @@ const infoSection = (changeInfo, t) => {
           style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
         >
           {t('settings.billing.updateConfirm.instantRefund.infoSection.nextPaymentDate', {
-            date:
-              changeInfo.nextPaymentDate === ''
-                ? new Date().toISOString().slice(0, 10)
-                : changeInfo.nextPaymentDate,
+            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentSlice,
           })}
         </li>
         {changeInfo.isInstantRefund && (

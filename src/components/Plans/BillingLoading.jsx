@@ -22,12 +22,20 @@ export const BillingLoading = (props) => {
   const currentBillingType = sessionStorage.getItem('planBillingType');
 
   useEffect(() => {
-    requestBillingKey(shopId, authKey, customerKey, clickedCtaInfo?.billingType ?? currentBillingType)
-      .then(async (res) => {
-        if (res.success) {
+    const processBilling = async () => {
+      try {
+        const res = await requestBillingKey(
+          shopId,
+          authKey,
+          customerKey,
+          clickedCtaInfo?.billingType ?? currentBillingType,
+        );
+
+        if (res?.success) {
           if (isPaymentFlow) {
-            await requestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType)
+            await requestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType);
           }
+
           setTimeout(() => {
             setBillingLoadingDone(true);
             setBillingLoadingSuccess(true);
@@ -41,15 +49,16 @@ export const BillingLoading = (props) => {
           setBillingLoadingDone(true);
           setBillingLoadingSuccess(false);
         }
-      })
-      .catch((err) => {
-        console.log('requestBillingKey error: ', err);
+      } catch (err) {
+        console.log('BillingLoading error: ', err);
         setBillingLoadingDone(true);
         setBillingLoadingSuccess(false);
-      })
-      .finally(() => {
+      } finally {
         sessionStorage.removeItem('clickedCtaInfo');
-      });
+      }
+    };
+
+    processBilling();
   }, []);
 
   return (

@@ -95,6 +95,7 @@ export const requestOrder = async (
     return response.data;
   } catch (error) {
     console.error(`Error while calling requestOrder api: ${error}`);
+    throw new Error('requestOrder api error');
   }
 };
 
