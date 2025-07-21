@@ -508,6 +508,7 @@
       "discountDesc": "-{{discount}}%",
       "paymentFailedRetry": "Payment failed. Please try again.",
       "paymentSuccess": "Payment completed",
+      "autoRenewal": "Your subscription will be automatically renewed after the current period ends",
       "registerCardDesc": "Card registration completed. The fee will be automatically charged on {{paymentDate}}.",
       "registerCard": "Register Card",
       "inProgress": "Request in progress",

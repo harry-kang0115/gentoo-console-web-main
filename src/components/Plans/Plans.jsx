@@ -303,6 +303,7 @@ const Plans = () => {
         isChangePlanStatus={isChangePlanStatus}
         ptt={ptt}
         paymentDate={paymentDate}
+        isInstantRefund={changePlanOnly?.isInstantRefund}
       />
       {authKey && !billingLoadingDone && hasNewAuthKey ? (
         <BillingLoading
@@ -550,7 +551,7 @@ const Plans = () => {
       <ConsoleFooter />
       {isContactSupportToastVisible && (
         <Toast
-          status="warning"
+          status='warning'
           message={t('settings.plan.annualChange')}
           isLinkable={false}
           hasCloseButton={true}
@@ -571,6 +572,7 @@ const PaymentStatusBanner = ({
   isChangePlanStatus,
   ptt,
   paymentDate,
+  isInstantRefund,
 }) => {
   const { t } = useTranslation();
 
@@ -589,6 +591,17 @@ const PaymentStatusBanner = ({
   const isTossPaymentSuccess = authKey && billingLoadingDone && billingLoadingSuccess;
   const isDirectPaymentSuccess =
     !authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError;
+  const isDelayedPayment = !isInstantRefund && (isTossPaymentSuccess || isDirectPaymentSuccess);
+
+  if (isDelayedPayment) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.autoRenewal')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
   if (isTossPaymentSuccess) {
     return (
       <>
