@@ -1,0 +1,61 @@
+# Business Logic: Full Payment Flow (Card Registration Scenario)
+
+## Purpose
+This rule describes the **business process** for handling payment and subscription changes when card registration (billing key issuance) is required. It abstracts away implementation details and focuses on user experience, decision points, and exception handling.
+
+## Main Flow
+
+1. **User Initiates Plan Change or Payment**
+   - The user expresses intent to pay for or change their subscription plan (e.g., by clicking a button).
+   - **Important:** When the user clicks the pay/change button, the system immediately requests a customer key from the payment provider (Toss Payments) before opening the card registration popup. This customer key is required for secure card registration and is issued every time the flow starts.
+
+2. **System Checks Current Subscription and Billing Cycle**
+   - The system determines the user's current plan and billing cycle.
+   - **Branch:**
+     - If the requested plan and billing cycle match the current subscription, proceed with direct payment (not covered here).
+     - If the billing cycle differs or a new card is required, proceed to card registration.
+
+3. **Card Registration Process**
+   - The user is guided through a secure card registration flow with the payment provider.
+   - The system ensures a unique customer identifier (customer key) is issued for the user **before** the card registration UI is shown.
+   - The user completes card registration in the provider's UI.
+   - **Note:** The customerKey issued here, and the billingKey issued in the next step, can be reused for subsequent recurring payment requests. They do not need to be reissued for every payment, only for initial registration or when the card is changed.
+
+4. **Post-Registration Redirect**
+   - Upon completion (success or failure), the user is redirected back to the service with a one-time authentication token (authKey) and customer identifier (customerKey).
+
+5. **System Detects Card Registration Outcome**
+   - The system inspects the redirect parameters to determine if card registration was successful.
+   - **Branch:**
+     - If registration failed, display an appropriate error or retry prompt.
+     - If successful, proceed to billing key issuance.
+
+6. **Billing Key Issuance**
+   - The system exchanges the authentication token (authKey) and customer identifier (customerKey) for a billing key (recurring payment token) with the payment provider.
+   - **How:** In the initial billing key issuance, the payment SDK's `requestBillingAuth()` method is used to obtain the authKey and customerKey, which are then sent to the backend API to issue the billingKey.
+   - **Exception:**
+     - If billing key issuance fails, inform the user and halt the process.
+
+7. **Subscription Order and Payment Processing**
+   - With a valid billing key, the system creates or updates the user's subscription order.
+   - The system handles any required refund for overlapping or unused periods (if applicable).
+   - The new plan and billing cycle are applied to the user's account.
+   - **Exception:**
+     - If order creation or payment fails, display an error and provide next steps.
+
+8. **User State and UI Update**
+   - The system refreshes the user's subscription status and displays the result (success, failure, or next action required).
+
+## Key Conditions & Exceptions
+- **Billing cycle mismatch** triggers card registration.
+- **Card registration or billing key failure** halts the process and prompts user action.
+- **Order/payment failure** after billing key issuance is handled with clear user feedback.
+- **Refunds** are processed automatically if the user is eligible due to plan changes.
+- **customerKey and billingKey, once issued, are reused for subsequent recurring payments. Only the initial registration or card change requires re-issuance.**
+
+## Notes
+- This flow is agnostic to implementation details and resilient to changes in code structure or API.
+- All user-facing steps must provide clear feedback and recovery options for errors or exceptions.
+- For direct payment (no card registration needed), a separate flow applies.
+- **Tip:** The customer key is always issued before the card registration popup is shown. This is a critical but easy-to-miss step in the payment flow.
+- **Tip:** In the initial billing key issuance, you must use the payment SDK's `requestBillingAuth()` to obtain both authKey and customerKey, and then call the backend API with these to issue the billingKey.

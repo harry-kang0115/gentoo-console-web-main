@@ -15,6 +15,7 @@ const Billing = () => {
   const shopId = sessionStorage.getItem('sid');
   const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
   const [planName, setPlanName] = useState('');
+  const currentPlanType = sessionStorage.getItem('planType');
   const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
   const [billingHistory, setBillingHistory] = useState([]);
   const [nextBillingDate, setNextBillingDate] = useState('');
@@ -54,11 +55,7 @@ const Billing = () => {
     } else if (accessLevel === '2') {
       setPlanName('Advanced');
     } else if (accessLevel === '1') {
-      if (planVisibility?.PRO_LITE) {
-        setPlanName('Pro Lite');
-      } else {
-        setPlanName('Pro');
-      }
+      setPlanName(currentPlanType);
     } else if (accessLevel === '0') {
       setPlanName('Free');
     }
@@ -99,7 +96,7 @@ const Billing = () => {
     }
   }, [code, message, authKey, billingLoadingDone]);
 
-  async function requestBillingAuthReplace() {
+  async function requestTossBillingAuthReplace() {
     // clear parameters first
     setSearchParams({}, { replace: true });
     // initialize payment
@@ -139,7 +136,6 @@ const Billing = () => {
       <div ref={minHeightWrapRef} className={style.Billing__MinHeightWrap}>
         {authKey && !billingLoadingDone && hasNewAuthKey ? (
           <BillingLoading
-            billingReplace={true}
             setBillingLoadingDone={setBillingLoadingDone}
             setBillingLoadingSuccess={setBillingLoadingSuccess}
           />
@@ -186,20 +182,20 @@ const Billing = () => {
                 <p className='h7 fc-gray-600'>{t('settings.billing.cardInfo')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+                  {billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
                 </p>
                 <div className='spacing-16' />
                 <p className='h7 fc-gray-600'>{t('settings.billing.name')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.name ? billingMethod.name : '-'}
+                  {billingMethod?.name ? billingMethod.name : '-'}
                 </p>
                 {accessLevel !== '0' && (
                   <>
                     <div className='spacing-32' />
                     <div
                       className={style.Billing__BillingContainer__EditButton}
-                      onClick={requestBillingAuthReplace}
+                      onClick={requestTossBillingAuthReplace}
                     >
                       <img src='/img/units/icon-edit.png' alt='edit' width={16} height={16} />
                       <div className='spacing-4' />

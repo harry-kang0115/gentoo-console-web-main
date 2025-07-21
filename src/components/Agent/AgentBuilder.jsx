@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useMemo } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
@@ -233,8 +233,7 @@ export const AgentBuilder = () => {
   return (
     <div
       className={
-        agentStyle.AgentBuilder__Container + ' ' +
-        (isAdminMode ? 'admin-mode' : 'user-mode')
+        `${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`
       }
     >
       {/* Left: GuidelineContainer */}

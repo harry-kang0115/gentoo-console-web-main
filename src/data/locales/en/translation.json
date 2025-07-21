@@ -454,6 +454,7 @@
       "planOverview": "Plan Overview",
       "proDesc": "Recommend products through tailored conversations",
       "inUse": "In Use",
+      "change": "Change",
       "advancedDesc": "Hyper-personalized with memory of user behavior and preferences",
       "pay": "Pay",
       "expertDesc": "Handles complex purchase consultations including policies and options",
@@ -505,12 +506,14 @@
       "krwUnits": "만원",
       "perMonth": "/month",
       "discountDesc": "-{{discount}}%",
-      "paymentFailed": "Payment failed. Please try again.",
+      "paymentFailedRetry": "Payment failed. Please try again.",
       "paymentSuccess": "Payment completed",
+      "autoRenewal": "Your subscription will be automatically renewed after the current period ends",
       "registerCardDesc": "Card registration completed. The fee will be automatically charged on {{paymentDate}}.",
       "registerCard": "Register Card",
       "inProgress": "Request in progress",
-      "inProgressDesc": "Please wait a moment"
+      "inProgressDesc": "Please wait a moment",
+      "annualChange": "For annual plan changes, please contact our customer support."
     },
     "usage": {
       "title": "Usage",
@@ -549,6 +552,29 @@
       "more": "More",
       "updatePaymentMethodFailed": "Failed to update payment method. Please try again",
       "updatePaymentMethodSuccess": "Payment method updated successfully",
+      "updateConfirm": {
+        "instantRefund": {
+          "title": "Do you want to change your plan?",
+          "infoSection": {
+            "nextPaymentDate": "New plan activation date: {{date}}",
+            "refundAmount": "Refund amount: {{amount}}"
+          },
+          "subText": "Your plan will switch to {{newPlanType}} {{newPaymentPeriod}} immediately. Any unused portion of your current plan will be refunded based on your usage.",
+          "confirmText": "Yes, change my plan",
+          "cancelText": "No"
+        },
+        "noInstantRefund": {
+          "title": "Are you sure you want to change your plan?",
+          "infoSection": {
+            "nextPaymentDate": "New plan activation date: {{date}}"
+          },
+          "subText": "Your plan will change to {{newPlanType}} after your current subscription period ends. After that, features exclusive to your current plan will no longer be available.",
+          "confirmText": "Yes, change my plan",
+          "cancelText": "No"
+        }
+      },
+      "monthly": "(Monthly)",
+      "annual": "(Yearly)",
       "downloadInvoiceSuccess": "Download completed",
       "success": {
         "title": "Payment completed",

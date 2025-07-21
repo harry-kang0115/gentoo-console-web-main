@@ -7,6 +7,7 @@ export const usagePlans = [
     yearlyPrice: 72,
     discount: 20,
     ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/BvdjFpLX',
+    tier: 2,
     litePlan: {
       name: 'Pro Lite',
       description: '유저와 대화하며 맞춤 상품을 추천',
@@ -14,6 +15,7 @@ export const usagePlans = [
       yearlyPrice: 30,
       discount: 0,
       ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/BvdjFpLX',
+      tier: 1,
     },
   },
   {
@@ -24,6 +26,7 @@ export const usagePlans = [
     yearlyPrice: 144,
     discount: 20,
     ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/ilhrxNdB',
+    tier: 3,
   },
   {
     id: 3,
@@ -33,6 +36,7 @@ export const usagePlans = [
     yearlyPrice: 288,
     discount: 20,
     ctaLink: 'https://g2vp5qyhsnt.typeform.com/to/H8dwMulP',
+    tier: 4,
   },
 ];
 

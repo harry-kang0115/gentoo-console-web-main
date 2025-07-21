@@ -1,13 +1,26 @@
 import { useEffect, useState } from 'react';
 import { getErrorMessage } from '../../apis/services/utils';
-import mainStyle from '../../style/pages/main.module.css';
+import mainStyle from '../../style/pages/main.module.scss';
 import { useTranslation } from 'react-i18next';
+import { getAccountInfo } from '../../apis/api/auth/api';
 
 export const TopNav = () => {
   const { t } = useTranslation();
   const location = window.location.pathname;
   const [page, setPage] = useState('');
   const [icon, setIcon] = useState('');
+  const [shopName, setShopName] = useState('');
+  const partnerId = sessionStorage.getItem('ptid');
+
+  useEffect(() => {
+    const getShopName = async () => {
+      if (partnerId) {
+        const res = await getAccountInfo(partnerId);
+        setShopName(res?.shopName || '');
+      }
+    };
+    getShopName();
+  }, []);
 
   useEffect(() => {
     switch (true) {
@@ -67,6 +80,45 @@ export const TopNav = () => {
         <div className='spacing-24' />
         {getErrorMessage(location, t)}
       </div>
+      <div
+        style={{
+          display: 'flex',
+          maxWidth: '169px',
+          padding: '6px 8px',
+          alignItems: 'center',
+          gap: '6px',
+          borderRadius: '999px',
+          background: '#F6F6F6',
+        }}
+      >
+        <ShopNameIcon />
+        <p
+          className='h12 fc-gray-700'
+          style={{
+            display: 'inline-flex',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            width: '100%',
+            gap: '10px',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',        
+          }}
+        >
+          {shopName}
+        </p>
+      </div>
     </div>
+  );
+};
+
+const ShopNameIcon = () => {
+  return (
+    <svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'>
+      <title>shop name icon</title>
+      <circle cx='10' cy='10' r='10' fill='#C0C0C0' />
+      <circle cx='10' cy='8' r='2' fill='white' />
+      <path d='M10 11C13 11 14 12 14 14H6C6 12 7 11 10 11Z' fill='white' />
+    </svg>
   );
 };

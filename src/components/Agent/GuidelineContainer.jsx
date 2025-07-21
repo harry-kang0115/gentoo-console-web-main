@@ -5,7 +5,6 @@ import customPromptStyle from '../../style/customPrompt.module.css';
 import Toast from '../Units/Toast.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import AddButton from '../Units/AddButton.jsx';
-import unitsStyle from '../../style/units.module.css';
 import { useTranslation } from 'react-i18next';
 import { convertGuidelineTypeOptions } from '../../apis/api/utils.js';
 import { useNavigate } from 'react-router-dom';
@@ -172,7 +171,7 @@ const GuidelineContainer = (props) => {
       answerText: isBasicGuideline ? prevGuideline.answerText : prevGuideline.answer,
       exampleText: isBasicGuideline ? prevGuideline.exampleText : prevGuideline.answer,
     });
-    navigate(`/home?mode=admin`);
+    navigate('/home?mode=admin');
   };
 
   return (

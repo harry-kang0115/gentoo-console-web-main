@@ -72,6 +72,13 @@ const Setting = () => {
         accessLevel: 0,
         exceptPartnerType: [],
       },
+      {
+        id: 1,
+        name: '젠데스크',
+        imgSrc: '/img/main/main-zendesk.png',
+        accessLevel: 0,
+        exceptPartnerType: [],
+      }
     ],
   };
 
@@ -218,21 +225,34 @@ const Setting = () => {
               <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                 <div className={mainStyle.Main__List}>
                   <div className={unitStyle.Flex__HLeft}>
-                    <input
-                      className={mainStyle.Main__List__MenuInput}
-                      id={`menu-bottom-${routes.bottom[0].id + 1}`}
-                      type='radio'
-                      name='menu'
-                    />
-                    <label
+                    <div
                       className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                      htmlFor={`menu-bottom-${routes.bottom[0].id + 1}`}
+                      onClick={() => {
+                        if (window.zE) {
+                          window.zE('messenger', 'open');
+                        } else {
+                          alert('Zendesk SDK not found');
+                        }
+                      }}
+                      style={{ display: 'flex', alignItems: 'center', width: '100%' }}
+                    >
+                      <img src='/img/main/main-zendesk.png' width={18} alt='zendesk' />
+                      <div className='spacing-16' />
+                      <p className='h9 fc-gray-600'>{t('other.zendesk.subTitle')}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className={mainStyle.Main__List}>
+                  <div className={unitStyle.Flex__HLeft}>
+                    <div
+                      className={`${mainStyle.Main__List__MenuLabel} pointer`}
                       onClick={handleLogout}
+                      style={{ display: 'flex', alignItems: 'center', width: '100%' }}
                     >
                       <img src={routes.bottom[0].imgSrc} width={18} alt={routes.bottom[0].name} />
                       <div className='spacing-16' />
                       <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                    </label>
+                    </div>
                   </div>
                 </div>
               </div>
