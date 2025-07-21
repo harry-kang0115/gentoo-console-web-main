@@ -15,6 +15,7 @@ const Billing = () => {
   const shopId = sessionStorage.getItem('sid');
   const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
   const [planName, setPlanName] = useState('');
+  const currentPlanType = sessionStorage.getItem('planType');
   const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
   const [billingHistory, setBillingHistory] = useState([]);
   const [nextBillingDate, setNextBillingDate] = useState('');
@@ -54,11 +55,7 @@ const Billing = () => {
     } else if (accessLevel === '2') {
       setPlanName('Advanced');
     } else if (accessLevel === '1') {
-      if (planVisibility?.PRO_LITE) {
-        setPlanName('Pro Lite');
-      } else {
-        setPlanName('Pro');
-      }
+      setPlanName(currentPlanType);
     } else if (accessLevel === '0') {
       setPlanName('Free');
     }

@@ -17,6 +17,7 @@ import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
 import { getFormattedDate } from '../../apis/api/utils.js';
+import Toast from '../Units/Toast.jsx';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -75,6 +76,7 @@ const Plans = () => {
     }
     return usagePlans;
   }, [planVisibility, usagePlans]);
+  const [isContactSupportToastVisible, setIsContactSupportToastVisible] = useState(false);
 
   useEffect(() => {
     if (Number(userAccessLevel) > 3) {
@@ -166,7 +168,9 @@ const Plans = () => {
 
   const handleMonthlyViewToggle = () => {
     if (planBillingType === 'ANNUAL') {
-      return setIsMonthlyView(false);
+      setIsMonthlyView(false);
+      setIsContactSupportToastVisible(true);
+      return;
     }
     setIsMonthlyView(!isMonthlyView);
   };
@@ -299,6 +303,7 @@ const Plans = () => {
         isChangePlanStatus={isChangePlanStatus}
         ptt={ptt}
         paymentDate={paymentDate}
+        isInstantRefund={changePlanOnly?.isInstantRefund}
       />
       {authKey && !billingLoadingDone && hasNewAuthKey ? (
         <BillingLoading
@@ -544,6 +549,16 @@ const Plans = () => {
       )}
       <ConsoleFooterSpacer />
       <ConsoleFooter />
+      {isContactSupportToastVisible && (
+        <Toast
+          status='warning'
+          message={t('settings.plan.annualChange')}
+          isLinkable={false}
+          hasCloseButton={true}
+          isVisible={isContactSupportToastVisible}
+          setIsVisible={setIsContactSupportToastVisible}
+        />
+      )}
     </div>
   );
 };
@@ -557,6 +572,7 @@ const PaymentStatusBanner = ({
   isChangePlanStatus,
   ptt,
   paymentDate,
+  isInstantRefund,
 }) => {
   const { t } = useTranslation();
 
@@ -575,6 +591,17 @@ const PaymentStatusBanner = ({
   const isTossPaymentSuccess = authKey && billingLoadingDone && billingLoadingSuccess;
   const isDirectPaymentSuccess =
     !authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError;
+  const isDelayedPayment = !isInstantRefund && (isTossPaymentSuccess || isDirectPaymentSuccess);
+
+  if (isDelayedPayment) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.autoRenewal')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
   if (isTossPaymentSuccess) {
     return (
       <>
@@ -601,7 +628,8 @@ const PaymentStatusBanner = ({
 
 const infoSection = (changeInfo, t) => {
   const today = getFormattedDate(new Date(), 'full');
-  const nextPaymentSlice = changeInfo.nextPaymentDate.slice(0, 10);
+  const nextPaymentDate = getFormattedDate(new Date(changeInfo?.nextPaymentDate), 'full') ?? '';
+
   return (
     <div
       style={{
@@ -616,7 +644,7 @@ const infoSection = (changeInfo, t) => {
           style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
         >
           {t('settings.billing.updateConfirm.instantRefund.infoSection.nextPaymentDate', {
-            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentSlice,
+            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentDate,
           })}
         </li>
         {changeInfo.isInstantRefund && (
