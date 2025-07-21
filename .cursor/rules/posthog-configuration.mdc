@@ -1,0 +1,70 @@
+# PostHog Configuration Rules
+
+## Documentation-First Approach
+
+When configuring PostHog or any third-party library, **ALWAYS** follow this order:
+
+1. **Check official documentation FIRST** before writing any configuration code
+2. **Verify option existence** in the official docs before using
+3. **Test the configuration** to ensure it works as expected
+4. **Document the source** with comments referencing the official docs
+
+## PostHog-Specific Rules
+
+### Configuration Options
+- Only use options that exist in the [PostHog JavaScript SDK documentation](https://posthog.com/docs/libraries/js/config)
+- Never assume options exist based on other analytics tools
+- Always verify option names, types, and default values from official docs
+
+### Code Pattern
+```javascript
+// ✅ CORRECT: Documented and verified options
+const posthogConfig = {
+  // Reference: https://posthog.com/docs/libraries/js/config
+  api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+  autocapture: false, // Verified in official docs
+  disable_session_recording: true, // Verified in official docs
+};
+
+// ❌ INCORRECT: Assumed options without verification
+const posthogConfig = {
+  capture_rate_limit: 100, // This option doesn't exist in PostHog docs
+  capture_rate_limit_window: 1000, // This option doesn't exist in PostHog docs
+};
+```
+
+### Verification Checklist
+Before using any PostHog option:
+- [ ] Option exists in official PostHog documentation
+- [ ] Option name is spelled correctly
+- [ ] Option type and default value are verified
+- [ ] Option is tested in development environment
+- [ ] Source is documented with official docs URL
+
+## General Third-Party Library Rules
+
+### Documentation Priority
+1. **Official documentation** (highest priority)
+2. **GitHub repository README**
+3. **TypeScript definitions** (if available)
+4. **Community examples** (lowest priority, verify with official docs)
+
+### Error Prevention
+- Never create configuration options based on assumptions
+- Never copy options from similar libraries without verification
+- Always test configuration changes in development first
+- Use TypeScript when possible to catch invalid options at compile time
+
+### Code Comments
+Always include source references:
+```javascript
+// PostHog configuration based on official documentation
+// Reference: https://posthog.com/docs/libraries/js/config
+const config = {
+  // Verified options only
+};
+```
+description:
+globs:
+alwaysApply: false
+---
