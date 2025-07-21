@@ -601,7 +601,8 @@ const PaymentStatusBanner = ({
 
 const infoSection = (changeInfo, t) => {
   const today = getFormattedDate(new Date(), 'full');
-  const nextPaymentSlice = changeInfo.nextPaymentDate.slice(0, 10);
+  const nextPaymentDate = getFormattedDate(new Date(changeInfo?.nextPaymentDate), 'full') ?? '';
+
   return (
     <div
       style={{
@@ -616,7 +617,7 @@ const infoSection = (changeInfo, t) => {
           style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
         >
           {t('settings.billing.updateConfirm.instantRefund.infoSection.nextPaymentDate', {
-            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentSlice,
+            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentDate,
           })}
         </li>
         {changeInfo.isInstantRefund && (
