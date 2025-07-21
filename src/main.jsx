@@ -1,4 +1,6 @@
+import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
 import { Provider } from 'react-redux';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -126,15 +128,25 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 
 // Render app
 root.render(
-  <Provider store={store}>
-    <I18nProvider>
-      <TanStackQueryProvider>
-        <GlobalToastProvider>
-          <RouterProvider router={router} />
-        </GlobalToastProvider>
-      </TanStackQueryProvider>
-    </I18nProvider>
-  </Provider>,
+    <PostHogProvider
+      apiKey={import.meta.env.VITE_PUBLIC_POSTHOG_KEY}
+      options={{
+        api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+        defaults: '2025-05-24',
+        capture_exceptions: true, // This enables capturing exceptions using Error Tracking, set to false if you don't want this
+        debug: import.meta.env.MODE === 'development',
+      }}
+    >
+      <Provider store={store}>
+        <I18nProvider>
+          <TanStackQueryProvider>
+            <GlobalToastProvider>
+              <RouterProvider router={router} />
+            </GlobalToastProvider>
+          </TanStackQueryProvider>
+        </I18nProvider>
+      </Provider>
+    </PostHogProvider>
 );
 
 // Start performance monitoring
