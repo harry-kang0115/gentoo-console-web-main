@@ -17,8 +17,8 @@ const Usage = () => {
   const shopId = sessionStorage.getItem('sid');
   const userAccessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
-  const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
-  const [currentPlanName, setCurrentPlanName] = useState('');
+  const currentPlanType = sessionStorage.getItem('planType');
+  const [currentPlanName, setCurrentPlanName] = useState(currentPlanType);
   const [selectedPeriod, setSelectedPeriod] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [periodOptions, setPeriodOptions] = useState([{
@@ -36,11 +36,7 @@ const Usage = () => {
     } else if (Number(userAccessLevel) === 2) {
       setCurrentPlanName('Advanced');
     } else if (Number(userAccessLevel) === 1) {
-      if (planVisibility?.PRO_LITE) {
-        setCurrentPlanName('Pro Lite');
-      } else {
-        setCurrentPlanName('Pro');
-      }
+      setCurrentPlanName(currentPlanType);
     } else {
       setCurrentPlanName('Free');
     }
