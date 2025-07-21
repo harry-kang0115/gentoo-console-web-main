@@ -17,6 +17,7 @@ import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
 import { getFormattedDate } from '../../apis/api/utils.js';
+import Toast from '../Units/Toast.jsx';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -75,6 +76,7 @@ const Plans = () => {
     }
     return usagePlans;
   }, [planVisibility, usagePlans]);
+  const [isContactSupportToastVisible, setIsContactSupportToastVisible] = useState(false);
 
   useEffect(() => {
     if (Number(userAccessLevel) > 3) {
@@ -166,7 +168,9 @@ const Plans = () => {
 
   const handleMonthlyViewToggle = () => {
     if (planBillingType === 'ANNUAL') {
-      return setIsMonthlyView(false);
+      setIsMonthlyView(false);
+      setIsContactSupportToastVisible(true);
+      return;
     }
     setIsMonthlyView(!isMonthlyView);
   };
@@ -544,6 +548,16 @@ const Plans = () => {
       )}
       <ConsoleFooterSpacer />
       <ConsoleFooter />
+      {isContactSupportToastVisible && (
+        <Toast
+          status="warning"
+          message={t('settings.plan.annualChange')}
+          isLinkable={false}
+          hasCloseButton={true}
+          isVisible={isContactSupportToastVisible}
+          setIsVisible={setIsContactSupportToastVisible}
+        />
+      )}
     </div>
   );
 };

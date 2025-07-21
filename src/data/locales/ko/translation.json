@@ -506,7 +506,8 @@
       "registerCardDesc": "카드 등록이 완료되었습니다. 요금은 7일 후인 {{paymentDate}}에 자동으로 청구됩니다.",
       "registerCard": "카드 등록하기",
       "inProgress": "요청을 처리 중입니다.",
-      "inProgressDesc": "잠시만 기다려 주세요"
+      "inProgressDesc": "잠시만 기다려 주세요",
+      "annualChange": "연 결제 플랜 변경은 고객센터로 문의해 주세요"
     },
     "usage": {
       "title": "사용량",
