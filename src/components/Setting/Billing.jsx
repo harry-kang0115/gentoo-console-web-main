@@ -185,13 +185,13 @@ const Billing = () => {
                 <p className='h7 fc-gray-600'>{t('settings.billing.cardInfo')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+                  {billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
                 </p>
                 <div className='spacing-16' />
                 <p className='h7 fc-gray-600'>{t('settings.billing.name')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.name ? billingMethod.name : '-'}
+                  {billingMethod?.name ? billingMethod.name : '-'}
                 </p>
                 {accessLevel !== '0' && (
                   <>
