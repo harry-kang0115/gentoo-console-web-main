@@ -16,6 +16,7 @@ import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
+import TestTracking from '../components/TestTracking';
 import ReactDOM from 'react-dom';
 
 const Main = () => {
@@ -521,6 +522,9 @@ const Main = () => {
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
                 <Outlet className={mainStyle.Main__Outlet} context={{ mode }}/>
+                
+                {/* PostHog 트래킹 테스트 컴포넌트 */}
+                {process.env.NODE_ENV === 'development' && <TestTracking />}
               </div>
             </div>
           </div>

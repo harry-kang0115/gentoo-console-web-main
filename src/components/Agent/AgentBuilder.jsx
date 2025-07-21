@@ -11,6 +11,7 @@ import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import { usePostHogTracking, TRACKING_EVENTS } from '../../hooks/usePostHogTracking';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -25,6 +26,7 @@ const INITIAL_EDITING_PROMPT = {
 
 export const AgentBuilder = () => {
   const { t } = useTranslation();
+  const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
   const { mode } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
@@ -81,9 +83,16 @@ export const AgentBuilder = () => {
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
       updateGuidelines(type, payload, prevIntroducton, prevPersona),
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
+      
+      // 가이드라인 업데이트 트래킹
+      trackEvent(TRACKING_EVENTS.GUIDELINE_UPDATED, {
+        guideline_type: variables.type,
+        guideline_id: variables.payload.id,
+      });
+      
       if (partnerType === 'shopify' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
         updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 3, binaryStatus: true, statusValue: "completed", required: true });
       } else if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[1].status === 'notStarted') {
@@ -92,6 +101,10 @@ export const AgentBuilder = () => {
     },
     onError: (err) => {
       console.log('updateGuidelineMutation error', err);
+      trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+        error_context: 'guideline_update',
+        error_message: err.message,
+      });
     },
   });
 
@@ -128,7 +141,10 @@ export const AgentBuilder = () => {
       setIsEditingGuideline(false);
     }
     setIsAdminMode(mode === 'admin');
-  }, [mode]);
+    
+    // 페이지 뷰 트래킹
+    trackPageView('agent_builder', { mode });
+  }, [mode, trackPageView]);
 
   useEffect(() => {
     window.addEventListener('message', (e) => {
