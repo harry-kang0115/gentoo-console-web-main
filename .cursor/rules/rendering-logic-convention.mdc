@@ -1,0 +1,270 @@
+# React 렌더링 로직 개선 컨벤션
+
+// 현재 이 컨벤션은 tao가 작성 중이라 자동 적용되지 않고, 수동으로 참고/적용해야 합니다.
+// 본 컨벤션의 목적은 React 컴포넌트의 렌더링 로직을 명확하고 예측 가능하게 만드는 데 있습니다.
+// - JSX 내부에서 복잡한 조건문, 삼항 연산자 체인, 중첩된 논리 연산자 사용을 지양합니다.
+// - 조건부 렌더링은 최대한 컴포넌트 상단에서 분기(Early Return)로 처리해 가독성과 유지보수성을 높입니다.
+// - 이로써 코드 리뷰, 디버깅, 신규 기능 추가 시 혼란을 줄이고, 팀 내 일관된 코드 스타일을 유지할 수 있습니다.
+// 필요한 내용이나 개선점이 있으면 여기 같이 쌓아나가요!
+
+## 🚫 금지사항
+
+### 1. JSX 내부 삼항 연산자 체인 금지
+```javascript
+// ❌ 나쁜 예시
+{authKey && !billingLoadingDone && hasNewAuthKey ? (
+  <BillingLoading />
+) : (
+  <>
+    {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+    {isToastVisible && !billingLoadingSuccess ? (
+      <Toast status={'error'} />
+    ) : isToastVisible && billingLoadingSuccess ? (
+      <Toast status={'success'} />
+    ) : null}
+  </>
+)}
+```
+
+### 2. JSX 내부 복잡한 조건부 렌더링 금지
+```javascript
+// ❌ 나쁜 예시
+<p className='h7 fc-gray-800'>
+  {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+</p>
+```
+
+### 3. 복잡한 배너/알림 로직을 JSX 내부에 직접 작성 금지
+```javascript
+// ❌ 나쁜 예시
+{(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
+  <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
+) : authKey && billingLoadingDone && billingLoadingSuccess ? (
+  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+) : !authKey && isChangePlanStatus.isSuccess ? (
+  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+) : null}
+```
+
+## ✅ 권장사항
+
+### 1. Early Return 패턴 사용
+```javascript
+// ✅ 좋은 예시
+const Billing = () => {
+  // Early return for loading state
+  if (authKey && !billingLoadingDone && hasNewAuthKey) {
+    return (
+      <div className={style.Billing__Container}>
+        <BillingLoading />
+      </div>
+    );
+  }
+
+  return (
+    <div className={style.Billing__Container}>
+      {/* 메인 컨텐츠 */}
+    </div>
+  );
+};
+```
+
+### 2. 렌더링 함수 분리
+```javascript
+// ✅ 좋은 예시
+const Billing = () => {
+  const renderCardInfo = () => {
+    if (accessLevel === '0') return '-';
+    return billingMethod?.cardInfo || '-';
+  };
+
+  const renderToast = () => {
+    if (!isToastVisible) return null;
+    
+    if (!billingLoadingSuccess) {
+      return (
+        <Toast
+          status={'error'}
+          message={t('settings.billing.updatePaymentMethodFailed')}
+          isVisible={isToastVisible}
+          setIsVisible={setIsToastVisible}
+        />
+      );
+    }
+    
+    return (
+      <Toast
+        status={'success'}
+        message={t('settings.billing.updatePaymentMethodSuccess')}
+        isVisible={isToastVisible}
+        setIsVisible={setIsToastVisible}
+      />
+    );
+  };
+
+  return (
+    <div className={style.Billing__Container}>
+      <p className='h7 fc-gray-800'>{renderCardInfo()}</p>
+      {renderToast()}
+    </div>
+  );
+};
+```
+
+### 3. 조건부 렌더링 컴포넌트 분리
+```javascript
+// ✅ 좋은 예시
+const BillingContent = ({ accessLevel, billingMethod, isToastVisible, billingLoadingSuccess }) => {
+  if (accessLevel === '0') {
+    return <FreePlanContent />;
+  }
+  
+  return <PaidPlanContent billingMethod={billingMethod} />;
+};
+
+const ToastContainer = ({ isToastVisible, billingLoadingSuccess, ...props }) => {
+  if (!isToastVisible) return null;
+  
+  const status = billingLoadingSuccess ? 'success' : 'error';
+  const message = billingLoadingSuccess 
+    ? t('settings.billing.updatePaymentMethodSuccess')
+    : t('settings.billing.updatePaymentMethodFailed');
+    
+  return <Toast status={status} message={message} {...props} />;
+};
+```
+
+### 4. 복잡한 배너/알림 로직을 별도 컴포넌트로 분리
+```javascript
+// ✅ 좋은 예시 - [Plans.jsx](mdc:src/components/Plans/Plans.jsx) 580-620번째 줄
+const PaymentStatusBanner = ({
+  code,
+  message,
+  authKey,
+  billingLoadingDone,
+  billingLoadingSuccess,
+  isChangePlanStatus,
+  ptt,
+  paymentDate,
+}) => {
+  const { t } = useTranslation();
+
+  // 토스 결제 실패
+  if ((code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess)) {
+    return (
+      <>
+        <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  // 토스 결제 성공
+  if (authKey && billingLoadingDone && billingLoadingSuccess) {
+    return (
+      <>
+        <NoticeBanner
+          bannerType='success'
+          text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
+        />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  // 즉시 결제 성공 (토스 결제가 없었을 때만)
+  if (!authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  // 즉시 결제 실패
+  if (!authKey && isChangePlanStatus.isError) {
+    return (
+      <>
+        <NoticeBanner bannerType='warning' text={t('settings.billing.paymentFailed')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  // 배너 표시할 조건이 없음
+  return null;
+};
+```
+
+## 📋 적용 가이드라인
+
+### 1. 복잡한 조건부 렌더링 감지 기준
+- 삼항 연산자가 2개 이상 중첩된 경우
+- JSX 내부에 `&&` 연산자가 3개 이상 연결된 경우
+- 조건부 렌더링 로직이 3줄 이상인 경우
+- 배너/알림 관련 조건이 2개 이상인 경우
+
+### 2. 리팩토링 우선순위
+1. **Early Return**: 로딩/에러 상태를 먼저 처리
+2. **함수 분리**: 복잡한 조건부 렌더링을 별도 함수로 추출
+3. **컴포넌트 분리**: 재사용 가능한 부분을 별도 컴포넌트로 분리
+4. **배너/알림 분리**: 복잡한 상태별 배너 로직을 별도 컴포넌트로 분리
+
+### 3. 네이밍 컨벤션
+- 렌더링 함수: `render{ComponentName}()` 형식
+- 조건부 컴포넌트: `{Condition}{ComponentName}` 형식
+- 배너/알림 컴포넌트: `{Type}StatusBanner` 형식
+- 예: `renderCardInfo()`, `LoadingBillingContent`, `PaymentStatusBanner`
+
+### 4. 컴포넌트 분리 시 고려사항
+- **단일 책임 원칙**: 하나의 컴포넌트는 하나의 역할만 담당
+- **Props 전달**: 필요한 데이터만 props로 전달
+- **Early Return**: 조건별로 명확한 분기 처리
+- **주석 추가**: 각 조건의 의미를 명확히 설명
+
+## 🔧 실제 적용 예시
+
+### Before (문제가 있는 코드)
+```javascript
+// [Plans.jsx](mdc:src/components/Plans/Plans.jsx) 295-315번째 줄 (이전 버전)
+{(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
+  <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
+) : authKey && billingLoadingDone && billingLoadingSuccess ? (
+  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+) : !authKey && isChangePlanStatus.isSuccess ? (
+  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+) : null}
+```
+
+### After (개선된 코드)
+```javascript
+// Early return 적용
+<PaymentStatusBanner
+  code={code}
+  message={message}
+  authKey={authKey}
+  billingLoadingDone={billingLoadingDone}
+  billingLoadingSuccess={billingLoadingSuccess}
+  isChangePlanStatus={isChangePlanStatus}
+  ptt={ptt}
+  paymentDate={paymentDate}
+/>
+```
+
+## 📝 체크리스트
+
+코드 리뷰 시 다음 사항을 확인하세요:
+
+- [ ] JSX 내부에 복잡한 삼항 연산자가 있는가?
+- [ ] Early Return 패턴을 사용할 수 있는가?
+- [ ] 렌더링 로직을 별도 함수로 분리할 수 있는가?
+- [ ] 조건부 렌더링이 3줄 이상인가?
+- [ ] 재사용 가능한 컴포넌트로 분리할 수 있는가?
+- [ ] 배너/알림 로직이 복잡한가?
+- [ ] 각 조건의 의미가 명확한가?
+- [ ] 주석으로 각 분기의 목적을 설명했는가?
+description:
+globs:
+alwaysApply: false
+---

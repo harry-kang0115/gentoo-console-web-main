@@ -506,7 +506,7 @@
       "krwUnits": "만원",
       "perMonth": "/month",
       "discountDesc": "-{{discount}}%",
-      "paymentFailed": "Payment failed. Please try again.",
+      "paymentFailedRetry": "Payment failed. Please try again.",
       "paymentSuccess": "Payment completed",
       "registerCardDesc": "Card registration completed. The fee will be automatically charged on {{paymentDate}}.",
       "registerCard": "Register Card",
@@ -554,7 +554,7 @@
         "instantRefund": {
           "title": "Do you want to change your plan?",
           "infoSection": {
-            "startDate": "New plan activation date: {{date}}",
+            "nextPaymentDate": "New plan activation date: {{date}}",
             "refundAmount": "Refund amount: {{amount}}"
           },
           "subText": "Your plan will switch to {{newPlanType}} {{newPaymentPeriod}} immediately. Any unused portion of your current plan will be refunded based on your usage.",
@@ -564,7 +564,7 @@
         "noInstantRefund": {
           "title": "Are you sure you want to change your plan?",
           "infoSection": {
-            "startDate": "New plan activation date: {{date}}"
+            "nextPaymentDate": "New plan activation date: {{date}}"
           },
           "subText": "Your plan will change to {{newPlanType}} after your current subscription period ends. After that, features exclusive to your current plan will no longer be available.",
           "confirmText": "Yes, change my plan",
