@@ -12,9 +12,7 @@ export const TimerBanner = (props) => {
   const [isHover, setIsHover] = useState(false);
   const [isExp, setIsExp] = useState(false);
 
-  if (userAccessLevel > 0) {
-    console.log('TimerBanner userAccessLevel > 0', userAccessLevel);
-    
+  if (userAccessLevel > 0) {    
     return;
   }
 
