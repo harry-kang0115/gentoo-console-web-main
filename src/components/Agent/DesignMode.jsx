@@ -16,37 +16,49 @@ import { AgentCustom } from './AgentCustom.jsx';
 import { WidgetSet } from './WidgetSet';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import {
+  useTutorialStatusQuery,
+  useUpdateTutorialStatusMutation,
+} from '../../apis/services/queries/tutorialQueries';
 import { useGlobalToast } from '../../context/GlobalToastProvider';
 
 const DesignMode = () => {
   const { t } = useTranslation();
-  const { showLoadingToast, hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
+  const { showLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const shopId = sessionStorage.getItem('sid');
   const initializeState = sessionStorage.getItem('initializeState');
+  const planType = sessionStorage.getItem('planType');
+  const planExpirationTime = sessionStorage.getItem('expirationTime');
+  const now = new Date();
+  const expirationTime = new Date(planExpirationTime);
+  const isAllowedTrialDeploy = planType === 'PREVIEW' && now <= expirationTime;
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const [initSettings, setInitSettings] = useState();
-  //const [isContentOpen, setIsContentOpen] = useState([true, false]);
   const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
   const [isWidgetSetOpen, setIsWidgetSetOpen] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isToastVisible, setIsToastVisible] = useState(false);            // 배포 성공 토스트
-  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);  // 배포 실패 토스트
+  const [isToastVisible, setIsToastVisible] = useState(false); // 배포 성공 토스트
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false); // 배포 실패 토스트
   const [clickedButton, setClickedButton] = useState([false, false]);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
   const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
   const [isWidgetNoticeBannerVisible, setIsWidgetNoticeBannerVisible] = useState(false);
-  const deployBtnDisabled = (Number(initializeState) < 2) || isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
+  const deployBtnDisabled = isAllowedTrialDeploy
+    ? false
+    : Number(initializeState) < 2 || isAgentNoticeBannerVisible || isWidgetNoticeBannerVisible;
   const [avatarList, setAvatarList] = useState([]);
   const [selectedAvatarId, setSelectedAvatarId] = useState();
-  const [deployConfirmModalType, setDeployConfirmModalType] = useState('designMode.deployConfirmModal');
+  const [deployConfirmModalType, setDeployConfirmModalType] = useState(
+    'designMode.deployConfirmModal',
+  );
   const navigate = useNavigate();
 
   // tutorial status check & update
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial =
+    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
@@ -94,44 +106,34 @@ const DesignMode = () => {
   const sendQuery = () => {
     if (partnerType === 'cafe24') {
       updateChatbotInfo(partnerId, initSettings, chatbotId);
-      postScript(partnerId, chatbotId)
-      .then((res) => {
+      postScript(partnerId, chatbotId).then((res) => {
         if (res.status === 201) {
           setIsModalVisible(false);
-          // 최초 배포 시
-          if (tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
+
+          const isFirstDeploy =
+            tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
+          if (isFirstDeploy) {
             if (!isLoadingToastVisible) {
               showLoadingToast(t('general.infoMessage.deploying'), () => {
                 updateTutorialStatusMutation.mutate({
                   partnerId,
-                  stepTitle: "Deployed",
+                  stepTitle: 'Deployed',
                   stepSeq: 3,
                   binaryStatus: true,
-                  statusValue: "completed",
-                  required: true
+                  statusValue: 'completed',
+                  required: true,
                 });
                 setIsToastVisible(true);
               });
-  
+
               setUnsavedChanges(false);
               sessionStorage.setItem('set', initSettings);
             }
-          } // 최초 배포 아닐 시
-          else {
+          } else {
             setIsToastVisible(true);
             setUnsavedChanges(false);
             sessionStorage.setItem('set', initSettings);
           }
-          /* if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
-            updateTutorialStatusMutation.mutate({
-              partnerId,
-              stepTitle: "Deployed",
-              stepSeq: 3,
-              binaryStatus: true,
-              statusValue: "completed",
-              required: true
-            });
-          } */
         } else {
           setIsModalVisible(false);
           setIsErrorToastVisible(true);
@@ -139,8 +141,7 @@ const DesignMode = () => {
         }
       });
     } else {
-      updateChatbotInfo(partnerId, initSettings, chatbotId)
-      .then((res) => {
+      updateChatbotInfo(partnerId, initSettings, chatbotId).then((res) => {
         if (res.status === 200) {
           setIsModalVisible(false);
           setIsToastVisible(true);
@@ -191,13 +192,21 @@ const DesignMode = () => {
   useEffect(() => {
     if (partnerType === 'cafe24') {
       if (Number(userAccessLevel) === 0) {
-        setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.free');
+        if (isAllowedTrialDeploy) {
+          setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
+        } else {
+          setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.free');
+        }
       } else {
         setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
       }
     } else if (partnerType !== 'shopify' && partnerType !== 'shopifyTest') {
       if (Number(userAccessLevel) === 0) {
-        setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
+        if (isAllowedTrialDeploy) {
+          setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
+        } else {
+          setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
+        }
       } else {
         setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
       }
@@ -268,7 +277,7 @@ const DesignMode = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title={t(`${deployConfirmModalType}.title`)} 
+              title={t(`${deployConfirmModalType}.title`)}
               subText={t(`${deployConfirmModalType}.subText`)}
               submitFunc={() => {
                 if (deployConfirmModalType.includes('free')) {
@@ -290,27 +299,27 @@ const DesignMode = () => {
       <div className={designModeStyle.DesignMode__Container}>
         {isToastVisible && (
           //<div className={designModeStyle.Toast__Container}>
-            <Toast
-              status={'success'}
-              message={t('general.infoMessage.saveSuccess')}
-              isLinkable={false}
-              isVisible={isToastVisible}
-              setIsVisible={setIsToastVisible}
-            />
+          <Toast
+            status={'success'}
+            message={t('general.infoMessage.saveSuccess')}
+            isLinkable={false}
+            isVisible={isToastVisible}
+            setIsVisible={setIsToastVisible}
+          />
           //</div>
         )}
 
         {isErrorToastVisible && (
           //<div className={designModeStyle.Toast__Container}>
-            <Toast
-              status={'error'}
-              message={t('general.infoMessage.deployError')}
-              isLinkable={true}
-              isVisible={isErrorToastVisible}
-              setIsVisible={setIsErrorToastVisible}
-              linkText={t('general.toast.contactSupport')}
-              handleLinkClick={handleContactSupportLinkClick}
-            />
+          <Toast
+            status={'error'}
+            message={t('general.infoMessage.deployError')}
+            isLinkable={true}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+            linkText={t('general.toast.contactSupport')}
+            handleLinkClick={handleContactSupportLinkClick}
+          />
           //</div>
         )}
         <div className={designModeStyle.DesignMode__InterfaceSetting}>

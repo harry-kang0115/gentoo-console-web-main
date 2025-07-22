@@ -326,7 +326,9 @@ const Plans = () => {
           <div className={plansStyle.Plans__PlanBody}>
             <div className={plansStyle.PlanCards__Container}>
               <div className={plansStyle.PlanCards__CateCard}>
-                <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
+                <p className='h4 fc-gray-600'>{t('settings.plan.planOverview')}</p>
+                <div className='spacing-6' />
+                <p className='h12 fc-gray-500'>{t('settings.plan.vatNotice')}</p>
               </div>
               {plansForDisplay.map((plan) => {
                 const isCurrentPlanAndType = checkIsCurrentPlan(
