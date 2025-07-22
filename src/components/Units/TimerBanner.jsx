@@ -3,18 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
 import { useTranslation, Trans } from 'react-i18next';
 import ZendeskController from '../ZendeskController';
+import axios from 'axios';
+
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [isHover, setIsHover] = useState(false);
   const [isExp, setIsExp] = useState(false);
-  if (userAccessLevel > 0) {
+
+  if (userAccessLevel > 0) {    
     return;
   }
+
   if (initializeState < 2) {
     return;
-    {/* <div className={unitStyle.TimerBanner__Container}>
+    {
+      /* <div className={unitStyle.TimerBanner__Container}>
         <div className={unitStyle.TimerBanner__Training__Box}>
           <div className={unitStyle.TimerBanner__Training__Title}>
             <img
@@ -37,43 +42,46 @@ export const TimerBanner = (props) => {
             <img src='/img/units/loading-ani-S.gif' width={81} height={23} alt='loading-ani-S' />
           </div>
         </div>
-      </div> */}
+      </div> */
+    }
   }
+
   if (userAccessLevel === 0 && initializeState > 1) {
     return (
       <div
-        onMouseOver={() => { setIsHover(true) }}
-        onMouseLeave={() => { setIsHover(false) }}
+        onMouseOver={() => {
+          setIsHover(true);
+        }}
+        onMouseLeave={() => {
+          setIsHover(false);
+        }}
         className={unitStyle.TimerBanner__Container}
       >
-
-        {
-          isHover && !isExp ?
-            // <div
-            //   className={unitStyle.TimerBanner__Trial__Box__Hover}
-            // >
-            <button
-              type='button'
-              // className={unitStyle.TimerBanner__Trial__CtaBtn}
-              className={unitStyle.TimerBanner__Trial__Box__Hover}
-              onClick={() => navigate('/setting/plans')}
-            >
-              <p className='h6 fc-white'>{t('timebanner.startSubscription')}</p>
-            </button> :
-            // </div>
-            <div
-              className={unitStyle.TimerBanner__Trial__Box}
-            >
-              {/* <div className={unitStyle.TimerBanner__Trial__Title}> */}
-              {/* <div className={unitStyle.TimerBanner__Trial__Label}>
+        {isHover && !isExp ? (
+          // <div
+          //   className={unitStyle.TimerBanner__Trial__Box__Hover}
+          // >
+          <button
+            type='button'
+            // className={unitStyle.TimerBanner__Trial__CtaBtn}
+            className={unitStyle.TimerBanner__Trial__Box__Hover}
+            onClick={() => navigate('/setting/plans')}
+          >
+            <p className='h6 fc-white'>{t('timebanner.startSubscription')}</p>
+          </button>
+        ) : (
+          // </div>
+          <div className={unitStyle.TimerBanner__Trial__Box}>
+            {/* <div className={unitStyle.TimerBanner__Trial__Title}> */}
+            {/* <div className={unitStyle.TimerBanner__Trial__Label}>
                 <p className='h14 fc-gray-800'>{t('timebanner.title')}</p>
               </div>
               <div className='spacing-8' /> */}
-              {/* <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p> */}
-              <TimeProgress setIsExp={setIsExp} />
-              {/* </div> */}
-            </div>
-        }
+            {/* <p className='h8 fc-gray-700'>{t('timebanner.trial')}</p> */}
+            <TimeProgress setIsExp={setIsExp} />
+            {/* </div> */}
+          </div>
+        )}
         {/* <div className='spacing-8' />
           <button
             type='button'
@@ -84,7 +92,6 @@ export const TimerBanner = (props) => {
           </button> */}
         {/* <div className='spacing-8' />
           <ZendeskController /> */}
-
       </div>
     );
   }
@@ -97,7 +104,7 @@ const TimeProgress = (props) => {
   const expirationTime = sessionStorage.getItem('expirationTime');
   const { t } = useTranslation();
   const navigate = useNavigate();
-  
+
   useEffect(() => {
     const time = new Date(expirationTime);
     const now = new Date();
@@ -119,15 +126,15 @@ const TimeProgress = (props) => {
 
   return (
     <>
-      {
-        percentage > 0 ?
+      {percentage > 0 ? (
         <>
           <p className='h11 fc-gray-600'>
             <Trans
-              i18nKey="timebanner.remainingDays"
+              i18nKey='timebanner.remainingDays'
               components={{ 1: <span className='h11 fc-prim-900' /> }}
               values={{
-                remainingDay: remainingDay === 1 ? `1${t('units.day')}` : `${remainingDay}${t('units.days')}`
+                remainingDay:
+                  remainingDay === 1 ? `1${t('units.day')}` : `${remainingDay}${t('units.days')}`,
               }}
             />
           </p>
@@ -135,18 +142,24 @@ const TimeProgress = (props) => {
           <div className={unitStyle.TimeProgress__Container}>
             <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
           </div>
-        </> :
+          {/* <div className='spacing-16' />
+          <p className='h11 fc-gray-600'>사용량</p>
+          <div className={unitStyle.TimeProgress__Container}>
+            <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
+          </div> */}
+        </>
+      ) : (
         <>
           <p className='h11 fc-gray-600'>{t('timebanner.expired')}</p>
           <div className='spacing-8' />
-          <div 
+          <div
             className={unitStyle.TimerBanner__Trial__Box__Inside}
             onClick={() => navigate('/setting/plans')}
           >
             <p className='h8 fc-white'>{t('timebanner.startSubscription')}</p>
           </div>
         </>
-      }
+      )}
     </>
   );
 };

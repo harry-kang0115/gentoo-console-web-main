@@ -1,0 +1,74 @@
+# 팀 컨벤션 초안
+
+## 상태 관리 컨벤션
+
+### 연관된 UI 상태 그룹화
+연관된 UI 상태는 하나의 객체로 묶어서 관리하세요.
+
+```javascript
+// ❌ 분산된 상태들
+const [isHover, setIsHover] = useState(false);
+const [isExp, setIsExp] = useState(false);
+const [percentage, setPercentage] = useState();
+const [remainingDay, setRemainingDay] = useState();
+
+// ✅ 연관된 상태 그룹화
+const [timerState, setTimerState] = useState({
+  isHover: false,
+  isExpired: false,
+  percentage: 0,
+  remainingDay: 0
+});
+```
+
+### 상태 관리 우선순위 (WIP)
+1. Zustand (전역 상태)
+2. 컴포넌트 내 useState (로컬 상태)
+3. sessionStorage (임시 저장소, 지양)
+
+## 코드 구조 컨벤션
+
+### 상수 분리
+매직 넘버와 하드코딩된 값은 상수로 분리하세요.
+
+```javascript
+// ❌ 하드코딩된 값
+const totalDuration = 7 * 24 * 60 * 60 * 1000;
+
+// ✅ 상수 분리
+const TRIAL_DURATION_DAYS = 7;
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+const totalDuration = TRIAL_DURATION_DAYS * MILLISECONDS_PER_DAY;
+```
+
+### 주석 처리된 코드 정리
+주석 처리된 코드는 제거하거나 TODO 주석으로 대체하세요.
+
+```javascript
+// ❌ 주석 처리된 코드
+{/* <div className={unitStyle.TimerBanner__Training__Box}>
+  ...
+</div> */}
+
+// ✅ TODO 주석
+// TODO: 트레이닝 모드 UI 구현 예정
+```
+
+## 에러 핸들링
+
+### 상태 초기화 검증 (WIP)
+외부 데이터에 의존하는 상태는 초기값 검증을 추가하세요.
+
+```javascript
+const expirationTime = sessionStorage.getItem('expirationTime');
+if (!expirationTime) {
+  // 기본값 설정 또는 에러 처리
+  return <ErrorComponent />;
+}
+```
+
+
+description:
+globs:
+alwaysApply: false
+---
