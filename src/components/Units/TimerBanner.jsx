@@ -142,11 +142,11 @@ const TimeProgress = (props) => {
           <div className={unitStyle.TimeProgress__Container}>
             <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
           </div>
-          <div className='spacing-16' />
+          {/* <div className='spacing-16' />
           <p className='h11 fc-gray-600'>사용량</p>
           <div className={unitStyle.TimeProgress__Container}>
             <div className={unitStyle.TimeProgress__Bar} style={{ width: `${percentage}%` }} />
-          </div>
+          </div> */}
         </>
       ) : (
         <>
