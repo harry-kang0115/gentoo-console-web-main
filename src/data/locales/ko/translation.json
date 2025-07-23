@@ -182,6 +182,8 @@
     "trial": "체험 기간",
     "startSubscription": "구독 시작하기",
     "remainingDays": "체험 기간이 <1>{{remainingDay}}</1> 남았어요",
+    "usage": "사용량",
+    "remainingUsage": "사용량이 <1>{{remainingUsage}}</1> 남았어요",
     "expired": "체험 기간이 종료되었습니다"
   },
   "topnav": {
