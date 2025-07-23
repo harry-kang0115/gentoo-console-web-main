@@ -4,7 +4,7 @@ import unitStyle from '../../style/units.module.css';
 import { useTranslation, Trans } from 'react-i18next';
 import { fetchCurrentPlanStatus } from '../../apis/api/usage/api';
 
-const TRIAL_PERIOD_DAYS = 7;
+const TRIAL_PERIOD_DAYS = 14;
 const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
 
 export const TimerBanner = (props) => {
