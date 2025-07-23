@@ -186,6 +186,8 @@
     "trial": "Preview period",
     "startSubscription": "Start subscription",
     "remainingDays": "Trial <1>{{remainingDay}}</1> left",
+    "usage": "Usage",
+    "remainingUsage": "<1>{{remainingUsage}}</1> usage left",
     "expired": "Trial period expired"
   },
   "topnav": {
