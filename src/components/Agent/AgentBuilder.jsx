@@ -10,7 +10,10 @@ import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
-import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import {
+  useTutorialStatusQuery,
+  useUpdateTutorialStatusMutation,
+} from '../../apis/services/queries/tutorialQueries';
 import DriverTest from '../DriverTest';
 
 const WIDTH_LIMIT = 1200;
@@ -75,7 +78,8 @@ export const AgentBuilder = () => {
   const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
 
   // tutorial status check & update
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial =
+    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
@@ -85,10 +89,32 @@ export const AgentBuilder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
-      if (partnerType === 'shopify' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
-        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 3, binaryStatus: true, statusValue: "completed", required: true });
-      } else if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[1].status === 'notStarted') {
-        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 2, binaryStatus: true, statusValue: "completed", required: true });
+      if (
+        partnerType === 'shopify' &&
+        tutorialStatus?.currentStep > 1 &&
+        tutorialStatus?.steps[2].status === 'notStarted'
+      ) {
+        updateTutorialStatusMutation.mutate({
+          partnerId,
+          stepTitle: 'Guideline',
+          stepSeq: 3,
+          binaryStatus: true,
+          statusValue: 'completed',
+          required: true,
+        });
+      } else if (
+        partnerType === 'cafe24' &&
+        tutorialStatus?.currentStep > 1 &&
+        tutorialStatus?.steps[1].status === 'notStarted'
+      ) {
+        updateTutorialStatusMutation.mutate({
+          partnerId,
+          stepTitle: 'Guideline',
+          stepSeq: 2,
+          binaryStatus: true,
+          statusValue: 'completed',
+          required: true,
+        });
       }
     },
     onError: (err) => {
@@ -125,7 +151,7 @@ export const AgentBuilder = () => {
 
   useEffect(() => {
     if (mode === 'agent') {
-      setEditingPrompt({...INITIAL_EDITING_PROMPT}); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
+      setEditingPrompt({ ...INITIAL_EDITING_PROMPT }); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
       setIsEditingGuideline(false);
     }
     setIsAdminMode(mode === 'admin');
@@ -214,7 +240,7 @@ export const AgentBuilder = () => {
     }
     // else if (tabStatus[0] === toggleActiveStyle) {
     return (
-      <div className={chatPreviewStyle.ChatPreview__Container}>
+      <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
         <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
           <iframe
             id='chat-preview-mobile'
@@ -224,8 +250,8 @@ export const AgentBuilder = () => {
               initializeState > 1
                 ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
                 : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
-            }
-          />
+              }
+            />
         </div>
       </div>
     );
@@ -233,16 +259,16 @@ export const AgentBuilder = () => {
 
   return (
     <div
-      className={
-        `${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`
-      }
+      className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
       {/* Left: GuidelineContainer */}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
           agentStyle['AgentBuilder__Pane--left'],
-          isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--left'] : agentStyle['AgentBuilder__Pane--visible']
+          isAdminMode
+            ? agentStyle['AgentBuilder__Pane--hidden--left']
+            : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
         <DriverTest />
@@ -263,22 +289,35 @@ export const AgentBuilder = () => {
         />
       </div>
       {/* Center: ChatPreview */}
-      <div className={[
-        agentStyle.AgentBuilder__Pane,
-        agentStyle['AgentBuilder__Pane--center'],
-        isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
-      ].join(' ')}>
-        {getChatPreview()}
+      <div
+        className={[
+          agentStyle.AgentBuilder__Pane,
+          agentStyle['AgentBuilder__Pane--center'],
+          isAdminMode
+            ? agentStyle['AgentBuilder__Pane--center-admin']
+            : agentStyle['AgentBuilder__Pane--center-user'],
+        ].join(' ')}
+      >
+        <div id='chat-preview-container'>
+          {getChatPreview()}
+          <div id='chat-preview-input' style={{ position: 'absolute', top: 0, left: 0 }}>
+            chat-preview-input
+          </div>
+        </div>
       </div>
       {/* Right: GuidelineWindow */}
-      <div className={[
-        agentStyle.AgentBuilder__Pane,
-        agentStyle['AgentBuilder__Pane--right'],
-        !isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--right'] : agentStyle['AgentBuilder__Pane--visible']
-      ].join(' ')}>
-        <GuidelineEditor 
-          isAdminMode={isAdminMode} 
-          editingPrompt={editingPrompt} 
+      <div
+        className={[
+          agentStyle.AgentBuilder__Pane,
+          agentStyle['AgentBuilder__Pane--right'],
+          !isAdminMode
+            ? agentStyle['AgentBuilder__Pane--hidden--right']
+            : agentStyle['AgentBuilder__Pane--visible'],
+        ].join(' ')}
+      >
+        <GuidelineEditor
+          isAdminMode={isAdminMode}
+          editingPrompt={editingPrompt}
           updateGuidelineMutation={updateGuidelineMutation}
           basicGuideline={basicGuideline}
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}

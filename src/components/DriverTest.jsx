@@ -12,24 +12,26 @@ const DriverTest = () => {
       doneBtnText: "완료",
       steps: [
         {
-          element: "#test-highlight",
+          element: "#chat-preview-container",
           popover: {
-            title: '<span class="driver-popover-tip-badge">Tip</span> <span>TooltipTitle</span>',
-            description: "TooltipBody",
+            title: '<span>대화 시작하기</span>',
+            description: "예시 문구를 클릭하여 사용자 입장에서 젠투와 대화를 시작해보세요. 다음을 누르면 예시가 자동 입력돼요.",
             side: "bottom",
-            align: "start",
+            align: "end",
           },
         },
         {
-          element: "#test-button",
+          element: "#chat-preview-input",
           popover: {
-            title: '<span class="driver-popover-tip-badge">Tip</span> <span>투어 시작 버튼</span>',
-            description: "이 버튼을 눌러 투어를 시작할 수 있습니다.",
+            title: '<span>가이드라인 요청하기</span>',
+            description: "젠투에게 가이드라인을 써달라고 요청할 수도 있어요. 가볍게 시작해볼까요? 다음을 누르면 예시 문장이 자동 입력돼요.",
+            side: "bottom",
+            align: "end",
           },
         },
       ],
     });
-
+    // <span class="driver-popover-tip-badge">Tip</span>
     tour.drive();
   };
 
