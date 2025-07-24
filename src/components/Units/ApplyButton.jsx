@@ -14,6 +14,7 @@ export const ApplyButton = (props) => {
 
   return (
     <button
+      id='applyButton'
       type='button'
       className={
         enableSave && !isOverGuidelineCountLimit

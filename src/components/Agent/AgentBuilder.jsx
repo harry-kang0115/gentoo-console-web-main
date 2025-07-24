@@ -248,12 +248,37 @@ export const AgentBuilder = () => {
             className={chatPreviewStyle.ChatPreview__Block__iframe}
             src={
               initializeState > 1
-                ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
-                : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
-              }
-            />
+                ? `https://accio-webclient-git-feat-grow-82-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                : // ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                  `https://accio-webclient-git-feat-grow-82-waddle.vercel.app/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
+              // : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
+            }
+          />
         </div>
       </div>
+    );
+  };
+  // 콘솔(부모)에서
+  const sendTestMessage = (index) => {
+    const iframe = document.getElementById('chat-preview-mobile');
+    if (!iframe) return;
+    let type;
+    switch (index) {
+      case 0:
+        type = 'sendSampleText';
+        break;
+      case 1:
+        type = 'enterGentooRequest';
+        break;
+      case 2:
+        type = 'enterGentooFeedback';
+        break;
+      default:
+        type = 'enter';
+    }
+    iframe.contentWindow.postMessage(
+      { type },
+      'https://accio-webclient-git-feat-grow-82-waddle.vercel.app', // 정확한 origin 지정!
     );
   };
 
@@ -271,7 +296,7 @@ export const AgentBuilder = () => {
             : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
-        <DriverTest />
+        <DriverTest sendTestMessage={sendTestMessage} />
         <GuidelineContainer
           guidelines={guidelines}
           openPromptModal={openPromptModal}
@@ -297,13 +322,29 @@ export const AgentBuilder = () => {
             ? agentStyle['AgentBuilder__Pane--center-admin']
             : agentStyle['AgentBuilder__Pane--center-user'],
         ].join(' ')}
+        style={{ position: 'relative' }}
       >
-        <div id='chat-preview-container'>
-          {getChatPreview()}
-          <div id='chat-preview-input' style={{ position: 'absolute', top: 0, left: 0 }}>
-            chat-preview-input
-          </div>
+        {/* <div id='chat-preview-container' style={{ height: '100%' }}> */}
+        {getChatPreview()}
+        <div
+          id='chat-preview-sampleText'
+          style={{ position: 'absolute', bottom: 80, left: 40, color: 'red' }}
+        >
+          @
         </div>
+        <div
+          id='chat-preview-input'
+          style={{ position: 'absolute', bottom: 20, left: 80, color: 'blue' }}
+        >
+          @
+        </div>
+        <div
+          id='chat-preview-sendButton'
+          style={{ position: 'absolute', bottom: 20, right: 80, color: 'green' }}
+        >
+          -
+        </div>
+        {/* </div> */}
       </div>
       {/* Right: GuidelineWindow */}
       <div

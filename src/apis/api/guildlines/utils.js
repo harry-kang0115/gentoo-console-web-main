@@ -18,3 +18,13 @@ export const handleSendResetQuery = () => {
         }, '*');
     }
 };
+
+export const handleSendTutorialMessage = (message) => {
+    const iframe = document.getElementById('chat-preview-mobile');
+    if (iframe) {
+        iframe.contentWindow.postMessage({
+            type: 'sendSampleText',
+            text: message,
+        }, '*');
+    }
+};
