@@ -4,7 +4,7 @@ import "driver.js/dist/driver.css";
 import "../style/driverCustom.css";
 
 const DriverTest = (props) => {
-  const { sendPostMessageToChatPreview } = props;
+  const { sendPostMessageToChatPreview, setIsSpotlightActive } = props;
   const tourRef = useRef(null);
   const currentStepRef = useRef(0);
 
@@ -36,7 +36,16 @@ const DriverTest = (props) => {
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
+  useEffect(() => {
+    // mount 시 자동으로 startTour 실행
+    if (currentStepRef.current === 0) {
+      startTour();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const startTour = () => {
+    if (setIsSpotlightActive) setIsSpotlightActive(true);
     const tour = driver({
       showProgress: true,
       allowClose: true,
@@ -95,6 +104,7 @@ const DriverTest = (props) => {
             onNextClick: () => {
               sendPostMessageToChatPreview('enterGentooFeedback');
               console.log("젠투에게 피드백하기 완료:", "currentStepRef.current", currentStepRef.current, "tourRef.current.getActiveIndex()", tourRef.current.getActiveIndex());
+              tourRef.current.destroy();
             },
           },
         },
@@ -114,6 +124,11 @@ const DriverTest = (props) => {
             description: "'적용하기' 버튼을 누르면 작성한 내용이 젠투에 반영되고 실제로 활용돼요.",
             side: "bottom",
             align: "end",
+            showButtons: ['done'],
+            onDoneClick: () => {
+              localStorage.setItem('gentoo_tour_skipped', 'true');
+              tourRef.current.destroy();
+            },
           },
         },
       ],

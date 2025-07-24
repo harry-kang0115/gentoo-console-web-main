@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useNavigate, useOutletContext, useLocation } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
@@ -27,6 +27,71 @@ const INITIAL_EDITING_PROMPT = {
   slots: [],
 };
 
+// CustomSpotlight 컴포넌트: driver.js 스타일 SVG 오버레이 방식
+const SPOTLIGHT_RADIUS = 12;
+const SPOTLIGHT_PADDING = 0;
+const CustomSpotlight = ({ targetId, active }) => {
+  const [rect, setRect] = useState(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const updateRect = () => {
+      const el = document.getElementById(targetId);
+      if (el) setRect(el.getBoundingClientRect());
+    };
+    updateRect();
+    window.addEventListener('resize', updateRect);
+    return () => window.removeEventListener('resize', updateRect);
+  }, [targetId, active]);
+
+  if (!active || !rect) return null;
+
+  const winW = window.innerWidth;
+  const winH = window.innerHeight;
+  const { left, top, width, height } = rect;
+  const r = Math.min(SPOTLIGHT_RADIUS, width / 2, height / 2);
+  const x = left - SPOTLIGHT_PADDING;
+  const y = top - SPOTLIGHT_PADDING;
+  const w = width + SPOTLIGHT_PADDING * 2;
+  const h = height + SPOTLIGHT_PADDING * 2;
+
+  // even-odd fill rule로 구멍 뚫기
+  const path = `
+    M0,0 H${winW} V${winH} H0 Z
+    M${x + r},${y}
+      h${w - 2 * r}
+      a${r},${r} 0 0 1 ${r},${r}
+      v${h - 2 * r}
+      a${r},${r} 0 0 1 -${r},${r}
+      h-${w - 2 * r}
+      a${r},${r} 0 0 1 -${r},-${r}
+      v-${h - 2 * r}
+      a${r},${r} 0 0 1 ${r},-${r}
+      z
+  `;
+
+  return (
+    <svg
+      aria-label="spotlight-dimmed-overlay"
+      role="presentation"
+      style={{
+        position: 'fixed',
+        top: 0, left: 0, width: '100vw', height: '100vh',
+        zIndex: 20000,
+        pointerEvents: 'none', // 오버레이 자체는 클릭 막음
+      }}
+      width={winW}
+      height={winH}
+    >
+      <path
+        d={path}
+        fill="rgba(0,0,0,0.5)"
+        fillRule="evenodd"
+      />
+    </svg>
+  );
+};
+
 export const AgentBuilder = () => {
   const { t } = useTranslation();
   const lang = localStorage.getItem('lang') || 'ko';
@@ -39,6 +104,7 @@ export const AgentBuilder = () => {
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
   const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
+  const location = useLocation();
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
@@ -82,6 +148,11 @@ export const AgentBuilder = () => {
     (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+
+  const isGuidelineWritten = !!(guidelines?.basicSettingData?.introduction || guidelines?.basicSettingData?.persona);
+  const isTourSkipped = localStorage.getItem('gentoo_tour_skipped') === 'true';
+  const isTourTarget = !isGuidelineWritten && !isTourSkipped;
+  const isTourSpotlightActive = !isAdminMode && isTourTarget;
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -272,6 +343,8 @@ export const AgentBuilder = () => {
     <div
       className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
+      {/* spotlight dimmed + 하이라이트 */}
+      {isTourSpotlightActive && <CustomSpotlight targetId="chat-preview-container" active={isTourSpotlightActive} />}
       {/* Left: GuidelineContainer */}
       <div
         className={[
@@ -282,7 +355,14 @@ export const AgentBuilder = () => {
             : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
-        <DriverTest sendPostMessageToChatPreview={sendPostMessageToChatPreview} />
+        {/* isSpotlightActive가 true일 때만 DriverTest 렌더링 */}
+        {isTourTarget && (
+          <DriverTest
+            sendPostMessageToChatPreview={sendPostMessageToChatPreview}
+            setIsSpotlightActive={undefined}
+            autoStartTour // prop으로 명시적으로 전달해도 되지만, 내부에서 mount 시 startTour 실행
+          />
+        )}
         <GuidelineContainer
           guidelines={guidelines}
           openPromptModal={openPromptModal}
