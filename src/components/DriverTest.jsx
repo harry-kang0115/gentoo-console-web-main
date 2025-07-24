@@ -4,24 +4,33 @@ import "driver.js/dist/driver.css";
 import "../style/driverCustom.css";
 
 const DriverTest = (props) => {
-  const { sendTestMessage } = props;
+  const { sendPostMessageToChatPreview } = props;
   const tourRef = useRef(null);
   const currentStepRef = useRef(0);
 
   useEffect(() => {
     const handleMessage = (e) => {
       if (e.origin !== "https://accio-webclient-git-feat-grow-82-waddle.vercel.app") return;
-      if (e.data.type === "streamEnd") {
+      if (e.data.type === "streamEnd" && e.data.streamType === 'tutorial-sendSampleText') {
+        console.log("streamEnd", e.data);
         tourRef.current?.drive(currentStepRef.current + 1);
       }
-      if (e.data.type === "sendButtonClickInTutorial") {
-        if (currentStepRef.current === 1) {
-          console.log("제출 버튼 클릭", currentStepRef.current, '에', tourRef.current.getActiveIndex(), '할당');
+
+      if (currentStepRef.current === 1 && e.data.type === "streamEnd") {
+          console.log("drive 3");
+          console.log("currentStepRef.current", currentStepRef.current);
           currentStepRef.current = tourRef.current.getActiveIndex();
-          tourRef.current.destroy();
+          console.log("tourRef.current.getActiveIndex()", tourRef.current.getActiveIndex());
           tourRef.current?.drive(3);
-        }
       }
+
+      if (e.data.type === "streamEnd" && e.data.streamType === 'tutorial-enterGentooFeedbackDone') {
+        console.log("drive 4");
+        console.log("currentStepRef.current", currentStepRef.current);
+        currentStepRef.current = tourRef.current.getActiveIndex();
+        console.log("tourRef.current.getActiveIndex()", tourRef.current.getActiveIndex());
+        tourRef.current?.drive(4);
+    }
     };
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
@@ -32,19 +41,19 @@ const DriverTest = (props) => {
       showProgress: true,
       allowClose: true,
       nextBtnText: "다음",
-      // prevBtnText: "이전",
       doneBtnText: "완료",
       overlayColor: "rgba(0,0,0,0)",
       steps: [
         {
           element: "#chat-preview-sampleText",
           popover: {
-            title: '<span>대화 시작하기</span>',
+            title: '<span>사용자 입장에서 대화 시작하기</span>',
             description: "예시 문구를 클릭하여 사용자 입장에서 젠투와 대화를 시작해보세요. 다음을 누르면 예시가 자동 입력돼요.",
             side: "bottom",
             align: "end",
+            showButtons: ['next'],
             onNextClick: () => {
-              sendTestMessage(0);
+              sendPostMessageToChatPreview('sendSampleText');
               currentStepRef.current = tourRef.current.getActiveIndex();
               tourRef.current.destroy();
             },
@@ -53,15 +62,15 @@ const DriverTest = (props) => {
         {
           element: "#chat-preview-input",
           popover: {
-            title: '<span>가이드라인 요청하기</span>',
+            title: '<span>관리자 입장에서 가이드라인 제공하기</span>',
             description: "젠투에게 가이드라인을 써달라고 요청할 수도 있어요. 가볍게 시작해볼까요? 다음을 누르면 예시 문장이 자동 입력돼요.",
             side: "bottom",
             align: "end",
+            showButtons: ['next'],
             onNextClick: () => {
-              sendTestMessage(1);
-              currentStepRef.current = tourRef.current.getActiveIndex();
-              console.log("1 끝", currentStepRef.current);
-              tourRef.current?.drive(currentStepRef.current + 1);
+              sendPostMessageToChatPreview('enterGentooRequest');
+              currentStepRef.current = tourRef.current.getActiveIndex(); // 1
+              tourRef.current?.drive(currentStepRef.current + 1); // 2 시작해
             },
           },
         },
@@ -81,18 +90,23 @@ const DriverTest = (props) => {
             title: '<span>젠투에게 피드백하기</span>',
             description: "'배송 지연 문구를 추가해줘' 처럼 내용을 구체적으로 요청해보세요. 다음을 누르면 예시 문장이 자동 입력돼요.",
             side: "right",
-            align: "center",
-          },
-        },
-        {
-          element: "#chat-preview-sendButton",
-          popover: {
-            title: '<span>메세지 전송하기</span>',
-            description: "입력창 오른쪽 전송 아이콘을 눌러 메세지를 보내보세요.",
-            side: "top",
             align: "end",
+            showButtons: ['next'],
+            onNextClick: () => {
+              sendPostMessageToChatPreview('enterGentooFeedback');
+              console.log("젠투에게 피드백하기 완료:", "currentStepRef.current", currentStepRef.current, "tourRef.current.getActiveIndex()", tourRef.current.getActiveIndex());
+            },
           },
         },
+        // {
+        //   element: "#chat-preview-sendButton",
+        //   popover: {
+        //     title: '<span>메세지 전송하기</span>',
+        //     description: "입력창 오른쪽 전송 아이콘을 눌러 메세지를 보내보세요.",
+        //     side: "top",
+        //     align: "end",
+        //   },
+        // },
         {
           element: "#applyButton",
           popover: {
