@@ -259,23 +259,9 @@ export const AgentBuilder = () => {
     );
   };
   // 콘솔(부모)에서
-  const sendTestMessage = (index) => {
+  const sendPostMessageToChatPreview = (type) => {
     const iframe = document.getElementById('chat-preview-mobile');
     if (!iframe) return;
-    let type;
-    switch (index) {
-      case 0:
-        type = 'sendSampleText';
-        break;
-      case 1:
-        type = 'enterGentooRequest';
-        break;
-      case 2:
-        type = 'enterGentooFeedback';
-        break;
-      default:
-        type = 'enter';
-    }
     iframe.contentWindow.postMessage(
       { type },
       'https://accio-webclient-git-feat-grow-82-waddle.vercel.app', // 정확한 origin 지정!
@@ -296,7 +282,7 @@ export const AgentBuilder = () => {
             : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
-        <DriverTest sendTestMessage={sendTestMessage} />
+        <DriverTest sendPostMessageToChatPreview={sendPostMessageToChatPreview} />
         <GuidelineContainer
           guidelines={guidelines}
           openPromptModal={openPromptModal}
