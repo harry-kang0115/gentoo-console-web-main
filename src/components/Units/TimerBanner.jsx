@@ -6,6 +6,7 @@ import { fetchCurrentPlanStatus } from '../../apis/api/usage/api';
 
 const TRIAL_PERIOD_DAYS = 14;
 const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
+const INITIAL_PLAN_AMOUNT = 1;
 
 export const TimerBanner = (props) => {
   const { userAccessLevel, initializeState } = props;
@@ -15,8 +16,8 @@ export const TimerBanner = (props) => {
   const [isExp, setIsExp] = useState(false);
   const shopId = sessionStorage.getItem('sid');
   const [currentPlanStatus, setCurrentPlanStatus] = useState({
-    remainAmount: 1,
-    totalAmount: 1,
+    remainAmount: INITIAL_PLAN_AMOUNT,
+    totalAmount: INITIAL_PLAN_AMOUNT,
     planType: '',
     billingCycle: '',
   });
@@ -65,7 +66,8 @@ export const TimerBanner = (props) => {
     return;
   }
 
-  if (userAccessLevel === 0 && initializeState > 1) {
+  const isTrial = userAccessLevel === 0 && initializeState > 1;
+  if (isTrial) {
     return (
       <div
         onMouseOver={() => {
@@ -86,7 +88,7 @@ export const TimerBanner = (props) => {
           </button>
         ) : (
           <div className={unitStyle.TimerBanner__Trial__Box}>
-            <TimeAndUsageProgress
+            <TrialProgress
               setIsExp={setIsExp}
               remainUsagePercentage={remainUsagePercentage}
               usedPercentage={usedPercentage}
@@ -98,7 +100,7 @@ export const TimerBanner = (props) => {
   }
 };
 
-const TimeAndUsageProgress = (props) => {
+const TrialProgress = (props) => {
   const { setIsExp, remainUsagePercentage, usedPercentage } = props;
   const [percentage, setPercentage] = useState();
   const [remainingDay, setRemainingDay] = useState();
@@ -113,7 +115,7 @@ const TimeAndUsageProgress = (props) => {
     const remainingTime = time - now;
     setRemainingDay(remainingTime < 0 ? 0 : Math.floor(remainingTime / MILLISECONDS_IN_A_DAY));
 
-    if (remainingTime <= 0) {
+    if (remainingTime <= 0 || remainUsagePercentage <= 0) {
       setPercentage(0);
       sessionStorage.setItem('isExp', true);
       setIsExp(true);
@@ -123,7 +125,7 @@ const TimeAndUsageProgress = (props) => {
       sessionStorage.setItem('isExp', false);
       setIsExp(false);
     }
-  }, []);
+  }, [remainUsagePercentage]);
 
   return (
     <>
