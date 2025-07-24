@@ -11,7 +11,7 @@ import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
-import { usePostHogTracking, TRACKING_EVENTS } from '../../hooks/usePostHogTracking';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -88,7 +88,7 @@ export const AgentBuilder = () => {
       closePromptModal();
       
       // 가이드라인 업데이트 트래킹
-      trackEvent(TRACKING_EVENTS.GUIDELINE_UPDATED, {
+      trackEvent('guideline.updated', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
       });
@@ -101,7 +101,7 @@ export const AgentBuilder = () => {
     },
     onError: (err) => {
       console.log('updateGuidelineMutation error', err);
-      trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+      trackEvent('error.occurred', {
         error_context: 'guideline_update',
         error_message: err.message,
       });

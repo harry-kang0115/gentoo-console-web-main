@@ -57,7 +57,7 @@ const Login = (props) => {
           window.location.href = res.url;
         } else if (res.statusCode === 400) {
           alert(t('login.loginFailed'));
-          trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+          trackEvent(TRACKING_EVENTS.error.OCCURRED, {
             error_context: 'login_failed',
             error_message: 'Invalid credentials',
           });
@@ -74,7 +74,7 @@ const Login = (props) => {
             plan_type: res.planType,
           });
           
-          trackEvent(TRACKING_EVENTS.USER_LOGIN, {
+          trackEvent(TRACKING_EVENTS.user.LOGIN, {
             login_method: 'email',
             partner_type: partnerType,
             plan_type: res.planType,
@@ -108,7 +108,7 @@ const Login = (props) => {
                     console.error('Failed to fetch new JWT:', error);
                   });
               }, */
-              function (callback) {
+              (callback) => {
                 callback(res.zendeskJwtToken);
               },
               function loginCallback(error) {

@@ -7,9 +7,11 @@ import style from '../../style/billing.module.css';
 import { BillingLoading } from '../Plans/BillingLoading';
 import Toast from '../Units/Toast';
 import { useTranslation } from 'react-i18next';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const Billing = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const accessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
   const shopId = sessionStorage.getItem('sid');
@@ -48,6 +50,10 @@ const Billing = () => {
     t('settings.billing.receipt'),
     t('settings.billing.invoice'),
   ];
+
+  useEffect(() => {
+    trackPageView?.('billing');
+  }, [trackPageView]);
 
   useEffect(() => {
     if (accessLevel === '3') {

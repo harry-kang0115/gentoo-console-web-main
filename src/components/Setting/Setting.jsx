@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
@@ -6,9 +6,11 @@ import { TopNav } from '../Main/TopNav';
 import ScrollToTop from '../Units/ScrollToTop';
 import { useTranslation } from 'react-i18next';
 import { useGlobalToast } from '../../context/GlobalToastProvider';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const Setting = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const navigate = useNavigate();
   const location = useLocation();
   const pathname = window.location.pathname;
@@ -19,6 +21,10 @@ const Setting = () => {
   const lang = localStorage.getItem('lang');
   const { hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const initializeState = sessionStorage.getItem('initializeState');
+
+  useEffect(() => {
+    trackPageView?.('setting');
+  }, [trackPageView]);
 
   const routes = {
     top: [

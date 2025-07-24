@@ -9,9 +9,11 @@ import { useNavigate } from 'react-router-dom';
 import Toast from '../Units/Toast';
 import { useTutorialData, useUpdateTutorialStatusMutation, useUpdateTutorialStepUpdateMutation } from '../../apis/services/queries/tutorialQueries';
 import { updateTrainingToastShown } from '../../apis/api/tutorial/api';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const TutorialPage = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const partnerType = sessionStorage.getItem('ptt');
   const partnerId = sessionStorage.getItem('ptid');
   const shopUrl = sessionStorage.getItem('shopUrl');
@@ -30,6 +32,10 @@ const TutorialPage = () => {
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
   const updateTutorialStepUpdateMutation = useUpdateTutorialStepUpdateMutation();
   const [isToastVisible, setIsToastVisible] = useState(false);
+
+  useEffect(() => {
+    trackPageView?.('tutorial');
+  }, [trackPageView]);
 
   useEffect(() => {
     if (tutorialStatus) {

@@ -1,7 +1,7 @@
-import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
+import { usePostHogTracking } from '../hooks/usePostHogTracking';
 
 const TestTracking = () => {
-  const { trackEvent, identifyUser } = usePostHogTracking();
+  const { trackEvent, identifyUser, TRACKING_EVENTS } = usePostHogTracking();
 
   const handleTestLogin = () => {
     identifyUser('test-user-123', {
@@ -10,7 +10,7 @@ const TestTracking = () => {
       plan_type: 'premium',
     });
     
-    trackEvent(TRACKING_EVENTS.USER_LOGIN, {
+    trackEvent(TRACKING_EVENTS.user.LOGIN, {
       login_method: 'test',
       partner_type: 'shopify',
     });
@@ -25,7 +25,7 @@ const TestTracking = () => {
       plan_type: 'premium',
     });
     
-    trackEvent(TRACKING_EVENTS.USER_LOGIN, {
+    trackEvent(TRACKING_EVENTS.user.LOGIN, {
       login_method: 'internal_test',
       partner_type: 'shopify',
     });
@@ -40,7 +40,7 @@ const TestTracking = () => {
       plan_type: 'premium',
     });
     
-    trackEvent(TRACKING_EVENTS.USER_LOGIN, {
+    trackEvent(TRACKING_EVENTS.user.LOGIN, {
       login_method: 'force_track',
       partner_type: 'shopify',
       forceTrack: true, // 내부 사용자도 강제로 트래킹
@@ -50,7 +50,7 @@ const TestTracking = () => {
   };
 
   const handleTestGuideline = () => {
-    trackEvent(TRACKING_EVENTS.GUIDELINE_CREATED, {
+    trackEvent(TRACKING_EVENTS.guideline.CREATED, {
       guideline_type: 'custom',
       guideline_id: 'test-guideline-123',
     });
@@ -59,7 +59,7 @@ const TestTracking = () => {
   };
 
   const handleTestError = () => {
-    trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+    trackEvent(TRACKING_EVENTS.error.OCCURRED, {
       error_context: 'test_error',
       error_message: 'This is a test error',
     });

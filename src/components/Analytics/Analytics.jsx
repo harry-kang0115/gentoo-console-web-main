@@ -11,12 +11,14 @@ import {
 import DialogueSummaryList from './DialogueSummaryList';
 import DialogueDetailList from './DialogueDetailList';
 import AnalyticsHeader from './AnalyticsHeader';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const ONE_WEEK_AGO_DATE = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
 const LATEST_DIALOGUE_INDEX = 0;
 
 const Analytics = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const shopId = sessionStorage.getItem('sid');
   const FILTER_OPTIONS = [
     { title: t('analytics.all'), value: 'all' },
@@ -73,6 +75,10 @@ const Analytics = () => {
     }, 300),
     [],
   );
+
+  useEffect(() => {
+    trackPageView?.('analytics');
+  }, [trackPageView]);
 
   useEffect(() => {
     debouncedSetSearchKeyword(inputValue);
