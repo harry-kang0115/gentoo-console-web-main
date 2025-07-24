@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import customPromptStyle from '../../style/customPrompt.module.scss';
 import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
-import { GuidelineEditor } from './GuidelineEditor';
 import { TEMPLATE_ICON_MAP } from '../../data/promptData';
 import {
   fetchGuildlineTemplates,
