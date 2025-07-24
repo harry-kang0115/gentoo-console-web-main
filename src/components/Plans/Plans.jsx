@@ -2,8 +2,7 @@ import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  getBillingHistory,
-  getRefundAmount,
+  getCalculatedOrderInfo,
   requestBillingCustomerKey,
   requestOrder,
 } from '../../apis/api/payment/api';
@@ -17,6 +16,8 @@ import PlanToggle from './PlanToggle.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
+import { getFormattedDate } from '../../apis/api/utils.js';
+import Toast from '../Units/Toast.jsx';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -25,7 +26,7 @@ const initialChangePlanOnly = {
   },
   isInstantRefund: false,
   refundAmount: 0,
-  startDate: '',
+  nextPaymentDate: '',
 };
 
 const Plans = () => {
@@ -75,6 +76,7 @@ const Plans = () => {
     }
     return usagePlans;
   }, [planVisibility, usagePlans]);
+  const [isContactSupportToastVisible, setIsContactSupportToastVisible] = useState(false);
 
   useEffect(() => {
     if (Number(userAccessLevel) > 3) {
@@ -166,7 +168,9 @@ const Plans = () => {
 
   const handleMonthlyViewToggle = () => {
     if (planBillingType === 'ANNUAL') {
-      return setIsMonthlyView(false);
+      setIsMonthlyView(false);
+      setIsContactSupportToastVisible(true);
+      return;
     }
     setIsMonthlyView(!isMonthlyView);
   };
@@ -181,12 +185,12 @@ const Plans = () => {
     }
     const hasBillingKey = planBillingType === viewBillingType;
     if (hasBillingKey) {
-      const currentPlan = usagePlans
-        .flatMap((plan) => [plan, plan.litePlan].filter(Boolean))
-        .find((plan) => plan.name.replace(' ', '_').toUpperCase() === planType);
-      const isInstantRefund = clickedPlan.tier > (currentPlan?.tier ?? 0);
-      const refundAmount = await getRefundAmount(shopId);
-      const history = await getBillingHistory(shopId);
+      const calculatedOrderInfo = await getCalculatedOrderInfo(
+        shopId,
+        clickedPlan.name.replace(' ', '_').toUpperCase(),
+        viewBillingType,
+      );
+      const isInstantRefund = !calculatedOrderInfo.isDelayed;
       setIsConfirmModalOpen(true);
       setChangePlanOnly({
         clickedPlan: {
@@ -194,8 +198,8 @@ const Plans = () => {
           billingType: viewBillingType,
         },
         isInstantRefund,
-        refundAmount: refundAmount.amount ?? 0,
-        startDate: history.planData?.nextBillingDate ?? '',
+        refundAmount: calculatedOrderInfo?.amount ?? 0,
+        nextPaymentDate: calculatedOrderInfo?.nextPaymentDate ?? '',
       });
     } else {
       sessionStorage.setItem(
@@ -237,7 +241,7 @@ const Plans = () => {
       }
     } catch (err) {
       setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false, isError: true });
-      console.log('requestDirectOrder error: ', err);
+      console.log('ChangePlanOnlySubmit error: ', err);
     }
   };
 
@@ -245,14 +249,14 @@ const Plans = () => {
     return (
       <div className={plansStyle.Plans__Container}>
         <div className={plansStyle.BillingLoading__Container}>
-      <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
-      <div className='spacing-32' />
-      <p className='h4 fc-gray-700'>
-        {t('settings.plan.inProgress')}
-        <br />
-        {t('settings.plan.inProgressDesc')}
-      </p>
-    </div>
+          <img src='/img/units/spinner_80px.gif' width={80} height={80} alt='loading' />
+          <div className='spacing-32' />
+          <p className='h4 fc-gray-700'>
+            {t('settings.plan.inProgress')}
+            <br />
+            {t('settings.plan.inProgressDesc')}
+          </p>
+        </div>
       </div>
     );
   }
@@ -290,20 +294,17 @@ const Plans = () => {
           buttonColor={'#154cca'}
         />
       )}
-      {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
-        <>
-          <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
-          <div className='spacing-16' />
-        </>
-      ) : (authKey && billingLoadingDone && billingLoadingSuccess) || isChangePlanStatus.isSuccess ? (
-        <>
-          <NoticeBanner
-            bannerType='success'
-            text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
-          />
-          <div className='spacing-16' />
-        </>
-      ) : null}
+      <PaymentStatusBanner
+        code={code}
+        message={message}
+        authKey={authKey}
+        billingLoadingDone={billingLoadingDone}
+        billingLoadingSuccess={billingLoadingSuccess}
+        isChangePlanStatus={isChangePlanStatus}
+        ptt={ptt}
+        paymentDate={paymentDate}
+        isInstantRefund={changePlanOnly?.isInstantRefund}
+      />
       {authKey && !billingLoadingDone && hasNewAuthKey ? (
         <BillingLoading
           setBillingLoadingDone={setBillingLoadingDone}
@@ -325,7 +326,9 @@ const Plans = () => {
           <div className={plansStyle.Plans__PlanBody}>
             <div className={plansStyle.PlanCards__Container}>
               <div className={plansStyle.PlanCards__CateCard}>
-                <p className='h4 fc-gray-500'>{t('settings.plan.planOverview')}</p>
+                <p className='h4 fc-gray-600'>{t('settings.plan.planOverview')}</p>
+                <div className='spacing-6' />
+                <p className='h12 fc-gray-500'>{t('settings.plan.vatNotice')}</p>
               </div>
               {plansForDisplay.map((plan) => {
                 const isCurrentPlanAndType = checkIsCurrentPlan(
@@ -548,11 +551,87 @@ const Plans = () => {
       )}
       <ConsoleFooterSpacer />
       <ConsoleFooter />
+      {isContactSupportToastVisible && (
+        <Toast
+          status='warning'
+          message={t('settings.plan.annualChange')}
+          isLinkable={false}
+          hasCloseButton={true}
+          isVisible={isContactSupportToastVisible}
+          setIsVisible={setIsContactSupportToastVisible}
+        />
+      )}
     </div>
   );
 };
 
+const PaymentStatusBanner = ({
+  code,
+  message,
+  authKey,
+  billingLoadingDone,
+  billingLoadingSuccess,
+  isChangePlanStatus,
+  ptt,
+  paymentDate,
+  isInstantRefund,
+}) => {
+  const { t } = useTranslation();
+
+  const isTossPaymentFailed =
+    (code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess);
+  const isDirectPaymentFailed = !authKey && isChangePlanStatus.isError;
+  if (isTossPaymentFailed || isDirectPaymentFailed) {
+    return (
+      <>
+        <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailedRetry')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  const isTossPaymentSuccess = authKey && billingLoadingDone && billingLoadingSuccess;
+  const isDirectPaymentSuccess =
+    !authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError;
+  const isDelayedPayment = !isInstantRefund && (isTossPaymentSuccess || isDirectPaymentSuccess);
+
+  if (isDelayedPayment) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.autoRenewal')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  if (isTossPaymentSuccess) {
+    return (
+      <>
+        <NoticeBanner
+          bannerType='success'
+          text={`${ptt === 'cafe24' ? t('settings.plan.registerCard', { paymentDate }) : t('settings.plan.paymentSuccess')}`}
+        />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  if (isDirectPaymentSuccess) {
+    return (
+      <>
+        <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
+        <div className='spacing-16' />
+      </>
+    );
+  }
+
+  return null;
+};
+
 const infoSection = (changeInfo, t) => {
+  const today = getFormattedDate(new Date(), 'full');
+  const nextPaymentDate = getFormattedDate(new Date(changeInfo?.nextPaymentDate), 'full') ?? '';
+
   return (
     <div
       style={{
@@ -566,8 +645,8 @@ const infoSection = (changeInfo, t) => {
           className='h7 fc-gray-600'
           style={{ margin: 0, listStyleType: 'disc', marginBottom: '6px' }}
         >
-          {t('settings.billing.updateConfirm.instantRefund.infoSection.startDate', {
-            date: changeInfo.startDate,
+          {t('settings.billing.updateConfirm.instantRefund.infoSection.nextPaymentDate', {
+            date: changeInfo.nextPaymentDate === '' ? today : nextPaymentDate,
           })}
         </li>
         {changeInfo.isInstantRefund && (

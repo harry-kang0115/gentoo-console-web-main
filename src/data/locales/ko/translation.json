@@ -182,6 +182,8 @@
     "trial": "체험 기간",
     "startSubscription": "구독 시작하기",
     "remainingDays": "체험 기간이 <1>{{remainingDay}}</1> 남았어요",
+    "usage": "사용량",
+    "remainingUsage": "사용량이 <1>{{remainingUsage}}</1> 남았어요",
     "expired": "체험 기간이 종료되었습니다"
   },
   "topnav": {
@@ -447,6 +449,7 @@
       "monthly": "월 결제",
       "yearly": "연 결제",
       "planOverview": "요금 안내",
+      "vatNotice": "VAT 별도",
       "proDesc": "유저와 대화하며 맞춤 상품을 추천",
       "inUse": "사용중",
       "advancedDesc": "유저 행동과 취향을 기억하여 초개인화",
@@ -503,10 +506,12 @@
       "discountDesc": "-{{discount}}% 할인",
       "paymentFailedRetry": "결제에 실패하였습니다.  다시 시도해 주세요.",
       "paymentSuccess": "결제가 완료되었습니다.",
+      "autoRenewal": "현재 구독 기간 이후 자동으로 결제됩니다",
       "registerCardDesc": "카드 등록이 완료되었습니다. 요금은 7일 후인 {{paymentDate}}에 자동으로 청구됩니다.",
       "registerCard": "카드 등록하기",
       "inProgress": "요청을 처리 중입니다.",
-      "inProgressDesc": "잠시만 기다려 주세요"
+      "inProgressDesc": "잠시만 기다려 주세요",
+      "annualChange": "연 결제 플랜 변경은 고객센터로 문의해 주세요"
     },
     "usage": {
       "title": "사용량",
@@ -550,7 +555,7 @@
         "instantRefund": {
           "title": "요금제를 변경하시겠어요?",
           "infoSection": {
-            "startDate": "새로운 요금제 적용일: {{date}}",
+            "nextPaymentDate": "새로운 요금제 적용일: {{date}}",
             "refundAmount": "환불 금액: {{amount}}"
           },
           "subText": "즉시 {{newPlanType}} {{newPaymentPeriod}} 요금제로 변경되며, 기존 요금제의 잔여 기간에 해당하는 요금은 사용량에 비례하여 환불 처리됩니다.",
@@ -560,9 +565,9 @@
         "noInstantRefund": {
           "title": "정말로 요금제를 변경하시겠어요?",
           "infoSection": {
-            "startDate": "새로운 요금제 적용일: {{date}}"
+            "nextPaymentDate": "새로운 요금제 적용일: {{date}}"
           },
-          "subText": "현재 구독 기간 이후 {{newPlanType}}으로 변경되며, 이후 기존 요금제에만 제공하는 기능들을 더 이상 사용하실 수 없게 됩니다.",
+          "subText": "현재 구독 기간 이후 {{newPlanType}}로 변경되며, 이후 기존 요금제에만 제공하는 기능들을 더 이상 사용하실 수 없게 됩니다.",
           "confirmText": "네, 변경할게요",
           "cancelText": "아니요"
         }

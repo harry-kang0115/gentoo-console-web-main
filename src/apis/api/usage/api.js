@@ -1,12 +1,13 @@
 import axios from 'axios';
 
-export const fetchUsagePeriods = async (shopId) => {
+export const fetchUsagePeriods = async (shopId, order = 'DESC') => {
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage/paymentDate`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage/subscription-log`,
       {
         params: {
           shopId: shopId,
+          order,
         },
       },
       {
@@ -20,15 +21,14 @@ export const fetchUsagePeriods = async (shopId) => {
   }
 };
 
-export const fetchUsageData = async (shopId, startTime, endTime) => {
+export const fetchUsageData = async (shopId, subscriptionLogId) => {
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage/log/${shopId}`,
       {
         params: {
           shopId: shopId,
-          startTime: startTime,
-          endTime: endTime,
+          subscriptionLogId,
         },
       },
       {
@@ -38,6 +38,20 @@ export const fetchUsageData = async (shopId, startTime, endTime) => {
     return response.data;
   } catch (error) {
     console.error('Error fetching usage data:', error);
+    throw error;
+  }
+};
+
+export const fetchCurrentPlanStatus = async (shopId) => {
+  try {
+    const params = { shopId };
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage/remain/${shopId}`,
+      { params },
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching remain usage:', error);
     throw error;
   }
 };

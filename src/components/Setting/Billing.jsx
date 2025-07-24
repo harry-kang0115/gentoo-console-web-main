@@ -15,6 +15,7 @@ const Billing = () => {
   const shopId = sessionStorage.getItem('sid');
   const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
   const [planName, setPlanName] = useState('');
+  const currentPlanType = sessionStorage.getItem('planType');
   const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
   const [billingHistory, setBillingHistory] = useState([]);
   const [nextBillingDate, setNextBillingDate] = useState('');
@@ -54,11 +55,7 @@ const Billing = () => {
     } else if (accessLevel === '2') {
       setPlanName('Advanced');
     } else if (accessLevel === '1') {
-      if (planVisibility?.PRO_LITE) {
-        setPlanName('Pro Lite');
-      } else {
-        setPlanName('Pro');
-      }
+      setPlanName(currentPlanType);
     } else if (accessLevel === '0') {
       setPlanName('Free');
     }
@@ -185,13 +182,13 @@ const Billing = () => {
                 <p className='h7 fc-gray-600'>{t('settings.billing.cardInfo')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
+                  {billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
                 </p>
                 <div className='spacing-16' />
                 <p className='h7 fc-gray-600'>{t('settings.billing.name')}</p>
                 <div className='spacing-8' />
                 <p className='h7 fc-gray-800'>
-                  {accessLevel !== '0' && billingMethod?.name ? billingMethod.name : '-'}
+                  {billingMethod?.name ? billingMethod.name : '-'}
                 </p>
                 {accessLevel !== '0' && (
                   <>

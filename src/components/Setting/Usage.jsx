@@ -11,48 +11,49 @@ import {
 import usageStyle from '../../style/usage.module.css';
 import { DropdownBasic } from '../Units/Dropdown';
 import { useTranslation } from 'react-i18next';
+import { getFormattedDate } from '../../apis/api/utils';
 
 const Usage = () => {
   const shopId = sessionStorage.getItem('sid');
   const userAccessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
-  const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
-  const [currentPlanName, setCurrentPlanName] = useState('');
+  const currentPlanType = sessionStorage.getItem('planType');
+  const [currentPlanName, setCurrentPlanName] = useState(currentPlanType);
   const [selectedPeriod, setSelectedPeriod] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [periodOptions, setPeriodOptions] = useState([]); // format: '2024/12/08 - 2025/01/07'
+  const [periodOptions, setPeriodOptions] = useState([{
+    label: '',
+    subscriptionLogId: null,
+  }]);
+  const [selectedSubscriptionLogId, setSelectedSubscriptionLogId] = useState(null);
   const [nextPaymentDate, setNextPaymentDate] = useState('');
   const [selectedUsageData, setSelectedUsageData] = useState(); // object
   const { t } = useTranslation();
+
   useEffect(() => {
     if (Number(userAccessLevel) === 3) {
       setCurrentPlanName('Expert');
     } else if (Number(userAccessLevel) === 2) {
       setCurrentPlanName('Advanced');
     } else if (Number(userAccessLevel) === 1) {
-      if (planVisibility?.PRO_LITE) {
-        setCurrentPlanName('Pro Lite');
-      } else {
-        setCurrentPlanName('Pro');
-      }
+      setCurrentPlanName(currentPlanType);
     } else {
       setCurrentPlanName('Free');
     }
 
-    fetchUsagePeriods(shopId)
+    fetchUsagePeriods(shopId, 'DESC')
       .then((res) => {
         if (res.paymentRange.length > 0) {
-          setPeriodOptions(
-            res.paymentRange.map((item) => {
-              return `${item.start.split('-').join('/')} - ${item.end.split('-').join('/')}`;
-            }),
-          );
-          setNextPaymentDate(res.paymentRange[selectedPeriod].nextPaymentDate.split('-').join('/'));
-          fetchUsageData(
-            shopId,
-            res.paymentRange[selectedPeriod].start,
-            res.paymentRange[selectedPeriod].end,
-          )
+          const paymentHistorys = res.paymentRange.map((item) => ({
+            label: `${item.start.split('T')[0].split('-').join('/')} - ${item.end.split('T')[0].split('-').join('/')}`,
+            subscriptionLogId: item.subscriptionId,
+          }));
+
+          setPeriodOptions(paymentHistorys);
+          const lastPaymentHistory = paymentHistorys[0];
+          setSelectedSubscriptionLogId(lastPaymentHistory.subscriptionLogId);
+          setNextPaymentDate(getFormattedDate(new Date(res.nextPaymentDate), 'full'));
+          fetchUsageData(shopId, lastPaymentHistory.subscriptionLogId)
             .then((res) => {
               setSelectedUsageData(res);
             })
@@ -60,7 +61,7 @@ const Usage = () => {
               console.log(err);
             });
         } else {
-          // 결제 기록이 없음
+          // 결제 기록이 없음 (무료)
           const currentDate = new Date();
           const oneMonthBeforeDate = new Date(
             currentDate.getFullYear(),
@@ -68,8 +69,12 @@ const Usage = () => {
             currentDate.getDate(),
           );
           setPeriodOptions([
-            `${oneMonthBeforeDate.getFullYear()}/${oneMonthBeforeDate.getMonth() + 1}/${oneMonthBeforeDate.getDate()} - ${currentDate.getFullYear()}/${currentDate.getMonth() + 1}/${currentDate.getDate()}`,
+            {
+              label: `${oneMonthBeforeDate.getFullYear()}/${oneMonthBeforeDate.getMonth() + 1}/${oneMonthBeforeDate.getDate()} - ${currentDate.getFullYear()}/${currentDate.getMonth() + 1}/${currentDate.getDate()}`,
+              subscriptionLogId: null,
+            },
           ]);
+          setSelectedSubscriptionLogId(null);
           setSelectedUsageData({
             subscriptionType: 'FREE',
             subscriptionPeriod: '',
@@ -95,12 +100,8 @@ const Usage = () => {
   }, []);
 
   useEffect(() => {
-    if (!isLoading && periodOptions.length > 0) {
-      fetchUsageData(
-        shopId,
-        periodOptions[selectedPeriod].split(' - ')[0].split('/').join('-'),
-        periodOptions[selectedPeriod].split(' - ')[1].split('/').join('-'),
-      )
+    if (!isLoading && periodOptions.length > 0 && selectedSubscriptionLogId) {
+      fetchUsageData(shopId, selectedSubscriptionLogId)
         .then((res) => {
           setSelectedUsageData(res);
         })
@@ -108,7 +109,7 @@ const Usage = () => {
           console.log(err);
         });
     }
-  }, [selectedPeriod]);
+  }, [selectedSubscriptionLogId]);
 
   useEffect(() => {
     if (selectedUsageData) {
@@ -125,9 +126,9 @@ const Usage = () => {
               <p className='h9 fc-gray-600'>{t('settings.usage.dateRange')}</p>
               <div className='spacing-8' />
               <DropdownBasic
-                options={periodOptions}
-                selectedOption={selectedPeriod}
-                setSelectedOption={setSelectedPeriod}
+                options={periodOptions.map((opt) => opt.label)}
+                selectedOption={periodOptions.findIndex((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)}
+                setSelectedOption={(idx) => setSelectedSubscriptionLogId(periodOptions[idx].subscriptionLogId)}
               />
             </div>
             <div className='spacing-24' />
@@ -187,11 +188,11 @@ const Usage = () => {
                   {t('settings.usage.subscriptionPeriod')} :{' '}
                   {selectedUsageData?.subscriptionType === 'FREE'
                     ? '-'
-                    : periodOptions[selectedPeriod]}
+                    : periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label}
                 </p>
                 <div className='spacing-4' />
                 <p className='h7 fc-gray-600'>
-                  {selectedPeriod !== 0 || selectedUsageData?.subscriptionType === 'FREE'
+                  {selectedSubscriptionLogId === null || selectedUsageData?.subscriptionType === 'FREE'
                     ? `${t('settings.usage.nextPaymentDate')} : -`
                     : `${t('settings.usage.nextPaymentDate')} : ${nextPaymentDate}`}
                 </p>
@@ -246,13 +247,13 @@ const Usage = () => {
                 <p className='h7 fc-gray-500'>
                   {selectedUsageData?.subscriptionType === 'FREE'
                     ? t('settings.usage.usageResetInfo', { date: '-' })
-                    : selectedPeriod !== 0
+                    : selectedSubscriptionLogId !== null
                       ? t('settings.usage.usageInfo', {
-                          startDate: periodOptions[selectedPeriod]
+                          startDate: periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label
                             .split(' - ')[0]
                             .split('-')
                             .join('/'),
-                          endDate: periodOptions[selectedPeriod]
+                          endDate: periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label
                             .split(' - ')[1]
                             .split('-')
                             .join('/'),
@@ -312,7 +313,7 @@ const UsagePerDayChart = (props) => {
       }
     } else if (data && data.length === 0 && periodOptions && periodOptions[selectedPeriod]) {
       // Create dummy data when no data is available using selected period dates
-      const periodString = periodOptions[selectedPeriod];
+      const periodString = periodOptions[selectedPeriod]?.label;
       const [startDateStr, endDateStr] = periodString.split(' - ');
       
       const startDate = startDateStr.split('/').join('-');
