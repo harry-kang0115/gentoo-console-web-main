@@ -4,7 +4,7 @@ import "driver.js/dist/driver.css";
 import "../style/driverCustom.css";
 
 const DriverTest = (props) => {
-  const { sendPostMessageToChatPreview, setIsSpotlightActive } = props;
+  const { sendPostMessageToChatPreview, setIsSpotlightActive, autoStartTour = false } = props;
   const tourRef = useRef(null);
   const currentStepRef = useRef(0);
 
@@ -37,12 +37,12 @@ const DriverTest = (props) => {
   }, []);
 
   useEffect(() => {
-    // mount 시 자동으로 startTour 실행
-    if (currentStepRef.current === 0) {
+    // mount 시 자동으로 startTour 실행 (autoStartTour가 true일 때만)
+    if (currentStepRef.current === 0 && autoStartTour) {
       startTour();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [autoStartTour]);
 
   const startTour = () => {
     if (setIsSpotlightActive) setIsSpotlightActive(true);

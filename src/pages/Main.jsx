@@ -44,6 +44,7 @@ const Main = () => {
   const [tutorialProgressVisible, setTutorialProgressVisible] = useState(false);
   const [isHoveringTutorialMenu, setIsHoveringTutorialMenu] = useState(false);
   const [isHoveringTutorialModal, setIsHoveringTutorialModal] = useState(false);
+  const [shouldStartTour, setShouldStartTour] = useState(false);
 
   // Use TanStack Query for tutorial status
   const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
@@ -257,6 +258,17 @@ const Main = () => {
       }
     }
   }, [tutorialModalType, isTutorialModalVisible, pathname, shouldFetchTutorial]);
+
+  useEffect(() => {
+    const resetShouldStartTour = () => {
+      setShouldStartTour(false);
+    }
+    resetShouldStartTour();
+
+    if (pathname === '/home' && location.state?.fromTutorial) {
+      setShouldStartTour(true);
+    }
+  }, [pathname, location.state]);
 
   const handleNavigate = (path, state) => {
     navigate(path, state);
@@ -520,7 +532,7 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} context={{ mode }}/>
+                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }}/>
               </div>
             </div>
           </div>

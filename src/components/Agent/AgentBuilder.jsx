@@ -15,6 +15,7 @@ import {
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
 import DriverTest from '../DriverTest';
+import { SpotlightOverlay } from '../Units/SpotlightOverlay';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -27,75 +28,10 @@ const INITIAL_EDITING_PROMPT = {
   slots: [],
 };
 
-// CustomSpotlight 컴포넌트: driver.js 스타일 SVG 오버레이 방식
-const SPOTLIGHT_RADIUS = 12;
-const SPOTLIGHT_PADDING = 0;
-const CustomSpotlight = ({ targetId, active }) => {
-  const [rect, setRect] = useState(null);
-
-  useEffect(() => {
-    if (!active) return;
-    const updateRect = () => {
-      const el = document.getElementById(targetId);
-      if (el) setRect(el.getBoundingClientRect());
-    };
-    updateRect();
-    window.addEventListener('resize', updateRect);
-    return () => window.removeEventListener('resize', updateRect);
-  }, [targetId, active]);
-
-  if (!active || !rect) return null;
-
-  const winW = window.innerWidth;
-  const winH = window.innerHeight;
-  const { left, top, width, height } = rect;
-  const r = Math.min(SPOTLIGHT_RADIUS, width / 2, height / 2);
-  const x = left - SPOTLIGHT_PADDING;
-  const y = top - SPOTLIGHT_PADDING;
-  const w = width + SPOTLIGHT_PADDING * 2;
-  const h = height + SPOTLIGHT_PADDING * 2;
-
-  // even-odd fill rule로 구멍 뚫기
-  const path = `
-    M0,0 H${winW} V${winH} H0 Z
-    M${x + r},${y}
-      h${w - 2 * r}
-      a${r},${r} 0 0 1 ${r},${r}
-      v${h - 2 * r}
-      a${r},${r} 0 0 1 -${r},${r}
-      h-${w - 2 * r}
-      a${r},${r} 0 0 1 -${r},-${r}
-      v-${h - 2 * r}
-      a${r},${r} 0 0 1 ${r},-${r}
-      z
-  `;
-
-  return (
-    <svg
-      aria-label="spotlight-dimmed-overlay"
-      role="presentation"
-      style={{
-        position: 'fixed',
-        top: 0, left: 0, width: '100vw', height: '100vh',
-        zIndex: 20000,
-        pointerEvents: 'none', // 오버레이 자체는 클릭 막음
-      }}
-      width={winW}
-      height={winH}
-    >
-      <path
-        d={path}
-        fill="rgba(0,0,0,0.5)"
-        fillRule="evenodd"
-      />
-    </svg>
-  );
-};
-
 export const AgentBuilder = () => {
   const { t } = useTranslation();
   const lang = localStorage.getItem('lang') || 'ko';
-  const { mode } = useOutletContext();
+  const { mode, shouldStartTour } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -119,7 +55,6 @@ export const AgentBuilder = () => {
   const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
   const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
 
-  // params for chatUrl build-up
   const logRef = useRef(null);
   const chatPreviewRef = useRef(null);
   const isDev =
@@ -149,9 +84,10 @@ export const AgentBuilder = () => {
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
+  // tour guide
   const isGuidelineWritten = !!(guidelines?.basicSettingData?.introduction || guidelines?.basicSettingData?.persona);
   const isTourSkipped = localStorage.getItem('gentoo_tour_skipped') === 'true';
-  const isTourTarget = !isGuidelineWritten && !isTourSkipped;
+  const isTourTarget = !isGuidelineWritten && !isTourSkipped && shouldStartTour;
   const isTourSpotlightActive = !isAdminMode && isTourTarget;
 
   const updateGuidelineMutation = useMutation({
@@ -217,12 +153,11 @@ export const AgentBuilder = () => {
   };
   const closePromptModal = () => {
     setIsPromptModalOpen(false);
-    // resetEditingPrompt();
   };
 
   useEffect(() => {
     if (mode === 'agent') {
-      setEditingPrompt({ ...INITIAL_EDITING_PROMPT }); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
+      resetEditingPrompt();
       setIsEditingGuideline(false);
     }
     setIsAdminMode(mode === 'admin');
@@ -309,7 +244,6 @@ export const AgentBuilder = () => {
         </div>
       );
     }
-    // else if (tabStatus[0] === toggleActiveStyle) {
     return (
       <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
         <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
@@ -329,13 +263,13 @@ export const AgentBuilder = () => {
       </div>
     );
   };
-  // 콘솔(부모)에서
+
   const sendPostMessageToChatPreview = (type) => {
     const iframe = document.getElementById('chat-preview-mobile');
     if (!iframe) return;
     iframe.contentWindow.postMessage(
       { type },
-      'https://accio-webclient-git-feat-grow-82-waddle.vercel.app', // 정확한 origin 지정!
+      'https://accio-webclient-git-feat-grow-82-waddle.vercel.app',
     );
   };
 
@@ -343,9 +277,7 @@ export const AgentBuilder = () => {
     <div
       className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
-      {/* spotlight dimmed + 하이라이트 */}
-      {isTourSpotlightActive && <CustomSpotlight targetId="chat-preview-container" active={isTourSpotlightActive} />}
-      {/* Left: GuidelineContainer */}
+      {isTourSpotlightActive && <SpotlightOverlay targetId="chat-preview-container" active={isTourSpotlightActive} />}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
@@ -355,12 +287,11 @@ export const AgentBuilder = () => {
             : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
-        {/* isSpotlightActive가 true일 때만 DriverTest 렌더링 */}
         {isTourTarget && (
           <DriverTest
             sendPostMessageToChatPreview={sendPostMessageToChatPreview}
             setIsSpotlightActive={undefined}
-            autoStartTour // prop으로 명시적으로 전달해도 되지만, 내부에서 mount 시 startTour 실행
+            autoStartTour={shouldStartTour}
           />
         )}
         <GuidelineContainer
@@ -379,7 +310,6 @@ export const AgentBuilder = () => {
           setIsUpdatedToastVisible={setIsUpdatedToastVisible}
         />
       </div>
-      {/* Center: ChatPreview */}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
@@ -390,7 +320,6 @@ export const AgentBuilder = () => {
         ].join(' ')}
         style={{ position: 'relative' }}
       >
-        {/* <div id='chat-preview-container' style={{ height: '100%' }}> */}
         {getChatPreview()}
         <div
           id='chat-preview-sampleText'
@@ -410,9 +339,7 @@ export const AgentBuilder = () => {
         >
           -
         </div>
-        {/* </div> */}
       </div>
-      {/* Right: GuidelineWindow */}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
