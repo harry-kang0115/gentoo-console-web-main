@@ -77,11 +77,14 @@
 
 .driver-popover-close-btn {
   top: 12px;
-  right: 12px;
-  color: #fff;
+  right: 8px;
+  color: #e5e7eb;
   font-size: 20px;
-  font-weight: 900;
-} 
+  font-weight: 500;
+}
+.driver-popover-close-btn:hover {
+  color: #f3f4f6;
+}
 
 .driver-popover-arrow {
   background: none !important;
