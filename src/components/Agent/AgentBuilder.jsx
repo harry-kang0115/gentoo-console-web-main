@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useOutletContext, useLocation } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
@@ -40,7 +40,6 @@ export const AgentBuilder = () => {
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
   const [isUnderWidthLimit, setIsUnderWidthLimit] = useState(window.innerWidth > WIDTH_LIMIT);
   const navigate = useNavigate();
-  const location = useLocation();
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
@@ -76,6 +75,13 @@ export const AgentBuilder = () => {
     refetchOnWindowFocus: false,
   });
   const basicGuideline = guidelines?.basicSettingData;
+  const hasBasicGuideline = !!(
+    guidelines?.basicSettingData?.introduction?.trim() ||
+    guidelines?.basicSettingData?.persona?.trim()
+  );
+  const hasCustomerServiceGuideline = guidelines?.customerServiceSettingData?.length > 0;
+  const hasProductGuideline = guidelines?.productSettingData?.length > 0;
+  const hasGuideline = hasBasicGuideline || hasCustomerServiceGuideline || hasProductGuideline;
   const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
 
   // tutorial status check & update
@@ -84,11 +90,25 @@ export const AgentBuilder = () => {
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
-  // tour guide
-  const isGuidelineWritten = !!(guidelines?.basicSettingData?.introduction || guidelines?.basicSettingData?.persona);
-  const isTourSkipped = localStorage.getItem('gentoo_tour_skipped') === 'true';
-  const isTourTarget = !isGuidelineWritten && !isTourSkipped && shouldStartTour;
-  const isTourSpotlightActive = !isAdminMode && isTourTarget;
+  const gentooTourDone = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+  const isTourSkipped = gentooTourDone.guideline === true;
+  const isTourTarget = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
+  const [isTourSpotlightActive, setIsTourSpotlightActive] = useState(!isAdminMode && isTourTarget);
+
+  const tourRef = useRef(null);
+  const currentStepRef = useRef(0);
+
+  const finishTour = () => {
+    closeTourSpotlight();
+    const gentooTourDone = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+    gentooTourDone.guideline = true;
+    localStorage.setItem('gentoo_tour_done', JSON.stringify(gentooTourDone));
+    tourRef.current?.destroy();
+  };
+
+  const closeTourSpotlight = () => {
+    setIsTourSpotlightActive(false);
+  };
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -217,7 +237,7 @@ export const AgentBuilder = () => {
   const getChatPreview = () => {
     if (isExpired) {
       return (
-        <div className={chatPreviewStyle.ChatPreview__Container}>
+        <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
             <img src='/img/units/prep-img.png' alt='prep-img' width={200} />
             <div className='spacing-48' />
@@ -277,7 +297,9 @@ export const AgentBuilder = () => {
     <div
       className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
-      {isTourSpotlightActive && <SpotlightOverlay targetId="chat-preview-container" active={isTourSpotlightActive} />}
+      {isTourSpotlightActive && (
+        <SpotlightOverlay targetId='chat-preview-container' active={isTourSpotlightActive} />
+      )}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
@@ -292,6 +314,9 @@ export const AgentBuilder = () => {
             sendPostMessageToChatPreview={sendPostMessageToChatPreview}
             setIsSpotlightActive={undefined}
             autoStartTour={shouldStartTour}
+            tourRef={tourRef}
+            currentStepRef={currentStepRef}
+            finishTour={finishTour}
           />
         )}
         <GuidelineContainer
@@ -321,24 +346,9 @@ export const AgentBuilder = () => {
         style={{ position: 'relative' }}
       >
         {getChatPreview()}
-        <div
-          id='chat-preview-sampleText'
-          style={{ position: 'absolute', bottom: 80, left: 40, color: 'red' }}
-        >
-          @
-        </div>
-        <div
-          id='chat-preview-input'
-          style={{ position: 'absolute', bottom: 20, left: 80, color: 'blue' }}
-        >
-          @
-        </div>
-        <div
-          id='chat-preview-sendButton'
-          style={{ position: 'absolute', bottom: 20, right: 80, color: 'green' }}
-        >
-          -
-        </div>
+        <div id='chat-preview-sampleText' style={{ position: 'absolute', bottom: 80, left: 40 }} />
+        <div id='chat-preview-input' style={{ position: 'absolute', bottom: 20, left: 100 }} />
+        <div id='chat-preview-sendButton' style={{ position: 'absolute', bottom: 35, right: 68 }} />
       </div>
       <div
         className={[
@@ -358,6 +368,10 @@ export const AgentBuilder = () => {
           isEditingGuideline={isEditingGuideline}
           setIsEditingGuideline={setIsEditingGuideline}
           setIsUpdatedToastVisible={setIsUpdatedToastVisible}
+          isTourTarget={isTourTarget}
+          tourRef={tourRef}
+          currentStepRef={currentStepRef}
+          finishTour={finishTour}
         />
       </div>
       {isPromptModalOpen && (

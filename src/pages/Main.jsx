@@ -260,10 +260,9 @@ const Main = () => {
   }, [tutorialModalType, isTutorialModalVisible, pathname, shouldFetchTutorial]);
 
   useEffect(() => {
-    const resetShouldStartTour = () => {
+    if (pathname !== '/home') {
       setShouldStartTour(false);
     }
-    resetShouldStartTour();
 
     if (pathname === '/home' && location.state?.fromTutorial) {
       setShouldStartTour(true);
