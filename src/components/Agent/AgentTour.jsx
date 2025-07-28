@@ -83,9 +83,6 @@ const AgentTour = ({
   });
 
   const startTour = () => {
-    // if (setIsSpotlightActive) setIsSpotlightActive(true);
-
-    // TOUR_STEPS에 동적 이벤트 핸들러 추가
     const tourStepsWithHandlers = TOUR_STEPS.map((step, index) => ({
       ...step,
       popover: {
@@ -93,7 +90,10 @@ const AgentTour = ({
         ...createStepHandlers(index),
       },
     }));
-
+    console.log('tour', {
+      ...TOUR_CONFIG.DRIVER_OPTIONS,
+      steps: tourStepsWithHandlers,
+    });
     const tour = driver({
       ...TOUR_CONFIG.DRIVER_OPTIONS,
       steps: tourStepsWithHandlers,
