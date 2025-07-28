@@ -32,9 +32,8 @@ export function useTutorialStatusQuery(partnerId, enabled = true, modalType = nu
       if (uncompletedSteps.length > 0) {
         const currentStep = uncompletedSteps[0].stepSeq;
         return { ...data, steps: stepsArray, progress, currentStep, stepUpdate: data.stepUpdate };
-      } else {
-        return { ...data, steps: stepsArray, progress, currentStep: stepsArray.length, stepUpdate: data.stepUpdate };
       }
+      return { ...data, steps: stepsArray, progress, currentStep: stepsArray.length, stepUpdate: data.stepUpdate };
     },
   });
 
@@ -70,7 +69,7 @@ export function useShopifyThemeQuery(partnerId, enabled = true) {
     queryKey: ['shopifyTheme', partnerId],
     queryFn: () => getShopifyTheme(partnerId),
     enabled: !!partnerId && enabled,
-    staleTime: Infinity,
+    staleTime: Number.POSITIVE_INFINITY,
     gcTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
   });
