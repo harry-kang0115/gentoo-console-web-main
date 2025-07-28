@@ -106,9 +106,9 @@ const DesignMode = () => {
   };
 
   const sendQuery = () => {
-    if (partnerType === 'cafe24') {
+    if (partnerType === 'cafe24' || partnerType === 'godomall') {
       updateChatbotInfo(partnerId, initSettings, chatbotId);
-      postScript(partnerId, chatbotId).then((res) => {
+      postScript(partnerId, chatbotId, partnerType).then((res) => {
         if (res.status === 201) {
           setIsModalVisible(false);
 
@@ -196,7 +196,7 @@ const DesignMode = () => {
   }, []);
 
   useEffect(() => {
-    if (partnerType === 'cafe24') {
+    if (partnerType === 'cafe24' || partnerType === 'godomall') {
       if (Number(userAccessLevel) === 0) {
         if (isAllowedTrialDeploy) {
           setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');

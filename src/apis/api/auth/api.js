@@ -99,13 +99,13 @@ export const getAccountInfo = async (partnerId) => {
   }
 };
 
-export const postScript = async (partnerId, chatbotId) => {
+export const postScript = async (partnerId, chatbotId, partnerType) => {
   try {
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
       {
         shopNo: 1,
-        src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
+        src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-${partnerType === 'godomall' ? 'godomall' : 'cafe24'}.js`,
         displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
         excludePath: [],
       },

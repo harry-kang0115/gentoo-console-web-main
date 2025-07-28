@@ -351,8 +351,8 @@ export const PosCustom = (props) => {
             <p className='h4 fc-white'>{t('designMode.save')}</p>
           </button>
         )}
-        {/* cafe24 배포 버튼 */}
-        {partnerType === 'cafe24' &&
+        {/* cafe24, godomall 배포 버튼 */}
+        {(partnerType === 'cafe24' || partnerType === 'godomall') &&
           (<button
             type='button'
             className={
