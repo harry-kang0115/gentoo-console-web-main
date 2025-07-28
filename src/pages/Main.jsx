@@ -296,6 +296,7 @@ const Main = () => {
     }
 
     if (pathname === '/home' && location.state?.fromTutorial) {
+      console.log('location.state', location.state);
       setShouldStartTour(true);
     }
   }, [pathname, location.state]);
