@@ -67,6 +67,16 @@ if (!expirationTime) {
 }
 ```
 
+## 상태(state) 관리 컨벤션
+- 이 컨벤션은 AgentBuilder 등 특정 컴포넌트에 국한되지 않고, Gentoo 리액트 프로젝트 전반에 적용한다.
+- effect(useEffect)는 반드시 side effect(부수효과)만 담당하며, 분기 조건/계산/상태는 effect 외부에서 파생값으로 관리한다.
+- 파생 상태(derived state)는 useEffect/useMemo/useCallback 내부에서 매번 계산하지 않고, 컴포넌트 최상단에서 변수로 선언해 관리한다.
+- effect의 의존성 배열에는 반드시 파생값(derived state)만 넣는다. location, search, mode 등 불필요한 비교/상태/코드는 추가하지 않는다.
+- 불필요한 상태(useState) 선언을 지양하고, 계산 가능한 값은 파생 상태로만 관리한다.
+- effect 내부에서 조건을 새로 계산하지 않고, 파생값으로만 분기한다.
+- 전역적으로, effect는 side effect만, 분기/조건/계산은 파생값으로 관리하는 것을 원칙으로 한다.
+- imperative ref 방식(외부에서 ref로 내부 메서드 호출)은 꼭 필요할 때만 사용하고, **조건부 렌더링(2번) 또는 prop 기반 상태 변화 감지(3번) 등 declarative 패턴을 우선적으로 쓴다.**
+- 온보딩/튜토리얼 등 자동 실행 플로우에서는 ref 방식보다 2번(조건부 렌더링), 3번(flag prop) 방식이 더 React스럽고 유지보수에 유리하므로, 이 방식을 우선 적용한다.
 
 description:
 globs:
