@@ -16,8 +16,7 @@ const AgentTour = ({
     if (e.origin !== TOUR_CONFIG.CHAT_PREVIEW_ORIGIN) return;
 
     const { type, streamType } = e.data;
-
-    // 샘플 텍스트 전송 완료 후 다음 스텝으로 이동
+    console.log('e.data', e.data);
     if (
       type === TOUR_CONFIG.MESSAGE_TYPES.STREAM_END &&
       streamType === TOUR_CONFIG.STREAM_TYPES.SEND_SAMPLE_TEXT
@@ -25,18 +24,15 @@ const AgentTour = ({
       tourRef.current?.drive(currentStepRef.current + 1);
     }
 
-    // 전송 버튼 클릭 시 투어 종료
     if (currentStepRef.current > 0 && type === TOUR_CONFIG.MESSAGE_TYPES.SEND_BUTTON_CLICK) {
       tourRef.current?.destroy();
     }
 
-    // 젠투 요청 입력 완료 후 스텝 3으로 이동
     if (currentStepRef.current === 1 && type === TOUR_CONFIG.MESSAGE_TYPES.STREAM_END) {
       currentStepRef.current = tourRef.current.getActiveIndex();
       tourRef.current?.drive(3);
     }
 
-    // 젠투 피드백 입력 완료 후 스텝 4로 이동
     if (
       type === TOUR_CONFIG.MESSAGE_TYPES.STREAM_END &&
       streamType === TOUR_CONFIG.STREAM_TYPES.ENTER_GENTOO_FEEDBACK_DONE
@@ -61,16 +57,19 @@ const AgentTour = ({
     onNextClick: () => {
       switch (stepIndex) {
         case 0:
+          console.log('step 0');
           sendPostMessageToChatPreview('sendSampleText');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current.destroy();
           break;
         case 1:
+          console.log('step 1');
           sendPostMessageToChatPreview('enterGentooRequest');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current?.drive(currentStepRef.current + 1);
           break;
         case 3:
+          console.log('step 3');
           sendPostMessageToChatPreview('enterGentooFeedback');
           tourRef.current.destroy();
           break;
@@ -83,9 +82,6 @@ const AgentTour = ({
   });
 
   const startTour = () => {
-    // if (setIsSpotlightActive) setIsSpotlightActive(true);
-
-    // TOUR_STEPS에 동적 이벤트 핸들러 추가
     const tourStepsWithHandlers = TOUR_STEPS.map((step, index) => ({
       ...step,
       popover: {
@@ -103,7 +99,7 @@ const AgentTour = ({
     tour.drive();
   };
 
-  return null; // UI 렌더링이 필요없는 로직 컴포넌트
+  return null;
 };
 
 export default AgentTour;
