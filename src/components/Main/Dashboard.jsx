@@ -24,8 +24,10 @@ import {
   LGSChart5,
 } from './DashboardCharts';
 import { useTranslation } from 'react-i18next';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const Dashboard = () => {
+  const { trackPageView } = usePostHogTracking();
   const shopId = sessionStorage.getItem('sid');
   const partnerType = sessionStorage.getItem('ptt');
   const { t } = useTranslation();
@@ -74,6 +76,7 @@ const Dashboard = () => {
 
   // 초기 데이터 로드
   useEffect(() => {
+    trackPageView?.('dashboard');
     const channelConcat = selectedChannels.map((channel) => channel.value).join(',');
     fetchNewSettingData(
       startDate,

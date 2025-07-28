@@ -18,6 +18,7 @@ import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
 import { getFormattedDate } from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -31,6 +32,7 @@ const initialChangePlanOnly = {
 
 const Plans = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const [userAccessLevel, setUserAccessLevel] = useState(sessionStorage.getItem('l'));
   const l = sessionStorage.getItem('l');
   const [planBillingType, setPlanBillingType] = useState(sessionStorage.getItem('planBillingType'));
@@ -77,6 +79,10 @@ const Plans = () => {
     return usagePlans;
   }, [planVisibility, usagePlans]);
   const [isContactSupportToastVisible, setIsContactSupportToastVisible] = useState(false);
+
+  useEffect(() => {
+    trackPageView?.('plans');
+  }, [trackPageView]);
 
   useEffect(() => {
     if (Number(userAccessLevel) > 3) {

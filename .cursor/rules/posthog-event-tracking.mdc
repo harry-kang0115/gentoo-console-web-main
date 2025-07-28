@@ -1,0 +1,44 @@
+# PostHog Event Tracking Guide
+
+이 프로젝트에서 현재 트래킹하고 있는 주요 PostHog 이벤트와 목적을 명확히 정의한다. 
+이 룰을 기반으로 앞으로 트래킹 워크플로우를 설계/코딩할 수 있다.
+
+## 트래킹 이벤트 목록
+
+- `page_viewed` : 페이지 진입 시점 트래킹 (ex. 회원가입, 에이전트 빌더 등)
+- `signup_attempt` : 회원가입 버튼 클릭 시, 입력값 전체와 함께 트래킹
+- `signup_abandon` : 회원가입 폼에서 이탈(언마운트) 시, 입력값 전체와 함께 트래킹
+- `user_login` : 로그인 성공 시, identify와 함께 트래킹
+- `guideline_created` / `guideline_updated` / `guideline_deleted` : 가이드라인 생성/수정/삭제 시 트래킹
+- `error_occurred` : 주요 에러 발생 시 트래킹 (로그인 실패, 가이드라인 저장 실패 등)
+
+## 트래킹시 반드시 지켜야 할 원칙
+
+- **모든 트래킹 이벤트에는 아래 property가 반드시 포함되어야 한다:**
+  - `shop_id` (숍/파트너 식별자)
+  - `shop_name` (숍/파트너 이름)
+  - `is_internal_user` (내부 동료 여부)
+  - `timestamp` (트래킹 시점)
+  - `event_name` (이벤트 이름)
+  - 기타 세션/유저 식별 정보 (user_email, user_role 등)
+- **페이지 단위 컴포넌트(주요 라우트)는 반드시 pageView 트래킹이 있어야 한다.**
+  - 예시: AgentBuilder, Dashboard, DesignMode, Analytics, TutorialPage, Setting, General, Plans, Billing, Usage, Experiment, Login, Signup 등
+- **불필요한 noise(입력값 변경 등)는 트래킹하는 것은 지양한다.**
+- **이벤트 네이밍은 snake_case로 통일한다.**
+
+## 내부 동료 필터링
+- 모든 이벤트에는 `is_internal_user` property가 포함되어야 하며, sessionStorage 기반으로 관리한다.
+- 내부 동료 데이터는 PostHog 대시보드에서 필터링 가능해야 한다.
+
+## 트래킹 목적
+- 실제 유저 행동(페이지 진입, 가입 시도/이탈, 로그인, 주요 액션, 에러 등)만을 명확하게 트래킹한다.
+- 이벤트별로 shopId, shopName, isInternalUser 등으로 필터링/분석이 가능해야 한다.
+
+## 향후 워크플로우
+- 이 룰에 새로운 트래킹 이벤트/목적을 추가하거나 수정할 수 있다.
+- 이 룰에 정의된 이벤트/목적을 기반으로 트래킹 코드를 작성/수정한다.
+
+description:
+globs:
+alwaysApply: false
+---

@@ -3,6 +3,7 @@ import { unstable_useBlocker as useBlocker } from 'react-router-dom';
 import { fetchExperimentInfo } from '../../apis/services/create/api';
 import { experimentInitSettings } from '../../data/unitsData';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import designModeStyle from '../../style/designMode.module.css';
 import expStyle from '../../style/experiment.module.css';
 import { TopAccodian } from '../Units/Accodian';
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 const Experiment = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const userAccessLevel = sessionStorage.getItem('l');
@@ -45,6 +47,10 @@ const Experiment = () => {
       [key]: newValue,
     }));
   };
+
+  useEffect(() => {
+    trackPageView?.('experiment');
+  }, [trackPageView]);
 
   useEffect(() => {
     fetchExperimentInfo(partnerId, chatbotId).then((res) => {

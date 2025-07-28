@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import settingStyle from '../../style/setting.module.css';
 import { TopAccodian } from '../Units/Accodian';
 import { CopyField } from '../Units/InputField';
 import Toast from '../Units/Toast';
 import { useTranslation } from 'react-i18next';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const General = () => {
   const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const [isDefaultInfoOpen, setIsDefaultInfoOpen] = useState(true);
   const [isExternalKeyOpen, setIsExternalKeyOpen] = useState(true);
   const [isCopyToastVisible, setIsCopyToastVisible] = useState(false);
+
+  useEffect(() => {
+    trackPageView?.('setting_general');
+  }, [trackPageView]);
 
   const defaultInfoProps = {
     isContentOpen: isDefaultInfoOpen,

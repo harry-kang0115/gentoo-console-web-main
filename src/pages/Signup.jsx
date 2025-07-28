@@ -5,9 +5,11 @@ import { storeInitData } from '../apis/services/init';
 import signupStyle from '../style/signup.module.css';
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
+import { usePostHogTracking } from '../hooks/usePostHogTracking';
 
 const Signup = () => {
   // auto-fill
+  const { trackEvent, trackPageView, TRACKING_EVENTS } = usePostHogTracking();
   const accountObj = JSON.parse(sessionStorage.getItem('accountObj'));
   const [enableCheck, setEnableCheck] = useState(false);
   const [checkStatus, setCheckStatus] = useState(false);
@@ -108,6 +110,21 @@ const Signup = () => {
     setEnableCheck(res);
     setEnableButton(res && checkStatus);
   }, [inputList, checkStatus]);
+
+  useEffect(() => {
+    trackPageView?.(TRACKING_EVENTS.user.SIGNUP);
+  }, [trackPageView, TRACKING_EVENTS]);
+
+  useEffect(() => {
+    return () => {
+      const nonSensitiveValues = Object.fromEntries(
+        Object.entries(inputList)
+          .filter(([_, v]) => v.nameInput !== 'password' && v.nameInput !== 'passwordConfirm')
+          .map(([_, v]) => [v.nameInput, v.value]),
+      );
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP}_abandon`, nonSensitiveValues);
+    };
+  }, [trackEvent, TRACKING_EVENTS]);
 
   const handleClickCheck = () => {
     if (enableCheck) {
@@ -363,8 +380,16 @@ const SignupButton = (props) => {
   const { isActive, signup, inputList, accountObj } = props;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
   const handleSubmit = () => {
+    const nonSensitiveValues = Object.fromEntries(
+      Object.entries(inputList)
+        .filter(([_, v]) => v.nameInput !== 'password' && v.nameInput !== 'passwordConfirm')
+        .map(([_, v]) => [v.nameInput, v.value]),
+    );
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP}_attempt`, nonSensitiveValues);
+
     signup(
       inputList,
       accountObj?.provider,
@@ -381,22 +406,26 @@ const SignupButton = (props) => {
             } else {
               storeInitData(res);
               if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-                queryClient.fetchQuery({
-                  queryKey: ['tutorialStatus', res.partnerId],
-                  queryFn: () => getTutorialStatus(res.partnerId),
-                  staleTime: 1000 * 60 * 1,
-                  gcTime: 1000 * 60 * 2,
-                }).then((res) => {
-                  const stepsArray = Object.values(res.steps || {});
-                  const progress = Math.round(
-                    stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
-                  );
-                  if ((progress === 100) && (res.stepUpdate === false)) {
-                    navigate('/home');
-                  } else {
-                    navigate('/home/tutorial');
-                  }
-                })
+                queryClient
+                  .fetchQuery({
+                    queryKey: ['tutorialStatus', res.partnerId],
+                    queryFn: () => getTutorialStatus(res.partnerId),
+                    staleTime: 1000 * 60 * 1,
+                    gcTime: 1000 * 60 * 2,
+                  })
+                  .then((res) => {
+                    const stepsArray = Object.values(res.steps || {});
+                    const progress = Math.round(
+                      (stepsArray.filter((step) => step.status === 'completed').length /
+                        stepsArray.length) *
+                        100,
+                    );
+                    if (progress === 100 && res.stepUpdate === false) {
+                      navigate('/home');
+                    } else {
+                      navigate('/home/tutorial');
+                    }
+                  });
               } else {
                 navigate('/home');
               }
