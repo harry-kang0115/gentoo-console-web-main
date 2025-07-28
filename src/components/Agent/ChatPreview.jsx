@@ -5,7 +5,6 @@ import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from './GuidelineContainer';
 import Onboarding from '../Units/Onboarding';
 import { useTranslation } from 'react-i18next';
-import LightCircle from '../Units/LightCircle';
 
 export const ChatPreview = () => {
   const { t } = useTranslation();
