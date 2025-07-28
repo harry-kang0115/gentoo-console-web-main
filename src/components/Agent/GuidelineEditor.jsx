@@ -52,8 +52,8 @@ export const GuidelineEditor = (props) => {
     isEditingGuideline, 
     setIsEditingGuideline, 
     setIsUpdatedToastVisible,
-    isTourTarget,
-    finishTour,
+    isTourEnabled,
+    onFinishTour,
   } = props;
   const [promptInput, setPromptInput] = useState(() => ({
     id: editingPrompt?.id,
@@ -186,8 +186,8 @@ export const GuidelineEditor = (props) => {
         isOverGuidelineCountLimit={isOverGuidelineCountLimit}
         isEditingGuideline={isEditingGuideline}
         setIsEditingGuideline={setIsEditingGuideline}
-        isTourTarget={isTourTarget}
-        finishTour={finishTour}
+        isTourEnabled={isTourEnabled}
+        onFinishTour={onFinishTour}
       />
     </div>
   );
@@ -239,8 +239,8 @@ const BasicGuidelineEditor = (props) => {
     isOverGuidelineCountLimit,
     isEditingGuideline,
     setIsEditingGuideline,
-    isTourTarget,
-    finishTour,
+    isTourEnabled,
+    onFinishTour,
   } = props;
   return (
     <>
@@ -278,8 +278,8 @@ const BasicGuidelineEditor = (props) => {
           handleSendResetQuery();
           setIsEditingGuideline(false);
           navigate('/home?mode=agent');
-          if (isTourTarget) {
-            finishTour();
+          if (isTourEnabled) {
+            onFinishTour();
           }
         }} />
       </div>

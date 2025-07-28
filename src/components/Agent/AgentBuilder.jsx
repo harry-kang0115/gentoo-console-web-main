@@ -14,7 +14,7 @@ import {
   useTutorialStatusQuery,
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
-import DriverTest from '../DriverTest';
+import AgentTour from './AgentTour';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -89,25 +89,27 @@ export const AgentBuilder = () => {
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
-  const gentooTourDone = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
-  const isTourSkipped = gentooTourDone.guideline === true;
-  const isTourTarget = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
-  const [isTourSpotlightActive, setIsTourSpotlightActive] = useState(!isAdminMode && isTourTarget);
+  const tourCompletionStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+  const isTourSkipped = tourCompletionStatus.guideline === true;
+  const isTourEnabled = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
+  // const [isTourSpotlightActive, setIsTourSpotlightActive] = useState(
+  //   !isAdminMode && shouldShowTour,
+  // );
 
-  const tourRef = useRef(null);
-  const currentStepRef = useRef(0);
+  const tourDriverRef = useRef(null);
+  const currentTourStepRef = useRef(0);
 
-  const finishTour = () => {
-    closeTourSpotlight();
-    const gentooTourDone = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
-    gentooTourDone.guideline = true;
-    localStorage.setItem('gentoo_tour_done', JSON.stringify(gentooTourDone));
-    tourRef.current?.destroy();
+  const handleTourFinish = () => {
+    // closeTourSpotlight();
+    const updatedTourStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+    updatedTourStatus.guideline = true;
+    localStorage.setItem('gentoo_tour_done', JSON.stringify(updatedTourStatus));
+    tourDriverRef.current?.destroy();
   };
 
-  const closeTourSpotlight = () => {
-    setIsTourSpotlightActive(false);
-  };
+  // const closeTourSpotlight = () => {
+  //   setIsTourSpotlightActive(false);
+  // };
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -305,14 +307,14 @@ export const AgentBuilder = () => {
             : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
-        {isTourTarget && (
-          <DriverTest
+        {isTourEnabled && (
+          <AgentTour
             sendPostMessageToChatPreview={sendPostMessageToChatPreview}
-            setIsSpotlightActive={undefined}
-            autoStartTour={shouldStartTour}
-            tourRef={tourRef}
-            currentStepRef={currentStepRef}
-            finishTour={finishTour}
+            // setIsSpotlightActive={setIsTourSpotlightActive}
+            shouldAutoStart={isTourEnabled}
+            tourRef={tourDriverRef}
+            currentStepRef={currentTourStepRef}
+            onFinishTour={handleTourFinish}
           />
         )}
         <GuidelineContainer
@@ -364,10 +366,10 @@ export const AgentBuilder = () => {
           isEditingGuideline={isEditingGuideline}
           setIsEditingGuideline={setIsEditingGuideline}
           setIsUpdatedToastVisible={setIsUpdatedToastVisible}
-          isTourTarget={isTourTarget}
-          tourRef={tourRef}
-          currentStepRef={currentStepRef}
-          finishTour={finishTour}
+          isTourEnabled={isTourEnabled}
+          tourRef={tourDriverRef}
+          currentStepRef={currentTourStepRef}
+          finishTour={handleTourFinish}
         />
       </div>
       {isPromptModalOpen && (
