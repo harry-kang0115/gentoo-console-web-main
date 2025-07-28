@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 const SPOTLIGHT_RADIUS = 12;
 const SPOTLIGHT_PADDING = 0;
 
-export const SpotlightOverlay = ({ targetId, active }) => {
+export const SpotlightOverlay = ({ targetId, active, onBackgroundClick }) => {
   const [rect, setRect] = useState(null);
 
   useEffect(() => {
@@ -30,7 +30,8 @@ export const SpotlightOverlay = ({ targetId, active }) => {
   const w = width + SPOTLIGHT_PADDING * 2;
   const h = height + SPOTLIGHT_PADDING * 2;
 
-  const path = `
+  // 메인 오버레이 path (배경을 어둡게)
+  const mainPath = `
     M0,0 H${winW} V${winH} H0 Z
     M${x + r},${y}
       h${w - 2 * r}
@@ -44,6 +45,22 @@ export const SpotlightOverlay = ({ targetId, active }) => {
       z
   `;
 
+  const handleBackgroundClick = (e) => {
+    if (
+      e.clientX >= x && 
+      e.clientX <= x + w && 
+      e.clientY >= y && 
+      e.clientY <= y + h
+    ) {
+      return;
+    }
+    
+    if (onBackgroundClick) {
+      console.log('onBackgroundClick');
+      // onBackgroundClick();
+    }
+  };
+
   return (
     <svg
       aria-label='spotlight-dimmed-overlay'
@@ -55,12 +72,13 @@ export const SpotlightOverlay = ({ targetId, active }) => {
         width: '100vw',
         height: '100vh',
         zIndex: 20000,
-        pointerEvents: 'none', // 오버레이 자체는 클릭 막음
+        pointerEvents: 'auto', // 전체 오버레이 클릭 가능하게 설정
       }}
       width={winW}
       height={winH}
+      onClick={handleBackgroundClick}
     >
-      <path d={path} fill='rgba(0,0,0,0.5)' fillRule='evenodd' />
+      <path d={mainPath} fill='rgba(0,0,0,0.5)' fillRule='evenodd' />
     </svg>
   );
 };
