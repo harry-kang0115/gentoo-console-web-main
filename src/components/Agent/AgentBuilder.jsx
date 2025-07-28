@@ -10,8 +10,12 @@ import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
-import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import {
+  useTutorialStatusQuery,
+  useUpdateTutorialStatusMutation,
+} from '../../apis/services/queries/tutorialQueries';
+import AgentTour from './AgentTour';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -28,7 +32,7 @@ export const AgentBuilder = () => {
   const { t } = useTranslation();
   const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
-  const { mode } = useOutletContext();
+  const { mode, shouldStartTour } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -51,7 +55,6 @@ export const AgentBuilder = () => {
   const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
   const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
 
-  // params for chatUrl build-up
   const logRef = useRef(null);
   const chatPreviewRef = useRef(null);
   const isDev =
@@ -73,12 +76,34 @@ export const AgentBuilder = () => {
     refetchOnWindowFocus: false,
   });
   const basicGuideline = guidelines?.basicSettingData;
+  const hasBasicGuideline = !!(
+    guidelines?.basicSettingData?.introduction?.trim() ||
+    guidelines?.basicSettingData?.persona?.trim()
+  );
+  const hasCustomerServiceGuideline = guidelines?.customerServiceSettingData?.length > 0;
+  const hasProductGuideline = guidelines?.productSettingData?.length > 0;
+  const hasGuideline = hasBasicGuideline || hasCustomerServiceGuideline || hasProductGuideline;
   const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
 
   // tutorial status check & update
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial =
+    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
+
+  const tourCompletionStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+  const isTourSkipped = tourCompletionStatus.guideline === true;
+  const isTourEnabled = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
+
+  const tourDriverRef = useRef(null);
+  const currentTourStepRef = useRef(0);
+
+  const handleTourFinish = () => {
+    const updatedTourStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
+    updatedTourStatus.guideline = true;
+    localStorage.setItem('gentoo_tour_done', JSON.stringify(updatedTourStatus));
+    tourDriverRef.current?.destroy();
+  };
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -132,12 +157,11 @@ export const AgentBuilder = () => {
   };
   const closePromptModal = () => {
     setIsPromptModalOpen(false);
-    // resetEditingPrompt();
   };
 
   useEffect(() => {
     if (mode === 'agent') {
-      setEditingPrompt({...INITIAL_EDITING_PROMPT}); // 에이전트 빌더 탭으로 이동 시에는 캔버스 초기화
+      resetEditingPrompt();
       setIsEditingGuideline(false);
     }
     setIsAdminMode(mode === 'admin');
@@ -200,7 +224,7 @@ export const AgentBuilder = () => {
   const getChatPreview = () => {
     if (isExpired) {
       return (
-        <div className={chatPreviewStyle.ChatPreview__Container}>
+        <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
           <div className={chatPreviewStyle.ChatPreview__Block}>
             <img src='/img/units/prep-img.png' alt='prep-img' width={200} />
             <div className='spacing-48' />
@@ -227,9 +251,8 @@ export const AgentBuilder = () => {
         </div>
       );
     }
-    // else if (tabStatus[0] === toggleActiveStyle) {
     return (
-      <div className={chatPreviewStyle.ChatPreview__Container}>
+      <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
         <div className={chatPreviewStyle.ChatPreview__Block__iframeWrap__mobile}>
           <iframe
             id='chat-preview-mobile'
@@ -246,20 +269,34 @@ export const AgentBuilder = () => {
     );
   };
 
+  const sendPostMessageToChatPreview = (type) => {
+    const iframe = document.getElementById('chat-preview-mobile');
+    if (!iframe) return;
+    iframe.contentWindow.postMessage({ type }, import.meta.env.VITE_CHAT_URL);
+  };
+
   return (
     <div
-      className={
-        `${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`
-      }
+      className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
-      {/* Left: GuidelineContainer */}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,
           agentStyle['AgentBuilder__Pane--left'],
-          isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--left'] : agentStyle['AgentBuilder__Pane--visible']
+          isAdminMode
+            ? agentStyle['AgentBuilder__Pane--hidden--left']
+            : agentStyle['AgentBuilder__Pane--visible'],
         ].join(' ')}
       >
+        {isTourEnabled && (
+          <AgentTour
+            sendPostMessageToChatPreview={sendPostMessageToChatPreview}
+            shouldAutoStart={isTourEnabled}
+            tourRef={tourDriverRef}
+            currentStepRef={currentTourStepRef}
+            onFinishTour={handleTourFinish}
+          />
+        )}
         <GuidelineContainer
           guidelines={guidelines}
           openPromptModal={openPromptModal}
@@ -276,29 +313,43 @@ export const AgentBuilder = () => {
           setIsUpdatedToastVisible={setIsUpdatedToastVisible}
         />
       </div>
-      {/* Center: ChatPreview */}
-      <div className={[
-        agentStyle.AgentBuilder__Pane,
-        agentStyle['AgentBuilder__Pane--center'],
-        isAdminMode ? agentStyle['AgentBuilder__Pane--center-admin'] : agentStyle['AgentBuilder__Pane--center-user']
-      ].join(' ')}>
+      <div
+        className={[
+          agentStyle.AgentBuilder__Pane,
+          agentStyle['AgentBuilder__Pane--center'],
+          isAdminMode
+            ? agentStyle['AgentBuilder__Pane--center-admin']
+            : agentStyle['AgentBuilder__Pane--center-user'],
+        ].join(' ')}
+        style={{ position: 'relative' }}
+      >
         {getChatPreview()}
+        <div id='chat-preview-sampleText' style={{ position: 'absolute', bottom: 80, left: 40 }} />
+        <div id='chat-preview-input' style={{ position: 'absolute', bottom: 20, left: 100 }} />
+        <div id='chat-preview-sendButton' style={{ position: 'absolute', bottom: 35, right: 68 }} />
       </div>
-      {/* Right: GuidelineWindow */}
-      <div className={[
-        agentStyle.AgentBuilder__Pane,
-        agentStyle['AgentBuilder__Pane--right'],
-        !isAdminMode ? agentStyle['AgentBuilder__Pane--hidden--right'] : agentStyle['AgentBuilder__Pane--visible']
-      ].join(' ')}>
-        <GuidelineEditor 
-          isAdminMode={isAdminMode} 
-          editingPrompt={editingPrompt} 
+      <div
+        className={[
+          agentStyle.AgentBuilder__Pane,
+          agentStyle['AgentBuilder__Pane--right'],
+          !isAdminMode
+            ? agentStyle['AgentBuilder__Pane--hidden--right']
+            : agentStyle['AgentBuilder__Pane--visible'],
+        ].join(' ')}
+      >
+        <GuidelineEditor
+          isAdminMode={isAdminMode}
+          editingPrompt={editingPrompt}
           updateGuidelineMutation={updateGuidelineMutation}
           basicGuideline={basicGuideline}
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}
           isEditingGuideline={isEditingGuideline}
           setIsEditingGuideline={setIsEditingGuideline}
           setIsUpdatedToastVisible={setIsUpdatedToastVisible}
+          isTourEnabled={isTourEnabled}
+          tourRef={tourDriverRef}
+          currentStepRef={currentTourStepRef}
+          onFinishTour={handleTourFinish}
         />
       </div>
       {isPromptModalOpen && (

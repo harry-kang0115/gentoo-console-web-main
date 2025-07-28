@@ -34,7 +34,7 @@ const DesignMode = () => {
   const planExpirationTime = sessionStorage.getItem('expirationTime');
   const now = new Date();
   const expirationTime = new Date(planExpirationTime);
-  const isAllowedTrialDeploy = planType === 'PREVIEW' && now <= expirationTime;
+  const isAllowedTrialDeploy = planType === 'TRIAL' && now <= expirationTime;
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const [initSettings, setInitSettings] = useState();

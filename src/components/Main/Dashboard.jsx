@@ -72,13 +72,6 @@ const Dashboard = () => {
       ...prev,
       [key]: deepCopiedData,
     }));
-    /* if (key === 'lineL') {
-            setDbLineGraphLTextData(deepCopiedData[0].textDatas);
-            console.log(dbLineGraphLTextData);
-        } else if (key === 'barL') {
-            setDbBarGraphLTextData(deepCopiedData[0].textDatas);
-            console.log(dbBarGraphLTextData);
-        } */
   };
 
   // 초기 데이터 로드

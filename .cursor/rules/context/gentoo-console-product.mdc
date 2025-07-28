@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+---
+
+
+# Gentoo Console Product Development Rules
+
+## Product Overview
+- Gentoo is a solution that minimizes customer churn and maximizes revenue for online shopping mall operators by providing AI-powered customer service chatbots.
+- The target customers are shopping mall operators. Gentoo learns from the mall's products and operational data to provide trained AI chatbots online. It is released as apps for both Cafe24 and Shopify, allowing shopping mall operators to install Gentoo from their respective platform app stores.
+- Gentoo provides a 'Console' service to each shopping mall operator. This project is the console client project, and the console provides the following features:
+
+## Key Features
+
+### 1. Agent Builder
+- Provides functionality for shopping mall operators to directly set and save company introductions, Gentoo's AI persona settings, and custom prompts that Gentoo will reference
+- Offers a feature to preview and test the chatbot within the console
+- Enables simulation of conversations with Gentoo as if they were shopping mall customers
+- Provides copilot functionality to train Gentoo using natural language and collaboratively generate custom prompts
+
+### 2. Design Mode
+- Allows customization of Gentoo's design settings with real-time preview of applied changes
+
+### 3. Dashboard
+- Displays key metrics that Gentoo tracks by date
+- Includes Gentoo exposure count, chatbot click count, conversation pairs, purchase conversions, cart-added conversations, etc.
+
+### 4. Conversation Analysis
+- Shows session lists of conversations Gentoo had by date, with chat-style UI to view conversation history for each session
+- Supports filtering by search terms, click events, and other interaction types
