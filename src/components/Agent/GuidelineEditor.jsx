@@ -51,7 +51,9 @@ export const GuidelineEditor = (props) => {
     isOverGuidelineCountLimit, 
     isEditingGuideline, 
     setIsEditingGuideline, 
-    setIsUpdatedToastVisible 
+    setIsUpdatedToastVisible,
+    isTourEnabled,
+    onFinishTour,
   } = props;
   const [promptInput, setPromptInput] = useState(() => ({
     id: editingPrompt?.id,
@@ -88,10 +90,6 @@ export const GuidelineEditor = (props) => {
     });
   }, [editingPrompt]);
 
-  // const handleChangeEditorTextArea = (e) => {
-  //   const { id, value } = e.target;
-  //   setPromptInput({ ...promptInput, [id]: value });
-  // };
   const handleChangeEditorTextArea = (e) => {
     const { id, value } = e.target;
     setPromptInput((prev) => {
@@ -99,38 +97,6 @@ export const GuidelineEditor = (props) => {
       return { ...prev, [id]: value };
     });
   };
-  // const handleChangeEditorTextArea = (e) => {
-  //   const { id, value } = e.target;
-  //   setPromptInput((prev) => {
-  //     if (prev[id] === value) return prev;
-
-  //     const updated = { ...prev, [id]: value };
-
-  //     // guideline update to agent
-  //     const iframe = document.getElementById('chat-preview-mobile');
-  //     if (iframe) {
-  //       iframe.contentWindow.postMessage({
-  //         type: 'guidelineUpdate',
-  //         content: id === 'answer' ? value : updated.answer,
-  //         condition: id === 'condition' ? value : updated.condition,
-  //       }, '*');
-  //     }
-
-  //     return updated;
-  //   });
-  // };
-
-  // const handleSendGuidelineUpdate = () => {
-  //   const iframe = document.getElementById('chat-preview-mobile');
-  //   if (iframe) {
-  //     iframe.contentWindow.postMessage({
-  //       type: 'guidelineUpdate',
-  //       id: promptInput.id,
-  //       content: promptInput.answer,
-  //       title: promptInput.condition,
-  //     }, '*');
-  //   }
-  // };
 
   const handleSaveEditor = () => {
     const promptSettinType = switchGuidelineTypeForMutation(promptInput?.type);
@@ -154,17 +120,6 @@ export const GuidelineEditor = (props) => {
       type,
     }));
   };
-
-  // useEffect(() => {
-  //   const iframe = document.getElementById('chat-preview-mobile');
-  //   if (iframe && (promptInput?.answer || promptInput?.condition)) {
-  //     iframe.contentWindow.postMessage({
-  //       type: 'guidelineUpdate',
-  //       content: promptInput.answer,
-  //       condition: promptInput.condition,
-  //     }, '*');
-  //   }
-  // }, [promptInput.answer, promptInput.condition]);
 
   useEffect(() => {
     promptInputRef.current = promptInput;
@@ -199,48 +154,6 @@ export const GuidelineEditor = (props) => {
     return () => window.removeEventListener('message', handler);
   }, []);
 
-  // useEffect(() => {
-  //   if (contentStream) {
-  //     setPromptInput((prev) => ({
-  //       ...prev,
-  //       answer: contentStream,
-  //     }));
-  //   }
-  // }, [contentStream]);
-
-  // useEffect(() => {
-  //   if (titleStream) {
-  //     setPromptInput((prev) => ({
-  //       ...prev,
-  //       condition: titleStream,
-  //     }));
-  //   }
-  // }, [titleStream]);
-
-  // useEffect(() => {
-  //   if (contentStream) {
-  //     setPromptInput((prev) => {
-  //       if (prev.answer === contentStream) return prev; // 값이 같으면 업데이트 안 함
-  //       return {
-  //         ...prev,
-  //         answer: contentStream,
-  //       };
-  //     });
-  //   }
-  // }, [contentStream]);
-
-  // useEffect(() => {
-  //   if (titleStream) {
-  //     setPromptInput((prev) => {
-  //       if (prev.condition === titleStream) return prev;
-  //       return {
-  //         ...prev,
-  //         condition: titleStream,
-  //       };
-  //     });
-  //   }
-  // }, [titleStream]);
-
   return (
     <div style={{ position: 'relative' }}>
       {!isBasicGuideline && (
@@ -273,6 +186,8 @@ export const GuidelineEditor = (props) => {
         isOverGuidelineCountLimit={isOverGuidelineCountLimit}
         isEditingGuideline={isEditingGuideline}
         setIsEditingGuideline={setIsEditingGuideline}
+        isTourEnabled={isTourEnabled}
+        onFinishTour={onFinishTour}
       />
     </div>
   );
@@ -324,6 +239,8 @@ const BasicGuidelineEditor = (props) => {
     isOverGuidelineCountLimit,
     isEditingGuideline,
     setIsEditingGuideline,
+    isTourEnabled,
+    onFinishTour,
   } = props;
   return (
     <>
@@ -361,6 +278,9 @@ const BasicGuidelineEditor = (props) => {
           handleSendResetQuery();
           setIsEditingGuideline(false);
           navigate('/home?mode=agent');
+          if (isTourEnabled) {
+            onFinishTour();
+          }
         }} />
       </div>
     </>

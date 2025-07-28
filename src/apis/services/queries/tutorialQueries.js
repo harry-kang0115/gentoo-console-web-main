@@ -32,9 +32,8 @@ export function useTutorialStatusQuery(partnerId, enabled = true, modalType = nu
       if (uncompletedSteps.length > 0) {
         const currentStep = uncompletedSteps[0].stepSeq;
         return { ...data, steps: stepsArray, progress, currentStep, stepUpdate: data.stepUpdate };
-      } else {
-        return { ...data, steps: stepsArray, progress, currentStep: stepsArray.length, stepUpdate: data.stepUpdate };
       }
+      return { ...data, steps: stepsArray, progress, currentStep: stepsArray.length, stepUpdate: data.stepUpdate };
     },
   });
 
@@ -70,7 +69,7 @@ export function useShopifyThemeQuery(partnerId, enabled = true) {
     queryKey: ['shopifyTheme', partnerId],
     queryFn: () => getShopifyTheme(partnerId),
     enabled: !!partnerId && enabled,
-    staleTime: Infinity,
+    staleTime: Number.POSITIVE_INFINITY,
     gcTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
   });
@@ -129,10 +128,6 @@ export function useTutorialData(partnerId, partnerType) {
   useEffect(() => {
     // update training status to tutorial status
     if (tutorialQuery.data && trainingQuery.data && tutorialQuery.data.steps[0]) {
-
-      //console.log('useTutorialData tutorialQuery.data', tutorialQuery.data);
-      //console.log('useTutorialData trainingQuery.data', trainingQuery.data);
-
       const trainQstatus = trainingQuery.data.data?.status;     // pending, running, success, failed
       const tutQstatus = tutorialQuery.data.steps[0]?.status;   // notStarted, inProgress, completed
       const firstStep = tutorialQuery.data.steps[0];

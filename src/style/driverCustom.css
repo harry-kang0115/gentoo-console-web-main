@@ -1,0 +1,174 @@
+/* 팝오버 전체 */
+.driver-popover {
+  /* background: var(--gray-800); 프로젝트 토큰 사용 */
+  background: #232323;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  font-family: "Pretendard", sans-serif;
+  padding: 16px;
+  min-width: 200px;
+  max-width: 248px;
+  color: #fff;
+}
+
+.driver-popover-title {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.driver-popover-tip-badge {
+  background: #444851;
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.driver-popover-description {
+  font-size: 13px;
+  color: #e5e7eb;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.driver-popover-step {
+  font-size: 12px;
+  color: #bdbdbd;
+  margin-bottom: 8px;
+}
+
+.driver-popover-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.driver-popover-footer button {
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: none;
+  background: #fff;
+  color: var(--gray-800);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.driver-popover-footer button.driver-next-btn,
+.driver-popover-footer button.driver-done-btn {
+  background: #fff;
+  color: var(--gray-800);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.driver-popover-footer button:hover {
+  background: #e5e7eb;
+}
+
+.driver-popover-close-btn {
+  top: 12px;
+  right: 8px;
+  color: #e5e7eb;
+  font-size: 20px;
+  font-weight: 500;
+}
+.driver-popover-close-btn:hover {
+  color: #f3f4f6;
+}
+
+.driver-popover-arrow {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.driver-popover-footer button,
+.driver-popover-footer button.driver-next-btn,
+.driver-popover-footer button.driver-done-btn {
+  color: #232323;
+}
+
+/* driver.js 툴팁 꼬리(arrow) 12가지 케이스 대응 */
+.driver-popover-arrow {
+  position: absolute;
+  z-index: 1;
+  background: none !important;
+}
+
+/* TOP (아래로 뾰족) */
+.driver-popover-arrow-side-top {
+  width: 16px;
+  height: 8px;
+  left: 0; right: 0; margin: 0 auto;
+}
+.driver-popover-arrow-side-top:after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 8px;
+  background: #232323;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+.driver-popover-arrow-side-top.driver-popover-arrow-align-start { left: 24px; right: auto; }
+.driver-popover-arrow-side-top.driver-popover-arrow-align-end { right: 24px; left: auto; }
+
+/* BOTTOM (위로 뾰족) */
+.driver-popover-arrow-side-bottom {
+  width: 16px;
+  height: 8px;
+  left: 0; right: 0; margin: 0 auto;
+}
+.driver-popover-arrow-side-bottom:after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 8px;
+  background: #232323;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+.driver-popover-arrow-side-bottom.driver-popover-arrow-align-start { left: 24px; right: auto; }
+.driver-popover-arrow-side-bottom.driver-popover-arrow-align-end { right: 24px; left: auto; }
+
+/* LEFT (오른쪽 뾰족) */
+.driver-popover-arrow-side-left {
+  width: 8px;
+  height: 16px;
+  top: 0; bottom: 0; margin: auto 0;
+}
+.driver-popover-arrow-side-left:after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 16px;
+  background: #232323;
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+.driver-popover-arrow-side-left.driver-popover-arrow-align-start { top: 20px; bottom: auto; }
+.driver-popover-arrow-side-left.driver-popover-arrow-align-end { bottom: 20px; top: auto; }
+
+/* RIGHT (왼쪽 뾰족) */
+.driver-popover-arrow-side-right {
+  width: 8px;
+  height: 16px;
+  top: 0; bottom: 0; margin: auto 0;
+}
+.driver-popover-arrow-side-right:after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 16px;
+  background: #232323;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.driver-popover-arrow-side-right.driver-popover-arrow-align-start { top: 20px; bottom: auto; }
+.driver-popover-arrow-side-right.driver-popover-arrow-align-end { bottom: 20px; top: auto; }
