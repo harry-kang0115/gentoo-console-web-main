@@ -15,7 +15,6 @@ import {
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
 import DriverTest from '../DriverTest';
-import { SpotlightOverlay } from '../Units/SpotlightOverlay';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -297,9 +296,6 @@ export const AgentBuilder = () => {
     <div
       className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
     >
-      {isTourSpotlightActive && (
-        <SpotlightOverlay targetId='chat-preview-container' active={isTourSpotlightActive} />
-      )}
       <div
         className={[
           agentStyle.AgentBuilder__Pane,

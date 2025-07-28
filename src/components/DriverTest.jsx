@@ -16,16 +16,16 @@ const DriverTest = (props) => {
   useEffect(() => {
     const handleMessage = (e) => {
       if (e.origin !== 'https://accio-webclient-git-feat-grow-82-waddle.vercel.app') return;
-
       if (e.data.type === 'streamEnd' && e.data.streamType === 'tutorial-sendSampleText') {
         tourRef.current?.drive(currentStepRef.current + 1);
       }
-
+      if (currentStepRef.current > 0 && e.data.type === 'sendButtonClickInTutorial') {
+        tourRef.current?.destroy();
+      }
       if (currentStepRef.current === 1 && e.data.type === 'streamEnd') {
         currentStepRef.current = tourRef.current.getActiveIndex();
         tourRef.current?.drive(3);
       }
-
       if (e.data.type === 'streamEnd' && e.data.streamType === 'tutorial-enterGentooFeedbackDone') {
         currentStepRef.current = tourRef.current.getActiveIndex();
         tourRef.current?.drive(4);
@@ -48,16 +48,18 @@ const DriverTest = (props) => {
       allowClose: true,
       nextBtnText: '다음',
       doneBtnText: '완료',
-      overlayColor: 'rgba(0,0,0,0)',
+      overlayColor: '#000',
+      stagePadding: 10,
+      stageRadius: 25,
       steps: [
         {
-          element: '#chat-preview-sampleText',
+          element: '#chat-preview-container',
           popover: {
             title: '<span>고객처럼 젠투와 대화해볼까요?</span>',
             description:
               '미리 쇼핑몰에 적용될 젠투를 체험해보세요. 다음 버튼을 누르면 예시 문장이 자동으로 입력됩니다.',
             side: 'bottom',
-            align: 'end',
+            align: 'center',
             showButtons: ['close', 'next'],
             onNextClick: () => {
               sendPostMessageToChatPreview('sendSampleText');
@@ -70,7 +72,7 @@ const DriverTest = (props) => {
           },
         },
         {
-          element: '#chat-preview-input',
+          element: '#chat-preview-container',
           popover: {
             title: '<span>젠투 훈련시키기</span>',
             description:
@@ -89,7 +91,7 @@ const DriverTest = (props) => {
           },
         },
         {
-          element: '#chat-preview-sendButton',
+          element: '#chat-preview-container',
           popover: {
             title: '<span>메세지 전송하기</span>',
             description: '입력창 오른쪽 전송 아이콘을 눌러 메세지를 보내보세요.',
@@ -99,7 +101,7 @@ const DriverTest = (props) => {
           },
         },
         {
-          element: '#chat-preview-sendButton',
+          element: '#chat-preview-container',
           popover: {
             title: '<span>젠투에게 피드백하기</span>',
             description:
@@ -120,7 +122,7 @@ const DriverTest = (props) => {
             description: "'적용하기' 버튼을 누르면 작성한 내용이 젠투에 반영되고 실제로 활용돼요.",
             side: 'bottom',
             align: 'end',
-            showButtons: ['close', 'done'], // close 버튼 추가
+            showButtons: ['close', 'done'],
             onDoneClick: () => {
               finishTour();
             },
