@@ -1,5 +1,5 @@
 export const TOUR_CONFIG = {
-  CHAT_PREVIEW_ORIGIN: 'https://accio-webclient-git-feat-grow-82-waddle.vercel.app',
+  CHAT_PREVIEW_ORIGIN: import.meta.env.VITE_CHAT_URL,
   DRIVER_OPTIONS: {
     showProgress: true,
     allowClose: true,

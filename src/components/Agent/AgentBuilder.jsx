@@ -92,24 +92,16 @@ export const AgentBuilder = () => {
   const tourCompletionStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
   const isTourSkipped = tourCompletionStatus.guideline === true;
   const isTourEnabled = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
-  // const [isTourSpotlightActive, setIsTourSpotlightActive] = useState(
-  //   !isAdminMode && shouldShowTour,
-  // );
 
   const tourDriverRef = useRef(null);
   const currentTourStepRef = useRef(0);
 
   const handleTourFinish = () => {
-    // closeTourSpotlight();
     const updatedTourStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
     updatedTourStatus.guideline = true;
     localStorage.setItem('gentoo_tour_done', JSON.stringify(updatedTourStatus));
     tourDriverRef.current?.destroy();
   };
-
-  // const closeTourSpotlight = () => {
-  //   setIsTourSpotlightActive(false);
-  // };
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
@@ -274,10 +266,8 @@ export const AgentBuilder = () => {
             className={chatPreviewStyle.ChatPreview__Block__iframe}
             src={
               initializeState > 1
-                ? `https://accio-webclient-git-feat-grow-82-waddle.vercel.app/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
-                : // ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
-                  `https://accio-webclient-git-feat-grow-82-waddle.vercel.app/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
-              // : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
+                ? `${import.meta.env.VITE_CHAT_URL}/chatroute/${encodeURIComponent(partnerType)}?ptid=${externalKey}&ch=${true}&isConsole=true&lang=${lang}` // 쇼피파이는 externalKey만 가능
+                : `${import.meta.env.VITE_CHAT_URL}/chatroute/dummy?ptid=6718be2310310e41ab5276ef&isConsole=true&lang=${lang}`
             }
           />
         </div>
@@ -288,10 +278,7 @@ export const AgentBuilder = () => {
   const sendPostMessageToChatPreview = (type) => {
     const iframe = document.getElementById('chat-preview-mobile');
     if (!iframe) return;
-    iframe.contentWindow.postMessage(
-      { type },
-      'https://accio-webclient-git-feat-grow-82-waddle.vercel.app',
-    );
+    iframe.contentWindow.postMessage({ type }, import.meta.env.VITE_CHAT_URL);
   };
 
   return (
@@ -310,7 +297,6 @@ export const AgentBuilder = () => {
         {isTourEnabled && (
           <AgentTour
             sendPostMessageToChatPreview={sendPostMessageToChatPreview}
-            // setIsSpotlightActive={setIsTourSpotlightActive}
             shouldAutoStart={isTourEnabled}
             tourRef={tourDriverRef}
             currentStepRef={currentTourStepRef}
