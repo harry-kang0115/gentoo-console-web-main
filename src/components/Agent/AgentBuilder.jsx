@@ -355,7 +355,7 @@ export const AgentBuilder = () => {
           isTourEnabled={isTourEnabled}
           tourRef={tourDriverRef}
           currentStepRef={currentTourStepRef}
-          finishTour={handleTourFinish}
+          onFinishTour={handleTourFinish}
         />
       </div>
       {isPromptModalOpen && (
