@@ -56,7 +56,6 @@ export const SpotlightOverlay = ({ targetId, active, onBackgroundClick }) => {
     }
     
     if (onBackgroundClick) {
-      console.log('onBackgroundClick');
       // onBackgroundClick();
     }
   };

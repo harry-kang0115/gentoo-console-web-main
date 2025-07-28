@@ -73,7 +73,6 @@ export const getRecentMonday = () => {
 };
 
 export const toYMD = (input) => {
-  console.log('toYMD input', input);
   if (!input) {
     return undefined;
   }

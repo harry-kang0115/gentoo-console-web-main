@@ -54,7 +54,7 @@ export const TOUR_STEPS = [
     element: '#chat-preview-container',
     popover: {
       title: '<span>메세지 전송하기</span>',
-      description: '입력창 오른쪽 전송 아이콘을 눌러 메세지를 보내보세요.',
+      description: '입력창 오른쪽 전송 ⬆️ 아이콘을 눌러 메세지를 보내보세요.',
       side: 'top',
       align: 'end',
       showButtons: [],
