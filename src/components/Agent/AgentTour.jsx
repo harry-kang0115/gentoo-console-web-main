@@ -63,7 +63,12 @@ const AgentTour = ({
           tourRef.current.destroy();
           break;
         case 1:
-          console.log('step 1');
+          console.log('step 1 - enterGentooRequest 호출됨');
+          console.log('현재 tour 상태:', {
+            currentStep: currentStepRef.current,
+            activeIndex: tourRef.current?.getActiveIndex(),
+            shouldAutoStart
+          });
           sendPostMessageToChatPreview('enterGentooRequest');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current?.drive(currentStepRef.current + 1);

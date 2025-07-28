@@ -91,11 +91,6 @@ export const AgentBuilder = () => {
   const tourCompletionStatus = JSON.parse(localStorage.getItem('gentoo_tour_done') || '{}');
   const isTourSkipped = tourCompletionStatus.guideline === true;
   const isTourEnabled = shouldStartTour && !isExpired && !hasGuideline && !isTourSkipped;
-  console.log('isTourEnabled', isTourEnabled);
-  console.log('shouldStartTour', shouldStartTour);
-  console.log('isExpired', isExpired);
-  console.log('hasGuideline', hasGuideline);
-  console.log('isTourSkipped', isTourSkipped);
 
   const tourDriverRef = useRef(null);
   const currentTourStepRef = useRef(0);
