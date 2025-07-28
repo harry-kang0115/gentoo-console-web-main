@@ -571,7 +571,7 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} context={{ mode }} />
+                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }} />
                 {process.env.NODE_ENV === 'development' && <TestTracking />}
               </div>
             </div>
