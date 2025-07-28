@@ -12,8 +12,11 @@ import usageStyle from '../../style/usage.module.css';
 import { DropdownBasic } from '../Units/Dropdown';
 import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const Usage = () => {
+  const { t } = useTranslation();
+  const { trackPageView } = usePostHogTracking();
   const shopId = sessionStorage.getItem('sid');
   const userAccessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
@@ -28,7 +31,10 @@ const Usage = () => {
   const [selectedSubscriptionLogId, setSelectedSubscriptionLogId] = useState(null);
   const [nextPaymentDate, setNextPaymentDate] = useState('');
   const [selectedUsageData, setSelectedUsageData] = useState(); // object
-  const { t } = useTranslation();
+
+  useEffect(() => {
+    trackPageView?.('usage');
+  }, [trackPageView]);
 
   useEffect(() => {
     if (Number(userAccessLevel) === 3) {

@@ -16,6 +16,7 @@ import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
+import TestTracking from '../components/TestTracking';
 import ReactDOM from 'react-dom';
 
 const Main = () => {
@@ -35,7 +36,7 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const queryClient = useQueryClient();
-  
+
   // Tutorial modal positioning
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
@@ -47,14 +48,15 @@ const Main = () => {
   const [shouldStartTour, setShouldStartTour] = useState(false);
 
   // Use TanStack Query for tutorial status
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial =
+    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(
-    partnerId, 
-    shouldFetchTutorial, 
+    partnerId,
+    shouldFetchTutorial,
     tutorialModalType,
-    setTutorialModalType, 
-    setIsTutorialModalVisible, 
-    pathname
+    setTutorialModalType,
+    setIsTutorialModalVisible,
+    pathname,
   );
   const adminRedirect = searchParams.get('adminRedirect');
   const mode = searchParams.get('mode') || 'agent';
@@ -130,7 +132,10 @@ const Main = () => {
       },
       {
         id: 6,
-        path: partnerType === 'shopify' || partnerType === 'shopifyTest' ? '/setting/usage' : '/setting',
+        path:
+          partnerType === 'shopify' || partnerType === 'shopifyTest'
+            ? '/setting/usage'
+            : '/setting',
         name: t('sidebar.settings.title'),
         imgSrc: '/img/main/main-setting.png',
         accessLevel: 0,
@@ -151,7 +156,7 @@ const Main = () => {
         imgSrc: '/img/main/main-zendesk.png',
         accessLevel: 0,
         exceptPartnerType: [],
-      }
+      },
     ],
   };
 
@@ -162,12 +167,29 @@ const Main = () => {
       if (rect.width > 0 && rect.height > 0) {
         const viewHeight = window.innerHeight;
         setModalPosition({
-          bottom: viewHeight - rect.bottom - 34, 
-          left: rect.right + 8 - 100      // 100px is invisible bridge
+          bottom: viewHeight - rect.bottom - 34,
+          left: rect.right + 8 - 100, // 100px is invisible bridge
         });
       }
     }
   };
+
+  useEffect(() => {
+    const isInternalUser = sessionStorage.getItem('isInternalUser');
+    if (isInternalUser === 'true') {
+      return;
+    }
+    const internalOrigins = [
+      'http://localhost:5173',
+      'http://localhost:3000',
+      'https://dev-console.gentooai.com',
+      'https://stage-console.gentooai.com',
+    ];
+
+    if (internalOrigins.includes(window.location.origin)) {
+      sessionStorage.setItem('isInternalUser', 'true');
+    }
+  }, []);
 
   useEffect(() => {
     if (isLogin && (partnerType === 'shopify' || partnerType === 'cafe24')) {
@@ -196,27 +218,32 @@ const Main = () => {
   useEffect(() => {
     setClientWidth(document.getElementById('main-layout')?.clientWidth);
     if (adminRedirect) {
+      sessionStorage.setItem('isInternalUser', 'true');
       postAdminRedirect(adminRedirect)
         .then((res) => {
           storeInitData(res);
           setIsLogin(true);
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
-            queryClient.fetchQuery({
-              queryKey: ['tutorialStatus', res.partnerId],
-              queryFn: () => getTutorialStatus(res.partnerId),
-              staleTime: 1000 * 60 * 1,
-              gcTime: 1000 * 60 * 2,
-            }).then((res) => {
-              const stepsArray = Object.values(res.steps || {});
-              const progress = Math.round(
-                stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length * 100
-              );
-              if ((progress === 100) && (res.stepUpdate === false)) {
-                navigate('/home');
-              } else {
-                navigate('/home/tutorial');
-              }
-            })
+            queryClient
+              .fetchQuery({
+                queryKey: ['tutorialStatus', res.partnerId],
+                queryFn: () => getTutorialStatus(res.partnerId),
+                staleTime: 1000 * 60 * 1,
+                gcTime: 1000 * 60 * 2,
+              })
+              .then((res) => {
+                const stepsArray = Object.values(res.steps || {});
+                const progress = Math.round(
+                  (stepsArray.filter((step) => step.status === 'completed').length /
+                    stepsArray.length) *
+                    100,
+                );
+                if (progress === 100 && res.stepUpdate === false) {
+                  navigate('/home');
+                } else {
+                  navigate('/home/tutorial');
+                }
+              });
           } else {
             navigate('/home');
           }
@@ -232,7 +259,7 @@ const Main = () => {
 
   useEffect(() => {
     if (shouldFetchTutorial) {
-      if ((tutorialStatus?.progress !== 100) || (tutorialStatus?.stepUpdate === true)) {
+      if (tutorialStatus?.progress !== 100 || tutorialStatus?.stepUpdate === true) {
         setTutorialProgressVisible(true);
       } else {
         setTutorialProgressVisible(false);
@@ -252,7 +279,11 @@ const Main = () => {
 
   useEffect(() => {
     if (shouldFetchTutorial) {
-      if ((tutorialModalType === 'fixed') && isTutorialModalVisible && pathname.includes('tutorial')) {
+      if (
+        tutorialModalType === 'fixed' &&
+        isTutorialModalVisible &&
+        pathname.includes('tutorial')
+      ) {
         setIsTutorialModalVisible(false);
         setTutorialModalType('hover');
       }
@@ -283,7 +314,7 @@ const Main = () => {
     } else {
       window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
     }
-  }
+  };
 
   return (
     <>
@@ -330,7 +361,11 @@ const Main = () => {
                                   <>
                                     <div className='spacing-16' />
                                     <img
-                                      src={activeSubMenu === route.id ? '/img/main/main-uparrow.png' : '/img/main/main-downarrow.png'}
+                                      src={
+                                        activeSubMenu === route.id
+                                          ? '/img/main/main-uparrow.png'
+                                          : '/img/main/main-downarrow.png'
+                                      }
                                       width={24}
                                       height={24}
                                       alt='main-arrow'
@@ -344,22 +379,24 @@ const Main = () => {
                                 {route.child.map((subRoute, subIdx) => (
                                   <div className={mainStyle.Main__List} key={subIdx}>
                                     <div className={unitStyle.Flex__HLeft} key={subIdx}>
-                                    <input
-                                      className={mainStyle.Main__List__MenuInput}
-                                      id={`submenu${subRoute.id}`}
-                                      type='radio'
-                                      name='submenu'
-                                      onClick={() => handleNavigate(subRoute.path)}
-                                      checked={subRoute.path.includes(pathname) && subRoute.mode === mode}
-                                      onChange={() => {}}
-                                    />
-                                    <label
-                                      className={`${mainStyle.Main__List__SubLabel__Content} pointer`}
-                                      htmlFor={`submenu${subRoute.id}`}
-                                    >
-                                      <p className='h10 fc-gray-600'>{subRoute.name}</p>
-                                    </label>
-                                  </div>
+                                      <input
+                                        className={mainStyle.Main__List__MenuInput}
+                                        id={`submenu${subRoute.id}`}
+                                        type='radio'
+                                        name='submenu'
+                                        onClick={() => handleNavigate(subRoute.path)}
+                                        checked={
+                                          subRoute.path.includes(pathname) && subRoute.mode === mode
+                                        }
+                                        onChange={() => {}}
+                                      />
+                                      <label
+                                        className={`${mainStyle.Main__List__SubLabel__Content} pointer`}
+                                        htmlFor={`submenu${subRoute.id}`}
+                                      >
+                                        <p className='h10 fc-gray-600'>{subRoute.name}</p>
+                                      </label>
+                                    </div>
                                   </div>
                                 ))}
                               </div>
@@ -389,64 +426,66 @@ const Main = () => {
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
                     {partnerType !== 'shopifyTest' && (
-                    <div 
-                      className={mainStyle.Main__List} 
-                      ref={tutorialMenuRef}
-                      onMouseEnter={() => {
-                        if (tutorialModalType === 'hover') {
-                          setIsHoveringTutorialMenu(true);
-                        }
-                      }}
-                      onMouseLeave={() => {
-                        if (tutorialModalType === 'hover') {
-                          setIsHoveringTutorialMenu(false);
-                        }
-                      }}
-                    >
-                      <div className={unitStyle.Flex__HLeft}>
-                        <input
-                          className={mainStyle.Main__List__MenuInput}
-                          id={`menu${routes.bottom[0].id + 1}`}
-                          type='radio'
-                          name='menu'
-                          onClick={handleClickTutorialMenu}
-                          checked={pathname === routes.bottom[0].path}
-                          onChange={() => {}}
-                        />
-                        <label
-                          className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                          htmlFor={`menu${routes.bottom[0].id + 1}`}
-                        >
-                          <img src={routes.bottom[0].imgSrc} width={18} alt='' />
-                          <div className='spacing-16' />
-                          <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
-                          <div style={{ display: 'flex', flexGrow: 1}}/>
-                          {tutorialProgressVisible && 
-                            <ProgressCircle 
-                              percentage={tutorialStatus?.progress} 
-                              size={18} 
-                              strokeWidth={3} 
-                              color="#0CBD48" 
-                              backgroundColor="#C0C0C0"
-                              textVisible={false}
-                            />
+                      <div
+                        className={mainStyle.Main__List}
+                        ref={tutorialMenuRef}
+                        onMouseEnter={() => {
+                          if (tutorialModalType === 'hover') {
+                            setIsHoveringTutorialMenu(true);
                           }
-                        </label>
+                        }}
+                        onMouseLeave={() => {
+                          if (tutorialModalType === 'hover') {
+                            setIsHoveringTutorialMenu(false);
+                          }
+                        }}
+                      >
+                        <div className={unitStyle.Flex__HLeft}>
+                          <input
+                            className={mainStyle.Main__List__MenuInput}
+                            id={`menu${routes.bottom[0].id + 1}`}
+                            type='radio'
+                            name='menu'
+                            onClick={handleClickTutorialMenu}
+                            checked={pathname === routes.bottom[0].path}
+                            onChange={() => {}}
+                          />
+                          <label
+                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
+                            htmlFor={`menu${routes.bottom[0].id + 1}`}
+                          >
+                            <img src={routes.bottom[0].imgSrc} width={18} alt='' />
+                            <div className='spacing-16' />
+                            <p className='h9 fc-gray-600'>{routes.bottom[0].name}</p>
+                            <div style={{ display: 'flex', flexGrow: 1 }} />
+                            {tutorialProgressVisible && (
+                              <ProgressCircle
+                                percentage={tutorialStatus?.progress}
+                                size={18}
+                                strokeWidth={3}
+                                color='#0CBD48'
+                                backgroundColor='#C0C0C0'
+                                textVisible={false}
+                              />
+                            )}
+                          </label>
+                        </div>
+                        {tutorialProgressVisible &&
+                          ReactDOM.createPortal(
+                            <TutorialModal
+                              position={modalPosition}
+                              modalType={tutorialModalType}
+                              setModalType={setTutorialModalType}
+                              isVisible={isTutorialModalVisible}
+                              setIsVisible={setIsTutorialModalVisible}
+                              isHovering={isHoveringTutorialModal}
+                              setIsHovering={setIsHoveringTutorialModal}
+                              handleClickTutorialMenu={handleClickTutorialMenu}
+                            />,
+                            document.body,
+                          )}
                       </div>
-                      {tutorialProgressVisible && ReactDOM.createPortal(
-                        <TutorialModal 
-                          position={modalPosition}
-                          modalType={tutorialModalType}
-                          setModalType={setTutorialModalType}
-                          isVisible={isTutorialModalVisible}
-                          setIsVisible={setIsTutorialModalVisible}
-                          isHovering={isHoveringTutorialModal}
-                          setIsHovering={setIsHoveringTutorialModal}
-                          handleClickTutorialMenu={handleClickTutorialMenu}
-                        />,
-                        document.body
-                      )}
-                    </div>)}
+                    )}
                     {/* 실험실 */}
                     {/* {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && (
                       <div className={mainStyle.Main__List}>
@@ -532,6 +571,7 @@ const Main = () => {
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
                 <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }}/>
+                {process.env.NODE_ENV === 'development' && <TestTracking />}
               </div>
             </div>
           </div>

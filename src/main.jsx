@@ -1,4 +1,5 @@
 import ReactDOM from 'react-dom/client';
+import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
 import { Provider } from 'react-redux';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -120,22 +121,34 @@ const routes = [
 ];
 
 const router = createBrowserRouter(routes);
-
-// Create root element
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-// Render app
 root.render(
-  <Provider store={store}>
-    <I18nProvider>
-      <TanStackQueryProvider>
-        <GlobalToastProvider>
-          <RouterProvider router={router} />
-        </GlobalToastProvider>
-      </TanStackQueryProvider>
-    </I18nProvider>
-  </Provider>,
+  <PostHogProvider
+    apiKey={import.meta.env.VITE_PUBLIC_POSTHOG_KEY}
+    options={{
+      api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+      capture_exceptions: true,
+      debug: import.meta.env.MODE === 'development',
+      // Reference: https://posthog.com/docs/libraries/js/config
+      autocapture: false, // 자동 캡처 비활성화 (수동 이벤트만 트래킹)
+      disable_session_recording: false, // 세션 리플레이 활성화 (사용자 행동 분석)
+      capture_pageview: false, // 자동 페이지뷰 캡처 비활성화 (수동 페이지뷰만)
+      persistence: 'localStorage+cookie', // 기본값으로 복원 (장기간 사용자 식별)
+      disable_surveys: false, // 설문조사 활성화 (사용자 피드백 수집)
+      enable_recording_console_log: true, // 콘솔 로그 녹화 활성화 (디버깅 지원)
+    }}
+  >
+    <Provider store={store}>
+      <I18nProvider>
+        <TanStackQueryProvider>
+          <GlobalToastProvider>
+            <RouterProvider router={router} />
+          </GlobalToastProvider>
+        </TanStackQueryProvider>
+      </I18nProvider>
+    </Provider>
+  </PostHogProvider>,
 );
 
-// Start performance monitoring
 reportWebVitals();

@@ -1,0 +1,118 @@
+---
+alwaysApply: false
+description: This rule should only be applied when the user explicitly requests to "apply intelligently" third-party library verification. It enforces that all configuration options for third-party libraries must be verified against official documentation before use, and prevents assumption-based configuration. Do not apply this rule unless the user gives a direct instruction to "apply intelligently" or similar wording.
+---
+
+# Third-Party Library Configuration Rules
+
+## Documentation Verification Protocol
+
+### Mandatory Steps Before Implementation
+
+1. **Documentation First**: Always check official documentation before writing configuration code
+2. **Option Verification**: Verify every option exists in official docs before using
+3. **Testing**: Test configuration in development environment
+4. **Documentation**: Include source references in code comments
+
+### Common Mistakes to Avoid
+
+#### ❌ Assumption-Based Configuration
+```javascript
+// DON'T: Assume options exist based on similar libraries
+const config = {
+  rate_limit: 100, // Assumed from other analytics tools
+  capture_window: 1000, // Assumed without verification
+};
+```
+
+#### ✅ Documentation-Based Configuration
+```javascript
+// DO: Use only verified options from official docs
+const config = {
+  // Reference: [Official Documentation URL]
+  autocapture: false, // Verified in official docs
+  debug: true, // Verified in official docs
+};
+```
+
+### Verification Workflow
+
+#### Before Writing Code:
+1. **Search official documentation** for the specific library
+2. **Read configuration section** thoroughly
+3. **Note down exact option names** and their types
+4. **Check for deprecation notices** or version-specific options
+
+#### During Implementation:
+1. **Copy option names exactly** as shown in documentation
+2. **Use correct data types** (boolean, string, number, object)
+3. **Follow naming conventions** (camelCase, snake_case, etc.)
+4. **Include source comments** with documentation URLs
+
+#### After Implementation:
+1. **Test in development** environment
+2. **Verify expected behavior** matches documentation
+3. **Check for console errors** or warnings
+4. **Update comments** if configuration changes
+
+### Library-Specific Examples
+
+#### PostHog
+```javascript
+// ✅ Correct PostHog configuration
+const posthogConfig = {
+  // Reference: https://posthog.com/docs/libraries/js/config
+  api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+  autocapture: false, // Verified in official docs
+  disable_session_recording: true, // Verified in official docs
+};
+```
+
+#### React Query
+```javascript
+// ✅ Correct React Query configuration
+const queryConfig = {
+  // Reference: https://tanstack.com/query/latest/docs/react/guides/important-defaults
+  staleTime: 1000 * 60 * 5, // Verified in official docs
+  gcTime: 1000 * 60 * 10, // Verified in official docs
+};
+```
+
+### Error Prevention Checklist
+
+- [ ] Official documentation consulted
+- [ ] All options verified in docs
+- [ ] Option names spelled correctly
+- [ ] Data types match documentation
+- [ ] Configuration tested in development
+- [ ] Source documented with URLs
+- [ ] No assumptions made about similar libraries
+
+### Code Quality Standards
+
+#### Required Comments
+```javascript
+// Configuration based on official documentation
+// Reference: [Official Documentation URL]
+// Last verified: [Date]
+const config = {
+  // Only verified options
+};
+```
+
+#### TypeScript Usage (When Available)
+```typescript
+// Use TypeScript interfaces when available
+interface LibraryConfig {
+  // Type definitions help catch invalid options
+  autocapture: boolean;
+  debug: boolean;
+}
+```
+
+### Continuous Improvement
+
+- **Regular Updates**: Check for new documentation versions
+- **Deprecation Monitoring**: Watch for deprecated options
+- **Community Feedback**: Review community discussions for best practices
+- **Testing**: Maintain comprehensive tests for configuration changes

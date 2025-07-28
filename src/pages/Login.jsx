@@ -11,10 +11,12 @@ import loginStyle from '../style/login.module.css';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
+import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
 
 const Login = (props) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { trackEvent, identifyUser } = usePostHogTracking();
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
@@ -55,11 +57,28 @@ const Login = (props) => {
           window.location.href = res.url;
         } else if (res.statusCode === 400) {
           alert(t('login.loginFailed'));
+          trackEvent(TRACKING_EVENTS.error.OCCURRED, {
+            error_context: 'login_failed',
+            error_message: 'Invalid credentials',
+          });
         } else {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
           const partnerType = res.partnerType;
           const partnerId = res.partnerId;
+          
+          // 사용자 식별 및 로그인 성공 트래킹
+          identifyUser(partnerId, {
+            email: inputId,
+            partner_type: partnerType,
+            plan_type: res.planType,
+          });
+          
+          trackEvent(TRACKING_EVENTS.user.LOGIN, {
+            login_method: 'email',
+            partner_type: partnerType,
+            plan_type: res.planType,
+          });
           // StepBy
           if (res.partnerType !== 'shopify' && res.partnerType !== 'shopifyTest') {
             if (window.StepBy) {
@@ -89,7 +108,7 @@ const Login = (props) => {
                     console.error('Failed to fetch new JWT:', error);
                   });
               }, */
-              function (callback) {
+              (callback) => {
                 callback(res.zendeskJwtToken);
               },
               function loginCallback(error) {

@@ -21,6 +21,7 @@ import {
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
 import { useGlobalToast } from '../../context/GlobalToastProvider';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const DesignMode = () => {
   const { t } = useTranslation();
@@ -55,6 +56,7 @@ const DesignMode = () => {
     'designMode.deployConfirmModal',
   );
   const navigate = useNavigate();
+  const { trackPageView } = usePostHogTracking();
 
   // tutorial status check & update
   const shouldFetchTutorial =
@@ -151,6 +153,10 @@ const DesignMode = () => {
       });
     }
   };
+
+  useEffect(() => {
+    trackPageView?.('design_mode');
+  }, [trackPageView]);
 
   useEffect(() => {
     fetchDesignModeSetting(shopId).then((res) => {
