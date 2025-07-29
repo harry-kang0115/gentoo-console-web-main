@@ -125,12 +125,12 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
         {
           serviceName: 'Gentoo AI Concierge',
           header: {
-            pc: '',
-            mobile: '',
+            pc: "<p></p>",
+            mobile: "<p></p>",
           },
           footer: {
-            pc: '',
-            mobile: '',
+            pc: "<p></p>",
+            mobile: "<p></p>",
           },
           page: [
             {
