@@ -10,9 +10,12 @@ import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { GuidelineEditor } from './GuidelineEditor';
-import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
-import AgentTour from './AgentTour';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import {
+  useTutorialStatusQuery,
+  useUpdateTutorialStatusMutation,
+} from '../../apis/services/queries/tutorialQueries';
+import AgentTour from './AgentTour';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {

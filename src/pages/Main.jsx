@@ -296,7 +296,6 @@ const Main = () => {
     }
 
     if (pathname === '/home' && location.state?.fromTutorial) {
-      console.log('location.state', location.state);
       setShouldStartTour(true);
     }
   }, [pathname, location.state]);
@@ -571,7 +570,7 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }} />
+                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }}/>
                 {process.env.NODE_ENV === 'development' && <TestTracking />}
               </div>
             </div>
