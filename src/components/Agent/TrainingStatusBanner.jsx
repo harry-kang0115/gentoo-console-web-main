@@ -6,10 +6,12 @@ const BANNER_CLOSED_KEY = 'trainingStatusBannerClosed';
 const TrainingStatusBanner = ({ status, categoryName }) => {
   const { t } = useTranslation();
   const [isVisibleBanner, setIsVisibleBanner] = useState(true);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     const isClosed = localStorage.getItem(BANNER_CLOSED_KEY) === 'true';
     setIsVisibleBanner(!isClosed);
+    setIsInitialized(true);
   }, []);
 
   const handleCloseBanner = () => {
@@ -17,6 +19,7 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
     localStorage.setItem(BANNER_CLOSED_KEY, 'true');
   };
 
+  if (!isInitialized) return null;
   if (!status || !isVisibleBanner) return null;
 
   const bannerConfig = {
