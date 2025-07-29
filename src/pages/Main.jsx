@@ -16,7 +16,6 @@ import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
-import TestTracking from '../components/TestTracking';
 import ReactDOM from 'react-dom';
 
 const Main = () => {
