@@ -85,6 +85,7 @@ export const chatBotInitSettings = {
     avatarId: '',
     type: '',
   },
+  dataId: '',
 };
 
 export const defaultAvatarList = [
