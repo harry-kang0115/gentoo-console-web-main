@@ -16,6 +16,8 @@ import {
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
 import AgentTour from './AgentTour';
+import { fetchChatbotInfo } from '../../apis/services/create/api';
+import axios from 'axios';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -44,6 +46,11 @@ export const AgentBuilder = () => {
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
+  const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
+    status: '',
+    categoryName: '',
+  });
+  const chatbotId = sessionStorage.getItem('cbid');
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -54,6 +61,38 @@ export const AgentBuilder = () => {
   const initializeState = sessionStorage.getItem('initializeState');
   const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
   const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
+
+  useEffect(() => {
+    fetchChatbotInfo(partnerId, chatbotId).then(async (res) => {
+      if (res.dataId) {
+        const params = {
+          dataId: res.dataId,
+        };
+        const trainType = await axios.get(
+          `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${res.dataId}/type`,
+          {
+            params,
+          },
+        );
+        const trainCategory = await axios.get(
+          `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${res.dataId}/category-name`,
+          {
+            params,
+          },
+        );
+
+        setChatbotTrainStatus({
+          status: trainType.data,
+          categoryName: Array.isArray(trainCategory.data.categoryName)
+            ? trainCategory.data.categoryName[0]
+            : typeof trainCategory.data.categoryName === 'string' &&
+                trainCategory.data.categoryName.startsWith('[')
+              ? JSON.parse(trainCategory.data.categoryName)[0]
+              : trainCategory.data.categoryName,
+        });
+      }
+    });
+  }, []);
 
   const logRef = useRef(null);
   const chatPreviewRef = useRef(null);
@@ -111,17 +150,39 @@ export const AgentBuilder = () => {
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
-      
+
       // 가이드라인 업데이트 트래킹
       trackEvent('guideline.updated', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
       });
-      
-      if (partnerType === 'shopify' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted') {
-        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 3, binaryStatus: true, statusValue: "completed", required: true });
-      } else if (partnerType === 'cafe24' && tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[1].status === 'notStarted') {
-        updateTutorialStatusMutation.mutate({ partnerId, stepTitle: "Guideline", stepSeq: 2, binaryStatus: true, statusValue: "completed", required: true });
+
+      if (
+        partnerType === 'shopify' &&
+        tutorialStatus?.currentStep > 1 &&
+        tutorialStatus?.steps[2].status === 'notStarted'
+      ) {
+        updateTutorialStatusMutation.mutate({
+          partnerId,
+          stepTitle: 'Guideline',
+          stepSeq: 3,
+          binaryStatus: true,
+          statusValue: 'completed',
+          required: true,
+        });
+      } else if (
+        partnerType === 'cafe24' &&
+        tutorialStatus?.currentStep > 1 &&
+        tutorialStatus?.steps[1].status === 'notStarted'
+      ) {
+        updateTutorialStatusMutation.mutate({
+          partnerId,
+          stepTitle: 'Guideline',
+          stepSeq: 2,
+          binaryStatus: true,
+          statusValue: 'completed',
+          required: true,
+        });
       }
     },
     onError: (err) => {
@@ -165,7 +226,7 @@ export const AgentBuilder = () => {
       setIsEditingGuideline(false);
     }
     setIsAdminMode(mode === 'admin');
-    
+
     // 페이지 뷰 트래킹
     trackPageView('agent_builder', { mode });
   }, [mode, trackPageView]);
@@ -276,99 +337,127 @@ export const AgentBuilder = () => {
   };
 
   return (
-    <div
-      className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
-    >
+    <div style={{ height: '95%' }}>
+      {chatbotTrainStatus.status === 'PREVIEW' && (
+        <div
+          style={{
+            width: '100%',
+            height: '36px',
+            background: '#E0E6F3',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '14px',
+            color: '#154CCA',
+            fontWeight: 800,
+            letterSpacing: '0.02em',
+            zIndex: 10,
+          }}
+        >
+          <p style={{ marginRight: '5px' }}>첫 학습을 완료한 젠투와 대화해보세요.</p>
+          <p style={{ fontWeight: 500 }}>(학습 카테고리: {chatbotTrainStatus.categoryName})</p>
+        </div>
+      )}
       <div
-        className={[
-          agentStyle.AgentBuilder__Pane,
-          agentStyle['AgentBuilder__Pane--left'],
-          isAdminMode
-            ? agentStyle['AgentBuilder__Pane--hidden--left']
-            : agentStyle['AgentBuilder__Pane--visible'],
-        ].join(' ')}
+        className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
       >
-        {isTourEnabled && (
-          <AgentTour
-            sendPostMessageToChatPreview={sendPostMessageToChatPreview}
-            shouldAutoStart={isTourEnabled}
+        <div
+          className={[
+            agentStyle.AgentBuilder__Pane,
+            agentStyle['AgentBuilder__Pane--left'],
+            isAdminMode
+              ? agentStyle['AgentBuilder__Pane--hidden--left']
+              : agentStyle['AgentBuilder__Pane--visible'],
+          ].join(' ')}
+        >
+          {isTourEnabled && (
+            <AgentTour
+              sendPostMessageToChatPreview={sendPostMessageToChatPreview}
+              shouldAutoStart={isTourEnabled}
+              tourRef={tourDriverRef}
+              currentStepRef={currentTourStepRef}
+              onFinishTour={handleTourFinish}
+            />
+          )}
+          <GuidelineContainer
+            guidelines={guidelines}
+            openPromptModal={openPromptModal}
+            editingPrompt={editingPrompt}
+            setEditingPrompt={setEditingPrompt}
+            updateEditingPrompt={updateEditingPrompt}
+            updateGuidelineMutation={updateGuidelineMutation}
+            deleteGuildlineMutation={deleteGuildlineMutation}
+            isUnderWidthLimit={isUnderWidthLimit}
+            isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+            setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
+            setIsEditingGuideline={setIsEditingGuideline}
+            isUpdatedToastVisible={isUpdatedToastVisible}
+            setIsUpdatedToastVisible={setIsUpdatedToastVisible}
+          />
+        </div>
+        <div
+          className={[
+            agentStyle.AgentBuilder__Pane,
+            agentStyle['AgentBuilder__Pane--center'],
+            isAdminMode
+              ? agentStyle['AgentBuilder__Pane--center-admin']
+              : agentStyle['AgentBuilder__Pane--center-user'],
+          ].join(' ')}
+          style={{ position: 'relative' }}
+        >
+          {getChatPreview()}
+          <div
+            id='chat-preview-sampleText'
+            style={{ position: 'absolute', bottom: 80, left: 40 }}
+          />
+          <div id='chat-preview-input' style={{ position: 'absolute', bottom: 20, left: 100 }} />
+          <div
+            id='chat-preview-sendButton'
+            style={{ position: 'absolute', bottom: 35, right: 68 }}
+          />
+        </div>
+        <div
+          className={[
+            agentStyle.AgentBuilder__Pane,
+            agentStyle['AgentBuilder__Pane--right'],
+            !isAdminMode
+              ? agentStyle['AgentBuilder__Pane--hidden--right']
+              : agentStyle['AgentBuilder__Pane--visible'],
+          ].join(' ')}
+        >
+          <GuidelineEditor
+            isAdminMode={isAdminMode}
+            editingPrompt={editingPrompt}
+            updateGuidelineMutation={updateGuidelineMutation}
+            basicGuideline={basicGuideline}
+            isOverGuidelineCountLimit={isOverGuidelineCountLimit}
+            isEditingGuideline={isEditingGuideline}
+            setIsEditingGuideline={setIsEditingGuideline}
+            setIsUpdatedToastVisible={setIsUpdatedToastVisible}
+            isTourEnabled={isTourEnabled}
             tourRef={tourDriverRef}
             currentStepRef={currentTourStepRef}
             onFinishTour={handleTourFinish}
           />
+        </div>
+        {isPromptModalOpen && (
+          <CreateGuidelineModal
+            editingPrompt={editingPrompt}
+            setEditingPrompt={setEditingPrompt}
+            updateEditingPrompt={updateEditingPrompt}
+            isPromptModalOpen={isPromptModalOpen}
+            setIsPromptModalOpen={setIsPromptModalOpen}
+            closePromptModal={closePromptModal}
+            updateGuidelineMutation={updateGuidelineMutation}
+            basicGuideline={basicGuideline}
+            isAdminMode={isAdminMode}
+            setIsAdminMode={setIsAdminMode}
+          />
         )}
-        <GuidelineContainer
-          guidelines={guidelines}
-          openPromptModal={openPromptModal}
-          editingPrompt={editingPrompt}
-          setEditingPrompt={setEditingPrompt}
-          updateEditingPrompt={updateEditingPrompt}
-          updateGuidelineMutation={updateGuidelineMutation}
-          deleteGuildlineMutation={deleteGuildlineMutation}
-          isUnderWidthLimit={isUnderWidthLimit}
-          isOverGuidelineCountLimit={isOverGuidelineCountLimit}
-          setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
-          setIsEditingGuideline={setIsEditingGuideline}
-          isUpdatedToastVisible={isUpdatedToastVisible}
-          setIsUpdatedToastVisible={setIsUpdatedToastVisible}
-        />
+        {isOnboardingEnable && !isDeployed && partnerType === 'gentoo' && (
+          <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
+        )}
       </div>
-      <div
-        className={[
-          agentStyle.AgentBuilder__Pane,
-          agentStyle['AgentBuilder__Pane--center'],
-          isAdminMode
-            ? agentStyle['AgentBuilder__Pane--center-admin']
-            : agentStyle['AgentBuilder__Pane--center-user'],
-        ].join(' ')}
-        style={{ position: 'relative' }}
-      >
-        {getChatPreview()}
-        <div id='chat-preview-sampleText' style={{ position: 'absolute', bottom: 80, left: 40 }} />
-        <div id='chat-preview-input' style={{ position: 'absolute', bottom: 20, left: 100 }} />
-        <div id='chat-preview-sendButton' style={{ position: 'absolute', bottom: 35, right: 68 }} />
-      </div>
-      <div
-        className={[
-          agentStyle.AgentBuilder__Pane,
-          agentStyle['AgentBuilder__Pane--right'],
-          !isAdminMode
-            ? agentStyle['AgentBuilder__Pane--hidden--right']
-            : agentStyle['AgentBuilder__Pane--visible'],
-        ].join(' ')}
-      >
-        <GuidelineEditor
-          isAdminMode={isAdminMode}
-          editingPrompt={editingPrompt}
-          updateGuidelineMutation={updateGuidelineMutation}
-          basicGuideline={basicGuideline}
-          isOverGuidelineCountLimit={isOverGuidelineCountLimit}
-          isEditingGuideline={isEditingGuideline}
-          setIsEditingGuideline={setIsEditingGuideline}
-          setIsUpdatedToastVisible={setIsUpdatedToastVisible}
-          isTourEnabled={isTourEnabled}
-          tourRef={tourDriverRef}
-          currentStepRef={currentTourStepRef}
-          onFinishTour={handleTourFinish}
-        />
-      </div>
-      {isPromptModalOpen && (
-        <CreateGuidelineModal
-          editingPrompt={editingPrompt}
-          setEditingPrompt={setEditingPrompt}
-          updateEditingPrompt={updateEditingPrompt}
-          isPromptModalOpen={isPromptModalOpen}
-          setIsPromptModalOpen={setIsPromptModalOpen}
-          closePromptModal={closePromptModal}
-          updateGuidelineMutation={updateGuidelineMutation}
-          basicGuideline={basicGuideline}
-          isAdminMode={isAdminMode}
-          setIsAdminMode={setIsAdminMode}
-        />
-      )}
-      {isOnboardingEnable && !isDeployed && partnerType === 'gentoo' && (
-        <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
-      )}
     </div>
   );
 };
