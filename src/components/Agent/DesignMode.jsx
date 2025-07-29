@@ -182,6 +182,7 @@ const DesignMode = () => {
         updateSetting('position', initSettings.position);
         updateSetting('mobilePosition', initSettings.mobilePosition);
         updateSetting('avatar', initSettings.avatar);
+        updateSetting('dataId', initSettings.dataId);
       } else {
         updateSetting('profileImg', res.profileImg);
         updateSetting('name', res.name);
@@ -193,6 +194,7 @@ const DesignMode = () => {
         updateSetting('position', res.position);
         updateSetting('mobilePosition', res.mobilePosition);
         updateSetting('avatar', res.avatar);
+        updateSetting('dataId', res.dataId);
       }
     });
   }, []);
