@@ -35,8 +35,16 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const queryClient = useQueryClient();
-
-  // Tutorial modal positioning
+  const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
+    status: '',
+    categoryName: '',
+  });
+  const updateChatbotTrainStatus = (status, categoryName) => {
+    setChatbotTrainStatus({
+      status,
+      categoryName,
+    });
+  };
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
@@ -569,7 +577,10 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }}/>
+                <Outlet
+                  className={mainStyle.Main__Outlet}
+                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus }}
+                />
               </div>
             </div>
           </div>

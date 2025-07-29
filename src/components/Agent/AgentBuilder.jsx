@@ -38,7 +38,7 @@ export const AgentBuilder = () => {
   const { t } = useTranslation();
   const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
-  const { mode, shouldStartTour } = useOutletContext();
+  const { mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -50,10 +50,7 @@ export const AgentBuilder = () => {
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
-  const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
-    status: '',
-    categoryName: '',
-  });
+  
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -72,10 +69,7 @@ export const AgentBuilder = () => {
         const res = await fetchChatbotInfo(partnerId, chatbotId);
 
         if (!res?.dataId) {
-          setChatbotTrainStatus({
-            status: 'none',
-            categoryName: '',
-          });
+          updateChatbotTrainStatus('none', '');
           return;
         }
 
@@ -90,11 +84,7 @@ export const AgentBuilder = () => {
                 trainCategory.categoryName.startsWith('[')
               ? JSON.parse(trainCategory.categoryName)[0]
               : trainCategory.categoryName;
-
-          setChatbotTrainStatus({
-            status: trainType,
-            categoryName,
-          });
+          updateChatbotTrainStatus(trainType, categoryName);
         }
       } catch (error) {
         console.error('Error fetching train status:', error);
@@ -347,7 +337,7 @@ export const AgentBuilder = () => {
   };
 
   return (
-    <div style={{ height: '95%' }}>
+    <div style={{ height: '95%', width: '100%', overflow: 'hidden' }}>
       <TrainingStatusBanner
         status={chatbotTrainStatus.status}
         categoryName={chatbotTrainStatus.categoryName}
