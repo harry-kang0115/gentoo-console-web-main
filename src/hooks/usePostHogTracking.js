@@ -50,6 +50,7 @@ export const USER_PROPERTIES = {
   IS_INTERNAL_USER: 'is_internal_user',
   USER_EMAIL: 'user_email',
   USER_ROLE: 'user_role',
+  IS_PAID: 'is_paid',
 };
 
 export const usePostHogTracking = () => {
@@ -58,31 +59,41 @@ export const usePostHogTracking = () => {
   const lastTrackedTime = useRef(0);
 
   const checkIsInternalUser = () => {
-    return sessionStorage.getItem('isInternalUser') === 'true';
+    let isInternalUser = sessionStorage.getItem('isInternalUser');
+    // 개발 origin 추가 필요
+    if (isInternalUser === null) {
+      isInternalUser = 'false';
+    }
+    return isInternalUser === 'true';
   };
 
-  const identifyUser = useCallback(
-    (userId, properties = {}) => {
-      if (!posthog) return;
+  const identifyUser = useCallback((userEmail, properties = {}) => {
+    if (!posthog) return;
 
-      const userEmail = properties[USER_PROPERTIES.USER_EMAIL] || sessionStorage.getItem('email');
-      const isInternalUser = checkIsInternalUser();
-      posthog.identify(userId, {
-        [USER_PROPERTIES.PARTNER_TYPE]: sessionStorage.getItem('ptt'),
-        [USER_PROPERTIES.PLAN_TYPE]: sessionStorage.getItem('planType'),
-        [USER_PROPERTIES.ACCESS_LEVEL]: sessionStorage.getItem('l'),
-        [USER_PROPERTIES.SHOP_ID]: sessionStorage.getItem('sid'),
-        [USER_PROPERTIES.SHOP_NAME]: sessionStorage.getItem('shopName'),
-        [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
-        [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
-        [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
-        [USER_PROPERTIES.USER_EMAIL]: userEmail,
-        [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
-        ...properties,
-      });
-    },
-    [posthog],
-  );
+    const isInternalUser = checkIsInternalUser();
+    const shopName = sessionStorage.getItem('shopName');
+    const shopId = sessionStorage.getItem('sid');
+    const personIdentifier = shopName || shopId;
+    const partnerType = sessionStorage.getItem('ptt');
+    const planType = sessionStorage.getItem('planType');
+    const accessLevel = sessionStorage.getItem('l');
+    const isPaid = Number(accessLevel) > 0;
+
+    posthog.identify(personIdentifier, {
+      [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
+      [USER_PROPERTIES.PLAN_TYPE]: planType,
+      [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel,
+      [USER_PROPERTIES.SHOP_ID]: shopId,
+      [USER_PROPERTIES.SHOP_NAME]: shopName,
+      [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
+      [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
+      [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
+      [USER_PROPERTIES.USER_EMAIL]: userEmail,
+      [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
+      [USER_PROPERTIES.IS_PAID]: isPaid,
+      ...properties,
+    });
+  }, [posthog]);
 
   const trackEvent = useCallback(
     (eventName, properties = {}) => {
