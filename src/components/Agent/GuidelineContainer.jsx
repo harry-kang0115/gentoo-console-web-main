@@ -163,7 +163,6 @@ const GuidelineContainer = (props) => {
   const handleEditGuidelineClick = (prevGuideline) => {
     const isBasicGuideline = prevGuideline.type === 'company' || prevGuideline.type === 'persona';
     handleSendGuidelineUpdate(prevGuideline);
-    // openPromptModal();
     updateEditingPrompt({
       id: prevGuideline.id || '',
       type: prevGuideline.type,

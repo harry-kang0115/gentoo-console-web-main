@@ -8,9 +8,7 @@ import { storeInitData } from '../apis/services/init';
 import { TopNav } from '../components/Main/TopNav';
 import ScrollToTop from '../components/Units/ScrollToTop';
 import { TimerBanner } from '../components/Units/TimerBanner';
-import ZendeskController from '../components/ZendeskController';
 import ProgressCircle from '../components/Units/ProgressCircle';
-import '../style/stepbywidget.css';
 import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries';
 import { getTutorialStatus } from '../apis/api/tutorial/api';
@@ -26,10 +24,8 @@ const Main = () => {
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
   const [isLogin, setIsLogin] = useState(false);
-  const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
   const [clientWidth, setClientWidth] = useState(0);
   const [activeSubMenu, setActiveSubMenu] = useState(0);
-  const username = 'demo';
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
@@ -111,14 +107,6 @@ const Main = () => {
       },
     ],
     bottom: [
-      /* {
-        id: 5,
-        path: 'https://gentoo.gitbook.io/gentoo',
-        name: t('sidebar.devGuide'),
-        imgSrc: '/img/main/main-guide.png',
-        accessLevel: 0,
-        exceptPartnerType: ['shopify'],
-      }, */
       {
         id: 5,
         path: '/home/tutorial',
@@ -357,23 +345,12 @@ const Main = () => {
                         ),
                     )}
                   </div>
-                  {/* Stepby Widget 임시 비활성화 */}
-                  {/* <div className='spacing-16' />
-                  {partnerType !== 'shopify' && (
-                    <div
-                      id='stepby-widget'
-                      data-stepby-onboarding-id='3932ddca-355a-4479-96d3-115e31f9b3de'
-                    />
-                  )} */}
-                  {/* Zendesk CTA */}
                 </div>
                 <div>
                   <TimerBanner
                     userAccessLevel={Number(userAccessLevel)}
                     initializeState={Number(initializeState)}
                   />
-                  {/* <div className='spacing-16' />
-                  <ZendeskController /> */}
                   <div className='spacing-24' />
                   <div className={mainStyle.Main__SideBar__BottomMenuBox}>
                     {/* 튜토리얼 */}
@@ -436,32 +413,6 @@ const Main = () => {
                         document.body
                       )}
                     </div>)}
-                    {/* 실험실 */}
-                    {/* {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && (
-                      <div className={mainStyle.Main__List}>
-                        <div className={unitStyle.Flex__HLeft}>
-                          <input
-                            className={mainStyle.Main__List__MenuInput}
-                            id={`menu${routes.bottom[2].id + 1}`}
-                            type='radio'
-                            name='menu'
-                            onClick={() => {
-                              handleNavigate(routes.bottom[2].path);
-                            }}
-                            checked={pathname === routes.bottom[2].path}
-                            onChange={() => {}}
-                          />
-                          <label
-                            className={`${mainStyle.Main__List__MenuLabel} pointer`}
-                            htmlFor={`menu${routes.bottom[2].id + 1}`}
-                          >
-                            <img src={routes.bottom[2].imgSrc} width={18} alt='' />
-                            <div className='spacing-16' />
-                            <p className='h9 fc-gray-600'>{routes.bottom[2].name}</p>
-                          </label>
-                        </div>
-                      </div>
-                    )} */}
                     {/* zendesk */}
                     <div className={mainStyle.Main__List}>
                       <div className={unitStyle.Flex__HLeft}>

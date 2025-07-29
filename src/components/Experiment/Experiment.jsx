@@ -109,15 +109,13 @@ const Experiment = () => {
           </div>
         </div>
         {isToastVisible && (
-          //<div className={expStyle.Toast__Container}>
-            <Toast
-              status={'success'}
-              message={t('general.infoMessage.saveSuccess')}
-              isLinkable={false}
-              isVisible={isToastVisible}
-              setIsVisible={setIsToastVisible}
-            />
-          //</div>
+          <Toast
+            status={'success'}
+            message={t('general.infoMessage.saveSuccess')}
+            isLinkable={false}
+            isVisible={isToastVisible}
+            setIsVisible={setIsToastVisible}
+          />
         )}
       </div>
     </>

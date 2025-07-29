@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { updateExperimentInfo } from '../../apis/services/create/api';
 import agentStyle from '../../style/agent.module.css';
 import expStyle from '../../style/experiment.module.css';
@@ -8,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 
 export const BetaFeatures = (props) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const {
     setIsContentOpen,
     userAccessLevel,

@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 
-const Login = (props) => {
+const Login = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -27,14 +27,6 @@ const Login = (props) => {
       i18n.changeLanguage(lang);
     }
   }, [lang]);
-
-  const handleInputId = (e) => {
-    setInputId(e.target.value);
-  };
-
-  const handleInputPW = (e) => {
-    setInputPW(e.target.value);
-  };
 
   const handleEnter = (key) => {
     if (key === 'Enter') {
@@ -80,15 +72,6 @@ const Login = (props) => {
           // Zendesk
           if (window.zE) {
             window.zE('messenger', 'loginUser',
-              /* function (callback) {
-                fetchJwtToken()
-                  .then(token => {
-                    callback(token)
-                  })
-                  .catch(error => {
-                    console.error('Failed to fetch new JWT:', error);
-                  });
-              }, */
               function (callback) {
                 callback(res.zendeskJwtToken);
               },

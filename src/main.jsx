@@ -12,7 +12,6 @@ import { TestRedirectFail, TestRedirectSuccess } from './components/Plans/TestRe
 import Billing from './components/Setting/Billing.jsx';
 import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
-import CompTest from './pages/CompTest.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Login from './pages/Login.jsx';
 import Main from './pages/Main.jsx';
@@ -27,6 +26,14 @@ import RedirectShopify from './pages/RedirectShopify.jsx';
 import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
+import * as Sentry from '@sentry/react';
+
+Sentry.init({
+  dsn: "https://fa0dda15da24dde6a6365a69b6f825a2@o4508521718939648.ingest.us.sentry.io/4509744325984256",
+  // Setting this option to true will send default PII data to Sentry.
+  // For example, automatic IP address collection on events
+  sendDefaultPii: true
+});
 
 const routes = [
   {
@@ -102,10 +109,6 @@ const routes = [
     element: <Signup />,
   },
   {
-    path: 'test',
-    element: <CompTest />,
-  },
-  {
     path: 'reset',
     element: <PasswordReset />,
   },
@@ -126,15 +129,17 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 
 // Render app
 root.render(
-  <Provider store={store}>
-    <I18nProvider>
-      <TanStackQueryProvider>
-        <GlobalToastProvider>
-          <RouterProvider router={router} />
-        </GlobalToastProvider>
-      </TanStackQueryProvider>
-    </I18nProvider>
-  </Provider>,
+  <Sentry.ErrorBoundary>
+    <Provider store={store}>
+      <I18nProvider>
+        <TanStackQueryProvider>
+          <GlobalToastProvider>
+            <RouterProvider router={router} />
+          </GlobalToastProvider>
+        </TanStackQueryProvider>
+      </I18nProvider>
+    </Provider>,
+  </Sentry.ErrorBoundary>
 );
 
 // Start performance monitoring

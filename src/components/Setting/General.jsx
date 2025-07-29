@@ -46,15 +46,13 @@ const General = () => {
         </div>
       </div>
       {isCopyToastVisible && (
-        //<div className={settingStyle.Toast__Container}>
-          <Toast
-            status={'copy'}
-            message={t('general.toast.copy')}
-            isLinkable={false}
-            isVisible={isCopyToastVisible}
-            setIsVisible={setIsCopyToastVisible}
-          />
-        //</div>
+        <Toast
+          status={'copy'}
+          message={t('general.toast.copy')}
+          isLinkable={false}
+          isVisible={isCopyToastVisible}
+          setIsVisible={setIsCopyToastVisible}
+        />
       )}
     </div>
   );
