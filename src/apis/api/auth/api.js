@@ -99,23 +99,102 @@ export const getAccountInfo = async (partnerId) => {
   }
 };
 
-export const postScript = async (partnerId, chatbotId) => {
-  try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
-      {
-        shopNo: 1,
-        src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
-        displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
-        excludePath: [],
-      },
-      {
-        headers: {},
-      },
-    );
-    return response;
-  } catch (error) {
-    console.error(`Error while calling postScriptTest api: ${error}`);
+export const postScript = async (partnerId, chatbotId, partnerType) => {
+  if (partnerType === 'cafe24') {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+        {
+          shopNo: 1,
+          src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
+          displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
+          excludePath: [],
+        },
+        {
+          headers: {},
+        },
+      );
+      return response;
+    } catch (error) {
+      console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+  } else if (partnerType === 'godomall') {
+    try {   // page script: max 12 locations for godomall
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GODOMALL_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+        {
+          serviceName: 'Gentoo AI Concierge',
+          page: [
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'INDEX',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'GOODS_LIST',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'GOODS_POPULATE',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'GOODS_VIEW',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'GOODS_SEARCH',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'ORDER_CART',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'ORDER',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'ORDER_END',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'MYPAGE_ORDER_LIST',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'MYPAGE_ORDER_VIEW',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'MEMBER_LOGIN',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+            {
+              pc: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+              location: 'MYPAGE_INDEX',
+              mobile: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js`,
+            },
+          ],
+        },
+        {
+          headers: {},
+        },
+      );
+      return response;
+    } catch (error) {
+      console.error(`Error while calling postScriptTest api: ${error}`);
+    }
   }
 };
 
