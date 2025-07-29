@@ -11,7 +11,7 @@ module.exports = {
   options: {
     // -------- 범위 & 분석 옵션 --------
     doNotFollow: { path: 'node_modules' },
-    exclude: 'node_modules|\\.test\\.|\\.stories\\.',
+    exclude: 'node_modules|\\.test\\.|\\.stories\\.|^src/style|^src/pages|^src/data|^src/i18n',
     tsPreCompilationDeps: true,
     combinedDependencies: true,          // ✅ options 루트에만
 
