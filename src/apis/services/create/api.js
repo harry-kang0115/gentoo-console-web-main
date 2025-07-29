@@ -158,3 +158,35 @@ export const fetchDesignModeSetting = async (shopId) => {
     console.error(`Error while calling fetchDesignModeSetting api: ${error}`);
   }
 };
+
+export const fetchTrainType = async (dataId) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${dataId}/type`,
+      {
+        params: { dataId },
+        headers: {},
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling fetchTrainType api: ${error}`);
+    return null;
+  }
+};
+
+export const fetchTrainCategoryName = async (dataId) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${dataId}/category-name`,
+      {
+        params: { dataId },
+        headers: {},
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error(`Error while calling fetchTrainCategoryName api: ${error}`);
+    return null;
+  }
+};

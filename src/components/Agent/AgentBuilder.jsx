@@ -16,8 +16,12 @@ import {
   useUpdateTutorialStatusMutation,
 } from '../../apis/services/queries/tutorialQueries';
 import AgentTour from './AgentTour';
-import { fetchChatbotInfo } from '../../apis/services/create/api';
-import axios from 'axios';
+import TrainingStatusBanner from './TrainingStatusBanner';
+import {
+  fetchChatbotInfo,
+  fetchTrainType,
+  fetchTrainCategoryName,
+} from '../../apis/services/create/api';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -34,7 +38,7 @@ export const AgentBuilder = () => {
   const { t } = useTranslation();
   const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
-  const { mode, shouldStartTour } = useOutletContext();
+  const { mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus } = useOutletContext();
   const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
   const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
@@ -46,11 +50,7 @@ export const AgentBuilder = () => {
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
-  const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
-    status: '',
-    categoryName: '',
-  });
-  const chatbotId = sessionStorage.getItem('cbid');
+  
 
   if (isOnboardingDone === null) {
     sessionStorage.setItem('onboard', true);
@@ -63,36 +63,36 @@ export const AgentBuilder = () => {
   const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
 
   useEffect(() => {
-    fetchChatbotInfo(partnerId, chatbotId).then(async (res) => {
-      if (res.dataId) {
-        const params = {
-          dataId: res.dataId,
-        };
-        const trainType = await axios.get(
-          `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${res.dataId}/type`,
-          {
-            params,
-          },
-        );
-        const trainCategory = await axios.get(
-          `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${res.dataId}/category-name`,
-          {
-            params,
-          },
-        );
+    const fetchTrainStatus = async () => {
+      try {
+        const chatbotId = sessionStorage.getItem('cbid');
+        const res = await fetchChatbotInfo(partnerId, chatbotId);
 
-        setChatbotTrainStatus({
-          status: trainType.data,
-          categoryName: Array.isArray(trainCategory.data.categoryName)
-            ? trainCategory.data.categoryName[0]
-            : typeof trainCategory.data.categoryName === 'string' &&
-                trainCategory.data.categoryName.startsWith('[')
-              ? JSON.parse(trainCategory.data.categoryName)[0]
-              : trainCategory.data.categoryName,
-        });
+        if (!res?.dataId) {
+          updateChatbotTrainStatus('none', '');
+          return;
+        }
+
+        const [trainType, trainCategory] = await Promise.all([
+          fetchTrainType(res.dataId),
+          fetchTrainCategoryName(res.dataId),
+        ]);
+        if (trainType && trainCategory) {
+          const categoryName = Array.isArray(trainCategory.categoryName)
+            ? trainCategory.categoryName[0]
+            : typeof trainCategory.categoryName === 'string' &&
+                trainCategory.categoryName.startsWith('[')
+              ? JSON.parse(trainCategory.categoryName)[0]
+              : trainCategory.categoryName;
+          updateChatbotTrainStatus(trainType, categoryName);
+        }
+      } catch (error) {
+        console.error('Error fetching train status:', error);
       }
-    });
-  }, []);
+    };
+
+    fetchTrainStatus();
+  }, [partnerId]);
 
   const logRef = useRef(null);
   const chatPreviewRef = useRef(null);
@@ -337,27 +337,11 @@ export const AgentBuilder = () => {
   };
 
   return (
-    <div style={{ height: '95%' }}>
-      {chatbotTrainStatus.status === 'PREVIEW' && (
-        <div
-          style={{
-            width: '100%',
-            height: '36px',
-            background: '#E0E6F3',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '14px',
-            color: '#154CCA',
-            fontWeight: 800,
-            letterSpacing: '0.02em',
-            zIndex: 10,
-          }}
-        >
-          <p style={{ marginRight: '5px' }}>첫 학습을 완료한 젠투와 대화해보세요.</p>
-          <p style={{ fontWeight: 500 }}>(학습 카테고리: {chatbotTrainStatus.categoryName})</p>
-        </div>
-      )}
+    <div style={{ height: '95%', width: '100%', overflow: 'hidden' }}>
+      <TrainingStatusBanner
+        status={chatbotTrainStatus.status}
+        categoryName={chatbotTrainStatus.categoryName}
+      />
       <div
         className={`${agentStyle.AgentBuilder__Container} ${isAdminMode ? 'admin-mode' : 'user-mode'}`}
       >

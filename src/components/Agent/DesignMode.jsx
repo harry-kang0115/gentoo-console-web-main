@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { unstable_useBlocker as useBlocker, useOutletContext } from 'react-router-dom';
 import { postScript } from '../../apis/api/auth/api';
 import {
   fetchChatbotInfo,
@@ -25,6 +25,8 @@ import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const DesignMode = () => {
   const { t } = useTranslation();
+  const { chatbotTrainStatus } = useOutletContext();
+  const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
   const { showLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
@@ -286,7 +288,11 @@ const DesignMode = () => {
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
               title={t(`${deployConfirmModalType}.title`)}
-              subText={t(`${deployConfirmModalType}.subText`)}
+              subText={
+                isFinalPreviewTrained
+                  ? t(`${deployConfirmModalType}.subText`)
+                  : t(`${deployConfirmModalType}.subTextBeforeFinalPreview`)
+              }
               submitFunc={() => {
                 if (deployConfirmModalType.includes('free')) {
                   navigate('/setting/plans');
