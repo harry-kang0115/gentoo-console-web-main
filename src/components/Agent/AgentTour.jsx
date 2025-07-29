@@ -16,7 +16,6 @@ const AgentTour = ({
     if (e.origin !== TOUR_CONFIG.CHAT_PREVIEW_ORIGIN) return;
 
     const { type, streamType } = e.data;
-    console.log('e.data', e.data);
     if (
       type === TOUR_CONFIG.MESSAGE_TYPES.STREAM_END &&
       streamType === TOUR_CONFIG.STREAM_TYPES.SEND_SAMPLE_TEXT
@@ -57,24 +56,16 @@ const AgentTour = ({
     onNextClick: () => {
       switch (stepIndex) {
         case 0:
-          console.log('step 0');
           sendPostMessageToChatPreview('sendSampleText');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current.destroy();
           break;
         case 1:
-          console.log('step 1 - enterGentooRequest 호출됨');
-          console.log('현재 tour 상태:', {
-            currentStep: currentStepRef.current,
-            activeIndex: tourRef.current?.getActiveIndex(),
-            shouldAutoStart
-          });
           sendPostMessageToChatPreview('enterGentooRequest');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current?.drive(currentStepRef.current + 1);
           break;
         case 3:
-          console.log('step 3');
           sendPostMessageToChatPreview('enterGentooFeedback');
           tourRef.current.destroy();
           break;
@@ -94,10 +85,7 @@ const AgentTour = ({
         ...createStepHandlers(index),
       },
     }));
-    console.log('tour', {
-      ...TOUR_CONFIG.DRIVER_OPTIONS,
-      steps: tourStepsWithHandlers,
-    });
+
     const tour = driver({
       ...TOUR_CONFIG.DRIVER_OPTIONS,
       steps: tourStepsWithHandlers,
