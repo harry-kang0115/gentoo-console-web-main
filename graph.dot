@@ -1,0 +1,372 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/analytics" {label="analytics" "src/apis/api/analytics/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/analytics/api.js" ] } } } }
+    "src/apis/api/analytics/api.js" -> "src/apis/api/utils.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/auth" {label="auth" "src/apis/api/auth/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/auth/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/guildlines" {label="guildlines" "src/apis/api/guildlines/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/guildlines/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/guildlines" {label="guildlines" "src/apis/api/guildlines/utils.js" [label=<utils.js> tooltip="utils.js" URL="src/apis/api/guildlines/utils.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/indicators" {label="indicators" "src/apis/api/indicators/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/indicators/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/payment" {label="payment" "src/apis/api/payment/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/payment/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/tutorial" {label="tutorial" "src/apis/api/tutorial/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/tutorial/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" subgraph "cluster_src/apis/api/usage" {label="usage" "src/apis/api/usage/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/api/usage/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/api" {label="api" "src/apis/api/utils.js" [label=<utils.js> tooltip="utils.js" URL="src/apis/api/utils.js" ] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" subgraph "cluster_src/apis/services/create" {label="create" "src/apis/services/create/api.js" [label=<api.js> tooltip="api.js" URL="src/apis/services/create/api.js" ] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" subgraph "cluster_src/apis/services/create" {label="create" "src/apis/services/create/utils.js" [label=<utils.js> tooltip="utils.js" URL="src/apis/services/create/utils.js" ] } } } }
+    "src/apis/services/create/utils.js" -> "src/apis/services/create/api.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" "src/apis/services/init.js" [label=<init.js> tooltip="init.js" URL="src/apis/services/init.js" ] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" subgraph "cluster_src/apis/services/queries" {label="queries" "src/apis/services/queries/guidelineQueries.js" [label=<guidelineQueries.js> tooltip="guidelineQueries.js" URL="src/apis/services/queries/guidelineQueries.js" fillcolor="#ccffcc"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" subgraph "cluster_src/apis/services/queries" {label="queries" "src/apis/services/queries/analyticsQueries.js" [label=<analyticsQueries.js> tooltip="analyticsQueries.js" URL="src/apis/services/queries/analyticsQueries.js" ] } } } }
+    "src/apis/services/queries/analyticsQueries.js" -> "src/apis/api/analytics/api.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" subgraph "cluster_src/apis/services/queries" {label="queries" "src/apis/services/queries/tutorialQueries.js" [label=<tutorialQueries.js> tooltip="tutorialQueries.js" URL="src/apis/services/queries/tutorialQueries.js" ] } } } }
+    "src/apis/services/queries/tutorialQueries.js" -> "src/apis/api/tutorial/api.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/apis" {label="apis" subgraph "cluster_src/apis/services" {label="services" "src/apis/services/utils.jsx" [label=<utils.jsx> tooltip="utils.jsx" URL="src/apis/services/utils.jsx" fillcolor="#ffff77"] } } }
+    "src/apis/services/utils.jsx" -> "src/components/Units/Alerts.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/AgentBuilder.jsx" [label=<AgentBuilder.jsx> tooltip="AgentBuilder.jsx" URL="src/components/Agent/AgentBuilder.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/AgentBuilder.jsx" -> "src/apis/api/auth/api.js"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/apis/api/guildlines/api.js"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/style/agent.module.css"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/style/chatpreview.module.css"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/components/Agent/CreateGuidelineModal.jsx"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/components/Agent/GuidelineContainer.jsx"
+    "src/components/Agent/AgentBuilder.jsx" -> "src/components/Agent/GuidelineEditor.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/AgentCustom.jsx" [label=<AgentCustom.jsx> tooltip="AgentCustom.jsx" URL="src/components/Agent/AgentCustom.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/AgentCustom.jsx" -> "src/style/agent.module.css"
+    "src/components/Agent/AgentCustom.jsx" -> "src/components/Units/CustomSet.jsx"
+    "src/components/Agent/AgentCustom.jsx" -> "src/components/Units/Preview.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/CreateGuidelineModal.jsx" [label=<CreateGuidelineModal.jsx> tooltip="CreateGuidelineModal.jsx" URL="src/components/Agent/CreateGuidelineModal.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/apis/api/guildlines/api.js"
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/apis/api/guildlines/utils.js"
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/data/promptData.js"
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/style/customPrompt.module.scss"
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/components/Units/AddButton.jsx"
+    "src/components/Agent/CreateGuidelineModal.jsx" -> "src/components/Units/Modal.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/DesignMode.jsx" [label=<DesignMode.jsx> tooltip="DesignMode.jsx" URL="src/components/Agent/DesignMode.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/DesignMode.jsx" -> "src/apis/api/auth/api.js"
+    "src/components/Agent/DesignMode.jsx" -> "src/apis/services/create/api.js"
+    "src/components/Agent/DesignMode.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/components/Agent/DesignMode.jsx" -> "src/context/GlobalToastProvider.jsx"
+    "src/components/Agent/DesignMode.jsx" -> "src/data/unitsData.js"
+    "src/components/Agent/DesignMode.jsx" -> "src/hooks/usePreventClose.js"
+    "src/components/Agent/DesignMode.jsx" -> "src/style/designMode.module.css"
+    "src/components/Agent/DesignMode.jsx" -> "src/components/Units/Accodian.jsx"
+    "src/components/Agent/DesignMode.jsx" -> "src/components/Units/Modal.jsx"
+    "src/components/Agent/DesignMode.jsx" -> "src/components/Units/Toast.jsx"
+    "src/components/Agent/DesignMode.jsx" -> "src/components/Agent/AgentCustom.jsx"
+    "src/components/Agent/DesignMode.jsx" -> "src/components/Agent/WidgetSet.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/GuidelineContainer.jsx" [label=<GuidelineContainer.jsx> tooltip="GuidelineContainer.jsx" URL="src/components/Agent/GuidelineContainer.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/apis/api/guildlines/utils.js"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/apis/api/utils.js"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/data/promptData.js"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/style/customPrompt.module.css"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/components/Units/AddButton.jsx"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/components/Units/CustomTooltip.jsx"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/components/Units/Modal.jsx"
+    "src/components/Agent/GuidelineContainer.jsx" -> "src/components/Units/Toast.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/GuidelineEditor.jsx" [label=<GuidelineEditor.jsx> tooltip="GuidelineEditor.jsx" URL="src/components/Agent/GuidelineEditor.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/apis/api/guildlines/utils.js"
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/apis/api/utils.js"
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/style/units.module.css"
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/components/Units/ApplyButton.jsx"
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/components/Units/CancelButton.jsx"
+    "src/components/Agent/GuidelineEditor.jsx" -> "src/components/Units/Select.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Agent" {label="Agent" "src/components/Agent/WidgetSet.jsx" [label=<WidgetSet.jsx> tooltip="WidgetSet.jsx" URL="src/components/Agent/WidgetSet.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Agent/WidgetSet.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/components/Agent/WidgetSet.jsx" -> "src/style/agent.module.css"
+    "src/components/Agent/WidgetSet.jsx" -> "src/style/units.module.css"
+    "src/components/Agent/WidgetSet.jsx" -> "src/components/Units/CustomSet.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Analytics" {label="Analytics" "src/components/Analytics/Analytics.jsx" [label=<Analytics.jsx> tooltip="Analytics.jsx" URL="src/components/Analytics/Analytics.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Analytics/Analytics.jsx" -> "src/apis/api/analytics/api.js"
+    "src/components/Analytics/Analytics.jsx" -> "src/apis/api/utils.js"
+    "src/components/Analytics/Analytics.jsx" -> "src/apis/services/queries/analyticsQueries.js"
+    "src/components/Analytics/Analytics.jsx" -> "src/style/analytics.module.scss"
+    "src/components/Analytics/Analytics.jsx" -> "src/components/Analytics/AnalyticsHeader.jsx"
+    "src/components/Analytics/Analytics.jsx" -> "src/components/Analytics/DialogueDetailList.jsx"
+    "src/components/Analytics/Analytics.jsx" -> "src/components/Analytics/DialogueSummaryList.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Analytics" {label="Analytics" "src/components/Analytics/AnalyticsHeader.jsx" [label=<AnalyticsHeader.jsx> tooltip="AnalyticsHeader.jsx" URL="src/components/Analytics/AnalyticsHeader.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Analytics/AnalyticsHeader.jsx" -> "src/style/analytics.module.scss"
+    "src/components/Analytics/AnalyticsHeader.jsx" -> "src/components/Units/DateRangePicker.jsx"
+    "src/components/Analytics/AnalyticsHeader.jsx" -> "src/components/Units/Dropdown.jsx"
+    "src/components/Analytics/AnalyticsHeader.jsx" -> "src/components/Analytics/TextFilter.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Analytics" {label="Analytics" "src/components/Analytics/DialogueDetailList.jsx" [label=<DialogueDetailList.jsx> tooltip="DialogueDetailList.jsx" URL="src/components/Analytics/DialogueDetailList.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Analytics/DialogueDetailList.jsx" -> "src/apis/api/utils.js"
+    "src/components/Analytics/DialogueDetailList.jsx" -> "src/style/analytics.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Analytics" {label="Analytics" "src/components/Analytics/DialogueSummaryList.jsx" [label=<DialogueSummaryList.jsx> tooltip="DialogueSummaryList.jsx" URL="src/components/Analytics/DialogueSummaryList.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Analytics/DialogueSummaryList.jsx" -> "src/apis/api/utils.js"
+    "src/components/Analytics/DialogueSummaryList.jsx" -> "src/style/analytics.module.scss"
+    "src/components/Analytics/DialogueSummaryList.jsx" -> "src/components/Units/CustomTooltip.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Analytics" {label="Analytics" "src/components/Analytics/TextFilter.jsx" [label=<TextFilter.jsx> tooltip="TextFilter.jsx" URL="src/components/Analytics/TextFilter.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Analytics/TextFilter.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Experiment" {label="Experiment" "src/components/Experiment/BetaFeatures.jsx" [label=<BetaFeatures.jsx> tooltip="BetaFeatures.jsx" URL="src/components/Experiment/BetaFeatures.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Experiment/BetaFeatures.jsx" -> "src/apis/services/create/api.js"
+    "src/components/Experiment/BetaFeatures.jsx" -> "src/style/agent.module.css"
+    "src/components/Experiment/BetaFeatures.jsx" -> "src/style/experiment.module.css"
+    "src/components/Experiment/BetaFeatures.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Experiment" {label="Experiment" "src/components/Experiment/Experiment.jsx" [label=<Experiment.jsx> tooltip="Experiment.jsx" URL="src/components/Experiment/Experiment.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Experiment/Experiment.jsx" -> "src/apis/services/create/api.js"
+    "src/components/Experiment/Experiment.jsx" -> "src/data/unitsData.js"
+    "src/components/Experiment/Experiment.jsx" -> "src/hooks/usePreventClose.js"
+    "src/components/Experiment/Experiment.jsx" -> "src/style/designMode.module.css"
+    "src/components/Experiment/Experiment.jsx" -> "src/style/experiment.module.css"
+    "src/components/Experiment/Experiment.jsx" -> "src/components/Units/Accodian.jsx"
+    "src/components/Experiment/Experiment.jsx" -> "src/components/Units/Modal.jsx"
+    "src/components/Experiment/Experiment.jsx" -> "src/components/Units/Toast.jsx"
+    "src/components/Experiment/Experiment.jsx" -> "src/components/Experiment/BetaFeatures.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Main" {label="Main" "src/components/Main/Dashboard.jsx" [label=<Dashboard.jsx> tooltip="Dashboard.jsx" URL="src/components/Main/Dashboard.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Main/Dashboard.jsx" -> "src/apis/api/indicators/api.js"
+    "src/components/Main/Dashboard.jsx" -> "src/apis/api/utils.js"
+    "src/components/Main/Dashboard.jsx" -> "src/style/dashboard.module.css"
+    "src/components/Main/Dashboard.jsx" -> "src/components/Units/CustomTooltip.jsx"
+    "src/components/Main/Dashboard.jsx" -> "src/components/Units/DateRangePicker.jsx"
+    "src/components/Main/Dashboard.jsx" -> "src/components/Units/Dropdown.jsx"
+    "src/components/Main/Dashboard.jsx" -> "src/components/Main/DashboardCharts.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Main" {label="Main" "src/components/Main/DashboardCharts.jsx" [label=<DashboardCharts.jsx> tooltip="DashboardCharts.jsx" URL="src/components/Main/DashboardCharts.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Main/DashboardCharts.jsx" -> "src/apis/api/utils.js"
+    "src/components/Main/DashboardCharts.jsx" -> "src/data/chartData.js"
+    "src/components/Main/DashboardCharts.jsx" -> "src/style/apexcharts.css"
+    "src/components/Main/DashboardCharts.jsx" -> "src/style/dashboardCharts.module.css"
+    "src/components/Main/DashboardCharts.jsx" -> "src/components/Units/CustomTooltip.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Main" {label="Main" "src/components/Main/TopNav.jsx" [label=<TopNav.jsx> tooltip="TopNav.jsx" URL="src/components/Main/TopNav.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Main/TopNav.jsx" -> "src/apis/api/auth/api.js"
+    "src/components/Main/TopNav.jsx" -> "src/apis/services/utils.jsx"
+    "src/components/Main/TopNav.jsx" -> "src/style/pages/main.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/BillingLoading.jsx" [label=<BillingLoading.jsx> tooltip="BillingLoading.jsx" URL="src/components/Plans/BillingLoading.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/BillingLoading.jsx" -> "src/apis/api/auth/api.js"
+    "src/components/Plans/BillingLoading.jsx" -> "src/apis/api/payment/api.js"
+    "src/components/Plans/BillingLoading.jsx" -> "src/apis/services/init.js"
+    "src/components/Plans/BillingLoading.jsx" -> "src/style/plans.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/Checkout.jsx" [label=<Checkout.jsx> tooltip="Checkout.jsx" URL="src/components/Plans/Checkout.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/Checkout.jsx" -> "src/apis/api/payment/api.js"
+    "src/components/Plans/Checkout.jsx" -> "src/style/plans.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/Fail.jsx" [label=<Fail.jsx> tooltip="Fail.jsx" URL="src/components/Plans/Fail.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/Fail.jsx" -> "src/style/plans.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/PlanToggle.jsx" [label=<PlanToggle.jsx> tooltip="PlanToggle.jsx" URL="src/components/Plans/PlanToggle.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/PlanToggle.jsx" -> "src/style/plans.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/Plans.jsx" [label=<Plans.jsx> tooltip="Plans.jsx" URL="src/components/Plans/Plans.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/Plans.jsx" -> "src/apis/api/auth/api.js"
+    "src/components/Plans/Plans.jsx" -> "src/apis/api/payment/api.js"
+    "src/components/Plans/Plans.jsx" -> "src/apis/api/utils.js"
+    "src/components/Plans/Plans.jsx" -> "src/apis/services/init.js"
+    "src/components/Plans/Plans.jsx" -> "src/data/usagePlans.js"
+    "src/components/Plans/Plans.jsx" -> "src/style/plans.module.scss"
+    "src/components/Plans/Plans.jsx" -> "src/components/Units/ConsoleFooter.jsx"
+    "src/components/Plans/Plans.jsx" -> "src/components/Units/Modal.jsx"
+    "src/components/Plans/Plans.jsx" -> "src/components/Units/NoticeBanner.jsx"
+    "src/components/Plans/Plans.jsx" -> "src/components/Units/Toast.jsx"
+    "src/components/Plans/Plans.jsx" -> "src/components/Plans/BillingLoading.jsx"
+    "src/components/Plans/Plans.jsx" -> "src/components/Plans/PlanToggle.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/Success.jsx" [label=<Success.jsx> tooltip="Success.jsx" URL="src/components/Plans/Success.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/Success.jsx" -> "src/apis/api/payment/api.js"
+    "src/components/Plans/Success.jsx" -> "src/style/plans.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Plans" {label="Plans" "src/components/Plans/TestRedirect.jsx" [label=<TestRedirect.jsx> tooltip="TestRedirect.jsx" URL="src/components/Plans/TestRedirect.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Plans/TestRedirect.jsx" -> "src/apis/api/payment/api.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" "src/components/Prep.jsx" [label=<Prep.jsx> tooltip="Prep.jsx" URL="src/components/Prep.jsx" fillcolor="#ffff77"] } }
+    "src/components/Prep.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Setting" {label="Setting" "src/components/Setting/Billing.jsx" [label=<Billing.jsx> tooltip="Billing.jsx" URL="src/components/Setting/Billing.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Setting/Billing.jsx" -> "src/apis/api/payment/api.js"
+    "src/components/Setting/Billing.jsx" -> "src/apis/api/utils.js"
+    "src/components/Setting/Billing.jsx" -> "src/style/billing.module.css"
+    "src/components/Setting/Billing.jsx" -> "src/components/Plans/BillingLoading.jsx"
+    "src/components/Setting/Billing.jsx" -> "src/components/Units/Toast.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Setting" {label="Setting" "src/components/Setting/General.jsx" [label=<General.jsx> tooltip="General.jsx" URL="src/components/Setting/General.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Setting/General.jsx" -> "src/style/setting.module.css"
+    "src/components/Setting/General.jsx" -> "src/components/Units/Accodian.jsx"
+    "src/components/Setting/General.jsx" -> "src/components/Units/InputField.jsx"
+    "src/components/Setting/General.jsx" -> "src/components/Units/Toast.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Setting" {label="Setting" "src/components/Setting/Setting.jsx" [label=<Setting.jsx> tooltip="Setting.jsx" URL="src/components/Setting/Setting.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Setting/Setting.jsx" -> "src/context/GlobalToastProvider.jsx"
+    "src/components/Setting/Setting.jsx" -> "src/style/pages/main.module.css"
+    "src/components/Setting/Setting.jsx" -> "src/style/units.module.css"
+    "src/components/Setting/Setting.jsx" -> "src/components/Main/TopNav.jsx"
+    "src/components/Setting/Setting.jsx" -> "src/components/Units/ScrollToTop.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Setting" {label="Setting" "src/components/Setting/Usage.jsx" [label=<Usage.jsx> tooltip="Usage.jsx" URL="src/components/Setting/Usage.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Setting/Usage.jsx" -> "src/apis/api/usage/api.js"
+    "src/components/Setting/Usage.jsx" -> "src/apis/api/utils.js"
+    "src/components/Setting/Usage.jsx" -> "src/data/chartData.js"
+    "src/components/Setting/Usage.jsx" -> "src/style/usage.module.css"
+    "src/components/Setting/Usage.jsx" -> "src/components/Units/Dropdown.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Tutorial" {label="Tutorial" "src/components/Tutorial/TutorialModal.jsx" [label=<TutorialModal.jsx> tooltip="TutorialModal.jsx" URL="src/components/Tutorial/TutorialModal.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Tutorial/TutorialModal.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/components/Tutorial/TutorialModal.jsx" -> "src/data/tutorialData.js"
+    "src/components/Tutorial/TutorialModal.jsx" -> "src/style/tutorial.module.css"
+    "src/components/Tutorial/TutorialModal.jsx" -> "src/components/Units/ProgressCircle.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Tutorial" {label="Tutorial" "src/components/Tutorial/TutorialPage.jsx" [label=<TutorialPage.jsx> tooltip="TutorialPage.jsx" URL="src/components/Tutorial/TutorialPage.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/data/tutorialData.js"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/style/tutorial.module.css"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/components/Units/Button.jsx"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/components/Units/ProgressCircle.jsx"
+    "src/components/Tutorial/TutorialPage.jsx" -> "src/components/Units/Toast.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Accodian.jsx" [label=<Accodian.jsx> tooltip="Accodian.jsx" URL="src/components/Units/Accodian.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Accodian.jsx" -> "src/data/promptData.js"
+    "src/components/Units/Accodian.jsx" -> "src/style/units.module.css"
+    "src/components/Units/Accodian.jsx" -> "src/components/Units/NoticeBanner.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/AddButton.jsx" [label=<AddButton.jsx> tooltip="AddButton.jsx" URL="src/components/Units/AddButton.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/AddButton.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Alerts.jsx" [label=<Alerts.jsx> tooltip="Alerts.jsx" URL="src/components/Units/Alerts.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Alerts.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/ApplyButton.jsx" [label=<ApplyButton.jsx> tooltip="ApplyButton.jsx" URL="src/components/Units/ApplyButton.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/ApplyButton.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Button.jsx" [label=<Button.jsx> tooltip="Button.jsx" URL="src/components/Units/Button.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Button.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/CancelButton.jsx" [label=<CancelButton.jsx> tooltip="CancelButton.jsx" URL="src/components/Units/CancelButton.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/CancelButton.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Carousel.jsx" [label=<Carousel.jsx> tooltip="Carousel.jsx" URL="src/components/Units/Carousel.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Carousel.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/ConsoleFooter.jsx" [label=<ConsoleFooter.jsx> tooltip="ConsoleFooter.jsx" URL="src/components/Units/ConsoleFooter.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/ConsoleFooter.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/CustomColorPicker.jsx" [label=<CustomColorPicker.jsx> tooltip="CustomColorPicker.jsx" URL="src/components/Units/CustomColorPicker.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/CustomColorPicker.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/CustomSet.jsx" [label=<CustomSet.jsx> tooltip="CustomSet.jsx" URL="src/components/Units/CustomSet.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/CustomSet.jsx" -> "src/apis/services/create/api.js"
+    "src/components/Units/CustomSet.jsx" -> "src/style/units.module.css"
+    "src/components/Units/CustomSet.jsx" -> "src/components/Units/CustomColorPicker.jsx"
+    "src/components/Units/CustomSet.jsx" -> "src/components/Units/CustomTooltip.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/CustomTooltip.jsx" [label=<CustomTooltip.jsx> tooltip="CustomTooltip.jsx" URL="src/components/Units/CustomTooltip.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/CustomTooltip.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/DateRangePicker.jsx" [label=<DateRangePicker.jsx> tooltip="DateRangePicker.jsx" URL="src/components/Units/DateRangePicker.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/DateRangePicker.jsx" -> "src/style/react-datepicker.css"
+    "src/components/Units/DateRangePicker.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Dropdown.jsx" [label=<Dropdown.jsx> tooltip="Dropdown.jsx" URL="src/components/Units/Dropdown.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Dropdown.jsx" -> "src/style/units.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/InputField.jsx" [label=<InputField.jsx> tooltip="InputField.jsx" URL="src/components/Units/InputField.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/InputField.jsx" -> "src/apis/services/utils.jsx"
+    "src/components/Units/InputField.jsx" -> "src/style/login.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Modal.jsx" [label=<Modal.jsx> tooltip="Modal.jsx" URL="src/components/Units/Modal.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Modal.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/NoticeBanner.jsx" [label=<NoticeBanner.jsx> tooltip="NoticeBanner.jsx" URL="src/components/Units/NoticeBanner.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/NoticeBanner.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Preview.jsx" [label=<Preview.jsx> tooltip="Preview.jsx" URL="src/components/Units/Preview.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Preview.jsx" -> "src/style/units.module.css"
+    "src/components/Units/Preview.jsx" -> "src/components/Units/Carousel.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/ProgressCircle.jsx" [label=<ProgressCircle.jsx> tooltip="ProgressCircle.jsx" URL="src/components/Units/ProgressCircle.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/ProgressCircle.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/ScrollToTop.jsx" [label=<ScrollToTop.jsx> tooltip="ScrollToTop.jsx" URL="src/components/Units/ScrollToTop.jsx" fillcolor="#ffff77"] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Select.jsx" [label=<Select.jsx> tooltip="Select.jsx" URL="src/components/Units/Select.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Select.jsx" -> "src/apis/api/utils.js"
+    "src/components/Units/Select.jsx" -> "src/style/units.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/TimerBanner.jsx" [label=<TimerBanner.jsx> tooltip="TimerBanner.jsx" URL="src/components/Units/TimerBanner.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/TimerBanner.jsx" -> "src/apis/api/usage/api.js"
+    "src/components/Units/TimerBanner.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" subgraph "cluster_src/components/Units" {label="Units" "src/components/Units/Toast.jsx" [label=<Toast.jsx> tooltip="Toast.jsx" URL="src/components/Units/Toast.jsx" fillcolor="#ffff77"] } } }
+    "src/components/Units/Toast.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/components" {label="components" "src/components/ZendeskController.jsx" [label=<ZendeskController.jsx> tooltip="ZendeskController.jsx" URL="src/components/ZendeskController.jsx" fillcolor="#ffff77"] } }
+    "src/components/ZendeskController.jsx" -> "src/style/units.module.scss"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/context" {label="context" "src/context/GlobalToastProvider.jsx" [label=<GlobalToastProvider.jsx> tooltip="GlobalToastProvider.jsx" URL="src/context/GlobalToastProvider.jsx" fillcolor="#ffff77"] } }
+    "src/context/GlobalToastProvider.jsx" -> "src/components/Units/Toast.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/context" {label="context" "src/context/TanStackQueryProvider.jsx" [label=<TanStackQueryProvider.jsx> tooltip="TanStackQueryProvider.jsx" URL="src/context/TanStackQueryProvider.jsx" fillcolor="#ffff77"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" "src/data/chartData.js" [label=<chartData.js> tooltip="chartData.js" URL="src/data/chartData.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" subgraph "cluster_src/data/locales" {label="locales" subgraph "cluster_src/data/locales/en" {label="en" "src/data/locales/en/translation.json" [label=<translation.json> tooltip="translation.json" URL="src/data/locales/en/translation.json" fillcolor="#ffee44"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" subgraph "cluster_src/data/locales" {label="locales" subgraph "cluster_src/data/locales/ko" {label="ko" "src/data/locales/ko/translation.json" [label=<translation.json> tooltip="translation.json" URL="src/data/locales/ko/translation.json" fillcolor="#ffee44"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" "src/data/promptData.js" [label=<promptData.js> tooltip="promptData.js" URL="src/data/promptData.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" "src/data/tutorialData.js" [label=<tutorialData.js> tooltip="tutorialData.js" URL="src/data/tutorialData.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" "src/data/unitsData.js" [label=<unitsData.js> tooltip="unitsData.js" URL="src/data/unitsData.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/data" {label="data" "src/data/usagePlans.js" [label=<usagePlans.js> tooltip="usagePlans.js" URL="src/data/usagePlans.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/hooks" {label="hooks" "src/hooks/usePreventClose.js" [label=<usePreventClose.js> tooltip="usePreventClose.js" URL="src/hooks/usePreventClose.js" ] } }
+    subgraph "cluster_src" {label="src" "src/i18n.jsx" [label=<i18n.jsx> tooltip="i18n.jsx" URL="src/i18n.jsx" fillcolor="#ffff77"] }
+    "src/i18n.jsx" -> "src/data/locales/en/translation.json"
+    "src/i18n.jsx" -> "src/data/locales/ko/translation.json"
+    subgraph "cluster_src" {label="src" "src/main.jsx" [label=<main.jsx> tooltip="main.jsx" URL="src/main.jsx" fillcolor="#ffff77"] }
+    "src/main.jsx" -> "src/components/Agent/AgentBuilder.jsx"
+    "src/main.jsx" -> "src/components/Agent/DesignMode.jsx"
+    "src/main.jsx" -> "src/components/Analytics/Analytics.jsx"
+    "src/main.jsx" -> "src/components/Experiment/Experiment.jsx"
+    "src/main.jsx" -> "src/components/Main/Dashboard.jsx"
+    "src/main.jsx" -> "src/components/Plans/Plans.jsx"
+    "src/main.jsx" -> "src/components/Plans/TestRedirect.jsx"
+    "src/main.jsx" -> "src/components/Setting/Billing.jsx"
+    "src/main.jsx" -> "src/components/Setting/General.jsx"
+    "src/main.jsx" -> "src/components/Setting/Setting.jsx"
+    "src/main.jsx" -> "src/components/Setting/Usage.jsx"
+    "src/main.jsx" -> "src/components/Tutorial/TutorialPage.jsx"
+    "src/main.jsx" -> "src/context/GlobalToastProvider.jsx"
+    "src/main.jsx" -> "src/context/TanStackQueryProvider.jsx"
+    "src/main.jsx" -> "src/i18n.jsx"
+    "src/main.jsx" -> "src/pages/DeployPreview.jsx"
+    "src/main.jsx" -> "src/pages/Login.jsx"
+    "src/main.jsx" -> "src/pages/Main.jsx"
+    "src/main.jsx" -> "src/pages/PasswordReset.jsx"
+    "src/main.jsx" -> "src/pages/RedirectShopify.jsx"
+    "src/main.jsx" -> "src/pages/Signup.jsx"
+    "src/main.jsx" -> "src/pages/Transaction.jsx"
+    "src/main.jsx" -> "src/reportWebVitals.js"
+    "src/main.jsx" -> "src/style/global.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/DeployPreview.jsx" [label=<DeployPreview.jsx> tooltip="DeployPreview.jsx" URL="src/pages/DeployPreview.jsx" fillcolor="#ffff77"] } }
+    "src/pages/DeployPreview.jsx" -> "src/apis/services/create/api.js"
+    "src/pages/DeployPreview.jsx" -> "src/style/deployPreview.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/Login.jsx" [label=<Login.jsx> tooltip="Login.jsx" URL="src/pages/Login.jsx" fillcolor="#ffff77"] } }
+    "src/pages/Login.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/Login.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/pages/Login.jsx" -> "src/apis/services/create/api.js"
+    "src/pages/Login.jsx" -> "src/apis/services/init.js"
+    "src/pages/Login.jsx" -> "src/components/Units/Button.jsx"
+    "src/pages/Login.jsx" -> "src/components/Units/InputField.jsx"
+    "src/pages/Login.jsx" -> "src/i18n.jsx"
+    "src/pages/Login.jsx" -> "src/style/login.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/Main.jsx" [label=<Main.jsx> tooltip="Main.jsx" URL="src/pages/Main.jsx" fillcolor="#ffff77"] } }
+    "src/pages/Main.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/Main.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/pages/Main.jsx" -> "src/apis/services/init.js"
+    "src/pages/Main.jsx" -> "src/apis/services/queries/tutorialQueries.js"
+    "src/pages/Main.jsx" -> "src/components/Main/TopNav.jsx"
+    "src/pages/Main.jsx" -> "src/components/Tutorial/TutorialModal.jsx"
+    "src/pages/Main.jsx" -> "src/components/Units/ProgressCircle.jsx"
+    "src/pages/Main.jsx" -> "src/components/Units/ScrollToTop.jsx"
+    "src/pages/Main.jsx" -> "src/components/Units/TimerBanner.jsx"
+    "src/pages/Main.jsx" -> "src/style/global.css"
+    "src/pages/Main.jsx" -> "src/style/pages/main.module.css"
+    "src/pages/Main.jsx" -> "src/style/units.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/PasswordReset.jsx" [label=<PasswordReset.jsx> tooltip="PasswordReset.jsx" URL="src/pages/PasswordReset.jsx" fillcolor="#ffff77"] } }
+    "src/pages/PasswordReset.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/PasswordReset.jsx" -> "src/components/Units/Alerts.jsx"
+    "src/pages/PasswordReset.jsx" -> "src/components/Units/Button.jsx"
+    "src/pages/PasswordReset.jsx" -> "src/components/Units/InputField.jsx"
+    "src/pages/PasswordReset.jsx" -> "src/style/passwordReset.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/RedirectShopify.jsx" [label=<RedirectShopify.jsx> tooltip="RedirectShopify.jsx" URL="src/pages/RedirectShopify.jsx" fillcolor="#ffff77"] } }
+    "src/pages/RedirectShopify.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/RedirectShopify.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/pages/RedirectShopify.jsx" -> "src/apis/services/init.js"
+    "src/pages/RedirectShopify.jsx" -> "src/i18n.jsx"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/Signup.jsx" [label=<Signup.jsx> tooltip="Signup.jsx" URL="src/pages/Signup.jsx" fillcolor="#ffff77"] } }
+    "src/pages/Signup.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/Signup.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/pages/Signup.jsx" -> "src/apis/services/init.js"
+    "src/pages/Signup.jsx" -> "src/style/signup.module.css"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/pages" {label="pages" "src/pages/Transaction.jsx" [label=<Transaction.jsx> tooltip="Transaction.jsx" URL="src/pages/Transaction.jsx" fillcolor="#ffff77"] } }
+    "src/pages/Transaction.jsx" -> "src/apis/api/auth/api.js"
+    "src/pages/Transaction.jsx" -> "src/apis/api/tutorial/api.js"
+    "src/pages/Transaction.jsx" -> "src/apis/services/init.js"
+    subgraph "cluster_src" {label="src" "src/reportWebVitals.js" [label=<reportWebVitals.js> tooltip="reportWebVitals.js" URL="src/reportWebVitals.js" ] }
+    subgraph "cluster_src" {label="src" "src/setupTests.js" [label=<setupTests.js> tooltip="setupTests.js" URL="src/setupTests.js" fillcolor="#ccffcc"] }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/agent.module.css" [label=<agent.module.css> tooltip="agent.module.css" URL="src/style/agent.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/analytics.module.scss" [label=<analytics.module.scss> tooltip="analytics.module.scss" URL="src/style/analytics.module.scss" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/apexcharts.css" [label=<apexcharts.css> tooltip="apexcharts.css" URL="src/style/apexcharts.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/billing.module.css" [label=<billing.module.css> tooltip="billing.module.css" URL="src/style/billing.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/chatpreview.module.css" [label=<chatpreview.module.css> tooltip="chatpreview.module.css" URL="src/style/chatpreview.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/colorVar.js" [label=<colorVar.js> tooltip="colorVar.js" URL="src/style/colorVar.js" fillcolor="#ccffcc"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/customPrompt.module.css" [label=<customPrompt.module.css> tooltip="customPrompt.module.css" URL="src/style/customPrompt.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/customPrompt.module.scss" [label=<customPrompt.module.scss> tooltip="customPrompt.module.scss" URL="src/style/customPrompt.module.scss" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/dashboard.module.css" [label=<dashboard.module.css> tooltip="dashboard.module.css" URL="src/style/dashboard.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/dashboardCharts.module.css" [label=<dashboardCharts.module.css> tooltip="dashboardCharts.module.css" URL="src/style/dashboardCharts.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/deployPreview.module.css" [label=<deployPreview.module.css> tooltip="deployPreview.module.css" URL="src/style/deployPreview.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/designMode.module.css" [label=<designMode.module.css> tooltip="designMode.module.css" URL="src/style/designMode.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/experiment.module.css" [label=<experiment.module.css> tooltip="experiment.module.css" URL="src/style/experiment.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/global.css" [label=<global.css> tooltip="global.css" URL="src/style/global.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/login.module.css" [label=<login.module.css> tooltip="login.module.css" URL="src/style/login.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" subgraph "cluster_src/style/pages" {label="pages" "src/style/pages/main.module.css" [label=<main.module.css> tooltip="main.module.css" URL="src/style/pages/main.module.css" ] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" subgraph "cluster_src/style/pages" {label="pages" "src/style/pages/main.module.scss" [label=<main.module.scss> tooltip="main.module.scss" URL="src/style/pages/main.module.scss" ] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/passwordReset.module.css" [label=<passwordReset.module.css> tooltip="passwordReset.module.css" URL="src/style/passwordReset.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/plans.module.css" [label=<plans.module.css> tooltip="plans.module.css" URL="src/style/plans.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/plans.module.scss" [label=<plans.module.scss> tooltip="plans.module.scss" URL="src/style/plans.module.scss" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/react-datepicker.css" [label=<react-datepicker.css> tooltip="react-datepicker.css" URL="src/style/react-datepicker.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/setting.module.css" [label=<setting.module.css> tooltip="setting.module.css" URL="src/style/setting.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/signup.module.css" [label=<signup.module.css> tooltip="signup.module.css" URL="src/style/signup.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/tutorial.module.css" [label=<tutorial.module.css> tooltip="tutorial.module.css" URL="src/style/tutorial.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/units.module.css" [label=<units.module.css> tooltip="units.module.css" URL="src/style/units.module.css" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/units.module.scss" [label=<units.module.scss> tooltip="units.module.scss" URL="src/style/units.module.scss" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/style" {label="style" "src/style/usage.module.css" [label=<usage.module.css> tooltip="usage.module.css" URL="src/style/usage.module.css" ] } }
+}

@@ -1,6 +1,5 @@
 import ReactDOM from 'react-dom/client';
 import './style/global.css';
-import { Provider } from 'react-redux';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
@@ -18,7 +17,6 @@ import Main from './pages/Main.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
-import store from './redux/store.js';
 import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
@@ -130,7 +128,6 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 // Render app
 root.render(
   <Sentry.ErrorBoundary>
-    <Provider store={store}>
       <I18nProvider>
         <TanStackQueryProvider>
           <GlobalToastProvider>
@@ -138,7 +135,6 @@ root.render(
           </GlobalToastProvider>
         </TanStackQueryProvider>
       </I18nProvider>
-    </Provider>,
   </Sentry.ErrorBoundary>
 );
 
