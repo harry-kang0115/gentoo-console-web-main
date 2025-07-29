@@ -1,14 +1,20 @@
-const TrainingStatusBanner = ({ status, categoryName }) => {
-  if (!status) return null;
+import { useTranslation } from 'react-i18next';
 
+const TrainingStatusBanner = ({ status, categoryName }) => {
+  const { t } = useTranslation();
+  if (!status) return null;
+  
   const bannerConfig = {
     none: {
-      message: '젠투가 열심히 학습하고 있어요. 최대 3시간 소요될 수 있습니다.',
+      message: t('agent.trainingStatusBanner.none.message'),
     },
     PREVIEW: {
-      message: '첫 학습을 완료한 젠투와 대화해보세요.',
+      message: t('agent.trainingStatusBanner.PREVIEW.message'),
       showCategory: true,
     },
+    ALL: {
+      message: t('agent.trainingStatusBanner.ALL.message'),
+    }
   };
 
   const config = bannerConfig[status];
@@ -25,7 +31,7 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
         justifyContent: 'center',
         fontSize: '14px',
         color: '#FFF',
-        fontWeight: 800,
+        fontWeight: 600,
         letterSpacing: '0.02em',
         zIndex: 10,
       }}
