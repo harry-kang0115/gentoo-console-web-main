@@ -51,7 +51,6 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
         position: settings.position,
         mobilePosition: settings.mobilePosition,
         avatarId: settings.avatar?.avatarId || 'default',
-        dataId: settings.dataId,
       },
       {
         params: {
