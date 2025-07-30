@@ -505,8 +505,6 @@ const Dashboard = () => {
               <p className={`h8 ${funnelToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>
                 {t('dashboard.sessionUnit')}
               </p>
-              {/* <div className='spacing-2'/>
-                            <CustomTooltip tipText={"사용자가 사이트를 방문해서 일정 시간 동안 머무르며 활동한 단위"} /> */}
             </div>
             <div className='spacing-8' />
             <div
@@ -516,8 +514,6 @@ const Dashboard = () => {
               <p className={`h8 ${funnelToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>
                 {t('dashboard.userUnit')}
               </p>
-              {/* <div className='spacing-2'/>
-                            <CustomTooltip tipText={"일정 기간 동안 사이트를 방문한 유저 기준 분석. 한 유저가 여러번 방문해도 1로 카운트"} /> */}
             </div>
           </div>
         </div>

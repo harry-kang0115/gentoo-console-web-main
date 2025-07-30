@@ -1,1 +1,0 @@
-export const GET_INIT_EXAM_DATA = 'GET_INIT_EXAM_DATA';

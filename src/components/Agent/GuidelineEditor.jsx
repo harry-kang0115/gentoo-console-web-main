@@ -45,7 +45,6 @@ export const GuidelineEditor = (props) => {
   const { t } = useTranslation();
   const { 
     editingPrompt, 
-    closePromptModal, 
     updateGuidelineMutation, 
     basicGuideline, 
     isOverGuidelineCountLimit, 
@@ -63,8 +62,6 @@ export const GuidelineEditor = (props) => {
     activated: true,
     templateCode: editingPrompt?.templateCode,
   }));
-  const [contentStream, setContentStream] = useState('');
-  const [titleStream, setTitleStream] = useState('');
   const promptInputRef = useRef(promptInput);
   const enableSave = promptInput?.condition && promptInput?.answer;
   const isBasicGuideline = promptInput?.type === 'company' || promptInput?.type === 'persona';
@@ -73,11 +70,6 @@ export const GuidelineEditor = (props) => {
       ? t('customPrompt.companyIntro')
       : t('customPrompt.persona')
     : t('customPrompt.content');
-  const contentPlaceholder = isBasicGuideline
-    ? promptInput?.type === 'company'
-      ? t('customPrompt.addCompanyIntro')
-      : t('customPrompt.addPersonaIntro')
-    : t('customPrompt.editorContentPlaceholder');
 
   useEffect(() => {
     setPromptInput({
@@ -97,6 +89,7 @@ export const GuidelineEditor = (props) => {
       return { ...prev, [id]: value };
     });
   };
+
 
   const handleSaveEditor = () => {
     const promptSettinType = switchGuidelineTypeForMutation(promptInput?.type);
@@ -162,10 +155,6 @@ export const GuidelineEditor = (props) => {
           handleChangeEditorTextArea={handleChangeEditorTextArea}
           handleChangePromptType={handleChangePromptType}
           contentTitle={contentTitle}
-          contentPlaceholder={contentPlaceholder}
-          closePromptModal={closePromptModal}
-          enableSave={enableSave}
-          handleSaveEditor={handleSaveEditor}
           isOverGuidelineCountLimit={isOverGuidelineCountLimit}
           isEditingGuideline={isEditingGuideline}
         />
@@ -174,15 +163,10 @@ export const GuidelineEditor = (props) => {
       <BasicGuidelineEditor
         promptInput={promptInput}
         handleChangeEditorTextArea={handleChangeEditorTextArea}
-        handleChangePromptType={handleChangePromptType}
         contentTitle={contentTitle}
-        contentPlaceholder={contentPlaceholder}
-        closePromptModal={closePromptModal}
         enableSave={enableSave}
         handleSaveEditor={handleSaveEditor}
         setPromptInput={setPromptInput}
-        setContentStream={setContentStream}
-        setTitleStream={setTitleStream}
         isOverGuidelineCountLimit={isOverGuidelineCountLimit}
         isEditingGuideline={isEditingGuideline}
         setIsEditingGuideline={setIsEditingGuideline}
@@ -195,7 +179,7 @@ export const GuidelineEditor = (props) => {
 
 const TemplateGuidelineEditor = (props) => {
   const { t } = useTranslation();
-  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, contentTitle, contentPlaceholder, closePromptModal, enableSave, handleSaveEditor, isOverGuidelineCountLimit, isEditingGuideline } = props;
+  const { promptInput, handleChangeEditorTextArea, handleChangePromptType, isOverGuidelineCountLimit, isEditingGuideline } = props;
   return (
     <>
       <p className='h6 fc-gray-700' style={{ fontWeight: 700 }}>
@@ -227,15 +211,10 @@ const BasicGuidelineEditor = (props) => {
   const { 
     promptInput, 
     handleChangeEditorTextArea, 
-    handleChangePromptType, 
     contentTitle, 
-    contentPlaceholder, 
-    closePromptModal, 
     enableSave, 
     handleSaveEditor, 
     setPromptInput, 
-    setContentStream, 
-    setTitleStream, 
     isOverGuidelineCountLimit,
     isEditingGuideline,
     setIsEditingGuideline,
@@ -262,8 +241,6 @@ const BasicGuidelineEditor = (props) => {
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
         <CancelButton onClick={() => {
           setPromptInput({ ...INITIAL_PROMPT_INPUT });
-          setContentStream('');
-          setTitleStream('');
           handleSendResetQuery();
           navigate('/home?mode=agent');
         }} />
@@ -273,8 +250,6 @@ const BasicGuidelineEditor = (props) => {
           onClick={() => {
           handleSaveEditor();
           setPromptInput({ ...INITIAL_PROMPT_INPUT });
-          setContentStream('');
-          setTitleStream('');
           handleSendResetQuery();
           setIsEditingGuideline(false);
           navigate('/home?mode=agent');

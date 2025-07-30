@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { updateExperimentInfo } from '../../apis/services/create/api';
 import agentStyle from '../../style/agent.module.css';
 import expStyle from '../../style/experiment.module.css';
@@ -8,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 
 export const BetaFeatures = (props) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const {
     setIsContentOpen,
     userAccessLevel,
@@ -34,27 +32,59 @@ export const BetaFeatures = (props) => {
 
   const handleSaveButtonClick = () => {
     updateExperimentInfo(partnerId, chatbotId, tempExpSettings).then((res) => {
-      updateExpSetting('detailedResponse', tempExpSettings.detailedResponse);
-      updateExpSetting('customPrompt', tempExpSettings.customPrompt);
-      updateExpSetting('warningMessage', tempExpSettings.warningMessage);
-      updateExpSetting('askQuestion', tempExpSettings.askQuestion);
+      Object.keys(tempExpSettings).map((key) => {
+        updateExpSetting(key, tempExpSettings[key]);
+      });
       setIsToastVisible(true);
       setUnsavedChanges(false);
-      sessionStorage.setItem('cpt', tempExpSettings.customPrompt.activated);
+      sessionStorage.setItem('cpt', tempExpSettings.customPrompt?.activated);
     });
   };
 
   useEffect(() => {
     setTempExpSettings(initExpSettings);
     if (initExpSettings) {
-      sessionStorage.setItem('cpt', initExpSettings.customPrompt.activated);
+      sessionStorage.setItem('cpt', initExpSettings.customPrompt?.activated);
     }
   }, [initExpSettings]);
 
   return (
     <>
       <div className={expStyle.BetaFeatures__Container}>
-        <div className={expStyle.BetaFeatures__Wrap}>
+        {
+          tempExpSettings && Object.keys(tempExpSettings)?.map((key) => (
+            <>
+              <div className={expStyle.BetaFeatures__Wrap}>
+                <div className={expStyle.BetaFeatures__TextWrap}>
+                  <p className='h6 fc-gray-600'>{tempExpSettings[key]?.title}</p>
+                  <div className='spacing-12' />
+                  <p className='h10 fc-gray-500'>{tempExpSettings[key]?.description}</p>
+                </div>
+                <img
+                  src={
+                    dataTrainingState
+                      ? '/img/units/switch-disabled-off.png'
+                      : tempExpSettings[key]?.activated
+                        ? '/img/units/switch-active-on.png'
+                        : '/img/units/switch-active-off.png'
+                  }
+                  className={
+                    dataTrainingState
+                      ? expStyle.BetaFeatures__SwitchImg__disabled
+                      : expStyle.BetaFeatures__SwitchImg__active
+                  }
+                  onClick={() => {
+                    if (dataTrainingState) return;
+                    handleSwitchClick(key);
+                  }}
+                  alt=''
+                />
+              </div>
+              <div className={unitsStyle.Divider} />
+            </>
+          ))
+        }
+        {/* <div className={expStyle.BetaFeatures__Wrap}>
           <div className={expStyle.BetaFeatures__TextWrap}>
             <p className='h6 fc-gray-600'>{tempExpSettings?.detailedResponse?.title}</p>
             <div className='spacing-12' />
@@ -133,7 +163,7 @@ export const BetaFeatures = (props) => {
             }}
             alt=''
           />
-        </div>
+        </div> */}
       </div>
       <div className={agentStyle.AgentCustom__ButtonWrap__betaFeatures}>
         <button

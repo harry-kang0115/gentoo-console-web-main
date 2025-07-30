@@ -13,7 +13,7 @@ import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
 
-const Login = (props) => {
+const Login = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { trackEvent, identifyUser } = usePostHogTracking();
@@ -29,14 +29,6 @@ const Login = (props) => {
       i18n.changeLanguage(lang);
     }
   }, [lang]);
-
-  const handleInputId = (e) => {
-    setInputId(e.target.value);
-  };
-
-  const handleInputPW = (e) => {
-    setInputPW(e.target.value);
-  };
 
   const handleEnter = (key) => {
     if (key === 'Enter') {
@@ -93,16 +85,7 @@ const Login = (props) => {
           // Zendesk
           if (window.zE) {
             window.zE('messenger', 'loginUser',
-              /* function (callback) {
-                fetchJwtToken()
-                  .then(token => {
-                    callback(token)
-                  })
-                  .catch(error => {
-                    console.error('Failed to fetch new JWT:', error);
-                  });
-              }, */
-              (callback) => {
+              function (callback) {
                 callback(res.zendeskJwtToken);
               },
               function loginCallback(error) {
@@ -237,6 +220,7 @@ const Login = (props) => {
               >
                 <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
               </button>
+              <button onClick={() => {throw new Error("This is your first error!");}}>Break the world</button>
             </>
           }
         </div>
