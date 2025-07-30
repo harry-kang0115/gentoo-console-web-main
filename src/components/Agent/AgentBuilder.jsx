@@ -159,6 +159,7 @@ export const AgentBuilder = () => {
       trackEvent('guideline.updated', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
+        ...editingPrompt,
       });
 
       if (
