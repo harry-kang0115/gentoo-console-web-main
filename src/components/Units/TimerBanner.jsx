@@ -22,7 +22,9 @@ export const TimerBanner = (props) => {
     billingCycle: '',
   });
   const remainUsagePercentage =
-    (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100;
+    currentPlanStatus.totalAmount > 0
+      ? (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100
+      : 0;
   const usedPercentage = 100 - remainUsagePercentage;
 
   useEffect(() => {
