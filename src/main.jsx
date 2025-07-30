@@ -27,12 +27,11 @@ import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
 
 Sentry.init({
-  dsn: "https://fa0dda15da24dde6a6365a69b6f825a2@o4508521718939648.ingest.us.sentry.io/4509744325984256",
+  dsn: "https://b2fa5c7c4f784c4a92a5e879c0e46eff@o4508521718939648.ingest.us.sentry.io/4509744404037632",
   // Setting this option to true will send default PII data to Sentry.
   // For example, automatic IP address collection on events
   sendDefaultPii: true
 });
-
 const routes = [
   {
     path: '',

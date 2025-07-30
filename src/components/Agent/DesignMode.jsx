@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { useBlocker } from 'react-router-dom';
 import { postScript } from '../../apis/api/auth/api';
 import {
   fetchChatbotInfo,

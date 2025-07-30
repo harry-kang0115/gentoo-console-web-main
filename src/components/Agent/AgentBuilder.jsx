@@ -25,6 +25,7 @@ const INITIAL_EDITING_PROMPT = {
 export const AgentBuilder = () => {
   const { t } = useTranslation();
   const lang = localStorage.getItem('lang') || 'ko';
+  console.log('lang', lang);
   const { mode } = useOutletContext();
   const [externalKey, setExternalKey] = useState('');
   const [networkLog, setNetworkLog] = useState([]);

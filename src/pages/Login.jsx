@@ -207,6 +207,7 @@ const Login = () => {
               >
                 <p className='h6 fc-gray-800'>{t('login.tryDemo')}</p>
               </button>
+              <button onClick={() => {throw new Error("This is your first error!");}}>Break the world</button>
             </>
           }
         </div>

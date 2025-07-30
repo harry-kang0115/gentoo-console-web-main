@@ -69,20 +69,3 @@ export const chatBotInitSettings = {
     type: '',
   },
 };
-
-export const experimentInitSettings = {
-  detailedResponse: {
-    value: null,
-    activated: false,
-    title: '더 자세히 답변하기',
-    description:
-      '젠투의 기본 답변 길이를 3문장에서 최대 5문장으로 늘려, 더 풍부하고 자세한 답변을 제공하도록 하는 기능입니다',
-  },
-  customPrompt: {
-    value: null,
-    activated: false,
-    title: '커스텀 프롬프트 설정하기',
-    description:
-      '원하는 대화 스타일과 목적에 맞게 에이전트의 응답 방식을 설정하여 우리 쇼핑몰에 최적화된 에이전트를 만들어보세요',
-  },
-};

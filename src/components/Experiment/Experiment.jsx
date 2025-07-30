@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { unstable_useBlocker as useBlocker } from 'react-router-dom';
+import { useBlocker } from 'react-router-dom';
 import { fetchExperimentInfo } from '../../apis/services/create/api';
-import { experimentInitSettings } from '../../data/unitsData';
 import { usePreventClose } from '../../hooks/usePreventClose.js';
 import designModeStyle from '../../style/designMode.module.css';
 import expStyle from '../../style/experiment.module.css';
@@ -48,21 +47,9 @@ const Experiment = () => {
 
   useEffect(() => {
     fetchExperimentInfo(partnerId, chatbotId).then((res) => {
-      if (!res) {
-        const settings = experimentInitSettings;
-        updateExpSetting('detailedResponse', settings.detailedResponse);
-        updateExpSetting('customPrompt', settings.customPrompt);
-      } else {
-        if (!res.detailedResponse) {
-          res.detailedResponse = experimentInitSettings.detailedResponse;
-        }
-        if (!res.customPrompt) {
-          res.customPrompt = experimentInitSettings.customPrompt;
-        }
-        res.forEach((feature) => {
-          updateExpSetting(feature.key, feature);
-        });
-      }
+      res?.forEach((feature) => {
+        updateExpSetting(feature.key, feature);
+      });
     });
   }, []);
 
