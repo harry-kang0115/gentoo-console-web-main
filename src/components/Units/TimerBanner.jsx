@@ -22,8 +22,9 @@ export const TimerBanner = (props) => {
     billingCycle: '',
   });
   const remainUsagePercentage =
-    (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100;
-  const usedPercentage = 100 - remainUsagePercentage;
+    currentPlanStatus.totalAmount > 0
+      ? (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100
+      : 0;
 
   useEffect(() => {
     if (shopId) {
@@ -54,7 +55,7 @@ export const TimerBanner = (props) => {
           <div
             className={unitStyle.TimeProgress__Bar}
             style={{
-              width: `${usedPercentage}%`,
+              width: `${remainUsagePercentage}%`,
             }}
           />
         </div>
@@ -91,7 +92,6 @@ export const TimerBanner = (props) => {
             <TrialProgress
               setIsExp={setIsExp}
               remainUsagePercentage={remainUsagePercentage}
-              usedPercentage={usedPercentage}
             />
           </div>
         )}
@@ -101,7 +101,7 @@ export const TimerBanner = (props) => {
 };
 
 const TrialProgress = (props) => {
-  const { setIsExp, remainUsagePercentage, usedPercentage } = props;
+  const { setIsExp, remainUsagePercentage } = props;
   const [percentage, setPercentage] = useState();
   const [remainingDay, setRemainingDay] = useState();
   const expirationTime = sessionStorage.getItem('expirationTime');
@@ -158,7 +158,7 @@ const TrialProgress = (props) => {
             <div
               className={unitStyle.TimeProgress__Bar}
               style={{
-                width: `${usedPercentage}%`,
+                width: `${remainUsagePercentage}%`,
               }}
             />
           </div>

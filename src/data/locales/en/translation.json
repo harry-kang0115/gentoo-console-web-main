@@ -95,13 +95,16 @@
     },
     "trainingStatusBanner": {
       "none": {
-        "message": "Gentoo is training your product data. This may take up to 3 hours. Once training is complete, you’ll be able to chat about all your products."
+        "message": "Gentoo is training your product data. This may take up to 3 hours. Once training is complete, you’ll be able to chat about all your products.",
+        "shortMessage": "Training in progress"
       },
       "PREVIEW": {
-        "message": "The first category has finished training! Gentoo is now training the rest of your products so you can chat about even more items."
+        "message": "The first category has finished training! Gentoo is now training the rest of your products so you can chat about even more items.",
+        "shortMessage": "First category training completed"
       },
       "ALL": {
-        "message": "Gentoo has finished training! You can now chat about all your products."
+        "message": "Gentoo has finished training! You can now chat about all your products.",
+        "shortMessage": "Gentoo training completed"
       }
     }
   },

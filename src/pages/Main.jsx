@@ -26,7 +26,8 @@ const Main = () => {
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
   const [isLogin, setIsLogin] = useState(false);
-  const [clientWidth, setClientWidth] = useState(0);
+  const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [activeSubMenu, setActiveSubMenu] = useState(0);
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
@@ -200,20 +201,19 @@ const Main = () => {
     }
   }, [isLogin, tutorialStatus]);
 
-  // Handle window resize
   useEffect(() => {
-    if (partnerType === 'shopify' || partnerType === 'cafe24') {
-      const handleResize = () => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+      if (partnerType === 'shopify' || partnerType === 'cafe24') {
         calculateModalPosition();
-      };
+      }
+    };
 
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, []);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [partnerType]);
 
   useEffect(() => {
-    setClientWidth(document.getElementById('main-layout')?.clientWidth);
     if (adminRedirect) {
       sessionStorage.setItem('isInternalUser', 'true');
       postAdminRedirect(adminRedirect)
@@ -534,7 +534,7 @@ const Main = () => {
                 <ScrollToTop containerId='outlet-wrap' />
                 <Outlet
                   className={mainStyle.Main__Outlet}
-                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus }}
+                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus, windowWidth }}
                 />
               </div>
             </div>
