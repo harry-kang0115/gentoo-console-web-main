@@ -16,7 +16,6 @@ import { useTutorialStatusQuery } from '../apis/services/queries/tutorialQueries
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
-import TestTracking from '../components/TestTracking';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 
@@ -38,8 +37,16 @@ const Main = () => {
   const userAccessLevel = sessionStorage.getItem('l');
   const initializeState = sessionStorage.getItem('initializeState');
   const queryClient = useQueryClient();
-
-  // Tutorial modal positioning
+  const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
+    status: '',
+    categoryName: '',
+  });
+  const updateChatbotTrainStatus = (status, categoryName) => {
+    setChatbotTrainStatus({
+      status,
+      categoryName,
+    });
+  };
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
@@ -574,8 +581,10 @@ const Main = () => {
               <TopNav />
               <div className={mainStyle.Main__OutletWrap} id='outlet-wrap'>
                 <ScrollToTop containerId='outlet-wrap' />
-                <Outlet className={mainStyle.Main__Outlet} context={{ mode, shouldStartTour }}/>
-                {process.env.NODE_ENV === 'development' && <TestTracking />}
+                <Outlet
+                  className={mainStyle.Main__Outlet}
+                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus }}
+                />
               </div>
             </div>
           </div>
