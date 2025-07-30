@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
+import { useOutletContext } from 'react-router-dom';
 
 const BANNER_CLOSED_KEY = 'trainingStatusBannerClosed';
 
@@ -7,7 +8,9 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
   const { t } = useTranslation();
   const [isVisibleBanner, setIsVisibleBanner] = useState(true);
   const [isInitialized, setIsInitialized] = useState(false);
+  const { windowWidth } = useOutletContext() || {};
 
+  const clientWindowWidth = windowWidth || window.innerWidth;
   useEffect(() => {
     const isClosed = localStorage.getItem(BANNER_CLOSED_KEY) === 'true';
     setIsVisibleBanner(!isClosed);
@@ -25,19 +28,39 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
   const bannerConfig = {
     none: {
       message: t('agent.trainingStatusBanner.none.message'),
+      shortMessage: t('agent.trainingStatusBanner.none.shortMessage'),
     },
     PREVIEW: {
       message: t('agent.trainingStatusBanner.PREVIEW.message'),
+      shortMessage: t('agent.trainingStatusBanner.PREVIEW.shortMessage'),
       showCategory: true,
     },
     ALL: {
       message: t('agent.trainingStatusBanner.ALL.message'),
+      shortMessage: t('agent.trainingStatusBanner.ALL.shortMessage'),
       showCloseButton: true,
     },
   };
 
   const config = bannerConfig[status];
   if (!config) return null;
+
+  const shouldShowFullMessage = clientWindowWidth > 768;
+  const getDisplayMessage = () => {
+    if (shouldShowFullMessage) {
+      return config.message;
+    }
+    return config.shortMessage;
+  };
+
+  const getDisplayCategory = () => {
+    if (!config.showCategory) return null;
+
+    if (shouldShowFullMessage) {
+      return `(학습 카테고리: ${categoryName})`;
+    }
+    return `(${categoryName})`;
+  };
 
   return (
     <div
@@ -61,8 +84,8 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
         alt='agent-light-on'
         style={{ width: 20, height: 'auto', marginRight: 8 }}
       />
-      <p style={{ marginRight: '5px' }}>{config.message}</p>
-      {config.showCategory && <p style={{ fontWeight: 500 }}>(학습 카테고리: {categoryName})</p>}
+      <p style={{ marginRight: '5px' }}>{getDisplayMessage()}</p>
+      {config.showCategory && <p style={{ fontWeight: 500 }}>{getDisplayCategory()}</p>}
       {config.showCloseButton && (
         <button
           type='button'
