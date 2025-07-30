@@ -1,6 +1,5 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
@@ -9,11 +8,8 @@ import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../a
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
-  const { t } = useTranslation();
   const clickedButton = compProps.clickedButton;
   const setClickedButton = compProps.setClickedButton;
-  const avatarList = compProps.avatarList;
-  const selectedAvatarId = compProps.selectedAvatarId;
 
   const handleButtonClick = (id) => {
     const buttonId = id;
@@ -39,9 +35,7 @@ export const PosCustom = (props) => {
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const userAccessLevel = sessionStorage.getItem('l');
-  const initializeState = sessionStorage.getItem('initializeState');
   const setUnsavedChanges = compProps.setUnsavedChanges;
-  const navigate = useNavigate();
   const deployBtnDisabled = compProps.deployBtnDisabled;
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;
@@ -351,8 +345,8 @@ export const PosCustom = (props) => {
             <p className='h4 fc-white'>{t('designMode.save')}</p>
           </button>
         )}
-        {/* cafe24 배포 버튼 */}
-        {partnerType === 'cafe24' &&
+        {/* cafe24, godomall 배포 버튼 */}
+        {(partnerType === 'cafe24' || partnerType === 'godomall') &&
           (<button
             type='button'
             className={
@@ -373,7 +367,7 @@ export const PosCustom = (props) => {
           </button>
         )}
         {/* 일반 고객 배포 버튼 */}
-        {partnerType !== 'shopify' && partnerType !== 'shopifyTest' && partnerType !== 'cafe24' &&
+        {partnerType === 'gentoo' &&
           (
             <button
               type='button'

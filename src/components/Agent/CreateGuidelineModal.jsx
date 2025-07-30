@@ -26,9 +26,7 @@ export const CreateGuidelineModal = (props) => {
     updateEditingPrompt,
     isPromptModalOpen,
     closePromptModal,
-    updateGuildlineMutation,
     basicGuideline,
-    isAdminMode,
     setIsAdminMode,
   } = props;
   const { t } = useTranslation();
@@ -71,22 +69,6 @@ export const CreateGuidelineModal = (props) => {
         )
       }
     >
-      {/* {isEditingPrompt ? (
-        <GuidelineEditor
-          editingPrompt={editingPrompt}
-          setEditingPrompt={setEditingPrompt}
-          closePromptModal={closePromptModal}
-          updateGuildlineMutation={updateGuildlineMutation}
-          basicGuideline={basicGuideline}
-          isAdminMode={isAdminMode}
-        />
-      ) : (
-        <PromptTemplates
-          promptTemplates={promptTemplates}
-          updateEditingPrompt={updateEditingPrompt}
-          basicGuideline={basicGuideline}
-        />
-      )} */}
       <PromptTemplates
         promptTemplates={promptTemplates}
         updateEditingPrompt={updateEditingPrompt}
@@ -102,9 +84,7 @@ export const PromptTemplates = (props) => {
   const { promptTemplates, updateEditingPrompt, basicGuideline, closePromptModal, setIsAdminMode } = props;
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const basicPromptTemplates = promptTemplates?.filter(
-    (template) => template?.type === 'company' || template?.type === 'persona',
-  );
+
   const csPromptTemplates = promptTemplates?.filter((template) => template?.type === 'cs');
   const productPromptTemplates = promptTemplates?.filter(
     (template) => template?.type === 'product',
@@ -142,22 +122,6 @@ export const PromptTemplates = (props) => {
       <p className='h7 fc-gray-600'>{t('customPrompt.templateDesc')}</p>
       <div className='spacing-32' />
       <hr className='Divider' style={{ margin: '0 0 32px 0' }} />
-      {/* <div>
-        <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
-          기본
-        </p>
-        <div className={customPromptStyle.TemplateCardGrid}>
-          {basicPromptTemplates?.map((template, index) => (
-            <TemplateCard
-              key={index}
-              templateCode={template?.templateCode}
-              conditionText={template?.conditionText}
-              onClick={() => handleClickTemplate(template)}
-            />
-          ))}
-        </div>
-      </div> */}
-      {/* <div className='spacing-16' /> */}
       <div>
         <p className='h5 fc-gray-700' style={{ fontWeight: 700 }}>
           {t('customPrompt.conversationGuide')}

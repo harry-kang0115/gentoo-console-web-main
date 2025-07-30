@@ -714,10 +714,6 @@ export const FunnelChart = (props) => {
   useEffect(() => {
     if (data && Array.isArray(data[0].series.data)) {
       setSeries([{ ...data[0].series, name: t('dashboard.productFunnel') }]);
-      //setSeries([{name: '상품 탐색 퍼널', data: data[0].series.data}]);
-      /* setTimeout(() => {
-                setSeries([{...data[0].series, name: '상품 탐색 퍼널'}]);
-            }, 200); */
     }
   }, [data]);
 

@@ -99,23 +99,110 @@ export const getAccountInfo = async (partnerId) => {
   }
 };
 
-export const postScript = async (partnerId, chatbotId) => {
-  try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
-      {
-        shopNo: 1,
-        src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
-        displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
-        excludePath: [],
-      },
-      {
-        headers: {},
-      },
-    );
-    return response;
-  } catch (error) {
-    console.error(`Error while calling postScriptTest api: ${error}`);
+export const postScript = async (partnerId, chatbotId, partnerType) => {
+  if (partnerType === 'cafe24') {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+        {
+          shopNo: 1,
+          src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24.js`,
+          displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
+          excludePath: [],
+        },
+        {
+          headers: {},
+        },
+      );
+      return response;
+    } catch (error) {
+      console.error(`Error while calling postScriptTest api: ${error}`);
+    }
+  } else if (partnerType === 'godomall') {
+    try {   // page script: max 12 locations for godomall
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GODOMALL_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+        {
+          serviceName: 'Gentoo AI Concierge',
+          header: {
+            pc: "<></>",
+            mobile: "<></>",
+          },
+          footer: {
+            pc: "<></>",
+            mobile: "<></>",
+          },
+          page: [
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'INDEX',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'GOODS_LIST',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'GOODS_POPULATE',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'GOODS_VIEW',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'GOODS_SEARCH',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'ORDER_CART',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'ORDER',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'ORDER_END',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'MYPAGE_ORDER_LIST',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'MYPAGE_ORDER_VIEW',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'MEMBER_LOGIN',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+            {
+              pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+              location: 'MYPAGE_INDEX',
+              mobile: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
+            },
+          ],
+        },
+        {
+          headers: {},
+        },
+      );
+      return response;
+    } catch (error) {
+      console.error(`Error while calling postScriptTest api: ${error}`);
+    }
   }
 };
 

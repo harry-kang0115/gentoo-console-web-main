@@ -105,31 +105,18 @@ export const fetchExperimentInfo = async (partnerId, chatbotId) => {
 };
 
 export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
-  const detailedResponse = {
-    value: settings?.detailedResponse?.value,
-    activated: settings?.detailedResponse?.activated,
-  };
-  const customPrompt = {
-    value: settings?.customPrompt?.value,
-    activated: settings?.customPrompt?.activated,
-  };
-  const warningMessage = {
-    value: settings?.warningMessage?.value,
-    activated: settings?.warningMessage?.activated,
-  };
-  const askQuestion = {
-    value: settings?.askQuestion?.value,
-    activated: settings?.askQuestion?.activated,
-  };
+  const updatedSettings = Object.keys(settings).reduce((acc, key) => {
+    acc[key] = {
+      value: settings[key].value,
+      activated: settings[key].activated,
+    };
+    return acc;
+  }, {});
+
   try {
     const response = await axios.put(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_EXPERIMENT_ENDPOINT}/${partnerId}/${chatbotId}`,
-      {
-        detailedResponse,
-        customPrompt,
-        warningMessage,
-        askQuestion,
-      },
+      updatedSettings,
       {
         params: {
           partnerId: partnerId,

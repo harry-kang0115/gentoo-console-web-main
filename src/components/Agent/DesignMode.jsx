@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { unstable_useBlocker as useBlocker, useOutletContext } from 'react-router-dom';
+import { useBlocker, useOutletContext } from 'react-router-dom';
 import { postScript } from '../../apis/api/auth/api';
 import {
   fetchChatbotInfo,
@@ -108,9 +108,9 @@ const DesignMode = () => {
   };
 
   const sendQuery = () => {
-    if (partnerType === 'cafe24') {
+    if (partnerType === 'cafe24' || partnerType === 'godomall') {
       updateChatbotInfo(partnerId, initSettings, chatbotId);
-      postScript(partnerId, chatbotId).then((res) => {
+      postScript(partnerId, chatbotId, partnerType).then((res) => {
         if (res.status === 201) {
           setIsModalVisible(false);
 
@@ -198,7 +198,7 @@ const DesignMode = () => {
   }, []);
 
   useEffect(() => {
-    if (partnerType === 'cafe24') {
+    if (partnerType === 'cafe24' || partnerType === 'godomall') {
       if (Number(userAccessLevel) === 0) {
         if (isAllowedTrialDeploy) {
           setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
