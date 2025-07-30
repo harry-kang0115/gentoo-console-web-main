@@ -39,6 +39,7 @@ export const TRACKING_EVENTS = {
     COMPLETED: 'tutorial_completed',
   },
 };
+
 export const USER_PROPERTIES = {
   PARTNER_TYPE: 'partner_type',
   PLAN_TYPE: 'plan_type',
@@ -50,45 +51,65 @@ export const USER_PROPERTIES = {
   IS_INTERNAL_USER: 'is_internal_user',
   USER_EMAIL: 'user_email',
   USER_ROLE: 'user_role',
+  IS_PAID: 'is_paid',
 };
+
+// 평소에는 true로 두고, 개발 중 로깅이 너무 많을 때 false로 변경
+const ENABLE_TRACKING_IN_DEV = true; // 개발자가 제어하는 플래그
 
 export const usePostHogTracking = () => {
   const posthog = usePostHog();
   const lastTrackedPage = useRef(null);
   const lastTrackedTime = useRef(0);
-
   const checkIsInternalUser = () => {
-    return sessionStorage.getItem('isInternalUser') === 'true';
+    const isInternalUser = sessionStorage.getItem('isInternalUser');
+    if (isInternalUser !== null) {
+      return isInternalUser === 'true';
+    }
+
+    const internalOrigins = [
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'https://dev-console.gentooai.com',
+      'https://stage-console.gentooai.com',
+    ];
+    const isInternalOrigin = internalOrigins.includes(window.location.origin);
+    sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
+    return isInternalOrigin;
   };
+  
+  const isInternalUser = checkIsInternalUser();
 
-  const identifyUser = useCallback(
-    (userId, properties = {}) => {
-      if (!posthog) return;
+  const identifyUser = useCallback((userEmail, properties = {}) => {
+    if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
-      const userEmail = properties[USER_PROPERTIES.USER_EMAIL] || sessionStorage.getItem('email');
-      const isInternalUser = checkIsInternalUser();
-      posthog.identify(userId, {
-        [USER_PROPERTIES.PARTNER_TYPE]: sessionStorage.getItem('ptt'),
-        [USER_PROPERTIES.PLAN_TYPE]: sessionStorage.getItem('planType'),
-        [USER_PROPERTIES.ACCESS_LEVEL]: sessionStorage.getItem('l'),
-        [USER_PROPERTIES.SHOP_ID]: sessionStorage.getItem('sid'),
-        [USER_PROPERTIES.SHOP_NAME]: sessionStorage.getItem('shopName'),
-        [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
-        [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
-        [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
-        [USER_PROPERTIES.USER_EMAIL]: userEmail,
-        [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
-        ...properties,
-      });
-    },
-    [posthog],
-  );
+    const shopName = sessionStorage.getItem('shopName');
+    const shopId = sessionStorage.getItem('sid');
+    const personIdentifier = shopName || shopId;
+    const partnerType = sessionStorage.getItem('ptt');
+    const planType = sessionStorage.getItem('planType');
+    const accessLevel = sessionStorage.getItem('l');
+    const isPaid = Number(accessLevel) > 0;
+    posthog.identify(personIdentifier, {
+      [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
+      [USER_PROPERTIES.PLAN_TYPE]: planType,
+      [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel,
+      [USER_PROPERTIES.SHOP_ID]: shopId,
+      [USER_PROPERTIES.SHOP_NAME]: shopName,
+      [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
+      [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
+      [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
+      [USER_PROPERTIES.USER_EMAIL]: userEmail,
+      [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
+      [USER_PROPERTIES.IS_PAID]: isPaid,
+      ...properties,
+    });
+  }, [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser]);
 
   const trackEvent = useCallback(
     (eventName, properties = {}) => {
-      if (!posthog) return;
+      if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
-      const isInternalUser = checkIsInternalUser();
       const defaultProperties = {
         partner_type: sessionStorage.getItem('ptt'),
         partner_id: sessionStorage.getItem('ptid'),
@@ -109,17 +130,20 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [posthog],
+    [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser],
   );
 
   const trackPageView = useCallback(
     (pageName, properties = {}) => {
+      if (!ENABLE_TRACKING_IN_DEV) return;
+
       const now = Date.now();
       const pageKey = `${pageName}-${JSON.stringify(properties)}`;
 
       const isSamePage = lastTrackedPage.current === pageKey;
       const isWithinOneSecond = now - lastTrackedTime.current < 1000;
-      if (process.env.NODE_ENV === 'development' && isSamePage && isWithinOneSecond) {
+      
+      if (isSamePage && isWithinOneSecond) {
         console.log(`[PostHog] Skipping duplicate page view: ${pageName}`);
         return;
       }
@@ -132,19 +156,21 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [trackEvent],
+    [trackEvent, ENABLE_TRACKING_IN_DEV],
   );
 
   const trackError = useCallback(
     (error, context = {}) => {
-      trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+      if (!ENABLE_TRACKING_IN_DEV) return;
+      
+      trackEvent(TRACKING_EVENTS.error.OCCURRED, {
         error_message: error.message,
         error_stack: error.stack,
         error_name: error.name,
         ...context,
       });
     },
-    [trackEvent],
+    [trackEvent, ENABLE_TRACKING_IN_DEV],
   );
 
   return {

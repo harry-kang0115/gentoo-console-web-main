@@ -64,15 +64,9 @@ const Login = (props) => {
         } else {
           storeInitData(res);
           sessionStorage.setItem('email', inputId);
+          identifyUser(inputId);
           const partnerType = res.partnerType;
           const partnerId = res.partnerId;
-          
-          // 사용자 식별 및 로그인 성공 트래킹
-          identifyUser(partnerId, {
-            email: inputId,
-            partner_type: partnerType,
-            plan_type: res.planType,
-          });
           
           trackEvent(TRACKING_EVENTS.user.LOGIN, {
             login_method: 'email',

@@ -142,6 +142,10 @@ export const AgentBuilder = () => {
     updatedTourStatus.guideline = true;
     localStorage.setItem('gentoo_tour_done', JSON.stringify(updatedTourStatus));
     tourDriverRef.current?.destroy();
+    trackEvent('tour_finished', {
+      tour_type: 'agent_guideline',
+      step: 'FINISHED',
+    });
   };
 
   const updateGuidelineMutation = useMutation({
@@ -151,10 +155,10 @@ export const AgentBuilder = () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
 
-      // 가이드라인 업데이트 트래킹
-      trackEvent('guideline.updated', {
+      trackEvent('guideline_updated', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
+        ...variables.payload,
       });
 
       if (
