@@ -9,6 +9,32 @@ When configuring PostHog or any third-party library, **ALWAYS** follow this orde
 3. **Test the configuration** to ensure it works as expected
 4. **Document the source** with comments referencing the official docs
 
+## Environment-Specific Configuration
+
+### Development Environment
+```javascript
+// ✅ CORRECT: Development-optimized configuration
+options={{
+  debug: import.meta.env.MODE === 'development',
+  disable_session_recording: import.meta.env.MODE === 'development', // Prevent infinite loops
+  enable_recording_console_log: import.meta.env.MODE !== 'development', // Reduce console noise
+  autocapture: false, // Manual events only
+  capture_pageview: false, // Manual pageviews only
+}}
+```
+
+### Production Environment
+```javascript
+// ✅ CORRECT: Production configuration
+options={{
+  debug: false,
+  disable_session_recording: false, // Enable session recording for user behavior analysis
+  enable_recording_console_log: true, // Capture console logs for debugging
+  autocapture: false, // Manual events only
+  capture_pageview: false, // Manual pageviews only
+}}
+```
+
 ## PostHog-Specific Rules
 
 ### Configuration Options
@@ -16,14 +42,24 @@ When configuring PostHog or any third-party library, **ALWAYS** follow this orde
 - Never assume options exist based on other analytics tools
 - Always verify option names, types, and default values from official docs
 
+### Performance Optimization
+- **Session Recording**: Disable in development to prevent infinite loops and performance issues
+- **Console Log Recording**: Disable in development to reduce console noise
+- **Debug Mode**: Only enable in development for troubleshooting
+
+### Internal User Filtering
+- Always implement internal user detection for development/staging environments
+- Use `shouldTrack` pattern to conditionally send events
+- Store detection results in sessionStorage for performance
+
 ### Code Pattern
 ```javascript
-// ✅ CORRECT: Documented and verified options
+// ✅ CORRECT: Documented and verified options with environment awareness
 const posthogConfig = {
   // Reference: https://posthog.com/docs/libraries/js/config
   api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
   autocapture: false, // Verified in official docs
-  disable_session_recording: true, // Verified in official docs
+  disable_session_recording: import.meta.env.MODE === 'development', // Environment-aware
 };
 
 // ❌ INCORRECT: Assumed options without verification
@@ -40,6 +76,23 @@ Before using any PostHog option:
 - [ ] Option type and default value are verified
 - [ ] Option is tested in development environment
 - [ ] Source is documented with official docs URL
+- [ ] Environment-specific behavior is considered
+
+## Common Issues and Solutions
+
+### 1. RangeError: Maximum call stack size exceeded
+**Cause**: Session recording in development environment
+**Solution**: `disable_session_recording: import.meta.env.MODE === 'development'`
+
+### 2. Excessive console logs
+**Cause**: Debug mode and console log recording in development
+**Solution**: 
+- `debug: import.meta.env.MODE === 'development'`
+- `enable_recording_console_log: import.meta.env.MODE !== 'development'`
+
+### 3. Internal user data contamination
+**Cause**: Development/staging activities mixed with customer data
+**Solution**: Implement internal user detection and conditional event tracking
 
 ## General Third-Party Library Rules
 
@@ -52,6 +105,7 @@ Before using any PostHog option:
 ### Error Prevention
 - Never create configuration options based on assumptions
 - Never copy options from similar libraries without verification
+- Always consider environment-specific behavior
 - Always test configuration changes in development first
 - Use TypeScript when possible to catch invalid options at compile time
 

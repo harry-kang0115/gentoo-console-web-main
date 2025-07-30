@@ -142,6 +142,10 @@ export const AgentBuilder = () => {
     updatedTourStatus.guideline = true;
     localStorage.setItem('gentoo_tour_done', JSON.stringify(updatedTourStatus));
     tourDriverRef.current?.destroy();
+    trackEvent('tour_finished', {
+      tour_type: 'agent_guideline',
+      step: 'FINISHED',
+    });
   };
 
   const updateGuidelineMutation = useMutation({

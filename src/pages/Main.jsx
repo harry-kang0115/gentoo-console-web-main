@@ -17,9 +17,11 @@ import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
+import { usePostHogTracking } from '../hooks/usePostHogTracking';
 
 const Main = () => {
   const { t } = useTranslation();
+  const { identifyUser } = usePostHogTracking();
   const navigate = useNavigate();
   const location = useLocation();
   const pathname = window.location.pathname;
@@ -230,6 +232,8 @@ const Main = () => {
         .then((res) => {
           storeInitData(res);
           setIsLogin(true);
+          identifyUser(res.email);
+
           if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
             queryClient
               .fetchQuery({
