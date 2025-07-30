@@ -1,17 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import '../../style/driverCustom.css';
 import { TOUR_CONFIG, TOUR_STEPS } from './constants/tourConfig';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const AgentTour = ({
   sendPostMessageToChatPreview,
-  // setIsSpotlightActive,
   shouldAutoStart = false,
   tourRef,
   currentStepRef,
   onFinishTour,
 }) => {
+  const { trackEvent } = usePostHogTracking();
+  const hasTrackedFirstStep = useRef(false);
+
   const handleChatPreviewMessage = (e) => {
     if (e.origin !== TOUR_CONFIG.CHAT_PREVIEW_ORIGIN) return;
 
@@ -59,15 +62,27 @@ const AgentTour = ({
           sendPostMessageToChatPreview('sendSampleText');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current.destroy();
+          trackEvent('tour_step_completed', {
+            tour_type: 'agent_guideline',
+            step: 'SEND_SAMPLE_TEXT',
+          });
           break;
         case 1:
           sendPostMessageToChatPreview('enterGentooRequest');
           currentStepRef.current = tourRef.current.getActiveIndex();
           tourRef.current?.drive(currentStepRef.current + 1);
+          trackEvent('tour_step_completed', {
+            tour_type: 'agent_guideline',
+            step: 'ENTER_GENTOO_REQUEST',
+          });
           break;
         case 3:
           sendPostMessageToChatPreview('enterGentooFeedback');
           tourRef.current.destroy();
+          trackEvent('tour_step_completed', {
+            tour_type: 'agent_guideline',
+            step: 'ENTER_GENTOO_FEEDBACK',
+          });
           break;
         default:
           break;
@@ -93,6 +108,14 @@ const AgentTour = ({
 
     tourRef.current = tour;
     tour.drive();
+
+    if (!hasTrackedFirstStep.current) {
+      trackEvent('tour_started', {
+        tour_type: 'agent_guideline',
+        step: 'STARTED',
+      });
+      hasTrackedFirstStep.current = true;
+    }
   };
 
   return null;
