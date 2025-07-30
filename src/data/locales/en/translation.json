@@ -98,6 +98,17 @@
       "title": "Experience period has ended",
       "subText1": "You can activate the agent",
       "subText2": "by clicking the 'Start Subscription' button"
+    },
+    "trainingStatusBanner": {
+      "none": {
+        "message": "Gentoo is training your product data. This may take up to 3 hours. Once training is complete, you’ll be able to chat about all your products."
+      },
+      "PREVIEW": {
+        "message": "The first category has finished training! Gentoo is now training the rest of your products so you can chat about even more items."
+      },
+      "ALL": {
+        "message": "Gentoo has finished training! You can now chat about all your products."
+      }
     }
   },
   "preview": {
@@ -331,6 +342,7 @@
         "paid": {
           "title": "Apply changes to your store?",
           "subText": "If you don't apply the changes, your work will not be saved.",
+          "subTextBeforeFinalPreview": "Gentoo will be applied to your store after completing the first training. We will guide you separately when all additional training is completed.",
           "confirmText": "Yes, deploy",
           "cancelText": "No"
         },
