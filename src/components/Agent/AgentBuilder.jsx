@@ -5,7 +5,6 @@ import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import agentStyle from '../../style/agent.module.css';
 import GuidelineContainer from './GuidelineContainer';
-import Onboarding from '../Units/Onboarding';
 import { CreateGuidelineModal } from './CreateGuidelineModal';
 import { fetchGuildlines, updateGuidelines, deleteGuildlines } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
@@ -39,9 +38,7 @@ export const AgentBuilder = () => {
   const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
   const { mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus } = useOutletContext();
-  const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
-  const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
   const [editingPrompt, setEditingPrompt] = useState(INITIAL_EDITING_PROMPT);
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false);
@@ -50,17 +47,11 @@ export const AgentBuilder = () => {
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
-  
 
-  if (isOnboardingDone === null) {
-    sessionStorage.setItem('onboard', true);
-    setIsOnboardingEnable(true);
-  }
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const initializeState = sessionStorage.getItem('initializeState');
   const isExpired = JSON.parse(sessionStorage.getItem('isExp'));
-  const isDeployed = JSON.parse(sessionStorage.getItem('isDeployed'));
 
   useEffect(() => {
     const fetchTrainStatus = async () => {
@@ -442,9 +433,6 @@ export const AgentBuilder = () => {
             isAdminMode={isAdminMode}
             setIsAdminMode={setIsAdminMode}
           />
-        )}
-        {isOnboardingEnable && !isDeployed && partnerType === 'gentoo' && (
-          <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
         )}
       </div>
     </div>

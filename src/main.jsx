@@ -1,7 +1,6 @@
 import ReactDOM from 'react-dom/client';
 import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
-import { Provider } from 'react-redux';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
@@ -13,14 +12,12 @@ import { TestRedirectFail, TestRedirectSuccess } from './components/Plans/TestRe
 import Billing from './components/Setting/Billing.jsx';
 import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
-import CompTest from './pages/CompTest.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Login from './pages/Login.jsx';
 import Main from './pages/Main.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
 import Transaction from './pages/Transaction.jsx';
-import store from './redux/store.js';
 import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
@@ -28,7 +25,14 @@ import RedirectShopify from './pages/RedirectShopify.jsx';
 import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
+import * as Sentry from '@sentry/react';
 
+Sentry.init({
+  dsn: "https://b2fa5c7c4f784c4a92a5e879c0e46eff@o4508521718939648.ingest.us.sentry.io/4509744404037632",
+  // Setting this option to true will send default PII data to Sentry.
+  // For example, automatic IP address collection on events
+  sendDefaultPii: true
+});
 const routes = [
   {
     path: '',
@@ -103,10 +107,6 @@ const routes = [
     element: <Signup />,
   },
   {
-    path: 'test',
-    element: <CompTest />,
-  },
-  {
     path: 'reset',
     element: <PasswordReset />,
   },
@@ -139,7 +139,7 @@ root.render(
       enable_recording_console_log: import.meta.env.MODE !== 'development', // 개발 환경에서는 콘솔 로그 녹화 비활성화
     }}
   >
-    <Provider store={store}>
+    <Sentry.ErrorBoundary>
       <I18nProvider>
         <TanStackQueryProvider>
           <GlobalToastProvider>
@@ -147,7 +147,7 @@ root.render(
           </GlobalToastProvider>
         </TanStackQueryProvider>
       </I18nProvider>
-    </Provider>
+      </Sentry.ErrorBoundary>
   </PostHogProvider>,
 );
 

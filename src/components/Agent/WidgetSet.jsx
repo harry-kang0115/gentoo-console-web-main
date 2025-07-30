@@ -1,6 +1,5 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import agentStyle from '../../style/agent.module.css';
 import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
@@ -9,11 +8,8 @@ import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../a
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
-  const { t } = useTranslation();
   const clickedButton = compProps.clickedButton;
   const setClickedButton = compProps.setClickedButton;
-  const avatarList = compProps.avatarList;
-  const selectedAvatarId = compProps.selectedAvatarId;
 
   const handleButtonClick = (id) => {
     const buttonId = id;
@@ -39,9 +35,7 @@ export const PosCustom = (props) => {
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const userAccessLevel = sessionStorage.getItem('l');
-  const initializeState = sessionStorage.getItem('initializeState');
   const setUnsavedChanges = compProps.setUnsavedChanges;
-  const navigate = useNavigate();
   const deployBtnDisabled = compProps.deployBtnDisabled;
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;

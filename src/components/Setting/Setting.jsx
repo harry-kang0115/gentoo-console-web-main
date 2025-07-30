@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import mainStyle from '../../style/pages/main.module.css';
 import unitStyle from '../../style/units.module.css';
 import { TopNav } from '../Main/TopNav';
@@ -12,15 +12,12 @@ const Setting = () => {
   const { t } = useTranslation();
   const { trackPageView } = usePostHogTracking();
   const navigate = useNavigate();
-  const location = useLocation();
   const pathname = window.location.pathname;
   const [activeSubMenu, setActiveSubMenu] = useState(null);
-  const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
   const userAccessLevel = sessionStorage.getItem('l');
   const lang = localStorage.getItem('lang');
   const { hideLoadingToast, isLoadingToastVisible } = useGlobalToast();
-  const initializeState = sessionStorage.getItem('initializeState');
 
   useEffect(() => {
     trackPageView?.('setting');

@@ -18,12 +18,6 @@
     "passwordWarning": "8-16 characters, only letters, numbers, and special characters are allowed",
     "passwordConfirmWarning": "Passwords do not match"
   },
-  "onboarding": {
-    "guideTitle": "How to Get Started with Gentoo",
-    "goToConsole": "Explore the Console",
-    "goToAgent": "Use Gentoo Agent",
-    "goToDeploy": "Go to Deploy Gentoo Agent"
-  },
   "tutorial": {
     "modal": {
       "title": "You're on your way!",

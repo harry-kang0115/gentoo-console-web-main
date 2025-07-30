@@ -610,16 +610,17 @@ const TutorialPage = () => {
             }}
           />
         </div>
-      )}
-      {isToastVisible && (
-        <Toast
-          status={'warning'}
-          message={t('general.toast.trainingError')}
-          isLinkable={false}
-          isVisible={isToastVisible}
-          setIsVisible={setIsToastVisible}
-        />
-      )}
+      )
+    }
+    {isToastVisible && (
+      <Toast
+        status={'warning'}
+        message={t('general.toast.trainingError')}
+        isLinkable={false}
+        isVisible={isToastVisible}
+        setIsVisible={setIsToastVisible}
+      />
+    )}
     </>
   );
 };
