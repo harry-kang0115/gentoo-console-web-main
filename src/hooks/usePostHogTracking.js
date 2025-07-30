@@ -54,11 +54,13 @@ export const USER_PROPERTIES = {
   IS_PAID: 'is_paid',
 };
 
+// 평소에는 true로 두고, 개발 중 로깅이 너무 많을 때 false로 변경
+const ENABLE_TRACKING_IN_DEV = true; // 개발자가 제어하는 플래그
+
 export const usePostHogTracking = () => {
   const posthog = usePostHog();
   const lastTrackedPage = useRef(null);
   const lastTrackedTime = useRef(0);
-  const isDevelopment = import.meta.env.MODE === 'development';
   const checkIsInternalUser = () => {
     const isInternalUser = sessionStorage.getItem('isInternalUser');
     if (isInternalUser !== null) {
@@ -75,11 +77,11 @@ export const usePostHogTracking = () => {
     sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
     return isInternalOrigin;
   };
-  const isInternalUser = checkIsInternalUser();  
-  const shouldTrack = !isInternalUser && !isDevelopment;
+  
+  const isInternalUser = checkIsInternalUser();
 
   const identifyUser = useCallback((userEmail, properties = {}) => {
-    if (!posthog || !shouldTrack) return;
+    if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
     const shopName = sessionStorage.getItem('shopName');
     const shopId = sessionStorage.getItem('sid');
@@ -102,11 +104,11 @@ export const usePostHogTracking = () => {
       [USER_PROPERTIES.IS_PAID]: isPaid,
       ...properties,
     });
-  }, [posthog, shouldTrack, isInternalUser]);
+  }, [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser]);
 
   const trackEvent = useCallback(
     (eventName, properties = {}) => {
-      if (!posthog || !shouldTrack) return;
+      if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
       const defaultProperties = {
         partner_type: sessionStorage.getItem('ptt'),
@@ -128,12 +130,12 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [posthog, shouldTrack, isInternalUser],
+    [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser],
   );
 
   const trackPageView = useCallback(
     (pageName, properties = {}) => {
-      if (!shouldTrack) return;
+      if (!ENABLE_TRACKING_IN_DEV) return;
 
       const now = Date.now();
       const pageKey = `${pageName}-${JSON.stringify(properties)}`;
@@ -141,7 +143,7 @@ export const usePostHogTracking = () => {
       const isSamePage = lastTrackedPage.current === pageKey;
       const isWithinOneSecond = now - lastTrackedTime.current < 1000;
       
-      if (isDevelopment && isSamePage && isWithinOneSecond) {
+      if (isSamePage && isWithinOneSecond) {
         console.log(`[PostHog] Skipping duplicate page view: ${pageName}`);
         return;
       }
@@ -154,12 +156,12 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [trackEvent, shouldTrack, isDevelopment],
+    [trackEvent, ENABLE_TRACKING_IN_DEV],
   );
 
   const trackError = useCallback(
     (error, context = {}) => {
-      if (!shouldTrack) return;
+      if (!ENABLE_TRACKING_IN_DEV) return;
       
       trackEvent(TRACKING_EVENTS.error.OCCURRED, {
         error_message: error.message,
@@ -168,7 +170,7 @@ export const usePostHogTracking = () => {
         ...context,
       });
     },
-    [trackEvent, shouldTrack],
+    [trackEvent, ENABLE_TRACKING_IN_DEV],
   );
 
   return {
