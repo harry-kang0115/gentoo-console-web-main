@@ -155,10 +155,10 @@ export const AgentBuilder = () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
 
-      // 가이드라인 업데이트 트래킹
-      trackEvent('guideline.updated', {
+      trackEvent('guideline_updated', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
+        ...variables.payload,
       });
 
       if (
