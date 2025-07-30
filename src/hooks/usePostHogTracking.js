@@ -39,6 +39,7 @@ export const TRACKING_EVENTS = {
     COMPLETED: 'tutorial_completed',
   },
 };
+
 export const USER_PROPERTIES = {
   PARTNER_TYPE: 'partner_type',
   PLAN_TYPE: 'plan_type',
@@ -57,20 +58,29 @@ export const usePostHogTracking = () => {
   const posthog = usePostHog();
   const lastTrackedPage = useRef(null);
   const lastTrackedTime = useRef(0);
-
+  const isDevelopment = import.meta.env.MODE === 'development';
   const checkIsInternalUser = () => {
-    let isInternalUser = sessionStorage.getItem('isInternalUser');
-    // 개발 origin 추가 필요
-    if (isInternalUser === null) {
-      isInternalUser = 'false';
+    const isInternalUser = sessionStorage.getItem('isInternalUser');
+    if (isInternalUser !== null) {
+      return isInternalUser === 'true';
     }
-    return isInternalUser === 'true';
+
+    const internalOrigins = [
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'https://dev-console.gentooai.com',
+      'https://stage-console.gentooai.com',
+    ];
+    const isInternalOrigin = internalOrigins.includes(window.location.origin);
+    sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
+    return isInternalOrigin;
   };
+  const isInternalUser = checkIsInternalUser();  
+  const shouldTrack = !isInternalUser && !isDevelopment;
 
   const identifyUser = useCallback((userEmail, properties = {}) => {
-    if (!posthog) return;
+    if (!posthog || !shouldTrack) return;
 
-    const isInternalUser = checkIsInternalUser();
     const shopName = sessionStorage.getItem('shopName');
     const shopId = sessionStorage.getItem('sid');
     const personIdentifier = shopName || shopId;
@@ -78,7 +88,6 @@ export const usePostHogTracking = () => {
     const planType = sessionStorage.getItem('planType');
     const accessLevel = sessionStorage.getItem('l');
     const isPaid = Number(accessLevel) > 0;
-
     posthog.identify(personIdentifier, {
       [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
       [USER_PROPERTIES.PLAN_TYPE]: planType,
@@ -93,13 +102,12 @@ export const usePostHogTracking = () => {
       [USER_PROPERTIES.IS_PAID]: isPaid,
       ...properties,
     });
-  }, [posthog]);
+  }, [posthog, shouldTrack, isInternalUser]);
 
   const trackEvent = useCallback(
     (eventName, properties = {}) => {
-      if (!posthog) return;
+      if (!posthog || !shouldTrack) return;
 
-      const isInternalUser = checkIsInternalUser();
       const defaultProperties = {
         partner_type: sessionStorage.getItem('ptt'),
         partner_id: sessionStorage.getItem('ptid'),
@@ -120,17 +128,20 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [posthog],
+    [posthog, shouldTrack, isInternalUser],
   );
 
   const trackPageView = useCallback(
     (pageName, properties = {}) => {
+      if (!shouldTrack) return;
+
       const now = Date.now();
       const pageKey = `${pageName}-${JSON.stringify(properties)}`;
 
       const isSamePage = lastTrackedPage.current === pageKey;
       const isWithinOneSecond = now - lastTrackedTime.current < 1000;
-      if (process.env.NODE_ENV === 'development' && isSamePage && isWithinOneSecond) {
+      
+      if (isDevelopment && isSamePage && isWithinOneSecond) {
         console.log(`[PostHog] Skipping duplicate page view: ${pageName}`);
         return;
       }
@@ -143,19 +154,21 @@ export const usePostHogTracking = () => {
         ...properties,
       });
     },
-    [trackEvent],
+    [trackEvent, shouldTrack, isDevelopment],
   );
 
   const trackError = useCallback(
     (error, context = {}) => {
-      trackEvent(TRACKING_EVENTS.ERROR_OCCURRED, {
+      if (!shouldTrack) return;
+      
+      trackEvent(TRACKING_EVENTS.error.OCCURRED, {
         error_message: error.message,
         error_stack: error.stack,
         error_name: error.name,
         ...context,
       });
     },
-    [trackEvent],
+    [trackEvent, shouldTrack],
   );
 
   return {
