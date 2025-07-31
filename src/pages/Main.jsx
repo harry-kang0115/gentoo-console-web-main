@@ -17,6 +17,7 @@ import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { fetchChatbotInfo, fetchTrainCategoryName, fetchTrainType } from '../apis/services/create/api';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -45,6 +46,37 @@ const Main = () => {
       categoryName,
     });
   };
+  useEffect(() => {
+    const fetchTrainStatus = async () => {
+      try {
+        const chatbotId = sessionStorage.getItem('cbid');
+        const res = await fetchChatbotInfo(partnerId, chatbotId);
+
+        if (!res?.dataId) {
+          updateChatbotTrainStatus('none', '');
+          return;
+        }
+
+        const [trainType, trainCategory] = await Promise.all([
+          fetchTrainType(res.dataId),
+          fetchTrainCategoryName(res.dataId),
+        ]);
+        if (trainType && trainCategory) {
+          const categoryName = Array.isArray(trainCategory.categoryName)
+            ? trainCategory.categoryName[0]
+            : typeof trainCategory.categoryName === 'string' &&
+                trainCategory.categoryName.startsWith('[')
+              ? JSON.parse(trainCategory.categoryName)[0]
+              : trainCategory.categoryName;
+          updateChatbotTrainStatus(trainType, categoryName);
+        }
+      } catch (error) {
+        console.error('Error fetching train status:', error);
+      }
+    };
+
+    fetchTrainStatus();
+  }, [partnerId]);
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
