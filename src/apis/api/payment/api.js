@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const requestPayment = async (amount, shopId, itemName) => {
   try {
@@ -15,6 +17,7 @@ export const requestPayment = async (amount, shopId, itemName) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestPayment api: ${error}`);
   }
 };
@@ -35,6 +38,7 @@ export const postPaymentConfirm = async (shopId, paymentKey, orderId, amount) =>
     );
     return response;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postPaymentConfirm api: ${error}`);
   }
 };
@@ -52,6 +56,7 @@ export const requestBillingCustomerKey = async (shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestBillingCustomerKey api: ${error}`);
   }
 };
@@ -72,6 +77,7 @@ export const requestBillingKey = async (shopId, authKey, customerKey, billingTyp
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestBillingKey api: ${error}`);
   }
 };
@@ -94,8 +100,8 @@ export const requestOrder = async (
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestOrder api: ${error}`);
-    throw new Error('requestOrder api error');
   }
 };
 
@@ -109,6 +115,7 @@ export const getBillingHistory = async (shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getBillingHistory api: ${error}`);
   }
 };
@@ -120,6 +127,7 @@ export const getRefundAmount = async (shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getRefundAmount api: ${error}`);
   }
 };
@@ -139,25 +147,7 @@ export const getCalculatedOrderInfo = async (shopId, planType, billingCycle) => 
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCalculatedOrderInfo api: ${error}`);
   }
 };
-
-// export const requestBillingKeyReplace = async (shopId, authKey, customerKey) => {
-//   try {
-//     const response = await axios.post(
-//       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key/replace`,
-//       {
-//         shopId: shopId,
-//         authKey: authKey,
-//         customerKey: customerKey,
-//       },
-//       {
-//         headers: {},
-//       },
-//     );
-//     return response.data;
-//   } catch (error) {
-//     console.error(`Error while calling requestBillingKeyReplace api: ${error}`);
-//   }
-// };

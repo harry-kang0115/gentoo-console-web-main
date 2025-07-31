@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const signup = async (
   inputList,
@@ -46,25 +48,12 @@ export const signup = async (
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling signup api: ${error}`);
   }
 };
 
 export const login = async (email, password) => {
-  // temp code before GENT-968
-  if (email === 'selentest@email.com') {
-    return {
-      randomId: 'selentest',
-      clientId: 'test',
-      accessLevel: 4,
-      chatbotList: [
-        {
-          chatbotName: 'test',
-          chatbotId: 1,
-        },
-      ],
-    };
-  }
   // og code part for login
   try {
     const response = await axios.post(
@@ -79,8 +68,8 @@ export const login = async (email, password) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling login api: ${error}`);
-    throw error.response.data.message;
   }
 };
 
@@ -95,6 +84,7 @@ export const getAccountInfo = async (partnerId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccountInfo api: ${error}`);
   }
 };
@@ -116,6 +106,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
       );
       return response;
     } catch (error) {
+      !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
     }
   } else if (partnerType === 'godomall') {
@@ -201,6 +192,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
       );
       return response;
     } catch (error) {
+      !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
     }
   }
@@ -218,6 +210,7 @@ export const getScript = async (partnerId) => {
       },
     );
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getScript api: ${error}`);
   }
 };
@@ -234,6 +227,7 @@ export const getAccessCode = async (email) => {
       },
     );
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccessCode API: ${error}`);
   }
 };
@@ -252,8 +246,8 @@ export const postAccessCode = async (email, accessCode) => {
     );
     return response.status;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postAccessCode API: ${error}`);
-    throw error.response.data.message;
   }
 };
 
@@ -272,8 +266,8 @@ export const postNewPassword = async (email, accessCode, password) => {
     );
     return response.status;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postNewPassword API: ${error}`);
-    throw error.response.data.message;
   }
 };
 
@@ -290,6 +284,7 @@ export const postAdminRedirect = async (token) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postAdminRedirect API: ${error}`);
   }
 };
@@ -308,6 +303,7 @@ export const getShopifyRedirectLoginToken = async (token, appName) => {
     );
     return response.data.url;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getShopifyRedirectLoginToken API: ${error}`);
   }
 };
@@ -325,6 +321,7 @@ export const postShopifyRedirect = async (token) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postShopifyRedirect API: ${error}`);
   }
 };

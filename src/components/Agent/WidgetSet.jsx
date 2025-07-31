@@ -5,6 +5,7 @@ import widgetStyle from '../../style/units.module.css';
 import { PositionRangeInput } from '../Units/CustomSet';
 import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
+import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
@@ -43,7 +44,7 @@ export const PosCustom = (props) => {
   const { t } = useTranslation();
 
   // tutorial status check & update
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
@@ -367,7 +368,7 @@ export const PosCustom = (props) => {
           </button>
         )}
         {/* 일반 고객 배포 버튼 */}
-        {partnerType === 'gentoo' &&
+        {(partnerType === 'gentoo' || partnerType === 'fastfive') &&
           (
             <button
               type='button'

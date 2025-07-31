@@ -4,6 +4,7 @@ import { getAccountInfo } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const Transaction = () => {
   const queryString = window.location.search;
@@ -39,7 +40,7 @@ const Transaction = () => {
       getAccountInfo(partnerId)
         .then((res) => {
           storeInitData(res);
-          if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+          if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
             queryClient.fetchQuery({
               queryKey: ['tutorialStatus', partnerId],
               queryFn: () => getTutorialStatus(partnerId),
