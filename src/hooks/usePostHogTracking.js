@@ -60,23 +60,25 @@ const ENABLE_TRACKING_IN_DEV = true; // 개발자가 제어하는 플래그
 export const usePostHogTracking = () => {
   const posthog = usePostHog();
   const checkIsInternalUser = () => {
-    const isInternalUser = localStorage.getItem('isInternalUser');
-    if (isInternalUser === 'true') {
-      return true;
-    }
-    if (isInternalUser === 'false') {
-      return false;
-    }
-
     const internalOrigins = [
       'http://localhost:3000',
       'http://localhost:5173',
       'https://dev-console.gentooai.com',
       'https://stage-console.gentooai.com',
     ];
+
     const isInternalOrigin = internalOrigins.includes(window.location.origin);
-    localStorage.setItem('isInternalUser', isInternalOrigin.toString());
-    return isInternalOrigin;
+    if (isInternalOrigin) {
+      localStorage.setItem('isInternalUser', 'true');
+      return true;
+    }
+
+    const isInternalUser = localStorage.getItem('isInternalUser');
+    if (isInternalUser === 'true') {
+      return true;
+    }
+
+    return false;
   };
 
   const isInternalUser = checkIsInternalUser();
