@@ -271,7 +271,9 @@ export const GreetingInput = (props) => {
 
 export const ExamplesInput = (props) => {
   const { chatbotTrainStatus } = useOutletContext();
+  console.log('chatbotTrainStatus', chatbotTrainStatus);
   const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
+  console.log('isFinalPreviewTrained', isFinalPreviewTrained);
   const { initExamples, updateSetting, partnerId, setIsNoticeBannerVisible, setPreviewState } =
     props;
   const [examples, setExamples] = useState(
