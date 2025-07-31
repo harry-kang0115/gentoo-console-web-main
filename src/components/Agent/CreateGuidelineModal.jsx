@@ -4,8 +4,8 @@ import AddButton from '../Units/AddButton';
 import Modal from '../Units/Modal';
 import { TEMPLATE_ICON_MAP } from '../../data/promptData';
 import {
-  fetchGuildlineTemplates,
-  fetchGuildlineTemplateDetail,
+  fetchGuidelineTemplates,
+  fetchGuidelineTemplateDetail,
 } from '../../apis/api/guildlines/api';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -35,7 +35,7 @@ export const CreateGuidelineModal = (props) => {
   const [promptTemplates, setPromptTemplates] = useState([DEFAULT_TEMPLATE]);
   useEffect(() => {
     const fetchTemplates = async () => {
-      const response = await fetchGuildlineTemplates();
+      const response = await fetchGuidelineTemplates();
       setPromptTemplates(response);
     };
     fetchTemplates();
@@ -91,7 +91,7 @@ export const PromptTemplates = (props) => {
   );
 
   const handleClickTemplate = async (template) => {
-    const templateData = await fetchGuildlineTemplateDetail(template.templateCode);
+    const templateData = await fetchGuidelineTemplateDetail(template.templateCode);
     const isBasicGuidelineClicked =
       templateData?.type === 'company' || templateData?.type === 'persona';
     handleSendGuidelineUpdate(templateData);
