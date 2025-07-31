@@ -3,19 +3,22 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 
+const isProdBuild = process.env.VERCEL_ENV === 'production';
+
 export default defineConfig({
   plugins: [
     react(),
-    sentryVitePlugin({
-      // Vercel이 주입한 환경 변수를 그대로 사용
-      org:    process.env.SENTRY_ORG,
-      project:process.env.SENTRY_PROJECT,
-      authToken: process.env.SENTRY_AUTH_TOKEN,
-      release: process.env.VERCEL_GIT_COMMIT_SHA,
-      sourcemaps: { assets: './build/assets/**' },
-      cleanArtifacts: true          // 업로드 후 .map 파일 삭제
-    }),
-  ],
+    isProdBuild &&
+      sentryVitePlugin({
+        // Vercel이 주입한 환경 변수를 그대로 사용
+        org:    process.env.SENTRY_ORG,
+        project:process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        release: process.env.VERCEL_GIT_COMMIT_SHA,
+        sourcemaps: { assets: './build/assets/**' },
+        cleanArtifacts: true          // 업로드 후 .map 파일 삭제
+      }),
+  ].filter(Boolean),
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
@@ -23,7 +26,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'build',
-    sourcemap: 'hidden',
+    sourcemap: isProdBuild ? 'hidden' : false,  // preview·dev에선 .map 생략
   },
   server: {
     port: 5173,
