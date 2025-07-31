@@ -295,6 +295,20 @@ const DesignMode = () => {
     }
   };
 
+  const getDeployConfirmModalSubText = (status) => {
+    if (status === 'ALL') {
+      return t(`${deployConfirmModalType}.subText`);
+    }
+    if (status === 'PREVIEW') {
+      return t(`${deployConfirmModalType}.subTextBeforeFinalPreview`, {
+        categoryName: chatbotTrainStatus.categoryName,
+      });
+    }
+    if (status === 'NONE') {
+      return t(`${deployConfirmModalType}.subTextBeforeFirstPreview`);
+    }
+  };
+
   return (
     <div className={designModeStyle.DesignMode__Wrap}>
       {blocker.state === 'blocked' && (
@@ -317,11 +331,7 @@ const DesignMode = () => {
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
               title={t(`${deployConfirmModalType}.title`)}
-              subText={
-                isFinalPreviewTrained
-                  ? t(`${deployConfirmModalType}.subText`)
-                  : t(`${deployConfirmModalType}.subTextBeforeFinalPreview`)
-              }
+              subText={getDeployConfirmModalSubText(chatbotTrainStatus.status)}
               submitFunc={() => {
                 if (deployConfirmModalType.includes('free')) {
                   navigate('/setting/plans');
