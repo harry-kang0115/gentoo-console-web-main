@@ -26,7 +26,7 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
   if (!status || !isVisibleBanner) return null;
 
   const bannerConfig = {
-    none: {
+    NONE: {
       message: t('agent.trainingStatusBanner.none.message'),
       shortMessage: t('agent.trainingStatusBanner.none.shortMessage'),
     },

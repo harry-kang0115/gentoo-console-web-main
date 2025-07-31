@@ -53,7 +53,7 @@ const Main = () => {
         const res = await fetchChatbotInfo(partnerId, chatbotId);
 
         if (!res?.dataId) {
-          updateChatbotTrainStatus('none', '');
+          updateChatbotTrainStatus('NONE', '');
           return;
         }
 
