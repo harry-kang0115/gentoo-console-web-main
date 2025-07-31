@@ -46,9 +46,12 @@
 ### 내부 사용자 판별 로직
 ```javascript
 const checkIsInternalUser = () => {
-  const isInternalUser = sessionStorage.getItem('isInternalUser');
-  if (isInternalUser !== null) {
-    return isInternalUser === 'true';
+  const isInternalUser = localStorage.getItem('isInternalUser');
+  if (isInternalUser === 'true') {
+    return true;
+  }
+  if (isInternalUser === 'false') {
+    return false;
   }
 
   const internalOrigins = [
@@ -58,7 +61,7 @@ const checkIsInternalUser = () => {
     'https://stage-console.gentooai.com',
   ];
   const isInternalOrigin = internalOrigins.includes(window.location.origin);
-  sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
+  localStorage.setItem('isInternalUser', isInternalOrigin.toString());
   return isInternalOrigin;
 };
 ```

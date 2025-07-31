@@ -18,9 +18,12 @@ options={{
 ```javascript
 // usePostHogTracking.js에서 내부 사용자 판별
 const checkIsInternalUser = () => {
-  const isInternalUser = sessionStorage.getItem('isInternalUser');
-  if (isInternalUser !== null) {
-    return isInternalUser === 'true';
+  const isInternalUser = localStorage.getItem('isInternalUser');
+  if (isInternalUser === 'true') {
+    return true;
+  }
+  if (isInternalUser === 'false') {
+    return false;
   }
 
   const internalOrigins = [
@@ -30,7 +33,7 @@ const checkIsInternalUser = () => {
     'https://stage-console.gentooai.com',
   ];
   const isInternalOrigin = internalOrigins.includes(window.location.origin);
-  sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
+  localStorage.setItem('isInternalUser', isInternalOrigin.toString());
   return isInternalOrigin;
 };
 ```
@@ -52,7 +55,7 @@ const checkIsInternalUser = () => {
 **해결책**: 
 - 내부 도메인 목록 정의
 - `shouldTrack` 변수로 조건부 이벤트 전송
-- sessionStorage에 판별 결과 저장하여 성능 최적화
+- localStorage에 판별 결과 저장하여 성능 최적화
 
 ## 성능 최적화 패턴
 

@@ -62,9 +62,12 @@ export const usePostHogTracking = () => {
   const lastTrackedPage = useRef(null);
   const lastTrackedTime = useRef(0);
   const checkIsInternalUser = () => {
-    const isInternalUser = sessionStorage.getItem('isInternalUser');
-    if (isInternalUser !== null) {
-      return isInternalUser === 'true';
+    const isInternalUser = localStorage.getItem('isInternalUser');
+    if (isInternalUser === 'true') {
+      return true;
+    }
+    if (isInternalUser === 'false') {
+      return false;
     }
 
     const internalOrigins = [
@@ -74,37 +77,40 @@ export const usePostHogTracking = () => {
       'https://stage-console.gentooai.com',
     ];
     const isInternalOrigin = internalOrigins.includes(window.location.origin);
-    sessionStorage.setItem('isInternalUser', isInternalOrigin.toString());
+    localStorage.setItem('isInternalUser', isInternalOrigin.toString());
     return isInternalOrigin;
   };
-  
+
   const isInternalUser = checkIsInternalUser();
 
-  const identifyUser = useCallback((userEmail, properties = {}) => {
-    if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
+  const identifyUser = useCallback(
+    (userEmail, properties = {}) => {
+      if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
-    const shopName = sessionStorage.getItem('shopName');
-    const shopId = sessionStorage.getItem('sid');
-    const personIdentifier = shopName || shopId;
-    const partnerType = sessionStorage.getItem('ptt');
-    const planType = sessionStorage.getItem('planType');
-    const accessLevel = sessionStorage.getItem('l');
-    const isPaid = Number(accessLevel) > 0;
-    posthog.identify(personIdentifier, {
-      [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
-      [USER_PROPERTIES.PLAN_TYPE]: planType,
-      [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel,
-      [USER_PROPERTIES.SHOP_ID]: shopId,
-      [USER_PROPERTIES.SHOP_NAME]: shopName,
-      [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
-      [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
-      [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
-      [USER_PROPERTIES.USER_EMAIL]: userEmail,
-      [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
-      [USER_PROPERTIES.IS_PAID]: isPaid,
-      ...properties,
-    });
-  }, [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser]);
+      const shopName = sessionStorage.getItem('shopName');
+      const shopId = sessionStorage.getItem('sid');
+      const personIdentifier = shopName || shopId;
+      const partnerType = sessionStorage.getItem('ptt');
+      const planType = sessionStorage.getItem('planType');
+      const accessLevel = sessionStorage.getItem('l');
+      const isPaid = Number(accessLevel) > 0;
+      posthog.identify(personIdentifier, {
+        [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
+        [USER_PROPERTIES.PLAN_TYPE]: planType,
+        [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel,
+        [USER_PROPERTIES.SHOP_ID]: shopId,
+        [USER_PROPERTIES.SHOP_NAME]: shopName,
+        [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
+        [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
+        [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
+        [USER_PROPERTIES.USER_EMAIL]: userEmail,
+        [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
+        [USER_PROPERTIES.IS_PAID]: isPaid,
+        ...properties,
+      });
+    },
+    [posthog, ENABLE_TRACKING_IN_DEV, isInternalUser],
+  );
 
   const trackEvent = useCallback(
     (eventName, properties = {}) => {
@@ -142,7 +148,7 @@ export const usePostHogTracking = () => {
 
       const isSamePage = lastTrackedPage.current === pageKey;
       const isWithinOneSecond = now - lastTrackedTime.current < 1000;
-      
+
       if (isSamePage && isWithinOneSecond) {
         console.log(`[PostHog] Skipping duplicate page view: ${pageName}`);
         return;
@@ -162,7 +168,7 @@ export const usePostHogTracking = () => {
   const trackError = useCallback(
     (error, context = {}) => {
       if (!ENABLE_TRACKING_IN_DEV) return;
-      
+
       trackEvent(TRACKING_EVENTS.error.OCCURRED, {
         error_message: error.message,
         error_stack: error.stack,

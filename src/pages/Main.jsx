@@ -205,7 +205,7 @@ const Main = () => {
   };
 
   useEffect(() => {
-    const isInternalUser = sessionStorage.getItem('isInternalUser');
+    const isInternalUser = localStorage.getItem('isInternalUser');
     if (isInternalUser === 'true') {
       return;
     }
@@ -217,7 +217,7 @@ const Main = () => {
     ];
 
     if (internalOrigins.includes(window.location.origin)) {
-      sessionStorage.setItem('isInternalUser', 'true');
+      localStorage.setItem('isInternalUser', 'true');
     }
   }, []);
 
@@ -247,7 +247,7 @@ const Main = () => {
 
   useEffect(() => {
     if (adminRedirect) {
-      sessionStorage.setItem('isInternalUser', 'true');
+      localStorage.setItem('isInternalUser', 'true');
       postAdminRedirect(adminRedirect)
         .then((res) => {
           storeInitData(res);
