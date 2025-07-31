@@ -17,7 +17,11 @@ import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
-import { fetchChatbotInfo, fetchTrainCategoryName, fetchTrainType } from '../apis/services/create/api';
+import {
+  fetchChatbotInfo,
+  fetchTrainCategoryName,
+  fetchTrainType,
+} from '../apis/services/create/api';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -64,13 +68,17 @@ const Main = () => {
         console.log('@@@@@ Main 의 trainType', trainType);
         console.log('@@@@@ Main 의 trainCategory', trainCategory);
         if (trainType) {
-          const categoryName = Array.isArray(trainCategory.categoryName)
-            ? trainCategory.categoryName[0]
-            : typeof trainCategory.categoryName === 'string' &&
-                trainCategory.categoryName.startsWith('[')
-              ? JSON.parse(trainCategory.categoryName)[0]
-              : trainCategory.categoryName;
-          updateChatbotTrainStatus(trainType, categoryName);
+          if (trainCategory) {
+            const categoryName = Array.isArray(trainCategory.categoryName)
+              ? trainCategory.categoryName[0]
+              : typeof trainCategory.categoryName === 'string' &&
+                  trainCategory.categoryName.startsWith('[')
+                ? JSON.parse(trainCategory.categoryName)[0]
+                : trainCategory.categoryName;
+            updateChatbotTrainStatus(trainType, categoryName);
+          } else {
+            updateChatbotTrainStatus(trainType, '');
+          }
         }
       } catch (error) {
         console.error('Error fetching train status:', error);
@@ -570,7 +578,13 @@ const Main = () => {
                 <ScrollToTop containerId='outlet-wrap' />
                 <Outlet
                   className={mainStyle.Main__Outlet}
-                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus, windowWidth }}
+                  context={{
+                    mode,
+                    shouldStartTour,
+                    chatbotTrainStatus,
+                    updateChatbotTrainStatus,
+                    windowWidth,
+                  }}
                 />
               </div>
             </div>
