@@ -282,9 +282,11 @@ const Main = () => {
         .catch((error) => alert(error));
     } else if (partnerId) {
       setIsLogin(true);
+      const userEmail = sessionStorage.getItem('email');
+      identifyUser(userEmail);
     } else {
-      // Navigate to login if not logged in
       navigate('/login');
+      identifyUser(null);
     }
   }, []);
 

@@ -1,5 +1,5 @@
 import { usePostHog } from 'posthog-js/react';
-import { useCallback, useRef } from 'react';
+import { useCallback } from 'react';
 
 export const TRACKING_EVENTS = {
   user: {
@@ -59,8 +59,6 @@ const ENABLE_TRACKING_IN_DEV = true; // 개발자가 제어하는 플래그
 
 export const usePostHogTracking = () => {
   const posthog = usePostHog();
-  const lastTrackedPage = useRef(null);
-  const lastTrackedTime = useRef(0);
   const checkIsInternalUser = () => {
     const isInternalUser = localStorage.getItem('isInternalUser');
     if (isInternalUser === 'true') {
@@ -89,21 +87,23 @@ export const usePostHogTracking = () => {
 
       const shopName = sessionStorage.getItem('shopName');
       const shopId = sessionStorage.getItem('sid');
-      const personIdentifier = shopName || shopId;
       const partnerType = sessionStorage.getItem('ptt');
       const planType = sessionStorage.getItem('planType');
       const accessLevel = sessionStorage.getItem('l');
-      const isPaid = Number(accessLevel) > 0;
+
+      const personIdentifier = shopName || shopId || 'anonymous';
+      const isPaid = accessLevel ? Number(accessLevel) > 0 : false;
+
       posthog.identify(personIdentifier, {
-        [USER_PROPERTIES.PARTNER_TYPE]: partnerType,
-        [USER_PROPERTIES.PLAN_TYPE]: planType,
-        [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel,
-        [USER_PROPERTIES.SHOP_ID]: shopId,
-        [USER_PROPERTIES.SHOP_NAME]: shopName,
-        [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed'),
-        [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState'),
+        [USER_PROPERTIES.PARTNER_TYPE]: partnerType || 'unknown',
+        [USER_PROPERTIES.PLAN_TYPE]: planType || 'unknown',
+        [USER_PROPERTIES.ACCESS_LEVEL]: accessLevel || '0',
+        [USER_PROPERTIES.SHOP_ID]: shopId || null,
+        [USER_PROPERTIES.SHOP_NAME]: shopName || null,
+        [USER_PROPERTIES.IS_DEPLOYED]: sessionStorage.getItem('isDeployed') || false,
+        [USER_PROPERTIES.INITIALIZE_STATE]: sessionStorage.getItem('initializeState') || '0',
         [USER_PROPERTIES.IS_INTERNAL_USER]: isInternalUser,
-        [USER_PROPERTIES.USER_EMAIL]: userEmail,
+        [USER_PROPERTIES.USER_EMAIL]: userEmail || null,
         [USER_PROPERTIES.USER_ROLE]: isInternalUser ? 'internal' : 'customer',
         [USER_PROPERTIES.IS_PAID]: isPaid,
         ...properties,
@@ -117,16 +117,16 @@ export const usePostHogTracking = () => {
       if (!posthog || !ENABLE_TRACKING_IN_DEV) return;
 
       const defaultProperties = {
-        partner_type: sessionStorage.getItem('ptt'),
-        partner_id: sessionStorage.getItem('ptid'),
-        shop_id: sessionStorage.getItem('sid'),
-        shop_name: sessionStorage.getItem('shopName'),
-        plan_type: sessionStorage.getItem('planType'),
-        access_level: sessionStorage.getItem('l'),
-        is_deployed: sessionStorage.getItem('isDeployed'),
-        initialize_state: sessionStorage.getItem('initializeState'),
+        partner_type: sessionStorage.getItem('ptt') || null,
+        partner_id: sessionStorage.getItem('ptid') || null,
+        shop_id: sessionStorage.getItem('sid') || null,
+        shop_name: sessionStorage.getItem('shopName') || null,
+        plan_type: sessionStorage.getItem('planType') || null,
+        access_level: sessionStorage.getItem('l') || null,
+        is_deployed: sessionStorage.getItem('isDeployed') || null,
+        initialize_state: sessionStorage.getItem('initializeState') || null,
         is_internal_user: isInternalUser,
-        user_email: sessionStorage.getItem('email'),
+        user_email: sessionStorage.getItem('email') || null,
         user_role: isInternalUser ? 'internal' : 'customer',
         timestamp: new Date().toISOString(),
       };
@@ -142,20 +142,6 @@ export const usePostHogTracking = () => {
   const trackPageView = useCallback(
     (pageName, properties = {}) => {
       if (!ENABLE_TRACKING_IN_DEV) return;
-
-      const now = Date.now();
-      const pageKey = `${pageName}-${JSON.stringify(properties)}`;
-
-      const isSamePage = lastTrackedPage.current === pageKey;
-      const isWithinOneSecond = now - lastTrackedTime.current < 1000;
-
-      if (isSamePage && isWithinOneSecond) {
-        console.log(`[PostHog] Skipping duplicate page view: ${pageName}`);
-        return;
-      }
-
-      lastTrackedPage.current = pageKey;
-      lastTrackedTime.current = now;
 
       trackEvent('page_viewed', {
         page_name: pageName,
