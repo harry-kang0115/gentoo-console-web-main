@@ -75,6 +75,10 @@ export const usePostHogTracking = () => {
       'https://stage-console.gentooai.com',
     ];
     const isInternalOrigin = internalOrigins.includes(window.location.origin);
+    console.log('isInternalOrigin', isInternalOrigin);
+    console.log('window.location.origin', window.location.origin);
+    console.log('window.location', window.location);
+    console.log('isInternalOrigin.toString()', isInternalOrigin.toString());
     localStorage.setItem('isInternalUser', isInternalOrigin.toString());
     return isInternalOrigin;
   };
