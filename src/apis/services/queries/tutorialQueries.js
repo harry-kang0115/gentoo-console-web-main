@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialStatus, updateTutorialStepUpdate } from '../../api/tutorial/api';
 import { useEffect } from 'react';
+import { TUTORIAL_PARTNER_TYPES } from '../../../components/Tutorial/constants/tutorialConfig';
 
 export function useTutorialStatusQuery(partnerId, enabled = true, modalType = null, setModalType = null, setIsModalVisible = null, currentPath = null) {
   const query = useQuery({
@@ -120,7 +121,7 @@ export function useUpdateTutorialStepUpdateMutation() {
 // Combined hook for tutorial page that fetches all necessary data
 export function useTutorialData(partnerId, partnerType) {
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
-  const shouldFetchTutorial = (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
   
   const tutorialQuery = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const trainingQuery = useTrainingStatusQuery(partnerId, shouldFetchTutorial);

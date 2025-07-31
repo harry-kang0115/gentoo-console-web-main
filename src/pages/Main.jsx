@@ -16,6 +16,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -54,8 +55,7 @@ const Main = () => {
   const [shouldStartTour, setShouldStartTour] = useState(false);
 
   // Use TanStack Query for tutorial status
-  const shouldFetchTutorial =
-    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(
     partnerId,
     shouldFetchTutorial,
@@ -160,7 +160,7 @@ const Main = () => {
 
   // Calculate modal position
   const calculateModalPosition = () => {
-    if (tutorialMenuRef.current && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+    if (tutorialMenuRef.current && TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
       const rect = tutorialMenuRef.current.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const viewHeight = window.innerHeight;
@@ -190,7 +190,7 @@ const Main = () => {
   }, []);
 
   useEffect(() => {
-    if (isLogin && (partnerType === 'shopify' || partnerType === 'cafe24')) {
+    if (isLogin && TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
       const timeoutId = setTimeout(() => {
         requestAnimationFrame(() => {
           calculateModalPosition();
@@ -204,7 +204,7 @@ const Main = () => {
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
-      if (partnerType === 'shopify' || partnerType === 'cafe24') {
+      if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
         calculateModalPosition();
       }
     };
@@ -222,7 +222,7 @@ const Main = () => {
           setIsLogin(true);
           identifyUser(res.email);
 
-          if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+          if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
             queryClient
               .fetchQuery({
                 queryKey: ['tutorialStatus', res.partnerId],
@@ -308,7 +308,7 @@ const Main = () => {
   };
 
   const handleClickTutorialMenu = () => {
-    if (partnerType === 'shopify' || partnerType === 'cafe24') {
+    if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
       handleNavigate(routes.bottom[0].path);
     } else {
       window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');

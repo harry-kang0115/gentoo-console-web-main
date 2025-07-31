@@ -6,6 +6,7 @@ import signupStyle from '../style/signup.module.css';
 import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const Signup = () => {
   // auto-fill
@@ -405,7 +406,7 @@ const SignupButton = (props) => {
               alert('아이디 또는 비밀번호를 다시 확인하세요.');
             } else {
               storeInitData(res);
-              if (res.partnerType === 'shopify' || res.partnerType === 'cafe24') {
+              if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
                 queryClient
                   .fetchQuery({
                     queryKey: ['tutorialStatus', res.partnerId],
