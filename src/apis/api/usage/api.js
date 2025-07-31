@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const fetchUsagePeriods = async (shopId, order = 'DESC') => {
   try {
@@ -16,8 +18,8 @@ export const fetchUsagePeriods = async (shopId, order = 'DESC') => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error('Error fetching usage periods:', error);
-    throw error;
   }
 };
 
@@ -37,8 +39,8 @@ export const fetchUsageData = async (shopId, subscriptionLogId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error('Error fetching usage data:', error);
-    throw error;
   }
 };
 
@@ -51,7 +53,7 @@ export const fetchCurrentPlanStatus = async (shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error('Error fetching remain usage:', error);
-    throw error;
   }
 };

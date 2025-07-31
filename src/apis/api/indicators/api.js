@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const fetchDashboardData = async (
   startDate,
@@ -57,6 +59,7 @@ export const fetchDashboardData = async (
 
     return dbResponses;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
   }
 };
@@ -84,6 +87,7 @@ export const fetchCartPurchaseData = async (
     );
     return lineLresponse.data.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
   }
 };
@@ -105,6 +109,7 @@ export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelTo
     );
     return barLresponse.data.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
   }
 };
@@ -124,6 +129,7 @@ export const fetchDownloadData = async (startDate, endDate, shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling downloadData API: ${error}`);
   }
 };
