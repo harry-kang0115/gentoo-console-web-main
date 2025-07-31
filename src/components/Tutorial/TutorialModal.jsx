@@ -97,7 +97,8 @@ const TutorialModal = (props) => {
       if (completedStepIds.includes(stepId)) {
         navigate('/home/tutorial');
       } else if (stepId === 4) {
-        window.open(shopUrl, '_blank');
+        const absoluteShopUrl = shopUrl?.startsWith('http') ? shopUrl : `https://${shopUrl}`;
+        window.open(absoluteShopUrl, '_blank');
         const clickedStepData = tutorialDataCafe24[stepId - 1];
         if (completedStepIds.includes(1) && tutorialStatus?.steps[3].status === 'notStarted') {
           updateTutorialStatusMutation.mutate({
