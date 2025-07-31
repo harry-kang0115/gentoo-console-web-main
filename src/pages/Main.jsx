@@ -17,6 +17,11 @@ import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import {
+  fetchChatbotInfo,
+  fetchTrainCategoryName,
+  fetchTrainType,
+} from '../apis/services/create/api';
 
 const Main = () => {
   const { t } = useTranslation();
@@ -45,6 +50,7 @@ const Main = () => {
       categoryName,
     });
   };
+
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
@@ -172,8 +178,46 @@ const Main = () => {
     }
   };
 
+  const parseCategoryName = (categoryName) => {
+    if (Array.isArray(categoryName)) {
+      return categoryName[0];
+    }
+    if (typeof categoryName === 'string' && categoryName.startsWith('[')) {
+      return JSON.parse(categoryName)[0];
+    }
+    return categoryName;
+  };
+
+  const fetchTrainStatus = async () => {
+    try {
+      const chatbotId = sessionStorage.getItem('cbid');
+      const res = await fetchChatbotInfo(partnerId, chatbotId);
+
+      if (!res?.dataId) {
+        updateChatbotTrainStatus('NONE', '');
+        return;
+      }
+
+      const [trainType, trainCategory] = await Promise.all([
+        fetchTrainType(res.dataId),
+        fetchTrainCategoryName(res.dataId),
+      ]);
+
+      if (!trainType) return;
+
+      const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
+      updateChatbotTrainStatus(trainType, categoryName);
+    } catch (error) {
+      console.error('Error fetching train status:', error);
+    }
+  };
+
   useEffect(() => {
-    const isInternalUser = sessionStorage.getItem('isInternalUser');
+    fetchTrainStatus();
+  }, [partnerId]);
+
+  useEffect(() => {
+    const isInternalUser = localStorage.getItem('isInternalUser');
     if (isInternalUser === 'true') {
       return;
     }
@@ -185,7 +229,7 @@ const Main = () => {
     ];
 
     if (internalOrigins.includes(window.location.origin)) {
-      sessionStorage.setItem('isInternalUser', 'true');
+      localStorage.setItem('isInternalUser', 'true');
     }
   }, []);
 
@@ -215,7 +259,7 @@ const Main = () => {
 
   useEffect(() => {
     if (adminRedirect) {
-      sessionStorage.setItem('isInternalUser', 'true');
+      localStorage.setItem('isInternalUser', 'true');
       postAdminRedirect(adminRedirect)
         .then((res) => {
           storeInitData(res);
@@ -250,9 +294,11 @@ const Main = () => {
         .catch((error) => alert(error));
     } else if (partnerId) {
       setIsLogin(true);
+      const userEmail = sessionStorage.getItem('email');
+      identifyUser(userEmail);
     } else {
-      // Navigate to login if not logged in
       navigate('/login');
+      identifyUser(null);
     }
   }, []);
 
@@ -534,7 +580,13 @@ const Main = () => {
                 <ScrollToTop containerId='outlet-wrap' />
                 <Outlet
                   className={mainStyle.Main__Outlet}
-                  context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus, windowWidth }}
+                  context={{
+                    mode,
+                    shouldStartTour,
+                    chatbotTrainStatus,
+                    updateChatbotTrainStatus,
+                    windowWidth,
+                  }}
                 />
               </div>
             </div>
