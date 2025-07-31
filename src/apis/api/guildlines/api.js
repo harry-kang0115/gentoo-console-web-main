@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const fetchGuildlines = async (shopId) => {
   try {
@@ -11,6 +13,7 @@ export const fetchGuildlines = async (shopId) => {
 
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchGuildlines api: ${error}`);
   }
 };
@@ -37,6 +40,7 @@ export const updateGuidelines = async (type, payload, prevIntroducton, prevPerso
     });
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling updateGuildlines api: ${error}`);
   }
 };
@@ -56,11 +60,12 @@ export const deleteGuildlines = async (id) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling deleteGuildlines api: ${error}`);
   }
 };
 
-export const fetchGuildlineTemplates = async () => {
+export const fetchGuidelineTemplates = async () => {
   const lang = localStorage.getItem('lang') || 'ko';
   const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
   try {
@@ -69,11 +74,12 @@ export const fetchGuildlineTemplates = async () => {
     );
     return response.data.templates;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchPromptTemplates api: ${error}`);
   }
 };
 
-export const fetchGuildlineTemplateDetail = async (templateCode) => {
+export const fetchGuidelineTemplateDetail = async (templateCode) => {
   const lang = localStorage.getItem('lang') || 'ko';
   const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
   try {
@@ -82,22 +88,7 @@ export const fetchGuildlineTemplateDetail = async (templateCode) => {
     );
     return response.data;
   } catch (error) {
-    console.error(`Error while calling fetchGuildlineTemplateDetail api: ${error}`);
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling fetchGuidelineTemplateDetail api: ${error}`);
   }
 };
-
-// export const deployGuildlines = async () => {
-//   const shopId = sessionStorage.getItem('sid');
-//   try {
-//     const response = await axios.post(
-//       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}`,
-//       {},
-//       {
-//         headers: {},
-//       },
-//     );
-//     return response.data;
-//   } catch (error) {
-//     console.error(`Error while calling deployGuildlines api: ${error}`);
-//   }
-// };

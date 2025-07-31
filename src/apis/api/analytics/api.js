@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { getLocalDateRangeISO } from '../utils.js';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from '../../services/create/utils';
 
 export const fetchDialogueSummaryBySession = async ({
   shopId,
@@ -41,8 +43,8 @@ export const fetchDialogueSummaryBySession = async ({
       totalCount: response.data.totalCount,
     };
   } catch (error) {
+    Sentry.captureException(error);
     console.error('Error fetching dialogue summaries:', error);
-    throw error;
   }
 };
 
@@ -60,8 +62,8 @@ export const fetchDialogueDetailsBySession = async ({ dialogueId, shopId }) => {
     );
     return response.data;
   } catch (error) {
+    Sentry.captureException(error);
     console.error('Error fetching dialogue details:', error);
-    throw error;
   }
 };
 
@@ -92,23 +94,28 @@ export const downloadDialogueData = async ({
     isOnlyPdp,
   };
 
-  const response = await axios.get(url, { params, responseType: 'blob' });
-
-  const blob = new Blob([response.data], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  });
-  const urlObj = window.URL.createObjectURL(blob);
-
-  const disposition = response.headers['content-disposition'];
-  const match = disposition?.match(/filename="?([^"]+)"?/);
-  const fileName = `dialogue-download-${formattedStartTime}-${formattedEndTime}.xlsx`;
-  const filename = match?.[1] || fileName;
-
-  const link = document.createElement('a');
-  link.href = urlObj;
-  link.setAttribute('download', filename);
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.URL.revokeObjectURL(urlObj);
+  try {
+    const response = await axios.get(url, { params, responseType: 'blob' });
+    
+    const blob = new Blob([response.data], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+    const urlObj = window.URL.createObjectURL(blob);
+  
+    const disposition = response.headers['content-disposition'];
+    const match = disposition?.match(/filename="?([^"]+)"?/);
+    const fileName = `dialogue-download-${formattedStartTime}-${formattedEndTime}.xlsx`;
+    const filename = match?.[1] || fileName;
+  
+    const link = document.createElement('a');
+    link.href = urlObj;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(urlObj);
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error('Error downloading dialogue data:', error);
+  }
 };

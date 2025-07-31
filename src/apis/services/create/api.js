@@ -1,4 +1,6 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/react';
+import { is4xxError } from './utils';
 
 export const convertImg = async (formData) => {
   try {
@@ -13,6 +15,7 @@ export const convertImg = async (formData) => {
     );
     return response.data.imageUrl;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling convertImg API: ${error}`);
   }
 };
@@ -31,6 +34,7 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
     );
     return response.data || false;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchChatbotList API: ${error}`);
   }
 };
@@ -62,6 +66,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
     );
     return response;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling updateChatbotInfo api: ${error}`);
   }
 };
@@ -79,6 +84,7 @@ export const generateStartExample = async (partnerId, count = '3') => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling start-example api: ${error}`);
   }
 };
@@ -100,6 +106,7 @@ export const fetchExperimentInfo = async (partnerId, chatbotId) => {
     );
     return response.data.dataList || false;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchExperimentInfo api: ${error}`);
   }
 };
@@ -127,6 +134,7 @@ export const updateExperimentInfo = async (partnerId, chatbotId, settings) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling updateExperimentInfo api: ${error}`);
   }
 };
@@ -141,6 +149,7 @@ export const fetchDesignModeSetting = async (shopId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchDesignModeSetting api: ${error}`);
   }
 };
@@ -156,6 +165,7 @@ export const fetchTrainType = async (dataId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchTrainType api: ${error}`);
     return null;
   }
@@ -172,6 +182,7 @@ export const fetchTrainCategoryName = async (dataId) => {
     );
     return response.data;
   } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchTrainCategoryName api: ${error}`);
     return null;
   }
