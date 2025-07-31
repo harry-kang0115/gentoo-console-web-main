@@ -68,7 +68,14 @@ export const login = async (email, password) => {
     );
     return response.data;
   } catch (error) {
-    !is4xxError(error) && Sentry.captureException(error);
+    Sentry.captureException(error, {
+      level: 'error',
+      tags: {
+        api: 'login',
+        message: error.code,
+      },
+    });
+    // !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling login api: ${error}`);
   }
 };
