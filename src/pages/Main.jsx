@@ -61,6 +61,8 @@ const Main = () => {
           fetchTrainType(res.dataId),
           fetchTrainCategoryName(res.dataId),
         ]);
+        console.log('@@@@@ Main 의 trainType', trainType);
+        console.log('@@@@@ Main 의 trainCategory', trainCategory);
         if (trainType && trainCategory) {
           const categoryName = Array.isArray(trainCategory.categoryName)
             ? trainCategory.categoryName[0]
