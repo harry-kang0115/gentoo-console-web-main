@@ -94,8 +94,8 @@
       "subText2": "by clicking the 'Start Subscription' button"
     },
     "trainingStatusBanner": {
-      "none": {
-        "message": "Gentoo is training your product data. This may take up to 3 hours. Once training is complete, you’ll be able to chat about all your products.",
+      "NONE": {
+        "message": "Gentoo is training your product data. This may take up to 3 hours. Once training is complete, you'll be able to chat about all your products.",
         "shortMessage": "Training in progress"
       },
       "PREVIEW": {
@@ -340,6 +340,7 @@
           "title": "Apply changes to your store?",
           "subText": "If you don't apply the changes, your work will not be saved.",
           "subTextBeforeFinalPreview": "Gentoo will be applied to your store after completing the first training. We will guide you separately when all additional training is completed.",
+          "subTextBeforeFirstPreview": "Gentoo is still training, so its answers may not be complete yet. Would you like to deploy in this state? Training will continue even after deployment.",
           "confirmText": "Yes, deploy",
           "cancelText": "No"
         },

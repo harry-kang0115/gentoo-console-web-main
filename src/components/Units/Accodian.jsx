@@ -1,8 +1,5 @@
-import { useEffect, useState } from 'react';
-import { customPromptDataInitial } from '../../data/promptData';
 import unitsStyle from '../../style/units.module.css';
 import { NoticeBannerSmall } from './NoticeBanner';
-import { useTranslation } from 'react-i18next';
 
 export const TopAccodian = (props) => {
   const {
@@ -15,7 +12,6 @@ export const TopAccodian = (props) => {
     noticeBannerProps,
     compProps,
   } = props;
-  const { t } = useTranslation();
   const arrowRightUrl = '/img/units/accodian_arrow_right.png';
   const arrowDownUrl = '/img/units/accodian_arrow_down.png';
   const isContentOpen = compProps.isContentOpen;

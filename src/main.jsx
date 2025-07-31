@@ -132,10 +132,13 @@ root.render(
       api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
       capture_exceptions: true,
       debug: import.meta.env.MODE === 'development',
-      // Reference: https://posthog.com/docs/libraries/js/config
-      autocapture: false, // 자동 캡처 비활성화 (수동 이벤트만 트래킹)
-      disable_session_recording: import.meta.env.MODE === 'development', // 개발 환경에서는 세션 리플레이 비활성화
-      capture_pageview: false, // 자동 페이지뷰 캡처 비활성화 (수동 페이지뷰만)
+      defaults: import.meta.env.MODE === 'production' ? '2025-05-24' : undefined, // Production에서만 PostHog defaults 활성화
+      autocapture: import.meta.env.MODE === 'production' ? {
+        dom_event_allowlist: ['click', 'change', 'submit'],
+        element_allowlist: ['button', 'a', 'form', 'input', 'select', 'textarea'],
+      } : false, // Production에서만 자동 캡처 활성화
+      disable_session_recording: import.meta.env.MODE !== 'production', // 프로덕션에서만 세션 리플레이 활성화
+      capture_pageview: import.meta.env.MODE === 'production', // Production에서만 자동 페이지뷰 캡처 활성화
       persistence: 'localStorage+cookie', // 기본값으로 복원 (장기간 사용자 식별)
       disable_surveys: false, // 설문조사 활성화 (사용자 피드백 수집)
       enable_recording_console_log: import.meta.env.MODE !== 'development', // 개발 환경에서는 콘솔 로그 녹화 비활성화

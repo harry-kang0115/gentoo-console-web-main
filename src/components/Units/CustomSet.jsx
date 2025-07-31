@@ -4,6 +4,7 @@ import customStyle from '../../style/units.module.css';
 import { CustomColorPicker } from './CustomColorPicker';
 import { CustomRefreshTooltip, CustomTooltip } from './CustomTooltip';
 import { useTranslation } from 'react-i18next';
+import { useOutletContext } from 'react-router-dom';
 
 export const LogoInput = (props) => {
   const {
@@ -70,9 +71,15 @@ export const LogoInput = (props) => {
                     className={customStyle.CustomSet__LogoInput__AvatarItem__default}
                     onClick={() => {
                       if (partnerType === 'gentoo') {
-                        window.open('https://gentoo.gitbook.io/gentoo/self-hosted/tutorial/design/custom', '_blank');
+                        window.open(
+                          'https://gentoo.gitbook.io/gentoo/self-hosted/tutorial/design/custom',
+                          '_blank',
+                        );
                       } else {
-                        window.open('https://gentoo.gitbook.io/gentoo/tutorial/design/custom', '_blank');
+                        window.open(
+                          'https://gentoo.gitbook.io/gentoo/tutorial/design/custom',
+                          '_blank',
+                        );
                       }
                     }}
                   >
@@ -263,6 +270,8 @@ export const GreetingInput = (props) => {
 };
 
 export const ExamplesInput = (props) => {
+  const { chatbotTrainStatus } = useOutletContext();
+  const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
   const { initExamples, updateSetting, partnerId, setIsNoticeBannerVisible, setPreviewState } =
     props;
   const [examples, setExamples] = useState(
@@ -491,6 +500,12 @@ export const ExamplesInput = (props) => {
       setExamples((prevExamples) => prevExamples.filter((ex) => ex.id !== id));
     }
   };
+  const handleRegenerateExample = (ex) => {
+    if (isFinalPreviewTrained) {
+      setPreviewState('default');
+      handleGenerate(ex.id);
+    }
+  };
 
   return (
     <div className={customStyle.CustomSet__Container}>
@@ -564,17 +579,18 @@ export const ExamplesInput = (props) => {
                         }}
                       />
                     </div>
-                    <div
-                      onClick={() => {
-                        setPreviewState('default');
-                        handleGenerate(ex.id);
-                      }}
-                    >
-                      <CustomRefreshTooltip
-                        tipText={t('designMode.regenerateExample')}
-                        isGenerating={ex.generating}
-                      />
-                    </div>
+                    {isFinalPreviewTrained && (
+                      <div
+                        onClick={() => {
+                          handleRegenerateExample(ex);
+                        }}
+                      >
+                        <CustomRefreshTooltip
+                          tipText={t('designMode.regenerateExample')}
+                          isGenerating={ex.generating}
+                        />
+                      </div>
+                    )}
                   </div>
                   <div className='spacing-8' />
                   {examples?.length > 3 ? (
@@ -615,20 +631,22 @@ export const ExamplesInput = (props) => {
           })}
         </div>
         <div className='spacing-12' />
-        <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
-          {examples?.length < 7 ? (
-            <div
-              className={customStyle.CustomSet__ExInput__AddBtn__default}
-              onClick={handleAddExample}
-            >
-              <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
-            </div>
-          ) : (
-            <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
-              <p className='h7 fc-gray-500'>{t('designMode.addItem')}</p>
-            </div>
-          )}
-        </div>
+        {isFinalPreviewTrained && (
+          <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
+            {examples?.length < 7 ? (
+              <div
+                className={customStyle.CustomSet__ExInput__AddBtn__default}
+                onClick={handleAddExample}
+              >
+                <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
+              </div>
+            ) : (
+              <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
+                <p className='h7 fc-gray-500'>{t('designMode.addItem')}</p>
+              </div>
+            )}
+          </div>
+        )}
         <div className='spacing-12' />
       </div>
     </div>
