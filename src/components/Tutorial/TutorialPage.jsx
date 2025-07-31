@@ -539,7 +539,8 @@ const TutorialPage = () => {
                     buttonType='primary'
                     onClick={() => {
                       if (clickedStepId === 4) {
-                        window.open(shopUrl, '_blank');
+                        const absoluteShopUrl = shopUrl?.startsWith('http') ? shopUrl : `https://${shopUrl}`;
+                        window.open(absoluteShopUrl, '_blank');
                         if (currentStepId > 1 && tutorialStatus?.steps[3].status === 'notStarted') {
                           updateTutorialStatusMutation.mutate({
                             partnerId,
