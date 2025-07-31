@@ -108,7 +108,7 @@ const DesignMode = () => {
   };
 
   const sendQuery = () => {
-    if (partnerType === 'cafe24' || partnerType === 'godomall') {
+    if (partnerType === 'cafe24') {
       updateChatbotInfo(partnerId, initSettings, chatbotId);
       postScript(partnerId, chatbotId, partnerType).then((res) => {
         if (res.status === 201) {
@@ -133,6 +133,37 @@ const DesignMode = () => {
               setUnsavedChanges(false);
               sessionStorage.setItem('set', initSettings);
             }
+          } else {
+            setIsToastVisible(true);
+            setUnsavedChanges(false);
+            sessionStorage.setItem('set', initSettings);
+          }
+        } else {
+          setIsModalVisible(false);
+          setIsErrorToastVisible(true);
+          setUnsavedChanges(false);
+        }
+      });
+    } else if (partnerType === 'godomall') {
+      updateChatbotInfo(partnerId, initSettings, chatbotId);
+      postScript(partnerId, chatbotId, partnerType).then((res) => {
+        if (res.status === 201) {
+          setIsModalVisible(false);
+
+          const isFirstDeploy =
+            tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
+          if (isFirstDeploy) {
+            updateTutorialStatusMutation.mutate({
+              partnerId,
+              stepTitle: 'Deployed',
+              stepSeq: 3,
+              binaryStatus: true,
+              statusValue: 'completed',
+              required: true,
+            });
+            setIsToastVisible(true);
+            setUnsavedChanges(false);
+            sessionStorage.setItem('set', initSettings);
           } else {
             setIsToastVisible(true);
             setUnsavedChanges(false);
