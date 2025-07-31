@@ -12,7 +12,7 @@ export default defineConfig({
       project:process.env.SENTRY_PROJECT,
       authToken: process.env.SENTRY_AUTH_TOKEN,
       release: process.env.VERCEL_GIT_COMMIT_SHA,
-      sourcemaps: { assets: './dist/assets/**' },
+      sourcemaps: { assets: './build/assets/**' },
       cleanArtifacts: true          // 업로드 후 .map 파일 삭제
     }),
   ],
