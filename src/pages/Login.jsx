@@ -17,7 +17,7 @@ import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutoria
 const Login = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { trackEvent, identifyUser } = usePostHogTracking();
+  const { trackEvent, identifyUser, trackPageView } = usePostHogTracking();
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
@@ -30,6 +30,10 @@ const Login = () => {
       i18n.changeLanguage(lang);
     }
   }, [lang]);
+
+  useEffect(() => {
+    trackPageView?.('login');
+  }, [trackPageView]);
 
   const handleEnter = (key) => {
     if (key === 'Enter') {
@@ -86,10 +90,10 @@ const Login = () => {
           // Zendesk
           if (window.zE) {
             window.zE('messenger', 'loginUser',
-              function (callback) {
+              (callback) => {
                 callback(res.zendeskJwtToken);
               },
-              function loginCallback(error) {
+              (error) => {
                 if (error) {
                   const { type, reason, message } = error;
                   console.warn('Zendesk Login Error', type, reason, message);
