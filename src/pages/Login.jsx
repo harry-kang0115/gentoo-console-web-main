@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -105,8 +106,8 @@ const Login = () => {
               : false;
             sessionStorage.setItem('cpt', customPromptActivated);
           });
-          // Prefetch tutorial data for shopify and cafe24 partners
-          if (partnerType === 'shopify' || partnerType === 'cafe24') {
+          // Prefetch tutorial data for shopify, cafe24, godomall partners
+          if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
             queryClient.fetchQuery({
               queryKey: ['tutorialStatus', partnerId],
               queryFn: () => getTutorialStatus(partnerId),

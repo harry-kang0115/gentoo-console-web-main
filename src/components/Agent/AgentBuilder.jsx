@@ -21,6 +21,7 @@ import {
   fetchTrainType,
   fetchTrainCategoryName,
 } from '../../apis/services/create/api';
+import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -116,8 +117,7 @@ export const AgentBuilder = () => {
   const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
 
   // tutorial status check & update
-  const shouldFetchTutorial =
-    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 
@@ -167,7 +167,7 @@ export const AgentBuilder = () => {
           required: true,
         });
       } else if (
-        partnerType === 'cafe24' &&
+        (partnerType === 'cafe24' || partnerType === 'godomall') &&
         tutorialStatus?.currentStep > 1 &&
         tutorialStatus?.steps[1].status === 'notStarted'
       ) {

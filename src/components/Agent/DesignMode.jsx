@@ -22,6 +22,7 @@ import {
 } from '../../apis/services/queries/tutorialQueries';
 import { useGlobalToast } from '../../context/GlobalToastProvider';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
 
 const DesignMode = () => {
   const { t } = useTranslation();
@@ -61,8 +62,7 @@ const DesignMode = () => {
   const { trackPageView } = usePostHogTracking();
 
   // tutorial status check & update
-  const shouldFetchTutorial =
-    (partnerType === 'shopify' || partnerType === 'cafe24') && !!partnerId;
+  const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
   const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
   const updateTutorialStatusMutation = useUpdateTutorialStatusMutation();
 

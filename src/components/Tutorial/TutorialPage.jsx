@@ -77,15 +77,15 @@ const TutorialPage = () => {
   }, [isToastVisible]);
 
   useEffect(() => {
-    if (partnerType === 'shopify') {
+    if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
       setClickedStepData(tutorialDataShopify[clickedStepId - 1]);
-    } else if (partnerType === 'cafe24') {
+    } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
       setClickedStepData(tutorialDataCafe24[clickedStepId - 1]);
     }
   }, [clickedStepId]);
 
   useEffect(() => {
-    if (partnerType === 'shopify') {
+    if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
       if (currentStepId === 4) {
         setIsSkipButtonVisible(false);
         setExploreButtonDisabled(false);
@@ -100,7 +100,7 @@ const TutorialPage = () => {
           setExploreButtonDisabled(true);
         }
       }
-    } else if (partnerType === 'cafe24') {
+    } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
       if (!completedStepIds.includes(1)) {
         if (clickedStepId === 1) {
           setIsSkipButtonVisible(false);
@@ -199,7 +199,7 @@ const TutorialPage = () => {
         </div>
         <div className='spacing-20' />
         {/* shopify tutorial board */}
-        {partnerType === 'shopify' && (
+        {(partnerType === 'shopify' || partnerType === 'shopifyTest') && (
           <div className={style.Tutorial__Board}>
             <div className={style.Tutorial__Menu}>
               {tutorialDataShopify.map((step) => (
@@ -401,8 +401,8 @@ const TutorialPage = () => {
             </div>
           </div>
         )}
-        {/* cafe24 tutorial board */}
-        {partnerType === 'cafe24' && (
+        {/* cafe24, godomall tutorial board */}
+        {(partnerType === 'cafe24' || partnerType === 'godomall') && (
           <div className={style.Tutorial__Board}>
             <div className={style.Tutorial__Menu}>
               {tutorialDataCafe24.map((step) => (

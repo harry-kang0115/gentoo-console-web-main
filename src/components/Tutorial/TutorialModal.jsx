@@ -93,7 +93,7 @@ const TutorialModal = (props) => {
           }
         }
       }
-    } else if (partnerType === 'cafe24') {
+    } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
       if (completedStepIds.includes(stepId)) {
         navigate('/home/tutorial');
       } else if (stepId === 4) {
@@ -182,7 +182,7 @@ const TutorialModal = (props) => {
             </div>
           </div>
           <div className='spacing-16' />
-          {partnerType === 'shopify' ? (
+          {(partnerType === 'shopify' || partnerType === 'shopifyTest') ? (
             <div className={style.Modal__MenuTabs}>
               {tutorialDataShopify.map((step) => (
                 <div
