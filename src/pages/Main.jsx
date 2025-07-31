@@ -50,43 +50,7 @@ const Main = () => {
       categoryName,
     });
   };
-  useEffect(() => {
-    const fetchTrainStatus = async () => {
-      try {
-        const chatbotId = sessionStorage.getItem('cbid');
-        const res = await fetchChatbotInfo(partnerId, chatbotId);
 
-        if (!res?.dataId) {
-          updateChatbotTrainStatus('NONE', '');
-          return;
-        }
-
-        const [trainType, trainCategory] = await Promise.all([
-          fetchTrainType(res.dataId),
-          fetchTrainCategoryName(res.dataId),
-        ]);
-        console.log('@@@@@ Main 의 trainType', trainType);
-        console.log('@@@@@ Main 의 trainCategory', trainCategory);
-        if (trainType) {
-          if (trainCategory) {
-            const categoryName = Array.isArray(trainCategory.categoryName)
-              ? trainCategory.categoryName[0]
-              : typeof trainCategory.categoryName === 'string' &&
-                  trainCategory.categoryName.startsWith('[')
-                ? JSON.parse(trainCategory.categoryName)[0]
-                : trainCategory.categoryName;
-            updateChatbotTrainStatus(trainType, categoryName);
-          } else {
-            updateChatbotTrainStatus(trainType, '');
-          }
-        }
-      } catch (error) {
-        console.error('Error fetching train status:', error);
-      }
-    };
-
-    fetchTrainStatus();
-  }, [partnerId]);
   const tutorialMenuRef = useRef(null);
   const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
   const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
@@ -213,6 +177,44 @@ const Main = () => {
       }
     }
   };
+
+  const parseCategoryName = (categoryName) => {
+    if (Array.isArray(categoryName)) {
+      return categoryName[0];
+    }
+    if (typeof categoryName === 'string' && categoryName.startsWith('[')) {
+      return JSON.parse(categoryName)[0];
+    }
+    return categoryName;
+  };
+
+  const fetchTrainStatus = async () => {
+    try {
+      const chatbotId = sessionStorage.getItem('cbid');
+      const res = await fetchChatbotInfo(partnerId, chatbotId);
+
+      if (!res?.dataId) {
+        updateChatbotTrainStatus('NONE', '');
+        return;
+      }
+
+      const [trainType, trainCategory] = await Promise.all([
+        fetchTrainType(res.dataId),
+        fetchTrainCategoryName(res.dataId),
+      ]);
+
+      if (!trainType) return;
+
+      const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
+      updateChatbotTrainStatus(trainType, categoryName);
+    } catch (error) {
+      console.error('Error fetching train status:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchTrainStatus();
+  }, [partnerId]);
 
   useEffect(() => {
     const isInternalUser = localStorage.getItem('isInternalUser');
