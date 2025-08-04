@@ -3,7 +3,7 @@ import { getTutorialStatus, getTrainingStatus, getShopifyTheme, updateTutorialSt
 import { useEffect } from 'react';
 import { TUTORIAL_PARTNER_TYPES } from '../../../components/Tutorial/constants/tutorialConfig';
 
-export function useTutorialStatusQuery(partnerId, enabled = true, modalType = null, setModalType = null, setIsModalVisible = null, currentPath = null) {
+export function useTutorialStatusQuery(partnerId, enabled = true, modalType = '', setModalType, setIsModalVisible, currentPath = '') {
   const query = useQuery({
     queryKey: ['tutorialStatus', partnerId],
     queryFn: () => getTutorialStatus(partnerId),

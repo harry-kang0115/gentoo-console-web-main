@@ -1,5 +1,6 @@
 .AgentCustom__Container, .AgentCustom__Container__mobile {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   min-height: 100%;
   background: #ffffff;
@@ -30,6 +31,7 @@
   width: 100%;
   max-width: 529px;
   min-width: 0;
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -41,6 +43,7 @@
 }
 .AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
@@ -54,7 +57,9 @@
   padding: 48px 0 12px 0;
 }
 .AgentCustom__Button, .AgentCustom__Button__Inactive {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -150,6 +155,4 @@
 }
 .AgentBuilder__Pane--center-admin {
   transition: transform 0.4s ease-in-out;
-}
-
-/*# sourceMappingURL=agent.module.css.map */
+}/*# sourceMappingURL=agent.module.css.map */

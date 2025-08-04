@@ -96,7 +96,7 @@ const Main = () => {
       },
       {
         id: 1,
-        path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
+        path: `/home/agent/custom`,
         name: t('sidebar.designMode'),
         imgSrc: '/img/main/main-designmode.png',
         accessLevel: 0,

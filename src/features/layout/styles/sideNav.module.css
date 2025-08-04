@@ -1,0 +1,120 @@
+.SideNav__Wrap {
+  width: 230px;
+  height: 100vh;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  overflow-y: auto;
+  background: #f6f6f6;
+  border-right: 1px solid #e1e1e1;
+  /* Firefox-specific scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: #999999 transparent;
+}
+.SideNav__Wrap::-webkit-scrollbar {
+  width: 11px;
+}
+.SideNav__Wrap::-webkit-scrollbar-thumb {
+  border: 2px solid #f6f6f6;
+  background: #999999;
+  border-radius: 5px;
+}
+.SideNav__Wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.SideNav__SideBar {
+  width: 230px;
+  min-height: 686px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: hidden;
+  padding: 0 16px 24px 16px;
+}
+.SideNav__SideBar__LogoBox {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 12px 16px;
+}
+.SideNav__SideBar__TopMenuBox {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.SideNav__SideBar__BottomMenuBox {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  border-top: 1px solid #e1e1e1;
+  padding-top: 16px;
+}
+.SideNav__List {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.SideNav__List__MenuInput {
+  display: flex;
+  flex-direction: row;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 4px 0;
+  align-items: center;
+}
+.SideNav__List__MenuInput[type=radio] {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+.SideNav__List__MenuInput[type=radio]:checked + label {
+  background: #e1e1e1;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.SideNav__List__MenuInput[type=radio]:checked + label p {
+  color: #222222;
+}
+.SideNav__List__MenuInput[type=radio]:checked + label img {
+  filter: brightness(0);
+}
+.SideNav__List__MenuLabel, .SideNav__List__MenuLabel__selected {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+}
+.SideNav__List__MenuLabel__selected {
+  background: #e1e1e1;
+}
+.SideNav__List__MenuLabel__selected p {
+  color: #222222;
+}
+.SideNav__List__SubLabel__Wrap {
+  width: 100%;
+  height: 40px;
+  padding: 16px 8px 16px 32px;
+}
+.SideNav__List__SubLabel__Content, .SideNav__List__SubLabel__Content__selected {
+  width: 100%;
+  padding: 8px 16px 8px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  border-radius: 10px;
+}
+.SideNav__List__SubLabel__Content__selected {
+  background: #e0e6f3;
+}
+.SideNav__List__SubLabel__Content__selected p {
+  color: #154cca;
+}/*# sourceMappingURL=sideNav.module.css.map */

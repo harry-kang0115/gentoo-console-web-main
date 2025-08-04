@@ -59,7 +59,7 @@ const RedirectShopify = () => {
     checkShopifyRedirect();
   }, []);
 
-  return;
+  return null;
 };
 
 export default RedirectShopify;

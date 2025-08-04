@@ -1,0 +1,90 @@
+import { t } from "i18next";
+
+export const NAV_ITEMS = {
+  top: [
+    {
+      id: 0,
+      path: '/home',
+      name: t('sidebar.agentBuilder.agentBuilder'),
+      imgSrc: '/img/main/main-gentoo-agent.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+      child: [
+        {
+          id: 0,
+          path: '/home?mode=agent',
+          name: t('sidebar.agentBuilder.guidelines'),
+          accessLevel: 0,
+          exceptPartnerType: [] as string[],
+          mode: 'agent',
+        },
+        {
+          id: 1,
+          path: '/home?mode=admin',
+          name: t('sidebar.agentBuilder.createGuideline'),
+          accessLevel: 0,
+          exceptPartnerType: [] as string[],
+          mode: 'admin',
+        },
+      ],
+    },
+    {
+      id: 1,
+      path: '/home/agent/custom',
+      name: t('sidebar.designMode'),
+      imgSrc: '/img/main/main-designmode.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+    },
+    {
+      id: 2,
+      path: '/home/dashboard',
+      name: t('sidebar.dashboard'),
+      imgSrc: '/img/main/main-dashboard.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+    },
+    {
+      id: 3,
+      path: '/home/analytics',
+      name: t('sidebar.analytics'),
+      imgSrc: '/img/main/main-analytics.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+    },
+  ],
+  bottom: [
+    {
+      id: 5,
+      path: '/home/tutorial',
+      name: t('sidebar.tutorial'),
+      imgSrc: '/img/main/main-tutorial.png',
+      accessLevel: 0,
+      exceptPartnerType: ['shopifyTest'] as string[],
+    },
+    {
+      id: 6,
+      path: '/setting',
+      name: t('sidebar.settings.title'),
+      imgSrc: '/img/main/main-setting.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+    },
+    {
+      id: 7,
+      path: '/home/experiment',
+      name: t('sidebar.lab'),
+      imgSrc: '/img/main/main-experiment.png',
+      accessLevel: 0,
+      exceptPartnerType: ['shopify'] as string[],
+    },
+    {
+      id: 8,
+      path: '#',
+      name: t('other.zendesk.subTitle'),
+      imgSrc: '/img/main/main-zendesk.png',
+      accessLevel: 0,
+      exceptPartnerType: [] as string[],
+    },
+  ],
+};

@@ -13,6 +13,7 @@ import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -56,6 +57,7 @@ const Login = () => {
           });
         } else {
           storeInitData(res);
+          mapPartnerInfoToStore(res);
           sessionStorage.setItem('email', inputId);
           identifyUser(inputId);
           const partnerType = res.partnerType;
