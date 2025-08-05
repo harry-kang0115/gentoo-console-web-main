@@ -13,6 +13,8 @@ const Toast = (props) => {
     hasCloseButton = true, 
     linkText = t('general.toast.goTo'),
     handleLinkClick = () => {},
+    autoHideDuration = 3000, 
+    disableAutoHide = false, // GlobalToastProvider에서 사용할 때 자동 숨김 비활성화
   } = props;
 
   const [animationState, setAnimationState] = useState('hidden'); // 'hidden', 'entering', 'visible', 'exiting'
@@ -34,14 +36,14 @@ const Toast = (props) => {
       enterTimeoutRef.current = setTimeout(() => {
         setAnimationState('visible');
         
-        if (!hasCloseButton) {
+        if (!hasCloseButton && !disableAutoHide) {
           hideTimeoutRef.current = setTimeout(() => {
             setAnimationState('exiting');
             setTimeout(() => {
               setIsVisible(false);
               setAnimationState('hidden');
             }, 300);
-          }, 3000);
+          }, autoHideDuration);
         }
       }, 300);
     } else if (animationState !== 'hidden') {
@@ -69,25 +71,25 @@ const Toast = (props) => {
         clearTimeout(enterTimeoutRef.current);
       }
     };
-  }, [isVisible]); 
+  }, [isVisible, hasCloseButton, disableAutoHide, autoHideDuration, setIsVisible]); 
 
   // Separate effect for hasCloseButton changes
   useEffect(() => {
     if (isVisible && animationState === 'visible') {
-      if (!hasCloseButton && !hideTimeoutRef.current) {
+      if (!hasCloseButton && !disableAutoHide && !hideTimeoutRef.current) {
         hideTimeoutRef.current = setTimeout(() => {
           setAnimationState('exiting');
           setTimeout(() => {
             setIsVisible(false);
             setAnimationState('hidden');
           }, 300);
-        }, 3000);
+        }, autoHideDuration);
       } else if (hasCloseButton && hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current);
         hideTimeoutRef.current = null;
       }
     }
-  }, [hasCloseButton, isVisible, animationState, setIsVisible]);
+  }, [hasCloseButton, disableAutoHide, autoHideDuration, isVisible, animationState, setIsVisible]);
 
   const handleCloseClick = () => {
     setAnimationState('exiting');
