@@ -18,9 +18,7 @@
 }
 .Analytics__ControlPanel__DownloadCta {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
-  min-width: -moz-fit-content;
   min-width: fit-content;
   align-items: center;
   justify-content: center;
@@ -33,7 +31,6 @@
 .Analytics__Conversion {
   display: flex;
   flex-direction: column;
-  min-width: -moz-fit-content;
   min-width: fit-content;
   align-items: flex-start;
 }
@@ -44,7 +41,7 @@
 }
 .Analytics__Dialogues {
   margin-right: 32px;
-  width: 40%;
+  flex: 0 0 40%;
 }
 .Analytics__Dialogues__List {
   display: flex;
@@ -84,7 +81,7 @@
   background: #f6f6f6;
 }
 .Analytics__DialogueContent {
-  width: 60%;
+  flex: 0 0 60%;
   min-height: 100%;
 }
 .Analytics__DialogueContent__List {
@@ -169,15 +166,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
 }
 .Analytics__Download__Btn {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   align-items: center;
   padding: 11px 10px;
@@ -197,15 +191,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
 }
 .Analytics__Download__Btn {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   align-items: center;
   padding: 11px 10px;
@@ -221,7 +212,6 @@
 .Analytics__Download__RightSection {
   display: flex;
   position: relative;
-  width: -moz-fit-content;
   width: fit-content;
   min-width: 443px;
   height: 70px;
@@ -234,15 +224,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
 }
 .Analytics__Download__Btn {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   align-items: center;
   padding: 11px 10px;
@@ -279,7 +266,6 @@
 }
 .Analytics__Table__Wrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
@@ -332,4 +318,6 @@
   display: flex;
   padding: 16px;
   align-items: center;
-}/*# sourceMappingURL=analytics.module.css.map */
+}
+
+/*# sourceMappingURL=analytics.module.css.map */
