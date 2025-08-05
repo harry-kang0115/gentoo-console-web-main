@@ -14,10 +14,12 @@ import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';
+import { useAuthStore } from '@shared/store/authStore';
 
 const Login = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { setIsLogin } = useAuthStore();
   const { trackEvent, identifyUser } = usePostHogTracking();
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
@@ -56,6 +58,7 @@ const Login = () => {
             error_message: 'Invalid credentials',
           });
         } else {
+          setIsLogin(true);
           storeInitData(res);
           mapPartnerInfoToStore(res);
           sessionStorage.setItem('email', inputId);

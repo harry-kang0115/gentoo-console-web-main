@@ -14,11 +14,9 @@ interface BillingStore {
     setPlanVisibility: (planVisibility: string) => void;
 }
 
-type BillingStoreStateCreator = StateCreator<BillingStore, [['zustand/devtools', never]], [], BillingStore>;
-
-export const useBillingStore = create<BillingStore, [['zustand/devtools', never]]>(
+export const useBillingStore = create<BillingStore>()(
     devtools(
-        ((set) => ({
+        (set) => ({
             billingInfo: {},
             setBillingInfo: (billingInfo: any) => set({ billingInfo }),
             planType: '',
@@ -29,7 +27,7 @@ export const useBillingStore = create<BillingStore, [['zustand/devtools', never]
             setPlanBillingType: (planBillingType: string) => set({ planBillingType }),
             planVisibility: '',
             setPlanVisibility: (planVisibility: string) => set({ planVisibility }),
-        })) as BillingStoreStateCreator,
+        }),
         {
             name: 'billingStore',
         },

@@ -1,4 +1,4 @@
-import { create, StateCreator } from 'zustand';
+import { create } from 'zustand';
 import { createJSONStorage, devtools, persist } from 'zustand/middleware';
 
 interface PartnerStore {
@@ -15,12 +15,10 @@ interface PartnerStore {
     setPartnerInfo: (partnerInfo: any) => void;
 }
 
-type PartnerStoreStateCreator = StateCreator<PartnerStore, [['zustand/devtools', never], ['zustand/persist', unknown]], [], PartnerStore>;
-
-export const usePartnerStore = create<PartnerStore, [['zustand/devtools', never], ['zustand/persist', unknown]]>(
+export const usePartnerStore = create<PartnerStore>()(
     devtools(
         persist(
-            ((set) => ({
+            (set) => ({
                 partnerInfo: {},
                 partnerId: '',
                 shopId: '',
@@ -31,8 +29,7 @@ export const usePartnerStore = create<PartnerStore, [['zustand/devtools', never]
                 isDeployed: false,
                 shopUrl: '',
                 shopName: '',
-                setPartnerInfo: (partnerInfo: any) => {
-                    console.log('[DEBUG] setPartnerInfo', partnerInfo);
+                setPartnerInfo: (partnerInfo: any) => 
                     set({
                         partnerInfo,
                         partnerId: partnerInfo.partnerId,
@@ -44,13 +41,12 @@ export const usePartnerStore = create<PartnerStore, [['zustand/devtools', never]
                         isDeployed: partnerInfo.isDeployed,
                         shopUrl: partnerInfo.shopUrl,
                         shopName: partnerInfo.shopName,
-                    });
-                },
-            })) as PartnerStoreStateCreator,
+                    }),
+            }),
             {
                 name: 'partner-store',
                 storage: createJSONStorage(() => sessionStorage),
-            },
-        ),
+            }
+        )
     )
 );

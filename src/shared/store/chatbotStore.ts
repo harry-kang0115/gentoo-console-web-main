@@ -10,18 +10,16 @@ interface ChatbotStore {
     setChatAgent: (chatAgent: string) => void;
 }
 
-type ChatbotStoreStateCreator = StateCreator<ChatbotStore, [['zustand/devtools', never]], [], ChatbotStore>;
-
-export const useChatbotStore = create<ChatbotStore, [['zustand/devtools', never]]>(
+export const useChatbotStore = create<ChatbotStore>()(
     devtools(
-        ((set) => ({
+        (set) => ({
             chatbotInfo: {},
             setChatbotInfo: (chatbotInfo: any) => set({ chatbotInfo }),
             chatbotId: '',
             setChatbotId: (chatbotId: string) => set({ chatbotId }),
             chatAgent: '',
             setChatAgent: (chatAgent: string) => set({ chatAgent }),
-        })) as ChatbotStoreStateCreator,
+        }),
         {
             name: 'chatbotStore',
         },

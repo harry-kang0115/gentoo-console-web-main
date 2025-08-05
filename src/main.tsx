@@ -26,7 +26,7 @@ import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
-import { SideNavContainer } from './features/layout/containers/SideNavContainer.jsx';
+import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
@@ -123,7 +123,29 @@ const routes = [
   },
   {
     path: 'test',
-    element: <SideNavContainer />,
+    element: <LayoutContainer />,
+    children: [
+      {
+        path: '',
+        element: <AgentBuilder />,
+      },
+      {
+        path: 'dashboard',
+        element: <Dashboard />,
+      },
+      {
+        path: 'agent/custom',
+        element: <DesignMode />,
+      },
+      {
+        path: 'analytics',
+        element: <Analytics />,
+      },
+      {
+        path: 'tutorial',
+        element: <TutorialPage />,
+      },
+    ],
   }
 ];
 

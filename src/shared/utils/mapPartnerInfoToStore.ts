@@ -1,6 +1,7 @@
 import { usePartnerStore } from "@shared/store/partnerStore";
 import { useChatbotStore } from "@shared/store/chatbotStore";
 import { useBillingStore } from "@shared/store/billingStore";
+import { getAccessLevel } from "@/apis/services/init";
 
 export const mapPartnerInfoToStore = (partnerInfo: any) => {
     console.log('[DEBUG] mapPartnerInfoToStore partnerInfo: ', partnerInfo);
@@ -8,7 +9,7 @@ export const mapPartnerInfoToStore = (partnerInfo: any) => {
         partnerId: partnerInfo.partnerId,
         shopId: partnerInfo.shopId,
         partnerType: partnerInfo.partnerType,
-        accessLevel: partnerInfo.accessLevel,
+        accessLevel: getAccessLevel(partnerInfo.partnerPlan),
         initializeState: partnerInfo.initializeState,
         isAnalyticsReady: partnerInfo.isAnalyticsReady,
         isDeployed: partnerInfo.isDeployed,
