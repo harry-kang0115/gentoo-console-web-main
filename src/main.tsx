@@ -1,4 +1,4 @@
-import ReactDOM from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -26,6 +26,7 @@ import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
+import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
@@ -53,7 +54,7 @@ const routes = [
         element: <Dashboard />,
       },
       {
-        path: 'agent/custom/:partnerId',
+        path: 'agent/custom',
         element: <DesignMode />,
       },
       {
@@ -120,10 +121,36 @@ const routes = [
     path: 'shopify-redirect',
     element: <RedirectShopify />,
   },
+  {
+    path: 'test',
+    element: <LayoutContainer />,
+    children: [
+      {
+        path: '',
+        element: <AgentBuilder />,
+      },
+      {
+        path: 'dashboard',
+        element: <Dashboard />,
+      },
+      {
+        path: 'agent/custom',
+        element: <DesignMode />,
+      },
+      {
+        path: 'analytics',
+        element: <Analytics />,
+      },
+      {
+        path: 'tutorial',
+        element: <TutorialPage />,
+      },
+    ],
+  }
 ];
 
 const router = createBrowserRouter(routes);
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = createRoot(document.getElementById('root')!);
 
 root.render(
   <PostHogProvider

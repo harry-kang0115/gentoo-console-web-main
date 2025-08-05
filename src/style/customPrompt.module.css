@@ -51,6 +51,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
+input::-moz-placeholder, textarea::-moz-placeholder {
+  margin: 0;
+  font-family: "pretendard", sans-serif;
+}
+
 h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder, textarea::placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
@@ -438,6 +443,7 @@ ul, ol {
 }
 
 .w-fit-content {
+  width: -moz-fit-content;
   width: fit-content;
 }
 
@@ -618,6 +624,7 @@ path:focus {
 .GuidelineContainer__GuidelineSettings__FilterWrap {
   display: inline-flex;
   align-items: center;
+  width: -moz-fit-content;
   width: fit-content;
 }
 .GuidelineContainer__GuidelineSettings__Filter, .GuidelineContainer__GuidelineSettings__Filter__default, .GuidelineContainer__GuidelineSettings__Filter__selected {
@@ -790,6 +797,4 @@ path:focus {
   align-items: flex-start;
   border-radius: 8px;
   background: #efefef;
-}
-
-/*# sourceMappingURL=customPrompt.module.css.map */
+}/*# sourceMappingURL=customPrompt.module.css.map */
