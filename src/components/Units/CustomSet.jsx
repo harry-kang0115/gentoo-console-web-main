@@ -501,10 +501,8 @@ export const ExamplesInput = (props) => {
     }
   };
   const handleRegenerateExample = (ex) => {
-    if (isFinalPreviewTrained) {
-      setPreviewState('default');
-      handleGenerate(ex.id);
-    }
+    setPreviewState('default');
+    handleGenerate(ex.id);
   };
 
   return (
@@ -579,18 +577,16 @@ export const ExamplesInput = (props) => {
                         }}
                       />
                     </div>
-                    {isFinalPreviewTrained && (
-                      <div
-                        onClick={() => {
-                          handleRegenerateExample(ex);
-                        }}
-                      >
-                        <CustomRefreshTooltip
-                          tipText={t('designMode.regenerateExample')}
-                          isGenerating={ex.generating}
-                        />
-                      </div>
-                    )}
+                    <div
+                      onClick={() => {
+                        handleRegenerateExample(ex);
+                      }}
+                    >
+                      <CustomRefreshTooltip
+                        tipText={t('designMode.regenerateExample')}
+                        isGenerating={ex.generating}
+                      />
+                    </div>
                   </div>
                   <div className='spacing-8' />
                   {examples?.length > 3 ? (
@@ -631,22 +627,20 @@ export const ExamplesInput = (props) => {
           })}
         </div>
         <div className='spacing-12' />
-        {isFinalPreviewTrained && (
-          <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
-            {examples?.length < 7 ? (
-              <div
-                className={customStyle.CustomSet__ExInput__AddBtn__default}
-                onClick={handleAddExample}
-              >
-                <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
-              </div>
-            ) : (
-              <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
-                <p className='h7 fc-gray-500'>{t('designMode.addItem')}</p>
-              </div>
-            )}
-          </div>
-        )}
+        <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
+          {examples?.length < 7 ? (
+            <div
+              className={customStyle.CustomSet__ExInput__AddBtn__default}
+              onClick={handleAddExample}
+            >
+              <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
+            </div>
+          ) : (
+            <div className={customStyle.CustomSet__ExInput__AddBtn__disabled}>
+              <p className='h7 fc-gray-500'>{t('designMode.addItem')}</p>
+            </div>
+          )}
+        </div>
         <div className='spacing-12' />
       </div>
     </div>
