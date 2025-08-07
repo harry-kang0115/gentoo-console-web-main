@@ -1,0 +1,298 @@
+@use '../../../style/guideVar.scss' as *;
+
+.AgentCustom {
+    &__Container {
+        width: 100%;
+        height: fit-content;
+        min-height: 100%;
+        background: $color-white;
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+
+        &__mobile {
+            @extend .AgentCustom__Container;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 100%;
+        }
+    }
+    
+    &__Wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    &__Left {
+        min-width: 455px;
+        height: 791px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    &__Right {
+        width: 100%;
+        max-width: 529px;
+        min-width: 0;
+        height: fit-content;
+        border-radius: 10px;
+        overflow: visible;
+        position: relative;
+    }
+
+    &__Hr {
+        width: 100%;
+        border: 1px solid $color-gray-200;
+    }
+
+    &__ButtonWrap {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        justify-content: flex-end;
+
+        &__col {
+            @extend .AgentCustom__ButtonWrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        &__betaFeatures {
+            @extend .AgentCustom__ButtonWrap;
+            padding: $spacing48 0 $spacing12 0;
+        }
+    }
+
+    &__Button {
+        width: fit-content;
+        height: fit-content;
+        padding: $spacing12 20px;
+        background: $color-prim-800;
+        border: none;
+        border-radius: 10px;
+
+        &__Inactive {
+            @extend .AgentCustom__Button;
+            background: $color-gray-200;
+            cursor: not-allowed;
+
+            p {
+                color: $color-gray-500;
+            }
+        }
+    }
+}
+
+.Preview {
+    &__Container {
+        width: 455px;
+        min-width: 375px;
+        height: 100%;
+        background: $color-gray-200;
+        border-radius: 20px;
+        padding: 56px $spacing40;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+    }
+
+    &__Wrap {
+        width: 375px;
+        height: 679px;
+        background: $color-white;
+        border-radius: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    &__Header {
+        width: 100%;
+        height: 44px;
+        background: $color-white;
+    }
+
+    &__Display {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: $color-white;
+        position: relative;
+        z-index: 5;
+
+        &__Divider {
+            width: 100%;
+            height: 6px;
+            background: $color-gray-200;
+            border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__Contents {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__Fold {
+            width: 100%;
+            padding: 0 $spacing16 $spacing4 $spacing16;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        &__IndicatorWrap {
+            width: 100%;
+            padding: 6px 140px 12px 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    &__Contents {
+        width: 100%;
+        height: auto;
+        flex-grow: 1;
+        background: $color-white;
+        padding: $spacing16;
+        padding-bottom: 0;
+        position: relative;
+    }
+
+    &__Bottom {
+        width: 100%;
+        background: $color-white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__GreetingWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__Greeting {
+        width: 100%;
+        display: flex;
+        align-items: start;
+    }
+
+    &__BubbleWrap {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__Bubble {
+        &__bot {
+            width: fit-content;
+            background: $color-gray-200;
+            border-radius: 10px;
+            padding: $spacing12 $spacing14;
+
+            &__followUp {
+                @extend .Preview__Bubble__bot;
+                width: 238px;
+            }
+        }
+
+        &__userWrap {
+            display: flex;
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+        &__user {
+            width: fit-content;
+            background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+            border-radius: 10px;
+            padding: $spacing12 $spacing14;
+
+            p {
+                color: $color-white;
+            }
+
+        }
+    }
+
+    &__ExampleContainer {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        &::-webkit-scrollbar {
+            height: 0px;
+        }
+    }
+
+    &__ExampleWrap {
+        width: fit-content;
+        padding: 0 $spacing16 15px $spacing16;
+        gap: $spacing8;
+        display: flex;
+    }
+
+    &__Example {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorCode-2-r), var(--colorCode-2-g), var(--colorCode-2-b), var(--colorCode-2-a));
+        border-radius: 99px;
+        padding: 6px 14px;
+        cursor: pointer;
+
+        p {
+            color: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+            text-wrap: nowrap;
+        }
+
+        &:hover {
+            background: rgba(var(--colorCode-1-r), var(--colorCode-1-g), var(--colorCode-1-b), var(--colorCode-1-a));
+        }
+    }
+
+    &__InputContainer {
+        width: 100%;
+        padding: $spacing8 $spacing16;
+    }
+
+    &__InputWrap {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    &__Input {
+        width: 100%;
+        height: 44px;
+        background: $color-gray-100;
+        border-radius: 10px;
+        padding: $spacing8 $spacing16;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__FloatingButton {
+        width: 94px;
+        height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+    }
+}

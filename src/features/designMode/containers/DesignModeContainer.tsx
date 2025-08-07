@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ConfirmModal } from "@/components/Units/Modal";
 import Toast from "@/components/Units/Toast";
 import { TopAccodian } from "@/components/Units/Accodian";
+import { AgentCustomContainer } from "@/features/designMode/containers/AgentCustomContainer";
 
 export const DesignModeContainer = () => {
     const { t } = useTranslation();
@@ -62,9 +63,9 @@ export const DesignModeContainer = () => {
                             subText={getDeployConfirmModalSubText(chatbotTrainStatus.status)}
                             submitFunc={() => {
                                 if (deployConfirmModalType.includes('free')) {
-                                navigate('/setting/plans');
+                                    navigate('/setting/plans');
                                 } else {
-                                sendQuery();
+                                    sendQuery();
                                 }
                             }}
                             cancelFunc={() => {
@@ -104,7 +105,7 @@ export const DesignModeContainer = () => {
                     <TopAccodian
                         title={t('designMode.titleStep1')}
                         badgeText={'Step 1'}
-                        ContentComp={AgentCustom}
+                        ContentComp={AgentCustomContainer}
                         noticeBannerProps={agentNoticeBannerProps}
                         compProps={chatProps}
                     />

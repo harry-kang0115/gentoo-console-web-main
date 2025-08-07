@@ -1,40 +1,6 @@
 import { create, type StateCreator } from "zustand";
 import { devtools } from "zustand/middleware";
-
-type ColorCode = {
-    hex: string;
-    rgb: {
-        r: number;
-        g: number;
-        b: number;
-        a: number;
-    };
-    red: number;
-    green: number;
-    blue: number;
-    alpha: number;
-}   
-
-type CarouselType = "single" | "carousel-horizontal" | "carousel-vertical";
-
-type Position = {
-    top: number | null;
-    bottom: number | null;
-    left: number | null;
-    right: number | null;
-}
-
-type Avatar = {
-    profileAsset: string;
-    floatingAsset: string;
-    loadingAsset: {
-        expand: string;
-        shrink: string;
-    };
-    avatarId: string;
-    ownerShopId: string | null;
-    type: string;
-}
+import type { ColorCode, CarouselType, Position, Avatar } from "@/features/designMode/types/designMode.types";
 
 interface DesignModeStore {
     profileImg: string;
