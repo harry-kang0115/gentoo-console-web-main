@@ -1,0 +1,52 @@
+.Insights__Container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 1010px;
+  max-width: 1108px;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32px;
+}
+.Insights__ControlPanel {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.Insights__ControlPanel__Wrapper {
+  width: fit-content;
+  display: flex;
+  align-items: start;
+}
+.Insights__ControlPanel__Date {
+  display: flex;
+  flex-direction: column;
+}
+.Insights__ControlPanel__Channel {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  align-items: flex-start;
+}
+.Insights__ControlPanel__DownloadCta {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  cursor: pointer;
+}
+.Insights__ContentsWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/*# sourceMappingURL=insights.module.css.map */

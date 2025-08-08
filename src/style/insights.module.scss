@@ -1,0 +1,60 @@
+@use './guideVar.scss' as *;
+
+.Insights {
+    &__Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: calc(946px + 32px * 2);
+        max-width: calc(1044px + 32px * 2);
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+        padding: $spacing32;
+    }
+
+    &__ControlPanel {
+        width: 100%;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+
+        &__Wrapper {
+            width: fit-content;
+            display: flex;
+            align-items: start;
+        }
+    
+        &__Date {
+            display: flex;
+            flex-direction: column;
+        }
+    
+        &__Channel {
+            display: flex;
+            flex-direction: column;
+            width: fit-content;
+            align-items: flex-start;
+        }
+
+        &__DownloadCta {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            padding: 11px $spacing16;
+            border-radius: 8px;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            cursor: pointer;
+        }
+    }
+
+    &__ContentsWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}

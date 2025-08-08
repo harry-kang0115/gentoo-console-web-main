@@ -435,6 +435,19 @@
     "clicked": "클릭",
     "productClicked": "추천 상품 클릭됨"
   },
+  "insights": {
+    "dateSetting": "날짜 설정",
+    "rangeToggle": "분석 범위",
+    "downloadData": "데이터 다운로드",
+    "rangeToggleItem": {
+      "product": "추천 상품 분석",
+      "topic": "대화 토픽 분석"
+    },
+    "prep": {
+      "bigText": "현재 페이지 준비 중입니다",
+      "smallText": "더 많은 분석 기능을 준비하고 있어요. 조금만 기다려 주세요!"
+    }
+  },
   "experiment": {
     "featureSettings": "기능 설정",
     "betaGuide": "출시 이전의 베타 기능을 먼저 체험해보세요",

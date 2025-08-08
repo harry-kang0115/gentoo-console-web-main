@@ -440,6 +440,19 @@
     "clicked": "clicked",
     "productClicked": "Product Clicked"
   },
+  "insights": {
+    "dateSetting": "Date Range",
+    "rangeToggle": "Analysis Range",
+    "downloadData": "Download Data",
+    "rangeToggleItem": {
+      "product": "Recommended Products",
+      "topic": "Conversation Topics"
+    },
+    "prep": {
+      "bigText": "We are currently preparing this page",
+      "smallText": "More analysis features are coming soon. It won't be long!"
+    }
+  },
   "experiment": {
     "featureSettings": "Feature Settings",
     "betaGuide": "Try upcoming beta features before release",
