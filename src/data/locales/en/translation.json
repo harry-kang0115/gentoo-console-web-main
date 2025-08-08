@@ -173,7 +173,11 @@
     },
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
-    "analytics": "Insights",
+    "analytics": {
+      "analytics": "Analytics",
+      "conversations": "Conversation List",
+      "insights": "Insights"
+    },
     "devGuide": "Developer Guide",
     "tutorial": "Get Started",
     "lab": "Labs",

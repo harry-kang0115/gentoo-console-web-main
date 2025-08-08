@@ -169,7 +169,11 @@
     },
     "designMode": "디자인 모드",
     "dashboard": "대시보드",
-    "analytics": "분석",
+    "analytics": {
+      "analytics": "분석",
+      "conversations": "대화 목록",
+      "insights": "인사이트"
+    },
     "devGuide": "개발 가이드",
     "lab": "실험실",
     "tutorial": "젠투 튜토리얼",

@@ -5,6 +5,7 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
 import DesignMode from './components/Agent/DesignMode.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
+import Insights from './components/Analytics/Insights.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
 import Plans from './components/Plans/Plans.jsx';
@@ -57,8 +58,12 @@ const routes = [
         element: <DesignMode />,
       },
       {
-        path: 'analytics',
+        path: 'analytics/conversations',
         element: <Analytics />,
+      },
+      {
+        path: 'analytics/insights',
+        element: <Insights />,
       },
       {
         path: 'tutorial',

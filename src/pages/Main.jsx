@@ -118,11 +118,27 @@ const Main = () => {
       },
       {
         id: 3,
-        path: '/home/analytics',
-        name: t('sidebar.analytics'),
+        path: '',
+        name: t('sidebar.analytics.analytics'),
         imgSrc: '/img/main/main-analytics.png',
         accessLevel: 0,
         exceptPartnerType: [],
+        child: [
+          {
+            id: 0,
+            path: '/home/analytics/conversations',
+            name: t('sidebar.analytics.conversations'),
+            accessLevel: 0,
+            exceptPartnerType: [],
+          },
+          {
+            id: 1,
+            path: '/home/analytics/insights',
+            name: t('sidebar.analytics.insights'),
+            accessLevel: 0,
+            exceptPartnerType: [],
+          },
+        ],
       },
     ],
     bottom: [
