@@ -338,8 +338,9 @@
       "pttCafe24": {
         "paid": {
           "title": "Apply changes to your store?",
+          "titleBeforeFinalPreview": "⚠️ Full product learning is not yet complete.",
           "subText": "If you don't apply the changes, your work will not be saved.",
-          "subTextBeforeFinalPreview": "Gentoo will be applied to your store after completing the first training. We will guide you separately when all additional training is completed.",
+          "subTextBeforeFinalPreview": "Currently, Gentoo has only trained on the specific category {{categoryName}}. If you deploy now, some questions may receive inaccurate or incomplete answers.",
           "subTextBeforeFirstPreview": "Gentoo is still training, so its answers may not be complete yet. Would you like to deploy in this state? Training will continue even after deployment.",
           "confirmText": "Yes, deploy",
           "cancelText": "No"

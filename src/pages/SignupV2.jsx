@@ -1,18 +1,96 @@
 import { useEffect, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import signupStyle from '../style/signup.module.scss';
 import IconCheckCircle from '../components/Units/IconCheckCircle';
+import {
+  getCafe24AccessTokenByMallId,
+  getCafe24StoreByMallId,
+  login,
+  signupV2,
+  updatePartnerInfo,
+} from '../apis/api/auth/api';
+import { storeInitData } from '../apis/services/init';
+import { useQueryClient } from '@tanstack/react-query';
+import { fetchTutorialStatus } from '../apis/services/queries/tutorialQueries';
+import { useNavigate } from 'react-router-dom';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const INITIAL_SIGNUP_STEP = 1;
+const INITIAL_PASSWORD = '12345';
+const INITIAL_SIGNUP_USER = {
+  provider: '',
+  email: '',
+  password: INITIAL_PASSWORD,
+  partnerCompanyName: '',
+  mallUrl: '',
+  manager: '',
+  phoneNumber: '',
+  tosVersion: '',
+  tosAgree: true,
+};
 
 const SignupV2 = () => {
-  const { trackPageView, TRACKING_EVENTS } = usePostHogTracking();
+  const { trackPageView, trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
+  const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
+  const redirectedSignupUser = sessionStorage.getItem('accountObj');
+
+  const trackSignupV2Entry = (signupPayload) => {
+    const { provider, email, mallUrl, phoneNumber, partnerCompanyName, manager } = signupPayload;
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_entry`, {
+      provider,
+      email,
+      mallUrl,
+      phoneNumber,
+      partnerCompanyName,
+      manager,
+    });
+  };
 
   useEffect(() => {
     trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
   }, [trackPageView, TRACKING_EVENTS]);
+
+  useEffect(() => {
+    const provider = redirectedSignupUser?.provider;
+    console.log('provider', provider);
+    if (provider === 'cafe24') {
+      const getCafe24AccessToken = async () => {
+        try {
+          const mallId = redirectedSignupUser.mallId;
+          if (mallId) {
+            const accessToken = await getCafe24AccessTokenByMallId(mallId);
+            console.log('accessToken', accessToken);
+            const storeInfo = await getCafe24StoreByMallId(mallId, accessToken);
+            console.log('storeInfo', storeInfo);
+            const {
+              email,
+              mall_url: mallUrl,
+              phone: phoneNumber,
+              company_name: partnerCompanyName,
+              president_name: manager,
+            } = storeInfo.store;
+            const signupPayload = {
+              ...signupUser,
+              email,
+              mallUrl,
+              phoneNumber,
+              partnerCompanyName,
+              manager,
+            };
+            setSignupUser(signupPayload);
+            trackSignupV2Entry(signupPayload);
+          }
+        } catch (error) {
+          console.error(error);
+        }
+      };
+      getCafe24AccessToken();
+    }
+    if (provider === 'godomall') {
+      console.log('godomall signup');
+    }
+  }, []);
 
   const handleClickNextStep = () => {
     setCurrentSignupStep((prevStep) => prevStep + 1);
@@ -21,7 +99,7 @@ const SignupV2 = () => {
   if (currentSignupStep === 1) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PrivacyPolicyStep onContinue={handleClickNextStep} />
+        <PrivacyPolicyStep signupUser={signupUser} onContinue={handleClickNextStep} />
       </div>
     );
   }
@@ -29,7 +107,7 @@ const SignupV2 = () => {
   if (currentSignupStep === 2) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PhoneInputStep />
+        <PhoneInputStep signupUser={signupUser} />
       </div>
     );
   }
@@ -37,7 +115,7 @@ const SignupV2 = () => {
   return null;
 };
 
-const PrivacyPolicyStep = ({ onContinue }) => {
+const PrivacyPolicyStep = ({ signupUser, onContinue }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
@@ -46,11 +124,20 @@ const PrivacyPolicyStep = ({ onContinue }) => {
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
   };
 
-  const handleSignupConfirm = () => {
+  const handleSignupConfirm = async () => {
     if (isAgreePrivacyPolicy) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`);
-      onContinue();
-      // 가입 트리거 걸기 (새로운 컨트롤러)
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
+      try {
+        const res = await signupV2(signupUser, trackEvent, TRACKING_EVENTS);
+        if (res.success) {
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
+          onContinue();
+        } else {
+          console.error(res.error);
+        }
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
@@ -88,6 +175,7 @@ const PrivacyPolicyStep = ({ onContinue }) => {
         </div>
         <div className='spacing-24' />
         <button
+          type='button'
           className={`${signupStyle.SignupV2__Button} ${isAgreePrivacyPolicy ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
           onClick={handleSignupConfirm}
           disabled={!isAgreePrivacyPolicy}
@@ -99,12 +187,14 @@ const PrivacyPolicyStep = ({ onContinue }) => {
   );
 };
 
-const PhoneInputStep = () => {
-  const [phoneNumberInput, setPhoneNumberInput] = useState('');
-  const [isPhoneValid, setIsPhoneValid] = useState(false);
-  const [phoneErrorMessage, setPhoneErrorMessage] = useState('');
+const PhoneInputStep = ({ signupUser }) => {
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const [phoneNumberInput, setPhoneNumberInput] = useState('');
+  const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
+  const [phoneErrorMessage, setPhoneErrorMessage] = useState('');
   const phoneInputRef = useRef(null);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (phoneInputRef.current) {
@@ -115,25 +205,24 @@ const PhoneInputStep = () => {
   const resetPhoneErrorMessage = () => {
     setPhoneErrorMessage('');
   };
-
   const validatePhoneNumber = (value) => {
     if (!value) {
       resetPhoneErrorMessage();
-      setIsPhoneValid(false);
+      setIsPhoneNumberValid(false);
       return;
     }
 
     const hasNonNumericCharacters = !/^[0-9]+$/.test(value);
     if (hasNonNumericCharacters) {
       setPhoneErrorMessage('숫자만 입력해 주세요');
-      setIsPhoneValid(false);
+      setIsPhoneNumberValid(false);
       return;
     }
 
     const isIncompleteInput = value.length >= 1 && value.length <= 9;
     if (isIncompleteInput) {
       resetPhoneErrorMessage();
-      setIsPhoneValid(false);
+      setIsPhoneNumberValid(false);
       return;
     }
 
@@ -142,21 +231,21 @@ const PhoneInputStep = () => {
       const startsWith010 = value.startsWith('010');
       if (!startsWith010) {
         setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
-        setIsPhoneValid(false);
+        setIsPhoneNumberValid(false);
         return;
       }
 
       const isExactly10Digits = value.length === 10;
       if (isExactly10Digits) {
         resetPhoneErrorMessage();
-        setIsPhoneValid(false);
+        setIsPhoneNumberValid(false);
         return;
       }
 
       const isExactly11Digits = value.length === 11;
       if (isExactly11Digits) {
         resetPhoneErrorMessage();
-        setIsPhoneValid(true);
+        setIsPhoneNumberValid(true);
         return;
       }
     }
@@ -164,39 +253,70 @@ const PhoneInputStep = () => {
     const isTooLong = value.length > 11;
     if (isTooLong) {
       setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
-      setIsPhoneValid(false);
+      setIsPhoneNumberValid(false);
       return;
     }
   };
-
   const handlePhoneInputChange = (e) => {
     const value = e.target.value;
     setPhoneNumberInput(value);
     validatePhoneNumber(value);
   };
+  const handleContinue = async () => {
+    if (isPhoneNumberValid) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}`, {
+        phoneNumber: phoneNumberInput,
+      });
+      try {
+        await updatePartnerInfo(signupUser.partnerId, {
+          managerPhoneNumber: phoneNumberInput,
+        });
+        await loginDirectly();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+  const handleSkip = async () => {
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}_skipped`);
+    await loginDirectly();
+  };
+  const loginDirectly = async () => {
+    const res = await login(signupUser.email, signupUser.password);
 
-  const handleContinue = () => {
-    if (isPhoneValid) {
-      // TODO: 실제 회원가입 로직 구현
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_completed`, { phoneNumber: phoneNumberInput });
+    if (res.partnerId === undefined) {
+      return alert('아이디 또는 비밀번호를 다시 확인하세요.');
+    }
+
+    if (res.success) {
+      sessionStorage.setItem('ptid', res.partnerId);
+      storeInitData(res);
+
+      if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
+        const { data, progress } = await fetchTutorialStatus({
+          queryClient,
+          partnerId: res.partnerId,
+        });
+        console.log('data', data);
+        console.log('progress', progress);
+        if (progress === 100 && data?.stepUpdate === false) {
+          navigate('/home');
+        } else {
+          navigate('/home/tutorial');
+        }
+      } else {
+        navigate('/home');
+      }
     }
   };
 
-  const handleSkip = () => {
-    // TODO: 건너뛰기 로직 구현
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_skipped`);
-  };
-  // https://dev-console.gentooai.com/?isRedirect=true&provider=cafe24&mallId=y6company&userId=y6company&isPartner=true&partnerld=6889c78b02f0e1e4d72979b6&...
   return (
     <div className={signupStyle.SignupV2__Container}>
       <div className={signupStyle.SignupV2__Card}>
         <div className={signupStyle.SignupV2__Header}>
           <div className={signupStyle.SignupV2__Header__Top}>
             <img src='/img/units/gentoo-symbol-v2.png' width={32} height={32} alt='gentoo-symbol' />
-            <button
-              className={signupStyle.SignupV2__SkipButton}
-              onClick={handleSkip}
-            >
+            <button type='button' className={signupStyle.SignupV2__SkipButton} onClick={handleSkip}>
               <span className='h7 fc-gray-600'>건너뛰기</span>
             </button>
           </div>
@@ -207,10 +327,13 @@ const PhoneInputStep = () => {
         </div>
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__InputSection}>
-          <label className='h11 fc-gray-600'>연락처(-제외)</label>
+          <label htmlFor='phoneNumberInput' className='h11 fc-gray-600'>
+            연락처(-제외)
+          </label>
           <div className='spacing-8' />
           <div className={signupStyle.SignupV2__InputWrapper}>
             <input
+              id='phoneNumberInput'
               ref={phoneInputRef}
               type='text'
               placeholder='01012341234'
@@ -231,9 +354,10 @@ const PhoneInputStep = () => {
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__ButtonGroup}>
           <button
-            className={`${signupStyle.SignupV2__Button} ${isPhoneValid ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
+            type='button'
+            className={`${signupStyle.SignupV2__Button} ${isPhoneNumberValid ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
             onClick={handleContinue}
-            disabled={!isPhoneValid}
+            disabled={!isPhoneNumberValid}
           >
             <span className='h6 fc-white'>무료로 시작하기 →</span>
           </button>
@@ -244,4 +368,3 @@ const PhoneInputStep = () => {
 };
 
 export default SignupV2;
-
