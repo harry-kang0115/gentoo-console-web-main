@@ -34,6 +34,7 @@ const SignupV2 = () => {
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
   const redirectedSignupUser = sessionStorage.getItem('accountObj');
+  const provider = redirectedSignupUser?.provider;
 
   const trackSignupV2Entry = (signupPayload) => {
     const { provider, email, mallUrl, phoneNumber, partnerCompanyName, manager } = signupPayload;
@@ -52,8 +53,7 @@ const SignupV2 = () => {
   }, [trackPageView, TRACKING_EVENTS]);
 
   useEffect(() => {
-    const provider = redirectedSignupUser?.provider;
-    console.log('provider', provider);
+    console.log('SignupV2 effect', 'provider', provider);
     if (provider === 'cafe24') {
       const getCafe24AccessToken = async () => {
         try {
@@ -90,7 +90,7 @@ const SignupV2 = () => {
     if (provider === 'godomall') {
       console.log('godomall signup');
     }
-  }, []);
+  }, [provider]);
 
   const handleClickNextStep = () => {
     setCurrentSignupStep((prevStep) => prevStep + 1);
