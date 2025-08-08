@@ -403,9 +403,11 @@ const Main = () => {
                                 type='radio'
                                 name='menu'
                                 onClick={() => {
-                                  handleNavigate(route.path);
+                                  //handleNavigate(route.path);
                                   if (route.child) {
                                     handleToggleSubMenu(route.id);
+                                  } else {
+                                    handleNavigate(route.path);
                                   }
                                 }}
                                 checked={!route.child && pathname === route.path}
@@ -447,7 +449,10 @@ const Main = () => {
                                         name='submenu'
                                         onClick={() => handleNavigate(subRoute.path)}
                                         checked={
-                                          subRoute.path.includes(pathname) && subRoute.mode === mode
+                                          (!subRoute.mode && subRoute.path === pathname) ||
+                                          (subRoute.mode &&
+                                            subRoute.mode === mode &&
+                                            subRoute.path.includes(pathname))
                                         }
                                         onChange={() => {}}
                                       />
