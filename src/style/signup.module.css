@@ -156,7 +156,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
 }
 .SignupV2__Checkbox {
   width: 20px;
