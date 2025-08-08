@@ -115,14 +115,6 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
         `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GODOMALL_SCRIPTTAG_ENDPOINT}/${partnerId}`,
         {
           serviceName: 'Gentoo AI Concierge',
-          header: {
-            pc: "",
-            mobile: "",
-          },
-          footer: {
-            pc: "",
-            mobile: "",
-          },
           page: [
             {
               pc: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-godomall.js"></script>`,
