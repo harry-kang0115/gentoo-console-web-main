@@ -5,8 +5,15 @@ import IconCheckCircle from '../components/Units/IconCheckCircle';
 import {
   getCafe24AccessTokenByMallId,
   getCafe24StoreByMallId,
+  login,
   signupV2,
+  updatePartnerInfo,
 } from '../apis/api/auth/api';
+import { storeInitData } from '../apis/services/init';
+import { useQueryClient } from '@tanstack/react-query';
+import { fetchTutorialStatus } from '../apis/services/queries/tutorialQueries';
+import { useNavigate } from 'react-router-dom';
+import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const INITIAL_SIGNUP_STEP = 1;
 const INITIAL_PASSWORD = '12345';
@@ -26,7 +33,6 @@ const SignupV2 = () => {
   const { trackPageView, trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
-  const signupCompletedPartnerId = useRef('');
   const redirectedSignupUser = sessionStorage.getItem('accountObj');
 
   const trackSignupV2Entry = (signupPayload) => {
@@ -93,11 +99,7 @@ const SignupV2 = () => {
   if (currentSignupStep === 1) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PrivacyPolicyStep
-          signupUser={signupUser}
-          onContinue={handleClickNextStep}
-          signupCompletedPartnerId={signupCompletedPartnerId}
-        />
+        <PrivacyPolicyStep signupUser={signupUser} onContinue={handleClickNextStep} />
       </div>
     );
   }
@@ -105,10 +107,7 @@ const SignupV2 = () => {
   if (currentSignupStep === 2) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PhoneInputStep
-          signupUser={signupUser}
-          signupCompletedPartnerId={signupCompletedPartnerId}
-        />
+        <PhoneInputStep signupUser={signupUser} />
       </div>
     );
   }
@@ -116,7 +115,7 @@ const SignupV2 = () => {
   return null;
 };
 
-const PrivacyPolicyStep = ({ signupUser, onContinue, signupCompletedPartnerId }) => {
+const PrivacyPolicyStep = ({ signupUser, onContinue }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
@@ -132,7 +131,6 @@ const PrivacyPolicyStep = ({ signupUser, onContinue, signupCompletedPartnerId })
         const res = await signupV2(signupUser, trackEvent, TRACKING_EVENTS);
         if (res.success) {
           trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
-          signupCompletedPartnerId.current = res.partnerId;
           onContinue();
         } else {
           console.error(res.error);
@@ -189,12 +187,14 @@ const PrivacyPolicyStep = ({ signupUser, onContinue, signupCompletedPartnerId })
   );
 };
 
-const PhoneInputStep = ({ signupUser, signupCompletedPartnerId }) => {
+const PhoneInputStep = ({ signupUser }) => {
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
   const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
   const [phoneErrorMessage, setPhoneErrorMessage] = useState('');
   const phoneInputRef = useRef(null);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (phoneInputRef.current) {
@@ -262,19 +262,54 @@ const PhoneInputStep = ({ signupUser, signupCompletedPartnerId }) => {
     setPhoneNumberInput(value);
     validatePhoneNumber(value);
   };
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (isPhoneNumberValid) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_completed`, {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}`, {
         phoneNumber: phoneNumberInput,
       });
+      try {
+        await updatePartnerInfo(signupUser.partnerId, {
+          managerPhoneNumber: phoneNumberInput,
+        });
+        await loginDirectly();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+  const handleSkip = async () => {
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}_skipped`);
+    await loginDirectly();
+  };
+  const loginDirectly = async () => {
+    const res = await login(signupUser.email, signupUser.password);
+
+    if (res.partnerId === undefined) {
+      return alert('아이디 또는 비밀번호를 다시 확인하세요.');
+    }
+
+    if (res.success) {
+      sessionStorage.setItem('ptid', res.partnerId);
+      storeInitData(res);
+
+      if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
+        const { data, progress } = await fetchTutorialStatus({
+          queryClient,
+          partnerId: res.partnerId,
+        });
+        console.log('data', data);
+        console.log('progress', progress);
+        if (progress === 100 && data?.stepUpdate === false) {
+          navigate('/home');
+        } else {
+          navigate('/home/tutorial');
+        }
+      } else {
+        navigate('/home');
+      }
     }
   };
 
-  const handleSkip = () => {
-    // TODO: 건너뛰기 로직 구현
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_skipped`);
-  };
-  // https://dev-console.gentooai.com/?isRedirect=true&provider=cafe24&mallId=y6company&userId=y6company&isPartner=true&partnerld=6889c78b02f0e1e4d72979b6&...
   return (
     <div className={signupStyle.SignupV2__Container}>
       <div className={signupStyle.SignupV2__Card}>
