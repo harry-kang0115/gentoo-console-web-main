@@ -34,6 +34,7 @@ const SignupV2 = () => {
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
   const redirectedSignupUser = sessionStorage.getItem('accountObj');
+  console.log('redirectedSignupUser', redirectedSignupUser);
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
 
