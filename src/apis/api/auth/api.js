@@ -128,6 +128,29 @@ export const getAccountInfo = async (partnerId) => {
   }
 };
 
+export const updatePartnerInfo = async (partnerId, payload) => {
+  try {
+    const res = await getCafe24AccessTokenByPartnerId(partnerId);
+    if (!res.accessToken) {
+      return;
+    }
+    console.log('updatePartnerInfo res', res);
+    const response = await axios.patch(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`,
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${res.accessToken}`,
+        },
+      },
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling updatePartnerInfo api: ${error}`);
+  }
+};
+
 export const postScript = async (partnerId, chatbotId, partnerType) => {
   if (partnerType === 'cafe24') {
     try {
