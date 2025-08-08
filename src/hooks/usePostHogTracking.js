@@ -6,6 +6,7 @@ export const TRACKING_EVENTS = {
     LOGIN: 'user_login',
     SIGNUP: 'user_signup',
     SIGNUP_V2: 'user_signup_v2',
+    SIGNUP_V2_PHONE_NUMBER_UPDATED: 'user_signup_v2_phone_number_updated',
     LOGOUT: 'user_logout',
   },
   guideline: {
