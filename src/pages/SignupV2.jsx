@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import signupStyle from '../style/signup.module.scss';
+import IconCheckCircle from '../components/Units/IconCheckCircle';
 
 const INITIAL_SIGNUP_STEP = 1;
 
@@ -13,20 +14,22 @@ const SignupV2 = () => {
     trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
   }, [trackPageView, TRACKING_EVENTS]);
 
-  const handleStepChange = (step) => {
-    setCurrentSignupStep(step);
+  const handleClickNextStep = () => {
+    setCurrentSignupStep((prevStep) => prevStep + 1);
   };
 
   if (currentSignupStep === 1) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <TermsOfServiceStep onContinue={() => handleStepChange(2)} />
+        <PrivacyPolicyStep onContinue={handleClickNextStep} />
       </div>
     );
-  } else if (currentSignupStep === 2) {
+  }
+
+  if (currentSignupStep === 2) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PhoneInputStep onBack={() => handleStepChange(1)} />
+        <PhoneInputStep />
       </div>
     );
   }
@@ -34,18 +37,20 @@ const SignupV2 = () => {
   return null;
 };
 
-const TermsOfServiceStep = ({ onContinue }) => {
-  const [isAgreeTermsOfService, setIsAgreeTermsOfService] = useState(false);
+const PrivacyPolicyStep = ({ onContinue }) => {
+  const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
-  const handleTermsOfService = () => {
-    setIsAgreeTermsOfService(!isAgreeTermsOfService);
+  const handlePrivacyPolicy = () => {
+    setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
   };
 
-  const handleContinue = () => {
-    if (isAgreeTermsOfService) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_consented`);
+  const handleSignupConfirm = () => {
+    if (isAgreePrivacyPolicy) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`);
       onContinue();
+      // 가입 트리거 걸기 (새로운 컨트롤러)
     }
   };
 
@@ -61,12 +66,10 @@ const TermsOfServiceStep = ({ onContinue }) => {
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__Consent}>
           <div className={signupStyle.SignupV2__Checkbox}>
-            <img
-              src={isAgreeTermsOfService ? '/img/units/checkcircle-active-select.png' : '/img/units/checkcircle-disabled.png'}
-              width={20}
-              height={20}
-              onClick={handleTermsOfService}
-              alt='privacy-consent'
+            <IconCheckCircle
+              onClick={handlePrivacyPolicy}
+              fill={isAgreePrivacyPolicy ? '#222222' : '#C0C0C0'}
+              stroke={isAgreePrivacyPolicy ? '#000' : '#C0C0C0'}
             />
           </div>
           <p className='h10 fc-gray-700'>
@@ -85,28 +88,91 @@ const TermsOfServiceStep = ({ onContinue }) => {
         </div>
         <div className='spacing-24' />
         <button
-          className={`${signupStyle.SignupV2__Button} ${isAgreeTermsOfService ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
-          onClick={handleContinue}
-          disabled={!isAgreeTermsOfService}
+          className={`${signupStyle.SignupV2__Button} ${isAgreePrivacyPolicy ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
+          onClick={handleSignupConfirm}
+          disabled={!isAgreePrivacyPolicy}
         >
-          <span className={isAgreeTermsOfService ? 'h6 fc-white' : 'h6 fc-gray-500'}>계속하기</span>
+          <span className={isAgreePrivacyPolicy ? 'h6 fc-white' : 'h6 fc-gray-500'}>계속하기</span>
         </button>
       </div>
     </div>
   );
 };
 
-const PhoneInputStep = ({ onBack }) => {
+const PhoneInputStep = () => {
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
   const [isPhoneValid, setIsPhoneValid] = useState(false);
+  const [phoneErrorMessage, setPhoneErrorMessage] = useState('');
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const phoneInputRef = useRef(null);
+
+  useEffect(() => {
+    if (phoneInputRef.current) {
+      phoneInputRef.current.focus();
+    }
+  }, []);
+
+  const resetPhoneErrorMessage = () => {
+    setPhoneErrorMessage('');
+  };
+
+  const validatePhoneNumber = (value) => {
+    if (!value) {
+      resetPhoneErrorMessage();
+      setIsPhoneValid(false);
+      return;
+    }
+
+    const hasNonNumericCharacters = !/^[0-9]+$/.test(value);
+    if (hasNonNumericCharacters) {
+      setPhoneErrorMessage('숫자만 입력해 주세요');
+      setIsPhoneValid(false);
+      return;
+    }
+
+    const isIncompleteInput = value.length >= 1 && value.length <= 9;
+    if (isIncompleteInput) {
+      resetPhoneErrorMessage();
+      setIsPhoneValid(false);
+      return;
+    }
+
+    const isNearComplete = value.length >= 10 && value.length <= 11;
+    if (isNearComplete) {
+      const startsWith010 = value.startsWith('010');
+      if (!startsWith010) {
+        setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
+        setIsPhoneValid(false);
+        return;
+      }
+
+      const isExactly10Digits = value.length === 10;
+      if (isExactly10Digits) {
+        resetPhoneErrorMessage();
+        setIsPhoneValid(false);
+        return;
+      }
+
+      const isExactly11Digits = value.length === 11;
+      if (isExactly11Digits) {
+        resetPhoneErrorMessage();
+        setIsPhoneValid(true);
+        return;
+      }
+    }
+
+    const isTooLong = value.length > 11;
+    if (isTooLong) {
+      setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
+      setIsPhoneValid(false);
+      return;
+    }
+  };
 
   const handlePhoneInputChange = (e) => {
     const value = e.target.value;
     setPhoneNumberInput(value);
-
-    const regexPhoneStartsWith010And11Digits = /^010[0-9]{8}$/;
-    setIsPhoneValid(regexPhoneStartsWith010And11Digits.test(value));
+    validatePhoneNumber(value);
   };
 
   const handleContinue = () => {
@@ -145,13 +211,22 @@ const PhoneInputStep = ({ onBack }) => {
           <div className='spacing-8' />
           <div className={signupStyle.SignupV2__InputWrapper}>
             <input
+              ref={phoneInputRef}
               type='text'
               placeholder='01012341234'
               value={phoneNumberInput}
               onChange={handlePhoneInputChange}
-              className={signupStyle.SignupV2__Input}
+              className={`${signupStyle.SignupV2__Input} ${phoneErrorMessage ? signupStyle.SignupV2__Input__error : ''}`}
             />
           </div>
+          {phoneErrorMessage && (
+            <div className={signupStyle.SignupV2__ErrorMsg}>
+              <div className={signupStyle.SignupV2__IconMsg}>
+                <img src='/img/units/input-error.png' width={13} height={13} alt='input-error' />
+                <p className='h13 fc-warning'>{phoneErrorMessage}</p>
+              </div>
+            </div>
+          )}
         </div>
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__ButtonGroup}>
@@ -169,3 +244,4 @@ const PhoneInputStep = ({ onBack }) => {
 };
 
 export default SignupV2;
+
