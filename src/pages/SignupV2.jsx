@@ -186,7 +186,7 @@ const PhoneInputStep = () => {
     // TODO: 건너뛰기 로직 구현
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_skipped`);
   };
-
+  // https://dev-console.gentooai.com/?isRedirect=true&provider=cafe24&mallId=y6company&userId=y6company&isPartner=true&partnerld=6889c78b02f0e1e4d72979b6&...
   return (
     <div className={signupStyle.SignupV2__Container}>
       <div className={signupStyle.SignupV2__Card}>

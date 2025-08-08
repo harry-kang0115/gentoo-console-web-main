@@ -65,7 +65,8 @@ const Transaction = () => {
       if (accountObj.isPartner) {
         navigate('/login');
       } else {
-        navigate('/signup');
+        console.log('navigate signup/v2', 'partnerId', partnerId, 'accountObj', accountObj);
+        navigate('/signup/v2');
       }
     } else {
       if (accountObj.isPartner) {
