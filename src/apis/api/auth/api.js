@@ -53,7 +53,7 @@ export const signup = async (
   }
 };
 
-export const signupV2 = async (signupUser) => {
+export const signupV2 = async (signupUser, trackEvent, TRACKING_EVENTS) => {
   try {
     if (!signupUser?.mallUrl) {
       console.error('mallUrl is required');
@@ -68,18 +68,19 @@ export const signupV2 = async (signupUser) => {
       },
     );
     const versionData = versionResponse.data;
-
+    const signupPayload = {
+      ...signupUser,
+      tosVersion: versionData.version,
+      tosAgree: true,
+      cafe24MallId: signupUser?.mallId ?? signupUser?.email,
+      cafe24UserId: signupUser?.shopUserId ?? signupUser?.email,
+      cafe24DefaultShopNo: 1,
+      godomallMallId: signupUser?.godomallMallId ?? signupUser?.email,
+    };
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayload);
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SIGNUP_ALL_ENDPOINT}`,
-      {
-        ...signupUser,
-        tosVersion: versionData.version,
-        tosAgree: true,
-        cafe24MallId: signupUser?.mallId ?? signupUser?.email,
-        cafe24UserId: signupUser?.shopUserId ?? signupUser?.email,
-        cafe24DefaultShopNo: 1,
-        godomallMallId: signupUser?.godomallMallId ?? signupUser?.email,
-      },
+      signupPayload,
       {
         headers: {},
       },
@@ -148,18 +149,19 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
       console.error(`Error while calling postScriptTest api: ${error}`);
     }
   } else if (partnerType === 'godomall') {
-    try {   // page script: max 12 locations for godomall
+    try {
+      // page script: max 12 locations for godomall
       const response = await axios.post(
         `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GODOMALL_SCRIPTTAG_ENDPOINT}/${partnerId}`,
         {
           serviceName: 'Gentoo AI Concierge',
           header: {
-            pc: "<></>",
-            mobile: "<></>",
+            pc: '<></>',
+            mobile: '<></>',
           },
           footer: {
-            pc: "<></>",
-            mobile: "<></>",
+            pc: '<></>',
+            mobile: '<></>',
           },
           page: [
             {
@@ -367,7 +369,7 @@ export const postShopifyRedirect = async (token) => {
 export const getCafe24StoreByMallId = async (mallId, token) => {
   try {
     const params = {
-      'shop_no': 1,
+      shop_no: 1,
       'x-cafe24-api-version': '2025-06-01',
     };
     const response = await axios.get(

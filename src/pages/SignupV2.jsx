@@ -129,9 +129,9 @@ const PrivacyPolicyStep = ({ signupUser, onContinue, signupCompletedPartnerId })
     if (isAgreePrivacyPolicy) {
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
       try {
-        const res = await signupV2(signupUser);
-        trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res);
+        const res = await signupV2(signupUser, trackEvent, TRACKING_EVENTS);
         if (res.success) {
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
           signupCompletedPartnerId.current = res.partnerId;
           onContinue();
         } else {
