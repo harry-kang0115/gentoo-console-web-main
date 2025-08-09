@@ -89,6 +89,7 @@ export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) 
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling signupV2 api: ${error}`);
+    throw new Error(error);
   }
 };
 

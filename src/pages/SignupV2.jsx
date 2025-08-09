@@ -179,21 +179,24 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerId
           partnerIdRef.current = res.partnerId;
           trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
           onContinue();
-        } else {
-          // Duplicate email handling
-          if (res?.code === 'EMAIL_DUPLICATED') {
-            setNeedsEmailInput(true);
-            setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
-          } else {
-            console.error(res?.error || res);
-          }
         }
       } else {
         // other providers can be added later
       }
     } catch (error) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
-      console.error(error);
+      console.log('signupV2 error', error);
+      const resp = error?.response?.data;
+      if (resp?.code === 'EMAIL_DUPLICATED' || resp?.statusCode === 409) {
+        setNeedsEmailInput(true);
+        setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
+      } else {
+        trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, {
+          message: error?.message,
+          code: resp?.code,
+          statusCode: resp?.statusCode,
+        });
+        console.error(error);
+      }
     }
   };
 
