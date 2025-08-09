@@ -13,6 +13,7 @@ import { storeInitData } from '../apis/services/init';
 import { useQueryClient } from '@tanstack/react-query';
 import { fetchTutorialStatus } from '../apis/services/queries/tutorialQueries';
 import { useNavigate } from 'react-router-dom';
+import { stripHyphens } from '../apis/services/utils.jsx';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 
 const INITIAL_SIGNUP_STEP = 1;
@@ -34,7 +35,6 @@ const SignupV2 = () => {
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
   const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
-  console.log('redirectedSignupUser', redirectedSignupUser);
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
 
@@ -43,14 +43,12 @@ const SignupV2 = () => {
   }, [trackPageView, TRACKING_EVENTS]);
 
   useEffect(() => {
-    console.log('SignupV2 effect', 'provider', provider);
     if (provider === 'cafe24') {
       const getCafe24AccessToken = async () => {
         try {
           const mallId = redirectedSignupUser.mallId;
           if (mallId) {
             const res = await getCafe24AccessTokenByMallId(mallId);
-            console.log('accessToken', res.accessToken);
             const storeInfo = await getCafe24StoreByMallId(mallId, res.accessToken);
             console.log('storeInfo', storeInfo);
             const {
@@ -61,15 +59,20 @@ const SignupV2 = () => {
               president_name: manager,
               base_domain: baseDomain,
             } = storeInfo.store;
-            const normalizedMallUrl = (mallUrl && mallUrl.trim() !== '')
-              ? mallUrl
-              : (baseDomain ? (baseDomain.startsWith('http') ? baseDomain : `https://${baseDomain}`) : '');
+            const normalizedMallUrl =
+              mallUrl && mallUrl.trim() !== ''
+                ? mallUrl
+                : baseDomain
+                  ? baseDomain.startsWith('http')
+                    ? baseDomain
+                    : `https://${baseDomain}`
+                  : '';
             const signupPayload = {
               ...signupUser,
               provider: 'cafe24',
               email,
               mallUrl: normalizedMallUrl,
-              phoneNumber,
+              phoneNumber: stripHyphens(phoneNumber),
               partnerCompanyName,
               manager,
             };
@@ -136,57 +139,14 @@ const PrivacyPolicyStep = ({ signupUser, onContinue, provider }) => {
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
   };
 
-  // const trackSignupV2Entry = (signupPayload) => {
-  //   const { provider, email, mallUrl, phoneNumber, partnerCompanyName, manager } = signupPayload;
-  //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_entry`, {
-  //     provider,
-  //     email,
-  //     mallUrl,
-  //     phoneNumber,
-  //     partnerCompanyName,
-  //     manager,
-  //   });
-  // };
-
-  // const getCafe24SignupUser = async (currentMallId) => {
-  //   try {
-  //     if (currentMallId) {
-  //       const accessToken = await getCafe24AccessTokenByMallId(currentMallId);
-  //       console.log('accessToken', accessToken);
-  //       const storeInfo = await getCafe24StoreByMallId(currentMallId, accessToken);
-  //       console.log('storeInfo', storeInfo);
-  //       const {
-  //         email,
-  //         mall_url: mallUrl,
-  //         phone: phoneNumber,
-  //         company_name: partnerCompanyName,
-  //         president_name: manager,
-  //       } = storeInfo.store;
-  //       return {
-  //         ...signupUser,
-  //         email,
-  //         mallUrl,
-  //         phoneNumber,
-  //         partnerCompanyName,
-  //         manager,
-  //       };
-  //     }
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
   const handleSignupConfirm = async () => {
     if (isAgreePrivacyPolicy) {
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
       try {
         console.log('가입 버튼 누르고 signupUser', signupUser, 'provider', provider);
         if (provider === 'cafe24') {
-          // const cafe24SignupUser = await getCafe24SignupUser(mallId);
-          // setSignupUser(cafe24SignupUser);
-          // trackSignupV2Entry(cafe24SignupUser);
           const res = await signupV2(signupUser, trackEvent, TRACKING_EVENTS);
-          if (res.success) {
+          if (res?.success) {
             trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
             onContinue();
           } else {
