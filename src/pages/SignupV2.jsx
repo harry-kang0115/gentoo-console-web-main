@@ -37,6 +37,7 @@ const SignupV2 = () => {
   const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
+  const partnerIdRef = useRef(null);
 
   useEffect(() => {
     trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
@@ -115,6 +116,7 @@ const SignupV2 = () => {
           signupUser={signupUser}
           onContinue={handleClickNextStep}
           provider={provider}
+          partnerIdRef={partnerIdRef}
         />
       </div>
     );
@@ -123,7 +125,12 @@ const SignupV2 = () => {
   if (currentSignupStep === 2) {
     return (
       <div className={signupStyle.SignupV2__Background}>
-        <PhoneInputStep signupUser={signupUser} provider={provider} mallId={mallId} />
+        <PhoneInputStep
+          signupUser={signupUser}
+          provider={provider}
+          mallId={mallId}
+          partnerIdRef={partnerIdRef}
+        />
       </div>
     );
   }
@@ -131,7 +138,7 @@ const SignupV2 = () => {
   return null;
 };
 
-const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider }) => {
+const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
@@ -148,6 +155,7 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider }) => {
         if (provider === 'cafe24') {
           const res = await signupV2(mallId, signupUser, trackEvent, TRACKING_EVENTS);
           if (res?.success) {
+            partnerIdRef.current = res.partnerId;
             trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
             onContinue();
           } else {
@@ -206,7 +214,7 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider }) => {
   );
 };
 
-const PhoneInputStep = ({ signupUser, provider, mallId }) => {
+const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
   const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
@@ -287,7 +295,7 @@ const PhoneInputStep = ({ signupUser, provider, mallId }) => {
         phoneNumber: phoneNumberInput,
       });
       try {
-        await updatePartnerInfo(signupUser.partnerId, {
+        await updatePartnerInfo(partnerIdRef.current, {
           managerPhoneNumber: phoneNumberInput,
         });
         await loginDirectly();
