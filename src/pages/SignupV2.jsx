@@ -56,18 +56,21 @@ const SignupV2 = () => {
             const {
               email,
               mall_url: mallUrl,
+              base_domain: baseDomain,
               phone: phoneNumber,
               company_name: partnerCompanyName,
               president_name: manager,
             } = storeInfo.store;
             const signupPayload = {
               ...signupUser,
+              provider: 'cafe24',
               email,
               mallUrl,
               phoneNumber,
               partnerCompanyName,
               manager,
             };
+            console.log('effect 내부 signupPayload', signupPayload);
             setSignupUser(signupPayload);
             trackSignupV2Entry(signupPayload);
           }
@@ -103,10 +106,8 @@ const SignupV2 = () => {
       <div className={signupStyle.SignupV2__Background}>
         <PrivacyPolicyStep
           signupUser={signupUser}
-          setSignupUser={setSignupUser}
           onContinue={handleClickNextStep}
           provider={provider}
-          mallId={mallId}
         />
       </div>
     );
@@ -123,7 +124,7 @@ const SignupV2 = () => {
   return null;
 };
 
-const PrivacyPolicyStep = ({ signupUser, setSignupUser, onContinue, provider, mallId }) => {
+const PrivacyPolicyStep = ({ signupUser, onContinue, provider }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
