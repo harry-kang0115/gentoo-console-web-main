@@ -111,6 +111,7 @@ const SignupV2 = () => {
     return (
       <div className={signupStyle.SignupV2__Background}>
         <PrivacyPolicyStep
+          mallId={mallId}
           signupUser={signupUser}
           onContinue={handleClickNextStep}
           provider={provider}
@@ -130,7 +131,7 @@ const SignupV2 = () => {
   return null;
 };
 
-const PrivacyPolicyStep = ({ signupUser, onContinue, provider }) => {
+const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
@@ -145,7 +146,7 @@ const PrivacyPolicyStep = ({ signupUser, onContinue, provider }) => {
       try {
         console.log('가입 버튼 누르고 signupUser', signupUser, 'provider', provider);
         if (provider === 'cafe24') {
-          const res = await signupV2(signupUser, trackEvent, TRACKING_EVENTS);
+          const res = await signupV2(mallId, signupUser, trackEvent, TRACKING_EVENTS);
           if (res?.success) {
             trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
             onContinue();

@@ -53,7 +53,7 @@ export const signup = async (
   }
 };
 
-export const signupV2 = async (signupUser, trackEvent, TRACKING_EVENTS) => {
+export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) => {
   try {
     if (!signupUser?.mallUrl) {
       console.error('mallUrl is required');
@@ -72,10 +72,10 @@ export const signupV2 = async (signupUser, trackEvent, TRACKING_EVENTS) => {
       ...signupUser,
       tosVersion: versionData.version,
       tosAgree: true,
-      cafe24MallId: signupUser?.mallId ?? signupUser?.email,
-      cafe24UserId: signupUser?.shopUserId ?? signupUser?.email,
+      cafe24MallId: mallId,
+      cafe24UserId: mallId,
       cafe24DefaultShopNo: 1,
-      godomallMallId: signupUser?.godomallMallId ?? signupUser?.email,
+      godomallMallId: '',
     };
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayload);
     const response = await axios.post(
