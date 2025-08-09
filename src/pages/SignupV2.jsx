@@ -49,9 +49,9 @@ const SignupV2 = () => {
         try {
           const mallId = redirectedSignupUser.mallId;
           if (mallId) {
-            const accessToken = await getCafe24AccessTokenByMallId(mallId);
-            console.log('accessToken', accessToken);
-            const storeInfo = await getCafe24StoreByMallId(mallId, accessToken);
+            const res = await getCafe24AccessTokenByMallId(mallId);
+            console.log('accessToken', res.accessToken);
+            const storeInfo = await getCafe24StoreByMallId(mallId, res.accessToken);
             console.log('storeInfo', storeInfo);
             const {
               email,
