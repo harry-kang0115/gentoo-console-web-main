@@ -56,16 +56,19 @@ const SignupV2 = () => {
             const {
               email,
               mall_url: mallUrl,
-              base_domain: baseDomain,
               phone: phoneNumber,
               company_name: partnerCompanyName,
               president_name: manager,
+              base_domain: baseDomain,
             } = storeInfo.store;
+            const normalizedMallUrl = (mallUrl && mallUrl.trim() !== '')
+              ? mallUrl
+              : (baseDomain ? (baseDomain.startsWith('http') ? baseDomain : `https://${baseDomain}`) : '');
             const signupPayload = {
               ...signupUser,
               provider: 'cafe24',
               email,
-              mallUrl,
+              mallUrl: normalizedMallUrl,
               phoneNumber,
               partnerCompanyName,
               manager,
