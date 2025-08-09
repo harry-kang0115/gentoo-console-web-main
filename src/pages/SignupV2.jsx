@@ -142,6 +142,11 @@ const SignupV2 = () => {
 const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const [needsEmailInput, setNeedsEmailInput] = useState(false);
+  const [emailOverride, setEmailOverride] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const emailRegex = /^[a-zA-Z0-9+\-_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
 
   const handlePrivacyPolicy = () => {
     setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
@@ -149,22 +154,46 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerId
   };
 
   const handleSignupConfirm = async () => {
-    if (isAgreePrivacyPolicy) {
+    if (!isAgreePrivacyPolicy) {
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
-      try {
-        if (provider === 'cafe24') {
-          const res = await signupV2(mallId, signupUser, trackEvent, TRACKING_EVENTS);
-          if (res?.success) {
-            partnerIdRef.current = res.partnerId;
-            trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, signupUser);
-            onContinue();
+      return;
+    }
+
+    // Prepare payload (override email when needed)
+    let payload = signupUser;
+    if (needsEmailInput) {
+      const candidate = emailOverride.trim();
+      if (!emailRegex.test(candidate)) {
+        setEmailError('올바른 형식의 이메일 주소를 입력해 주세요');
+        return;
+      }
+      setEmailError('');
+      payload = { ...signupUser, email: candidate };
+    }
+
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, payload);
+    try {
+      if (provider === 'cafe24') {
+        const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
+        if (res?.success) {
+          partnerIdRef.current = res.partnerId;
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
+          onContinue();
+        } else {
+          // Duplicate email handling
+          if (res?.code === 'EMAIL_DUPLICATED') {
+            setNeedsEmailInput(true);
+            setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
           } else {
-            console.error(res.error);
+            console.error(res?.error || res);
           }
         }
-      } catch (error) {
-        console.error(error);
+      } else {
+        // other providers can be added later
       }
+    } catch (error) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
+      console.error(error);
     }
   };
 
@@ -200,6 +229,42 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerId
             동의 (필수)
           </p>
         </div>
+
+        {needsEmailInput && (
+          <>
+            <div className='spacing-16' />
+            <div className={signupStyle.SignupV2__InputSection}>
+              <label htmlFor='emailInput' className='h11 fc-gray-600'>
+                이메일(ID)
+              </label>
+              <div className='spacing-8' />
+              <div className={signupStyle.SignupV2__InputWrapper}>
+                <input
+                  id='emailInput'
+                  type='email'
+                  placeholder='abc@email.com'
+                  value={emailOverride}
+                  onChange={(e) => setEmailOverride(e.target.value)}
+                  className={signupStyle.SignupV2__Input}
+                />
+              </div>
+              {emailError && (
+                <div className={signupStyle.SignupV2__ErrorMsg}>
+                  <div className={signupStyle.SignupV2__IconMsg}>
+                    <img
+                      src='/img/units/input-error.png'
+                      width={13}
+                      height={13}
+                      alt='input-error'
+                    />
+                    <p className='h13 fc-warning'>{emailError}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
         <div className='spacing-24' />
         <button
           type='button'
@@ -318,7 +383,7 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
     if (res.partnerId) {
       sessionStorage.setItem('ptid', res.partnerId);
       storeInitData(res);
-  
+
       if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
         const { data, progress } = await fetchTutorialStatus({
           queryClient,
