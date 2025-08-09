@@ -298,7 +298,7 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
         await updatePartnerInfo(partnerIdRef.current, {
           managerPhoneNumber: phoneNumberInput,
         });
-        await loginDirectly();
+        await loginAndNavigateConsole();
       } catch (error) {
         console.error(error);
       }
@@ -306,19 +306,19 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
   };
   const handleSkip = async () => {
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}_skipped`);
-    await loginDirectly();
+    await loginAndNavigateConsole();
   };
-  const loginDirectly = async () => {
+  const loginAndNavigateConsole = async () => {
     const res = await login(signupUser.email, signupUser.password);
 
     if (res.partnerId === undefined) {
       return alert('아이디 또는 비밀번호를 다시 확인하세요.');
     }
 
-    if (res.success) {
+    if (res.partnerId) {
       sessionStorage.setItem('ptid', res.partnerId);
       storeInitData(res);
-
+  
       if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
         const { data, progress } = await fetchTutorialStatus({
           queryClient,
