@@ -226,9 +226,11 @@ export const getAccessCode = async (email) => {
         headers: {},
       },
     );
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -248,6 +250,7 @@ export const postAccessCode = async (email, accessCode) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -268,6 +271,7 @@ export const postNewPassword = async (email, accessCode, password) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postNewPassword API: ${error}`);
+    throw error;
   }
 };
 

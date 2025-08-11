@@ -21,6 +21,8 @@ const Login = () => {
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
+  const [emailInputValue, setEmailInputValue] = useState('');
+  const [passwordInputValue, setPasswordInputValue] = useState('');
   const [searchParams] = useSearchParams();
   const lang = searchParams.get('lang') || 'ko';
 
@@ -163,6 +165,8 @@ const Login = () => {
               callbackFunc={handleEnter}
               storeFunc={setInputId}
               validation={false}
+              inputValue={emailInputValue}
+              setInputValue={setEmailInputValue}
             />
           </div>
           <div className='spacing-20' />
@@ -177,6 +181,8 @@ const Login = () => {
               subText={t('login.forgotPassword')}
               subFunc={() => navigate('/reset')}
               validation={false}
+              inputValue={passwordInputValue}
+              setInputValue={setPasswordInputValue}
             />
           </div>
           <div className='spacing-24' />

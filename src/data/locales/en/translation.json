@@ -615,7 +615,13 @@
       "goTo": "Go to",
       "save": "Save",
       "trainingError": "Training error occurred. Restarted automatically",
-      "contactSupport": "Support"
+      "contactSupport": "Support",
+      "notFoundEmailError": "This email does not exist. Please check your email again.",
+      "invalidPwdChangeError": "Account information not found. Please contact our customer support (support@waddlelab.com).",
+      "pwdChangeExpiredError": "The verification time has expired. Please request a new verification code.",
+      "pwdChangeVerifyFailedError": "The verification number does not match. Please request a new verification code.",
+      "fallbackError": "An error occurred. Please try again later.",
+      "resendSuccess": "Verification code has been resent."
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
