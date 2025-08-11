@@ -17,5 +17,9 @@ export const badRequestErrorCode = {
     pwdChangeVerifyFailed: {
         code: 'PASSWORD_CHANGE_VERIFY_FAILED',
         message: 'general.toast.pwdChangeVerifyFailedError',
+    },
+    loginFailed: {
+        code: 'LOGIN_FAILED',
+        message: 'login.loginFailed',
     }
 }

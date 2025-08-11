@@ -9,7 +9,7 @@
     "forgotPassword": "Forgot password?",
     "passwordPlaceholder": "Please enter your password",
     "passwordRequired": "Please enter your password",
-    "loginFailed": "Please check your email and password",
+    "loginFailed": "Login failed. Please check your email and password again.",
     "login": "Login",
     "or": "or",
     "goToCafe24": "Go to Cafe24 Admin Page 🚀",
