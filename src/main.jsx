@@ -17,7 +17,7 @@ import Login from './pages/Login.jsx';
 import Main from './pages/Main.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
-import SignupV2 from './pages/SignupV2.jsx';
+import SignupV2 from './components/Signup/SignupV2.jsx';
 import Transaction from './pages/Transaction.jsx';
 import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
