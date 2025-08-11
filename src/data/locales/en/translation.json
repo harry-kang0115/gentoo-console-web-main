@@ -646,6 +646,35 @@
     "day": " day",
     "days": " days"
   },
+  "signupV2": {
+    "requiredStep": {
+      "title1": "Gentoo AI Agent",
+      "title2": "Experience all features for free",
+      "privacyConsent": "By agreeing to the",
+      "privacyPolicy": "Privacy Policy",
+      "privacyRequired": "for consultation (Required)",
+      "emailLabel": "Email (ID)",
+      "emailPlaceholder": "abc@email.com",
+      "emailDuplicateError": "{{email}} is already registered. Please enter a different email address",
+      "emailFormatError": "Please enter a valid email address",
+      "continueButton": "Continue",
+      "signupLog": "Signup"
+    },
+    "optionalStep": {
+      "title1": "We'll notify you when your AI agent is ready.",
+      "title2": "Please leave your contact information",
+      "skipButton": "Skip",
+      "phoneLabel": "Phone Number (no dashes)",
+      "phonePlaceholder": "01012341234",
+      "phoneHelperDefault": "Please enter an 11-digit number starting with 010",
+      "phoneHelper010": "Please enter a number starting with 010",
+      "phoneHelperValid": "✓ Valid format",
+      "phoneErrorNumeric": "Please enter numbers only",
+      "phoneErrorFormat": "Please enter in the correct format",
+      "startButton": "Start for Free →",
+      "loginError": "Please check your email and password."
+    }
+  },
   "other": {
     "zendesk": {
       "title": "Ask",

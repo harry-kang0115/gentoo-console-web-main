@@ -1,0 +1,158 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import signupStyle from '../../style/signup.module.scss';
+import IconCheckCircle from '../Units/IconCheckCircle';
+import { EMAIL_REGEX, PRIVACY_POLICY_URL } from './constants/signupConfig';
+import { signupV2 } from '../../apis/api/auth/api';
+
+const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
+  const { t } = useTranslation();
+  const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
+  const [alternativeEmail, setAlternativeEmail] = useState({
+    isRequired: false,
+    value: '',
+    error: '',
+  });
+
+  const handlePrivacyPolicy = () => {
+    setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
+  };
+
+  const handleSignupConfirm = async () => {
+    if (!isAgreePrivacyPolicy) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
+      return;
+    }
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_confirmed`, signupUser);
+
+    let payload = signupUser;
+    if (alternativeEmail.isRequired) {
+      const signupEmail = alternativeEmail.value.trim();
+
+      if (!EMAIL_REGEX.test(signupEmail)) {
+        setAlternativeEmail((prev) => ({
+          ...prev,
+          error: t('signupV2.requiredStep.emailFormatError'),
+        }));
+        return;
+      }
+      setAlternativeEmail((prev) => ({ ...prev, error: '' }));
+      console.log('이메일 최종 가입을', signupEmail, '을', signupUser.email, '에서 변경');
+      payload = { ...signupUser, email: signupEmail };
+      console.log('최종 가입 payload', payload);
+    }
+
+    try {
+      if (provider === 'cafe24') {
+        const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
+
+        if (res?.success) {
+          partnerIdRef.current = res.partnerId;
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
+          onContinue();
+        } else {
+          if (res?.code === 'EMAIL_DUPLICATED') {
+            setAlternativeEmail((prev) => ({
+              ...prev,
+              isRequired: true,
+              error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }),
+            }));
+          } else {
+            console.error(res?.error || res);
+          }
+        }
+      } else {
+        // other providers can be added later
+      }
+    } catch (error) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
+      console.error(error);
+    }
+  };
+
+  return (
+    <div className={signupStyle.SignupV2__Container}>
+      <div className={signupStyle.SignupV2__Card}>
+        <div className={signupStyle.SignupV2__Header}>
+          <img src='/img/units/gentoo-symbol-v2.png' width={32} height={32} alt='gentoo-symbol' />
+          <div className='spacing-16' />
+          <h2 className='h4 fc-gray-700'>{t('signupV2.requiredStep.title1')}</h2>
+          <h2 className='h4 fc-gray-700'>{t('signupV2.requiredStep.title2')}</h2>
+        </div>
+        <div className='spacing-24' />
+        <div className={signupStyle.SignupV2__Consent}>
+          <div className={signupStyle.SignupV2__Checkbox}>
+            <IconCheckCircle
+              onClick={handlePrivacyPolicy}
+              fill={isAgreePrivacyPolicy ? '#222222' : '#C0C0C0'}
+              stroke={isAgreePrivacyPolicy ? '#000' : '#C0C0C0'}
+            />
+          </div>
+          <p className='h10 fc-gray-700'>
+            {t('signupV2.requiredStep.privacyConsent')}{' '}
+            <a
+              href={PRIVACY_POLICY_URL}
+              className='h9 fc-gray-700'
+              style={{ textDecoration: 'underline' }}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {t('signupV2.requiredStep.privacyPolicy')}
+            </a>{' '}
+            {t('signupV2.requiredStep.privacyRequired')}
+          </p>
+        </div>
+        {alternativeEmail.isRequired && (
+          <>
+            <div className='spacing-16' />
+            <div className={signupStyle.SignupV2__InputSection}>
+              <label htmlFor='alternativeEmailInput' className='h11 fc-gray-600'>
+                {t('signupV2.requiredStep.emailLabel')}
+              </label>
+              <div className='spacing-8' />
+              <div className={signupStyle.SignupV2__InputWrapper}>
+                <input
+                  id='alternativeEmailInput'
+                  type='email'
+                  placeholder={t('signupV2.requiredStep.emailPlaceholder')}
+                  value={alternativeEmail.value}
+                  onChange={(e) =>
+                    setAlternativeEmail((prev) => ({ ...prev, value: e.target.value }))
+                  }
+                  className={signupStyle.SignupV2__Input}
+                />
+              </div>
+              {alternativeEmail.error && (
+                <div className={signupStyle.SignupV2__ErrorMsg}>
+                  <div className={signupStyle.SignupV2__IconMsg}>
+                    <img
+                      src='/img/units/input-error.png'
+                      width={13}
+                      height={13}
+                      alt='input-error'
+                    />
+                    <p className='h13 fc-warning'>{alternativeEmail.error}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+        <div className='spacing-24' />
+        <button
+          type='button'
+          className={`${signupStyle.SignupV2__Button} ${isAgreePrivacyPolicy ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
+          onClick={handleSignupConfirm}
+          disabled={!isAgreePrivacyPolicy}
+        >
+          <span className='h6 fc-white'>{t('signupV2.requiredStep.continueButton')}</span>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default RequiredSignupStep;
