@@ -929,6 +929,7 @@
 .TimerBanner__Trial__Box__Hover {
   background: #154cca;
   align-items: center;
+  height: 106px;
   cursor: pointer;
 }
 .TimerBanner__Trial__Title {
