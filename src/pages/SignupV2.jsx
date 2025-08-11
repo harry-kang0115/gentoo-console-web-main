@@ -6,7 +6,7 @@ import {
   getCafe24AccessTokenByMallId,
   getCafe24StoreByMallId,
   login,
-  signupV2,
+  // signupV2,
   updatePartnerInfo,
 } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
@@ -140,8 +140,8 @@ const SignupV2 = () => {
 };
 
 const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
-  const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const [needsEmailInput, setNeedsEmailInput] = useState(false);
   const [emailOverride, setEmailOverride] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -154,47 +154,50 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerId
   };
 
   const handleSignupConfirm = async () => {
-    if (!isAgreePrivacyPolicy) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
-      return;
-    }
+    console.log('가입');
+    onContinue();
+    return;
+    // if (!isAgreePrivacyPolicy) {
+    //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
+    //   return;
+    // }
 
-    // Prepare payload (override email when needed)
-    let payload = signupUser;
-    if (needsEmailInput) {
-      const candidate = emailOverride.trim();
-      if (!emailRegex.test(candidate)) {
-        setEmailError('올바른 형식의 이메일 주소를 입력해 주세요');
-        return;
-      }
-      setEmailError('');
-      payload = { ...signupUser, email: candidate };
-    }
+    // // Prepare payload (override email when needed)
+    // let payload = signupUser;
+    // if (needsEmailInput) {
+    //   const candidate = emailOverride.trim();
+    //   if (!emailRegex.test(candidate)) {
+    //     setEmailError('올바른 형식의 이메일 주소를 입력해 주세요');
+    //     return;
+    //   }
+    //   setEmailError('');
+    //   payload = { ...signupUser, email: candidate };
+    // }
 
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, payload);
-    try {
-      if (provider === 'cafe24') {
-        const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
-        if (res?.success) {
-          partnerIdRef.current = res.partnerId;
-          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
-          onContinue();
-        } else {
-          // Duplicate email handling
-          if (res?.code === 'EMAIL_DUPLICATED') {
-            setNeedsEmailInput(true);
-            setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
-          } else {
-            console.error(res?.error || res);
-          }
-        }
-      } else {
-        // other providers can be added later
-      }
-    } catch (error) {
-      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
-      console.error(error);
-    }
+    // trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, payload);
+    // try {
+    //   if (provider === 'cafe24') {
+    //     const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
+    //     if (res?.success) {
+    //       partnerIdRef.current = res.partnerId;
+    //       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
+    //       onContinue();
+    //     } else {
+    //       // Duplicate email handling
+    //       if (res?.code === 'EMAIL_DUPLICATED') {
+    //         setNeedsEmailInput(true);
+    //         setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
+    //       } else {
+    //         console.error(res?.error || res);
+    //       }
+    //     }
+    //   } else {
+    //     // other providers can be added later
+    //   }
+    // } catch (error) {
+    //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
+    //   console.error(error);
+    // }
   };
 
   return (
@@ -272,7 +275,7 @@ const PrivacyPolicyStep = ({ mallId, signupUser, onContinue, provider, partnerId
           onClick={handleSignupConfirm}
           disabled={!isAgreePrivacyPolicy}
         >
-          <span className={isAgreePrivacyPolicy ? 'h6 fc-white' : 'h6 fc-gray-500'}>계속하기</span>
+          <span className='h6 fc-white'>계속하기</span>
         </button>
       </div>
     </div>
@@ -284,6 +287,8 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
   const [isPhoneNumberValid, setIsPhoneNumberValid] = useState(false);
   const [phoneErrorMessage, setPhoneErrorMessage] = useState('');
+  const [phoneHelperText, setPhoneHelperText] = useState('');
+  const [inputState, setInputState] = useState('neutral');
   const phoneInputRef = useRef(null);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -292,15 +297,53 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
     if (phoneInputRef.current) {
       phoneInputRef.current.focus();
     }
+    updateHelperText('', false, false);
   }, []);
 
   const resetPhoneErrorMessage = () => {
     setPhoneErrorMessage('');
   };
+
+  const updateHelperText = (value, isValid, hasError) => {
+    if (hasError) {
+      setPhoneHelperText('');
+      setInputState('error');
+      return;
+    }
+
+    if (!value) {
+      setPhoneHelperText('010으로 시작하는 11자리 번호를 입력하세요');
+      setInputState('neutral');
+      return;
+    }
+
+    if (isValid) {
+      setPhoneHelperText('✓ 올바른 형식입니다');
+      setInputState('success');
+      return;
+    }
+
+    if (value.length < 11) {
+      setPhoneHelperText('010으로 시작하는 11자리 번호를 입력하세요');
+      setInputState('assistive');
+      return;
+    }
+
+    if (value.length === 11 && !value.startsWith('010')) {
+      setPhoneHelperText('010으로 시작하는 번호를 입력하세요');
+      setInputState('assistive');
+      return;
+    }
+
+    setPhoneHelperText('');
+    setInputState('neutral');
+  };
+
   const validatePhoneNumber = (value) => {
     if (!value) {
       resetPhoneErrorMessage();
       setIsPhoneNumberValid(false);
+      updateHelperText(value, false, false);
       return;
     }
 
@@ -308,46 +351,32 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
     if (hasNonNumericCharacters) {
       setPhoneErrorMessage('숫자만 입력해 주세요');
       setIsPhoneNumberValid(false);
+      updateHelperText(value, false, true);
       return;
-    }
-
-    const isIncompleteInput = value.length >= 1 && value.length <= 9;
-    if (isIncompleteInput) {
-      resetPhoneErrorMessage();
-      setIsPhoneNumberValid(false);
-      return;
-    }
-
-    const isNearComplete = value.length >= 10 && value.length <= 11;
-    if (isNearComplete) {
-      const startsWith010 = value.startsWith('010');
-      if (!startsWith010) {
-        setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
-        setIsPhoneNumberValid(false);
-        return;
-      }
-
-      const isExactly10Digits = value.length === 10;
-      if (isExactly10Digits) {
-        resetPhoneErrorMessage();
-        setIsPhoneNumberValid(false);
-        return;
-      }
-
-      const isExactly11Digits = value.length === 11;
-      if (isExactly11Digits) {
-        resetPhoneErrorMessage();
-        setIsPhoneNumberValid(true);
-        return;
-      }
     }
 
     const isTooLong = value.length > 11;
     if (isTooLong) {
-      setPhoneErrorMessage('연락처를 올바르게 입력해 주세요');
+      setPhoneErrorMessage('올바른 형식으로 입력해 주세요');
       setIsPhoneNumberValid(false);
+      updateHelperText(value, false, true);
       return;
     }
+
+    const isExactly11Digits = value.length === 11;
+    if (isExactly11Digits) {
+      const startsWith010 = value.startsWith('010');
+      if (startsWith010) {
+        resetPhoneErrorMessage();
+        setIsPhoneNumberValid(true);
+        updateHelperText(value, true, false);
+        return;
+      }
+    }
+
+    resetPhoneErrorMessage();
+    setIsPhoneNumberValid(false);
+    updateHelperText(value, false, false);
   };
   const handlePhoneInputChange = (e) => {
     const value = e.target.value;
@@ -420,7 +449,7 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__InputSection}>
           <label htmlFor='phoneNumberInput' className='h11 fc-gray-600'>
-            연락처(-제외)
+            연락처 (- 제외)
           </label>
           <div className='spacing-8' />
           <div className={signupStyle.SignupV2__InputWrapper}>
@@ -431,7 +460,13 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
               placeholder='01012341234'
               value={phoneNumberInput}
               onChange={handlePhoneInputChange}
-              className={`${signupStyle.SignupV2__Input} ${phoneErrorMessage ? signupStyle.SignupV2__Input__error : ''}`}
+              className={`${signupStyle.SignupV2__Input} ${
+                inputState === 'error'
+                  ? signupStyle.SignupV2__Input__error
+                  : inputState === 'success'
+                    ? signupStyle.SignupV2__Input__success
+                    : ''
+              }`}
             />
           </div>
           {phoneErrorMessage && (
@@ -440,6 +475,13 @@ const PhoneInputStep = ({ signupUser, partnerIdRef }) => {
                 <img src='/img/units/input-error.png' width={13} height={13} alt='input-error' />
                 <p className='h13 fc-warning'>{phoneErrorMessage}</p>
               </div>
+            </div>
+          )}
+          {phoneHelperText && (
+            <div className={signupStyle.SignupV2__HelperMsg}>
+              <p className={`h13 ${inputState === 'success' ? 'fc-positive-900' : 'fc-gray-400'}`}>
+                {phoneHelperText}
+              </p>
             </div>
           )}
         </div>
