@@ -655,7 +655,7 @@
       "privacyRequired": "for consultation (Required)",
       "emailLabel": "Email (ID)",
       "emailPlaceholder": "abc@email.com",
-      "emailDuplicateError": "This email is already in use. Please enter a different email.",
+      "emailDuplicateError": "{{email}} is already registered. Please enter a different email address",
       "emailFormatError": "Please enter a valid email address",
       "continueButton": "Continue",
       "signupLog": "Signup"

@@ -10,6 +10,9 @@ import { fetchTutorialStatus } from '../../apis/services/queries/tutorialQueries
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
 
 const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
+  console.log('OptionalSignupInfoStep');
+  console.log('signupUser', signupUser);
+  console.log('partnerIdRef', partnerIdRef);
   const { t } = useTranslation();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [phoneNumberInput, setPhoneNumberInput] = useState('');

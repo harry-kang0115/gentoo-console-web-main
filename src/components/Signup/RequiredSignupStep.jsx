@@ -3,16 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import signupStyle from '../../style/signup.module.scss';
 import IconCheckCircle from '../Units/IconCheckCircle';
-import { PRIVACY_POLICY_URL } from './constants/signupConfig';
-// import { signupV2 } from './apis/authApi'; // TODO: 실제 가입 로직 구현시 사용
+import { EMAIL_REGEX, PRIVACY_POLICY_URL } from './constants/signupConfig';
+import { signupV2 } from '../../apis/api/auth/api';
 
 const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
   const { t } = useTranslation();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
-  const [needsEmailInput, setNeedsEmailInput] = useState(false);
-  const [emailOverride, setEmailOverride] = useState('');
-  const [emailError, setEmailError] = useState('');
+  const [alternativeEmail, setAlternativeEmail] = useState({
+    isRequired: false,
+    value: '',
+    error: '',
+  });
 
   const handlePrivacyPolicy = () => {
     setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
@@ -20,51 +22,55 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
   };
 
   const handleSignupConfirm = async () => {
-    console.log(t('signupV2.requiredStep.signupLog'));
-    onContinue();
-    return;
-    // TODO: Implement actual signup logic
-    // if (!isAgreePrivacyPolicy) {
-    //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
-    //   return;
-    // }
+    if (!isAgreePrivacyPolicy) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
+      return;
+    }
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_confirmed`, signupUser);
 
-    // // Prepare payload (override email when needed)
-    // let payload = signupUser;
-    // if (needsEmailInput) {
-    //   const candidate = emailOverride.trim();
-    //   if (!EMAIL_REGEX.test(candidate)) {
-    //     setEmailError('올바른 형식의 이메일 주소를 입력해 주세요');
-    //     return;
-    //   }
-    //   setEmailError('');
-    //   payload = { ...signupUser, email: candidate };
-    // }
+    let payload = signupUser;
+    if (alternativeEmail.isRequired) {
+      const signupEmail = alternativeEmail.value.trim();
 
-    // trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, payload);
-    // try {
-    //   if (provider === 'cafe24') {
-    //     const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
-    //     if (res?.success) {
-    //       partnerIdRef.current = res.partnerId;
-    //       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
-    //       onContinue();
-    //     } else {
-    //       // Duplicate email handling
-    //       if (res?.code === 'EMAIL_DUPLICATED') {
-    //         setNeedsEmailInput(true);
-    //         setEmailError('중복된 이메일 입니다. 다른 이메일을 입력해 주세요');
-    //       } else {
-    //         console.error(res?.error || res);
-    //       }
-    //     }
-    //   } else {
-    //     // other providers can be added later
-    //   }
-    // } catch (error) {
-    //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
-    //   console.error(error);
-    // }
+      if (!EMAIL_REGEX.test(signupEmail)) {
+        setAlternativeEmail((prev) => ({
+          ...prev,
+          error: t('signupV2.requiredStep.emailFormatError'),
+        }));
+        return;
+      }
+      setAlternativeEmail((prev) => ({ ...prev, error: '' }));
+      console.log('이메일 최종 가입을', signupEmail, '을', signupUser.email, '에서 변경');
+      payload = { ...signupUser, email: signupEmail };
+      console.log('최종 가입 payload', payload);
+    }
+
+    try {
+      if (provider === 'cafe24') {
+        const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
+
+        if (res?.success) {
+          partnerIdRef.current = res.partnerId;
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
+          onContinue();
+        } else {
+          if (res?.code === 'EMAIL_DUPLICATED') {
+            setAlternativeEmail((prev) => ({
+              ...prev,
+              isRequired: true,
+              error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }),
+            }));
+          } else {
+            console.error(res?.error || res);
+          }
+        }
+      } else {
+        // other providers can be added later
+      }
+    } catch (error) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
+      console.error(error);
+    }
   };
 
   return (
@@ -99,26 +105,27 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
             {t('signupV2.requiredStep.privacyRequired')}
           </p>
         </div>
-
-        {needsEmailInput && (
+        {alternativeEmail.isRequired && (
           <>
             <div className='spacing-16' />
             <div className={signupStyle.SignupV2__InputSection}>
-              <label htmlFor='emailInput' className='h11 fc-gray-600'>
+              <label htmlFor='alternativeEmailInput' className='h11 fc-gray-600'>
                 {t('signupV2.requiredStep.emailLabel')}
               </label>
               <div className='spacing-8' />
               <div className={signupStyle.SignupV2__InputWrapper}>
                 <input
-                  id='emailInput'
+                  id='alternativeEmailInput'
                   type='email'
                   placeholder={t('signupV2.requiredStep.emailPlaceholder')}
-                  value={emailOverride}
-                  onChange={(e) => setEmailOverride(e.target.value)}
+                  value={alternativeEmail.value}
+                  onChange={(e) =>
+                    setAlternativeEmail((prev) => ({ ...prev, value: e.target.value }))
+                  }
                   className={signupStyle.SignupV2__Input}
                 />
               </div>
-              {emailError && (
+              {alternativeEmail.error && (
                 <div className={signupStyle.SignupV2__ErrorMsg}>
                   <div className={signupStyle.SignupV2__IconMsg}>
                     <img
@@ -127,14 +134,13 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
                       height={13}
                       alt='input-error'
                     />
-                    <p className='h13 fc-warning'>{emailError}</p>
+                    <p className='h13 fc-warning'>{alternativeEmail.error}</p>
                   </div>
                 </div>
               )}
             </div>
           </>
         )}
-
         <div className='spacing-24' />
         <button
           type='button'
