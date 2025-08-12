@@ -18,6 +18,12 @@
     "passwordWarning": "8-16 characters, only letters, numbers, and special characters are allowed",
     "passwordConfirmWarning": "Passwords do not match"
   },
+  "signup": {
+    "toast": {
+      "emailDuplicatedError": "This email is already registered.",
+      "mallIdDuplicatedError": "This mall is already registered."
+    }
+  },
   "tutorial": {
     "modal": {
       "title": "You're on your way!",
@@ -617,6 +623,7 @@
       "trainingError": "Training error occurred. Restarted automatically",
       "contactSupport": "Support",
       "notFoundEmailError": "This email does not exist. Please check your email again.",
+      "notFoundMallIdError": "This mall does not exist. Please check your mall address again.",
       "invalidPwdChangeError": "Account information not found. Please contact our customer support (support@waddlelab.com).",
       "pwdChangeExpiredError": "The verification time has expired. Please request a new verification code.",
       "pwdChangeVerifyFailedError": "The verification number does not match. Please request a new verification code.",

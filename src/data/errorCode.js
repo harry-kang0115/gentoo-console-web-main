@@ -2,6 +2,10 @@ export const notFoundErrorCode = {
     email: {
         code: 'EMAIL_NOT_FOUND',
         message: 'general.toast.notFoundEmailError',
+    },
+    mallId: {
+        code: 'MALL_ID_NOT_FOUND',
+        message: 'general.toast.notFoundMallIdError',
     }
 }
 
@@ -21,5 +25,16 @@ export const badRequestErrorCode = {
     loginFailed: {
         code: 'LOGIN_FAILED',
         message: 'login.loginFailed',
+    }
+}
+
+export const conflictErrorCode = {
+    emailDuplicated: {
+        code: 'EMAIL_DUPLICATED',
+        message: 'signup.toast.emailDuplicatedError',
+    },
+    mallIdDuplicated: {
+        code: 'MALL_ID_DUPLICATED',
+        message: 'signup.toast.mallIdDuplicatedError',
     }
 }

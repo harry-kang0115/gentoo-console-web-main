@@ -50,6 +50,7 @@ export const signup = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling signup api: ${error}`);
+    throw error;
   }
 };
 

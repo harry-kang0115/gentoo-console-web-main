@@ -7,6 +7,8 @@ import { getTutorialStatus } from '../apis/api/tutorial/api';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import Toast from '../components/Units/Toast';
+import { conflictErrorCode, notFoundErrorCode } from '../data/errorCode';
 
 const Signup = () => {
   // auto-fill
@@ -15,6 +17,8 @@ const Signup = () => {
   const [enableCheck, setEnableCheck] = useState(false);
   const [checkStatus, setCheckStatus] = useState(false);
   const [enableButton, setEnableButton] = useState(false);
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
   const [inputList, setInputList] = useState({
     'signup-input-0': {
       id: 'signup-input-0',
@@ -133,8 +137,41 @@ const Signup = () => {
     }
   };
 
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case conflictErrorCode.emailDuplicated.code:
+        setErrorToastMessage('signup.toast.emailDuplicatedError');
+        break;
+      case conflictErrorCode.mallIdDuplicated.code:
+        setErrorToastMessage('signup.toast.mallIdDuplicatedError');
+        break;
+      case notFoundErrorCode.mallId.code:
+        setErrorToastMessage('signup.toast.notFoundMallIdError');
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
   return (
     <div className={signupStyle.Signup__Container}>
+      {isErrorToastVisible && (
+        <Toast
+          status={'warning'}
+          message={errorToastMessage}
+          isLinkable={false}
+          isVisible={isErrorToastVisible}
+          setIsVisible={setIsErrorToastVisible}
+          hasCloseButton={false}
+          autoHideDuration={5000}
+        />
+      )}
       <div className={signupStyle.Signup__Wrap}>
         <div className={signupStyle.Signup__Header}>
           <img src='/img/units/gentoo-symbol-v2.png' width={56} height={56} alt='gentoo-symbol' />
@@ -203,6 +240,8 @@ const Signup = () => {
           signup={signup}
           inputList={inputList}
           accountObj={accountObj}
+          setIsErrorToastVisible={setIsErrorToastVisible}
+          handleSetErrorToastMessage={handleSetErrorToastMessage}
         />
       </div>
     </div>
@@ -378,12 +417,19 @@ const InputComp = (props) => {
 };
 
 const SignupButton = (props) => {
-  const { isActive, signup, inputList, accountObj } = props;
+  const {
+    isActive,
+    signup,
+    inputList,
+    accountObj,
+    setIsErrorToastVisible,
+    handleSetErrorToastMessage,
+  } = props;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nonSensitiveValues = Object.fromEntries(
       Object.entries(inputList)
         .filter(([_, v]) => v.nameInput !== 'password' && v.nameInput !== 'passwordConfirm')
@@ -391,50 +437,57 @@ const SignupButton = (props) => {
     );
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP}_attempt`, nonSensitiveValues);
 
-    signup(
-      inputList,
-      accountObj?.provider,
-      accountObj?.mallId || inputList['signup-input-0'].value,
-      accountObj?.shopUserId || inputList['signup-input-0'].value,
-      accountObj?.godomallMallId || inputList['signup-input-0'].value,
-    ).then((res) => {
+    try {
+      const res = await signup(
+        inputList,
+        accountObj?.provider,
+        accountObj?.mallId || inputList['signup-input-0'].value,
+        accountObj?.shopUserId || inputList['signup-input-0'].value,
+        accountObj?.godomallMallId || inputList['signup-input-0'].value,
+      );
       if (res.success) {
         sessionStorage.setItem('ptid', res.partnerId);
-        login(inputList['signup-input-0'].value, inputList['signup-input-1'].value)
-          .then((res) => {
-            if (res.partnerId === undefined) {
-              alert('아이디 또는 비밀번호를 다시 확인하세요.');
-            } else {
-              storeInitData(res);
-              if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
-                queryClient
-                  .fetchQuery({
-                    queryKey: ['tutorialStatus', res.partnerId],
-                    queryFn: () => getTutorialStatus(res.partnerId),
-                    staleTime: 1000 * 60 * 1,
-                    gcTime: 1000 * 60 * 2,
-                  })
-                  .then((res) => {
-                    const stepsArray = Object.values(res.steps || {});
-                    const progress = Math.round(
-                      (stepsArray.filter((step) => step.status === 'completed').length /
-                        stepsArray.length) *
-                        100,
-                    );
-                    if (progress === 100 && res.stepUpdate === false) {
-                      navigate('/home');
-                    } else {
-                      navigate('/home/tutorial');
-                    }
-                  });
-              } else {
+        try {
+          const loginRes = await login(
+            inputList['signup-input-0'].value,
+            inputList['signup-input-1'].value,
+          );
+          if (loginRes.partnerId === undefined) {
+            alert('아이디 또는 비밀번호를 다시 확인하세요.');
+          } else {
+            storeInitData(loginRes);
+            if (TUTORIAL_PARTNER_TYPES.includes(loginRes.partnerType)) {
+              const tutorialRes = await queryClient.fetchQuery({
+                queryKey: ['tutorialStatus', loginRes.partnerId],
+                queryFn: () => getTutorialStatus(loginRes.partnerId),
+                staleTime: 1000 * 60 * 1,
+                gcTime: 1000 * 60 * 2,
+              });
+              const stepsArray = Object.values(tutorialRes.steps || {});
+              const progress = Math.round(
+                (stepsArray.filter((step) => step.status === 'completed').length /
+                  stepsArray.length) *
+                  100,
+              );
+              if (progress === 100 && tutorialRes.stepUpdate === false) {
                 navigate('/home');
+              } else {
+                navigate('/home/tutorial');
               }
+            } else {
+              navigate('/home');
             }
-          })
-          .catch((error) => alert(error));
+          }
+        } catch (loginError) {
+          // ignore login error after signup
+        }
       }
-    });
+    } catch (error) {
+      const errorCode = error?.response?.data?.code || null;
+      console.log('errorCode', errorCode);
+      handleSetErrorToastMessage(errorCode);
+      setIsErrorToastVisible(true);
+    }
   };
 
   if (isActive) {
