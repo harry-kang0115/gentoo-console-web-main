@@ -58,6 +58,7 @@ export const requestBillingCustomerKey = async (shopId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestBillingCustomerKey api: ${error}`);
+    throw error;
   }
 };
 
@@ -102,6 +103,7 @@ export const requestOrder = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling requestOrder api: ${error}`);
+    throw error;
   }
 };
 
@@ -149,5 +151,6 @@ export const getCalculatedOrderInfo = async (shopId, planType, billingCycle) => 
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCalculatedOrderInfo api: ${error}`);
+    throw error;
   }
 };

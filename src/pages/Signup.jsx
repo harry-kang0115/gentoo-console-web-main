@@ -19,6 +19,8 @@ const Signup = () => {
   const [enableButton, setEnableButton] = useState(false);
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
+  const [errorToastHasCta, setErrorToastHasCta] = useState(false);
+  const navigate = useNavigate();
   const [inputList, setInputList] = useState({
     'signup-input-0': {
       id: 'signup-input-0',
@@ -138,6 +140,12 @@ const Signup = () => {
   };
 
   const handleSetErrorToastMessage = (errorCode) => {
+    if (errorCode === 'LOGIN_FAILED_AFTER_SIGNUP') {
+      setErrorToastHasCta(true);
+    } else {
+      setErrorToastHasCta(false);
+    }
+
     if (!errorCode) {
       setErrorToastMessage('general.toast.fallbackError');
       return;
@@ -153,6 +161,9 @@ const Signup = () => {
       case notFoundErrorCode.mallId.code:
         setErrorToastMessage('signup.toast.notFoundMallIdError');
         break;
+      case 'LOGIN_FAILED_AFTER_SIGNUP':
+        setErrorToastMessage('login.loginFailed');
+        break;
       default:
         setErrorToastMessage('general.toast.fallbackError');
         break;
@@ -165,11 +176,12 @@ const Signup = () => {
         <Toast
           status={'warning'}
           message={errorToastMessage}
-          isLinkable={false}
+          isLinkable={errorToastHasCta}
           isVisible={isErrorToastVisible}
           setIsVisible={setIsErrorToastVisible}
-          hasCloseButton={false}
+          hasCloseButton={errorToastHasCta}
           autoHideDuration={5000}
+          handleLinkClick={() => navigate('/login')}
         />
       )}
       <div className={signupStyle.Signup__Wrap}>
@@ -453,7 +465,8 @@ const SignupButton = (props) => {
             inputList['signup-input-1'].value,
           );
           if (loginRes.partnerId === undefined) {
-            alert('아이디 또는 비밀번호를 다시 확인하세요.');
+            handleSetErrorToastMessage('LOGIN_FAILED_AFTER_SIGNUP');
+            setIsErrorToastVisible(true);
           } else {
             storeInitData(loginRes);
             if (TUTORIAL_PARTNER_TYPES.includes(loginRes.partnerType)) {
@@ -479,12 +492,12 @@ const SignupButton = (props) => {
             }
           }
         } catch (loginError) {
-          // ignore login error after signup
+          handleSetErrorToastMessage('LOGIN_FAILED_AFTER_SIGNUP');
+          setIsErrorToastVisible(true);
         }
       }
     } catch (error) {
       const errorCode = error?.response?.data?.code || null;
-      console.log('errorCode', errorCode);
       handleSetErrorToastMessage(errorCode);
       setIsErrorToastVisible(true);
     }

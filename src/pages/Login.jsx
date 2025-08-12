@@ -74,7 +74,7 @@ const Login = () => {
   const handleLogin = () => {
     login(inputId, inputPW)
       .then((res) => {
-        if (res.statusCode === 302) {
+        if (res.statusCode === 302) {       // redirection when cafe24 token is outdated
           window.location.href = res.url;
         } else {
           storeInitData(res);

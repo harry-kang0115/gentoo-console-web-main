@@ -38,3 +38,14 @@ export const conflictErrorCode = {
         message: 'signup.toast.mallIdDuplicatedError',
     }
 }
+
+export const forbiddenErrorCode = {
+    paymentAnnualChange: {
+        code: 'PAYMENT_ANNUAL_CHANGE_REQUEST',
+        message: 'settings.billing.toast.paymentAnnualChangeError',
+    },
+    paymentRefund: {
+        code: 'PAYMENT_REFUND_EXCEED_AMOUNT',
+        message: 'settings.billing.toast.paymentRefundExceedError',
+    }
+}
