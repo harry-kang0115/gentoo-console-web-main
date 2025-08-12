@@ -119,6 +119,7 @@ export const getBillingHistory = async (shopId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getBillingHistory api: ${error}`);
+    throw error;
   }
 };
 

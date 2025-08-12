@@ -6,6 +6,18 @@ export const notFoundErrorCode = {
     mallId: {
         code: 'MALL_ID_NOT_FOUND',
         message: 'general.toast.notFoundMallIdError',
+    },
+    plan: {
+        code: 'PLAN_NOT_FOUND',
+        message: 'general.toast.notFoundPlanError',
+    },
+    shop: {
+        code: 'SHOP_NOT_FOUND',
+        message: 'general.toast.notFoundShopError',
+    },
+    partner: {
+        code: 'PARTNER_NOT_FOUND',
+        message: 'general.toast.notFoundPartnerError',
     }
 }
 
@@ -47,5 +59,16 @@ export const forbiddenErrorCode = {
     paymentRefund: {
         code: 'PAYMENT_REFUND_EXCEED_AMOUNT',
         message: 'settings.billing.toast.paymentRefundExceedError',
+    }
+}
+
+export const feCustomErrorCode = {
+    loginFailedAfterSignup: {
+        code: 'LOGIN_FAILED_AFTER_SIGNUP',
+        message: 'login.loginFailedAfterSignup',
+    },
+    billingHistoryError: {
+        code: 'BILLING_HISTORY_ERROR',
+        message: 'settings.billing.toast.billingHistoryError',
     }
 }

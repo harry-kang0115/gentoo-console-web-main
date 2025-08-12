@@ -8,7 +8,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 import Toast from '../components/Units/Toast';
-import { conflictErrorCode, notFoundErrorCode } from '../data/errorCode';
+import { conflictErrorCode, notFoundErrorCode, feCustomErrorCode } from '../data/errorCode';
 
 const Signup = () => {
   // auto-fill
@@ -140,7 +140,7 @@ const Signup = () => {
   };
 
   const handleSetErrorToastMessage = (errorCode) => {
-    if (errorCode === 'LOGIN_FAILED_AFTER_SIGNUP') {
+    if (errorCode === feCustomErrorCode.loginFailedAfterSignup.code) {
       setErrorToastHasCta(true);
     } else {
       setErrorToastHasCta(false);
@@ -161,8 +161,8 @@ const Signup = () => {
       case notFoundErrorCode.mallId.code:
         setErrorToastMessage('signup.toast.notFoundMallIdError');
         break;
-      case 'LOGIN_FAILED_AFTER_SIGNUP':
-        setErrorToastMessage('login.loginFailed');
+      case feCustomErrorCode.loginFailedAfterSignup.code:
+        setErrorToastMessage(feCustomErrorCode.loginFailedAfterSignup.message);
         break;
       default:
         setErrorToastMessage('general.toast.fallbackError');
@@ -465,7 +465,7 @@ const SignupButton = (props) => {
             inputList['signup-input-1'].value,
           );
           if (loginRes.partnerId === undefined) {
-            handleSetErrorToastMessage('LOGIN_FAILED_AFTER_SIGNUP');
+            handleSetErrorToastMessage(feCustomErrorCode.loginFailedAfterSignup.code);
             setIsErrorToastVisible(true);
           } else {
             storeInitData(loginRes);
@@ -492,7 +492,7 @@ const SignupButton = (props) => {
             }
           }
         } catch (loginError) {
-          handleSetErrorToastMessage('LOGIN_FAILED_AFTER_SIGNUP');
+          handleSetErrorToastMessage(feCustomErrorCode.loginFailedAfterSignup.code);
           setIsErrorToastVisible(true);
         }
       }

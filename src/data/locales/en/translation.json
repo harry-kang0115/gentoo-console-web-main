@@ -609,7 +609,8 @@
       },
       "toast": {
         "paymentAnnualChangeError": "To change from annual plan, please contact our customer support.",
-        "paymentRefundExceedAmountError": "The refund amount exceeds the allowed amount. Please contact our customer support."
+        "paymentRefundExceedAmountError": "The refund amount exceeds the allowed amount. Please contact our customer support.",
+        "billingHistoryError": "Failed to retrieve payment history. Please try again later."
       }
     },
     "logout": {
@@ -630,6 +631,8 @@
       "notFoundEmailError": "This email does not exist. Please check your email again.",
       "notFoundMallIdError": "This mall does not exist. Please check your mall address again.",
       "notFoundPlanError": "Plan information not found. Please contact our customer support.",
+      "notFoundShopError": "Shop information not found. Please contact our customer support.",
+      "notFoundPartnerError": "Partner information not found. Please contact our customer support.",
       "invalidPwdChangeError": "Account information not found. Please contact our customer support (support@waddlelab.com).",
       "pwdChangeExpiredError": "The verification time has expired. Please request a new verification code.",
       "pwdChangeVerifyFailedError": "The verification number does not match. Please request a new verification code.",

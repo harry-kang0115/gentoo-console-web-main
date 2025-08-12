@@ -8,6 +8,7 @@ import { BillingLoading } from '../Plans/BillingLoading';
 import Toast from '../Units/Toast';
 import { useTranslation } from 'react-i18next';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 const Billing = () => {
   const { t } = useTranslation();
@@ -39,6 +40,8 @@ const Billing = () => {
   const [hasNewAuthKey, setHasNewAuthKey] = useState(false);
   const billingAuthKey = sessionStorage.getItem('billingAuthKey') || null;
   const [isToastVisible, setIsToastVisible] = useState(false);
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
   const [isDownloadToastVisible, setIsDownloadToastVisible] = useState(false);
   const [invoiceDownloaded, setInvoiceDownloaded] = useState(false);
 
@@ -75,7 +78,8 @@ const Billing = () => {
         setBillingMethod(res.billingMethod);
       })
       .catch((err) => {
-        console.error('Error while calling getBillingHistory api: ', err);
+        handleSetErrorToastMessage(feCustomErrorCode.billingHistoryError.code);
+        setIsErrorToastVisible(true);
       });
   }, [billingLoadingDone]);
 
@@ -136,6 +140,69 @@ const Billing = () => {
     link.click();
     document.body.removeChild(link);
   };
+
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.billingHistoryError.code:
+        setErrorToastMessage(feCustomErrorCode.billingHistoryError.message);
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
+  const handleToast = (isToastVisible, billingLoadingSuccess, isDownloadToastVisible, invoiceDownloaded, isErrorToastVisible) => {
+    if (isToastVisible && !billingLoadingSuccess) {
+      return (
+        <Toast
+          status={'error'}
+          message={t('settings.billing.updatePaymentMethodFailed')}
+          isLinkable={false}
+          isVisible={isToastVisible}
+          setIsVisible={setIsToastVisible}
+        />
+      )
+    }
+    if (isToastVisible && billingLoadingSuccess) {
+      return (
+        <Toast
+          status={'success'}
+          message={t('settings.billing.updatePaymentMethodSuccess')}
+          isLinkable={false}
+          isVisible={isToastVisible}
+          setIsVisible={setIsToastVisible}
+        />
+      )
+    }
+    if (isDownloadToastVisible && invoiceDownloaded) {
+      return (
+        <Toast
+          status={'success'}
+          message={t('settings.billing.downloadInvoiceSuccess')}
+          isLinkable={false}
+          isVisible={isDownloadToastVisible}
+          setIsVisible={setIsDownloadToastVisible}
+        />
+      )
+    }
+    if (isErrorToastVisible) {
+      return (
+        <Toast
+          status={'error'}
+          message={errorToastMessage}
+          isLinkable={false}
+          isVisible={isErrorToastVisible}
+          setIsVisible={setIsErrorToastVisible}
+        />
+      )
+    }
+  }
 
   return (
     <div className={style.Billing__Container}>
@@ -330,38 +397,13 @@ const Billing = () => {
           </>
         )}
       </div>
-      {isToastVisible && !billingLoadingSuccess ? (
-        //<div className={style.Toast__Container}>
-          <Toast
-            status={'error'}
-            message={t('settings.billing.updatePaymentMethodFailed')}
-            isLinkable={false}
-            isVisible={isToastVisible}
-            setIsVisible={setIsToastVisible}
-          />
-        //</div>
-      ) : isToastVisible && billingLoadingSuccess ? (
-        //<div className={style.Toast__Container}>
-          <Toast
-            status={'success'}
-            message={t('settings.billing.updatePaymentMethodSuccess')}
-            isLinkable={false}
-            isVisible={isToastVisible}
-            setIsVisible={setIsToastVisible}
-          />
-        //</div>
-      ) : null}{' '}
-      {isDownloadToastVisible && invoiceDownloaded ? (
-        //<div className={style.Toast__Container}>
-          <Toast
-            status={'success'}
-            message={t('settings.billing.downloadInvoiceSuccess')}
-            isLinkable={false}
-            isVisible={isDownloadToastVisible}
-            setIsVisible={setIsDownloadToastVisible}
-          />
-        //</div>
-      ) : null}
+      {handleToast(
+        isToastVisible, 
+        billingLoadingSuccess, 
+        isDownloadToastVisible, 
+        invoiceDownloaded, 
+        isErrorToastVisible)
+      }
     </div>
   );
 };
