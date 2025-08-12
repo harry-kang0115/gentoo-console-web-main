@@ -81,3 +81,5 @@ export const validateInput = (type, value, password) => {
       return false;
   }
 };
+
+export const stripHyphens = (str) => (str ? String(str).replaceAll('-', '') : '');

@@ -1,17 +1,10 @@
-# React 렌더링 로직 개선 컨벤션
+# React Rendering Logic & Component Architecture Guidelines
 
-// 현재 이 컨벤션은 tao가 작성 중이라 자동 적용되지 않고, 수동으로 참고/적용해야 합니다.
-// 본 컨벤션의 목적은 React 컴포넌트의 렌더링 로직을 명확하고 예측 가능하게 만드는 데 있습니다.
-// - JSX 내부에서 복잡한 조건문, 삼항 연산자 체인, 중첩된 논리 연산자 사용을 지양합니다.
-// - 조건부 렌더링은 최대한 컴포넌트 상단에서 분기(Early Return)로 처리해 가독성과 유지보수성을 높입니다.
-// - 이로써 코드 리뷰, 디버깅, 신규 기능 추가 시 혼란을 줄이고, 팀 내 일관된 코드 스타일을 유지할 수 있습니다.
-// 필요한 내용이나 개선점이 있으면 여기 같이 쌓아나가요!
+## 🚫 Anti-Patterns to Avoid
 
-## 🚫 금지사항
-
-### 1. JSX 내부 삼항 연산자 체인 금지
+### 1. Complex JSX Conditional Chains
 ```javascript
-// ❌ 나쁜 예시
+// ❌ AVOID: Nested ternary operators in JSX
 {authKey && !billingLoadingDone && hasNewAuthKey ? (
   <BillingLoading />
 ) : (
@@ -26,31 +19,48 @@
 )}
 ```
 
-### 2. JSX 내부 복잡한 조건부 렌더링 금지
+### 2. Inline Complex Logic in JSX
 ```javascript
-// ❌ 나쁜 예시
+// ❌ AVOID: Complex conditions directly in JSX
 <p className='h7 fc-gray-800'>
   {accessLevel !== '0' && billingMethod?.cardInfo ? billingMethod.cardInfo : '-'}
 </p>
 ```
 
-### 3. 복잡한 배너/알림 로직을 JSX 내부에 직접 작성 금지
+### 3. Function-Based Rendering Instead of Component Separation
 ```javascript
-// ❌ 나쁜 예시
-{(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
-  <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
-) : authKey && billingLoadingDone && billingLoadingSuccess ? (
-  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
-) : !authKey && isChangePlanStatus.isSuccess ? (
-  <NoticeBanner bannerType='success' text={t('settings.plan.paymentSuccess')} />
-) : null}
+// ❌ AVOID: Using render functions instead of proper components
+const SignupV2 = () => {
+  const renderStep1 = () => (
+    <div>Step 1 content</div>
+  );
+  
+  const renderStep2 = () => (
+    <div>Step 2 content</div>
+  );
+  
+  return (
+    <div>
+      {currentStep === 1 ? renderStep1() : renderStep2()}
+    </div>
+  );
+};
 ```
 
-## ✅ 권장사항
+**Why Component Separation is Better:**
 
-### 1. Early Return 패턴 사용
+1. **React Component Benefits**: Components can leverage React's lifecycle, hooks, and state management more effectively than simple functions
+2. **Clear Role Separation**: Functions handle logic, components handle UI rendering - making code easier to understand
+3. **Scope Management**: Each component has its own scope for state, hooks, and side effects, making state isolation easier
+4. **Reusability**: Components can be reused, tested, and composed independently
+5. **Developer Experience**: Better IDE support, debugging, and React DevTools integration
+6. **Performance**: React can optimize component rendering and re-rendering more effectively
+
+## ✅ Recommended Patterns
+
+### 1. Early Return Pattern
 ```javascript
-// ✅ 좋은 예시
+// ✅ USE: Early return for loading/error states
 const Billing = () => {
   // Early return for loading state
   if (authKey && !billingLoadingDone && hasNewAuthKey) {
@@ -63,15 +73,60 @@ const Billing = () => {
 
   return (
     <div className={style.Billing__Container}>
-      {/* 메인 컨텐츠 */}
+      {/* Main content */}
     </div>
   );
 };
 ```
 
-### 2. 렌더링 함수 분리
+### 2. Component Separation with State Isolation
 ```javascript
-// ✅ 좋은 예시
+// ✅ USE: Separate components with isolated state
+const SignupV2 = () => {
+  const [currentStep, setCurrentStep] = useState(1);
+  
+  const handleStepChange = (step) => {
+    setCurrentStep(step);
+  };
+  
+  return (
+    <div className={signupStyle.SignupV2__Background}>
+      {currentStep === 1 ? (
+        <PrivacyConsentStep onContinue={() => handleStepChange(2)} />
+      ) : (
+        <PhoneInputStep onBack={() => handleStepChange(1)} />
+      )}
+    </div>
+  );
+};
+
+// State isolated within component
+const PrivacyConsentStep = ({ onContinue }) => {
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  
+  const handlePrivacyConsent = () => {
+    setPrivacyConsent(!privacyConsent);
+  };
+  
+  const handleContinue = () => {
+    if (privacyConsent) {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_consented`);
+      onContinue();
+    }
+  };
+  
+  return (
+    <div className={signupStyle.SignupV2__Container}>
+      {/* Component content */}
+    </div>
+  );
+};
+```
+
+### 3. Extracted Rendering Functions
+```javascript
+// ✅ USE: Extract complex rendering logic into functions
 const Billing = () => {
   const renderCardInfo = () => {
     if (accessLevel === '0') return '-';
@@ -111,9 +166,9 @@ const Billing = () => {
 };
 ```
 
-### 3. 조건부 렌더링 컴포넌트 분리
+### 4. Dedicated Conditional Components
 ```javascript
-// ✅ 좋은 예시
+// ✅ USE: Separate components for conditional rendering
 const BillingContent = ({ accessLevel, billingMethod, isToastVisible, billingLoadingSuccess }) => {
   if (accessLevel === '0') {
     return <FreePlanContent />;
@@ -134,9 +189,9 @@ const ToastContainer = ({ isToastVisible, billingLoadingSuccess, ...props }) => 
 };
 ```
 
-### 4. 복잡한 배너/알림 로직을 별도 컴포넌트로 분리
+### 5. Complex Banner Logic Separation
 ```javascript
-// ✅ 좋은 예시 - [Plans.jsx](mdc:src/components/Plans/Plans.jsx) 580-620번째 줄
+// ✅ USE: Dedicated component for complex banner logic
 const PaymentStatusBanner = ({
   code,
   message,
@@ -149,7 +204,7 @@ const PaymentStatusBanner = ({
 }) => {
   const { t } = useTranslation();
 
-  // 토스 결제 실패
+  // Toss payment failure
   if ((code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess)) {
     return (
       <>
@@ -159,7 +214,7 @@ const PaymentStatusBanner = ({
     );
   }
 
-  // 토스 결제 성공
+  // Toss payment success
   if (authKey && billingLoadingDone && billingLoadingSuccess) {
     return (
       <>
@@ -172,7 +227,7 @@ const PaymentStatusBanner = ({
     );
   }
 
-  // 즉시 결제 성공 (토스 결제가 없었을 때만)
+  // Immediate payment success (only when no Toss payment)
   if (!authKey && isChangePlanStatus.isSuccess && !isChangePlanStatus.isError) {
     return (
       <>
@@ -182,7 +237,7 @@ const PaymentStatusBanner = ({
     );
   }
 
-  // 즉시 결제 실패
+  // Immediate payment failure
   if (!authKey && isChangePlanStatus.isError) {
     return (
       <>
@@ -192,42 +247,47 @@ const PaymentStatusBanner = ({
     );
   }
 
-  // 배너 표시할 조건이 없음
+  // No banner conditions met
   return null;
 };
 ```
 
-## 📋 적용 가이드라인
+## 📋 Implementation Guidelines
 
-### 1. 복잡한 조건부 렌더링 감지 기준
-- 삼항 연산자가 2개 이상 중첩된 경우
-- JSX 내부에 `&&` 연산자가 3개 이상 연결된 경우
-- 조건부 렌더링 로직이 3줄 이상인 경우
-- 배너/알림 관련 조건이 2개 이상인 경우
+### When to Refactor
+- **Nested ternary operators**: 2 or more levels deep
+- **Multiple logical operators**: 3 or more `&&` operators chained
+- **Long conditional rendering**: 3 or more lines of conditional logic
+- **Complex banner logic**: 2 or more banner conditions
+- **Function-based rendering**: Using `renderX()` functions instead of components
 
-### 2. 리팩토링 우선순위
-1. **Early Return**: 로딩/에러 상태를 먼저 처리
-2. **함수 분리**: 복잡한 조건부 렌더링을 별도 함수로 추출
-3. **컴포넌트 분리**: 재사용 가능한 부분을 별도 컴포넌트로 분리
-4. **배너/알림 분리**: 복잡한 상태별 배너 로직을 별도 컴포넌트로 분리
+### Refactoring Priority
+1. **Early Return**: Handle loading/error states first
+2. **Function Extraction**: Extract complex conditional rendering into functions
+3. **Component Separation**: Split reusable parts into separate components
+4. **Banner Separation**: Extract complex status-based banner logic into dedicated components
 
-### 3. 네이밍 컨벤션
-- 렌더링 함수: `render{ComponentName}()` 형식
-- 조건부 컴포넌트: `{Condition}{ComponentName}` 형식
-- 배너/알림 컴포넌트: `{Type}StatusBanner` 형식
-- 예: `renderCardInfo()`, `LoadingBillingContent`, `PaymentStatusBanner`
+### Naming Conventions
+- **Rendering functions**: `render{ComponentName}()` format
+- **Conditional components**: `{Condition}{ComponentName}` format
+- **Banner/Alert components**: `{Type}StatusBanner` format
+- **Step components**: `{StepName}Step` format
+- **Props callbacks**: `on{Action}` format
+- **Examples**: `renderCardInfo()`, `LoadingBillingContent`, `PaymentStatusBanner`, `PrivacyConsentStep`, `onContinue`
 
-### 4. 컴포넌트 분리 시 고려사항
-- **단일 책임 원칙**: 하나의 컴포넌트는 하나의 역할만 담당
-- **Props 전달**: 필요한 데이터만 props로 전달
-- **Early Return**: 조건별로 명확한 분기 처리
-- **주석 추가**: 각 조건의 의미를 명확히 설명
+### Component Separation Principles
+- **Single Responsibility**: Each component has one clear purpose
+- **Props Interface**: Pass only necessary data via props
+- **Event Handling**: Use callback functions for parent-child communication
+- **State Isolation**: Keep component-specific state within the component
+- **Early Return**: Clear branching for different conditions
+- **Comments**: Explain the purpose of each condition
 
-## 🔧 실제 적용 예시
+## 🔧 Real-World Application
 
-### Before (문제가 있는 코드)
+### Before (Problematic Code)
 ```javascript
-// [Plans.jsx](mdc:src/components/Plans/Plans.jsx) 295-315번째 줄 (이전 버전)
+// Complex nested conditionals in JSX
 {(code && message) || (authKey && billingLoadingDone && !billingLoadingSuccess) ? (
   <NoticeBanner bannerType='warning' text={t('settings.plan.paymentFailed')} />
 ) : authKey && billingLoadingDone && billingLoadingSuccess ? (
@@ -237,9 +297,9 @@ const PaymentStatusBanner = ({
 ) : null}
 ```
 
-### After (개선된 코드)
+### After (Improved Code)
 ```javascript
-// Early return 적용
+// Clean component usage
 <PaymentStatusBanner
   code={code}
   message={message}
@@ -252,19 +312,27 @@ const PaymentStatusBanner = ({
 />
 ```
 
-## 📝 체크리스트
+## 📝 Code Review Checklist
 
-코드 리뷰 시 다음 사항을 확인하세요:
+When reviewing code, check for:
 
-- [ ] JSX 내부에 복잡한 삼항 연산자가 있는가?
-- [ ] Early Return 패턴을 사용할 수 있는가?
-- [ ] 렌더링 로직을 별도 함수로 분리할 수 있는가?
-- [ ] 조건부 렌더링이 3줄 이상인가?
-- [ ] 재사용 가능한 컴포넌트로 분리할 수 있는가?
-- [ ] 배너/알림 로직이 복잡한가?
-- [ ] 각 조건의 의미가 명확한가?
-- [ ] 주석으로 각 분기의 목적을 설명했는가?
-description:
-globs:
-alwaysApply: false
----
+- [ ] Complex ternary operators in JSX
+- [ ] Opportunity to use Early Return pattern
+- [ ] Complex conditional rendering that can be extracted to functions
+- [ ] Conditional rendering longer than 3 lines
+- [ ] Reusable parts that can be separated into components
+- [ ] Complex banner/alert logic
+- [ ] Function-based rendering instead of component separation
+- [ ] Clear meaning of each condition
+- [ ] Comments explaining the purpose of each branch
+- [ ] State that can be isolated within specific components
+- [ ] Props that can be minimized by component separation
+
+## 🎯 Benefits
+
+- **Reduced Management Scope**: Each component has clear state management responsibilities
+- **Reusability**: Step-specific components can be reused independently
+- **Testability**: Each component can be tested in isolation
+- **Maintainability**: Changes to specific steps only require modifying the relevant component
+- **Readability**: Code intent becomes clearer and more explicit
+- **Debugging**: Easier to identify and fix issues in specific components
