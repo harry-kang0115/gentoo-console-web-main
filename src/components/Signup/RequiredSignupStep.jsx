@@ -17,7 +17,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
     value: '',
     error: '',
   });
-  const [isErrorModalVisible, setIsErrorModalVisible] = useState(true);
+  const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
 
   const handlePrivacyPolicy = () => {
     setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
