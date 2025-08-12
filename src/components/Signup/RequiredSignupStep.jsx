@@ -18,6 +18,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
     error: '',
   });
   const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
+  const [isLoadingSignup, setIsLoadingSignup] = useState(false);
 
   const handlePrivacyPolicy = () => {
     setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
@@ -29,6 +30,9 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_agreed`, signupUser);
       return;
     }
+
+    if (isLoadingSignup) return;
+
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_confirmed`, signupUser);
 
     let payload = signupUser;
@@ -43,11 +47,10 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
         return;
       }
       setAlternativeEmail((prev) => ({ ...prev, error: '' }));
-      console.log('이메일 최종 가입을', signupEmail, '을', signupUser.email, '에서 변경');
       payload = { ...signupUser, email: signupEmail };
-      console.log('최종 가입 payload', payload);
     }
 
+    setIsLoadingSignup(true);
     try {
       if (provider === 'cafe24') {
         const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
@@ -73,6 +76,8 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
     } catch (error) {
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
       setIsErrorModalVisible(true);
+    } finally {
+      setIsLoadingSignup(false);
     }
   };
 
@@ -147,44 +152,66 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
         <div className='spacing-24' />
         <button
           type='button'
-          className={`${signupStyle.SignupV2__Button} ${isAgreePrivacyPolicy ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
+          className={`${signupStyle.SignupV2__Button} ${isAgreePrivacyPolicy && !isLoadingSignup ? signupStyle.SignupV2__Button__active : signupStyle.SignupV2__Button__disabled}`}
           onClick={handleSignupConfirm}
-          disabled={!isAgreePrivacyPolicy}
+          disabled={!isAgreePrivacyPolicy || isLoadingSignup}
         >
-          <span className='h6 fc-white'>{t('signupV2.requiredStep.continueButton')}</span>
+          {isLoadingSignup ? (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+              }}
+            >
+              <div
+                style={{
+                  width: '16px',
+                  height: '16px',
+                  border: '2px solid rgba(255, 255, 255, 0.3)',
+                  borderTop: '2px solid #ffffff',
+                  borderRadius: '50%',
+                  animation: 'spin 1s linear infinite',
+                }}
+              />
+              <span className='h6 fc-white'>{t('signupV2.requiredStep.loadingButton')}</span>
+            </div>
+          ) : (
+            <span className='h6 fc-white'>{t('signupV2.requiredStep.continueButton')}</span>
+          )}
         </button>
       </div>
-      {isErrorModalVisible && ReactDOM.createPortal(
-        <div
-          style={{
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <InfoModal
-            title={t('signupV2.errorModal.title')}
-            subText={
-              <div>
-                <p className='h7 fc-gray-700'>
-                  {t('signupV2.errorModal.message')}
-                </p>
-                <div className='spacing-8' />
-              </div>
-            }
-            confirmText={t('signupV2.errorModal.buttonText')}
-            setIsModalVisible={setIsErrorModalVisible}
-          />
-        </div>,
-        document.body
-      )}
+      {isErrorModalVisible &&
+        ReactDOM.createPortal(
+          <div
+            style={{
+              position: 'fixed',
+              top: '0',
+              left: '0',
+              width: '100%',
+              height: '100%',
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              zIndex: 1000,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <InfoModal
+              title={t('signupV2.errorModal.title')}
+              subText={
+                <div>
+                  <p className='h7 fc-gray-700'>{t('signupV2.errorModal.message')}</p>
+                  <div className='spacing-8' />
+                </div>
+              }
+              confirmText={t('signupV2.errorModal.buttonText')}
+              setIsModalVisible={setIsErrorModalVisible}
+            />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

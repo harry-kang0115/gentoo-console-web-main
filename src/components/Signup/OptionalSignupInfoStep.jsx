@@ -12,9 +12,6 @@ import { InfoModal } from '../Units/Modal';
 import ReactDOM from 'react-dom';
 
 const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
-  console.log('OptionalSignupInfoStep');
-  console.log('signupUser', signupUser);
-  console.log('partnerIdRef', partnerIdRef);
   const { t } = useTranslation();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
@@ -162,8 +159,6 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
           queryClient,
           partnerId: res.partnerId,
         });
-        console.log('data', data);
-        console.log('progress', progress);
         if (progress === 100 && data?.stepUpdate === false) {
           navigate('/home');
         } else {

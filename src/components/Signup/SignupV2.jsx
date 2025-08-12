@@ -43,7 +43,7 @@ const SignupV2 = () => {
             
             const signupPayload = transformCafe24StoreToSignupPayload(storeInfo, signupUser);
             setSignupUser(signupPayload);
-            trackSignupV2Entry(signupPayload);
+            trackSignupV2Visited(signupPayload);
           }
         } catch (error) {
           console.error(error);
@@ -52,13 +52,13 @@ const SignupV2 = () => {
       getCafe24AccessToken();
     }
     if (provider === 'godomall') {
-      console.log('godomall signup');
+      // 'godomall signup'
     }
   }, [provider]);
 
-  const trackSignupV2Entry = (signupPayload) => {
+  const trackSignupV2Visited = (signupPayload) => {
     const trackingData = extractTrackingData(signupPayload);
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_entry`, trackingData);
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_visited`, trackingData);
   };
 
   const handleClickNextStep = () => {

@@ -135,7 +135,7 @@ export const updatePartnerInfo = async (partnerId, payload) => {
     if (!res.accessToken) {
       return;
     }
-    console.log('updatePartnerInfo res', res);
+
     const response = await axios.patch(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`,
       payload,
@@ -406,7 +406,6 @@ export const getCafe24StoreByMallId = async (mallId, token) => {
         },
       },
     );
-    console.log('response: getCafe24StoreByMallId', response);
     return response.data;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
@@ -419,7 +418,6 @@ export const getCafe24AccessTokenByPartnerId = async (partnerId) => {
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/${partnerId}`,
     );
-    console.log('response: getCafe24AccessTokenByPartnerId', response);
     return response.data;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
@@ -432,7 +430,6 @@ export const getCafe24AccessTokenByMallId = async (mallId) => {
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/cafe24/${mallId}`,
     );
-    console.log('response: getCafe24AccessTokenByMallId', response);
     return response.data;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
