@@ -65,7 +65,6 @@ const Transaction = () => {
       if (accountObj.isPartner) {
         navigate('/login');
       } else {
-        console.log('navigate signup/v2', 'partnerId', partnerId, 'accountObj', accountObj);
         if (accountObj.provider === 'cafe24') {
           navigate('/signup/v2');
         } else {

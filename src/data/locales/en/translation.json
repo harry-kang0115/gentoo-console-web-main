@@ -658,6 +658,7 @@
       "emailDuplicateError": "{{email}} is already registered. Please enter a different email address",
       "emailFormatError": "Please enter a valid email address",
       "continueButton": "Continue",
+      "loadingButton": "Signing up...",
       "signupLog": "Signup"
     },
     "optionalStep": {
