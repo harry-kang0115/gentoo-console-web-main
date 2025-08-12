@@ -1,104 +1,25 @@
-import { useEffect, useState } from 'react';
 import { getErrorMessage } from '@/apis/services/utils';
-import mainStyle from '@/style/pages/main.module.scss';
+import style from '@/features/layout/styles/topNavBar.module.scss';
 import { useTranslation } from 'react-i18next';
-import { getAccountInfo } from '@/apis/api/auth/api';
+import { usePartnerStore } from '@/shared/store/partnerStore';
 
 export const TopNavBar = (props: { currentLocation: { title: string, iconUrl: string } }) => {
     const { currentLocation } = props;
     const { t } = useTranslation();
-    const [shopName, setShopName] = useState('');
-    const partnerId = sessionStorage.getItem('ptid');
-
-    useEffect(() => {
-        const getShopName = async () => {
-            if (partnerId) {
-                const res = await getAccountInfo(partnerId);
-                setShopName(res?.shopName || '');
-            }
-        };
-        getShopName();
-    }, []);
-
-    // useEffect(() => {
-    //     switch (currentPage) {
-    //         case '/home/agent/custom':
-    //             setPage(t('sidebar.designMode'));
-    //             setIcon('/img/main/main-designmode.png');
-    //             break;
-    //         case '/home/dashboard':
-    //             setPage(t('sidebar.dashboard'));
-    //             setIcon('/img/main/main-dashboard.png');
-    //             break;
-    //         case '/home/analytics':
-    //             setPage(t('sidebar.analytics'));
-    //             setIcon('/img/main/main-analytics.png');
-    //             break;
-    //         case '/setting/plans':
-    //             setPage(t('sidebar.settings.plan'));
-    //             setIcon('/img/main/main-plans.png');
-    //             break;
-    //         case '/setting/experiment':
-    //             setPage(t('sidebar.lab'));
-    //             setIcon('/img/main/main-experiment.png');
-    //             break;
-    //         case '/home/tutorial':
-    //             setPage(t('sidebar.tutorial'));
-    //             setIcon('/img/main/main-tutorial.png');
-    //             break;
-    //         case '/setting/usage':
-    //             setPage(t('sidebar.settings.usage'));
-    //             setIcon('/img/main/main-usage.png');
-    //             break;
-    //         case '/setting/billing':
-    //             setPage(t('sidebar.settings.billing'));
-    //             setIcon('/img/main/main-billing.png');
-    //             break;
-    //         case '/setting':
-    //             setPage(t('sidebar.settings.general'));
-    //             setIcon('/img/main/main-general.png');
-    //             break;
-    //         default:
-    //             setPage(t('sidebar.agentBuilder.agentBuilder'));
-    //             setIcon('/img/main/main-gentoo-agent.png');
-    //             break;
-    //     }
-    // }, [currentPage, t]);
+    const { shopName } = usePartnerStore();
 
     return (
-        <div className={mainStyle.TopNav__Container}>
-            <div className={mainStyle.TopNav__Wrap}>
+        <div className={style.TopNavBar__Container}>
+            <div className={style.TopNavBar__Title}>
                 <img src={currentLocation.iconUrl} width={20} height={20} alt='icon' />
                 <div className='spacing-8' />
                 <p className='h6 fc-gray-700'>{currentLocation.title}</p>
                 <div className='spacing-24' />
                 {getErrorMessage(currentLocation.title, t)}
             </div>
-            <div
-                style={{
-                    display: 'flex',
-                    maxWidth: '169px',
-                    padding: '6px 8px',
-                    alignItems: 'center',
-                    gap: '6px',
-                    borderRadius: '999px',
-                    background: '#F6F6F6',
-                }}
-            >
+            <div className={style.TopNavBar__Profile}>
                 <ShopNameIcon />
-                <p
-                    className='h12 fc-gray-700'
-                    style={{
-                        display: 'inline-flex',
-                        justifyContent: 'flex-start',
-                        alignItems: 'center',
-                        width: '100%',
-                        gap: '10px',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                    }}
-                >
+                <p className={`h12 fc-gray-700 ${style.TopNavBar__Name}`}>
                     {shopName}
                 </p>
             </div>
