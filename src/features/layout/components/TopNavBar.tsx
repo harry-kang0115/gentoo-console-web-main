@@ -4,11 +4,9 @@ import mainStyle from '@/style/pages/main.module.scss';
 import { useTranslation } from 'react-i18next';
 import { getAccountInfo } from '@/apis/api/auth/api';
 
-export const TopNavBar = (props: { currentPage: string }) => {
-    const { currentPage } = props;
+export const TopNavBar = (props: { currentLocation: { title: string, iconUrl: string } }) => {
+    const { currentLocation } = props;
     const { t } = useTranslation();
-    const [page, setPage] = useState('');
-    const [icon, setIcon] = useState('');
     const [shopName, setShopName] = useState('');
     const partnerId = sessionStorage.getItem('ptid');
 
@@ -22,59 +20,59 @@ export const TopNavBar = (props: { currentPage: string }) => {
         getShopName();
     }, []);
 
-    useEffect(() => {
-        switch (currentPage) {
-            case '/home/agent/custom':
-                setPage(t('sidebar.designMode'));
-                setIcon('/img/main/main-designmode.png');
-                break;
-            case '/home/dashboard':
-                setPage(t('sidebar.dashboard'));
-                setIcon('/img/main/main-dashboard.png');
-                break;
-            case '/home/analytics':
-                setPage(t('sidebar.analytics'));
-                setIcon('/img/main/main-analytics.png');
-                break;
-            case '/setting/plans':
-                setPage(t('sidebar.settings.plan'));
-                setIcon('/img/main/main-plans.png');
-                break;
-            case '/setting/experiment':
-                setPage(t('sidebar.lab'));
-                setIcon('/img/main/main-experiment.png');
-                break;
-            case '/home/tutorial':
-                setPage(t('sidebar.tutorial'));
-                setIcon('/img/main/main-tutorial.png');
-                break;
-            case '/setting/usage':
-                setPage(t('sidebar.settings.usage'));
-                setIcon('/img/main/main-usage.png');
-                break;
-            case '/setting/billing':
-                setPage(t('sidebar.settings.billing'));
-                setIcon('/img/main/main-billing.png');
-                break;
-            case '/setting':
-                setPage(t('sidebar.settings.general'));
-                setIcon('/img/main/main-general.png');
-                break;
-            default:
-                setPage(t('sidebar.agentBuilder.agentBuilder'));
-                setIcon('/img/main/main-gentoo-agent.png');
-                break;
-        }
-    }, [currentPage, t]);
+    // useEffect(() => {
+    //     switch (currentPage) {
+    //         case '/home/agent/custom':
+    //             setPage(t('sidebar.designMode'));
+    //             setIcon('/img/main/main-designmode.png');
+    //             break;
+    //         case '/home/dashboard':
+    //             setPage(t('sidebar.dashboard'));
+    //             setIcon('/img/main/main-dashboard.png');
+    //             break;
+    //         case '/home/analytics':
+    //             setPage(t('sidebar.analytics'));
+    //             setIcon('/img/main/main-analytics.png');
+    //             break;
+    //         case '/setting/plans':
+    //             setPage(t('sidebar.settings.plan'));
+    //             setIcon('/img/main/main-plans.png');
+    //             break;
+    //         case '/setting/experiment':
+    //             setPage(t('sidebar.lab'));
+    //             setIcon('/img/main/main-experiment.png');
+    //             break;
+    //         case '/home/tutorial':
+    //             setPage(t('sidebar.tutorial'));
+    //             setIcon('/img/main/main-tutorial.png');
+    //             break;
+    //         case '/setting/usage':
+    //             setPage(t('sidebar.settings.usage'));
+    //             setIcon('/img/main/main-usage.png');
+    //             break;
+    //         case '/setting/billing':
+    //             setPage(t('sidebar.settings.billing'));
+    //             setIcon('/img/main/main-billing.png');
+    //             break;
+    //         case '/setting':
+    //             setPage(t('sidebar.settings.general'));
+    //             setIcon('/img/main/main-general.png');
+    //             break;
+    //         default:
+    //             setPage(t('sidebar.agentBuilder.agentBuilder'));
+    //             setIcon('/img/main/main-gentoo-agent.png');
+    //             break;
+    //     }
+    // }, [currentPage, t]);
 
     return (
         <div className={mainStyle.TopNav__Container}>
             <div className={mainStyle.TopNav__Wrap}>
-                <img src={icon} width={20} height={20} alt='icon' />
+                <img src={currentLocation.iconUrl} width={20} height={20} alt='icon' />
                 <div className='spacing-8' />
-                <p className='h6 fc-gray-700'>{page}</p>
+                <p className='h6 fc-gray-700'>{currentLocation.title}</p>
                 <div className='spacing-24' />
-                {getErrorMessage(currentPage, t)}
+                {getErrorMessage(currentLocation.title, t)}
             </div>
             <div
                 style={{

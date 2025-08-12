@@ -1,4 +1,4 @@
-import { Outlet, useSearchParams } from "react-router-dom";
+import { Outlet, useSearchParams, useLocation } from "react-router-dom";
 import { SideNavContainer } from "./SideNavContainer";
 import { TopNavBarContainer } from "./TopNavBarContainer";
 import style from "../styles/layout.module.scss";
@@ -8,6 +8,7 @@ import { useLayoutStore } from "../stores/layoutStore";
 import { useEffect, useState } from "react";
 
 export const LayoutContainer = () => {
+    const location = useLocation();
     const { setCurrentPage, currentPage } = useLayoutStore();
     const { partnerType } = usePartnerStore();
     const [shouldStartTour, setShouldStartTour] = useState(false);
@@ -28,8 +29,11 @@ export const LayoutContainer = () => {
     };
 
     useEffect(() => {
-        setCurrentPage(window.location.pathname);
-    }, [window.location.pathname]);
+        // Force set the current page on initial render
+        if (currentPage !== location.pathname) {
+            setCurrentPage(location.pathname);
+        }
+    }, []);
 
     useEffect(() => {
         const handleResize = () => {

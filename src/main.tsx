@@ -26,7 +26,7 @@ import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
-import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
+import { LayoutContainer } from '@/features/layout/containers/LayoutContainer';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
