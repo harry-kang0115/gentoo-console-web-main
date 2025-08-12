@@ -8,6 +8,8 @@ import { login, updatePartnerInfo } from '../../apis/api/auth/api';
 import { storeInitData } from '../../apis/services/init';
 import { fetchTutorialStatus } from '../../apis/services/queries/tutorialQueries';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { InfoModal } from '../Units/Modal';
+import ReactDOM from 'react-dom';
 
 const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
   console.log('OptionalSignupInfoStep');
@@ -23,6 +25,7 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
   const phoneInputRef = useRef(null);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
 
   useEffect(() => {
     if (phoneInputRef.current) {
@@ -128,20 +131,26 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
         await loginAndNavigateConsole();
       } catch (error) {
         console.error(error);
+        setIsErrorModalVisible(true);
       }
     }
   };
 
   const handleSkip = async () => {
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2_PHONE_NUMBER_UPDATED}_skipped`);
-    await loginAndNavigateConsole();
+    try {
+      await loginAndNavigateConsole();
+    } catch (error) {
+      console.error(error);
+      setIsErrorModalVisible(true);
+    }
   };
 
   const loginAndNavigateConsole = async () => {
     const res = await login(signupUser.email, signupUser.password);
 
     if (res.partnerId === undefined) {
-      return alert(t('signupV2.optionalStep.loginError'));
+      throw new Error(t('signupV2.optionalStep.loginError'));
     }
 
     if (res.partnerId) {
@@ -232,6 +241,40 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
           </button>
         </div>
       </div>
+      {isErrorModalVisible && ReactDOM.createPortal(
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <InfoModal
+            title={t('signupV2.errorModal.title')}
+            subText={
+              <div>
+                <p className='h7 fc-gray-700'>
+                  잠시 후 다시 시도해주시거나,<br />문제가 지속될 경우 아래 이메일로 문의해주세요.
+                </p>
+                <div className='spacing-8' />
+                <p className='h6 fc-primary-800' style={{ fontWeight: 'bold' }}>
+                  {t('signupV2.errorModal.email')}
+                </p>
+              </div>
+            }
+            confirmText={t('signupV2.errorModal.buttonText')}
+            setIsModalVisible={setIsErrorModalVisible}
+          />
+        </div>,
+        document.body
+      )}
     </div>
   );
 };

@@ -5,6 +5,8 @@ import signupStyle from '../../style/signup.module.scss';
 import IconCheckCircle from '../Units/IconCheckCircle';
 import { EMAIL_REGEX, PRIVACY_POLICY_URL } from './constants/signupConfig';
 import { signupV2 } from '../../apis/api/auth/api';
+import { InfoModal } from '../Units/Modal';
+import ReactDOM from 'react-dom';
 
 const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
   const { t } = useTranslation();
@@ -15,6 +17,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
     value: '',
     error: '',
   });
+  const [isErrorModalVisible, setIsErrorModalVisible] = useState(true);
 
   const handlePrivacyPolicy = () => {
     setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
@@ -61,7 +64,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
               error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }),
             }));
           } else {
-            console.error(res?.error || res);
+            setIsErrorModalVisible(true);
           }
         }
       } else {
@@ -69,7 +72,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
       }
     } catch (error) {
       trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_failed`, { message: error?.message });
-      console.error(error);
+      setIsErrorModalVisible(true);
     }
   };
 
@@ -151,6 +154,37 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
           <span className='h6 fc-white'>{t('signupV2.requiredStep.continueButton')}</span>
         </button>
       </div>
+      {isErrorModalVisible && ReactDOM.createPortal(
+        <div
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <InfoModal
+            title={t('signupV2.errorModal.title')}
+            subText={
+              <div>
+                <p className='h7 fc-gray-700'>
+                  {t('signupV2.errorModal.message')}
+                </p>
+                <div className='spacing-8' />
+              </div>
+            }
+            confirmText={t('signupV2.errorModal.buttonText')}
+            setIsModalVisible={setIsErrorModalVisible}
+          />
+        </div>,
+        document.body
+      )}
     </div>
   );
 };
