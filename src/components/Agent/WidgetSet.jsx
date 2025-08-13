@@ -6,6 +6,7 @@ import { PositionRangeInput } from '../Units/CustomSet';
 import { useTranslation } from 'react-i18next';
 import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../apis/services/queries/tutorialQueries';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 export const WidgetSet = (props) => {
   const { compProps } = props;
@@ -41,6 +42,8 @@ export const PosCustom = (props) => {
   const avatarList = compProps.avatarList;
   const selectedAvatarId = compProps.selectedAvatarId;
   const updateChatbotInfo = compProps.updateChatbotInfo;
+  const handleSetErrorToastMessage = compProps.handleSetErrorToastMessage;
+  const setIsErrorToastVisible = compProps.setIsErrorToastVisible;
   const { t } = useTranslation();
 
   // tutorial status check & update
@@ -339,6 +342,13 @@ export const PosCustom = (props) => {
                       });
                     }
                   }
+                })
+                .catch((error) => {
+                  setIsModalVisible(false);
+                  handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+                  setIsErrorToastVisible(true);
+                  setUnsavedChanges(false);
+                  return;
                 });
               }
             }}

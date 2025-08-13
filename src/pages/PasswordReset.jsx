@@ -5,14 +5,45 @@ import { ErrorText } from '../components/Units/Alerts';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';
 import style from '../style/passwordReset.module.css';
+import Toast from '../components/Units/Toast';
+import { notFoundErrorCode, badRequestErrorCode } from '../data/errorCode';
 
 const PasswordReset = () => {
   const [step, setStep] = useState(1); // 1: 이메일인증, 2: 인증코드 입력, 3: 비밀번호 재설정
   const [email, setEmail] = useState();
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
+  const [isSuccessToastVisible, setIsSuccessToastVisible] = useState(false);
+  const [successToastMessage, setSuccessToastMessage] = useState('');
 
   const handleNextStep = () => {
     setStep((prev) => prev + 1);
   };
+
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+    
+    switch (errorCode) {
+      case notFoundErrorCode.email.code:
+        setErrorToastMessage(notFoundErrorCode.email.message);
+        break;
+      case badRequestErrorCode.invalidPwdChange.code:
+        setErrorToastMessage(badRequestErrorCode.invalidPwdChange.message);
+        break;
+      case badRequestErrorCode.pwdChangeExpired.code:
+        setErrorToastMessage(badRequestErrorCode.pwdChangeExpired.message);
+        break;
+      case badRequestErrorCode.pwdChangeVerifyFailed.code:
+        setErrorToastMessage(badRequestErrorCode.pwdChangeVerifyFailed.message);
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
 
   return (
     <div className={style.PasswordReset__Container}>
@@ -26,8 +57,32 @@ const PasswordReset = () => {
           step={step}
           email={email}
           setEmail={setEmail}
+          isErrorToastVisible={isErrorToastVisible}
+          errorToastMessage={errorToastMessage}
+          setIsErrorToastVisible={setIsErrorToastVisible}
+          handleSetErrorToastMessage={handleSetErrorToastMessage}
+          setIsSuccessToastVisible={setIsSuccessToastVisible}
+          setSuccessToastMessage={setSuccessToastMessage}
         />
       </div>
+      {isErrorToastVisible && (
+        <Toast
+          status={'warning'}
+          message={errorToastMessage}
+          isLinkable={false}
+          isVisible={isErrorToastVisible}
+          setIsVisible={setIsErrorToastVisible}
+        />
+      )}
+      {isSuccessToastVisible && (
+        <Toast
+          status={'success'}
+          message={successToastMessage}
+          isLinkable={false}
+          isVisible={isSuccessToastVisible}
+          setIsVisible={setIsSuccessToastVisible}
+        />
+      )}
     </div>
   );
 };
@@ -114,13 +169,28 @@ const Content = (props) => {
 };
 
 const InputSection = (props) => {
-  const { handleNextStep, step, email, setEmail } = props;
+  const { 
+    handleNextStep, 
+    step, 
+    email, 
+    setEmail, 
+    isErrorToastVisible, 
+    errorToastMessage, 
+    setIsErrorToastVisible, 
+    handleSetErrorToastMessage,
+    setIsSuccessToastVisible,
+    setSuccessToastMessage,
+  } = props;
   const navigate = useNavigate();
   const [valState, setValState] = useState(false);
   const [accessCode, setAccessCode] = useState('');
   const [password, setPassword] = useState('');
   const [timeoutState, setTimeoutState] = useState(false);
   const [reset, setReset] = useState(0);
+  const [accessCodeValue, setAccessCodeValue] = useState('');
+  const [emailInputValue, setEmailInputValue] = useState('');
+  const [passwordInputValue, setPasswordInputValue] = useState('');
+  const [passwordConfirmValue, setPasswordConfirmValue] = useState('');
 
   const handleRedirect = (destination) => {
     navigate(destination);
@@ -140,6 +210,8 @@ const InputSection = (props) => {
           placeholderText={'이메일을 입력해 주세요'}
           callbackFunc={handleValState}
           storeFunc={setEmail}
+          inputValue={emailInputValue}
+          setInputValue={setEmailInputValue}
         />
         <div className='spacing-24' />
         <div className={style.PasswordReset__BtnWrap}>
@@ -147,7 +219,13 @@ const InputSection = (props) => {
             buttonText={'인증메일 보내기'}
             disabled={!valState}
             onClick={() => {
-              getAccessCode(email).then(handleNextStep);
+              getAccessCode(email)
+              .then(handleNextStep)
+              .catch((error) => {
+                const errorCode = error?.response?.data?.code || null;
+                handleSetErrorToastMessage(errorCode);
+                setIsErrorToastVisible(true);
+              });
             }}
             hasIcon={false}
             disabledTextClassName={'h7 fc-gray-500'}
@@ -175,6 +253,8 @@ const InputSection = (props) => {
           placeholderText={'인증코드를 입력해 주세요'}
           callbackFunc={handleValState}
           storeFunc={setAccessCode}
+          inputValue={accessCodeValue}
+          setInputValue={setAccessCodeValue}
         />
         <div className='spacing-8' />
         <div className={style.PasswordReset__InputSection__TimerContainer}>
@@ -191,8 +271,17 @@ const InputSection = (props) => {
               className={style.PasswordReset__InputSection__TimerBtn}
               onClick={() => {
                 getAccessCode(email)
-                  .then((res) => setReset((prev) => prev + 1))
-                  .catch((error) => console.error('postaccesscode error, ', error));
+                  .then((res) => {
+                    setReset((prev) => prev + 1);
+                    setAccessCodeValue('');
+                    setIsSuccessToastVisible(true);
+                    setSuccessToastMessage('general.toast.resendSuccess');
+                  })
+                  .catch((error) => {
+                    const errorCode = error?.response?.data?.code || null;
+                    handleSetErrorToastMessage(errorCode);
+                    setIsErrorToastVisible(true);
+                  });
               }}
             >
               <p className='h7 fc-gray-600'>인증코드 재전송</p>
@@ -212,8 +301,13 @@ const InputSection = (props) => {
             disabled={!valState}
             onClick={() => {
               postAccessCode(email, accessCode)
-                .then((res) => handleNextStep())
-                .catch((error) => console.error('postaccesscode error, ', error));
+                .then(handleNextStep)
+                .catch((error) => {
+                  const errorCode = error?.response?.data?.code || null;
+                  handleSetErrorToastMessage(errorCode);
+                  setIsErrorToastVisible(true);
+                  setAccessCodeValue('');
+                });
             }}
             hasIcon={false}
             disabledTextClassName={'h7 fc-gray-500'}
@@ -241,6 +335,8 @@ const InputSection = (props) => {
           placeholderText={'8~16자 이내 영문, 숫자, 특수문자 사용 가능'}
           callbackFunc={handleValState}
           storeFunc={setPassword}
+          inputValue={passwordInputValue}
+          setInputValue={setPasswordInputValue}
         />
         <div className='spacing-20' />
         <InputField
@@ -250,6 +346,8 @@ const InputSection = (props) => {
           placeholderText={'새 비밀번호를 재입력 해주세요'}
           callbackFunc={handleValState}
           password={password}
+          inputValue={passwordConfirmValue}
+          setInputValue={setPasswordConfirmValue}
         />
         <div className='spacing-24' />
         <div className={style.PasswordReset__BtnWrap}>
@@ -259,7 +357,11 @@ const InputSection = (props) => {
             onClick={() => {
               postNewPassword(email, accessCode, password)
                 .then((res) => handleRedirect('/login'))
-                .catch((error) => console.error('postNewPassword error, ', error));
+                .catch((error) => {
+                  const errorCode = error?.response?.data?.code || null;
+                  handleSetErrorToastMessage(errorCode);
+                  setIsErrorToastVisible(true);
+                });
             }}
             hasIcon={false}
             disabledTextClassName={'h7 fc-gray-500'}

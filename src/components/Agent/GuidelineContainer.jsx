@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 
 import { LIMIT_PROMPT_AMOUNT } from '../../data/promptData.js';
 import customPromptStyle from '../../style/customPrompt.module.css';
-import Toast from '../Units/Toast.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import AddButton from '../Units/AddButton.jsx';
 import { useTranslation } from 'react-i18next';
@@ -23,41 +22,12 @@ const GuidelineContainer = (props) => {
     isOverGuidelineCountLimit,
     setIsOverGuidelineCountLimit,
     setIsEditingGuideline,
-    isUpdatedToastVisible,
-    setIsUpdatedToastVisible,
   } = props;
-  const [isDeletedToastVisible, setIsDeletedToastVisible] = useState(false);
   const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
   const [deleteTargetGuideline, setDeleteTargetGuideline] = useState({
     id: null,
     type: null,
   });
-  
-  const lastToastTrigger = useRef(null);
-
-  // Track which toast was most recently triggered
-  useEffect(() => {
-    if (isDeletedToastVisible) {
-      lastToastTrigger.current = 'delete';
-    }
-  }, [isDeletedToastVisible]);
-
-  useEffect(() => {
-    if (isUpdatedToastVisible) {
-      lastToastTrigger.current = 'update';
-    }
-  }, [isUpdatedToastVisible]);
-
-  // 토스트 겹치는 경우 handling
-  useEffect(() => {
-    if (isDeletedToastVisible && isUpdatedToastVisible) {
-      if (lastToastTrigger.current === 'delete') {
-        setIsUpdatedToastVisible(false);
-      } else {
-        setIsDeletedToastVisible(false);
-      }
-    }
-  }, [isDeletedToastVisible, isUpdatedToastVisible, setIsUpdatedToastVisible]);
 
   const openDeleteModal = () => {
     setIsDeleteModalVisible(true);
@@ -153,11 +123,10 @@ const GuidelineContainer = (props) => {
         payload,
         prevIntroducton: basicSettingData?.introduction,
         prevPersona: basicSettingData?.persona,
-      });
+      })
     } else {
       deleteGuildlineMutation.mutate(deleteTarget.id);
     }
-    setIsDeletedToastVisible(true);
   };
 
   const handleEditGuidelineClick = (prevGuideline) => {
@@ -259,26 +228,6 @@ const GuidelineContainer = (props) => {
           )}
         </div>
       </div>
-      {isDeletedToastVisible && (
-        <Toast
-          status={'success'}
-          message={t('customPrompt.deleteSuccess')}
-          isLinkable={false}
-          hasCloseButton={false}
-          isVisible={isDeletedToastVisible}
-          setIsVisible={setIsDeletedToastVisible}
-        />
-      )}
-      {isUpdatedToastVisible && (
-        <Toast
-          status={'success'}
-          message={t('customPrompt.changeApplied')}
-          isLinkable={false}
-          hasCloseButton={true}
-          isVisible={isUpdatedToastVisible}
-          setIsVisible={setIsUpdatedToastVisible}
-        />
-      )}
       {isDeleteModalVisible && deleteTargetGuideline.id && (
           <ConfirmModal
             title={t('customPrompt.deletePrompt')}
