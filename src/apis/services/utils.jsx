@@ -64,7 +64,7 @@ export const validateInput = (type, value, password) => {
       res = new RegExp(exp).test(value);
       return res;
     case 'password':
-      exp = /^[a-zA-Z0-9\{\}\[\]\/?.,;:|\)*~`!^\-_+<>@\#$%&\\\=\(\'\"]{8,16}$/;
+      exp = /^[a-zA-Z0-9\{\}\[\]\/?.,;:|\)*~`!^\-_+<>@\#$%&\\\=\('\"]{8,16}$/;
       res = new RegExp(exp).test(value);
       return res;
     case 'passwordConfirm': {
@@ -81,3 +81,5 @@ export const validateInput = (type, value, password) => {
       return false;
   }
 };
+
+export const stripHyphens = (str) => (str ? String(str).replaceAll('-', '') : '');

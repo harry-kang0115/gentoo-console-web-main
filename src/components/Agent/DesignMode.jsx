@@ -394,7 +394,11 @@ const DesignMode = () => {
         <div className={designModeStyle.Modal__Background}>
           <div className={designModeStyle.Modal__Wrap}>
             <ConfirmModal
-              title={t(`${deployConfirmModalType}.title`)}
+              title={
+                isFinalPreviewTrained
+                  ? t(`${deployConfirmModalType}.title`)
+                  : t(`${deployConfirmModalType}.titleBeforeFinalPreview`)
+              }
               subText={getDeployConfirmModalSubText(chatbotTrainStatus.status)}
               submitFunc={() => {
                 if (deployConfirmModalType.includes('free')) {

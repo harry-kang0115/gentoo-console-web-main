@@ -109,13 +109,19 @@ export const AgentBuilder = () => {
 
   const updateGuidelineMutation = useMutation({
     mutationFn: ({ type, payload, prevIntroducton, prevPersona }) =>
-      updateGuidelines(type, payload, prevIntroducton, prevPersona),
+      updateGuidelines(type, payload, prevIntroducton, prevPersona, trackEvent),
+    onMutate: (variables) => {
+      trackEvent('guideline_update_requested', {
+        guideline_type: variables.type,
+        guideline_id: variables.payload.id,
+        ...variables.payload,
+      });
+    },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries(['guidelines', shopId]);
       closePromptModal();
 
-      // 가이드라인 업데이트 트래킹
-      trackEvent('guideline_updated', {
+      trackEvent('guideline_update_succeeded', {
         guideline_type: variables.type,
         guideline_id: variables.payload.id,
         ...variables.payload,

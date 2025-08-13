@@ -15,10 +15,13 @@ import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
 import Toast from '../components/Units/Toast';
 import { badRequestErrorCode } from '../data/errorCode';
+import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';
+import { useAuthStore } from '@shared/store/authStore';
 
 const Login = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { setIsLogin } = useAuthStore();
   const { trackEvent, identifyUser, trackPageView } = usePostHogTracking();
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
@@ -77,7 +80,9 @@ const Login = () => {
         if (res.statusCode === 302) {       // redirection when cafe24 token is outdated
           window.location.href = res.url;
         } else {
+          setIsLogin(true);
           storeInitData(res);
+          mapPartnerInfoToStore(res);
           sessionStorage.setItem('email', inputId);
           identifyUser(inputId);
           const partnerType = res.partnerType;

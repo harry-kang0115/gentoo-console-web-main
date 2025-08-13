@@ -19,7 +19,7 @@ export const fetchGuildlines = async (shopId) => {
   }
 };
 
-export const updateGuidelines = async (type, payload, prevIntroducton, prevPersona) => {
+export const updateGuidelines = async (type, payload, prevIntroducton, prevPersona, trackEvent) => {
   const shopId = sessionStorage.getItem('sid');
   let basicPayload = {};
   if (payload.id === 'null' || payload.id.length === 0) {
@@ -35,6 +35,10 @@ export const updateGuidelines = async (type, payload, prevIntroducton, prevPerso
     };
   }
   const url = `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CUSTOM_PROMPT_ENDPOINT}/${shopId}${type === 'basicSettingData' ? '/basic' : ''}`;
+  trackEvent('guideline_update_triggered', {
+    url,
+    payload: type === 'basicSettingData' ? basicPayload : payload,
+  });
   try {
     const response = await axios.put(url, type === 'basicSettingData' ? basicPayload : payload, {
       headers: {},
