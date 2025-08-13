@@ -27,8 +27,8 @@ const TrainingStatusBanner = ({ status, categoryName }) => {
 
   const bannerConfig = {
     NONE: {
-      message: t('agent.trainingStatusBanner.none.message'),
-      shortMessage: t('agent.trainingStatusBanner.none.shortMessage'),
+      message: t('agent.trainingStatusBanner.NONE.message'),
+      shortMessage: t('agent.trainingStatusBanner.NONE.shortMessage'),
     },
     PREVIEW: {
       message: t('agent.trainingStatusBanner.PREVIEW.message'),
