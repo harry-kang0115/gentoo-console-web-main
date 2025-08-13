@@ -111,4 +111,8 @@ export const feCustomErrorCode = {
         code: 'GUIDELINES_DELETE_ERROR',
         message: 'customPrompt.toast.guidelinesDeleteError',
     },
+    signupV2Error: {
+        code: 'SIGNUP_V2_ERROR',
+        message: 'signupV2.toast.signupV2Error',
+    },
 }

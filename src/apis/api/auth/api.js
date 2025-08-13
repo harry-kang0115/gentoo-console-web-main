@@ -419,6 +419,7 @@ export const getCafe24StoreByMallId = async (mallId, token) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCafe24StoreByMallId API: ${error}`);
+    throw error;
   }
 };
 
@@ -443,5 +444,6 @@ export const getCafe24AccessTokenByMallId = async (mallId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCafe24AccessTokenByMallId API: ${error}`);
+    throw error;
   }
 };
