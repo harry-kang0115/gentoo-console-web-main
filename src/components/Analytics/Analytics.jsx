@@ -18,7 +18,7 @@ const LATEST_DIALOGUE_INDEX = 0;
 
 const Analytics = () => {
   const { t } = useTranslation();
-  const { trackPageView } = usePostHogTracking();
+  const { trackPageView, trackEvent } = usePostHogTracking();
   const shopId = sessionStorage.getItem('sid');
   const FILTER_OPTIONS = [
     { title: t('analytics.all'), value: 'all' },
@@ -50,6 +50,7 @@ const Analytics = () => {
     searchKeyword,
     isOnlyClickedItem,
     isOnlyPdp,
+    trackEvent,
   });
 
   const dialogueList = dialogueSummaries?.dialogues;
@@ -81,6 +82,20 @@ const Analytics = () => {
   }, [trackPageView]);
 
   useEffect(() => {
+    if (dialogueSummaries && !isDialogueSummariesLoading) {
+      trackEvent('analytics_session_summary', {
+        total_sessions_found: totalCount,
+        sessions_loaded: dialogueList?.length || 0,
+        search_keyword: searchKeyword || '',
+        start_date: startDate,
+        end_date: endDate,
+        filter_type: isOnlyClickedItem ? 'clicked_item' : isOnlyPdp ? 'pdp_item' : 'all',
+        has_search_results: totalCount > 0,
+      });
+    }
+  }, [dialogueSummaries, isDialogueSummariesLoading, totalCount, searchKeyword, startDate, endDate, isOnlyClickedItem, isOnlyPdp]);
+
+  useEffect(() => {
     debouncedSetSearchKeyword(inputValue);
   }, [inputValue, debouncedSetSearchKeyword]);
 
@@ -98,6 +113,20 @@ const Analytics = () => {
   };
 
   const handleDialogueClick = (index) => {
+    const dialogue = dialogueList?.[index];
+    
+    trackEvent('analytics_dialogue_detail_viewed', {
+      dialogue_id: dialogue?.dialogueId,
+      dialogue_index: index,
+      total_available_sessions: totalCount,
+      search_context: {
+        search_keyword: searchKeyword || '',
+        start_date: startDate,
+        end_date: endDate,
+        filter_type: isOnlyClickedItem ? 'clicked_item' : isOnlyPdp ? 'pdp_item' : 'all',
+      }
+    });
+    
     if (!index) {
       setSelectedDialogueIndex(LATEST_DIALOGUE_INDEX);
       return;
@@ -113,6 +142,14 @@ const Analytics = () => {
     );
   }
   const handleDownload = async () => {
+    trackEvent('analytics_data_download', {
+      search_keyword: searchKeyword || '',
+      start_date: startDate,
+      end_date: endDate,
+      filter_type: isOnlyClickedItem ? 'clicked_item' : isOnlyPdp ? 'pdp_item' : 'all',
+      total_sessions_count: totalCount,
+    });
+    
     downloadDialogueData({
       shopId,
       startDate,
