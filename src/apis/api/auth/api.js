@@ -88,6 +88,7 @@ export const getAccountInfo = async (partnerId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccountInfo api: ${error}`);
+    throw error;
   }
 };
 

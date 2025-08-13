@@ -283,7 +283,12 @@
     "title": "Title",
     "content": "Content",
     "instruction": "Instruction",
-    "companyIntroduction": "Company Introduction"
+    "companyIntroduction": "Company Introduction",
+    "toast": {
+      "guidelinesFetchError": "Failed to retrieve guidelines. Please try again later.",
+      "guidelinesUpdateError": "Failed to update guidelines. Please try again later.",
+      "guidelinesDeleteError": "Failed to delete guidelines. Please try again later."
+    }
   },
   "designMode": {
     "titleStep1": "Chat Window Settings",

@@ -99,4 +99,16 @@ export const feCustomErrorCode = {
         code: 'DESIGN_MODE_FETCH_ERROR',
         message: 'designMode.toast.fetchError',
     },
+    guidelinesFetchError: {
+        code: 'GUIDELINES_FETCH_ERROR',
+        message: 'customPrompt.toast.guidelinesFetchError',
+    },
+    guidelinesUpdateError: {
+        code: 'GUIDELINES_UPDATE_ERROR',
+        message: 'customPrompt.toast.guidelinesUpdateError',
+    },
+    guidelinesDeleteError: {
+        code: 'GUIDELINES_DELETE_ERROR',
+        message: 'customPrompt.toast.guidelinesDeleteError',
+    },
 }

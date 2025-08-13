@@ -279,7 +279,12 @@
     "title": "제목",
     "content": "내용",
     "instruction": "Instruction",
-    "companyIntroduction": "회사 소개"
+    "companyIntroduction": "회사 소개",
+    "toast": {
+      "guidelinesFetchError": "가이드라인 조회 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      "guidelinesUpdateError": "가이드라인 추가 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      "guidelinesDeleteError": "가이드라인 삭제 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
+    }
   },
   "designMode": {
     "titleStep1": "채팅창 설정",
