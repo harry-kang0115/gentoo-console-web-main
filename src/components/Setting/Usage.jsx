@@ -153,7 +153,7 @@ const Usage = () => {
       {
         isErrorToastVisible && (
           <Toast
-            status={'error'}
+            status={'warning'}
             message={errorToastMessage}
             isLinkable={false}
             isVisible={isErrorToastVisible}
