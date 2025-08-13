@@ -17,6 +17,8 @@ import {
 import AgentTour from './AgentTour';
 import TrainingStatusBanner from './TrainingStatusBanner';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import Toast from '../Units/Toast';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -43,6 +45,8 @@ export const AgentBuilder = () => {
   const [isAdminMode, setIsAdminMode] = useState(mode === 'admin');
   const [isEditingGuideline, setIsEditingGuideline] = useState(false);
   const [isOverGuidelineCountLimit, setIsOverGuidelineCountLimit] = useState(false);
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
 
   const partnerId = sessionStorage.getItem('ptid');
   const partnerType = sessionStorage.getItem('ptt');
@@ -78,6 +82,7 @@ export const AgentBuilder = () => {
   const hasProductGuideline = guidelines?.productSettingData?.length > 0;
   const hasGuideline = hasBasicGuideline || hasCustomerServiceGuideline || hasProductGuideline;
   const [isUpdatedToastVisible, setIsUpdatedToastVisible] = useState(false);
+  const [isDeletedToastVisible, setIsDeletedToastVisible] = useState(false);
 
   // tutorial status check & update
   const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
@@ -149,9 +154,17 @@ export const AgentBuilder = () => {
           required: true,
         });
       }
+
+      if (variables.type === 'basicSettingData' && !variables.payload.activated) {
+        setIsDeletedToastVisible(true);
+      } else {
+        setIsUpdatedToastVisible(true);
+      }
     },
     onError: (err) => {
       console.log('updateGuidelineMutation error', err);
+      handleSetErrorToastMessage(feCustomErrorCode.guidelinesUpdateError.code);
+      setIsErrorToastVisible(true);
       trackEvent('error.occurred', {
         error_context: 'guideline_update',
         error_message: err.message,
@@ -163,9 +176,12 @@ export const AgentBuilder = () => {
     mutationFn: (id) => deleteGuildlines(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['guidelines', shopId]);
+      setIsDeletedToastVisible(true);
     },
     onError: (err) => {
       console.log('deleteGuildlineMutation error', err);
+      handleSetErrorToastMessage(feCustomErrorCode.guidelinesDeleteError.code);
+      setIsErrorToastVisible(true);
     },
   });
 
@@ -184,6 +200,13 @@ export const AgentBuilder = () => {
   const closePromptModal = () => {
     setIsPromptModalOpen(false);
   };
+
+  useEffect(() => {
+    if (isError) {
+      handleSetErrorToastMessage(feCustomErrorCode.guidelinesFetchError.code);
+      setIsErrorToastVisible(true);
+    }
+  }, [isError]);
 
   useEffect(() => {
     if (mode === 'agent') {
@@ -301,8 +324,69 @@ export const AgentBuilder = () => {
     iframe.contentWindow.postMessage({ type }, import.meta.env.VITE_CHAT_URL);
   };
 
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.guidelinesFetchError.code:
+        setErrorToastMessage(t(feCustomErrorCode.guidelinesFetchError.message));
+        break;
+      case feCustomErrorCode.guidelinesUpdateError.code:
+        setErrorToastMessage(t(feCustomErrorCode.guidelinesUpdateError.message));
+        break;
+      case feCustomErrorCode.guidelinesDeleteError.code:
+        setErrorToastMessage(t(feCustomErrorCode.guidelinesDeleteError.message));
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
+  const handleToasts = () => {
+    if (isErrorToastVisible) {
+      return (
+        <Toast
+          status={'error'}
+          message={errorToastMessage}
+          isLinkable={false}
+          isVisible={isErrorToastVisible}
+          setIsVisible={setIsErrorToastVisible}
+        />
+      )
+    }
+    if (isUpdatedToastVisible) {
+      return (
+        <Toast
+          status={'success'}
+          message={t('customPrompt.changeApplied')}
+          isLinkable={false}
+          hasCloseButton={false}
+          isVisible={isUpdatedToastVisible}
+          setIsVisible={setIsUpdatedToastVisible}
+        />
+      )
+    }
+    if (isDeletedToastVisible) {
+      return (
+        <Toast
+          status={'success'}
+          message={t('customPrompt.deleteSuccess')}
+          isLinkable={false}
+          hasCloseButton={false}
+          isVisible={isDeletedToastVisible}
+          setIsVisible={setIsDeletedToastVisible}
+        />
+      )
+    }
+  }
+
   return (
     <div style={{ height: '95%', width: '100%', overflow: 'hidden' }}>
+      {handleToasts()}
       <TrainingStatusBanner
         status={chatbotTrainStatus.status}
         categoryName={chatbotTrainStatus.categoryName}
@@ -331,17 +415,12 @@ export const AgentBuilder = () => {
           <GuidelineContainer
             guidelines={guidelines}
             openPromptModal={openPromptModal}
-            editingPrompt={editingPrompt}
-            setEditingPrompt={setEditingPrompt}
             updateEditingPrompt={updateEditingPrompt}
             updateGuidelineMutation={updateGuidelineMutation}
             deleteGuildlineMutation={deleteGuildlineMutation}
-            isUnderWidthLimit={isUnderWidthLimit}
             isOverGuidelineCountLimit={isOverGuidelineCountLimit}
             setIsOverGuidelineCountLimit={setIsOverGuidelineCountLimit}
             setIsEditingGuideline={setIsEditingGuideline}
-            isUpdatedToastVisible={isUpdatedToastVisible}
-            setIsUpdatedToastVisible={setIsUpdatedToastVisible}
           />
         </div>
         <div
@@ -375,17 +454,13 @@ export const AgentBuilder = () => {
           ].join(' ')}
         >
           <GuidelineEditor
-            isAdminMode={isAdminMode}
             editingPrompt={editingPrompt}
             updateGuidelineMutation={updateGuidelineMutation}
             basicGuideline={basicGuideline}
             isOverGuidelineCountLimit={isOverGuidelineCountLimit}
             isEditingGuideline={isEditingGuideline}
             setIsEditingGuideline={setIsEditingGuideline}
-            setIsUpdatedToastVisible={setIsUpdatedToastVisible}
             isTourEnabled={isTourEnabled}
-            tourRef={tourDriverRef}
-            currentStepRef={currentTourStepRef}
             onFinishTour={handleTourFinish}
           />
         </div>

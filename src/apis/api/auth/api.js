@@ -50,6 +50,7 @@ export const signup = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling signup api: ${error}`);
+    throw error;
   }
 };
 
@@ -110,6 +111,7 @@ export const login = async (email, password) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling login api: ${error}`);
+    throw error;
   }
 };
 
@@ -126,6 +128,7 @@ export const getAccountInfo = async (partnerId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccountInfo api: ${error}`);
+    throw error;
   }
 };
 
@@ -171,6 +174,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   } else if (partnerType === 'godomall') {
     try {
@@ -258,6 +262,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   }
 };
@@ -290,9 +295,11 @@ export const getAccessCode = async (email) => {
         headers: {},
       },
     );
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -312,6 +319,7 @@ export const postAccessCode = async (email, accessCode) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -332,6 +340,7 @@ export const postNewPassword = async (email, accessCode, password) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postNewPassword API: ${error}`);
+    throw error;
   }
 };
 
@@ -410,6 +419,7 @@ export const getCafe24StoreByMallId = async (mallId, token) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCafe24StoreByMallId API: ${error}`);
+    throw error;
   }
 };
 
@@ -434,5 +444,6 @@ export const getCafe24AccessTokenByMallId = async (mallId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCafe24AccessTokenByMallId API: ${error}`);
+    throw error;
   }
 };

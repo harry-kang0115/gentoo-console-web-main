@@ -13,6 +13,8 @@ import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import Toast from '../components/Units/Toast';
+import { badRequestErrorCode } from '../data/errorCode';
 import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';
 import { useAuthStore } from '@shared/store/authStore';
 
@@ -24,8 +26,12 @@ const Login = () => {
   const queryClient = useQueryClient();
   const [inputId, setInputId] = useState('');
   const [inputPW, setInputPW] = useState('');
+  const [emailInputValue, setEmailInputValue] = useState('');
+  const [passwordInputValue, setPasswordInputValue] = useState('');
   const [searchParams] = useSearchParams();
   const lang = searchParams.get('lang') || 'ko';
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
 
   useEffect(() => {
     if (lang) {
@@ -41,26 +47,38 @@ const Login = () => {
   const handleEnter = (key) => {
     if (key === 'Enter') {
       if (inputId === '') {
-        alert(t('login.emailRequired'));
+        setIsErrorToastVisible(true);
+        setErrorToastMessage('login.emailRequired');
       } else if (inputPW === '') {
-        alert(t('login.passwordRequired'));
+        setIsErrorToastVisible(true);
+        setErrorToastMessage('login.passwordRequired');
       } else {
         handleLogin();
       }
     }
   };
 
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case badRequestErrorCode.loginFailed.code:
+        setErrorToastMessage('login.loginFailed');
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
   const handleLogin = () => {
     login(inputId, inputPW)
       .then((res) => {
-        if (res.statusCode === 302) {
+        if (res.statusCode === 302) {       // redirection when cafe24 token is outdated
           window.location.href = res.url;
-        } else if (res.statusCode === 400) {
-          alert(t('login.loginFailed'));
-          trackEvent(TRACKING_EVENTS.error.OCCURRED, {
-            error_context: 'login_failed',
-            error_message: 'Invalid credentials',
-          });
         } else {
           setIsLogin(true);
           storeInitData(res);
@@ -138,12 +156,31 @@ const Login = () => {
           }
         }
       })
-      .catch((error) => alert(error));
+      .catch((error) => {
+        const errorCode = error?.response?.data?.code || null;
+        handleSetErrorToastMessage(errorCode);
+        setIsErrorToastVisible(true);
+        trackEvent(TRACKING_EVENTS.error.OCCURRED, {
+          error_context: 'login_failed',
+          error_message: 'Invalid credentials',
+        });
+      });
   };
 
   return (
     <>
       <div className={loginStyle.Login__Container}>
+        {isErrorToastVisible && (
+          <Toast
+            status={'warning'}
+            message={errorToastMessage}
+            isLinkable={false}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+            hasCloseButton={false}
+            autoHideDuration={5000}
+          />
+        )}
         <div className={loginStyle.Login__Left}>
           <div className={loginStyle.Login__ImageWrap}>
             <img
@@ -168,6 +205,8 @@ const Login = () => {
               callbackFunc={handleEnter}
               storeFunc={setInputId}
               validation={false}
+              inputValue={emailInputValue}
+              setInputValue={setEmailInputValue}
             />
           </div>
           <div className='spacing-20' />
@@ -182,6 +221,8 @@ const Login = () => {
               subText={t('login.forgotPassword')}
               subFunc={() => navigate('/reset')}
               validation={false}
+              inputValue={passwordInputValue}
+              setInputValue={setPasswordInputValue}
             />
           </div>
           <div className='spacing-24' />

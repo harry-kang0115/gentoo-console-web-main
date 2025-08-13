@@ -15,6 +15,7 @@ export const fetchGuildlines = async (shopId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchGuildlines api: ${error}`);
+    throw error;
   }
 };
 
@@ -46,6 +47,7 @@ export const updateGuidelines = async (type, payload, prevIntroducton, prevPerso
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling updateGuildlines api: ${error}`);
+    throw error;
   }
 };
 
@@ -66,6 +68,7 @@ export const deleteGuildlines = async (id) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling deleteGuildlines api: ${error}`);
+    throw error;
   }
 };
 
