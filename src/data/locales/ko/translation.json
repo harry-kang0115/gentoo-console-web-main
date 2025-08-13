@@ -362,7 +362,11 @@
     "generateError": "생성에 실패했습니다. 다시 시도해 주세요",
     "inputLengthError": "30자 이내로 입력해주세요",
     "exceptKeyword": "제외 키워드",
-    "needModification": "수정 필요"
+    "needModification": "수정 필요",
+    "toast": {
+      "deployError": "배포 중 오류가 발생했습니다. <br/>다시 시도하거나 고객센터에 문의해주세요.",
+      "fetchError": "디자인 데이터 조회 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
+    }
   },
   "dashboard": {
     "dateRange": "날짜 설정",
@@ -411,7 +415,11 @@
     "productClicks": "상품 클릭",
     "cartOrPurchase": "장바구니 담기 또는 구매",
     "addToCartLabel": "총 장바구니 담기 건수",
-    "purchaseLabel": "총 구매 건수"
+    "purchaseLabel": "총 구매 건수",
+    "toast": {
+      "dashboardDataError": "대시보드 데이터 조회에 실패했습니다. 잠시 후 다시 시도해주세요.",
+      "dashboardDownloadError": "대시보드 데이터 다운로드에 실패했습니다. 잠시 후 다시 시도해주세요."
+    }
   },
   "analytics": {
     "dateSetting": "날짜 설정",
@@ -544,7 +552,11 @@
       "usageInfo": "{{startDate}} - {{endDate}} 기간의 사용량입니다",
       "dailyUsageTrend": "일별 사용량 추이",
       "free": "무료",
-      "units": "건"
+      "units": "건",
+      "toast": {
+        "usagePeriodError": "사용량 기간 조회에 실패했습니다. 잠시 후 다시 시도해주세요.",
+        "usageDataError": "일별 사용량 조회에 실패했습니다. 잠시 후 다시 시도해주세요."
+      }
     },
     "billing": {
       "title": "구독 및 결제",

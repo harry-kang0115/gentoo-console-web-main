@@ -366,7 +366,11 @@
     "generateError": "Failed to generate. Please try again.",
     "inputLengthError": "Please enter up to 30 characters",
     "exceptKeyword": "Except Keyword",
-    "needModification": "Need Modification"
+    "needModification": "Need Modification",
+    "toast": {
+      "deployError": "Failed to deploy. <br/>Please try again or contact customer support.",
+      "fetchError": "Failed to retrieve design data. Please try again later."
+    }
   },
   "dashboard": {
     "dateRange": "Date Range",
@@ -415,7 +419,11 @@
     "productClicks": "Product Clicks",
     "cartOrPurchase": "Cart or Purchase",
     "addToCartLabel": "Add to Cart",
-    "purchaseLabel": "Purchased"
+    "purchaseLabel": "Purchased",
+    "toast": {
+      "dashboardDataError": "Failed to retrieve dashboard data. Please try again later.",
+      "dashboardDownloadError": "Failed to download dashboard data. Please try again later."
+    }
   },
   "analytics": {
     "dateSetting": "Date Range",
@@ -548,7 +556,11 @@
       "usageResetInfo": "Usage resets on {{date}} of each month",
       "dailyUsageTrend": "Daily Usage Trend",
       "free": "Free",
-      "units": "Units"
+      "units": "Units",
+      "toast": {
+        "usagePeriodError": "Failed to retrieve usage period. Please try again later.",
+        "usageDataError": "Failed to retrieve daily usage. Please try again later."
+      }
     },
     "billing": {
       "title": "Subscription & Billing",

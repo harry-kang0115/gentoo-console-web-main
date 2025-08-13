@@ -110,6 +110,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   } else if (partnerType === 'godomall') {
     try {   // page script: max 12 locations for godomall
@@ -196,6 +197,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   }
 };

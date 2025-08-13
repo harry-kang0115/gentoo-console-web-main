@@ -18,6 +18,10 @@ export const notFoundErrorCode = {
     partner: {
         code: 'PARTNER_NOT_FOUND',
         message: 'general.toast.notFoundPartnerError',
+    },
+    subscription: {
+        code: 'SUBSCRIPTION_NOT_FOUND',
+        message: 'general.toast.notFoundSubscriptionError',
     }
 }
 
@@ -70,5 +74,29 @@ export const feCustomErrorCode = {
     billingHistoryError: {
         code: 'BILLING_HISTORY_ERROR',
         message: 'settings.billing.toast.billingHistoryError',
-    }
+    },
+    usagePeriodError: {
+        code: 'USAGE_PERIOD_ERROR',
+        message: 'settings.usage.toast.usagePeriodError',
+    },
+    usageDataError: {
+        code: 'USAGE_DATA_ERROR',
+        message: 'settings.usage.toast.usageDataError',
+    },
+    dashboardDataError: {
+        code: 'DASHBOARD_DATA_ERROR',
+        message: 'dashboard.toast.dashboardDataError',
+    },
+    dashboardDownloadError: {
+        code: 'DASHBOARD_DOWNLOAD_ERROR',
+        message: 'dashboard.toast.dashboardDownloadError',
+    },
+    designModeDeployError: {
+        code: 'DESIGN_MODE_DEPLOY_ERROR',
+        message: 'designMode.toast.deployError',
+    },
+    designModeFetchError: {
+        code: 'DESIGN_MODE_FETCH_ERROR',
+        message: 'designMode.toast.fetchError',
+    },
 }

@@ -25,6 +25,8 @@ import {
 } from './DashboardCharts';
 import { useTranslation } from 'react-i18next';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import Toast from '../Units/Toast';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 const Dashboard = () => {
   const { trackPageView } = usePostHogTracking();
@@ -47,6 +49,8 @@ const Dashboard = () => {
   const [noData, setNoData] = useState([true, true, true]);
   const [cartPurchaseToggleId, setCartPurchaseToggleId] = useState(0); // 0, 1, 2
   const [funnelToggleId, setFunnelToggleId] = useState(0); // 0, 1
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
   const dbLineGraphLTextContents = [
     t('dashboard.cartProductCount'),
     t('dashboard.cartAmount'),
@@ -172,6 +176,9 @@ const Dashboard = () => {
       updateDashboardData('barL', res[2]);
       setNoData(newNoData);
       setIsLoading([false, false, false]);
+    }).catch((error) => {
+      handleSetErrorToastMessage(feCustomErrorCode.dashboardDataError.code);
+      setIsErrorToastVisible(true);
     });
   };
 
@@ -220,6 +227,9 @@ const Dashboard = () => {
         updateDashboardData('lineL', filledLineL);
       }
       setIsLoading([false, false, false]);
+    }).catch((error) => {
+      handleSetErrorToastMessage(feCustomErrorCode.dashboardDataError.code);
+      setIsErrorToastVisible(true);
     });
   };
 
@@ -270,6 +280,9 @@ const Dashboard = () => {
       }
       updateDashboardData('barL', res);
       setIsLoading([false, false, false]);
+    }).catch((error) => {
+      handleSetErrorToastMessage(feCustomErrorCode.dashboardDataError.code);
+      setIsErrorToastVisible(true);
     });
   };
 
@@ -277,25 +290,57 @@ const Dashboard = () => {
     const formattedStartDate = getFormattedDate(startDate);
     if (!endDate) return;
     const formattedEndDate = getFormattedDate(endDate);
-    fetchDownloadData(formattedStartDate, formattedEndDate, shopId).then((res) => {
-      const url = URL.createObjectURL(
-        new Blob([res], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        }),
-      );
-      const link = document.createElement('a');
-      link.href = url;
-      const fileName = `dashboard-${formattedStartDate}-${formattedEndDate}.xlsx`;
-      link.setAttribute('download', fileName);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    });
+    fetchDownloadData(formattedStartDate, formattedEndDate, shopId)
+      .then((res) => {
+        const url = URL.createObjectURL(
+          new Blob([res], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          }),
+        );
+        const link = document.createElement('a');
+        link.href = url;
+        const fileName = `dashboard-${formattedStartDate}-${formattedEndDate}.xlsx`;
+        link.setAttribute('download', fileName);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      })
+      .catch((error) => {
+        handleSetErrorToastMessage(feCustomErrorCode.dashboardDownloadError.code);
+        setIsErrorToastVisible(true);
+      });
   };
+
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.dashboardDataError.code:
+        setErrorToastMessage(t(feCustomErrorCode.dashboardDataError.message));
+        break;
+      case feCustomErrorCode.dashboardDownloadError.code:
+        setErrorToastMessage(t(feCustomErrorCode.dashboardDownloadError.message));
+        break;
+    }
+  }
 
   return (
     <div className={dashboardStyle.Dashboard__Container}>
+      {
+        isErrorToastVisible && (
+          <Toast
+            status={'error'}
+            message={errorToastMessage}
+            isLinkable={false}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+          />
+        )
+      }
       {/* dashboard setting block */}
       <div className={dashboardStyle.Dashboard__ControlPanel}>
         <div className={dashboardStyle.Setting__Wrapper}>
