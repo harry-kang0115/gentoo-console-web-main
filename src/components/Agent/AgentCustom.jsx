@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import agentStyle from '../../style/agent.module.css';
 import {
   CarouselTypeInput,
@@ -31,6 +31,10 @@ export const AgentCustom = (props) => {
 
   const [previewState, setPreviewState] = useState('default'); // default, loading, carousel 화면
 
+  useEffect(() => {
+    console.log("compProps", compProps);
+  }, [])
+  
   return (
     <div className={agentStyle.AgentCustom__Container}>
       <div className={agentStyle.AgentCustom__Wrap}>

@@ -1,6 +1,13 @@
 import { LogoInput, NameInput, ColorInput, GreetingInput, ExamplesInput, CarouselTypeInput } from "@/features/designMode/components/AgentCustomSet";
 import { AgentCustomPreview } from "@/features/designMode/components/AgentCustomPreview";
-import type { PreviewState } from "@/features/designMode/types/designMode.types";
+import type { 
+  PreviewState, 
+  UpdateSettingFn, 
+  PreviewStateFn,
+  Avatar,
+  ChatbotInitSettings
+} from "@/features/designMode/types/designMode.types";
+import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 import style from "@/features/designMode/styles/agentCustom.module.scss";
 
 export const AgentCustom = ({
@@ -25,21 +32,21 @@ export const AgentCustom = ({
 }: {
     partnerId: string;
     partnerType: string;
-    initSettings: any;
-    updateSetting: any;
-    setIsContentOpen: any;
-    setIsWidgetSetOpen: any;
-    setClickedButton: any;
-    setUnsavedChanges: any;
-    avatarList: any;
+    initSettings: ChatbotInitSettings;
+    updateSetting: UpdateSettingFn;
+    setIsContentOpen: (isContentOpen: boolean) => void;
+    setIsWidgetSetOpen: (isWidgetSetOpen: boolean) => void;
+    setClickedButton: (clickedButton: [boolean, boolean]) => void;
+    setUnsavedChanges: (unsavedChanges: boolean) => void;
+    avatarList: Array<Avatar>;
     selectedAvatarId: string;
     setSelectedAvatarId: (selectedAvatarId: string) => void;
     previewState: PreviewState;
-    setPreviewState: (previewState: PreviewState) => void;
+    setPreviewState: PreviewStateFn;
     setIsNoticeBannerVisible: (isNoticeBannerVisible: boolean) => void;
-    chatbotTrainStatus: any;
-    generateStartExample: any;
-    t: TFunction;
+    chatbotTrainStatus: ChatbotTrainStatus;
+    generateStartExample: (partnerId: string, count: number) => Promise<{ examples?: string[] }>;
+    t: (key: string) => string;
     ready: boolean;
 }) => {
 
@@ -69,28 +76,28 @@ export const AgentCustom = ({
               />
               <div className='spacing-24' />
               <NameInput
-                initName={initSettings?.name}
+                initName={initSettings?.name || ''}
                 updateSetting={updateSetting}
                 setPreviewState={setPreviewState}
                 t={t}
               />
               <div className='spacing-24' />
               <ColorInput
-                initColor={initSettings?.colorCode}
+                initColor={initSettings?.colorCode || []}
                 updateSetting={updateSetting}
                 setPreviewState={setPreviewState}
                 t={t}
               />
               <div className='spacing-24' />
               <GreetingInput
-                initGreeting={initSettings?.greetingMessage}
+                initGreeting={initSettings?.greetingMessage || ''}
                 updateSetting={updateSetting}
                 setPreviewState={setPreviewState}
                 t={t}
               />
               <div className='spacing-24' />
               <ExamplesInput
-                initExamples={initSettings?.examples}
+                initExamples={initSettings?.examples || []}
                 updateSetting={updateSetting}
                 partnerId={partnerId}
                 setIsNoticeBannerVisible={setIsNoticeBannerVisible}
@@ -101,7 +108,7 @@ export const AgentCustom = ({
               />
               <div className='spacing-24' />
               <CarouselTypeInput
-                initCarouselType={initSettings?.carouselType}
+                initCarouselType={initSettings?.carouselType || 'single'}
                 updateSetting={updateSetting}
                 setPreviewState={setPreviewState}
                 t={t}

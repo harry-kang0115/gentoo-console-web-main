@@ -2,33 +2,22 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import { AgentCustom } from "@/features/designMode/components/AgentCustom";
-import type { PreviewState } from "@/features/designMode/types/designMode.types";
+import type { 
+    PreviewState, 
+    AgentCustomContainerProps,
+} from "@/features/designMode/types/designMode.types";
 import { useOutletContext } from "react-router-dom";
 import { generateStartExample } from "@/apis/services/create/api";
+import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 
-export const AgentCustomContainer = (props: {
-    compProps: {
-        initSettings: any;
-        updateSetting: any;
-        setIsContentOpen: any;
-        setIsWidgetSetOpen: any;
-        setClickedButton: any;
-        setUnsavedChanges: any;
-        avatarList: any;
-        selectedAvatarId: any;
-        setSelectedAvatarId: any;
-    };
-    noticeBannerProps: {
-        setIsVisible: (isVisible: boolean) => void;
-    };
-}) => {
+export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     const { 
         compProps, 
         noticeBannerProps,
     } = props;
     
     const { t, ready } = useTranslation();
-    const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: { status: string, categoryName: string } }>();
+    const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
 
     // UI state
     const [previewState, setPreviewState] = useState<PreviewState>('default');

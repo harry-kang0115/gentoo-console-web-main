@@ -3,8 +3,6 @@ declare module '*.module.scss' {
     export default classes;
 }
 
-declare global {
-    interface Window {
-        zE?: (command: string, action: string) => void;
-    }
+interface Window {
+  zE?: (type: string, action: string) => void;
 }

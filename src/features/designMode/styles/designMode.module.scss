@@ -1,0 +1,47 @@
+@use '../../../style/guideVar.scss' as *;
+
+.Modal {
+    &__Background {
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 999;
+    }
+
+    &__Wrap {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+}
+
+.DesignMode {
+    &__Wrap {
+        width: 100%;
+        height: fit-content;
+        max-width: calc(1044px + 32px * 2);
+        min-width: calc(946px + 32px * 2);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 32px;
+    }
+
+    &__Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__InterfaceSetting {
+        width: 100%;
+        position: relative;
+    }
+}
+

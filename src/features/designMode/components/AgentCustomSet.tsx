@@ -1,8 +1,37 @@
 import { CustomTooltip, CustomRefreshTooltip } from "@/components/Units/CustomTooltip";
-import type { ChangeEvent, MouseEvent } from "react";
+import type { ChangeEvent, MouseEvent, CSSProperties } from "react";
 import { useState, useEffect, useRef } from "react";
+import customStyle from "../styles/agentCustom.module.scss";
+import { CustomColorPicker } from "@/components/Units/CustomColorPicker";
+import type { 
+  Avatar, 
+  CarouselType, 
+  ColorCode, 
+  FloatingButtonPosition,
+  UpdateSettingFn,
+  PreviewStateFn
+} from "../types/designMode.types";
+import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 
-export const LogoInput = (props) => {
+type Example = {
+  id: number;
+  text: string;
+  generating: boolean;
+  error: boolean;
+  lengthError: boolean;
+};
+
+interface LogoInputProps {
+  updateSetting: UpdateSettingFn;
+  avatarList: Array<Avatar>;
+  selectedAvatarId: string;
+  setSelectedAvatarId: (id: string) => void;
+  setPreviewState: PreviewStateFn;
+  partnerType: string;
+  t: (key: string) => string;
+}
+
+export const LogoInput = (props: LogoInputProps) => {
     const {
       updateSetting,
       avatarList,
@@ -106,7 +135,14 @@ export const LogoInput = (props) => {
     );
   };
 
-export const NameInput = (props) => {
+interface NameInputProps {
+  initName: string;
+  updateSetting: UpdateSettingFn;
+  setPreviewState: PreviewStateFn;
+  t: (key: string) => string;
+}
+
+export const NameInput = (props: NameInputProps) => {
     const { 
         initName, 
         updateSetting, 
@@ -135,7 +171,15 @@ export const NameInput = (props) => {
     );
   };
 
-export const ColorInput = (props) => {
+
+interface ColorInputProps {
+  initColor: Array<ColorCode>;
+  updateSetting: UpdateSettingFn;
+  setPreviewState: PreviewStateFn;
+  t: (key: string) => string;
+}
+
+export const ColorInput = (props: ColorInputProps) => {
     const { 
         initColor, 
         updateSetting, 
@@ -157,7 +201,12 @@ export const ColorInput = (props) => {
       t('designMode.buttonBgColor'),
     ];
   
-    const handleChangeComplete = (e: any, idx: number) => {
+interface ColorPickerChangeEvent {
+  hex: string;
+  rgb: { r: number; g: number; b: number; a: number };
+}
+
+const handleChangeComplete = (e: ColorPickerChangeEvent, idx: number) => {
       const newColor = {
         hex: e.hex,
         rgb: e.rgb,
@@ -189,7 +238,7 @@ export const ColorInput = (props) => {
   
     useEffect(() => {
       setBackground(initColor);
-      setSelected(initColor);
+      setSelected(null);
     }, [initColor]);
   
     return (
@@ -228,7 +277,7 @@ export const ColorInput = (props) => {
                     <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
                       <CustomColorPicker
                         hex={background[idx].hex}
-                        onChange={(e) => handleChangeComplete(e, idx)}
+                        onChange={(e: ColorPickerChangeEvent) => handleChangeComplete(e, idx)}
                       />
                     </div>
                     <div
@@ -247,7 +296,14 @@ export const ColorInput = (props) => {
     );
   };
 
-export const GreetingInput = (props) => {
+interface GreetingInputProps {
+  initGreeting: string;
+  updateSetting: UpdateSettingFn;
+  setPreviewState: PreviewStateFn;
+  t: (key: string) => string;
+}
+
+export const GreetingInput = (props: GreetingInputProps) => {
     const { 
         initGreeting, 
         updateSetting, 
@@ -276,7 +332,18 @@ export const GreetingInput = (props) => {
     );
   };
 
-export const ExamplesInput = (props) => {
+interface ExamplesInputProps {
+  initExamples: string[];
+  updateSetting: UpdateSettingFn;
+  partnerId: string;
+  setIsNoticeBannerVisible: (visible: boolean) => void;
+  setPreviewState: PreviewStateFn;
+  chatbotTrainStatus: ChatbotTrainStatus;
+  generateStartExample: (partnerId: string, count: number) => Promise<{ examples?: string[] }>;
+  t: (key: string) => string;
+}
+
+export const ExamplesInput = (props: ExamplesInputProps) => {
     const { 
         initExamples, 
         updateSetting, 
@@ -290,7 +357,7 @@ export const ExamplesInput = (props) => {
       props;
     const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
 
-    const [examples, setExamples] = useState(
+    const [examples, setExamples] = useState<Example[]>(
       initExamples?.map((text: string, idx: number) => {
         const lengthError = text.length < 1 || text.length > 30;
         return {
@@ -368,10 +435,10 @@ export const ExamplesInput = (props) => {
           lengthError: false,
         })) || [];
   
-      setExamples((prevExamples: any) => {
+      setExamples((prevExamples: Example[]) => {
         const isIdentical =
           prevExamples.length === newExamples.length &&
-          prevExamples.every((ex: any, index: number) => ex.text === newExamples[index].text);
+          prevExamples.every((ex: Example, index: number) => ex.text === newExamples[index].text);
   
         return isIdentical ? prevExamples : newExamples;
       });
@@ -379,7 +446,7 @@ export const ExamplesInput = (props) => {
   
     useEffect(() => {
       const setupRefs = () => {
-        examples.forEach((ex: any) => {
+        examples.forEach((ex: Example) => {
           const textarea = textareaRefs.current.get(ex.id);
           const hiddenDiv = hiddenDivRefs.current.get(ex.id);
           const wrapper = textarea?.parentElement;
@@ -404,7 +471,7 @@ export const ExamplesInput = (props) => {
   
       requestAnimationFrame(() => {
         setupRefs();
-        examples.forEach((ex: any) => {
+        examples.forEach((ex: Example) => {
           const textarea = textareaRefs.current.get(ex.id);
           const hiddenDiv = hiddenDivRefs.current.get(ex.id);
           if (textarea && hiddenDiv) {
@@ -418,7 +485,7 @@ export const ExamplesInput = (props) => {
         setIsNoticeBannerVisible(errorExamples.length !== 0);
         updateSetting(
           'examples',
-          examples.map((ex: any) => ex.text),
+          examples.map((ex: Example) => ex.text),
         );
       }
   
@@ -440,12 +507,12 @@ export const ExamplesInput = (props) => {
           lengthError: false,
         };
   
-        setExamples((prevExamples: any) => [...prevExamples, newExample]);
+        setExamples((prevExamples: Example[]) => [...prevExamples, newExample]);
         generateStartExample(partnerId, 1)
           .then((res) => {
             const newExampleText = res?.examples?.[0] || null;
-            setExamples((prev) =>
-              prev.map((ex) =>
+            setExamples((prev: Example[]) =>
+              prev.map((ex: Example) =>
                 ex.id === newExample.id
                   ? newExampleText
                     ? {
@@ -461,8 +528,8 @@ export const ExamplesInput = (props) => {
             );
           })
           .catch(() => {
-            setExamples((prev) =>
-              prev.map((ex) =>
+            setExamples((prev: Example[]) =>
+              prev.map((ex: Example) =>
                 ex.id === newExample.id
                   ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                   : ex,
@@ -473,8 +540,8 @@ export const ExamplesInput = (props) => {
     };
   
     const handleGenerate = (id: number) => {
-      setExamples((prev) =>
-        prev.map((ex) =>
+      setExamples((prev: Example[]) =>
+        prev.map((ex: Example) =>
           ex.id === id
             ? { ...ex, text: generatingText, generating: true, error: false, lengthError: false }
             : ex,
@@ -483,8 +550,8 @@ export const ExamplesInput = (props) => {
       generateStartExample(partnerId, 1)
         .then((res) => {
           const newExampleText = res?.examples?.[0] || null;
-          setExamples((prev) =>
-            prev.map((ex) =>
+          setExamples((prev: Example[]) =>
+            prev.map((ex: Example) =>
               ex.id === id
                 ? newExampleText
                   ? {
@@ -500,8 +567,8 @@ export const ExamplesInput = (props) => {
           );
         })
         .catch(() => {
-          setExamples((prev) =>
-            prev.map((ex) =>
+          setExamples((prev: Example[]) =>
+            prev.map((ex: Example) =>
               ex.id === id
                 ? { ...ex, text: '', generating: false, error: true, lengthError: false }
                 : ex,
@@ -515,7 +582,7 @@ export const ExamplesInput = (props) => {
         setExamples((prevExamples) => prevExamples.filter((ex) => ex.id !== id));
       }
     };
-    const handleRegenerateExample = (ex) => {
+    const handleRegenerateExample = (ex: Example) => {
       if (isFinalPreviewTrained) {
         setPreviewState('default');
         handleGenerate(ex.id);
@@ -565,8 +632,8 @@ export const ExamplesInput = (props) => {
                           onChange={(e) => {
                             const text = e.target.value;
                             const lengthError = text.length < 1 || text.length > 30;
-                            setExamples((prev) =>
-                              prev.map((item) =>
+                            setExamples((prev: Example[]) =>
+                              prev.map((item: Example) =>
                                 item.id === ex.id
                                   ? {
                                       ...item,
@@ -580,7 +647,7 @@ export const ExamplesInput = (props) => {
                           }}
                           disabled={ex.generating}
                           onInput={(e) => {
-                            const textarea = e.target;
+                            const textarea = e.target as HTMLTextAreaElement;
                             const hiddenDiv = hiddenDivRefs.current.get(ex.id);
                             debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
                           }}
@@ -668,7 +735,14 @@ export const ExamplesInput = (props) => {
     );
   };
 
-export const CarouselTypeInput = (props) => {
+interface CarouselTypeInputProps {
+  initCarouselType: CarouselType;
+  updateSetting: UpdateSettingFn;
+  setPreviewState: PreviewStateFn;
+  t: (key: string) => string;
+}
+
+export const CarouselTypeInput = (props: CarouselTypeInputProps) => {
     const { 
         initCarouselType, 
         updateSetting, 
@@ -677,11 +751,11 @@ export const CarouselTypeInput = (props) => {
     } = props;
     const [selected, setSelected] = useState(initCarouselType);
   
-    const handleClickInput = (e) => {
+    const handleClickInput = (e: MouseEvent<HTMLInputElement>) => {
       e.stopPropagation();
-      const value = e.target.value;
+      const value = (e.target as HTMLInputElement).value;
       updateSetting('carouselType', value);
-      setSelected(value);
+      setSelected(value as CarouselType);
       setPreviewState('carousel');
     };
   
@@ -803,94 +877,17 @@ export const CarouselTypeInput = (props) => {
     );
   };
 
-export const ExceptKeyword = (props) => {
-    const { initKeywords, updateSetting, t } = props;
-    const [isInputFocused, setisInputFocused] = useState(false);
-    const [input, setInput] = useState('');
-    const [inputArr, setInputArr] = useState(initKeywords);
-  
-    const handleFocusInput = () => {
-      setisInputFocused(true);
-    };
-  
-    const handleBlurInput = () => {
-      if (input.length === 0) setisInputFocused(false);
-    };
-  
-    const handleChangeInput = (e) => {
-      setInput(e.target.value);
-    };
-  
-    const handleClickAdd = (e) => {
-      if (input.length === 0) return;
-      const arr = [...inputArr];
-      arr.push(input);
-      setInput('');
-      setInputArr(arr);
-      updateSetting('exceptKeyword', arr);
-      setisInputFocused(false);
-    };
-  
-    const handleClickDelete = (idx) => {
-      const arr = [...inputArr];
-      arr.splice(idx, 1);
-      setInputArr(arr);
-      updateSetting('exceptKeyword', arr);
-    };
-  
-    return (
-      <div className={customStyle.CustomSet__Container}>
-        <p style={{ width: '56px' }} className='h6 fc-gray-600'>
-          {t('designMode.exceptKeyword')}
-        </p>
-        <div className='spacing-32' />
-        <div style={{ width: '100%' }}>
-          <div
-            className={customStyle.CustomSet__ExKeywords__TextInputWrap}
-            style={{ border: isInputFocused && '1px solid #154cca' }}
-          >
-            <input
-              type='text'
-              placeholder=''
-              className={customStyle.CustomSet__ExKeywords__TextInput}
-              onFocus={() => handleFocusInput()}
-              onBlur={() => handleBlurInput()}
-              onChange={(e) => handleChangeInput(e)}
-              value={input}
-            />
-            {isInputFocused && (
-              <img
-                src='/img/units/custom-add.png'
-                width={24}
-                height={24}
-                onClick={(e) => handleClickAdd(e)}
-                alt='custom-add'
-              />
-            )}
-          </div>
-          <div className='spacing-8' />
-          <div className={customStyle.CustomSet__ExKeywords__KeywordsWrap}>
-            {inputArr.map((keyword, idx) => {
-              return (
-                <div key={idx} className={customStyle.CustomSet__ExKeywords__Keyword}>
-                  <p className='h7 fc-gray-700'>{keyword}</p>
-                  <img
-                    src='/img/units/toast-close.png'
-                    width={24}
-                    height={24}
-                    onClick={() => handleClickDelete(idx)}
-                    alt='toast-close'
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    );
-  };
+interface PositionRangeInputProps {
+  label: string;
+  axis: keyof FloatingButtonPosition;
+  positions: FloatingButtonPosition;
+  deployedPositions: FloatingButtonPosition;
+  setPositions: (fn: (prev: FloatingButtonPosition) => FloatingButtonPosition) => void;
+  disabled?: boolean;
+  max: number;
+}
 
-export const PositionRangeInput = (props) => {
+export const PositionRangeInput = (props: PositionRangeInputProps) => {
     const { 
         label, 
         axis, 
@@ -921,7 +918,7 @@ export const PositionRangeInput = (props) => {
       if (!inputRef.current) return;
   
       const rect = inputRef.current.getBoundingClientRect();
-      const thumbPosition = (value / max) * (inputWidth - 24) + 12;
+      const thumbPosition = ((value || 0) / max) * (inputWidth - 24) + 12;
       const mouseX = e.clientX - rect.left;
   
       const thumbWidth = 24;
@@ -944,7 +941,9 @@ export const PositionRangeInput = (props) => {
           <div className={customStyle.CustomRange__MarkerContainer}>
             <div
               className={customStyle.CustomRange__Marker}
-              style={{ '--deployed-position': `${(deployedValue / max) * (inputWidth - 24) + 12}px` }}
+              style={{ 
+                '--deployed-position': `${((deployedValue || 0) / max) * (inputWidth - 24) + 12}px` 
+              } as CSSProperties}
             />
           </div>
           <input
@@ -955,10 +954,10 @@ export const PositionRangeInput = (props) => {
             min={0}
             max={max}
             step={1}
-            value={value}
+            value={value || 0}
             style={{
-              '--range-progress': `${(value / max) * 100}%`,
-            }}
+              '--range-progress': `${((value || 0) / max) * 100}%`,
+            } as CSSProperties}
             onChange={(e) => {
               setPositions((res) => ({
                 ...res,
@@ -973,10 +972,10 @@ export const PositionRangeInput = (props) => {
             <div
               className={customStyle.CustomRange__Tooltip}
               style={{
-                '--position-value': value,
+                '--position-value': value || 0,
                 '--input-width': `${inputWidth}px`,
                 '--max': max,
-              }}
+              } as CSSProperties}
             >
               <p className='h12 fc-white'>{value}</p>
             </div>
