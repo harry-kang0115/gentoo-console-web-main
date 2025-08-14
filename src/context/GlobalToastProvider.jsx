@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import Toast from '../components/Units/Toast';
 
 const GlobalToastContext = createContext();
@@ -106,6 +106,7 @@ export const GlobalToastProvider = ({ children }) => {
             isVisible={isLoadingToastVisible}
             setIsVisible={() => {}} // Disable manual close for loading toast
             hasCloseButton={false}
+            disableAutoHide={true}  // GlobalToastProvider가 5분 타이머를 관리함
           />
         </div>
       )}

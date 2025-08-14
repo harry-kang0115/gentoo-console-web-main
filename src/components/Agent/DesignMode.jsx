@@ -23,6 +23,7 @@ import {
 import { useGlobalToast } from '../../context/GlobalToastProvider';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 const DesignMode = () => {
   const { t } = useTranslation();
@@ -46,6 +47,8 @@ const DesignMode = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isToastVisible, setIsToastVisible] = useState(false); // 배포 성공 토스트
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false); // 배포 실패 토스트
+  const [errorToastMessage, setErrorToastMessage] = useState('');
+  const [errorToastHasCta, setErrorToastHasCta] = useState(true);
   const [clickedButton, setClickedButton] = useState([false, false]);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
   const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
@@ -109,9 +112,16 @@ const DesignMode = () => {
 
   const sendQuery = () => {
     if (partnerType === 'cafe24') {
-      updateChatbotInfo(partnerId, initSettings, chatbotId);
-      postScript(partnerId, chatbotId, partnerType).then((res) => {
-        if (res.status === 201) {
+      updateChatbotInfo(partnerId, initSettings, chatbotId)
+        .catch((error) => {
+          setIsModalVisible(false);
+          handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+          setIsErrorToastVisible(true);
+          setUnsavedChanges(false);
+          return;
+        });
+      postScript(partnerId, chatbotId, partnerType)
+      .then((res) => {
           setIsModalVisible(false);
 
           const isFirstDeploy =
@@ -138,16 +148,24 @@ const DesignMode = () => {
             setUnsavedChanges(false);
             sessionStorage.setItem('set', initSettings);
           }
-        } else {
-          setIsModalVisible(false);
-          setIsErrorToastVisible(true);
-          setUnsavedChanges(false);
-        }
+      })
+      .catch((error) => {
+        setIsModalVisible(false);
+        handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+        setIsErrorToastVisible(true);
+        setUnsavedChanges(false);
       });
     } else if (partnerType === 'godomall') {
-      updateChatbotInfo(partnerId, initSettings, chatbotId);
-      postScript(partnerId, chatbotId, partnerType).then((res) => {
-        if (res.status === 201) {
+      updateChatbotInfo(partnerId, initSettings, chatbotId)
+        .catch((error) => {
+          setIsModalVisible(false);
+          handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+          setIsErrorToastVisible(true);
+          setUnsavedChanges(false);
+          return;
+        });
+      postScript(partnerId, chatbotId, partnerType)
+      .then((res) => {
           setIsModalVisible(false);
 
           const isFirstDeploy =
@@ -169,20 +187,26 @@ const DesignMode = () => {
             setUnsavedChanges(false);
             sessionStorage.setItem('set', initSettings);
           }
-        } else {
-          setIsModalVisible(false);
-          setIsErrorToastVisible(true);
-          setUnsavedChanges(false);
-        }
+      })
+      .catch((error) => {
+        setIsModalVisible(false);
+        handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+        setIsErrorToastVisible(true);
+        setUnsavedChanges(false);
       });
     } else {
-      updateChatbotInfo(partnerId, initSettings, chatbotId).then((res) => {
-        if (res.status === 200) {
+      updateChatbotInfo(partnerId, initSettings, chatbotId)
+      .then((res) => {
           setIsModalVisible(false);
           setIsToastVisible(true);
           setUnsavedChanges(false);
           sessionStorage.setItem('set', initSettings);
-        }
+      })
+      .catch((error) => {
+        setIsModalVisible(false);
+        handleSetErrorToastMessage(feCustomErrorCode.designModeDeployError.code);
+        setIsErrorToastVisible(true);
+        setUnsavedChanges(false);
       });
     }
   };
@@ -192,15 +216,22 @@ const DesignMode = () => {
   }, [trackPageView]);
 
   useEffect(() => {
-    fetchDesignModeSetting(shopId).then((res) => {
+    fetchDesignModeSetting(shopId)
+    .then((res) => {
       if (!res || !res?.avatarList) {
         setAvatarList(chatBotInitSettings.avatar);
       } else {
         setAvatarList(res.avatarList);
       }
+    })
+    .catch((error) => {
+      handleSetErrorToastMessage(feCustomErrorCode.designModeFetchError.code);
+      setIsErrorToastVisible(true);
+      return;
     });
 
-    fetchChatbotInfo(partnerId, chatbotId).then((res) => {
+    fetchChatbotInfo(partnerId, chatbotId)
+    .then((res) => {
       if (!res) {
         const initSettings = chatBotInitSettings;
         updateSetting('profileImg', initSettings.profileImg);
@@ -225,6 +256,11 @@ const DesignMode = () => {
         updateSetting('mobilePosition', res.mobilePosition);
         updateSetting('avatar', res.avatar);
       }
+    })
+    .catch((error) => {
+      handleSetErrorToastMessage(feCustomErrorCode.designModeFetchError.code);
+      setIsErrorToastVisible(true);
+      return;
     });
   }, []);
 
@@ -251,6 +287,32 @@ const DesignMode = () => {
       }
     }
   }, [partnerType, userAccessLevel]);
+
+  const handleSetErrorToastMessage = (errorCode) => {
+
+    if (errorCode === feCustomErrorCode.designModeFetchError.code) {
+      setErrorToastHasCta(false);
+    } else {
+      setErrorToastHasCta(true);
+    }
+
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.designModeDeployError.code:
+        setErrorToastMessage(t(feCustomErrorCode.designModeDeployError.message));
+        break;
+      case feCustomErrorCode.designModeFetchError.code:
+        setErrorToastMessage(t(feCustomErrorCode.designModeFetchError.message));
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
 
   const chatProps = {
     initSettings: initSettings,
@@ -279,6 +341,8 @@ const DesignMode = () => {
     avatarList: avatarList,
     selectedAvatarId: selectedAvatarId,
     updateChatbotInfo: updateChatbotInfo,
+    handleSetErrorToastMessage: handleSetErrorToastMessage,
+    setIsErrorToastVisible: setIsErrorToastVisible,
   };
 
   const agentNoticeBannerProps = {
@@ -355,7 +419,6 @@ const DesignMode = () => {
       )}
       <div className={designModeStyle.DesignMode__Container}>
         {isToastVisible && (
-          //<div className={designModeStyle.Toast__Container}>
           <Toast
             status={'success'}
             message={t('general.infoMessage.saveSuccess')}
@@ -363,21 +426,20 @@ const DesignMode = () => {
             isVisible={isToastVisible}
             setIsVisible={setIsToastVisible}
           />
-          //</div>
         )}
 
         {isErrorToastVisible && (
-          //<div className={designModeStyle.Toast__Container}>
           <Toast
             status={'error'}
-            message={t('general.infoMessage.deployError')}
-            isLinkable={true}
+            message={errorToastMessage}
+            isLinkable={errorToastHasCta}
             isVisible={isErrorToastVisible}
             setIsVisible={setIsErrorToastVisible}
+            hasCloseButton={errorToastHasCta}
             linkText={t('general.toast.contactSupport')}
             handleLinkClick={handleContactSupportLinkClick}
+            autoHideDuration={5000}
           />
-          //</div>
         )}
         <div className={designModeStyle.DesignMode__InterfaceSetting}>
           <TopAccodian

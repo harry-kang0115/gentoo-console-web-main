@@ -36,6 +36,7 @@ export const fetchChatbotInfo = async (partnerId, chatbotId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchChatbotList API: ${error}`);
+    throw error;
   }
 };
 
@@ -68,6 +69,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling updateChatbotInfo api: ${error}`);
+    throw error;
   }
 };
 
@@ -151,6 +153,7 @@ export const fetchDesignModeSetting = async (shopId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling fetchDesignModeSetting api: ${error}`);
+    throw error;
   }
 };
 

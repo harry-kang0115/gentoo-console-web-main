@@ -1,0 +1,32 @@
+.Layout__Background {
+  width: 100%;
+  height: 100vh;
+  margin: auto;
+  background: #ffffff;
+  position: fixed;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+.Layout__Wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+}
+.Layout__Container {
+  width: 100%;
+  position: relative;
+}
+.Layout__OutletWrap {
+  width: calc(100% - 230px);
+  height: calc(100% - 50px);
+  overflow-y: scroll;
+  position: relative;
+  top: 0;
+  left: 230px;
+}
+.Layout__Outlet {
+  width: 100%;
+  overflow-y: scroll;
+}/*# sourceMappingURL=layout.module.css.map */

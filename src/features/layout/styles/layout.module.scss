@@ -1,0 +1,41 @@
+@use '../../../style/guideVar.scss' as *;
+
+.Layout {
+    &__Background {
+        width: 100%;
+        height: 100vh;
+        margin: auto;
+        background: $color-white;
+        position: fixed;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        // overflow-y: scroll;
+    }
+
+    &__Wrap {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        position: absolute;
+    }
+
+    &__Container {
+        width: 100%;
+        position: relative;
+    }
+
+    &__OutletWrap {
+        width: calc(100% - 230px);
+        height: calc(100% - 50px);
+        overflow-y: scroll;
+        position: relative;
+        top: 0;
+        left: 230px;
+    }
+
+    &__Outlet {
+        width: 100%;
+        overflow-y: scroll;
+    }
+}

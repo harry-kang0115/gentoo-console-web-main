@@ -50,7 +50,6 @@ export const GuidelineEditor = (props) => {
     isOverGuidelineCountLimit, 
     isEditingGuideline, 
     setIsEditingGuideline, 
-    setIsUpdatedToastVisible,
     isTourEnabled,
     onFinishTour,
   } = props;
@@ -104,7 +103,6 @@ export const GuidelineEditor = (props) => {
       prevIntroducton: basicGuideline?.introduction,
       prevPersona: basicGuideline?.persona,
     });
-    setIsUpdatedToastVisible(true);
   };
 
   const handleChangePromptType = (type) => {
