@@ -1,0 +1,138 @@
+import { useEffect, useState, useRef } from 'react';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import signupStyle from '../../style/signup.module.scss';
+import {
+  getCafe24AccessTokenByMallId,
+  getCafe24StoreByMallId,
+} from '../../apis/api/auth/api';
+import RequiredSignupStep from './RequiredSignupStep';
+import OptionalSignupInfoStep from './OptionalSignupInfoStep';
+import { 
+  INITIAL_SIGNUP_STEP, 
+  INITIAL_SIGNUP_USER 
+} from './constants/signupConfig';
+import { 
+  transformCafe24StoreToSignupPayload, 
+  extractTrackingData 
+} from './utils/signupHelpers';
+import Toast from '../Units/Toast';
+import { feCustomErrorCode } from '../../data/errorCode';
+
+const SignupV2 = () => {
+  const { trackPageView, trackEvent, TRACKING_EVENTS } = usePostHogTracking();
+  const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
+  const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
+  const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
+  const provider = redirectedSignupUser?.provider;
+  const mallId = redirectedSignupUser?.mallId;
+  const partnerIdRef = useRef(null);
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
+
+  useEffect(() => {
+    trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
+  }, [trackPageView, TRACKING_EVENTS]);
+
+  useEffect(() => {
+    if (provider === 'cafe24') {
+      const getCafe24AccessToken = async () => {
+        try {
+          const mallId = redirectedSignupUser.mallId;
+          if (mallId) {
+            const res = await getCafe24AccessTokenByMallId(mallId);
+            const storeInfo = await getCafe24StoreByMallId(mallId, res.accessToken);
+            if (import.meta.env.VITE_ENV === 'development') {
+              console.log('storeInfo', storeInfo);
+            }
+            
+            const signupPayload = transformCafe24StoreToSignupPayload(storeInfo, signupUser);
+            setSignupUser(signupPayload);
+            trackSignupV2Visited(signupPayload);
+          }
+        } catch (error) {
+          console.error(error);
+          handleSetErrorToastMessage(feCustomErrorCode.signupV2Error.code);
+          setIsErrorToastVisible(true);
+        }
+      };
+      getCafe24AccessToken();
+    } else if (provider === 'godomall') {
+      // 'godomall signup'
+    } else {
+      handleSetErrorToastMessage(feCustomErrorCode.signupV2Error.code);
+      setIsErrorToastVisible(true);
+    }
+  }, [provider]);
+
+  const trackSignupV2Visited = (signupPayload) => {
+    const trackingData = extractTrackingData(signupPayload);
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_visited`, trackingData);
+  };
+
+  const handleClickNextStep = () => {
+    setCurrentSignupStep((prevStep) => prevStep + 1);
+  };
+
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.signupV2Error.code:
+        setErrorToastMessage(feCustomErrorCode.signupV2Error.message);
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
+  if (currentSignupStep === 1) {
+    return (
+      <div className={signupStyle.SignupV2__Background}>
+        {isErrorToastVisible && (
+          <Toast
+            status={'error'}
+            message={errorToastMessage}
+            isLinkable={false}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+          />
+        )}
+        <RequiredSignupStep
+          mallId={mallId}
+          signupUser={signupUser}
+          onContinue={handleClickNextStep}
+          provider={provider}
+          partnerIdRef={partnerIdRef}
+        />
+      </div>
+    );
+  }
+
+  if (currentSignupStep === 2) {
+    return (
+      <div className={signupStyle.SignupV2__Background}>
+        {isErrorToastVisible && (
+          <Toast
+            status={'error'}
+            message={errorToastMessage}
+            isLinkable={false}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+          />
+        )}
+        <OptionalSignupInfoStep
+          signupUser={signupUser}
+          partnerIdRef={partnerIdRef}
+        />
+      </div>
+    );
+  }
+
+  return null;
+};
+
+export default SignupV2;

@@ -106,7 +106,7 @@ export const GlobalToastProvider = ({ children }) => {
             isVisible={isLoadingToastVisible}
             setIsVisible={() => {}} // Disable manual close for loading toast
             hasCloseButton={false}
-            disableAutoHide={true} // GlobalToastProvider가 5분 타이머를 관리함
+            disableAutoHide={true}  // GlobalToastProvider가 5분 타이머를 관리함
           />
         </div>
       )}

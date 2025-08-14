@@ -13,6 +13,7 @@ export function useDialogueSummariesInfiniteQuery({
   searchKeyword,
   isOnlyClickedItem,
   isOnlyPdp,
+  trackEvent,
 }) {
   return useInfiniteQuery({
     queryKey: [
@@ -23,8 +24,20 @@ export function useDialogueSummariesInfiniteQuery({
       isOnlyClickedItem,
       isOnlyPdp,
     ],
-    queryFn: ({ pageParam = 0 }) =>
-      fetchDialogueSummaryBySession({
+    queryFn: ({ pageParam = 0 }) => {
+      // API 호출 시점 로깅
+      if (trackEvent) {
+        trackEvent('analytics_dialogue_search', {
+          search_keyword: searchKeyword || '',
+          start_date: startDate,
+          end_date: endDate,
+          filter_type: isOnlyClickedItem ? 'clicked_item' : isOnlyPdp ? 'pdp_item' : 'all',
+          is_pagination: pageParam > 0,
+          page_offset: pageParam,
+        });
+      }
+      
+      return fetchDialogueSummaryBySession({
         shopId,
         limit: QUERY_LIMIT,
         offset: pageParam,
@@ -33,7 +46,8 @@ export function useDialogueSummariesInfiniteQuery({
         searchKeyword,
         isOnlyClickedItem,
         isOnlyPdp,
-      }),
+      });
+    },
     getNextPageParam: (lastPage, allPages) => {
       const lastPageLength = lastPage.dialogues.length;
       if (!lastPageLength || lastPageLength < QUERY_LIMIT) {

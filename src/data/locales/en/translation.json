@@ -9,7 +9,7 @@
     "forgotPassword": "Forgot password?",
     "passwordPlaceholder": "Please enter your password",
     "passwordRequired": "Please enter your password",
-    "loginFailed": "Please check your email and password",
+    "loginFailed": "Login failed. Please check your email and password again.",
     "login": "Login",
     "or": "or",
     "goToCafe24": "Go to Cafe24 Admin Page 🚀",
@@ -17,6 +17,13 @@
     "emailWarning": "Please enter a valid email address",
     "passwordWarning": "8-16 characters, only letters, numbers, and special characters are allowed",
     "passwordConfirmWarning": "Passwords do not match"
+  },
+  "signup": {
+    "toast": {
+      "emailDuplicatedError": "This email is already registered.",
+      "mallIdDuplicatedError": "This mall is already registered.",
+      "loginFailedAfterSignup": "An error occurred while logging in. Please try again in the login page."
+    }
   },
   "tutorial": {
     "modal": {
@@ -276,7 +283,12 @@
     "title": "Title",
     "content": "Content",
     "instruction": "Instruction",
-    "companyIntroduction": "Company Introduction"
+    "companyIntroduction": "Company Introduction",
+    "toast": {
+      "guidelinesFetchError": "Failed to retrieve guidelines. Please try again later.",
+      "guidelinesUpdateError": "Failed to update guidelines. Please try again later.",
+      "guidelinesDeleteError": "Failed to delete guidelines. Please try again later."
+    }
   },
   "designMode": {
     "titleStep1": "Chat Window Settings",
@@ -338,8 +350,9 @@
       "pttCafe24": {
         "paid": {
           "title": "Apply changes to your store?",
+          "titleBeforeFinalPreview": "⚠️ Full product learning is not yet complete.",
           "subText": "If you don't apply the changes, your work will not be saved.",
-          "subTextBeforeFinalPreview": "Gentoo will be applied to your store after completing the first training. We will guide you separately when all additional training is completed.",
+          "subTextBeforeFinalPreview": "Currently, Gentoo has only trained on the specific category {{categoryName}}. If you deploy now, some questions may receive inaccurate or incomplete answers.",
           "subTextBeforeFirstPreview": "Gentoo is still training, so its answers may not be complete yet. Would you like to deploy in this state? Training will continue even after deployment.",
           "confirmText": "Yes, deploy",
           "cancelText": "No"
@@ -359,7 +372,11 @@
     "generateError": "Failed to generate. Please try again.",
     "inputLengthError": "Please enter up to 30 characters",
     "exceptKeyword": "Except Keyword",
-    "needModification": "Need Modification"
+    "needModification": "Need Modification",
+    "toast": {
+      "deployError": "Failed to deploy. <br/>Please try again or contact customer support.",
+      "fetchError": "Failed to retrieve design data. Please try again later."
+    }
   },
   "dashboard": {
     "dateRange": "Date Range",
@@ -408,7 +425,11 @@
     "productClicks": "Product Clicks",
     "cartOrPurchase": "Cart or Purchase",
     "addToCartLabel": "Add to Cart",
-    "purchaseLabel": "Purchased"
+    "purchaseLabel": "Purchased",
+    "toast": {
+      "dashboardDataError": "Failed to retrieve dashboard data. Please try again later.",
+      "dashboardDownloadError": "Failed to download dashboard data. Please try again later."
+    }
   },
   "analytics": {
     "dateSetting": "Date Range",
@@ -541,7 +562,11 @@
       "usageResetInfo": "Usage resets on {{date}} of each month",
       "dailyUsageTrend": "Daily Usage Trend",
       "free": "Free",
-      "units": "Units"
+      "units": "Units",
+      "toast": {
+        "usagePeriodError": "Failed to retrieve usage period. Please try again later.",
+        "usageDataError": "Failed to retrieve daily usage. Please try again later."
+      }
     },
     "billing": {
       "title": "Subscription & Billing",
@@ -599,6 +624,11 @@
         "requestSuccess": "Payment request completed successfully",
         "requestDesc": "Please approve the payment and complete the payment",
         "approve": "Approve Payment"
+      },
+      "toast": {
+        "paymentAnnualChangeError": "To change from annual plan, please contact our customer support.",
+        "paymentRefundExceedAmountError": "The refund amount exceeds the allowed amount. Please contact our customer support.",
+        "billingHistoryError": "Failed to retrieve payment history. Please try again later."
       }
     },
     "logout": {
@@ -615,7 +645,17 @@
       "goTo": "Go to",
       "save": "Save",
       "trainingError": "Training error occurred. Restarted automatically",
-      "contactSupport": "Support"
+      "contactSupport": "Support",
+      "notFoundEmailError": "This email does not exist. Please check your email again.",
+      "notFoundMallIdError": "This mall does not exist. Please check your mall address again.",
+      "notFoundPlanError": "Plan information not found. Please contact our customer support.",
+      "notFoundShopError": "Shop information not found. Please contact our customer support.",
+      "notFoundPartnerError": "Partner information not found. Please contact our customer support.",
+      "invalidPwdChangeError": "Account information not found. Please contact our customer support (support@waddlelab.com).",
+      "pwdChangeExpiredError": "The verification time has expired. Please request a new verification code.",
+      "pwdChangeVerifyFailedError": "The verification number does not match. Please request a new verification code.",
+      "fallbackError": "An error occurred. Please try again later.",
+      "resendSuccess": "Verification code has been resent."
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
@@ -644,6 +684,44 @@
   "units": {
     "day": " day",
     "days": " days"
+  },
+  "signupV2": {
+    "requiredStep": {
+      "title1": "Gentoo AI Agent",
+      "title2": "Experience all features for free",
+      "privacyConsent": "By agreeing to the",
+      "privacyPolicy": "Privacy Policy",
+      "privacyRequired": "for consultation (Required)",
+      "emailLabel": "Email (ID)",
+      "emailPlaceholder": "abc@email.com",
+      "emailDuplicateError": "{{email}} is already registered. Please enter a different email address",
+      "emailFormatError": "Please enter a valid email address",
+      "continueButton": "Continue",
+      "loadingButton": "Signing up...",
+      "signupLog": "Signup"
+    },
+    "optionalStep": {
+      "title1": "We'll notify you when your AI agent is ready.",
+      "title2": "Please leave your contact information",
+      "skipButton": "Skip",
+      "phoneLabel": "Phone Number (no dashes)",
+      "phonePlaceholder": "01012341234",
+      "phoneHelperDefault": "Please enter an 11-digit number starting with 010",
+      "phoneHelper010": "Please enter a number starting with 010",
+      "phoneHelperValid": "✓ Valid format",
+      "phoneErrorNumeric": "Please enter numbers only",
+      "phoneErrorFormat": "Please enter in the correct format",
+      "startButton": "Start for Free →",
+      "loginError": "Please check your email and password."
+    },
+    "errorModal": {
+      "title": "이미 가입된 계정입니다",
+      "message": "해당 계정은 이미 가입이 완료되어 있습니다. 이용에 어려움이 있으시면 support@waddlelab.com 으로 문의해 주시기 바랍니다.",
+      "buttonText": "확인"
+    },
+    "toast": {
+      "signupV2Error": "Error occurred. <br/>Please try again later or contact support@waddlelab.com."
+    }
   },
   "other": {
     "zendesk": {

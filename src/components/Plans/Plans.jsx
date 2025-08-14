@@ -19,6 +19,7 @@ import { storeInitData } from '../../apis/services/init.js';
 import { getFormattedDate } from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -78,7 +79,8 @@ const Plans = () => {
     }
     return usagePlans;
   }, [planVisibility, usagePlans]);
-  const [isContactSupportToastVisible, setIsContactSupportToastVisible] = useState(false);
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
 
   useEffect(() => {
     trackPageView?.('plans');
@@ -175,7 +177,8 @@ const Plans = () => {
   const handleMonthlyViewToggle = () => {
     if (planBillingType === 'ANNUAL') {
       setIsMonthlyView(false);
-      setIsContactSupportToastVisible(true);
+      handleSetErrorToastMessage(forbiddenErrorCode.paymentAnnualChange.code);
+      setIsErrorToastVisible(true);
       return;
     }
     setIsMonthlyView(!isMonthlyView);
@@ -191,22 +194,29 @@ const Plans = () => {
     }
     const hasBillingKey = planBillingType === viewBillingType;
     if (hasBillingKey) {
-      const calculatedOrderInfo = await getCalculatedOrderInfo(
-        shopId,
-        clickedPlan.name.replace(' ', '_').toUpperCase(),
-        viewBillingType,
-      );
-      const isInstantRefund = !calculatedOrderInfo.isDelayed;
-      setIsConfirmModalOpen(true);
-      setChangePlanOnly({
-        clickedPlan: {
-          planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
-          billingType: viewBillingType,
-        },
-        isInstantRefund,
-        refundAmount: calculatedOrderInfo?.amount ?? 0,
-        nextPaymentDate: calculatedOrderInfo?.nextPaymentDate ?? '',
-      });
+      try {
+        const calculatedOrderInfo = await getCalculatedOrderInfo(
+          shopId,
+          clickedPlan.name.replace(' ', '_').toUpperCase(),
+          viewBillingType,
+        );
+        
+        const isInstantRefund = !calculatedOrderInfo.isDelayed;
+        setIsConfirmModalOpen(true);
+        setChangePlanOnly({
+          clickedPlan: {
+            planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+            billingType: viewBillingType,
+          },
+          isInstantRefund,
+          refundAmount: calculatedOrderInfo?.amount ?? 0,
+          nextPaymentDate: calculatedOrderInfo?.nextPaymentDate ?? '',
+        });
+      } catch (error) {
+        const errorCode = error?.response?.data?.code || null;
+        handleSetErrorToastMessage(errorCode);
+        setIsErrorToastVisible(true);
+      }
     } else {
       sessionStorage.setItem(
         'clickedCtaInfo',
@@ -245,11 +255,35 @@ const Plans = () => {
           setIsChangePlanStatus({ ...isChangePlanStatus, isSuccess: false });
         }, 3000);
       }
-    } catch (err) {
+    } catch (error) {
       setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false, isError: true });
-      console.log('ChangePlanOnlySubmit error: ', err);
+      const errorCode = error?.response?.data?.code || null;
+      handleSetErrorToastMessage(errorCode);
+      setIsErrorToastVisible(true);
     }
   };
+
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case forbiddenErrorCode.paymentAnnualChange.code:
+        setErrorToastMessage(forbiddenErrorCode.paymentAnnualChange.message);
+        break;
+      case forbiddenErrorCode.paymentRefund.code:
+        setErrorToastMessage(forbiddenErrorCode.paymentRefund.message);
+        break;
+      case notFoundErrorCode.plan.code:
+        setErrorToastMessage(notFoundErrorCode.plan.message);
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
 
   if (isChangePlanStatus.isLoading) {
     return (
@@ -557,14 +591,21 @@ const Plans = () => {
       )}
       <ConsoleFooterSpacer />
       <ConsoleFooter />
-      {isContactSupportToastVisible && (
+      {isErrorToastVisible && (
         <Toast
           status='warning'
-          message={t('settings.plan.annualChange')}
-          isLinkable={false}
+          message={errorToastMessage}
+          isLinkable={true}
           hasCloseButton={true}
-          isVisible={isContactSupportToastVisible}
-          setIsVisible={setIsContactSupportToastVisible}
+          linkText={t('general.toast.contactSupport')}
+          handleLinkClick={() => {
+            if (window.zE) {
+              window.zE('messenger', 'open');
+              setIsErrorToastVisible(false);
+            }
+          }}
+          isVisible={isErrorToastVisible}
+          setIsVisible={setIsErrorToastVisible}
         />
       )}
     </div>
