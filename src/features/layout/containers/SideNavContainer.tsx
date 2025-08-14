@@ -28,7 +28,7 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     const [searchParams, setSearchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
     const [adminRedirect, setAdminRedirect] = useState(searchParams.get('adminRedirect'));
-    const [activeSubMenu, setActiveSubMenu] = useState('home');
+    const [activeSubMenu, setActiveSubMenu] = useState<string | null>('test');
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
     // tutorial variables
@@ -196,7 +196,8 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     };
 
     const handleToggleSubMenu = (parentId: string) => {
-        setActiveSubMenu(activeSubMenu === parentId ? 'home' : parentId);
+        console.log('[DEBUG] parentId', activeSubMenu, parentId);
+        setActiveSubMenu(activeSubMenu === parentId ? null : parentId);
     };
 
     const handleClickTutorialMenu = () => {
@@ -234,6 +235,8 @@ export const SideNavContainer = (props: { currentPage: string }) => {
             tutorialProgressVisible={tutorialProgressVisible}
             tutorialStatus={tutorialStatus}
             windowWidth={windowWidth}
+            activeSubMenu={activeSubMenu}
+            setActiveSubMenu={setActiveSubMenu}
         />
     );
 };
