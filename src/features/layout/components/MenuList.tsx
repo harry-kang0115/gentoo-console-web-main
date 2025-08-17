@@ -1,6 +1,5 @@
 import style from '@/features/layout/styles/sideNav.module.scss';
 import unitStyle from '@/style/units.module.scss';
-import { useEffect } from 'react';
 
 export const MenuList = (props: {
     key: number,

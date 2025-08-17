@@ -31,9 +31,10 @@ export const LayoutContainer = () => {
     useEffect(() => {
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
+            console.log('[DEBUG] location.pathname @ LayoutContainer', location.pathname);
             setCurrentPage(location.pathname);
         }
-    }, []);
+    }, [location.pathname]);
 
     useEffect(() => {
         const handleResize = () => {

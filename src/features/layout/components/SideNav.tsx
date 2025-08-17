@@ -5,6 +5,7 @@ import ProgressCircle from "../../../components/Units/ProgressCircle";
 import TutorialModal from "../../../components/Tutorial/TutorialModal";
 import { createPortal } from "react-dom";
 import { MenuList } from "./MenuList";
+import { runNavAction } from '../utils/navActionHandlers';
 
 export const SideNav = (props: { 
     currentPage: string, 
@@ -156,22 +157,21 @@ export const SideNav = (props: {
                                     )}
                             </div>
                         )}
-                        {/* zendesk */}
                         {bottomNavItems.map((item: any, idx: number) => 
                             idx !== 0 && (
                             <MenuList
                                 key={idx}
                                 item={item}
-                                onClick={
-                                    idx === 1 ? () => {
+                                onClick={() => runNavAction(item, {
+                                    navigate: handleNavigate,
+                                    getCurrentPath: () => location.pathname,
+                                    openZendesk: () => {
                                         if ((window as any).zE) {
                                             (window as any).zE('messenger', 'open');
                                         }
-                                    } : () => {
-                                        sessionStorage.setItem('previousPath', location.pathname);
-                                        handleNavigate(item.path);
-                                    }
-                                }
+                                    },
+                                    openTutorial: handleClickTutorialMenu,
+                                })}
                                 activeSubMenu={activeSubMenu}
                                 currentPage={currentPage}
                                 mode={mode}

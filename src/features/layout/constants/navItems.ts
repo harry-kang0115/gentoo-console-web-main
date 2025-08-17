@@ -9,6 +9,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-gentoo-agent.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'navigate' as const,
     child: [
       {
         parentId: 'test',
@@ -18,6 +19,7 @@ export const NAV_ITEMS = {
         accessLevel: 0,
         exceptPartnerType: [] as string[],
         mode: 'agent',
+        action: 'navigate' as const,
       },
       {
         parentId: 'test',
@@ -27,6 +29,7 @@ export const NAV_ITEMS = {
         accessLevel: 0,
         exceptPartnerType: [] as string[],
         mode: 'admin',
+        action: 'navigate' as const,    
       },
     ],
   },
@@ -38,6 +41,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-designmode.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'navigate' as const,
   },
   dashboard: {
     id: 'dashboard',
@@ -47,6 +51,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-dashboard.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'navigate' as const,
   },
   analytics: {
     id: 'analytics',
@@ -56,6 +61,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-analytics.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'navigate' as const,
   },
   tutorial: {
     id: 'tutorial',
@@ -65,6 +71,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-tutorial.png',
     accessLevel: 0,
     exceptPartnerType: ['shopifyTest'] as string[],
+    action: 'openTutorial' as const,
   },
   zendesk: {
     id: 'zendesk',
@@ -74,6 +81,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-zendesk.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'openZendesk' as const,
   },
   setting: {
     id: 'setting',
@@ -83,6 +91,7 @@ export const NAV_ITEMS = {
     imgSrc: '/img/main/main-setting.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
+    action: 'navigate' as const,
   },
 };
 

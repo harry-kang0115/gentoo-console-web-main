@@ -208,8 +208,6 @@ export const SideNavContainer = (props: { currentPage: string }) => {
         }
     };
 
-
-
     return (
         <SideNav
             currentPage={currentPage}
