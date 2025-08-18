@@ -13,11 +13,15 @@ import { useTutorialStatusQuery } from "@/features/tutorial/queries/tutorialQuer
 import { storeInitData } from "@/apis/services/init";
 import { postAdminRedirect } from "@/apis/api/auth/api";
 import { useTourStore, useTutorialModalUIStore } from "@/features/tutorial/stores/tutorialStore";
+import { fetchChatbotInfo } from "@/apis/services/create/api";
+import { fetchTrainCategoryName, fetchTrainType } from "@/features/tutorial/apis/api";
+import { useTrainingStore } from "@/features/tutorial/stores/trainingStore";
 
 export const SideNavContainer = (props: { currentPage: string }) => {
     const { currentPage } = props;
     const { partnerType, partnerId, accessLevel, initializeState } = usePartnerStore();
     const { setShouldStartTour } = useTourStore();
+    const { setChatbotTrainStatus } = useTrainingStore();
     const { isTutorialModalVisible, setIsTutorialModalVisible, tutorialModalType, setTutorialModalType, tutorialProgressVisible, setTutorialProgressVisible, isHoveringTutorialMenu, setIsHoveringTutorialMenu, isHoveringTutorialModal, setIsHoveringTutorialModal } = useTutorialModalUIStore();
     const { topNavItems, bottomNavItems } = splitNavLayout();
     const { isLogin, setIsLogin } = useAuthStore();
@@ -59,6 +63,44 @@ export const SideNavContainer = (props: { currentPage: string }) => {
             }
         }
     };
+
+    const parseCategoryName = (categoryName: string) => {
+        if (Array.isArray(categoryName)) {
+          return categoryName[0];
+        }
+        if (typeof categoryName === 'string' && categoryName.startsWith('[')) {
+          return JSON.parse(categoryName)[0];
+        }
+        return categoryName;
+      };
+    
+      const fetchTrainStatus = async () => {
+        try {
+          const chatbotId = sessionStorage.getItem('cbid');
+          const res = await fetchChatbotInfo(partnerId, chatbotId);
+    
+          if (!res?.dataId) {
+            setChatbotTrainStatus('NONE', '');
+            return;
+          }
+    
+          const [trainType, trainCategory] = await Promise.all([
+            fetchTrainType(res.dataId),
+            fetchTrainCategoryName(res.dataId),
+          ]);
+    
+          if (!trainType) return;
+    
+          const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
+          setChatbotTrainStatus(trainType, categoryName);
+        } catch (error) {
+          console.error('Error fetching train status:', error);
+        }
+      };
+    
+      useEffect(() => {
+        fetchTrainStatus();
+      }, [partnerId]);
 
     useEffect(() => {
         const isInternalUser = sessionStorage.getItem('isInternalUser');
