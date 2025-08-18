@@ -9,7 +9,6 @@ import designModeStyle from "@/features/designMode/styles/designMode.module.scss
 import type { 
     DeployConfirmModalType, 
     ChatbotInitSettings,
-    AgentCustomContainerProps,
     Avatar,
     UpdateSettingFn,
     FloatingCustomContainerProps,
@@ -432,7 +431,6 @@ export const DesignModeContainer = () => {
                 )}
                 <div className={designModeStyle.DesignMode__InterfaceSetting}>
                     {initSettings && (() => {
-                        // Create props inside the conditional render to ensure fresh values
                         const agentCustomContainerProps: any = {
                             initSettings: initSettings,
                             updateSetting: updateSetting,
@@ -467,6 +465,7 @@ export const DesignModeContainer = () => {
                             },
                             setIsErrorToastVisible: setIsErrorToastVisible,
                             setErrorToastMessage: setErrorToastMessage,
+                            setErrorToastHasCta: setErrorToastHasCta,
                         };
 
                         return (
@@ -488,9 +487,6 @@ export const DesignModeContainer = () => {
                             </>
                         );
                     })()}
-                    {(isDesignModeSettingLoading || isChatbotInfoLoading) && (
-                        <div>Loading...</div>
-                    )}
                 </div>
             </div>
         </div>

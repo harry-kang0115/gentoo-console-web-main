@@ -28,12 +28,12 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
 
   const renderFloatingButton = () => {
     const currentPos = isMobile ? mobileFbPos : fbPos;
-    const selectedAvatar = avatarList.find((avatar) => avatar.avatarId === selectedAvatarId);
+    const selectedAvatar = avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId);
     const isGentooType = selectedAvatar?.type === 'GENTOO';
 
     return (
       <div
-        className={isMobile ? floatingStyle.FloatingCustom__FbImg__mo : floatingStyle.FloatingCustom__FbImg__dt}
+        className={isMobile ? floatingStyle.FloatingCustom__FbPos__FbImg__mo : floatingStyle.FloatingCustom__FbPos__FbImg__dt}
         style={{
           '--fb-pos-bottom': currentPos.bottom,
           '--fb-pos-right': currentPos.right,

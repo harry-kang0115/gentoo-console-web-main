@@ -8,7 +8,7 @@ import { usePartnerStore } from '@/shared/store/partnerStore';
 import { useChatbotStore } from '@/shared/store/chatbotStore';
 import { feCustomErrorCode } from '@/data/errorCode';
 
-export const FloatingCustomContainer = (props: FloatingCustomContainerProps) => {
+export const FloatingCustomContainer = (props: { compProps: FloatingCustomContainerProps }) => {
   const {
     initSettings,
     updateSetting,
@@ -24,7 +24,8 @@ export const FloatingCustomContainer = (props: FloatingCustomContainerProps) => 
     handleSetErrorToastMessage,
     setIsErrorToastVisible,
     setErrorToastMessage,
-  } = props;
+    setErrorToastHasCta,
+  } = props.compProps;
 
   const { partnerType, partnerId, accessLevel } = usePartnerStore();
   const { chatbotId } = useChatbotStore();
@@ -117,6 +118,7 @@ export const FloatingCustomContainer = (props: FloatingCustomContainerProps) => 
           handleSetErrorToastMessage(
             feCustomErrorCode.designModeDeployError.code, 
             setErrorToastMessage,
+            setErrorToastHasCta
         );
           setIsErrorToastVisible(true);
           setUnsavedChanges(false);
@@ -133,21 +135,21 @@ export const FloatingCustomContainer = (props: FloatingCustomContainerProps) => 
 
   return (
     <FloatingCustom
-      isMobile={isMobile}
-      fbPos={fbPos}
-      mobileFbPos={mobileFbPos}
-      deployedPositions={deployedPositions}
-      setFbPos={setFbPos}
-      setMobileFbPos={setMobileFbPos}
-      handleDtTabClick={handleDtTabClick}
-      handleMoTabClick={handleMoTabClick}
-      handlePreviewClick={handlePreviewClick}
-      handleDeployClick={handleDeployClick}
-      deployBtnDisabled={deployBtnDisabled}
-      avatarList={avatarList}
-      selectedAvatarId={selectedAvatarId}
-      partnerType={partnerType}
-      t={t}
+        isMobile={isMobile}
+        fbPos={fbPos}
+        mobileFbPos={mobileFbPos}
+        deployedPositions={deployedPositions}
+        setFbPos={setFbPos}
+        setMobileFbPos={setMobileFbPos}
+        handleDtTabClick={handleDtTabClick}
+        handleMoTabClick={handleMoTabClick}
+        handlePreviewClick={handlePreviewClick}
+        handleDeployClick={handleDeployClick}
+        deployBtnDisabled={deployBtnDisabled}
+        avatarList={avatarList}
+        selectedAvatarId={selectedAvatarId}
+        partnerType={partnerType}
+        t={t}
     />
   );
 };

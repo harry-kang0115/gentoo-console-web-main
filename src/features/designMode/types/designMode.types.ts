@@ -111,6 +111,7 @@ export interface FloatingCustomContainerProps {
     handleSetErrorToastMessage: (code: string, setErrorToastMessage: (message: string) => void, setErrorToastHasCta?: (hasCta: boolean) => void) => void;
     setIsErrorToastVisible: (visible: boolean) => void;
     setErrorToastMessage: (message: string) => void;
+    setErrorToastHasCta: (hasCta: boolean) => void;
   }
 
 export interface FloatingCustomProps {
