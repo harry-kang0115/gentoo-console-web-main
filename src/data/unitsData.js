@@ -66,6 +66,7 @@ export const chatBotInitSettings = {
       shrink: '',
     },
     avatarId: '',
-    type: '',
+    ownerShopId: null,
+    type: 'GENTOO',
   },
 };

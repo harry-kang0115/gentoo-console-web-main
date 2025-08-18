@@ -2,12 +2,12 @@ import { feCustomErrorCode } from "@/data/errorCode";
 
 interface HandleSetErrorToastMessageProps {
     errorCode: string;
-    setErrorToastHasCta?: (hasCta: boolean) => void;
     setErrorToastMessage: (message: string) => void;
+    setErrorToastHasCta?: (hasCta: boolean) => void;
 }
 
 export const handleSetErrorToastMessage = (props: HandleSetErrorToastMessageProps) => {
-    const { errorCode, setErrorToastHasCta, setErrorToastMessage } = props;
+    const { errorCode, setErrorToastMessage, setErrorToastHasCta } = props;
 
     if (setErrorToastHasCta) {
         if (errorCode === feCustomErrorCode.designModeFetchError.code) {

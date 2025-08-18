@@ -61,7 +61,7 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                 <div className={style.Preview__Greeting}>
                   <img
                     src={
-                      avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)
+                      avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)
                         ?.profileAsset
                     }
                     width={32}
@@ -88,7 +88,7 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                 <div className={style.Preview__Greeting}>
                   <img
                     src={
-                      avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)
+                      avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)
                         ?.profileAsset
                     }
                     width={32}
@@ -124,7 +124,7 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                     <div className={style.Preview__Greeting}>
                       <img
                         src={
-                          avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)
+                          avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)
                             ?.profileAsset
                         }
                         width={32}
@@ -179,7 +179,7 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                 <div className={style.Preview__Display__Contents}>
                   <img
                     src={
-                      avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)
+                      avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)
                         ?.loadingAsset.expand
                     }
                     width={320}

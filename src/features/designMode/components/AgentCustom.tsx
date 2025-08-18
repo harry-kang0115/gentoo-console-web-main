@@ -9,14 +9,16 @@ import type {
 } from "@/features/designMode/types/designMode.types";
 import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 import style from "@/features/designMode/styles/agentCustom.module.scss";
+import { useEffect } from "react";
 
 export const AgentCustom = ({
     partnerId,
     partnerType,
     initSettings,
     updateSetting,
+    isContentOpen,
     setIsContentOpen,
-    setIsWidgetSetOpen,
+    setIsFloatingCustomOpen,
     setClickedButton,
     setUnsavedChanges,
     avatarList,
@@ -34,8 +36,9 @@ export const AgentCustom = ({
     partnerType: string;
     initSettings: ChatbotInitSettings;
     updateSetting: UpdateSettingFn;
+    isContentOpen: boolean;
     setIsContentOpen: (isContentOpen: boolean) => void;
-    setIsWidgetSetOpen: (isWidgetSetOpen: boolean) => void;
+    setIsFloatingCustomOpen: (isFloatingCustomOpen: boolean) => void;
     setClickedButton: (clickedButton: [boolean, boolean]) => void;
     setUnsavedChanges: (unsavedChanges: boolean) => void;
     avatarList: Array<Avatar>;
@@ -120,7 +123,7 @@ export const AgentCustom = ({
                   className={style.AgentCustom__Button}
                   onClick={() => {
                     setIsContentOpen(false);
-                    setIsWidgetSetOpen(true);
+                    setIsFloatingCustomOpen(true);
                     setClickedButton([true, false]);
                   }}
                 >

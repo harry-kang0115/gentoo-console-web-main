@@ -12,7 +12,7 @@ import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 
 export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     const { 
-        compProps, 
+        compProps,
         noticeBannerProps,
     } = props;
     
@@ -31,8 +31,9 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
             partnerType={partnerType}
             initSettings={compProps.initSettings}
             updateSetting={compProps.updateSetting}
+            isContentOpen={compProps.isContentOpen}
             setIsContentOpen={compProps.setIsContentOpen}
-            setIsWidgetSetOpen={compProps.setIsWidgetSetOpen}
+            setIsFloatingCustomOpen={compProps.setIsFloatingCustomOpen}
             setClickedButton={compProps.setClickedButton}
             setUnsavedChanges={compProps.setUnsavedChanges}
             avatarList={compProps.avatarList}
@@ -40,7 +41,7 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
             setSelectedAvatarId={compProps.setSelectedAvatarId}
             previewState={previewState}
             setPreviewState={setPreviewState}
-            setIsNoticeBannerVisible={noticeBannerProps?.setIsVisible}
+            setIsNoticeBannerVisible={noticeBannerProps.setIsVisible}
             chatbotTrainStatus={chatbotTrainStatus}
             generateStartExample={generateStartExample}
             t={t}

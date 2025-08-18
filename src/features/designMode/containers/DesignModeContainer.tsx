@@ -11,7 +11,9 @@ import type {
     ChatbotInitSettings,
     AgentCustomContainerProps,
     Avatar,
-    UpdateSettingFn
+    UpdateSettingFn,
+    FloatingCustomContainerProps,
+    ChatbotSettingKey
 } from "@/features/designMode/types/designMode.types";
 import type { 
     ChatbotTrainStatus, 
@@ -20,8 +22,6 @@ import type {
 } from "@/shared/types/shared.types";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import {
-    fetchChatbotInfo,
-    fetchDesignModeSetting,
     updateChatbotInfo,
 } from "@/apis/services/create/api";
 import { postScript } from "@/apis/api/auth/api";
@@ -33,22 +33,30 @@ import {
     useTutorialStatusQuery, 
     useUpdateTutorialStatusMutation 
 } from "@/apis/services/queries/tutorialQueries";
+
 import { TUTORIAL_PARTNER_TYPES } from '@/components/Tutorial/constants/tutorialConfig';
 import { useGlobalToast } from "@/context/GlobalToastProvider";
+import type { GlobalToastContextType } from "@/context/context.types";
 import { usePostHogTracking } from "@/hooks/usePostHogTracking";
 import { useBillingStore } from "@/shared/store/billingStore";
+import { FloatingCustomContainer } from "./FloatingCustomContainer";
+import { usePreventClose } from "@/hooks/usePreventClose";
+import { 
+    useDesignModeSettingQuery, 
+    useChatbotInfoQuery 
+} from "../queries/designModeQueries";
 
 export const DesignModeContainer = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
-    const { partnerType, partnerId, shopId, accessLevel } = usePartnerStore();
+    const { partnerType, partnerId, shopId, accessLevel, initializeState } = usePartnerStore();
     const { chatbotId } = useChatbotStore();
     const { planType, planExpirationTime } = useBillingStore();
     const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
     const updateTutorialStatusMutation = useUpdateTutorialStatusMutation() as any;
     const { data: tutorialStatus } = useTutorialStatusQuery(partnerId, shouldFetchTutorial);
-    const { showLoadingToast, isLoadingToastVisible } = useGlobalToast() as any;
+    const { showLoadingToast, isLoadingToastVisible } = useGlobalToast() as GlobalToastContextType;
     const { trackPageView } = usePostHogTracking();
 
     const [isModalVisible, setIsModalVisible] = useState(false);
@@ -56,17 +64,26 @@ export const DesignModeContainer = () => {
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
     const [errorToastMessage, setErrorToastMessage] = useState('');
+    const [errorToastHasCta, setErrorToastHasCta] = useState(true);
     const [initSettings, setInitSettings] = useState<ChatbotInitSettings>(null);
     const [deployConfirmModalType, setDeployConfirmModalType] = useState<DeployConfirmModalType>('designMode.deployConfirmModal');
     const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
     const [avatarList, setAvatarList] = useState<Avatar[]>([]);
     const [selectedAvatarId, setSelectedAvatarId] = useState<string>('');
-    const [clickedButton, setClickedButton] = useState([false, false]);
+    const [clickedButton, setClickedButton] = useState<[boolean, boolean]>([false, false]);
     const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
-    const [isWidgetSetOpen, setIsWidgetSetOpen] = useState(false);
+    const [isFloatingCustomOpen, setIsFloatingCustomOpen] = useState(false);
+    const { data: designModeSetting, isLoading: isDesignModeSettingLoading, isError: isDesignModeSettingError } = useDesignModeSettingQuery();
+    const { data: chatbotInfo, isLoading: isChatbotInfoLoading, isError: isChatbotInfoError } = useChatbotInfoQuery();
 
     const isAllowedTrialDeploy = planType === 'TRIAL' && new Date(planExpirationTime) > new Date();
-    
+    const deployBtnDisabled = isAllowedTrialDeploy
+        ? false
+        : !initializeState || isAgentNoticeBannerVisible;
+  
+    // 창 닫기 (document navigation) 감지 blocker
+    usePreventClose({ unsavedChanges });
+    // 라우팅 네비게이션 blocker
     const blocker = useBlocker(
         ({ currentLocation, nextLocation }) =>
         unsavedChanges && currentLocation.pathname !== nextLocation.pathname,
@@ -74,28 +91,32 @@ export const DesignModeContainer = () => {
       
     // ------- helper functions -------
 
-    const updateSetting: UpdateSettingFn = (key: string, newValue: unknown) => {
+    const updateSetting: UpdateSettingFn = (key: ChatbotSettingKey, newValue: unknown) => {
         setInitSettings((prev: any) => {
             if (key === 'avatar') {
                 if (newValue && typeof newValue === 'object' && 'avatarId' in newValue) {
                     setSelectedAvatarId(newValue.avatarId as string);
                 }
             }
-            // biome-ignore lint/suspicious/noPrototypeBuiltins: <explanation>
-            if (!prev || !prev.hasOwnProperty(key)) return { ...prev, [key]: newValue };
-        
-            let isChanged: boolean;
-            if (Array.isArray(prev[key]) && Array.isArray(newValue)) {
-                isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
-            } else if (typeof prev[key] === 'object' && prev[key] !== null) {
-                isChanged = JSON.stringify(prev[key]) !== JSON.stringify(newValue);
-            } else {
-                isChanged = prev[key] !== newValue;
+
+            if (!prev || !Object.prototype.hasOwnProperty.call(prev, key)) {
+                return { ...prev, [key]: newValue };
             }
-        
+
+            let isChanged: boolean;
+            const prevValue = prev[key];
+            if (Array.isArray(prevValue) && Array.isArray(newValue)) {
+                isChanged = JSON.stringify(prevValue) !== JSON.stringify(newValue);
+            } else if (typeof prevValue === 'object' && prevValue !== null) {
+                isChanged = JSON.stringify(prevValue) !== JSON.stringify(newValue);
+            } else {
+                isChanged = prevValue !== newValue;
+            }
+
             if (isChanged) {
                 setUnsavedChanges(true);
             }
+
             return {
                 ...prev,
                 [key]: newValue,
@@ -110,7 +131,8 @@ export const DesignModeContainer = () => {
                     setIsModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                        setErrorToastMessage
+                        setErrorToastMessage,
+                        setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
                     setUnsavedChanges(false);
@@ -150,7 +172,8 @@ export const DesignModeContainer = () => {
                     setIsModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                        setErrorToastMessage
+                        setErrorToastMessage,
+                        setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
                     setUnsavedChanges(false);
@@ -162,7 +185,8 @@ export const DesignModeContainer = () => {
                     setIsModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                        setErrorToastMessage
+                        setErrorToastMessage,
+                        setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
                     setUnsavedChanges(false);
@@ -196,7 +220,8 @@ export const DesignModeContainer = () => {
                 setIsModalVisible(false);
                 handleSetErrorToastMessage({
                     errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                    setErrorToastMessage
+                    setErrorToastMessage,
+                    setErrorToastHasCta
                 });
                 setIsErrorToastVisible(true);
                 setUnsavedChanges(false);
@@ -214,7 +239,8 @@ export const DesignModeContainer = () => {
                 setIsModalVisible(false);
                 handleSetErrorToastMessage({
                     errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                    setErrorToastMessage
+                    setErrorToastMessage,
+                    setErrorToastHasCta
                 });
                 setIsErrorToastVisible(true);
                 setUnsavedChanges(false);
@@ -258,26 +284,27 @@ export const DesignModeContainer = () => {
     }, [trackPageView]);
     
     useEffect(() => {
-        fetchDesignModeSetting(shopId)
-        .then((res) => {
-          if (!res || !res?.avatarList) {
+        if (isDesignModeSettingLoading || isChatbotInfoLoading) {
+            return;
+        }
+
+        if (isDesignModeSettingError || isChatbotInfoError) {
+            handleSetErrorToastMessage({
+                errorCode: feCustomErrorCode.designModeFetchError.code as string,
+                setErrorToastMessage,
+                setErrorToastHasCta
+            });
+            setIsErrorToastVisible(true);
+            return;
+        }
+
+        if (!designModeSetting || !designModeSetting?.avatarList) {
             setAvatarList([chatBotInitSettings.avatar as Avatar]);
-          } else {
-            setAvatarList(res.avatarList);
-          }
-        })
-        .catch((error) => {
-          handleSetErrorToastMessage({
-            errorCode: feCustomErrorCode.designModeFetchError.code as string,
-            setErrorToastMessage
-          });
-          setIsErrorToastVisible(true);
-          return;
-        });
-    
-        fetchChatbotInfo(partnerId, chatbotId)
-        .then((res) => {
-          if (!res) {
+        } else {
+            setAvatarList(designModeSetting.avatarList);
+        }
+
+        if (!chatbotInfo) {
             const initSettings = chatBotInitSettings;
             updateSetting('profileImg', initSettings.profileImg);
             updateSetting('name', initSettings.name);
@@ -289,28 +316,19 @@ export const DesignModeContainer = () => {
             updateSetting('position', initSettings.position);
             updateSetting('mobilePosition', initSettings.mobilePosition);
             updateSetting('avatar', initSettings.avatar);
-          } else {
-            updateSetting('profileImg', res.profileImg);
-            updateSetting('name', res.name);
-            updateSetting('colorCode', res.colorCode);
-            updateSetting('greetingMessage', res.greetingMessage);
-            updateSetting('carouselType', res.carouselType);
-            updateSetting('exceptKeyword', res.exceptKeyword);
-            updateSetting('examples', res.examples);
-            updateSetting('position', res.position);
-            updateSetting('mobilePosition', res.mobilePosition);
-            updateSetting('avatar', res.avatar);
-          }
-        })
-        .catch((error) => {
-          handleSetErrorToastMessage({
-            errorCode: feCustomErrorCode.designModeFetchError.code as string,
-            setErrorToastMessage
-          });
-          setIsErrorToastVisible(true);
-          return;
-        });
-      }, []);
+        } else {
+            updateSetting('profileImg', chatbotInfo.profileImg);
+            updateSetting('name', chatbotInfo.name);
+            updateSetting('colorCode', chatbotInfo.colorCode);
+            updateSetting('greetingMessage', chatbotInfo.greetingMessage);
+            updateSetting('carouselType', chatbotInfo.carouselType);
+            updateSetting('exceptKeyword', chatbotInfo.exceptKeyword);
+            updateSetting('examples', chatbotInfo.examples);
+            updateSetting('position', chatbotInfo.position);
+            updateSetting('mobilePosition', chatbotInfo.mobilePosition);
+            updateSetting('avatar', chatbotInfo.avatar);
+        }
+    }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
     useEffect(() => {
         if (partnerType === 'cafe24' || partnerType === 'godomall') {
@@ -343,21 +361,6 @@ export const DesignModeContainer = () => {
         setIsVisible: setIsAgentNoticeBannerVisible,
         bannerType: 'warning',
         text: t('designMode.needModification'),
-    };
-
-    const agentCustomContainerProps: AgentCustomContainerProps = {
-        compProps: {
-            initSettings: initSettings,
-            updateSetting: updateSetting,
-            setIsContentOpen: setIsAgentCustomOpen,
-            setIsWidgetSetOpen: setIsWidgetSetOpen,
-            setClickedButton: setClickedButton,
-            setUnsavedChanges: setUnsavedChanges,
-            avatarList: avatarList,
-            selectedAvatarId: selectedAvatarId,
-            setSelectedAvatarId: setSelectedAvatarId,
-        },
-        noticeBannerProps: agentNoticeBannerProps,
     };
     
     return (
@@ -418,28 +421,76 @@ export const DesignModeContainer = () => {
                     <Toast
                         status={'error'}
                         message={t('general.infoMessage.deployError')}
-                        isLinkable={true}
+                        isLinkable={errorToastHasCta}
                         isVisible={isErrorToastVisible}
                         setIsVisible={setIsErrorToastVisible}
+                        hasCloseButton={errorToastHasCta}
                         linkText={t('general.toast.contactSupport')}
                         handleLinkClick={handleContactSupportLinkClick}
+                        autoHideDuration={5000}
                     />
                 )}
                 <div className={designModeStyle.DesignMode__InterfaceSetting}>
-                    <TopAccodian
-                        title={t('designMode.titleStep1')}
-                        badgeText={'Step 1'}
-                        ContentComp={AgentCustomContainer}
-                        noticeBannerProps={agentNoticeBannerProps}
-                        compProps={agentCustomContainerProps}
-                    />
-                    <div className='spacing-32' />
-                    <TopAccodian
-                        title={t('designMode.titleStep2')}
-                        badgeText={'Step 2'}
-                        ContentComp={WidgetSet}
-                        compProps={widgetProps}
-                    />
+                    {initSettings && (() => {
+                        // Create props inside the conditional render to ensure fresh values
+                        const agentCustomContainerProps: any = {
+                            initSettings: initSettings,
+                            updateSetting: updateSetting,
+                            isContentOpen: isAgentCustomOpen,
+                            setIsContentOpen: setIsAgentCustomOpen,
+                            setIsFloatingCustomOpen: setIsFloatingCustomOpen,
+                            setClickedButton: setClickedButton,
+                            setUnsavedChanges: setUnsavedChanges,
+                            avatarList: avatarList,
+                            selectedAvatarId: selectedAvatarId,
+                            setSelectedAvatarId: setSelectedAvatarId,
+                        };
+
+                        const floatingCustomContainerProps: FloatingCustomContainerProps = {
+                            initSettings: initSettings,
+                            updateSetting: updateSetting,
+                            isContentOpen: isFloatingCustomOpen,
+                            setIsContentOpen: setIsFloatingCustomOpen,
+                            setIsToastVisible: setIsToastVisible,
+                            setIsModalVisible: setIsModalVisible,
+                            setUnsavedChanges: setUnsavedChanges,
+                            deployBtnDisabled: deployBtnDisabled,
+                            avatarList: avatarList,
+                            selectedAvatarId: selectedAvatarId,
+                            updateChatbotInfo: updateChatbotInfo,
+                            handleSetErrorToastMessage: (errorCode: string) => {
+                                handleSetErrorToastMessage({
+                                    errorCode: errorCode,
+                                    setErrorToastMessage: setErrorToastMessage,
+                                    setErrorToastHasCta: setErrorToastHasCta
+                                });
+                            },
+                            setIsErrorToastVisible: setIsErrorToastVisible,
+                            setErrorToastMessage: setErrorToastMessage,
+                        };
+
+                        return (
+                            <>
+                                <TopAccodian
+                                    title={t('designMode.titleStep1')}
+                                    badgeText={'Step 1'}
+                                    ContentComp={AgentCustomContainer}
+                                    noticeBannerProps={agentNoticeBannerProps}
+                                    compProps={agentCustomContainerProps}
+                                />
+                                <div className='spacing-32' />
+                                <TopAccodian
+                                    title={t('designMode.titleStep2')}
+                                    badgeText={'Step 2'}
+                                    ContentComp={FloatingCustomContainer}
+                                    compProps={floatingCustomContainerProps}
+                                />
+                            </>
+                        );
+                    })()}
+                    {(isDesignModeSettingLoading || isChatbotInfoLoading) && (
+                        <div>Loading...</div>
+                    )}
                 </div>
             </div>
         </div>

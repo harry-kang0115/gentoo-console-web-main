@@ -9,17 +9,10 @@ import type {
   ColorCode, 
   FloatingButtonPosition,
   UpdateSettingFn,
-  PreviewStateFn
+  PreviewStateFn,
+  Example
 } from "../types/designMode.types";
 import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
-
-type Example = {
-  id: number;
-  text: string;
-  generating: boolean;
-  error: boolean;
-  lengthError: boolean;
-};
 
 interface LogoInputProps {
   updateSetting: UpdateSettingFn;
@@ -68,7 +61,7 @@ export const LogoInput = (props: LogoInputProps) => {
               alt='logo-selection'
             />
             <img
-              src={avatarList.find((avatar) => avatar.avatarId === selectedAvatarId)?.profileAsset}
+              src={avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)?.profileAsset || ''}
               width={80}
               height={80}
               alt='avatar'
@@ -77,7 +70,7 @@ export const LogoInput = (props: LogoInputProps) => {
               <>
                 <div className={customStyle.CustomSet__LogoInput__AvatarPicker}>
                   <div className={customStyle.CustomSet__LogoInput__AvatarItems}>
-                    {avatarList.map((avatar) => {
+                    {avatarList?.map((avatar) => {
                       return (
                         <div
                           className={`${selectedAvatarId === avatar.avatarId ? customStyle.CustomSet__LogoInput__AvatarItem__selected : customStyle.CustomSet__LogoInput__AvatarItem__default}`}

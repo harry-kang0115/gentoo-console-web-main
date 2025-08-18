@@ -30,10 +30,18 @@ export type Avatar = {
     };
     avatarId: string;
     ownerShopId: string | null;
-    type: string;
+    type: 'GENTOO' | 'STANDARD' | 'CUSTOM';
 }
 
 export type PreviewState = 'default' | 'loading' | 'carousel';
+
+export type Example = {
+    id: number;
+    text: string;
+    generating: boolean;
+    error: boolean;
+    lengthError: boolean;
+};
 
 export type FloatingButtonPosition = {
     top: number | null;
@@ -42,7 +50,8 @@ export type FloatingButtonPosition = {
     right: number | null;
 }
 
-export type UpdateSettingFn = (key: string, value: unknown) => void;
+export type ChatbotSettingKey = keyof NonNullable<ChatbotInitSettings>;
+export type UpdateSettingFn = (key: ChatbotSettingKey, value: unknown) => void;
 
 export type PreviewStateFn = (state: PreviewState) => void;
 
@@ -70,8 +79,9 @@ export interface AgentCustomContainerProps {
     compProps: {
         initSettings: ChatbotInitSettings;
         updateSetting: UpdateSettingFn;
+        isContentOpen: boolean;
         setIsContentOpen: (isContentOpen: boolean) => void;
-        setIsWidgetSetOpen: (isWidgetSetOpen: boolean) => void;
+        setIsFloatingCustomOpen: (isFloatingCustomOpen: boolean) => void;
         setClickedButton: (clickedButton: [boolean, boolean]) => void;
         setUnsavedChanges: (unsavedChanges: boolean) => void;
         avatarList: Array<Avatar>;
@@ -84,4 +94,39 @@ export interface AgentCustomContainerProps {
         bannerType: string;
         text: string;
     };
+}
+
+export interface FloatingCustomContainerProps {
+    initSettings: ChatbotInitSettings;
+    updateSetting: UpdateSettingFn;
+    isContentOpen: boolean;
+    setIsContentOpen: (isContentOpen: boolean) => void;
+    setIsToastVisible: (visible: boolean) => void;
+    setIsModalVisible: (visible: boolean) => void;
+    setUnsavedChanges: (unsaved: boolean) => void;
+    deployBtnDisabled: boolean;
+    avatarList: Avatar[];
+    selectedAvatarId: string;
+    updateChatbotInfo: (partnerId: string, settings: ChatbotInitSettings, chatbotId: string) => Promise<any>;
+    handleSetErrorToastMessage: (code: string, setErrorToastMessage: (message: string) => void, setErrorToastHasCta?: (hasCta: boolean) => void) => void;
+    setIsErrorToastVisible: (visible: boolean) => void;
+    setErrorToastMessage: (message: string) => void;
+  }
+
+export interface FloatingCustomProps {
+    isMobile: boolean;
+    fbPos: FloatingButtonPosition;
+    mobileFbPos: FloatingButtonPosition;
+    deployedPositions: FloatingButtonPosition[];
+    setFbPos: (pos: FloatingButtonPosition) => void;
+    setMobileFbPos: (pos: FloatingButtonPosition) => void;
+    handleDtTabClick: () => void;
+    handleMoTabClick: () => void;
+    handlePreviewClick: () => void;
+    handleDeployClick: () => void;
+    deployBtnDisabled: boolean;
+    avatarList: Avatar[];
+    selectedAvatarId: string;
+    partnerType: string;
+    t: (key: string) => string;
 }
