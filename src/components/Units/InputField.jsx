@@ -15,9 +15,10 @@ export const InputField = (props) => {
     subText = '',
     subFunc = () => {},
     validation = true,
+    inputValue = '',
+    setInputValue = () => {},
   } = props;
   const [valRes, setValRes] = useState('');
-  const [inputValue, setInputValue] = useState('');
   const [visibility, setVisibility] = useState(false);
   const { t } = useTranslation();
   const handleInputChange = (e) => {

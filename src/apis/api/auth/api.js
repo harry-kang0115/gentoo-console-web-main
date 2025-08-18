@@ -50,6 +50,47 @@ export const signup = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling signup api: ${error}`);
+    throw error;
+  }
+};
+
+export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) => {
+  try {
+    if (!signupUser?.mallUrl) {
+      console.error('mallUrl is required');
+      return;
+    }
+
+    const versionResponse = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_TOS_VERSION_ENDPOINT}`,
+      {
+        params: {},
+        headers: {},
+      },
+    );
+    const versionData = versionResponse.data;
+    const signupPayload = {
+      ...signupUser,
+      tosVersion: versionData.version,
+      tosAgree: true,
+      cafe24MallId: mallId,
+      cafe24UserId: mallId,
+      cafe24DefaultShopNo: 1,
+      godomallMallId: '',
+    };
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayload);
+    const response = await axios.post(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SIGNUP_ALL_ENDPOINT}`,
+      signupPayload,
+      {
+        headers: {},
+      },
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling signupV2 api: ${error}`);
+    throw new Error(error);
   }
 };
 
@@ -70,6 +111,7 @@ export const login = async (email, password) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling login api: ${error}`);
+    throw error;
   }
 };
 
@@ -86,6 +128,30 @@ export const getAccountInfo = async (partnerId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccountInfo api: ${error}`);
+    throw error;
+  }
+};
+
+export const updatePartnerInfo = async (partnerId, payload) => {
+  try {
+    const res = await getCafe24AccessTokenByPartnerId(partnerId);
+    if (!res.accessToken) {
+      return;
+    }
+
+    const response = await axios.patch(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`,
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${res.accessToken}`,
+        },
+      },
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling updatePartnerInfo api: ${error}`);
   }
 };
 
@@ -108,20 +174,22 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   } else if (partnerType === 'godomall') {
-    try {   // page script: max 12 locations for godomall
+    try {
+      // page script: max 12 locations for godomall
       const response = await axios.post(
         `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_GODOMALL_SCRIPTTAG_ENDPOINT}/${partnerId}`,
         {
           serviceName: 'Gentoo AI Concierge',
           header: {
-            pc: "<></>",
-            mobile: "<></>",
+            pc: '<!-- -->',
+            mobile: '<!-- -->',
           },
           footer: {
-            pc: "<></>",
-            mobile: "<></>",
+            pc: '<!-- -->',
+            mobile: '<!-- -->',
           },
           page: [
             {
@@ -194,6 +262,7 @@ export const postScript = async (partnerId, chatbotId, partnerType) => {
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
       console.error(`Error while calling postScriptTest api: ${error}`);
+      throw error;
     }
   }
 };
@@ -226,9 +295,11 @@ export const getAccessCode = async (email) => {
         headers: {},
       },
     );
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -248,6 +319,7 @@ export const postAccessCode = async (email, accessCode) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postAccessCode API: ${error}`);
+    throw error;
   }
 };
 
@@ -268,6 +340,7 @@ export const postNewPassword = async (email, accessCode, password) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postNewPassword API: ${error}`);
+    throw error;
   }
 };
 
@@ -323,5 +396,54 @@ export const postShopifyRedirect = async (token) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling postShopifyRedirect API: ${error}`);
+  }
+};
+
+export const getCafe24StoreByMallId = async (mallId, token) => {
+  try {
+    const params = {
+      shop_no: 1,
+      'x-cafe24-api-version': '2025-06-01',
+    };
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/cafe24/store/${mallId}`,
+      {
+        params,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      },
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling getCafe24StoreByMallId API: ${error}`);
+    throw error;
+  }
+};
+
+export const getCafe24AccessTokenByPartnerId = async (partnerId) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/${partnerId}`,
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling getCafe24AccessTokenByPartnerId API: ${error}`);
+  }
+};
+
+export const getCafe24AccessTokenByMallId = async (mallId) => {
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/cafe24/${mallId}`,
+    );
+    return response.data;
+  } catch (error) {
+    !is4xxError(error) && Sentry.captureException(error);
+    console.error(`Error while calling getCafe24AccessTokenByMallId API: ${error}`);
+    throw error;
   }
 };

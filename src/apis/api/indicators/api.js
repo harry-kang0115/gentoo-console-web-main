@@ -61,6 +61,7 @@ export const fetchDashboardData = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
+    throw error;
   }
 };
 
@@ -89,6 +90,7 @@ export const fetchCartPurchaseData = async (
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
+    throw error;
   }
 };
 
@@ -111,6 +113,7 @@ export const fetchFunnelData = async (startDate, endDate, channel, sid, funnelTo
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getIndicator API: ${error}`);
+    throw error;
   }
 };
 
@@ -131,5 +134,6 @@ export const fetchDownloadData = async (startDate, endDate, shopId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling downloadData API: ${error}`);
+    throw error;
   }
 };

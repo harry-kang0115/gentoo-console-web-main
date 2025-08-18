@@ -20,6 +20,7 @@ export const fetchUsagePeriods = async (shopId, order = 'DESC') => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error('Error fetching usage periods:', error);
+    throw error;
   }
 };
 
@@ -41,6 +42,7 @@ export const fetchUsageData = async (shopId, subscriptionLogId) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error('Error fetching usage data:', error);
+    throw error;
   }
 };
 

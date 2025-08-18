@@ -17,6 +17,7 @@ import TutorialModal from '../components/Tutorial/TutorialModal';
 import ReactDOM from 'react-dom';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { useAuthStore } from '@shared/store/authStore';
 import {
   fetchChatbotInfo,
   fetchTrainCategoryName,
@@ -31,7 +32,7 @@ const Main = () => {
   const pathname = window.location.pathname;
   const queryString = window.location.search;
   const [searchParams, setSearchParams] = new useSearchParams(queryString);
-  const [isLogin, setIsLogin] = useState(false);
+  const { isLogin, setIsLogin } = useAuthStore();
   const [selectedList, setSelectedList] = useState(localStorage.getItem('p') || 0);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [activeSubMenu, setActiveSubMenu] = useState(0);
@@ -102,7 +103,7 @@ const Main = () => {
       },
       {
         id: 1,
-        path: `/home/agent/custom/${encodeURIComponent(partnerId)}`,
+        path: `/home/agent/custom`,
         name: t('sidebar.designMode'),
         imgSrc: '/img/main/main-designmode.png',
         accessLevel: 0,

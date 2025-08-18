@@ -13,6 +13,8 @@ import { DropdownBasic } from '../Units/Dropdown';
 import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import Toast from '../Units/Toast';
+import { feCustomErrorCode } from '../../data/errorCode';
 
 const Usage = () => {
   const { t } = useTranslation();
@@ -31,6 +33,8 @@ const Usage = () => {
   const [selectedSubscriptionLogId, setSelectedSubscriptionLogId] = useState(null);
   const [nextPaymentDate, setNextPaymentDate] = useState('');
   const [selectedUsageData, setSelectedUsageData] = useState(); // object
+  const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
+  const [errorToastMessage, setErrorToastMessage] = useState('');
 
   useEffect(() => {
     trackPageView?.('usage');
@@ -100,8 +104,9 @@ const Usage = () => {
           setIsLoading(false);
         }
       })
-      .catch((err) => {
-        console.log(err);
+      .catch((error) => {
+        handleSetErrorToastMessage(feCustomErrorCode.usagePeriodError.code);
+        setIsErrorToastVisible(true);
       });
   }, []);
 
@@ -111,8 +116,9 @@ const Usage = () => {
         .then((res) => {
           setSelectedUsageData(res);
         })
-        .catch((err) => {
-          console.log(err);
+        .catch((error) => {
+          handleSetErrorToastMessage(feCustomErrorCode.usageDataError.code);
+          setIsErrorToastVisible(true);
         });
     }
   }, [selectedSubscriptionLogId]);
@@ -123,8 +129,38 @@ const Usage = () => {
     }
   }, [selectedUsageData]);
 
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case feCustomErrorCode.usagePeriodError.code:
+        setErrorToastMessage(t(feCustomErrorCode.usagePeriodError.message));
+        break;
+      case feCustomErrorCode.usageDataError.code:
+        setErrorToastMessage(t(feCustomErrorCode.usageDataError.message));
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
   return (
     <div className={usageStyle.Usage__Container}>
+      {
+        isErrorToastVisible && (
+          <Toast
+            status={'warning'}
+            message={errorToastMessage}
+            isLinkable={false}
+            isVisible={isErrorToastVisible}
+            setIsVisible={setIsErrorToastVisible}
+          />
+        )
+      }
       {!isLoading && (
         <>
           <div className={usageStyle.Usage__Settings}>
