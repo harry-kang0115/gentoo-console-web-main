@@ -1,5 +1,5 @@
 import { CustomTooltip, CustomRefreshTooltip } from "@/components/Units/CustomTooltip";
-import type { ChangeEvent, MouseEvent, CSSProperties } from "react";
+import type { ChangeEvent, MouseEvent, CSSProperties, FormEvent } from "react";
 import { useState, useEffect, useRef } from "react";
 import customStyle from "../styles/agentCustom.module.scss";
 import { CustomColorPicker } from "@/components/Units/CustomColorPicker";
@@ -10,9 +10,10 @@ import type {
   FloatingButtonPosition,
   UpdateSettingFn,
   PreviewStateFn,
-  Example
+  Example,
+  ColorPickerChangeEvent
 } from "../types/designMode.types";
-import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
+
 
 interface LogoInputProps {
   updateSetting: UpdateSettingFn;
@@ -164,75 +165,51 @@ export const NameInput = (props: NameInputProps) => {
     );
   };
 
-
 interface ColorInputProps {
-  initColor: Array<ColorCode>;
-  updateSetting: UpdateSettingFn;
+  background: Array<ColorCode>;
+  openPicker: boolean[];
+  selected: number | null;
+  onChangeComplete: (e: ColorPickerChangeEvent, idx: number) => void;
+  onOpenPicker: (idx: number) => void;
+  onClosePicker: () => void;
   setPreviewState: PreviewStateFn;
   t: (key: string) => string;
 }
 
 export const ColorInput = (props: ColorInputProps) => {
     const { 
-        initColor, 
-        updateSetting, 
-        setPreviewState, 
+        background,
+        openPicker,
+        selected,
+        onChangeComplete,
+        onOpenPicker,
+        onClosePicker,
+        setPreviewState,
         t 
     } = props;
-    const [background, setBackground] = useState(initColor);
-    const [openPicker, setOpenPicker] = useState([false, false, false]);
-    const [selected, setSelected] = useState<number | null>(null);
-  
+
+    // UI constants
     const colorTooltipText = [
-      t('designMode.mainColorTip'),
-      t('designMode.buttonHoverColorTip'),
-      t('designMode.buttonBgColorTip'),
+        t('designMode.mainColorTip'),
+        t('designMode.buttonHoverColorTip'),
+        t('designMode.buttonBgColorTip'),
     ];
     const colorName = [
-      t('designMode.mainColor'),
-      t('designMode.buttonHoverColor'),
-      t('designMode.buttonBgColor'),
+        t('designMode.mainColor'),
+        t('designMode.buttonHoverColor'),
+        t('designMode.buttonBgColor'),
     ];
-  
-interface ColorPickerChangeEvent {
-  hex: string;
-  rgb: { r: number; g: number; b: number; a: number };
-}
 
-const handleChangeComplete = (e: ColorPickerChangeEvent, idx: number) => {
-      const newColor = {
-        hex: e.hex,
-        rgb: e.rgb,
-        red: e.rgb.r,
-        green: e.rgb.g,
-        blue: e.rgb.b,
-        alpha: e.rgb.a,
-      };
-      const newColorInput = [...initColor];
-      newColorInput[idx] = newColor;
-  
-      updateSetting('colorCode', newColorInput);
+    // UI event handlers (pure callbacks)
+    const handleOpenPickerClick = (e: MouseEvent<HTMLDivElement>, idx: number) => {
+        e.stopPropagation();
+        onOpenPicker(idx);
     };
-  
-    const handleOpenPicker = (e: MouseEvent<HTMLDivElement>, idx: number) => {
-      let copy = [...openPicker];
-      copy = [false, false, false];
-      copy[idx] = true;
-      setSelected(idx);
-      setOpenPicker(copy);
-      setPreviewState('default');
+
+    const handleClosePickerClick = (e: MouseEvent<HTMLDivElement>) => {
+        e.stopPropagation();
+        onClosePicker();
     };
-  
-    const handleClosePicker = (e: MouseEvent<HTMLDivElement>) => {
-      e?.stopPropagation();
-      setSelected(null);
-      setOpenPicker([false, false, false]);
-    };
-  
-    useEffect(() => {
-      setBackground(initColor);
-      setSelected(null);
-    }, [initColor]);
   
     return (
       <div className={customStyle.CustomSet__Container}>
@@ -244,7 +221,7 @@ const handleChangeComplete = (e: ColorPickerChangeEvent, idx: number) => {
               <div key={idx} className={customStyle.CustomSet__ColorInput__Block}>
                 <div
                   className={`${selected === idx ? customStyle.CustomSet__ColorInput__active : customStyle.CustomSet__ColorInput} pointer`}
-                  onClick={(e) => handleOpenPicker(e, idx)}
+                  onClick={(e) => handleOpenPickerClick(e, idx)}
                 >
                   <div
                     className={customStyle.CustomSet__ColorInput__Circle}
@@ -270,14 +247,12 @@ const handleChangeComplete = (e: ColorPickerChangeEvent, idx: number) => {
                     <div className={customStyle.CustomSet__ColorInput__PickerWrap}>
                       <CustomColorPicker
                         hex={background[idx].hex}
-                        onChange={(e: ColorPickerChangeEvent) => handleChangeComplete(e, idx)}
+                        onChange={(e: ColorPickerChangeEvent) => onChangeComplete(e, idx)}
                       />
                     </div>
                     <div
                       className={customStyle.CustomSet__ColorInput__PickerClose}
-                      onClick={(e) => {
-                        handleClosePicker(e);
-                      }}
+                      onClick={handleClosePickerClick}
                     />
                   </>
                 ) : null}
@@ -326,48 +301,33 @@ export const GreetingInput = (props: GreetingInputProps) => {
   };
 
 interface ExamplesInputProps {
-  initExamples: string[];
-  updateSetting: UpdateSettingFn;
-  partnerId: string;
-  setIsNoticeBannerVisible: (visible: boolean) => void;
+  examples: Example[];
+  isFinalPreviewTrained: boolean;
+  onExampleTextChange: (id: number, text: string) => void;
+  onAddExample: () => void;
+  onDeleteExample: (id: number) => void;
+  onRegenerateExample: (ex: Example) => void;
   setPreviewState: PreviewStateFn;
-  chatbotTrainStatus: ChatbotTrainStatus;
-  generateStartExample: (partnerId: string, count: number) => Promise<{ examples?: string[] }>;
   t: (key: string) => string;
 }
 
 export const ExamplesInput = (props: ExamplesInputProps) => {
     const { 
-        initExamples, 
-        updateSetting, 
-        partnerId, 
-        setIsNoticeBannerVisible, 
+        examples,
+        isFinalPreviewTrained,
+        onExampleTextChange,
+        onAddExample,
+        onDeleteExample,
+        onRegenerateExample,
         setPreviewState,
-        chatbotTrainStatus,
-        generateStartExample,
         t
-    } =
-      props;
-    const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
+    } = props;
 
-    const [examples, setExamples] = useState<Example[]>(
-      initExamples?.map((text: string, idx: number) => {
-        const lengthError = text.length < 1 || text.length > 30;
-        return {
-          id: idx + 1,
-          text,
-          generating: false,
-          error: false,
-          lengthError: lengthError, // 1자 이상, 30자 이하 체크
-        };
-      }) || [],
-    );
-    const generatingText = t('designMode.generating');
-    // example input 사이즈 조정 용도
-    const textareaRefs = useRef(new Map());
-    const hiddenDivRefs = useRef(new Map());
-    const observerRefs = useRef(new Map());
-    const isAdjustingRefs = useRef(new Map());
+    // UI-only refs for textarea height adjustment
+    const textareaRefs = useRef(new Map<number, HTMLTextAreaElement>());
+    const hiddenDivRefs = useRef(new Map<number, HTMLDivElement>());
+    const observerRefs = useRef(new Map<number, ResizeObserver>());
+    const isAdjustingRefs = useRef(new Map<number, boolean>());
   
     const adjustTextareaHeight = (id: number, textarea: HTMLTextAreaElement, hiddenDiv: HTMLDivElement) => {
       if (!textarea || !hiddenDiv) return;
@@ -402,9 +362,9 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
       });
     };
   
-    // adjustTextareaHeight 디바운싱 처리: timeout을 이용하여 한번만 일어나도록 함
+    // Debounced height adjustment (UI logic)
     const debouncedAdjustHeight = (() => {
-      const timeouts = new Map();
+      const timeouts = new Map<number, NodeJS.Timeout>();
       return (id: number, textarea: HTMLTextAreaElement, hiddenDiv: HTMLDivElement) => {
         if (timeouts.has(id)) {
           clearTimeout(timeouts.get(id));
@@ -418,25 +378,7 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
       };
     })();
   
-    useEffect(() => {
-      const newExamples =
-        initExamples?.map((text: string, idx: number) => ({
-          id: idx + 1,
-          text,
-          generating: false,
-          error: false,
-          lengthError: false,
-        })) || [];
-  
-      setExamples((prevExamples: Example[]) => {
-        const isIdentical =
-          prevExamples.length === newExamples.length &&
-          prevExamples.every((ex: Example, index: number) => ex.text === newExamples[index].text);
-  
-        return isIdentical ? prevExamples : newExamples;
-      });
-    }, [initExamples]);
-  
+    // Setup textarea height adjustment (UI logic only)
     useEffect(() => {
       const setupRefs = () => {
         examples.forEach((ex: Example) => {
@@ -449,7 +391,6 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
   
             const observer = new ResizeObserver(([entry]) => {
               const currentWidth = entry.contentRect.width;
-              // Only trigger if width actually changed
               if (currentWidth !== lastWidth) {
                 lastWidth = currentWidth;
                 debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
@@ -473,114 +414,36 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
         });
       });
   
-      if (examples && examples.length > 0) {
-        const errorExamples = examples.filter((ex) => ex.error || ex.lengthError);
-        setIsNoticeBannerVisible(errorExamples.length !== 0);
-        updateSetting(
-          'examples',
-          examples.map((ex: Example) => ex.text),
-        );
-      }
-  
       return () => {
         observerRefs.current.forEach((observer) => observer.disconnect());
         observerRefs.current.clear();
         isAdjustingRefs.current.clear();
       };
     }, [examples]);
-  
-    const handleAddExample = () => {
-      setPreviewState('default');
-      if (examples.length < 7) {
-        const newExample = {
-          id: Date.now(), // unique ID
-          text: generatingText,
-          generating: true,
-          error: false,
-          lengthError: false,
-        };
-  
-        setExamples((prevExamples: Example[]) => [...prevExamples, newExample]);
-        generateStartExample(partnerId, 1)
-          .then((res) => {
-            const newExampleText = res?.examples?.[0] || null;
-            setExamples((prev: Example[]) =>
-              prev.map((ex: Example) =>
-                ex.id === newExample.id
-                  ? newExampleText
-                    ? {
-                        ...ex,
-                        text: newExampleText,
-                        generating: false,
-                        error: false,
-                        lengthError: false,
-                      }
-                    : { ...ex, text: '', generating: false, error: true, lengthError: false }
-                  : ex,
-              ),
-            );
-          })
-          .catch(() => {
-            setExamples((prev: Example[]) =>
-              prev.map((ex: Example) =>
-                ex.id === newExample.id
-                  ? { ...ex, text: '', generating: false, error: true, lengthError: false }
-                  : ex,
-              ),
-            );
-          });
-      }
+
+    // UI event handlers (pure callbacks)
+    const handleTextChange = (ex: Example, text: string) => {
+        onExampleTextChange(ex.id, text);
     };
-  
-    const handleGenerate = (id: number) => {
-      setExamples((prev: Example[]) =>
-        prev.map((ex: Example) =>
-          ex.id === id
-            ? { ...ex, text: generatingText, generating: true, error: false, lengthError: false }
-            : ex,
-        ),
-      );
-      generateStartExample(partnerId, 1)
-        .then((res) => {
-          const newExampleText = res?.examples?.[0] || null;
-          setExamples((prev: Example[]) =>
-            prev.map((ex: Example) =>
-              ex.id === id
-                ? newExampleText
-                  ? {
-                      ...ex,
-                      text: newExampleText,
-                      generating: false,
-                      error: false,
-                      lengthError: false,
-                    }
-                  : { ...ex, text: '', generating: false, error: true, lengthError: false }
-                : ex,
-            ),
-          );
-        })
-        .catch(() => {
-          setExamples((prev: Example[]) =>
-            prev.map((ex: Example) =>
-              ex.id === id
-                ? { ...ex, text: '', generating: false, error: true, lengthError: false }
-                : ex,
-            ),
-          );
-        });
+
+    const handleDeleteClick = (ex: Example) => {
+        onDeleteExample(ex.id);
     };
-  
-    const handleDeleteExample = (id: number) => {
-      if (examples?.length > 3) {
-        setExamples((prevExamples) => prevExamples.filter((ex) => ex.id !== id));
-      }
+
+    const handleRegenerateClick = (ex: Example) => {
+        onRegenerateExample(ex);
     };
-    const handleRegenerateExample = (ex: Example) => {
-      if (isFinalPreviewTrained) {
-        setPreviewState('default');
-        handleGenerate(ex.id);
-      }
+
+    const handleTextareaInput = (ex: Example, e: FormEvent<HTMLTextAreaElement>) => {
+        const textarea = e.target as HTMLTextAreaElement;
+        const hiddenDiv = hiddenDivRefs.current.get(ex.id);
+        if (hiddenDiv) {
+            debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
+        }
     };
+
+    const canAddExample = examples.length < 7;
+    const canDeleteExample = examples.length > 3;
   
     return (
       <div className={customStyle.CustomSet__Container}>
@@ -622,28 +485,9 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
                         <textarea
                           value={ex.text}
                           className={`h7 ${ex.generating ? 'fc-gray-400' : 'fc-gray-800'} ${customStyle.CustomSet__ExInput__ExText}`}
-                          onChange={(e) => {
-                            const text = e.target.value;
-                            const lengthError = text.length < 1 || text.length > 30;
-                            setExamples((prev: Example[]) =>
-                              prev.map((item: Example) =>
-                                item.id === ex.id
-                                  ? {
-                                      ...item,
-                                      text: e.target.value,
-                                      error: false,
-                                      lengthError: lengthError,
-                                    }
-                                  : item,
-                              ),
-                            );
-                          }}
+                          onChange={(e) => handleTextChange(ex, e.target.value)}
                           disabled={ex.generating}
-                          onInput={(e) => {
-                            const textarea = e.target as HTMLTextAreaElement;
-                            const hiddenDiv = hiddenDivRefs.current.get(ex.id);
-                            debouncedAdjustHeight(ex.id, textarea, hiddenDiv);
-                          }}
+                          onInput={(e) => handleTextareaInput(ex, e)}
                           ref={(el) => {
                             if (el) {
                               textareaRefs.current.set(ex.id, el);
@@ -655,11 +499,7 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
                         />
                       </div>
                       {isFinalPreviewTrained && (
-                        <div
-                          onClick={() => {
-                            handleRegenerateExample(ex);
-                          }}
-                        >
+                        <div onClick={() => handleRegenerateClick(ex)}>
                           <CustomRefreshTooltip
                             tipText={t('designMode.regenerateExample')}
                             isGenerating={ex.generating}
@@ -668,12 +508,10 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
                       )}
                     </div>
                     <div className='spacing-8' />
-                    {examples?.length > 3 ? (
+                    {canDeleteExample ? (
                       <div
                         className={customStyle.CustomSet__ExInput__ExRemove}
-                        onClick={() => {
-                          handleDeleteExample(ex.id);
-                        }}
+                        onClick={() => handleDeleteClick(ex)}
                       >
                         <img
                           src='/img/units/close.png'
@@ -708,10 +546,10 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
           <div className='spacing-12' />
           {isFinalPreviewTrained && (
             <div className={customStyle.CustomSet__ExInput__AddBtnWrap}>
-              {examples?.length < 7 ? (
+              {canAddExample ? (
                 <div
                   className={customStyle.CustomSet__ExInput__AddBtn__default}
-                  onClick={handleAddExample}
+                  onClick={onAddExample}
                 >
                   <p className='h7 fc-gray-800'>{t('designMode.addItem')}</p>
                 </div>
@@ -729,32 +567,24 @@ export const ExamplesInput = (props: ExamplesInputProps) => {
   };
 
 interface CarouselTypeInputProps {
-  initCarouselType: CarouselType;
-  updateSetting: UpdateSettingFn;
-  setPreviewState: PreviewStateFn;
+  selected: CarouselType;
+  onCarouselTypeClick: (value: string) => void;
   t: (key: string) => string;
 }
 
 export const CarouselTypeInput = (props: CarouselTypeInputProps) => {
     const { 
-        initCarouselType, 
-        updateSetting, 
-        setPreviewState, 
+        selected,
+        onCarouselTypeClick,
         t 
     } = props;
-    const [selected, setSelected] = useState(initCarouselType);
-  
+
+    // UI event handler (pure callback)
     const handleClickInput = (e: MouseEvent<HTMLInputElement>) => {
-      e.stopPropagation();
-      const value = (e.target as HTMLInputElement).value;
-      updateSetting('carouselType', value);
-      setSelected(value as CarouselType);
-      setPreviewState('carousel');
+        e.stopPropagation();
+        const value = (e.target as HTMLInputElement).value;
+        onCarouselTypeClick(value);
     };
-  
-    useEffect(() => {
-      setSelected(initCarouselType);
-    }, [initCarouselType]);
   
     return (
       <div className={customStyle.CustomSet__Container}>

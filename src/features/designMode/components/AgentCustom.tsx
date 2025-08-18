@@ -5,11 +5,15 @@ import type {
   UpdateSettingFn, 
   PreviewStateFn,
   Avatar,
-  ChatbotInitSettings
+  ChatbotInitSettings,
+  Example,
+  ColorCode,
+  CarouselType,
+  ColorPickerChangeEvent
 } from "@/features/designMode/types/designMode.types";
 import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
 import style from "@/features/designMode/styles/agentCustom.module.scss";
-import { useEffect } from "react";
+
 
 export const AgentCustom = ({
     partnerId,
@@ -31,6 +35,23 @@ export const AgentCustom = ({
     generateStartExample,
     t,
     ready,
+    // Examples business logic props
+    examples,
+    isFinalPreviewTrained,
+    onExampleTextChange,
+    onAddExample,
+    onDeleteExample,
+    onRegenerateExample,
+    // Color business logic props
+    colorBackground,
+    colorOpenPicker,
+    colorSelected,
+    onColorChangeComplete,
+    onColorOpenPicker,
+    onColorClosePicker,
+    // Carousel type business logic props
+    carouselSelected,
+    onCarouselTypeClick,
 }: {
     partnerId: string;
     partnerType: string;
@@ -51,6 +72,23 @@ export const AgentCustom = ({
     generateStartExample: (partnerId: string, count: number) => Promise<{ examples?: string[] }>;
     t: (key: string) => string;
     ready: boolean;
+    // Examples business logic props
+    examples: Example[];
+    isFinalPreviewTrained: boolean;
+    onExampleTextChange: (id: number, text: string) => void;
+    onAddExample: () => void;
+    onDeleteExample: (id: number) => void;
+    onRegenerateExample: (ex: Example) => void;
+    // Color business logic props
+    colorBackground: Array<ColorCode>;
+    colorOpenPicker: boolean[];
+    colorSelected: number | null;
+    onColorChangeComplete: (e: ColorPickerChangeEvent, idx: number) => void;
+    onColorOpenPicker: (idx: number) => void;
+    onColorClosePicker: () => void;
+    // Carousel type business logic props
+    carouselSelected: CarouselType;
+    onCarouselTypeClick: (value: string) => void;
 }) => {
 
     return (
@@ -86,8 +124,12 @@ export const AgentCustom = ({
               />
               <div className='spacing-24' />
               <ColorInput
-                initColor={initSettings?.colorCode || []}
-                updateSetting={updateSetting}
+                background={colorBackground}
+                openPicker={colorOpenPicker}
+                selected={colorSelected}
+                onChangeComplete={onColorChangeComplete}
+                onOpenPicker={onColorOpenPicker}
+                onClosePicker={onColorClosePicker}
                 setPreviewState={setPreviewState}
                 t={t}
               />
@@ -100,20 +142,19 @@ export const AgentCustom = ({
               />
               <div className='spacing-24' />
               <ExamplesInput
-                initExamples={initSettings?.examples || []}
-                updateSetting={updateSetting}
-                partnerId={partnerId}
-                setIsNoticeBannerVisible={setIsNoticeBannerVisible}
+                examples={examples}
+                isFinalPreviewTrained={isFinalPreviewTrained}
+                onExampleTextChange={onExampleTextChange}
+                onAddExample={onAddExample}
+                onDeleteExample={onDeleteExample}
+                onRegenerateExample={onRegenerateExample}
                 setPreviewState={setPreviewState}
-                chatbotTrainStatus={chatbotTrainStatus}
-                generateStartExample={generateStartExample}
                 t={t}
               />
               <div className='spacing-24' />
               <CarouselTypeInput
-                initCarouselType={initSettings?.carouselType || 'single'}
-                updateSetting={updateSetting}
-                setPreviewState={setPreviewState}
+                selected={carouselSelected}
+                onCarouselTypeClick={onCarouselTypeClick}
                 t={t}
               />
               <div className='spacing-48' />

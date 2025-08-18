@@ -12,6 +12,11 @@ export type ColorCode = {
     alpha: number;
 }   
 
+export type ColorPickerChangeEvent = {
+    hex: string;
+    rgb: { r: number; g: number; b: number; a: number };
+}
+
 export type CarouselType = "single" | "carousel-horizontal" | "carousel-vertical";
 
 export type Position = {

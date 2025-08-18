@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import { AgentCustom } from "@/features/designMode/components/AgentCustom";
 import type { 
     PreviewState, 
-    AgentCustomContainerProps,
+    AgentCustomContainerProps
 } from "@/features/designMode/types/designMode.types";
 import { useOutletContext } from "react-router-dom";
 import { generateStartExample } from "@/apis/services/create/api";
 import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
+import { useExamplesLogic } from "../hooks/useExamplesLogic";
+import { useColorLogic } from "../hooks/useColorLogic";
+import { useCarouselTypeLogic } from "../hooks/useCarouselTypeLogic";
 
 export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     const { 
@@ -21,9 +24,59 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
 
     // UI state
     const [previewState, setPreviewState] = useState<PreviewState>('default');
+    
+    // Stabilize setPreviewState to prevent infinite re-renders
+    const stableSetPreviewState = useCallback((state: PreviewState) => {
+        setPreviewState(state);
+    }, []);
 
-    // store data
+    // Store data
     const { partnerId, accessLevel, partnerType } = usePartnerStore();
+    
+    // Examples business logic via custom hook
+    const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
+    const generatingText = t('designMode.generating');
+    
+    const {
+        examples,
+        handleExampleTextChange,
+        handleAddExample,
+        handleDeleteExample,
+        handleRegenerateExample,
+    } = useExamplesLogic({
+        initExamples: compProps.initSettings?.examples,
+        updateSetting: compProps.updateSetting,
+        setPreviewState: stableSetPreviewState,
+        setIsNoticeBannerVisible: noticeBannerProps.setIsVisible,
+        generateStartExample,
+        partnerId,
+        generatingText,
+        isFinalPreviewTrained,
+    });
+
+    // Color business logic via custom hook
+    const {
+        background,
+        openPicker,
+        selected,
+        handleChangeComplete,
+        handleOpenPicker,
+        handleClosePicker,
+    } = useColorLogic({
+        initColor: compProps.initSettings?.colorCode || [],
+        updateSetting: compProps.updateSetting,
+        setPreviewState: stableSetPreviewState,
+    });
+
+    // Carousel type business logic via custom hook
+    const {
+        selected: carouselSelected,
+        handleCarouselTypeClick,
+    } = useCarouselTypeLogic({
+        initCarouselType: compProps.initSettings?.carouselType || 'single',
+        updateSetting: compProps.updateSetting,
+        setPreviewState: stableSetPreviewState,
+    });
 
     return (
         <AgentCustom
@@ -46,6 +99,23 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
             generateStartExample={generateStartExample}
             t={t}
             ready={ready}
+            // Examples business logic props
+            examples={examples}
+            isFinalPreviewTrained={isFinalPreviewTrained}
+            onExampleTextChange={handleExampleTextChange}
+            onAddExample={handleAddExample}
+            onDeleteExample={handleDeleteExample}
+            onRegenerateExample={handleRegenerateExample}
+            // Color business logic props
+            colorBackground={background}
+            colorOpenPicker={openPicker}
+            colorSelected={selected}
+            onColorChangeComplete={handleChangeComplete}
+            onColorOpenPicker={handleOpenPicker}
+            onColorClosePicker={handleClosePicker}
+            // Carousel type business logic props
+            carouselSelected={carouselSelected}
+            onCarouselTypeClick={handleCarouselTypeClick}
         />
     );
 };
