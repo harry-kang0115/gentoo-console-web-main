@@ -14,8 +14,8 @@ export const TopAccodian = (props) => {
   } = props;
   const arrowRightUrl = '/img/units/accodian_arrow_right.png';
   const arrowDownUrl = '/img/units/accodian_arrow_down.png';
-  const isContentOpen = compProps.isContentOpen;
-  const setIsContentOpen = compProps.setIsContentOpen;
+  const isContentOpen = compProps?.isContentOpen;
+  const setIsContentOpen = compProps?.setIsContentOpen;
   const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
 
   const openContents = () => {
