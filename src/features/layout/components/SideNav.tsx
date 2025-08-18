@@ -1,10 +1,11 @@
-import { useState } from "react";
 import style from '../styles/sideNav.module.scss';
-import unitStyle from '../../../style/units.module.scss';
-import { TimerBanner } from "../../../components/Units/TimerBanner";
-import ProgressCircle from "../../../components/Units/ProgressCircle";
-import TutorialModal from "../../../components/Tutorial/TutorialModal";
+import unitStyle from '@/style/units.module.scss';
+import { TimerBanner } from '@/components/Units/TimerBanner';
+import ProgressCircle from '@/components/Units/ProgressCircle';
+import TutorialModal from '@/features/tutorial/components/TutorialModal';
 import { createPortal } from "react-dom";
+import { MenuList } from "./MenuList";
+import { runNavAction } from '../utils/navActionHandlers';
 
 export const SideNav = (props: { 
     currentPage: string, 
@@ -30,6 +31,8 @@ export const SideNav = (props: {
     tutorialProgressVisible: boolean,
     tutorialStatus: any,
     windowWidth: number,
+    activeSubMenu: string | null,
+    setActiveSubMenu: (activeSubMenu: string | null) => void,
 }) => {
     const { 
         currentPage, 
@@ -55,9 +58,8 @@ export const SideNav = (props: {
         tutorialProgressVisible,
         tutorialStatus,
         windowWidth,
+        activeSubMenu,
     } = props;
-
-    const [activeSubMenu, setActiveSubMenu] = useState('home');
 
     return (
         <div className={style.SideNav__Wrap}>
@@ -73,74 +75,15 @@ export const SideNav = (props: {
                                 // accesslevel local test
                                 item.accessLevel <= Number(userAccessLevel) &&
                                 !item.exceptPartnerType.includes(partnerType || '') && (
-                                    <div className={style.SideNav__List} key={idx}>
-                                        <div className={unitStyle.Flex__HLeft}>
-                                            <input
-                                                className={style.SideNav__List__MenuInput}
-                                                id={item.id}
-                                                type='radio'
-                                                name='menu'
-                                                onClick={() => {
-                                                    handleNavigate(item.path);
-                                                    if (item.child) {
-                                                        handleToggleSubMenu(item.parentId);
-                                                    }
-                                                }}
-                                                checked={!item.child && currentPage === item.path}
-                                                onChange={() => { }}
-                                            />
-                                            <label
-                                                className={`${style.SideNav__List__MenuLabel} pointer`}
-                                                htmlFor={item.id}
-                                            >
-                                                <img src={item.imgSrc} width={18} alt='main-logo' />
-                                                <div className='spacing-16' />
-                                                <p className='h9 fc-gray-600'>{item.name}</p>
-                                                {item.child && (
-                                                    <>
-                                                        <div className='spacing-16' />
-                                                        <img
-                                                            src={
-                                                                activeSubMenu === item.id
-                                                                    ? '/img/main/main-uparrow.png'
-                                                                    : '/img/main/main-downarrow.png'
-                                                            }
-                                                            width={24}
-                                                            height={24}
-                                                            alt='main-arrow'
-                                                        />
-                                                    </>
-                                                )}
-                                            </label>
-                                        </div>
-                                        {item.child && activeSubMenu === item.id && (
-                                            <div className={style.SideNav__SubMenu}>
-                                                {item.child.map((subRoute: any, subIdx: number) => (
-                                                    <div className={style.SideNav__List} key={subIdx}>
-                                                        <div className={unitStyle.Flex__HLeft} key={subIdx}>
-                                                            <input
-                                                                className={style.SideNav__List__MenuInput}
-                                                                id={subRoute.id}
-                                                                type='radio'
-                                                                name='submenu'
-                                                                onClick={() => handleNavigate(subRoute.path)}
-                                                                checked={
-                                                                    subRoute.path.includes(currentPage) && subRoute.mode === mode
-                                                                }
-                                                                onChange={() => { }}
-                                                            />
-                                                            <label
-                                                                className={`${style.SideNav__List__SubLabel__Content} pointer`}
-                                                                htmlFor={subRoute.id}
-                                                            >
-                                                                <p className='h10 fc-gray-600'>{subRoute.name}</p>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
+                                    <MenuList
+                                        key={idx}
+                                        item={item}
+                                        onClick={handleNavigate}
+                                        activeSubMenu={activeSubMenu}
+                                        currentPage={currentPage}
+                                        mode={mode}
+                                        handleToggleSubMenu={handleToggleSubMenu}
+                                    />
                                 ),
                         )}
                     </div>
@@ -214,56 +157,27 @@ export const SideNav = (props: {
                                     )}
                             </div>
                         )}
-                        {/* zendesk */}
-                        <div className={style.SideNav__List}>
-                            <div className={unitStyle.Flex__HLeft}>
-                                <input
-                                    className={style.SideNav__List__MenuInput}
-                                    id={bottomNavItems[1].id}
-                                    type='radio'
-                                    name='menu'
-                                    onClick={() => {
+                        {bottomNavItems.map((item: any, idx: number) => 
+                            idx !== 0 && (
+                            <MenuList
+                                key={idx}
+                                item={item}
+                                onClick={() => runNavAction(item, {
+                                    navigate: handleNavigate,
+                                    getCurrentPath: () => location.pathname,
+                                    openZendesk: () => {
                                         if ((window as any).zE) {
                                             (window as any).zE('messenger', 'open');
                                         }
-                                    }}
-                                    checked={currentPage === bottomNavItems[1].path}
-                                    onChange={() => { }}
-                                />
-                                <label
-                                    className={`${style.SideNav__List__MenuLabel} pointer`}
-                                    htmlFor={bottomNavItems[1].id}
-                                >
-                                    <img src={bottomNavItems[1].imgSrc} width={18} alt='' />
-                                    <div className='spacing-16' />
-                                    <p className='h9 fc-gray-600'>{bottomNavItems[1].name}</p>
-                                </label>
-                            </div>
-                        </div>
-                        <div className={style.SideNav__List}>
-                            <div className={unitStyle.Flex__HLeft}>
-                                <input
-                                    className={style.SideNav__List__MenuInput}
-                                    id={bottomNavItems[2].id}
-                                    type='radio'
-                                    name='menu'
-                                    onClick={() => {
-                                        sessionStorage.setItem('previousPath', location.pathname);
-                                        handleNavigate(bottomNavItems[2].path);
-                                    }}
-                                    checked={currentPage === bottomNavItems[2].path}
-                                    onChange={() => { }}
-                                />
-                                <label
-                                    className={`${style.SideNav__List__MenuLabel} pointer`}
-                                    htmlFor={bottomNavItems[2].id}
-                                >
-                                    <img src={bottomNavItems[2].imgSrc} width={18} alt='' />
-                                    <div className='spacing-16' />
-                                    <p className='h9 fc-gray-600'>{bottomNavItems[2].name}</p>
-                                </label>
-                            </div>
-                        </div>
+                                    },
+                                    openTutorial: handleClickTutorialMenu,
+                                })}
+                                activeSubMenu={activeSubMenu}
+                                currentPage={currentPage}
+                                mode={mode}
+                                handleToggleSubMenu={handleToggleSubMenu}
+                            />
+                        ))}
                     </div>
                 </div>
             </div>

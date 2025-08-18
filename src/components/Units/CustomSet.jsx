@@ -5,6 +5,7 @@ import { CustomColorPicker } from './CustomColorPicker';
 import { CustomRefreshTooltip, CustomTooltip } from './CustomTooltip';
 import { useTranslation } from 'react-i18next';
 import { useOutletContext } from 'react-router-dom';
+import { useTrainingStore } from '@/features/tutorial/stores/trainingStore';
 
 export const LogoInput = (props) => {
   const {
@@ -270,7 +271,7 @@ export const GreetingInput = (props) => {
 };
 
 export const ExamplesInput = (props) => {
-  const { chatbotTrainStatus } = useOutletContext();
+  const { chatbotTrainStatus } = useTrainingStore();
   const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
   const { initExamples, updateSetting, partnerId, setIsNoticeBannerVisible, setPreviewState } =
     props;

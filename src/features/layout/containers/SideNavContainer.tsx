@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { SideNav } from "../components/SideNav";
 import { splitNavLayout } from "../utils/processNavItems";
-import { TUTORIAL_PARTNER_TYPES } from "@/components/Tutorial/constants/tutorialConfig";
+import { TUTORIAL_PARTNER_TYPES } from "@/features/tutorial/constants/tutorialConfig";
 import { usePartnerStore } from "@shared/store/partnerStore";
 import { useAuthStore } from "@shared/store/authStore";
 import { usePostHogTracking } from "@/hooks/usePostHogTracking";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
-import { getTutorialStatus } from "@/apis/api/tutorial/api";
-import { useTutorialStatusQuery } from "@/apis/services/queries/tutorialQueries";
+import { getTutorialStatus } from "@/features/tutorial/apis/api";
+import { useTutorialStatusQuery } from "@/features/tutorial/queries/tutorialQueries";
 import { storeInitData } from "@/apis/services/init";
 import { postAdminRedirect } from "@/apis/api/auth/api";
+import { useTourStore, useTutorialModalUIStore } from "@/features/tutorial/stores/tutorialStore";
 
 export const SideNavContainer = (props: { currentPage: string }) => {
     const { currentPage } = props;
     const { partnerType, partnerId, accessLevel, initializeState } = usePartnerStore();
+    const { setShouldStartTour } = useTourStore();
+    const { isTutorialModalVisible, setIsTutorialModalVisible, tutorialModalType, setTutorialModalType, tutorialProgressVisible, setTutorialProgressVisible, isHoveringTutorialMenu, setIsHoveringTutorialMenu, isHoveringTutorialModal, setIsHoveringTutorialModal } = useTutorialModalUIStore();
     const { topNavItems, bottomNavItems } = splitNavLayout();
     const { isLogin, setIsLogin } = useAuthStore();
     const tutorialMenuRef = useRef<HTMLDivElement | null>(null);
@@ -25,19 +28,12 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const queryString = window.location.search;
-    const [searchParams, setSearchParams] = useSearchParams(queryString);
+    const [searchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
-    const [adminRedirect, setAdminRedirect] = useState(searchParams.get('adminRedirect'));
-    const [activeSubMenu, setActiveSubMenu] = useState('home');
+    const [adminRedirect] = useState(searchParams.get('adminRedirect'));
+    const [activeSubMenu, setActiveSubMenu] = useState<string | null>('test');
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
-    // tutorial variables
-    const [isTutorialModalVisible, setIsTutorialModalVisible] = useState(false);
-    const [tutorialModalType, setTutorialModalType] = useState('hover');
-    const [tutorialProgressVisible, setTutorialProgressVisible] = useState(false);
-    const [isHoveringTutorialMenu, setIsHoveringTutorialMenu] = useState(false);
-    const [isHoveringTutorialModal, setIsHoveringTutorialModal] = useState(false);
-    const [shouldStartTour, setShouldStartTour] = useState(false);
 
     // Use TanStack Query for tutorial status
     const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType || '') && !!partnerId;
@@ -196,7 +192,8 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     };
 
     const handleToggleSubMenu = (parentId: string) => {
-        setActiveSubMenu(activeSubMenu === parentId ? 'home' : parentId);
+        console.log('[DEBUG] parentId', activeSubMenu, parentId);
+        setActiveSubMenu(activeSubMenu === parentId ? null : parentId);
     };
 
     const handleClickTutorialMenu = () => {
@@ -206,8 +203,6 @@ export const SideNavContainer = (props: { currentPage: string }) => {
             window.open('https://gentoo.gitbook.io/gentoo/self-hosted', '_blank');
         }
     };
-
-
 
     return (
         <SideNav
@@ -234,6 +229,8 @@ export const SideNavContainer = (props: { currentPage: string }) => {
             tutorialProgressVisible={tutorialProgressVisible}
             tutorialStatus={tutorialStatus}
             windowWidth={windowWidth}
+            activeSubMenu={activeSubMenu}
+            setActiveSubMenu={setActiveSubMenu}
         />
     );
 };

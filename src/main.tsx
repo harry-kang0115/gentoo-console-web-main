@@ -27,7 +27,8 @@ import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
-import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
+import { LayoutContainer } from '@/features/layout/containers/LayoutContainer';
+import { TutorialContainer } from '@/features/tutorial/containers/TutorialContainer';
 import { DesignModeContainer } from './features/designMode/containers/DesignModeContainer';
 
 Sentry.init({
@@ -149,7 +150,7 @@ const routes = [
       },
       {
         path: 'tutorial',
-        element: <TutorialPage />,
+        element: <TutorialContainer />,
       },
     ],
   }

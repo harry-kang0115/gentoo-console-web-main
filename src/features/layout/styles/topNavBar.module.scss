@@ -1,0 +1,50 @@
+@use '../../../style/guideVar.scss' as *;
+
+.TopNavBar {
+    &__Container {
+        width: calc(100% - 230px);
+        height: 50px;
+        position: relative;
+        top: 0;
+        left: 230px;
+        min-height: 40px;
+        min-width: 810px;
+        background-color: $color-white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid $color-gray-200;
+        padding: 15px 32px;
+    }
+
+    &__Title {
+        width: auto;
+        height: fit-content;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__Profile {
+        display: flex;
+        max-width: 169px;
+        padding: 6px 8px;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        background: #F6F6F6;
+    }
+
+    &__Name {
+        display: inline-flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
