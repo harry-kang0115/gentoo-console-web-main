@@ -14,7 +14,7 @@ import type {
     FloatingCustomContainerProps,
     ChatbotSettingKey
 } from "@/features/designMode/types/designMode.types";
-import type { TrainingStore, ChatbotTrainStatusType } from "@/features/tutorial/stores/trainingStore";
+import type { ChatbotTrainStatusType, ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
 import type { NoticeBannerProps } from "@/shared/types/shared.types";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import {
@@ -45,7 +45,7 @@ import {
 export const DesignModeContainer = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
-    const { chatbotTrainStatus } = useOutletContext<TrainingStore>();
+    const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
     const { partnerType, partnerId, shopId, accessLevel, initializeState } = usePartnerStore();
     const { chatbotId } = useChatbotStore();
     const { planType, planExpirationTime } = useBillingStore();

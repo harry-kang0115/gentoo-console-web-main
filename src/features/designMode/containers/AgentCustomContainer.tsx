@@ -34,7 +34,6 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     const { partnerId, accessLevel, partnerType } = usePartnerStore();
     
     // Examples business logic via custom hook
-    console.log('chatbotTrainStatus', chatbotTrainStatus);
     const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
     const generatingText = t('designMode.generating');
     

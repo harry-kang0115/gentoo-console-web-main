@@ -11,7 +11,7 @@ import type {
   CarouselType,
   ColorPickerChangeEvent
 } from "@/features/designMode/types/designMode.types";
-import type { ChatbotTrainStatus } from "@/shared/types/shared.types";
+import type { ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
 import style from "@/features/designMode/styles/agentCustom.module.scss";
 
 

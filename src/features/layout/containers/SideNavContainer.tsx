@@ -80,7 +80,7 @@ export const SideNavContainer = (props: { currentPage: string }) => {
           const res = await fetchChatbotInfo(partnerId, chatbotId);
     
           if (!res?.dataId) {
-            setChatbotTrainStatus('NONE', '');
+            setChatbotTrainStatus({ status: 'NONE', categoryName: '' });
             return;
           }
     
@@ -92,7 +92,7 @@ export const SideNavContainer = (props: { currentPage: string }) => {
           if (!trainType) return;
     
           const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
-          setChatbotTrainStatus(trainType, categoryName);
+          setChatbotTrainStatus({ status: trainType, categoryName });
         } catch (error) {
           console.error('Error fetching train status:', error);
         }
