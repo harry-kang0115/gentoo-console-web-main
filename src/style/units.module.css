@@ -1,7 +1,5 @@
 .Toast__Container, .Toast__Container__exiting, .Toast__Container__visible, .Toast__Container__entering {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   position: fixed;
   left: 50%;
@@ -23,9 +21,7 @@
   bottom: -80px;
 }
 .Toast__Background {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #222222;
   padding: 16px;
@@ -44,23 +40,18 @@
   border-radius: 10px;
 }
 .Toast__Message {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   white-space: nowrap;
   flex-shrink: 0;
   max-width: none;
-  min-width: -moz-fit-content;
   min-width: fit-content;
 }
 .Toast__Message span {
   display: inline-block;
-  width: -moz-fit-content;
   width: fit-content;
   white-space: nowrap;
   max-width: none;
-  min-width: -moz-fit-content;
   min-width: fit-content;
 }
 
@@ -75,7 +66,6 @@
   justify-content: center;
 }
 .CustomTooltip__TipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -99,7 +89,6 @@
   height: 28px;
 }
 .CustomTooltip__RefreshTipBox {
-  width: -moz-max-content;
   width: max-content;
   height: auto;
   max-width: 208px;
@@ -144,7 +133,6 @@
 
 .Flex, .Flex__VCenter, .Flex__HCenter, .Flex__HLeft, .Flex__HRight {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -267,7 +255,6 @@
   flex-direction: column;
 }
 .Preview__Bubble__bot, .Preview__Bubble__bot__followUp {
-  width: -moz-fit-content;
   width: fit-content;
   background: #efefef;
   border-radius: 10px;
@@ -282,7 +269,6 @@
   justify-content: flex-end;
 }
 .Preview__Bubble__user {
-  width: -moz-fit-content;
   width: fit-content;
   background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
   border-radius: 10px;
@@ -300,14 +286,12 @@
   height: 0px;
 }
 .Preview__ExampleWrap {
-  width: -moz-fit-content;
   width: fit-content;
   padding: 0 16px 15px 16px;
   gap: 8px;
   display: flex;
 }
 .Preview__Example {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
@@ -350,14 +334,12 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1/1;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 
 .CustomSet__Container {
   width: 100%;
   min-width: 0;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -425,7 +407,6 @@
   cursor: default;
 }
 .CustomSet__LogoInput__AvatarItems {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-shrink: 0;
@@ -494,7 +475,6 @@
 .CustomSet__CrsTypeScrollWrap {
   width: 100%;
   overflow: hidden;
-  height: -moz-fit-content;
   height: fit-content;
   padding-right: 36px;
 }
@@ -519,7 +499,6 @@
   background: transparent;
 }
 .CustomSet__CrsTypeItems {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-direction: row;
@@ -678,7 +657,6 @@
 .CustomSet__ExInput__ExTextWrap {
   display: flex;
   align-items: center;
-  height: -moz-fit-content;
   height: fit-content;
   flex: 1 0 0;
   cursor: default;
@@ -751,9 +729,7 @@
   flex-wrap: wrap;
 }
 .CustomSet__ExKeywords__Keyword {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 14px 16px;
   background: #f6f6f6;
@@ -844,12 +820,10 @@
   border-radius: 4px;
   border: 1px solid #efefef;
   overflow: hidden;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .Carousel__Horizontal__ItemWrap {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -891,7 +865,6 @@
   -webkit-box-orient: vertical;
 }
 .Carousel__Vertical__ItemWrap {
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: flex-start;
@@ -902,7 +875,6 @@
 
 .TimerBanner__Container {
   width: 198px;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -927,7 +899,6 @@
 }
 .TimerBanner__Training__Gif {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: center;
@@ -935,7 +906,6 @@
 .TimerBanner__Trial__Box, .TimerBanner__Trial__Box__Hover, .TimerBanner__Trial__Box__Inside {
   width: 198px;
   min-height: 60px;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -951,7 +921,6 @@
   width: 100%;
   min-height: 0px;
   align-items: center;
-  height: -moz-fit-content;
   height: fit-content;
   border: none;
   padding: 8px 12px;
@@ -1002,7 +971,6 @@
 
 .Accodian__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   background: #fff;
   border: 1px solid #efefef;
@@ -1028,13 +996,11 @@
   justify-content: center;
 }
 .Accodian__BadgeWrapper {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
 }
 .Accodian__TopBadge, .SquaredAccodianList__TopBadge__secondary, .SquaredAccodianList__TopBadge__primary, .Accodian__TopBadge__secondary, .Accodian__TopBadge__primary {
-  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -1048,7 +1014,6 @@
 }
 .Accodian__BottomWrapper {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 36px 32px;
   padding-top: 0;
@@ -1056,12 +1021,10 @@
 
 .SquaredAccodianList__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .SquaredAccodianList__ListContainer {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -1079,7 +1042,6 @@
 }
 .SquaredAccodianList__ContentWrapper {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .SquaredAccodianList__Textarea, .SquaredAccodianList__Textarea__disabled {
@@ -1106,20 +1068,8 @@
   border-radius: 10px;
   margin: 4px 0;
 }
-.SquaredAccodianList__Textarea::-moz-placeholder, .SquaredAccodianList__Textarea__disabled::-moz-placeholder {
-  width: 100%;
-  height: -moz-fit-content;
-  height: fit-content;
-  font-family: "Pretendard", Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  color: #999999;
-  line-height: 19px;
-  letter-spacing: -0.025em;
-}
 .SquaredAccodianList__Textarea::placeholder, .SquaredAccodianList__Textarea__disabled::placeholder {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   font-family: "Pretendard", Arial, sans-serif;
   font-size: 16px;
@@ -1139,7 +1089,6 @@
   justify-content: center;
 }
 .SquaredAccodianList__TopBadge {
-  width: -moz-fit-content;
   width: fit-content;
   height: 33px;
   padding: 8px 12px;
@@ -1153,7 +1102,6 @@
 }
 .SquaredAccodianList__BottomWrapper {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 20px 16px;
   display: flex;
@@ -1201,7 +1149,6 @@
 }
 .SquaredAccodianList__Button__applied, .SquaredAccodianList__Button__applied__disabled {
   min-width: 72px;
-  width: -moz-fit-content;
   width: fit-content;
   background-color: #E0E5F8;
   border-radius: 10px;
@@ -1227,7 +1174,6 @@
   gap: 8px;
 }
 .SquaredAccodianList__Button__add {
-  width: -moz-fit-content;
   width: fit-content;
   height: 37px;
   background-color: #222222;
@@ -1243,7 +1189,6 @@
 }
 .SquaredAccodianList__AccodianList__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: row;
@@ -1259,17 +1204,13 @@
 }
 
 .WidgetSet__Container {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
 .WidgetSet__Button, .WidgetSet__Button__disabled, .WidgetSet__Button__active {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -1284,9 +1225,7 @@
   cursor: default;
 }
 .WidgetSet__PreviewButton {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -1301,7 +1240,6 @@
 }
 .WidgetSet__FbPos__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -1415,8 +1353,7 @@
   width: 100%;
   height: 10px;
   background: transparent;
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   position: relative;
   z-index: 10;
@@ -1443,7 +1380,6 @@
   border-radius: 50%;
   cursor: pointer;
   margin-top: -7px;
-  -webkit-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input::-moz-range-thumb {
@@ -1453,7 +1389,6 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  -moz-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input:disabled {
@@ -1474,7 +1409,6 @@
   cursor: not-allowed;
 }
 .CustomRange__Tooltip {
-  width: -moz-fit-content;
   width: fit-content;
   height: 22px;
   position: absolute;
@@ -1508,7 +1442,6 @@
   position: relative;
   width: 100%;
   min-width: 280px;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .Dropdown__Input {
@@ -1526,7 +1459,6 @@
 .Dropdown__ItemList {
   display: flex;
   flex-direction: column;
-  width: -moz-fit-content;
   width: fit-content;
   min-width: 280px;
   border-radius: 8px;
@@ -1561,7 +1493,6 @@
   align-items: center;
 }
 .TabBar__Header__Tab, .TabBar__Header__Tab__selected {
-  width: -moz-fit-content;
   width: fit-content;
   min-height: 70px;
   border-bottom: 1px solid #e1e1e1;
@@ -1579,7 +1510,6 @@
 .TabBar__Header__RightSection {
   display: flex;
   position: relative;
-  width: -moz-fit-content;
   width: fit-content;
   min-width: 443px;
   height: 70px;
@@ -1593,18 +1523,14 @@
 }
 
 .Alerts__InfoMsg__Container {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 10px 16px;
   background: #efefef;
   border-radius: 8px;
 }
 .Alerts__ErrorMsg__Container {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 8px 16px;
   background: #FDF1E7;
@@ -1620,9 +1546,7 @@
   white-space: pre-wrap;
 }
 .Alerts__ErrorText__Wrap {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -1646,16 +1570,12 @@
   background: #e1e1e1;
 }
 .DefaultButton__Disabled__primary {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #e1e1e1;
 }
 .DefaultButton__Disabled__minimal {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: transparent;
 }
@@ -1674,16 +1594,12 @@
   background: #222222;
 }
 .DefaultButton__Active__primary {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
 }
 .DefaultButton__Active__minimal {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: transparent;
 }
@@ -1715,7 +1631,6 @@
 
 .ConfirmModal__Container {
   width: 450px;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1729,9 +1644,7 @@
   justify-content: flex-end;
 }
 .ConfirmModal__CancelBtn {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
@@ -1739,9 +1652,7 @@
   padding: 14px 16px;
 }
 .ConfirmModal__ConfirmBtn {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
   border: none;
@@ -1751,7 +1662,6 @@
 
 .InfoModal__Container {
   width: 450px;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1765,9 +1675,7 @@
   justify-content: flex-end;
 }
 .InfoModal__CancelBtn {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border: 1px solid #e1e1e1;
@@ -1775,9 +1683,7 @@
   padding: 14px 16px;
 }
 .InfoModal__ConfirmBtn {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   background: #154cca;
   border: 1px solid #154cca;
@@ -1799,7 +1705,6 @@
 }
 .Onboarding__Container {
   width: 740px;
-  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   border-radius: 20px;
@@ -1827,7 +1732,6 @@
 }
 .Onboarding__Btn {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
   height: 48px;
   border: none;
@@ -1867,7 +1771,6 @@
 }
 .Prep__BetaCta {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
   height: 50px;
   padding: 12px 20px;
@@ -1924,7 +1827,6 @@
 
 .ConsoleFooter__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -1951,7 +1853,6 @@
 }
 .NoticeBanner__Small__Container, .NoticeBanner__Small__Container__warning {
   display: flex;
-  width: -moz-fit-content;
   width: fit-content;
   padding: 7px 16px;
   align-items: center;
@@ -2072,7 +1973,6 @@
 
 .ZendeskController__Container {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   display: flex;
@@ -2113,9 +2013,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
 }
 
