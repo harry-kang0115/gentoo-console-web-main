@@ -23,10 +23,11 @@ import {
 import { useGlobalToast } from '../../context/GlobalToastProvider';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { useTrainingStore } from '@/features/tutorial/stores/trainingStore';
 
 const DesignMode = () => {
   const { t } = useTranslation();
-  const { chatbotTrainStatus } = useOutletContext();
+  const { chatbotTrainStatus } = useTrainingStore();
   const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
   const { showLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const partnerId = sessionStorage.getItem('ptid');

@@ -11,27 +11,14 @@ export const LayoutContainer = () => {
     const location = useLocation();
     const { setCurrentPage, currentPage } = useLayoutStore();
     const { partnerType } = usePartnerStore();
-    const [shouldStartTour, setShouldStartTour] = useState(false);
     const queryString = window.location.search;
-    const [searchParams, setSearchParams] = useSearchParams(queryString);
+    const [searchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
-    const [chatbotTrainStatus, setChatbotTrainStatus] = useState({
-        status: '',
-        categoryName: '',
-    });
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-    const updateChatbotTrainStatus = (status: string, categoryName: string) => {
-        setChatbotTrainStatus({
-            status,
-            categoryName,
-        });
-    };
 
     useEffect(() => {
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
-            console.log('[DEBUG] location.pathname @ LayoutContainer', location.pathname);
             setCurrentPage(location.pathname);
         }
     }, [location.pathname]);
@@ -55,7 +42,7 @@ export const LayoutContainer = () => {
                         <div className={style.Layout__OutletWrap} id='outlet-wrap'>
                             <ScrollToTop containerId='outlet-wrap' />
                             <div className={style.Layout__Outlet}>
-                                <Outlet context={{ mode, shouldStartTour, chatbotTrainStatus, updateChatbotTrainStatus, windowWidth }} />
+                                <Outlet context={{ mode, windowWidth }} />
                             </div>
                         </div>
                     </div>

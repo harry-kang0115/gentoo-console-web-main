@@ -27,6 +27,7 @@ import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
 import { LayoutContainer } from '@/features/layout/containers/LayoutContainer';
+import { TutorialContainer } from '@/features/tutorial/containers/TutorialContainer';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
@@ -143,7 +144,7 @@ const routes = [
       },
       {
         path: 'tutorial',
-        element: <TutorialPage />,
+        element: <TutorialContainer />,
       },
     ],
   }

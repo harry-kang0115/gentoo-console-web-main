@@ -17,6 +17,8 @@ import {
 import AgentTour from './AgentTour';
 import TrainingStatusBanner from './TrainingStatusBanner';
 import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { useTourStore } from '../../features/tutorial/stores/tutorialStore';
+import { useTrainingStore } from '../../features/tutorial/stores/trainingStore';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {
@@ -33,7 +35,9 @@ export const AgentBuilder = () => {
   const { t } = useTranslation();
   const { trackEvent, trackPageView } = usePostHogTracking();
   const lang = localStorage.getItem('lang') || 'ko';
-  const { mode, shouldStartTour, chatbotTrainStatus } = useOutletContext();
+  const { mode } = useOutletContext();
+  const { shouldStartTour } = useTourStore();
+  const { chatbotTrainStatus } = useTrainingStore();
   const [externalKey, setExternalKey] = useState('');
   const [networkLog, setNetworkLog] = useState([]);
   const [editingPrompt, setEditingPrompt] = useState(INITIAL_EDITING_PROMPT);

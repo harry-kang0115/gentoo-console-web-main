@@ -1,8 +1,8 @@
 import style from '../styles/sideNav.module.scss';
-import unitStyle from '../../../style/units.module.scss';
-import { TimerBanner } from "../../../components/Units/TimerBanner";
-import ProgressCircle from "../../../components/Units/ProgressCircle";
-import TutorialModal from "../../../components/Tutorial/TutorialModal";
+import unitStyle from '@/style/units.module.scss';
+import { TimerBanner } from '@/components/Units/TimerBanner';
+import ProgressCircle from '@/components/Units/ProgressCircle';
+import TutorialModal from '@/features/tutorial/components/TutorialModal';
 import { createPortal } from "react-dom";
 import { MenuList } from "./MenuList";
 import { runNavAction } from '../utils/navActionHandlers';

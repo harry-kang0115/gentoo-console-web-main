@@ -2,7 +2,6 @@ import style from '@/features/layout/styles/sideNav.module.scss';
 import unitStyle from '@/style/units.module.scss';
 
 export const MenuList = (props: {
-    key: number,
     item: any,
     onClick: (path: string) => void,
     activeSubMenu: string | null,
@@ -10,10 +9,10 @@ export const MenuList = (props: {
     mode: string,
     handleToggleSubMenu: (parentId: string) => void,
 }) => {
-    const { key, item, onClick, activeSubMenu, currentPage, mode, handleToggleSubMenu } = props;
+    const { item, onClick, activeSubMenu, currentPage, mode, handleToggleSubMenu } = props;
 
     return (
-        <div className={style.SideNav__List} key={key}>
+        <div className={style.SideNav__List}>
             <div className={unitStyle.Flex__HLeft}>
                 <input
                     className={style.SideNav__List__MenuInput}
@@ -27,6 +26,7 @@ export const MenuList = (props: {
                         }
                     }}
                     checked={!item.child && currentPage === item.path}
+                    onChange={() => { }}
                 />
                 <label
                     className={`${style.SideNav__List__MenuLabel} pointer`}
