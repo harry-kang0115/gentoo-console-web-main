@@ -1,17 +1,21 @@
 import { create } from 'zustand';
 
-interface TrainingStore {
-    chatbotTrainStatus: {
-        status: string;
-        categoryName: string;
-    };
-    setChatbotTrainStatus: (status: string, categoryName: string) => void;
+export type ChatbotTrainStatusType = 'ALL' | 'PREVIEW' | 'NONE';
+
+export interface ChatbotTrainStatus {
+    status: ChatbotTrainStatusType;
+    categoryName: string;
+}
+
+export interface TrainingStore {
+    chatbotTrainStatus: ChatbotTrainStatus;
+    setChatbotTrainStatus: (chatbotTrainStatus: ChatbotTrainStatus) => void;
 }
 
 export const useTrainingStore = create<TrainingStore>((set) => ({
     chatbotTrainStatus: {
-        status: '',
+        status: 'NONE',
         categoryName: '',
     },
-    setChatbotTrainStatus: (status: string, categoryName: string) => set({ chatbotTrainStatus: { status, categoryName } }),
+    setChatbotTrainStatus: (chatbotTrainStatus: ChatbotTrainStatus) => set({ chatbotTrainStatus }),
 }));

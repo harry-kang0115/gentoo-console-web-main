@@ -22,13 +22,12 @@ import {
 } from '../../apis/services/queries/tutorialQueries';
 import { useGlobalToast } from '../../context/GlobalToastProvider';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
-import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
-import { useTrainingStore } from '@/features/tutorial/stores/trainingStore';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { feCustomErrorCode } from '../../data/errorCode';
 
 const DesignMode = () => {
   const { t } = useTranslation();
-  const { chatbotTrainStatus } = useTrainingStore();
+  const { chatbotTrainStatus } = useOutletContext();
   const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
   const { showLoadingToast, isLoadingToastVisible } = useGlobalToast();
   const partnerId = sessionStorage.getItem('ptid');

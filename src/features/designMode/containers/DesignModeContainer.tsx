@@ -14,11 +14,8 @@ import type {
     FloatingCustomContainerProps,
     ChatbotSettingKey
 } from "@/features/designMode/types/designMode.types";
-import type { 
-    ChatbotTrainStatus, 
-    ChatbotTrainStatusStatus,
-    NoticeBannerProps
-} from "@/shared/types/shared.types";
+import type { ChatbotTrainStatusType, ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
+import type { NoticeBannerProps } from "@/shared/types/shared.types";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import {
     updateChatbotInfo,
@@ -262,7 +259,7 @@ export const DesignModeContainer = () => {
         }
     };
 
-    const getDeployConfirmModalSubText = (status: ChatbotTrainStatusStatus) => {
+    const getDeployConfirmModalSubText = (status: ChatbotTrainStatusType) => {
         if (status === 'ALL') {
           return t(`${deployConfirmModalType}.subText`);
         }

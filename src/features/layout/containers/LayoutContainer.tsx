@@ -6,6 +6,7 @@ import ScrollToTop from "@/components/Units/ScrollToTop";
 import { usePartnerStore } from "@shared/store/partnerStore";
 import { useLayoutStore } from "../stores/layoutStore";
 import { useEffect, useState } from "react";
+import { useTrainingStore } from "@/features/tutorial/stores/trainingStore";
 
 export const LayoutContainer = () => {
     const location = useLocation();
@@ -15,7 +16,7 @@ export const LayoutContainer = () => {
     const [searchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
+    const { chatbotTrainStatus } = useTrainingStore();
     useEffect(() => {
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
@@ -42,7 +43,7 @@ export const LayoutContainer = () => {
                         <div className={style.Layout__OutletWrap} id='outlet-wrap'>
                             <ScrollToTop containerId='outlet-wrap' />
                             <div className={style.Layout__Outlet}>
-                                <Outlet context={{ mode, windowWidth }} />
+                                <Outlet context={{ mode, windowWidth, chatbotTrainStatus }} />
                             </div>
                         </div>
                     </div>
