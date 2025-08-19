@@ -63,8 +63,10 @@ export const ChatPreview = () => {
         setExternalKey(partnerId);
       }
     };
-    updateExternalKey();
-  }, []);
+    if (partnerId) {
+      updateExternalKey();
+    }
+  }, [partnerId]);
 
   useEffect(() => {
     if (logRef.current) {

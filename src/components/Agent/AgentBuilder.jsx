@@ -262,8 +262,10 @@ export const AgentBuilder = () => {
         setExternalKey(partnerId);
       }
     };
-    updateExternalKey();
-  }, []);
+    if (partnerId) {
+      updateExternalKey();
+    }
+  }, [partnerId]);
 
   useEffect(() => {
     if (logRef.current) {
