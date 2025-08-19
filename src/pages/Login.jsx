@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { login } from '../apis/api/auth/api';
 import { fetchExperimentInfo } from '../apis/services/create/api';
-import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { getTutorialStatus } from '@/features/tutorial/apis/api';
 import { storeInitData } from '../apis/services/init';
 import { DefaultButton } from '../components/Units/Button';
 import { InputField } from '../components/Units/InputField';

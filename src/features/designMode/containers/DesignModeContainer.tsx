@@ -28,9 +28,9 @@ import { chatBotInitSettings } from "@/data/unitsData";
 import { 
     useTutorialStatusQuery, 
     useUpdateTutorialStatusMutation 
-} from "@/apis/services/queries/tutorialQueries";
+} from "@/features/tutorial/queries/tutorialQueries";
 
-import { TUTORIAL_PARTNER_TYPES } from '@/components/Tutorial/constants/tutorialConfig';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { useGlobalToast } from "@/context/GlobalToastProvider";
 import type { GlobalToastContextType } from "@/context/context.types";
 import { usePostHogTracking } from "@/hooks/usePostHogTracking";

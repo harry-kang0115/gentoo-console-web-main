@@ -35,7 +35,7 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     const [searchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
     const [adminRedirect] = useState(searchParams.get('adminRedirect'));
-    const [activeSubMenu, setActiveSubMenu] = useState<string | null>('test');
+    const [activeSubMenu, setActiveSubMenu] = useState<string | null>('home');
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
 

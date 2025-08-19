@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '../../../apis/services/queries/tutorialQueries';
-import { TUTORIAL_PARTNER_TYPES } from '../../../components/Tutorial/constants/tutorialConfig';
+import { useTutorialStatusQuery, useUpdateTutorialStatusMutation } from '@/features/tutorial/queries/tutorialQueries';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { FloatingCustom } from '../components/FloatingCustom';
 import { useTranslation } from 'react-i18next';
 import type { FloatingButtonPosition, FloatingCustomContainerProps } from '@/features/designMode/types/designMode.types';

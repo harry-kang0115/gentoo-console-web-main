@@ -8,7 +8,7 @@ import type {
 } from "@/features/designMode/types/designMode.types";
 import { useOutletContext } from "react-router-dom";
 import { generateStartExample } from "@/apis/services/create/api";
-import type { TrainingStore } from "@/features/tutorial/stores/trainingStore";
+import type { ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
 import { useExamplesLogic } from "../hooks/useExamplesLogic";
 import { useColorLogic } from "../hooks/useColorLogic";
 import { useCarouselTypeLogic } from "../hooks/useCarouselTypeLogic";
@@ -20,7 +20,7 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     } = props;
     
     const { t, ready } = useTranslation();
-    const { chatbotTrainStatus } = useOutletContext<TrainingStore>();
+    const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
 
     // UI state
     const [previewState, setPreviewState] = useState<PreviewState>('default');

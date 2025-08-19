@@ -1,5 +1,5 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import { PositionRangeInput } from '@/components/Units/CustomSet';
+import { PositionRangeInput } from '@/features/designMode/components/AgentCustomSet';
 import agentStyle from '../styles/agentCustom.module.scss';
 import floatingStyle from '../styles/floatingCustom.module.scss';
 import type { CSSProperties } from 'react';

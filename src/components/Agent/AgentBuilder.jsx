@@ -13,14 +13,14 @@ import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import {
   useTutorialStatusQuery,
   useUpdateTutorialStatusMutation,
-} from '../../apis/services/queries/tutorialQueries';
+} from '@/features/tutorial/queries/tutorialQueries';
 import AgentTour from './AgentTour';
 import TrainingStatusBanner from './TrainingStatusBanner';
-import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import Toast from '../Units/Toast';
 import { feCustomErrorCode } from '../../data/errorCode';
-import { useTourStore } from '../../features/tutorial/stores/tutorialStore';
-import { useTrainingStore } from '../../features/tutorial/stores/trainingStore';
+import { useTourStore } from '@/features/tutorial/stores/tutorialStore';
+import { useTrainingStore } from '@/features/tutorial/stores/trainingStore';
 
 const WIDTH_LIMIT = 1200;
 const INITIAL_EDITING_PROMPT = {

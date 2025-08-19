@@ -1,3 +1,5 @@
+import { Dispatch, SetStateAction } from "react";
+
 export type ColorCode = {
     hex: string;
     rgb: {
@@ -124,8 +126,8 @@ export interface FloatingCustomProps {
     fbPos: FloatingButtonPosition;
     mobileFbPos: FloatingButtonPosition;
     deployedPositions: FloatingButtonPosition[];
-    setFbPos: (pos: FloatingButtonPosition) => void;
-    setMobileFbPos: (pos: FloatingButtonPosition) => void;
+    setFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
+    setMobileFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
     handleDtTabClick: () => void;
     handleMoTabClick: () => void;
     handlePreviewClick: () => void;
