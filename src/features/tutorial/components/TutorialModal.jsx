@@ -6,9 +6,11 @@ import {
   useUpdateTutorialStatusMutation,
   useUpdateTutorialStepUpdateMutation,
 } from '../queries/tutorialQueries';
-import { tutorialDataShopify, tutorialDataCafe24 } from '@/data/tutorialData';
+import { tutorialDataShopify, tutorialDataCafe24 } from '@/features/tutorial/data/tutorialData';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { usePartnerStore } from '@/shared/store/partnerStore';
+import { useTutorialStore } from '../stores/tutorialStore';
 
 const TutorialModal = (props) => {
   const {
@@ -21,13 +23,10 @@ const TutorialModal = (props) => {
     setModalType,
     handleClickTutorialMenu = null,
   } = props;
-  const partnerType = sessionStorage.getItem('ptt');
-  const partnerId = sessionStorage.getItem('ptid');
-  const shopUrl = sessionStorage.getItem('shopUrl');
+  const { partnerType, partnerId, shopUrl } = usePartnerStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [completedStepIds, setCompletedStepIds] = useState([]);
-  const [progressBarStatus, setProgressBarStatus] = useState();
+  const { completedStepIds, setCompletedStepIds, progressBarStatus, setProgressBarStatus } = useTutorialStore();
   const [pointerCursor, setPointerCursor] = useState('default');
 
   const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(

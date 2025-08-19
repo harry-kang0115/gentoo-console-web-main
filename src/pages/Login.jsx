@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import i18n from '../i18n.jsx';
 import { usePostHogTracking, TRACKING_EVENTS } from '../hooks/usePostHogTracking';
-import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import Toast from '../components/Units/Toast';
 import { badRequestErrorCode } from '../data/errorCode';
 import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';

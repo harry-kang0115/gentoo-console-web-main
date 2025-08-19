@@ -13,7 +13,6 @@ import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Login from './pages/Login.jsx';
-import Main from './pages/Main.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
 import SignupV2 from './components/Signup/SignupV2.jsx';
@@ -22,7 +21,6 @@ import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
-import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
@@ -127,32 +125,6 @@ const routes = [
     path: 'shopify-redirect',
     element: <RedirectShopify />,
   },
-  {
-    path: 'test',
-    element: <LayoutContainer />,
-    children: [
-      {
-        path: '',
-        element: <AgentBuilder />,
-      },
-      {
-        path: 'dashboard',
-        element: <Dashboard />,
-      },
-      {
-        path: 'agent/custom',
-        element: <DesignModeContainer />,
-      },
-      {
-        path: 'analytics',
-        element: <Analytics />,
-      },
-      {
-        path: 'tutorial',
-        element: <TutorialContainer />,
-      },
-    ],
-  }
 ];
 
 const router = createBrowserRouter(routes);
