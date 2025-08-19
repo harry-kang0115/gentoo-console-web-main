@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
 import { Toggle } from '../Units/Toggle';
 import Prep from '../Prep';
+import { CustomTooltip } from '../Units/CustomTooltip';
 
 const Insights = () => {
     const { t } = useTranslation();
@@ -64,11 +65,25 @@ const Insights = () => {
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
                 </div>
             </div>
-            <div className='spacing-32' />
+            <div className='spacing-24' />
             <div className={style.Insights__ContentsWrap}>
                 {
                     selectedRange === 0 ? (
-                        <p>Product</p>
+                        <>
+                        <div className={style.Insights__Content__Container}>
+                            <div className={style.Insights__Content__Header}>
+                                <p className='h4 fc-gray-800'>{t('insights.popularProduct.title')}</p>
+                                <CustomTooltip tipText={t('insights.popularProduct.tooltip')} />
+                            </div>
+                        </div>
+                        <div className='spacing-24' />
+                        <div className={style.Insights__Content__Container}>
+                            <div className={style.Insights__Content__Header}>
+                                <p className='h4 fc-gray-800'>{t('insights.pdpProduct.title')}</p>
+                                <CustomTooltip tipText={t('insights.pdpProduct.tooltip')} />
+                            </div>
+                        </div>
+                        </>
                     ) : (
                         <Prep 
                             bigText={t('insights.prep.bigText')}

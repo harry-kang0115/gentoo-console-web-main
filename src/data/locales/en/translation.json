@@ -472,6 +472,14 @@
     "prep": {
       "bigText": "We are currently preparing this page",
       "smallText": "More analysis features are coming soon. It won't be long!"
+    },
+    "popularProduct": {
+      "title": "Popular Recommended Product Rank",
+      "tooltip": "Top 10 products recommended by Gentoo"
+    },
+    "pdpProduct": {
+      "title": "Product Detail Inquiry Analysis",
+      "tooltip": "Top 10 products that received the most inquiries on the product detail page"
     }
   },
   "experiment": {

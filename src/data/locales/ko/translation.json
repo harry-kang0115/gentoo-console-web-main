@@ -467,6 +467,14 @@
     "prep": {
       "bigText": "현재 페이지 준비 중입니다",
       "smallText": "더 많은 분석 기능을 준비하고 있어요. 조금만 기다려 주세요!"
+    },
+    "popularProduct": {
+      "title": "인기 추천 상품 순위",
+      "tooltip": "젠투가 가장 많이 추천한 상품 Top 10"
+    },
+    "pdpProduct": {
+      "title": "상세 문의 상품 분석",
+      "tooltip": "상세 페이지에서 젠투에게 가장 많은 문의가 있었던 상품 Top 10"
     }
   },
   "experiment": {

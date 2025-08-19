@@ -4,6 +4,7 @@ const Prep = (props) => {
   const { bigText, smallText, betaBtn, betaBtnLink } = props;
   return (
     <div className={unitsStyle.Prep__Container}>
+      <div className='spacing-32'/>
       <div className={unitsStyle.Prep__Wrap}>
         <img src='/img/units/prep-img.png' width={250} height={182} alt='prep-img' />
         <div className='spacing-20' />
@@ -21,6 +22,7 @@ const Prep = (props) => {
           </a>
         )}
       </div>
+      <div className='spacing-32'/>
     </div>
   );
 };

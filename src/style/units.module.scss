@@ -2168,7 +2168,7 @@
 
     &__Wrap {
         padding: $spacing24 0;
-        width: fit-content;
+        width: 100%;
         height: fit-content;
         display: flex;
         flex-direction: column;
@@ -2180,6 +2180,7 @@
 
     &__TextWrap {
         display: flex;
+        width: 100%;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
@@ -2187,7 +2188,7 @@
     }
 
     &__SmallText {
-        width: 250px;
+        width: fit-content;
         text-align: center;
         white-space: nowrap;
     }
