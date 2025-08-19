@@ -9,6 +9,54 @@
   margin-left: auto;
   margin-right: auto;
   padding: 32px;
+  position: relative;
+}
+.Insights__RightSideTab {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 60%;
+  max-width: 600px;
+  min-width: 200px;
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid #efefef;
+  z-index: 1000;
+  border-radius: 20px 0 0 20px;
+  box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.2);
+  padding: 32px;
+}
+.Insights__RightSideTab__DimBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Insights__RightSideTab__Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.Insights__RightSideTab__CloseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+}
+.Insights__RightSideTab__CloseBtn:hover {
+  background: #efefef;
 }
 .Insights__ControlPanel {
   width: 100%;
@@ -66,6 +114,118 @@
   justify-content: flex-start;
   width: 100%;
   gap: 8px;
+}
+.Insights__TableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px;
+}
+.Insights__TableHeader__Item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+}
+
+.RankTable__Wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+  gap: 12px;
+}
+.RankTable__Item, .RankTable__Item__closed, .RankTable__Item__open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid #efefef;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+.RankTable__Item__open {
+  border: 2px solid #154cca;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+}
+.RankTable__Item__closed:hover {
+  background: #f6f6f6;
+}
+.RankTable__Item__Column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+}
+.RankTable__OpenDetail {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 16px 24px;
+  height: fit-content;
+  background: #efefef;
+  border-radius: 10px;
+}
+.RankTable__OpenDetail__Column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1 0 0;
+}
+.RankTable__OpenDetail__Header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 8px;
+}
+.RankTable__OpenDetail__Badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background: #e0e6f3;
+  border-radius: 8px;
+}
+.RankTable__OpenDetail__SummaryWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+  padding: 4px 0;
+}
+.RankTable__OpenDetail__Clickable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 8px 16px;
+  background: #103b9c;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.RankTable__OpenDetail__Clickable:hover {
+  background: #0025E4;
+  transform: scale(1.02);
+}
+.RankTable__OpenDetail__NonClickable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 8px 16px;
+  background: #e1e1e1;
+  border-radius: 16px;
 }
 
 /*# sourceMappingURL=insights.module.css.map */
