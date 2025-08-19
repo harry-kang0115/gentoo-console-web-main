@@ -100,7 +100,9 @@ export const SideNavContainer = (props: {
     };
 
     useEffect(() => {
-        fetchTrainStatus();
+        if (partnerId) {
+            fetchTrainStatus();
+        }
     }, [partnerId]);
 
     useEffect(() => {
