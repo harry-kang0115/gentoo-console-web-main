@@ -106,6 +106,7 @@ export const LayoutContainer = () => {
     useEffect(() => {
         if (adminRedirect) {
           localStorage.setItem('isInternalUser', 'true');
+          console.log('adminRedirect @ LayoutContainer', adminRedirect, partnerId, partnerType);
           postAdminRedirect(adminRedirect)
             .then((res) => {
               storeInitData(res);
