@@ -1,5 +1,5 @@
 import { CustomTooltip, CustomRefreshTooltip } from "@/components/Units/CustomTooltip";
-import type { ChangeEvent, MouseEvent, CSSProperties, FormEvent } from "react";
+import type { ChangeEvent, MouseEvent, CSSProperties, FormEvent, Dispatch, SetStateAction } from "react";
 import { useState, useEffect, useRef } from "react";
 import customStyle from "../styles/agentCustom.module.scss";
 import { CustomColorPicker } from "@/components/Units/CustomColorPicker";
@@ -705,7 +705,7 @@ interface PositionRangeInputProps {
   axis: keyof FloatingButtonPosition;
   positions: FloatingButtonPosition;
   deployedPositions: FloatingButtonPosition;
-  setPositions: (fn: (prev: FloatingButtonPosition) => FloatingButtonPosition) => void;
+  setPositions: Dispatch<SetStateAction<FloatingButtonPosition>>;
   disabled?: boolean;
   max: number;
 }
@@ -782,9 +782,9 @@ export const PositionRangeInput = (props: PositionRangeInputProps) => {
               '--range-progress': `${((value || 0) / max) * 100}%`,
             } as CSSProperties}
             onChange={(e) => {
-              setPositions((res) => ({
-                ...res,
-                [axis]: Number(e.target.value),
+              setPositions((prev: FloatingButtonPosition) => ({
+                ...prev,
+                [axis]: Number(e.target.value)
               }));
             }}
             onMouseMove={handleMouseMove}

@@ -39,6 +39,7 @@ const TutorialModal = (props) => {
 
   useEffect(() => {
     if (tutorialStatus) {
+      console.log('[DEBUG] tutorialStatus', tutorialStatus);
       setCompletedStepIds(
         tutorialStatus.steps
           .filter((step) => step.status === 'completed')

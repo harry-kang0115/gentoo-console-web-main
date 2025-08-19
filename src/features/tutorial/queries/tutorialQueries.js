@@ -181,3 +181,28 @@ export function useTutorialData(partnerId, partnerType) {
     error: tutorialQuery.error || trainingQuery.error || shopifyThemeQuery.error,
   };
 } 
+
+export const fetchTutorialStatus = async ({
+  queryClient,
+  partnerId,
+  staleTimeMs = 1000 * 60 * 1,
+  gcTimeMs = 1000 * 60 * 2,
+}) => {
+  if (!queryClient || !partnerId) return null;
+
+  const data = await queryClient.fetchQuery({
+    queryKey: ['tutorialStatus', partnerId],
+    queryFn: () => getTutorialStatus(partnerId),
+    staleTime: staleTimeMs,
+    gcTime: gcTimeMs,
+  });
+
+  const stepsArray = Object.values(data?.steps || {});
+  const progress = stepsArray.length
+    ? Math.round(
+        (stepsArray.filter((step) => step.status === 'completed').length / stepsArray.length) * 100,
+      )
+    : 0;
+
+  return { data, stepsArray, progress };
+};

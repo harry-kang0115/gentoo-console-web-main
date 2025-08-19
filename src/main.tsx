@@ -3,7 +3,6 @@ import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
-import DesignMode from './components/Agent/DesignMode.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
@@ -46,7 +45,7 @@ const routes = [
   },
   {
     path: 'home',
-    element: <Main />,
+    element: <LayoutContainer />,
     children: [
       {
         path: '',
@@ -58,7 +57,7 @@ const routes = [
       },
       {
         path: 'agent/custom',
-        element: <DesignMode />,
+        element: <DesignModeContainer />,
       },
       {
         path: 'analytics',
@@ -66,7 +65,7 @@ const routes = [
       },
       {
         path: 'tutorial',
-        element: <TutorialPage />,
+        element: <TutorialContainer />,
       },
     ],
   },

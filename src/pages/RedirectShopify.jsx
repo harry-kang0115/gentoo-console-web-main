@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getShopifyRedirectLoginToken, postShopifyRedirect } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import i18n from '../i18n.jsx';
-import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { getTutorialStatus } from '@/features/tutorial/apis/api';
 import { useQueryClient } from '@tanstack/react-query';
 
 const RedirectShopify = () => {

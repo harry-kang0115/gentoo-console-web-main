@@ -1,10 +1,10 @@
 import { t } from "i18next";
 
 export const NAV_ITEMS = {
-  test: {
-    id: 'test',
+  home: {
+    id: 'home',
     position: 'top',
-    path: '/test',
+    path: '/home',
     name: t('sidebar.agentBuilder.agentBuilder'),
     imgSrc: '/img/main/main-gentoo-agent.png',
     accessLevel: 0,
@@ -12,9 +12,9 @@ export const NAV_ITEMS = {
     action: 'navigate' as const,
     child: [
       {
-        parentId: 'test',
-        id: 'test-agent',
-        path: '/test?mode=agent',
+        parentId: 'home',
+        id: 'home-agent',
+        path: '/home?mode=agent',
         name: t('sidebar.agentBuilder.guidelines'),
         accessLevel: 0,
         exceptPartnerType: [] as string[],
@@ -22,9 +22,9 @@ export const NAV_ITEMS = {
         action: 'navigate' as const,
       },
       {
-        parentId: 'test',
-        id: 'test-admin',
-        path: '/test?mode=admin',
+        parentId: 'home',
+        id: 'home-admin',
+        path: '/home?mode=admin',
         name: t('sidebar.agentBuilder.createGuideline'),
         accessLevel: 0,
         exceptPartnerType: [] as string[],
@@ -36,7 +36,7 @@ export const NAV_ITEMS = {
   designMode: {
     id: 'designMode',
     position: 'top',
-    path: '/test/agent/custom',
+    path: '/home/agent/custom',
     name: t('sidebar.designMode'),
     imgSrc: '/img/main/main-designmode.png',
     accessLevel: 0,
@@ -46,7 +46,7 @@ export const NAV_ITEMS = {
   dashboard: {
     id: 'dashboard',
     position: 'top',
-    path: '/test/dashboard',
+    path: '/home/dashboard',
     name: t('sidebar.dashboard'),
     imgSrc: '/img/main/main-dashboard.png',
     accessLevel: 0,
@@ -56,7 +56,7 @@ export const NAV_ITEMS = {
   analytics: {
     id: 'analytics',
     position: 'top',
-    path: '/test/analytics',
+    path: '/home/analytics',
     name: t('sidebar.analytics'),
     imgSrc: '/img/main/main-analytics.png',
     accessLevel: 0,
@@ -66,7 +66,7 @@ export const NAV_ITEMS = {
   tutorial: {
     id: 'tutorial',
     position: 'bottom',
-    path: '/test/tutorial',
+    path: '/home/tutorial',
     name: t('sidebar.tutorial'),
     imgSrc: '/img/main/main-tutorial.png',
     accessLevel: 0,
@@ -96,19 +96,19 @@ export const NAV_ITEMS = {
 };
 
 export const TOP_NAV_ITEMS = {
-  '/test': {
+  '/home': {
     title: t('sidebar.agentBuilder.agentBuilder'),
     iconUrl: '/img/main/main-gentoo-agent.png',
   },
-  '/test/agent/custom': {
+  '/home/agent/custom': {
           title: t('sidebar.designMode'),
           iconUrl: '/img/main/main-designmode.png',
   },
-  '/test/dashboard': {
+  '/home/dashboard': {
           title: t('sidebar.dashboard'),
           iconUrl: '/img/main/main-dashboard.png',
   },
-  '/test/analytics': {
+  '/home/analytics': {
           title: t('sidebar.analytics'),
           iconUrl: '/img/main/main-analytics.png',
   },
@@ -120,7 +120,7 @@ export const TOP_NAV_ITEMS = {
           title: t('sidebar.lab'),
           iconUrl: '/img/main/main-experiment.png',
   },
-  '/test/tutorial': {
+  '/home/tutorial': {
           title: t('sidebar.tutorial'),
           iconUrl: '/img/main/main-tutorial.png',
   },
