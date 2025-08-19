@@ -17,16 +17,45 @@ import { fetchChatbotInfo } from "@/apis/services/create/api";
 import { fetchTrainCategoryName, fetchTrainType } from "@/features/tutorial/apis/api";
 import { useTrainingStore } from "@/features/tutorial/stores/trainingStore";
 
-export const SideNavContainer = (props: { currentPage: string }) => {
-    const { currentPage } = props;
+export const SideNavContainer = (props: { 
+        currentPage: string, 
+        tutorialMenuRef: React.RefObject<HTMLDivElement | null>, 
+        modalPosition: { bottom: number, left: number }, 
+        shouldFetchTutorial: boolean, 
+        tutorialStatus: any, 
+        setTutorialModalType: (tutorialModalType: string) => void, 
+        isTutorialModalVisible: boolean,
+        setIsTutorialModalVisible: (isTutorialModalVisible: boolean) => void,
+        tutorialModalType: string,
+        tutorialProgressVisible: boolean,
+        setTutorialProgressVisible: (tutorialProgressVisible: boolean) => void,
+        isHoveringTutorialMenu: boolean,
+        setIsHoveringTutorialMenu: (isHoveringTutorialMenu: boolean) => void,
+        isHoveringTutorialModal: boolean,
+        setIsHoveringTutorialModal: (isHoveringTutorialModal: boolean) => void,
+    }) => {
+    const { 
+        currentPage, 
+        tutorialMenuRef, 
+        modalPosition, 
+        shouldFetchTutorial, 
+        tutorialStatus, 
+        setTutorialModalType, 
+        isTutorialModalVisible,
+        setIsTutorialModalVisible,
+        tutorialModalType,
+        tutorialProgressVisible,
+        setTutorialProgressVisible,
+        isHoveringTutorialMenu,
+        setIsHoveringTutorialMenu,
+        isHoveringTutorialModal,
+        setIsHoveringTutorialModal,
+    } = props;
     const { partnerType, partnerId, accessLevel, initializeState } = usePartnerStore();
     const { setShouldStartTour } = useTourStore();
     const { setChatbotTrainStatus } = useTrainingStore();
-    const { isTutorialModalVisible, setIsTutorialModalVisible, tutorialModalType, setTutorialModalType, tutorialProgressVisible, setTutorialProgressVisible, isHoveringTutorialMenu, setIsHoveringTutorialMenu, isHoveringTutorialModal, setIsHoveringTutorialModal } = useTutorialModalUIStore();
     const { topNavItems, bottomNavItems } = splitNavLayout();
-    const { isLogin, setIsLogin } = useAuthStore();
-    const tutorialMenuRef = useRef<HTMLDivElement | null>(null);
-    const [modalPosition, setModalPosition] = useState({ bottom: 0, left: 0 });
+    const { setIsLogin } = useAuthStore();
     const { identifyUser } = usePostHogTracking();
     const queryClient = useQueryClient();
     const location = useLocation();
@@ -36,112 +65,44 @@ export const SideNavContainer = (props: { currentPage: string }) => {
     const mode = searchParams.get('mode') || 'agent';
     const [adminRedirect] = useState(searchParams.get('adminRedirect'));
     const [activeSubMenu, setActiveSubMenu] = useState<string | null>('home');
-    const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-
-    // Use TanStack Query for tutorial status
-    const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType || '') && !!partnerId;
-    const { data: tutorialStatus } = useTutorialStatusQuery(
-        partnerId,
-        shouldFetchTutorial,
-        tutorialModalType,
-        setTutorialModalType,
-        setIsTutorialModalVisible,
-        currentPage,
-    );
-
-    // Calculate modal position
-    const calculateModalPosition = () => {
-        if (tutorialMenuRef.current && TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
-            const rect = tutorialMenuRef.current.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0) {
-                const viewHeight = window.innerHeight;
-                setModalPosition({
-                    bottom: viewHeight - rect.bottom - 34,
-                    left: rect.right + 8 - 100, // 100px is invisible bridge
-                });
-            }
-        }
-    };
 
     const parseCategoryName = (categoryName: string) => {
         if (Array.isArray(categoryName)) {
-          return categoryName[0];
+            return categoryName[0];
         }
         if (typeof categoryName === 'string' && categoryName.startsWith('[')) {
-          return JSON.parse(categoryName)[0];
+            return JSON.parse(categoryName)[0];
         }
         return categoryName;
-      };
-    
-      const fetchTrainStatus = async () => {
+    };
+
+    const fetchTrainStatus = async () => {
         try {
-          const chatbotId = sessionStorage.getItem('cbid');
-          const res = await fetchChatbotInfo(partnerId, chatbotId);
-    
-          if (!res?.dataId) {
-            setChatbotTrainStatus({ status: 'NONE', categoryName: '' });
-            return;
-          }
-    
-          const [trainType, trainCategory] = await Promise.all([
-            fetchTrainType(res.dataId),
-            fetchTrainCategoryName(res.dataId),
-          ]);
-    
-          if (!trainType) return;
-    
-          const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
-          setChatbotTrainStatus({ status: trainType, categoryName });
-        } catch (error) {
-          console.error('Error fetching train status:', error);
-        }
-      };
-    
-      useEffect(() => {
-        fetchTrainStatus();
-      }, [partnerId]);
+            const chatbotId = sessionStorage.getItem('cbid');
+            const res = await fetchChatbotInfo(partnerId, chatbotId);
 
-    useEffect(() => {
-        const isInternalUser = sessionStorage.getItem('isInternalUser');
-        if (isInternalUser === 'true') {
-            return;
-        }
-        const internalOrigins = [
-            'http://localhost:5173',
-            'http://localhost:3000',
-            'https://dev-console.gentooai.com',
-            'https://stage-console.gentooai.com',
-        ];
-
-        if (internalOrigins.includes(window.location.origin)) {
-            sessionStorage.setItem('isInternalUser', 'true');
-        }
-    }, []);
-
-    useEffect(() => {
-        if (isLogin && TUTORIAL_PARTNER_TYPES.includes(partnerType || '')) {
-            const timeoutId = setTimeout(() => {
-                requestAnimationFrame(() => {
-                    calculateModalPosition();
-                });
-            }, 0);
-
-            return () => clearTimeout(timeoutId);
-        }
-    }, [isLogin, tutorialStatus]);
-
-    useEffect(() => {
-        const handleResize = () => {
-            setWindowWidth(window.innerWidth);
-            if (TUTORIAL_PARTNER_TYPES.includes(partnerType || '')) {
-                calculateModalPosition();
+            if (!res?.dataId) {
+                setChatbotTrainStatus({ status: 'NONE', categoryName: '' });
+                return;
             }
-        };
 
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, [partnerType]);
+            const [trainType, trainCategory] = await Promise.all([
+                fetchTrainType(res.dataId),
+                fetchTrainCategoryName(res.dataId),
+            ]);
+
+            if (!trainType) return;
+
+            const categoryName = trainCategory ? parseCategoryName(trainCategory.categoryName) : '';
+            setChatbotTrainStatus({ status: trainType, categoryName });
+        } catch (error) {
+            console.error('Error fetching train status:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchTrainStatus();
+    }, [partnerId]);
 
     useEffect(() => {
         if (adminRedirect) {
@@ -270,7 +231,6 @@ export const SideNavContainer = (props: { currentPage: string }) => {
             setIsTutorialModalVisible={setIsTutorialModalVisible}
             tutorialProgressVisible={tutorialProgressVisible}
             tutorialStatus={tutorialStatus}
-            windowWidth={windowWidth}
             activeSubMenu={activeSubMenu}
             setActiveSubMenu={setActiveSubMenu}
         />

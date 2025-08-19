@@ -30,7 +30,6 @@ export const SideNav = (props: {
     setIsTutorialModalVisible: (isTutorialModalVisible: boolean) => void,
     tutorialProgressVisible: boolean,
     tutorialStatus: any,
-    windowWidth: number,
     activeSubMenu: string | null,
     setActiveSubMenu: (activeSubMenu: string | null) => void,
 }) => {
@@ -57,7 +56,6 @@ export const SideNav = (props: {
         setIsTutorialModalVisible,
         tutorialProgressVisible,
         tutorialStatus,
-        windowWidth,
         activeSubMenu,
     } = props;
 
