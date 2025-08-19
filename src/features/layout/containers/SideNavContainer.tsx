@@ -63,7 +63,6 @@ export const SideNavContainer = (props: {
     const queryString = window.location.search;
     const [searchParams] = useSearchParams(queryString);
     const mode = searchParams.get('mode') || 'agent';
-    const [adminRedirect] = useState(searchParams.get('adminRedirect'));
     const [activeSubMenu, setActiveSubMenu] = useState<string | null>('home');
 
     const parseCategoryName = (categoryName: string) => {
@@ -103,49 +102,6 @@ export const SideNavContainer = (props: {
     useEffect(() => {
         fetchTrainStatus();
     }, [partnerId]);
-
-    useEffect(() => {
-        if (adminRedirect) {
-            sessionStorage.setItem('isInternalUser', 'true');
-            postAdminRedirect(adminRedirect)
-                .then((res: any) => {
-                    storeInitData(res);
-                    setIsLogin(true);
-                    identifyUser(res.email);
-
-                    if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
-                        queryClient
-                            .fetchQuery({
-                                queryKey: ['tutorialStatus', res.partnerId],
-                                queryFn: () => getTutorialStatus(res.partnerId),
-                                staleTime: 1000 * 60 * 1,
-                                gcTime: 1000 * 60 * 2,
-                            })
-                            .then((res: any) => {
-                                const stepsArray = Object.values(res.steps || {});
-                                const progress = Math.round(
-                                    (stepsArray.filter((step: any) => step.status === 'completed').length /
-                                        stepsArray.length) *
-                                    100,
-                                );
-                                if (progress === 100 && res.stepUpdate === false) {
-                                    navigate('/home');
-                                } else {
-                                    navigate('/home/tutorial');
-                                }
-                            });
-                    } else {
-                        navigate('/home');
-                    }
-                })
-                .catch((error: any) => alert(error));
-        } else if (partnerId) {
-            setIsLogin(true);
-        } else {
-            // Navigate to login if not logged in
-            // navigate('/login');
-        }
-    }, []);
 
     useEffect(() => {
         if (shouldFetchTutorial) {
