@@ -16,6 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTutorialModalUIStore, useTutorialStore } from "@/features/tutorial/stores/tutorialStore";
 import { useTutorialStatusQuery } from "@/features/tutorial/queries/tutorialQueries";
 import { useAuthStore } from "@shared/store/authStore";
+import { mapPartnerInfoToStore } from "@/shared/utils/mapPartnerInfoToStore";
 
 export const LayoutContainer = () => {
     const location = useLocation();
@@ -115,6 +116,7 @@ export const LayoutContainer = () => {
           postAdminRedirect(adminRedirect)
             .then((res) => {
               storeInitData(res);
+              mapPartnerInfoToStore(res);
               setIsLogin(true);
               identifyUser(res.email);
     
