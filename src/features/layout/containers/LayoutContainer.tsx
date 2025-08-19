@@ -59,6 +59,7 @@ export const LayoutContainer = () => {
     };
 
     useEffect(() => {
+        console.log('useEffect @ LayoutContainer location.pathname', location.pathname);
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
             setCurrentPage(location.pathname);
@@ -66,6 +67,7 @@ export const LayoutContainer = () => {
     }, [location.pathname]);
 
     useEffect(() => {
+        console.log('useEffect @ LayoutContainer isLogin', isLogin);
         if (isLogin && TUTORIAL_PARTNER_TYPES.includes(partnerType || '')) {
             const timeoutId = setTimeout(() => {
                 requestAnimationFrame(() => {
@@ -78,6 +80,7 @@ export const LayoutContainer = () => {
     }, [isLogin, tutorialStatus]);
 
     useEffect(() => {
+        console.log('useEffect @ LayoutContainer sessionStorage.getItem("isInternalUser")', sessionStorage.getItem('isInternalUser'));
         const isInternalUser = sessionStorage.getItem('isInternalUser');
         if (isInternalUser === 'true') {
             return;
@@ -95,6 +98,7 @@ export const LayoutContainer = () => {
     }, []);
 
     useEffect(() => {
+        console.log('useEffect @ LayoutContainer window.innerWidth', window.innerWidth);
         const handleResize = () => {
           setWindowWidth(window.innerWidth);
         };
@@ -104,6 +108,7 @@ export const LayoutContainer = () => {
     }, [partnerType]);
 
     useEffect(() => {
+        console.log('useEffect @ LayoutContainer adminRedirect', adminRedirect, partnerId, partnerType);
         if (adminRedirect) {
           localStorage.setItem('isInternalUser', 'true');
           console.log('adminRedirect @ LayoutContainer', adminRedirect, partnerId, partnerType);
@@ -138,7 +143,7 @@ export const LayoutContainer = () => {
                 navigate('/home');
               }
             })
-            .catch((error) => alert(error));
+            .catch((error) => console.log('error @ LayoutContainer', error));
         } else if (partnerId) {
           console.log('partnerId @ LayoutContainer else if', partnerId);
           setIsLogin(true);
