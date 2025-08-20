@@ -45,22 +45,21 @@ export const LayoutContainer = () => {
     );
     const tutorialMenuRef = useRef<HTMLDivElement | null>(null);
 
-      // Calculate modal position
+    // Calculate modal position
     const calculateModalPosition = () => {
         if (tutorialMenuRef.current && TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
-        const rect = tutorialMenuRef.current.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-            const viewHeight = window.innerHeight;
-            setModalPosition({
-            bottom: viewHeight - rect.bottom - 34,
-            left: rect.right + 8 - 100, // 100px is invisible bridge
-            });
-        }
+            const rect = tutorialMenuRef.current.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                const viewHeight = window.innerHeight;
+                setModalPosition({
+                    bottom: viewHeight - rect.bottom - 34,
+                    left: rect.right + 8 - 100, // 100px is invisible bridge
+                });
+            }
         }
     };
 
     useEffect(() => {
-        //console.log('useEffect @ LayoutContainer location.pathname', location.pathname);
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
             setCurrentPage(location.pathname);
@@ -68,7 +67,6 @@ export const LayoutContainer = () => {
     }, [location.pathname]);
 
     useEffect(() => {
-        //console.log('useEffect @ LayoutContainer isLogin', isLogin);
         if (isLogin && TUTORIAL_PARTNER_TYPES.includes(partnerType || '')) {
             const timeoutId = setTimeout(() => {
                 requestAnimationFrame(() => {
@@ -81,7 +79,6 @@ export const LayoutContainer = () => {
     }, [isLogin, tutorialStatus]);
 
     useEffect(() => {
-        //console.log('useEffect @ LayoutContainer sessionStorage.getItem("isInternalUser")', sessionStorage.getItem('isInternalUser'));
         const isInternalUser = sessionStorage.getItem('isInternalUser');
         if (isInternalUser === 'true') {
             return;
@@ -99,70 +96,65 @@ export const LayoutContainer = () => {
     }, []);
 
     useEffect(() => {
-        //console.log('useEffect @ LayoutContainer window.innerWidth', window.innerWidth);
         const handleResize = () => {
-          setWindowWidth(window.innerWidth);
+            setWindowWidth(window.innerWidth);
         };
-    
+
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, [partnerType]);
 
     useEffect(() => {
-        //console.log('useEffect @ LayoutContainer adminRedirect', adminRedirect, partnerId, partnerType);
         if (adminRedirect) {
-          localStorage.setItem('isInternalUser', 'true');
-          //console.log('adminRedirect @ LayoutContainer', adminRedirect, partnerId, partnerType);
-          postAdminRedirect(adminRedirect)
-            .then((res) => {
-              storeInitData(res);
-              mapPartnerInfoToStore(res);
-              setIsLogin(true);
-              identifyUser(res.email);
-    
-              if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
-                queryClient
-                  .fetchQuery({
-                    queryKey: ['tutorialStatus', res.partnerId],
-                    queryFn: () => getTutorialStatus(res.partnerId),
-                    staleTime: 1000 * 60 * 1,
-                    gcTime: 1000 * 60 * 2,
-                  })
-                  .then((res) => {
-                    const stepsArray = Object.values(res.steps || {});
-                    const progress = Math.round(
-                      (stepsArray.filter((step: any) => step.status === 'completed').length /
-                        stepsArray.length) *
-                        100,
-                    );
-                    if (progress === 100 && res.stepUpdate === false) {
-                      navigate('/home');
+            localStorage.setItem('isInternalUser', 'true');
+            postAdminRedirect(adminRedirect)
+                .then((res) => {
+                    storeInitData(res);
+                    mapPartnerInfoToStore(res);
+                    setIsLogin(true);
+                    identifyUser(res.email);
+
+                    if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
+                        queryClient
+                            .fetchQuery({
+                                queryKey: ['tutorialStatus', res.partnerId],
+                                queryFn: () => getTutorialStatus(res.partnerId),
+                                staleTime: 1000 * 60 * 1,
+                                gcTime: 1000 * 60 * 2,
+                            })
+                            .then((res) => {
+                                const stepsArray = Object.values(res.steps || {});
+                                const progress = Math.round(
+                                    (stepsArray.filter((step: any) => step.status === 'completed').length /
+                                        stepsArray.length) *
+                                    100,
+                                );
+                                if (progress === 100 && res.stepUpdate === false) {
+                                    navigate('/home');
+                                } else {
+                                    navigate('/home/tutorial');
+                                }
+                            });
                     } else {
-                      navigate('/home/tutorial');
+                        navigate('/home');
                     }
-                  });
-              } else {
-                navigate('/home');
-              }
-            })
-            .catch((error) => console.log('error @ LayoutContainer', error));
+                })
+                .catch((error) => console.log('error @ LayoutContainer', error));
         } else if (partnerId) {
-          //console.log('partnerId @ LayoutContainer else if', partnerId);
-          setIsLogin(true);
-          const userEmail = sessionStorage.getItem('email');
-          identifyUser(userEmail);
+            setIsLogin(true);
+            const userEmail = sessionStorage.getItem('email');
+            identifyUser(userEmail);
         } else {
-            //console.log('partnerId @ LayoutContainer else', partnerId);
-        //   navigate('/login');
-          identifyUser(null);
+            navigate('/login');
+            identifyUser(null);
         }
-      }, []);
+    }, []);
 
     return (
         <>
             <div className={style.Layout__Background}>
                 <div className={style.Layout__Wrap}>
-                    <SideNavContainer 
+                    <SideNavContainer
                         currentPage={currentPage}
                         modalPosition={modalPosition}
                         tutorialMenuRef={tutorialMenuRef}
