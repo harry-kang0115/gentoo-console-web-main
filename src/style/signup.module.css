@@ -1,5 +1,14 @@
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
 .Signup__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   background: #ffffff;
   display: flex;
@@ -10,6 +19,7 @@
 }
 .Signup__Wrap {
   width: 472px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -24,8 +34,15 @@
   align-items: center;
   justify-content: center;
 }
+.Signup__Header__Top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .Signup__InputSection {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -35,6 +52,7 @@
 }
 .Signup__Privacy {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -49,6 +67,7 @@
 }
 .Signup__InputComp {
   width: 360px;
+  height: -moz-fit-content;
   height: fit-content;
   min-height: 70px;
   display: flex;
@@ -166,6 +185,7 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
+  margin-right: 2px;
 }
 .SignupV2__InputSection {
   width: 100%;
@@ -187,14 +207,29 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 19px;
-  transition: border-color 0.2s ease;
+  outline: none;
 }
 .SignupV2__Input:focus {
   outline: none;
-  border-color: #222222;
+  border-color: #efefef;
+}
+.SignupV2__Input::-moz-placeholder {
+  color: #c0c0c0;
 }
 .SignupV2__Input::placeholder {
   color: #c0c0c0;
+}
+.SignupV2__Input__error {
+  border-color: #ff5555;
+}
+.SignupV2__Input__error:focus {
+  border-color: #ff5555;
+}
+.SignupV2__Input__success {
+  border-color: #0cbd48;
+}
+.SignupV2__Input__success:focus {
+  border-color: #0cbd48;
 }
 .SignupV2__Button, .SignupV2__Button__disabled, .SignupV2__Button__active {
   width: 100%;
@@ -215,7 +250,7 @@
   background: #103b9c;
 }
 .SignupV2__Button__disabled {
-  background: #efefef;
+  background: #AAB8ED;
   color: #999999;
   cursor: not-allowed;
 }
@@ -226,6 +261,7 @@
   gap: 12px;
 }
 .SignupV2__SkipButton {
+  width: -moz-fit-content;
   width: fit-content;
   height: 40px;
   padding: 0;
@@ -242,5 +278,23 @@
 .SignupV2__SkipButton:hover {
   background: #f6f6f6;
 }
-
-/*# sourceMappingURL=signup.module.css.map */
+.SignupV2__ErrorMsg {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+.SignupV2__HelperMsg {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 8px;
+  margin-left: 4px;
+}
+.SignupV2__IconMsg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}/*# sourceMappingURL=signup.module.css.map */
