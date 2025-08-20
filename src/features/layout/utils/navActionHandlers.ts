@@ -9,6 +9,7 @@ export type NavItem = {
     accessLevel: number;
     exceptPartnerType: string[];
     action?: NavAction;
+    child?: any[];
 }
 
 export type HandlerContext = {

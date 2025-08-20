@@ -21,7 +21,7 @@ const Insights = () => {
     );
     const [endDate, setEndDate] = useState(getFormattedDate());
     const [selectedRange, setSelectedRange] = useState(0);      // 0: 추천 상품 분석, 1: 대화 토픽 분석
-    const [isRightSideTabOpen, setIsRightSideTabOpen] = useState(true);
+    const [isRightSideTabOpen, setIsRightSideTabOpen] = useState(false);
     const [pdpProductCurrentOpenRankIdx, setPdpProductCurrentOpenRankIdx] = useState(0);   // 0: not open, other: ranks
 
     const rangeToggleItemList = [

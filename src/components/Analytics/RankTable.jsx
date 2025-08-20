@@ -1,5 +1,5 @@
+import React, { useState } from 'react';
 import style from '../../style/insights.module.css';
-import { useState } from 'react';
 
 const RankTable = (props) => {
     const {
@@ -31,13 +31,13 @@ const RankTable = (props) => {
     }
 
     return (
-        <div className={style.RankTable__Wrap}>
+        <div className={style.RankTable__Wrap} key={featureId}>
             {
                 rankTableList.map((item, index) => (
-                    <>
+                    <React.Fragment key={`${featureId}-rank-${item.rank}`}>
                     <div 
                         className={`${currentOpenRankIdx === item.rank ? style.RankTable__Item__open : style.RankTable__Item__closed}`} 
-                        key={index}
+                        key={`${featureId}-item-${item.rank}`}
                         onClick={() => handleOpenRank(item.rank)}
                     >
                         <div className={style.RankTable__Item__Column}>
@@ -69,7 +69,7 @@ const RankTable = (props) => {
                                         openRankDetail?.agentSummary?.map((summary, index) => (
                                             <div 
                                                 className={style.RankTable__OpenDetail__Clickable} 
-                                                key={index}
+                                                key={`${featureId}-clickable-${item.rank}-${index}`}
                                                 onClick={() => handleViewDetailedDialogues(item.rank, summary.id)}
                                             >
                                                 <p className='h7 fc-white'>{summary.summary}</p> 
@@ -89,7 +89,10 @@ const RankTable = (props) => {
                                     <div className={style.RankTable__OpenDetail__SummaryWrap}>
                                     {
                                         openRankDetail?.agentSummary?.map((summary, index) => (
-                                            <div className={style.RankTable__OpenDetail__NonClickable} key={index}>
+                                            <div 
+                                                className={style.RankTable__OpenDetail__NonClickable} 
+                                                key={`${featureId}-nonClickable-${item.rank}-${index}`}
+                                            >
                                                 <p className='h7 fc-gray-800'>{summary.suggestion}</p> 
                                             </div>
                                         ))
@@ -99,7 +102,7 @@ const RankTable = (props) => {
                             </div>
                         )
                     }
-                    </>
+                    </React.Fragment>
                 ))
             }
         </div>

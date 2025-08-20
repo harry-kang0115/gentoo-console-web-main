@@ -1,17 +1,10 @@
 import { useState } from 'react';
 import style from '../../style/insights.module.css';
-import anlStyle from '../../style/analytics.module.scss';
 import DateRangePicker from '../Units/DateRangePicker';
 import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
-import { Toggle } from '../Units/Toggle';
-import Prep from '../Prep';
 import { CustomTooltip } from '../Units/CustomTooltip';
-import DialogueSummaryList from './DialogueSummaryList';
-import DialogueDetailList from './DialogueDetailList';
-import { useDialogueDetailsQuery } from '../../apis/services/queries/analyticsQueries';
-import { useDialogueSummariesInfiniteQuery } from '../../apis/services/queries/analyticsQueries';
-import RankTable from './RankTable';
+import RankAccordion from './RankAccordion';
 
 const InsightsTest = () => {
     const { t } = useTranslation();
@@ -20,18 +13,19 @@ const InsightsTest = () => {
         getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000),
     );
     const [endDate, setEndDate] = useState(getFormattedDate());
-    const [selectedRange, setSelectedRange] = useState(0);      // 0: 추천 상품 분석, 1: 대화 토픽 분석
-    const [isRightSideTabOpen, setIsRightSideTabOpen] = useState(true);
-    const [pdpProductCurrentOpenRankIdx, setPdpProductCurrentOpenRankIdx] = useState(0);   // 0: not open, other: ranks
+    const [selectedTab, setSelectedTab] = useState(0);   // 0: pdpProduct, 1: popularProduct, 2: tbc
 
-    const rangeToggleItemList = [
+    const tabItemList = [
         {
             id: 0,
-            name: t('insights.rangeToggleItem.product'),
+            name: t('insights.pdpProduct.title'),
+            tooltip: t('insights.pdpProduct.tooltip'),
         },
+        
         {
             id: 1,
-            name: t('insights.rangeToggleItem.topic'),
+            name: t('insights.popularProduct.title'),
+            tooltip: t('insights.popularProduct.tooltip'),
         },
     ]
 
@@ -101,110 +95,18 @@ const InsightsTest = () => {
         }
     }
 
-    const getRightSideTabDialogues = (featureId, itemRank, summaryId) => {
-        return [
-            {}
-        ]
-    }
-
     // helper functions
     const handleDownload = () => {
         console.log('download');
     }
 
-    const handleCloseRightSideTab = () => {
-        setIsRightSideTabOpen(false);
-    };
+    const handleTabClick = (id) => {
+        setSelectedTab(id);
+    }
 
-    // dummy query data from analytics for now;
-    const FILTER_OPTIONS = [
-        { title: t('analytics.all'), value: 'all' },
-        { title: t('analytics.recommendedProductClick'), value: 'onlyClickedItem' },
-        { title: t('analytics.recommendedProductClickTip'), value: 'onlyPdpItem' },
-      ];
-
-    const [isOnlyClickedItem, setIsOnlyClickedItem] = useState(false);
-    const [isOnlyPdp, setIsOnlyPdp] = useState(false);
-    const [searchKeyword, setSearchKeyword] = useState('');
-    const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(0);
-
-    const {
-        data: dialogueSummaries,
-        fetchNextPage,
-        hasNextPage,
-        isLoading: isDialogueSummariesLoading,
-        isError: isDialogueSummariesError,
-      } = useDialogueSummariesInfiniteQuery({
-        shopId,
-        startDate,
-        endDate,
-        searchKeyword,
-        isOnlyClickedItem,
-        isOnlyPdp,
-      });
-    
-      const dialogueList = dialogueSummaries?.dialogues;
-      const totalCount = dialogueSummaries?.totalCount;
-      const selectedDialogueId = dialogueList?.[selectedDialogueIndex]?.dialogueId;
-    
-      const {
-        data: dialogueDetails,
-        isLoading: isDialogueDetailsLoading,
-        isSuccess: isDialogueDetailsSuccess,
-        isError: isDialogueDetailsError,
-      } = useDialogueDetailsQuery({
-        selectedDialogueId,
-        shopId,
-      });
-      const dialogueDetailsList = dialogueDetails?.details;
-      const dialogueDetailsCount = dialogueDetails?.totalCount;
-
-    const handleDialogueClick = (index) => {
-        setSelectedDialogueIndex(index);
-    };
-    // end of dummy query data from analytics for now;
 
     return (
         <div className={style.Insights__Container}>
-            {/* right side tab */}
-            {isRightSideTabOpen && (
-                <>
-                <div className={style.Insights__RightSideTab__DimBg} />
-                <div className={style.Insights__RightSideTab}>
-                    <div className='spacing-16'/>
-                    <div className={style.Insights__RightSideTab__Header}>
-                        <p className='h4 fc-gray-800'>[AAABB 상품] 은 언제 재입고 될까?</p>
-                        <div 
-                            className={style.Insights__RightSideTab__CloseBtn}
-                            onClick={handleCloseRightSideTab}
-                        >
-                            <img src='/img/units/close.png' width={16} height={16} alt='icon-close' />
-                        </div>
-                    </div>
-                    <div className='spacing-24' />
-                    {/* placeholder for now */}
-                    <div className={anlStyle.Analytics__Dialogues__Container}>
-                        <DialogueSummaryList
-                            dialogueList={dialogueList}
-                            totalCount={totalCount}
-                            selectedDialogueIndex={selectedDialogueIndex}
-                            handleDialogueClick={handleDialogueClick}
-                            t={t}
-                            isLoading={isDialogueSummariesLoading}
-                            fetchNextPage={fetchNextPage}
-                            hasNextPage={hasNextPage}
-                        />
-                        <DialogueDetailList
-                            dialogueDetailsList={dialogueDetailsList}
-                            dialogueDetailsCount={dialogueDetailsCount}
-                            isLoading={isDialogueDetailsLoading}
-                            isSuccess={isDialogueDetailsSuccess}
-                            t={t}
-                        />
-                    </div>
-                </div>
-                </>
-            )}
             <div className={style.Insights__ControlPanel}>
                 <div className={style.Insights__ControlPanel__Wrapper}>
                     <div className={style.Insights__ControlPanel__Date}>
@@ -217,16 +119,6 @@ const InsightsTest = () => {
                             setEndDate={setEndDate}
                         />
                     </div>
-                    <div className='spacing-24' />
-                    <div className={style.Insights__ControlPanel__Channel}>
-                        <p className='h6 fc-gray-600'>{t('insights.rangeToggle')}</p>
-                        <div className='spacing-8' />
-                        <Toggle 
-                            itemList={rangeToggleItemList}
-                            selectedItemId={selectedRange}
-                            setSelectedItemId={setSelectedRange}
-                        />
-                    </div>
                 </div>
                 <div 
                     className={style.Insights__ControlPanel__DownloadCta} 
@@ -237,54 +129,30 @@ const InsightsTest = () => {
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
                 </div>
             </div>
+            <div className='spacing-56' />
+            <div className={style.Insights__Tab__Container}>
+                <div className={style.Insights__Tab__Wrap}>
+                    {
+                        tabItemList.map((item, index) => (
+                            <div 
+                                className={selectedTab === item.id ? style.Insights__Tab__Item__selected : style.Insights__Tab__Item__unselected} 
+                                key={index}
+                                onClick={() => handleTabClick(item.id)}
+                            >
+                                <p className={selectedTab === item.id ? 'h10 fc-gray-600' : 'h10 fc-gray-500'}>{item.name}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
             <div className='spacing-24' />
             <div className={style.Insights__ContentsWrap}>
-                {
-                    selectedRange === 0 ? (
-                        <>
-                        <div className={style.Insights__Content__Container}>
-                            <div className={style.Insights__Content__Header}>
-                                <p className='h4 fc-gray-800'>{t('insights.popularProduct.title')}</p>
-                                <CustomTooltip tipText={t('insights.popularProduct.tooltip')} />
-                            </div>
-                        </div>
-                        <div className='spacing-24' />
-                        <div className={style.Insights__Content__Container}>
-                            <div className={style.Insights__Content__Header}>
-                                <p className='h4 fc-gray-800'>{t('insights.pdpProduct.title')}</p>
-                                <CustomTooltip tipText={t('insights.pdpProduct.tooltip')} />
-                            </div>
-                            <div className='spacing-24' />
-                            <div className={style.Insights__TableHeader}>
-                                {
-                                    ['상품 순위', '상품명', '문의 유저 수', '문의 대화 수'].map((key, index) => (
-                                        <div className={style.Insights__TableHeader__Item} key={index}>
-                                            <p className='h10 fc-gray-800'>{key}</p>
-                                        </div>
-                                    ))
-                                }
-                            </div>
-                            <RankTable 
-                                featureId={'pdpProduct'}
-                                rankTableList={pdpProductRankTableList}
-                                currentOpenRankIdx={pdpProductCurrentOpenRankIdx} // 0, 1~10
-                                setCurrentOpenRankIdx={setPdpProductCurrentOpenRankIdx}
-                                getOpenRankDetail={getPdpProductRankDetail}
-                                getRightSideTabDialogues={getRightSideTabDialogues}
-                                isRightSideTabOpen={isRightSideTabOpen}
-                                setIsRightSideTabOpen={setIsRightSideTabOpen}
-                                t={t}
-                            />
-                        </div>
-                        </>
-                    ) : (
-                        <Prep 
-                            bigText={t('insights.prep.bigText')}
-                            smallText={t('insights.prep.smallText')}
-                            betaBtn={false}
-                        />  
-                    )
-                }
+                <div className={style.Insights__Content__Header}>
+                    <p className='h4 fc-gray-800'>{tabItemList[selectedTab].name}</p>
+                    <CustomTooltip tipText={tabItemList[selectedTab].tooltip} />
+                </div>
+                <div className='spacing-8' />
+                <RankAccordion />
             </div>
         </div>
     );
