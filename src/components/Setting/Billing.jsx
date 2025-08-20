@@ -219,7 +219,12 @@ const Billing = () => {
                 <p className='h6 fc-gray-600'>{t('settings.billing.myPlan')}</p>
                 <div className='spacing-8' />
                 <div className={style.Billing__UsagePlan__PlanName}>
-                  <p className='h3 fc-gray-800'>{planName}</p>
+                  <p className='h3 fc-gray-800'>
+                    {planName
+                      .split('_')
+                      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+                      .join(' ')}
+                  </p>
                   <div className='spacing-8' />
                   {accessLevel !== '0' && (
                     <div className={style.Billing__UsagePlan__PlanBadge}>
