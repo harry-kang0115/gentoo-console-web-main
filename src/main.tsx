@@ -3,7 +3,6 @@ import { PostHogProvider } from 'posthog-js/react';
 import './style/global.css';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
-import DesignMode from './components/Agent/DesignMode.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
 import Insights from './components/Analytics/Insights.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
@@ -15,7 +14,6 @@ import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
 import DeployPreview from './pages/DeployPreview.jsx';
 import Login from './pages/Login.jsx';
-import Main from './pages/Main.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
 import SignupV2 from './components/Signup/SignupV2.jsx';
@@ -24,11 +22,12 @@ import reportWebVitals from './reportWebVitals.js';
 import Usage from './components/Setting/Usage.jsx';
 import TanStackQueryProvider from './context/TanStackQueryProvider.jsx';
 import RedirectShopify from './pages/RedirectShopify.jsx';
-import TutorialPage from './components/Tutorial/TutorialPage.jsx';
 import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
-import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
+import { LayoutContainer } from '@/features/layout/containers/LayoutContainer';
+import { TutorialContainer } from '@/features/tutorial/containers/TutorialContainer';
+import { DesignModeContainer } from './features/designMode/containers/DesignModeContainer';
 import InsightsTest from './components/Analytics/InsightsTest';
 
 Sentry.init({
@@ -46,7 +45,7 @@ const routes = [
   },
   {
     path: 'home',
-    element: <Main />,
+    element: <LayoutContainer />,
     children: [
       {
         path: '',
@@ -58,7 +57,7 @@ const routes = [
       },
       {
         path: 'agent/custom',
-        element: <DesignMode />,
+        element: <DesignModeContainer />,
       },
       {
         path: 'analytics/conversations',
@@ -74,7 +73,7 @@ const routes = [
       },
       {
         path: 'tutorial',
-        element: <TutorialPage />,
+        element: <TutorialContainer />,
       },
     ],
   },
@@ -136,32 +135,6 @@ const routes = [
     path: 'shopify-redirect',
     element: <RedirectShopify />,
   },
-  {
-    path: 'test',
-    element: <LayoutContainer />,
-    children: [
-      {
-        path: '',
-        element: <AgentBuilder />,
-      },
-      {
-        path: 'dashboard',
-        element: <Dashboard />,
-      },
-      {
-        path: 'agent/custom',
-        element: <DesignMode />,
-      },
-      {
-        path: 'analytics',
-        element: <Analytics />,
-      },
-      {
-        path: 'tutorial',
-        element: <TutorialPage />,
-      },
-    ],
-  }
 ];
 
 const router = createBrowserRouter(routes);

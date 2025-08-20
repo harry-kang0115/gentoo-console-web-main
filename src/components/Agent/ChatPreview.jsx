@@ -3,22 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { getAccountInfo } from '../../apis/api/auth/api';
 import chatPreviewStyle from '../../style/chatpreview.module.css';
 import CustomPrompt from './GuidelineContainer';
-import Onboarding from '../Units/Onboarding';
 import { useTranslation } from 'react-i18next';
 
 export const ChatPreview = () => {
   const { t } = useTranslation();
-  const isOnboardingDone = JSON.parse(sessionStorage.getItem('onboard'));
   const [externalKey, setExternalKey] = useState('');
-  const [isOnboardingEnable, setIsOnboardingEnable] = useState(isOnboardingDone); // 추후 결제 완료 state에 따라 TF 분기 필요
   const [networkLog, setNetworkLog] = useState([]);
   const navigate = useNavigate();
   const mode = sessionStorage.getItem('mode');
 
-  if (isOnboardingDone === null) {
-    sessionStorage.setItem('onboard', true);
-    setIsOnboardingEnable(true);
-  }
   const partnerId = sessionStorage.getItem('ptid');
   const chatbotId = sessionStorage.getItem('cbid');
   const partnerType = sessionStorage.getItem('ptt');
@@ -63,8 +56,10 @@ export const ChatPreview = () => {
         setExternalKey(partnerId);
       }
     };
-    updateExternalKey();
-  }, []);
+    if (partnerId) {
+      updateExternalKey();
+    }
+  }, [partnerId]);
 
   useEffect(() => {
     if (logRef.current) {
@@ -158,9 +153,6 @@ export const ChatPreview = () => {
         flexDirection: 'row',
       }}
     >
-      {isOnboardingEnable && !isDeployed && (
-        <Onboarding setIsOnboardingEnable={setIsOnboardingEnable} />
-      )}
       <div className={chatPreviewStyle.AgentToggle__Container}>
         {!isPromptVisible && (
           <div className={chatPreviewStyle.AgentToggle__Wrap}>

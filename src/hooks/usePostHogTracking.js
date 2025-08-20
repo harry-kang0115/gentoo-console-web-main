@@ -57,7 +57,7 @@ export const USER_PROPERTIES = {
 };
 
 // 평소에는 true로 두고, 개발 중 로깅이 너무 많을 때 false로 변경
-const ENABLE_TRACKING_IN_DEV = true; // 개발자가 제어하는 플래그
+const ENABLE_TRACKING_IN_DEV = false; // 개발자가 제어하는 플래그
 
 export const usePostHogTracking = () => {
   const posthog = usePostHog();

@@ -1,0 +1,898 @@
+@use '../../../style/guideVar.scss' as *;
+
+.AgentCustom {
+    &__Container {
+        width: 100%;
+        height: fit-content;
+        min-height: 100%;
+        background: $color-white;
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+
+        &__mobile {
+            @extend .AgentCustom__Container;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 100%;
+        }
+    }
+    
+    &__Wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    &__Left {
+        min-width: 455px;
+        height: 791px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    &__Right {
+        width: 100%;
+        max-width: 529px;
+        min-width: 0;
+        height: fit-content;
+        border-radius: 10px;
+        overflow: visible;
+        position: relative;
+    }
+
+    &__Hr {
+        width: 100%;
+        border: 1px solid $color-gray-200;
+    }
+
+    &__ButtonWrap {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        justify-content: flex-end;
+
+        &__col {
+            @extend .AgentCustom__ButtonWrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        &__betaFeatures {
+            @extend .AgentCustom__ButtonWrap;
+            padding: $spacing48 0 $spacing12 0;
+        }
+    }
+
+    &__Button {
+        width: fit-content;
+        height: fit-content;
+        padding: $spacing12 20px;
+        background: $color-prim-800;
+        border: none;
+        border-radius: 10px;
+
+        &__Inactive {
+            @extend .AgentCustom__Button;
+            background: $color-gray-200;
+            cursor: not-allowed;
+
+            p {
+                color: $color-gray-500;
+            }
+        }
+    }
+}
+
+.Preview {
+    &__Container {
+        width: 455px;
+        min-width: 375px;
+        height: 100%;
+        background: $color-gray-200;
+        border-radius: 20px;
+        padding: 56px $spacing40;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+    }
+
+    &__Wrap {
+        width: 375px;
+        height: 679px;
+        background: $color-white;
+        border-radius: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    &__Header {
+        width: 100%;
+        height: 44px;
+        background: $color-white;
+    }
+
+    &__Display {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: $color-white;
+        position: relative;
+        z-index: 5;
+
+        &__Divider {
+            width: 100%;
+            height: 6px;
+            background: $color-gray-200;
+            border-bottom: 1px solid $color-gray-300;
+        }
+
+        &__Contents {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__Fold {
+            width: 100%;
+            padding: 0 $spacing16 $spacing4 $spacing16;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        &__IndicatorWrap {
+            width: 100%;
+            padding: 6px 140px 12px 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    &__Contents {
+        width: 100%;
+        height: auto;
+        flex-grow: 1;
+        background: $color-white;
+        padding: $spacing16;
+        padding-bottom: 0;
+        position: relative;
+    }
+
+    &__Bottom {
+        width: 100%;
+        background: $color-white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__GreetingWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__Greeting {
+        width: 100%;
+        display: flex;
+        align-items: start;
+    }
+
+    &__BubbleWrap {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__Bubble {
+        &__bot {
+            width: fit-content;
+            background: $color-gray-200;
+            border-radius: 10px;
+            padding: $spacing12 $spacing14;
+
+            &__followUp {
+                @extend .Preview__Bubble__bot;
+                width: 238px;
+            }
+        }
+
+        &__userWrap {
+            display: flex;
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+        &__user {
+            width: fit-content;
+            background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+            border-radius: 10px;
+            padding: $spacing12 $spacing14;
+
+            p {
+                color: $color-white;
+            }
+
+        }
+    }
+
+    &__ExampleContainer {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        &::-webkit-scrollbar {
+            height: 0px;
+        }
+    }
+
+    &__ExampleWrap {
+        width: fit-content;
+        padding: 0 $spacing16 15px $spacing16;
+        gap: $spacing8;
+        display: flex;
+    }
+
+    &__Example {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorCode-2-r), var(--colorCode-2-g), var(--colorCode-2-b), var(--colorCode-2-a));
+        border-radius: 99px;
+        padding: 6px 14px;
+        cursor: pointer;
+
+        p {
+            color: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+            text-wrap: nowrap;
+        }
+
+        &:hover {
+            background: rgba(var(--colorCode-1-r), var(--colorCode-1-g), var(--colorCode-1-b), var(--colorCode-1-a));
+        }
+    }
+
+    &__InputContainer {
+        width: 100%;
+        padding: $spacing8 $spacing16;
+    }
+
+    &__InputWrap {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    &__Input {
+        width: 100%;
+        height: 44px;
+        background: $color-gray-100;
+        border-radius: 10px;
+        padding: $spacing8 $spacing16;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__FloatingButton {
+        width: 94px;
+        height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+    }
+}
+
+.CustomSet {
+    &__Container {
+        width: 100%;
+        min-width: 0;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: flex-start;
+        position: relative;
+    }
+
+    &__Title {
+        display: flex;
+        align-items: center;
+        gap: $spacing4;
+    }
+
+    &__LogoInput {
+        &__ImgWrap {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+        }
+
+        &__Img {
+            width: 32px;
+            height: 32px;
+            position: absolute;
+            bottom: 2px;
+            left: 48px;
+        }
+
+        &__AvatarPicker {
+            position: absolute;
+            display: flex;
+            top: 88px;
+            left: 0;
+            width: 350px;
+            min-width: 350px;
+            max-width: 350px;
+            height: 92px;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            background: $color-white;
+            padding: $spacing16 $spacing16 5px $spacing16;
+            align-items: center;
+            justify-content: flex-start;
+            border-radius: 16px;
+            box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+            z-index: 2;
+            cursor: default;
+
+            &::-webkit-scrollbar {
+                height: 11px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                border: 2px solid $color-white;
+                background: $color-gray-300;
+                border-radius: 6px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+                margin: 0 $spacing16;
+            }
+        }
+
+        &__AvatarPickerClose {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            cursor: default;
+        }
+
+        &__AvatarItems {
+            width: fit-content;
+            display: flex;
+            flex-shrink: 0;
+            gap: $spacing12;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__AvatarItem {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: $color-white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+
+            &__default {
+                @extend .CustomSet__LogoInput__AvatarItem;
+                border: 2px solid $color-gray-200;
+                box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+
+                &:hover {
+                    border: 2px solid $color-gray-400;
+                    box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+                }
+            }
+
+            &__selected {
+                @extend .CustomSet__LogoInput__AvatarItem;
+                border: 2px solid $color-prim-800;
+                box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+            }
+        }
+    }
+
+    &__TextInputWrap {
+        width: 100%;
+        padding-right: 36px;
+    }
+
+    &__TextInput {
+        width: 100%;
+        height: 49px;
+        background: $color-gray-100;
+        border: 2px solid $color-gray-300;
+        border-radius: 10px;
+        padding: 0 $spacing16;
+        font-family: 'Pretendard', Arial, sans-serif;
+        color: $color-gray-800;
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 19px;
+    }
+
+    &__TextFilterWrap {
+        width: 100%;
+        padding-right: 32px;
+    }
+
+    &__TextFilter {
+        width: 100%;
+        height: 42px;
+        background: #f6f6f6;
+        border: 2px solid #e1e1e1;
+        border-radius: 10px;
+        padding: 0 16px;
+        font-family: "Pretendard", Arial, sans-serif;
+        color: #222222;
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 19px;
+      }
+
+    &__CrsTypeScrollWrap {
+        width: 100%;
+        overflow: hidden;
+        height: fit-content;
+        padding-right: 36px;
+    }
+
+    &__CrsTypeScroll {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        &::-webkit-scrollbar {
+            height: 11px;
+            width: calc(100% - 32px);
+            margin: 0 16px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border: 2px solid $color-white;
+            background: $color-gray-300;
+            border-radius: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    }
+
+    &__CrsTypeItems {
+        width: fit-content;
+        display: flex;
+        flex-direction: row;
+        flex-shrink: 0;
+    }
+
+    &__CrsTypeItem {
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    &__CrsType {
+        width: 146px;
+        height: 162px;
+        background: $color-gray-100;
+        border: 2px solid $color-gray-300;
+        border-radius: 10px;
+        cursor: pointer;
+
+        &__NameWrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: $spacing4;
+        }
+
+        &__single {
+            @extend .CustomSet__CrsType;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__horizontal {
+            @extend .CustomSet__CrsType;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__vertical {
+            @extend .CustomSet__CrsType;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__activate {
+            background: $color-prim-100;
+            border: 2px solid $color-prim-800;
+        }
+    }
+
+    &__RadioWrapVert {
+        width: 100%;
+        max-width: 436px;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing16;
+    }
+
+    &__ColorInput {
+        width: 90px;
+        height: 54px;
+        background: $color-gray-100;
+        border: 2px solid $color-gray-300;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: $spacing8;
+        cursor: pointer;
+
+        &__Wrap {
+            display: flex;
+            gap: $spacing12;
+            position: relative;
+        }
+
+        &__Block {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing2;
+            position: static;
+        }
+
+        &__NameWrap {
+            display: flex;
+            align-items: center;
+            justify-content: start;
+        }
+
+        &__Circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+        }
+
+        &__active {
+            @extend .CustomSet__ColorInput;
+            border: 2px solid $color-prim-800;
+        }
+
+        &__PickerWrap {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            z-index: 2;
+            box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+            border-radius: 0 0 10px 10px;
+        }
+
+        &__PickerClose {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+        }
+    }
+
+    &__ExInput {
+
+        &__Wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        &__ExList {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing8;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        &__InputFieldGuide {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: flex-start;
+            flex: 1 0 0;
+        }
+
+        &__ExWrap {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            flex: 1 0 0;
+        }
+
+        &__ExBox {
+            display: flex;
+            width: 100%;
+            padding: 10px $spacing16;
+            align-items: center;
+            align-self: stretch;
+            border-radius: 10px;
+            background: $color-gray-100;
+            gap: $spacing8;
+
+            &__default {
+                @extend .CustomSet__ExInput__ExBox;
+                border: 2px solid $color-gray-300;
+
+                &:focus-within {
+                    border: 2px solid $color-prim-800;
+                }
+            }
+
+            &__error {
+                @extend .CustomSet__ExInput__ExBox;
+                border: 2px solid $color-warning;
+            }
+        }
+
+        &__ExIndex {
+            display: flex;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: $color-gray-300;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &__ExTextWrap {
+            display: flex;
+            align-items: center;
+            height: fit-content;
+            flex: 1 0 0;
+            cursor: default;
+        }
+
+        &__ExText {
+            flex: 1 0 0;
+            align-self: stretch;
+            white-space: normal;
+            width: 100%;
+            resize: none;
+            padding: 4.5px;
+            box-sizing: border-box;
+            background: $color-gray-100;
+            border: none;
+            outline: none;
+            min-height: 28px;
+            height: 28px;
+            overflow: hidden;
+        }
+
+        &__ExRemove {
+            display: flex;
+            width: 28px;
+            height: 28px;
+            justify-content: center;
+            align-items: center;
+            background: $color-white;
+        }
+
+        &__ExGuide {
+            display: flex;
+            align-items: center;
+        }
+
+        &__padding {
+            width: 28px;
+        }
+
+        &__AddBtnWrap {
+            display: flex;
+            padding-right: 36px;
+            align-items: flex-start;
+            align-self: stretch;
+        }
+
+        &__AddBtn {
+            display: flex;
+            width: 100%;
+            padding: $spacing12 0;
+            border: 2px solid $color-gray-300;
+            border-radius: 10px;
+            justify-content: center;
+            align-items: center;
+            align-self: stretch;
+            cursor: pointer;
+
+            &__default {
+                @extend .CustomSet__ExInput__AddBtn;
+                background: $color-white;
+            }
+
+            &__disabled {
+                @extend .CustomSet__ExInput__AddBtn;
+                cursor: default;
+                background: $color-gray-300;
+            }
+        }
+
+        &__ErrorWrap {
+            display: flex;
+            width: 300px;
+            height: 14px;
+            align-items: flex-start;
+        }
+    }
+}
+
+.CustomRange {
+
+    &__Container {
+        width: 100%;
+        display: flex;
+        height: 29px;
+        align-items: center;
+    }
+
+    &__Label {
+        min-width: 26px;
+    }
+
+    &__RangeWrap {
+        width: 100%;
+        position: relative;
+    }
+
+    &__Input {
+        width: 100%;
+        height: 10px;
+        background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        z-index: 10;
+
+        // Track styles
+        &::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right,
+                    #73adE5 0%,
+                    #73adE5 var(--range-progress),
+                    $color-gray-300 var(--range-progress),
+                    $color-gray-300 100%);
+            border-radius: 10px;
+        }
+
+        &::-moz-range-track {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right,
+                    #73adE5 0%,
+                    #73adE5 var(--range-progress),
+                    $color-gray-300 var(--range-progress),
+                    $color-gray-300 100%);
+            border-radius: 10px;
+        }
+
+        // Thumb styles
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: $color-white;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+            border-radius: 50%;
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.3s ease;
+        }
+
+        &::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: $color-white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+
+            &::-webkit-slider-runnable-track {
+                background: linear-gradient(to right,
+                        $color-gray-500 0%,
+                        $color-gray-500 var(--range-progress),
+                        $color-gray-400 var(--range-progress),
+                        $color-gray-400 100%);
+            }
+
+            &::-moz-range-track {
+                background: linear-gradient(to right,
+                        $color-gray-500 0%,
+                        $color-gray-500 var(--range-progress),
+                        $color-gray-400 var(--range-progress),
+                        $color-gray-400 100%);
+            }
+
+            &::-webkit-slider-thumb {
+                background: $color-gray-200;
+                cursor: not-allowed;
+            }
+
+            &::-moz-range-thumb {
+                background: $color-gray-200;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+
+
+    &__Tooltip {
+        width: fit-content;
+        height: 22px;
+        position: absolute;
+        top: -30px;
+        left: calc((var(--position-value) / var(--max)) * (var(--input-width) - 24px) + 12px);
+        transform: translateX(-50%);
+        background: $color-gray-700;
+        border-radius: 4px;
+        padding: 4px 6px;
+        z-index: 20;
+    }
+
+    &__MarkerContainer {
+        position: absolute;
+        top: -6px;
+        left: 2px;
+        width: 100%;
+        height: 8px;
+        padding: 0px $spacing12;
+        z-index: 1;
+    }
+
+    &__Marker {
+        width: 0px;
+        height: 8px;
+        border: 1px solid #e1e1e1;
+        position: absolute;
+        top: 0px;
+        left: var(--deployed-position);
+    }
+}
