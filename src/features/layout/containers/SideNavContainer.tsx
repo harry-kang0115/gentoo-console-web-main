@@ -153,7 +153,7 @@ export const SideNavContainer = (props: {
     };
 
     const handleToggleSubMenu = (parentId: string) => {
-        console.log('[DEBUG] parentId', activeSubMenu, parentId);
+        //console.log('[DEBUG] parentId', activeSubMenu, parentId);
         setActiveSubMenu(activeSubMenu === parentId ? null : parentId);
     };
 
