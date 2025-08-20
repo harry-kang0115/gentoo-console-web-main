@@ -1,11 +1,15 @@
 .FloatingCustom__Container {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
 }
 .FloatingCustom__Button, .FloatingCustom__Button__disabled, .FloatingCustom__Button__active {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 16px 24px;
   background: #fff;
@@ -20,7 +24,9 @@
   cursor: default;
 }
 .FloatingCustom__PreviewButton {
+  width: -moz-fit-content;
   width: fit-content;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   align-items: center;
@@ -35,6 +41,7 @@
 }
 .FloatingCustom__FbPos__Container {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   display: flex;
 }
@@ -129,6 +136,4 @@
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-}
-
-/*# sourceMappingURL=floatingCustom.module.css.map */
+}/*# sourceMappingURL=floatingCustom.module.css.map */

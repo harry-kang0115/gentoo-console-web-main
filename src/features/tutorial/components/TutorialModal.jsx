@@ -217,8 +217,8 @@ const TutorialModal = (props) => {
                   {step.stepId === 1 ? (
                     <div className={style.Modal__Tab__Texts}>
                       <p className='h12'>{t(step.stepTitle)}</p>
-                      {(tutorialStatus.steps[0]?.status === 'inProgress' ||
-                        tutorialStatus.steps[0]?.status === 'notStarted') && (
+                      {(tutorialStatus?.steps[0]?.status === 'inProgress' ||
+                        tutorialStatus?.steps[0]?.status === 'notStarted') && (
                         <>
                           <div className='spacing-12' />
                           <div className={style.Tutorial__Menu__ProgressBar}>
@@ -277,8 +277,8 @@ const TutorialModal = (props) => {
                   {step.stepId === 1 ? (
                     <div className={style.Modal__Tab__Texts}>
                       <p className='h12'>{t(step.stepTitle)}</p>
-                      {(tutorialStatus.steps[0]?.status === 'inProgress' ||
-                        tutorialStatus.steps[0]?.status === 'notStarted') && (
+                      {(tutorialStatus?.steps[0]?.status === 'inProgress' ||
+                        tutorialStatus?.steps[0]?.status === 'notStarted') && (
                         <>
                           <div className='spacing-12' />
                           <div className={style.Tutorial__Menu__ProgressBar}>

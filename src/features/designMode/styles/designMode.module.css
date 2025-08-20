@@ -17,6 +17,7 @@
 
 .DesignMode__Wrap {
   width: 100%;
+  height: -moz-fit-content;
   height: fit-content;
   max-width: 1108px;
   min-width: 1010px;
@@ -33,6 +34,4 @@
 .DesignMode__InterfaceSetting {
   width: 100%;
   position: relative;
-}
-
-/*# sourceMappingURL=designMode.module.css.map */
+}/*# sourceMappingURL=designMode.module.css.map */
