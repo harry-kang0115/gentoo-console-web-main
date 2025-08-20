@@ -29,6 +29,7 @@ import { I18nProvider } from './i18n.jsx';
 import { GlobalToastProvider } from './context/GlobalToastProvider.jsx';
 import * as Sentry from '@sentry/react';
 import { LayoutContainer } from '@/features/layout/containers/LayoutContainer.jsx';
+import InsightsTest from './components/Analytics/InsightsTest';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
@@ -66,6 +67,10 @@ const routes = [
       {
         path: 'analytics/insights',
         element: <Insights />,
+      },
+      {
+        path: 'analytics/insights/test',
+        element: <InsightsTest />,
       },
       {
         path: 'tutorial',
