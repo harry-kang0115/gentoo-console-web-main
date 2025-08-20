@@ -1,9 +1,12 @@
 import { TopNavBar } from "../components/TopNavBar";
+import { TOP_NAV_ITEMS } from "../constants/navItems";
+import { useLocation } from "react-router-dom";
 
 export const TopNavBarContainer = (props: { currentPage: string }) => {
-    const { currentPage } = props;
-    
+    const location = useLocation();
+    const currentLocation = TOP_NAV_ITEMS[location.pathname as keyof typeof TOP_NAV_ITEMS];
+
     return (
-        <TopNavBar currentPage={currentPage} />
+        <TopNavBar currentLocation={currentLocation} />
     );
 };

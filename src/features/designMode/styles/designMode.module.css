@@ -1,0 +1,37 @@
+.Modal__Background {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+}
+.Modal__Wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.DesignMode__Wrap {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  max-width: 1108px;
+  min-width: 1010px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32px;
+}
+.DesignMode__Container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.DesignMode__InterfaceSetting {
+  width: 100%;
+  position: relative;
+}/*# sourceMappingURL=designMode.module.css.map */

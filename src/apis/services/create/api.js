@@ -73,7 +73,7 @@ export const updateChatbotInfo = async (partnerId, settings, chatbotId = '37') =
   }
 };
 
-export const generateStartExample = async (partnerId, count = '3') => {
+export const generateStartExample = async (partnerId, count = 3) => {
   try {
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_CHATBOT_ENDPOINT}/start-example/${partnerId}`,

@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getAccountInfo } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
-import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { getTutorialStatus } from '@/features/tutorial/apis/api';
 import { useQueryClient } from '@tanstack/react-query';
-import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { mapPartnerInfoToStore } from '../shared/utils/mapPartnerInfoToStore';
 
 const Transaction = () => {

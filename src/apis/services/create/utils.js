@@ -8,6 +8,5 @@ export const uploadImg = (file, updateSetting) => {
 };
 
 export const is4xxError = (error) => {
-  console.log('error', error, Number(error.response.status) >= 400 && Number(error.response.status) < 500);
   return Number(error.response.status) >= 400 && Number(error.response.status) < 500;
 };
