@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { login, signup } from '../apis/api/auth/api';
 import { storeInitData } from '../apis/services/init';
 import signupStyle from '../style/signup.module.css';
-import { getTutorialStatus } from '../apis/api/tutorial/api';
+import { getTutorialStatus } from '@/features/tutorial/apis/api';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostHogTracking } from '../hooks/usePostHogTracking';
-import { TUTORIAL_PARTNER_TYPES } from '../components/Tutorial/constants/tutorialConfig';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import Toast from '../components/Units/Toast';
 import { conflictErrorCode, notFoundErrorCode, feCustomErrorCode } from '../data/errorCode';
 

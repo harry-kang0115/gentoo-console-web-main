@@ -1,0 +1,752 @@
+.AgentCustom__Container, .AgentCustom__Container__mobile {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  min-height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+}
+.AgentCustom__Container__mobile {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+}
+.AgentCustom__Wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.AgentCustom__Left {
+  min-width: 455px;
+  height: 791px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.AgentCustom__Right {
+  width: 100%;
+  max-width: 529px;
+  min-width: 0;
+  height: -moz-fit-content;
+  height: fit-content;
+  border-radius: 10px;
+  overflow: visible;
+  position: relative;
+}
+.AgentCustom__Hr {
+  width: 100%;
+  border: 1px solid #efefef;
+}
+.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  justify-content: flex-end;
+}
+.AgentCustom__ButtonWrap__col {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+.AgentCustom__ButtonWrap__betaFeatures {
+  padding: 48px 0 12px 0;
+}
+.AgentCustom__Button, .AgentCustom__Button__Inactive {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: 12px 20px;
+  background: #154cca;
+  border: none;
+  border-radius: 10px;
+}
+.AgentCustom__Button__Inactive {
+  background: #efefef;
+  cursor: not-allowed;
+}
+.AgentCustom__Button__Inactive p {
+  color: #999999;
+}
+
+.Preview__Container {
+  width: 455px;
+  min-width: 375px;
+  height: 100%;
+  background: #efefef;
+  border-radius: 20px;
+  padding: 56px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+.Preview__Wrap {
+  width: 375px;
+  height: 679px;
+  background: #ffffff;
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.15);
+}
+.Preview__Header {
+  width: 100%;
+  height: 44px;
+  background: #ffffff;
+}
+.Preview__Display {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  position: relative;
+  z-index: 5;
+}
+.Preview__Display__Divider {
+  width: 100%;
+  height: 6px;
+  background: #efefef;
+  border-bottom: 1px solid #e1e1e1;
+}
+.Preview__Display__Contents {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Preview__Display__Fold {
+  width: 100%;
+  padding: 0 16px 4px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.Preview__Display__IndicatorWrap {
+  width: 100%;
+  padding: 6px 140px 12px 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Preview__Contents {
+  width: 100%;
+  height: auto;
+  flex-grow: 1;
+  background: #ffffff;
+  padding: 16px;
+  padding-bottom: 0;
+  position: relative;
+}
+.Preview__Bottom {
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.Preview__GreetingWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.Preview__Greeting {
+  width: 100%;
+  display: flex;
+  align-items: start;
+}
+.Preview__BubbleWrap {
+  display: flex;
+  flex-direction: column;
+}
+.Preview__Bubble__bot, .Preview__Bubble__bot__followUp {
+  width: -moz-fit-content;
+  width: fit-content;
+  background: #efefef;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.Preview__Bubble__bot__followUp {
+  width: 238px;
+}
+.Preview__Bubble__userWrap {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+.Preview__Bubble__user {
+  width: -moz-fit-content;
+  width: fit-content;
+  background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.Preview__Bubble__user p {
+  color: #ffffff;
+}
+.Preview__ExampleContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.Preview__ExampleContainer::-webkit-scrollbar {
+  height: 0px;
+}
+.Preview__ExampleWrap {
+  width: -moz-fit-content;
+  width: fit-content;
+  padding: 0 16px 15px 16px;
+  gap: 8px;
+  display: flex;
+}
+.Preview__Example {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--colorCode-2-r), var(--colorCode-2-g), var(--colorCode-2-b), var(--colorCode-2-a));
+  border-radius: 99px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.Preview__Example p {
+  color: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
+  text-wrap: nowrap;
+}
+.Preview__Example:hover {
+  background: rgba(var(--colorCode-1-r), var(--colorCode-1-g), var(--colorCode-1-b), var(--colorCode-1-a));
+}
+.Preview__InputContainer {
+  width: 100%;
+  padding: 8px 16px;
+}
+.Preview__InputWrap {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+}
+.Preview__Input {
+  width: 100%;
+  height: 44px;
+  background: #f6f6f6;
+  border-radius: 10px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.Preview__FloatingButton {
+  width: 94px;
+  height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.CustomSet__Container {
+  width: 100%;
+  min-width: 0;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-start;
+  position: relative;
+}
+.CustomSet__Title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.CustomSet__LogoInput__ImgWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
+.CustomSet__LogoInput__Img {
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  bottom: 2px;
+  left: 48px;
+}
+.CustomSet__LogoInput__AvatarPicker {
+  position: absolute;
+  display: flex;
+  top: 88px;
+  left: 0;
+  width: 350px;
+  min-width: 350px;
+  max-width: 350px;
+  height: 92px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  background: #ffffff;
+  padding: 16px 16px 5px 16px;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar {
+  height: 11px;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar-thumb {
+  border: 2px solid #ffffff;
+  background: #e1e1e1;
+  border-radius: 6px;
+}
+.CustomSet__LogoInput__AvatarPicker::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0 16px;
+}
+.CustomSet__LogoInput__AvatarPickerClose {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  cursor: default;
+}
+.CustomSet__LogoInput__AvatarItems {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__LogoInput__AvatarItem, .CustomSet__LogoInput__AvatarItem__selected, .CustomSet__LogoInput__AvatarItem__default {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.CustomSet__LogoInput__AvatarItem__default {
+  border: 2px solid #efefef;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__default:hover {
+  border: 2px solid #c0c0c0;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__LogoInput__AvatarItem__selected {
+  border: 2px solid #154cca;
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15);
+}
+.CustomSet__TextInputWrap {
+  width: 100%;
+  padding-right: 36px;
+}
+.CustomSet__TextInput {
+  width: 100%;
+  height: 49px;
+  background: #f6f6f6;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-family: "Pretendard", Arial, sans-serif;
+  color: #222222;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19px;
+}
+.CustomSet__TextFilterWrap {
+  width: 100%;
+  padding-right: 32px;
+}
+.CustomSet__TextFilter {
+  width: 100%;
+  height: 42px;
+  background: #f6f6f6;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-family: "Pretendard", Arial, sans-serif;
+  color: #222222;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19px;
+}
+.CustomSet__CrsTypeScrollWrap {
+  width: 100%;
+  overflow: hidden;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding-right: 36px;
+}
+.CustomSet__CrsTypeScroll {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.CustomSet__CrsTypeScroll::-webkit-scrollbar {
+  height: 11px;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+}
+.CustomSet__CrsTypeScroll::-webkit-scrollbar-thumb {
+  border: 2px solid #ffffff;
+  background: #e1e1e1;
+  border-radius: 6px;
+}
+.CustomSet__CrsTypeScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.CustomSet__CrsTypeItems {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+}
+.CustomSet__CrsTypeItem {
+  text-align: center;
+  flex-shrink: 0;
+}
+.CustomSet__CrsType, .CustomSet__CrsType__vertical, .CustomSet__CrsType__horizontal, .CustomSet__CrsType__single {
+  width: 146px;
+  height: 162px;
+  background: #f6f6f6;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.CustomSet__CrsType__NameWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.CustomSet__CrsType__single {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__CrsType__horizontal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__CrsType__vertical {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.CustomSet__CrsType__activate {
+  background: #e0e6f3;
+  border: 2px solid #154cca;
+}
+.CustomSet__RadioWrapVert {
+  width: 100%;
+  max-width: 436px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.CustomSet__ColorInput, .CustomSet__ColorInput__active {
+  width: 90px;
+  height: 54px;
+  background: #f6f6f6;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.CustomSet__ColorInput__Wrap {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+.CustomSet__ColorInput__Block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: static;
+}
+.CustomSet__ColorInput__NameWrap {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+.CustomSet__ColorInput__Circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.CustomSet__ColorInput__active {
+  border: 2px solid #154cca;
+}
+.CustomSet__ColorInput__PickerWrap {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  z-index: 2;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 0 0 10px 10px;
+}
+.CustomSet__ColorInput__PickerClose {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+.CustomSet__ExInput__Wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__ExList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__InputFieldGuide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
+.CustomSet__ExInput__ExWrap {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex: 1 0 0;
+}
+.CustomSet__ExInput__ExBox, .CustomSet__ExInput__ExBox__error, .CustomSet__ExInput__ExBox__default {
+  display: flex;
+  width: 100%;
+  padding: 10px 16px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 10px;
+  background: #f6f6f6;
+  gap: 8px;
+}
+.CustomSet__ExInput__ExBox__default {
+  border: 2px solid #e1e1e1;
+}
+.CustomSet__ExInput__ExBox__default:focus-within {
+  border: 2px solid #154cca;
+}
+.CustomSet__ExInput__ExBox__error {
+  border: 2px solid #ff5555;
+}
+.CustomSet__ExInput__ExIndex {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #e1e1e1;
+  justify-content: center;
+  align-items: center;
+}
+.CustomSet__ExInput__ExTextWrap {
+  display: flex;
+  align-items: center;
+  height: -moz-fit-content;
+  height: fit-content;
+  flex: 1 0 0;
+  cursor: default;
+}
+.CustomSet__ExInput__ExText {
+  flex: 1 0 0;
+  align-self: stretch;
+  white-space: normal;
+  width: 100%;
+  resize: none;
+  padding: 4.5px;
+  box-sizing: border-box;
+  background: #f6f6f6;
+  border: none;
+  outline: none;
+  min-height: 28px;
+  height: 28px;
+  overflow: hidden;
+}
+.CustomSet__ExInput__ExRemove {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+}
+.CustomSet__ExInput__ExGuide {
+  display: flex;
+  align-items: center;
+}
+.CustomSet__ExInput__padding {
+  width: 28px;
+}
+.CustomSet__ExInput__AddBtnWrap {
+  display: flex;
+  padding-right: 36px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+.CustomSet__ExInput__AddBtn, .CustomSet__ExInput__AddBtn__disabled, .CustomSet__ExInput__AddBtn__default {
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  cursor: pointer;
+}
+.CustomSet__ExInput__AddBtn__default {
+  background: #ffffff;
+}
+.CustomSet__ExInput__AddBtn__disabled {
+  cursor: default;
+  background: #e1e1e1;
+}
+.CustomSet__ExInput__ErrorWrap {
+  display: flex;
+  width: 300px;
+  height: 14px;
+  align-items: flex-start;
+}
+
+.CustomRange__Container {
+  width: 100%;
+  display: flex;
+  height: 29px;
+  align-items: center;
+}
+.CustomRange__Label {
+  min-width: 26px;
+}
+.CustomRange__RangeWrap {
+  width: 100%;
+  position: relative;
+}
+.CustomRange__Input {
+  width: 100%;
+  height: 10px;
+  background: transparent;
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  z-index: 10;
+}
+.CustomRange__Input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
+  border-radius: 10px;
+}
+.CustomRange__Input::-moz-range-track {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to right, #73adE5 0%, #73adE5 var(--range-progress), #e1e1e1 var(--range-progress), #e1e1e1 100%);
+  border-radius: 10px;
+}
+.CustomRange__Input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -7px;
+  -webkit-transition: transform 0.3s ease;
+  transition: transform 0.3s ease;
+}
+.CustomRange__Input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  -moz-transition: transform 0.3s ease;
+  transition: transform 0.3s ease;
+}
+.CustomRange__Input:disabled {
+  cursor: not-allowed;
+}
+.CustomRange__Input:disabled::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
+}
+.CustomRange__Input:disabled::-moz-range-track {
+  background: linear-gradient(to right, #999999 0%, #999999 var(--range-progress), #c0c0c0 var(--range-progress), #c0c0c0 100%);
+}
+.CustomRange__Input:disabled::-webkit-slider-thumb {
+  background: #efefef;
+  cursor: not-allowed;
+}
+.CustomRange__Input:disabled::-moz-range-thumb {
+  background: #efefef;
+  cursor: not-allowed;
+}
+.CustomRange__Tooltip {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 22px;
+  position: absolute;
+  top: -30px;
+  left: calc(var(--position-value) / var(--max) * (var(--input-width) - 24px) + 12px);
+  transform: translateX(-50%);
+  background: #444444;
+  border-radius: 4px;
+  padding: 4px 6px;
+  z-index: 20;
+}
+.CustomRange__MarkerContainer {
+  position: absolute;
+  top: -6px;
+  left: 2px;
+  width: 100%;
+  height: 8px;
+  padding: 0px 12px;
+  z-index: 1;
+}
+.CustomRange__Marker {
+  width: 0px;
+  height: 8px;
+  border: 1px solid #e1e1e1;
+  position: absolute;
+  top: 0px;
+  left: var(--deployed-position);
+}/*# sourceMappingURL=agentCustom.module.css.map */

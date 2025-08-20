@@ -1,5 +1,5 @@
-import { create, StateCreator } from 'zustand';
-import { devtools } from 'zustand/middleware';
+import { create } from 'zustand';
+import { createJSONStorage, devtools, persist } from 'zustand/middleware';
 
 interface ChatbotStore {
     chatbotInfo: any;
@@ -12,16 +12,19 @@ interface ChatbotStore {
 
 export const useChatbotStore = create<ChatbotStore>()(
     devtools(
-        (set) => ({
-            chatbotInfo: {},
-            setChatbotInfo: (chatbotInfo: any) => set({ chatbotInfo }),
-            chatbotId: '',
-            setChatbotId: (chatbotId: string) => set({ chatbotId }),
-            chatAgent: '',
-            setChatAgent: (chatAgent: string) => set({ chatAgent }),
-        }),
-        {
-            name: 'chatbotStore',
-        },
+        persist(
+            (set) => ({
+                chatbotInfo: {},
+                setChatbotInfo: (chatbotInfo: any) => set({ chatbotInfo }),
+                chatbotId: '',
+                setChatbotId: (chatbotId: string) => set({ chatbotId }),
+                chatAgent: '',
+                setChatAgent: (chatAgent: string) => set({ chatAgent }),
+            }),
+            {
+                name: 'chatbot-store',
+                storage: createJSONStorage(() => sessionStorage),
+            }
+        )
     )
 );

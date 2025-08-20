@@ -6,8 +6,8 @@ import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import signupStyle from '../../style/signup.module.scss';
 import { login, updatePartnerInfo } from '../../apis/api/auth/api';
 import { storeInitData } from '../../apis/services/init';
-import { fetchTutorialStatus } from '../../apis/services/queries/tutorialQueries';
-import { TUTORIAL_PARTNER_TYPES } from '../Tutorial/constants/tutorialConfig';
+import { fetchTutorialStatus } from '@/features/tutorial/queries/tutorialQueries';
+import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { InfoModal } from '../Units/Modal';
 import ReactDOM from 'react-dom';
 

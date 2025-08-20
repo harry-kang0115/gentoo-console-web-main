@@ -4,7 +4,6 @@ import { useBillingStore } from "@shared/store/billingStore";
 import { getAccessLevel } from "@/apis/services/init";
 
 export const mapPartnerInfoToStore = (partnerInfo: any) => {
-    console.log('[DEBUG] mapPartnerInfoToStore partnerInfo: ', partnerInfo);
     usePartnerStore.getState().setPartnerInfo({
         partnerId: partnerInfo.partnerId,
         shopId: partnerInfo.shopId,
@@ -17,11 +16,18 @@ export const mapPartnerInfoToStore = (partnerInfo: any) => {
         shopName: partnerInfo.shopName,
     });
 
-    useChatbotStore.getState().setChatbotInfo({
-        chatbotId: partnerInfo[0]?.chatBotId,
-        chatAgent: partnerInfo[0]?.chatAgent,
+    const chatbotStore = useChatbotStore.getState();
+    // Convert chatBotId to string and handle undefined case
+    const chatbotId = String(partnerInfo.chatBotList[0]?.chatBotId);
+    const chatAgent = partnerInfo.chatBotList[0]?.chatAgent || '';
+    
+    chatbotStore.setChatbotInfo({
+        chatbotId,
+        chatAgent,
     });
-
+    chatbotStore.setChatbotId(chatbotId);
+    chatbotStore.setChatAgent(chatAgent);
+    
     useBillingStore.getState().setBillingInfo({
         planType: partnerInfo.planType,
         planExpirationTime: partnerInfo.planExpirationTime,

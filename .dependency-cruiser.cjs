@@ -11,7 +11,10 @@ module.exports = {
   options: {
     // -------- 범위 & 분석 옵션 --------
     doNotFollow: { path: 'node_modules' },
-    exclude: 'node_modules|\\.test\\.|\\.stories\\.|^src/style|^src/pages|^src/data|^src/i18n',
+    tsConfig: {
+      fileName: './tsconfig.json' // ← alias 추적을 위해 반드시 필요
+    },
+    exclude: 'node_modules|\\.test\\.|\\.stories\\.|^src/i18n\\.|^src/hooks/usePostHogTracking.js|^src/reportWebVitals.js',
     tsPreCompilationDeps: true,
     combinedDependencies: true,          // ✅ options 루트에만
 

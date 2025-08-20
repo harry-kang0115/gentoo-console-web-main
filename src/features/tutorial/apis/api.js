@@ -1,6 +1,6 @@
 import axios from 'axios';
 import * as Sentry from '@sentry/react';
-import { is4xxError } from '../../services/create/utils';
+import { is4xxError } from '@/apis/services/create/utils';
 
 export const getTutorialStatus = async (partnerId) => {
     try {
@@ -69,3 +69,37 @@ export const updateTrainingToastShown = async (partnerId, toastShown) => {
         console.error(`Error while calling updateTrainingToastShown api: ${error}`);
     }
 }
+
+export const fetchTrainType = async (dataId) => {
+    try {
+        const response = await axios.get(
+            `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${dataId}/type`,
+            {
+                params: { dataId },
+                headers: {},
+            },
+        );
+        return response.data;
+    } catch (error) {
+        !is4xxError(error) && Sentry.captureException(error);
+        console.error(`Error while calling fetchTrainType api: ${error}`);
+        return null;
+    }
+};
+
+export const fetchTrainCategoryName = async (dataId) => {
+    try {
+        const response = await axios.get(
+            `${import.meta.env.VITE_API_MAIN_BASE_URL}/data/${dataId}/category-name`,
+            {
+                params: { dataId },
+                headers: {},
+            },
+        );
+        return response.data;
+    } catch (error) {
+        !is4xxError(error) && Sentry.captureException(error);
+        console.error(`Error while calling fetchTrainCategoryName api: ${error}`);
+        return null;
+    }
+};
