@@ -60,7 +60,7 @@ export const LayoutContainer = () => {
     };
 
     useEffect(() => {
-        console.log('useEffect @ LayoutContainer location.pathname', location.pathname);
+        //console.log('useEffect @ LayoutContainer location.pathname', location.pathname);
         // Force set the current page on initial render
         if (currentPage !== location.pathname) {
             setCurrentPage(location.pathname);
@@ -68,7 +68,7 @@ export const LayoutContainer = () => {
     }, [location.pathname]);
 
     useEffect(() => {
-        console.log('useEffect @ LayoutContainer isLogin', isLogin);
+        //console.log('useEffect @ LayoutContainer isLogin', isLogin);
         if (isLogin && TUTORIAL_PARTNER_TYPES.includes(partnerType || '')) {
             const timeoutId = setTimeout(() => {
                 requestAnimationFrame(() => {
@@ -81,7 +81,7 @@ export const LayoutContainer = () => {
     }, [isLogin, tutorialStatus]);
 
     useEffect(() => {
-        console.log('useEffect @ LayoutContainer sessionStorage.getItem("isInternalUser")', sessionStorage.getItem('isInternalUser'));
+        //console.log('useEffect @ LayoutContainer sessionStorage.getItem("isInternalUser")', sessionStorage.getItem('isInternalUser'));
         const isInternalUser = sessionStorage.getItem('isInternalUser');
         if (isInternalUser === 'true') {
             return;
@@ -99,7 +99,7 @@ export const LayoutContainer = () => {
     }, []);
 
     useEffect(() => {
-        console.log('useEffect @ LayoutContainer window.innerWidth', window.innerWidth);
+        //console.log('useEffect @ LayoutContainer window.innerWidth', window.innerWidth);
         const handleResize = () => {
           setWindowWidth(window.innerWidth);
         };
@@ -109,10 +109,10 @@ export const LayoutContainer = () => {
     }, [partnerType]);
 
     useEffect(() => {
-        console.log('useEffect @ LayoutContainer adminRedirect', adminRedirect, partnerId, partnerType);
+        //console.log('useEffect @ LayoutContainer adminRedirect', adminRedirect, partnerId, partnerType);
         if (adminRedirect) {
           localStorage.setItem('isInternalUser', 'true');
-          console.log('adminRedirect @ LayoutContainer', adminRedirect, partnerId, partnerType);
+          //console.log('adminRedirect @ LayoutContainer', adminRedirect, partnerId, partnerType);
           postAdminRedirect(adminRedirect)
             .then((res) => {
               storeInitData(res);
@@ -147,12 +147,12 @@ export const LayoutContainer = () => {
             })
             .catch((error) => console.log('error @ LayoutContainer', error));
         } else if (partnerId) {
-          console.log('partnerId @ LayoutContainer else if', partnerId);
+          //console.log('partnerId @ LayoutContainer else if', partnerId);
           setIsLogin(true);
           const userEmail = sessionStorage.getItem('email');
           identifyUser(userEmail);
         } else {
-            console.log('partnerId @ LayoutContainer else', partnerId);
+            //console.log('partnerId @ LayoutContainer else', partnerId);
         //   navigate('/login');
           identifyUser(null);
         }
