@@ -109,7 +109,6 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: $spacing8 $spacing16;
     }
 
     &__Content {
@@ -132,6 +131,7 @@
             justify-content: flex-start;
             width: 100%;
             gap: $spacing8;
+            padding: 0 $spacing4;
         }
     }
 
@@ -207,7 +207,7 @@
 
     &__TablesWrap {
         display: flex;
-        gap: $spacing8;
+        gap: $spacing12;
         width: 100%;
         align-items: flex-start;
         min-height: 400px;
@@ -221,13 +221,15 @@
         min-width: 0;
         transition: all 1.2s ease-in-out;
         flex-shrink: 0;
-        min-height: 300px;
         border: 1px solid $color-gray-200;
         box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
         position: relative;
         
         &__A {
             @extend .RankAccordion__Table;
+            min-height: 400px;
+            max-height: 400px;
+            height: 400px;
             
             &--summary {
                 @extend .RankAccordion__Table__A;
@@ -252,6 +254,9 @@
 
         &__B {
             @extend .RankAccordion__Table;
+            min-height: 400px;
+            max-height: 400px;
+            height: 400px;
             
             &--summary {
                 @extend .RankAccordion__Table__B;
@@ -270,7 +275,7 @@
                 @extend .RankAccordion__Table__B;
                 //flex-basis: 20%;
                 //width: 20%;
-                flex: 2 0 0;
+                flex: 1.5 0 0;
                 max-width: 200px;
                 opacity: 1;
                 //background: yellow;
@@ -281,6 +286,9 @@
 
         &__C {
             @extend .RankAccordion__Table;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
             transition: all 1s ease !important;
             
             &--summary {
@@ -301,7 +309,7 @@
                 @extend .RankAccordion__Table__C;
                 //flex-basis: 72%;
                 //width: 72%;
-                flex: 7.2 0 0;
+                flex: 7.7 0 0;
                 max-width: 720px;
                 opacity: 1;
                 pointer-events: auto;
@@ -314,7 +322,7 @@
 
     &__StepIndicator {
         position: absolute;
-        top: -40px;
+        top: -45px;
         left: 0;
         right: 0;
         width: 100%;
@@ -397,6 +405,14 @@
         flex-shrink: 0;
     }
 
+    &__Divider {
+        width: 100%;
+        height: 1px;
+        background: $color-gray-300;
+        margin-top: $spacing24;
+        margin-bottom: $spacing24;
+    }
+
     &__Dialogue {
 
         &__Wrap {
@@ -405,7 +421,7 @@
         }
 
         &__ListWrap {
-            flex: 2 0 0;
+            flex: 1 0 0;
             overflow: auto;
             max-height: 300px;
             min-height: 200px;
@@ -438,7 +454,7 @@
         &__Board {
             display: flex;
             flex-direction: column;
-            flex: 5 0 0;
+            flex: 3 0 0;
             background: $color-gray-200;
             border-radius: 8px;
             padding: $spacing16;
@@ -464,7 +480,7 @@
             display: flex;
             border-radius: 10px;
             width: fit-content;
-            max-width: 320px;
+            max-width: 300px;
             padding: 10px $spacing12;
 
             &__assistant {
@@ -497,6 +513,8 @@
         //height: 60px;
         //min-height: 60px;
         //max-height: 60px;
+        border-radius: 8px;
+        //background: $color-gray-200;
         gap: $spacing4;
 
         &__horizontal {
@@ -532,10 +550,10 @@
             &__unselected {
                 @extend .RankAccordion__TableRow__A;
                 background: $color-white;
-                border: 1px solid $color-gray-300;
+                border: 1px solid $color-gray-200;
     
                 &:hover {
-                    background: $color-gray-100;
+                    background: $color-gray-200;
                 }
 
                 p {
@@ -558,10 +576,10 @@
             &__unselected {
                 @extend .RankAccordion__TableRow__B;
                 background: $color-white;
-                border: 1px solid $color-gray-300;
+                border: 1px solid $color-gray-200;
     
                 &:hover {
-                    background: $color-gray-100;
+                    background: $color-gray-200;
                 }
             }
         }
@@ -582,7 +600,7 @@
             &__unselected {
                 @extend .RankAccordion__TableRow__C;
                 background: $color-white;
-                border: 1px solid $color-gray-300;
+                border: 1px solid $color-gray-200;
     
                 &:hover {
                     background: $color-gray-100;

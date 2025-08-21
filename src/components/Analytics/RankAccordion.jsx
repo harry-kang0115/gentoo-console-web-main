@@ -21,10 +21,24 @@ const RankAccordion = () => {
     ];
 
     const bTableData = [
-        { id: 0, inquiry: '유저들은 A 상품 구매를 고민하면서 ~~ 이런걸 많이 물어봐요.', action: '상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요?', detail: '대화 보기' },
-        { id: 1, inquiry: 'xx 기간에 비해 최근 ~~ 관련 관심도가 높아졌어요.', action: '상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요?', detail: '대화 보기' },
-        { id: 2, inquiry: '이 상품에 대한 재입고 문의가 많아요.', action: '재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요?', detail: '대화 보기' },
-        { id: 3, inquiry: '이 상품을 xxx 와 비교하여 고민하는 유저가 많아요.', action: '상품 광고에 xxx 와 관련된 문구를 사용하면 어떨까요?', detail: '대화 보기' },
+        { 
+            id: 0, 
+            inquiry: '유저들은 A 상품 구매를 고민하면서 ~~ 이런걸 많이 물어봐요.', 
+            actionShort: '상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요?', 
+            actionLong: '상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요? 상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요? 상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요? 설명에 ~~ 부분을 추가/강조하면 어떨까요? 상품 상세 설명에 ~~ 부분을 추가/강조하면 어떨까요? ',
+        },
+        { 
+            id: 1, 
+            inquiry: 'xx 기간에 비해 최근 ~~ 관련 관심도가 높아졌어요.', 
+            actionShort: '상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요?', 
+            actionLong: '상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요? 상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요? 상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요? 상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요? 상품 광고에 ~~ 와 관련된 문구를 사용하면 어떨까요? ',
+        },
+        { 
+            id: 2, 
+            inquiry: '이 상품에 대한 재입고 문의가 많아요.', 
+            actionShort: '재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요?', 
+            actionLong: '재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요? 재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요? 재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요? 재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요? 재입고 문의가 많은 상품은 수요가 높으니, 입고량을 늘려보는 건 어떨까요? ',
+        },
     ];
 
     const cTableData = [
@@ -37,7 +51,11 @@ const RankAccordion = () => {
                 role: 'assistant',
                 content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
                 time: '2025-08-19 10:00:00'
-            }] 
+            }, {
+                role: 'user',
+                content: '후속 질문 후속질문 후속질문 남기기 후속질문후속 질문 후속질문 입니다?',
+                time: '2025-08-19 10:00:00'
+            },] 
         },
         { id: 1, date: '2025-08-19', conversation: [
             {
@@ -46,7 +64,11 @@ const RankAccordion = () => {
                 time: '2025-08-19 10:00:00'
             }, {
                 role: 'assistant',
-                content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
+                content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요. 네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
+                time: '2025-08-19 10:00:00'
+            }, {
+                role: 'user',
+                content: '후속 질문 후속질문 후속질문 남기기 후속질문후속?',
                 time: '2025-08-19 10:00:00'
             }] 
         },
@@ -92,7 +114,44 @@ const RankAccordion = () => {
                 role: 'assistant',
                 content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
                 time: '2025-08-19 10:00:00'
+            }, {
+                role: 'user',
+                content: '후속 질문 후속질문 후속질문 남기기 후속질문후속 질문 후속질문 입니다? 후속 질문 후속질문 후속질문 남기기',
+                time: '2025-08-19 10:00:00'
             }] 
+        },
+        { id: 6, date: '2025-08-19', conversation: [
+            {
+            role: 'user',
+            content: '긴 질문 긴질문 길게질문하는 경우 뚱뚱한 질문 질문하기 질문하는 유저 질문 입니다 ',
+            time: '2025-08-19 10:00:00'
+        }, {
+            role: 'assistant',
+            content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
+            time: '2025-08-19 10:00:00'
+        }] 
+        },
+        { id: 7, date: '2025-08-19', conversation: [
+            {
+            role: 'user',
+            content: '긴 질문 긴질문 길게질문하는 경우 뚱뚱한 질문 질문하기 질문하는 유저 질문 입니다 ',
+            time: '2025-08-19 10:00:00'
+        }, {
+            role: 'assistant',
+            content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
+            time: '2025-08-19 10:00:00'
+        }] 
+        },
+        { id: 8, date: '2025-08-19', conversation: [
+            {
+            role: 'user',
+            content: '긴 질문 긴질문 길게질문하는 경우 뚱뚱한 질문 질문하기 질문하는 유저 질문 입니다 ',
+            time: '2025-08-19 10:00:00'
+        }, {
+            role: 'assistant',
+            content: '네, ~~~~ 에는 !~~~ 에서 인증받은 !~~~@@~ 가 들어가 있어 어린이도 안심하고 사용할 수 있어요.',
+            time: '2025-08-19 10:00:00'
+        }] 
         },
     ];
 
@@ -140,7 +199,7 @@ const RankAccordion = () => {
         if (isTableBLoading) {
             setTimeout(() => {
                 setIsTableBLoading(false);
-            }, 3000);
+            }, 2000);
         }
     }, [isTableBLoading]);
 
@@ -148,7 +207,7 @@ const RankAccordion = () => {
         if (isTableCLoading) {
             setTimeout(() => {
                 setIsTableCLoading(false);
-            }, 3000);
+            }, 2000);
         }
     }, [isTableCLoading]);
 
@@ -160,18 +219,18 @@ const RankAccordion = () => {
             }`}
         >
             <div className={`${style.RankAccordion__StepIndicator} ${style['RankAccordion__StepIndicator--right']}`}>
-                <p className='h12 fc-white t-center-w100'>상품 순위</p>
+                <p className='h9 fc-white t-center-w100'>상품 순위</p>
             </div>
             <div className={style.RankAccordion__TableHeader__horizontal}>
                 {
                     !isSummary ? (
-                        <p className='h10 fc-gray-800' style={{ flex: 1, textAlign: 'center' }}>순위</p>
+                        <p className='h7 fc-gray-800' style={{ flex: 1, textAlign: 'center' }}>순위</p>
                     ) : (
                         <>
-                            <p className='h10 fc-gray-600' style={{ flex: 1, textAlign: 'center' }}>순위</p>
-                            <p className='h10 fc-gray-600' style={{ flex: 5, textAlign: 'center' }}>상품명</p>
-                            <p className='h10 fc-gray-600' style={{ flex: 2, textAlign: 'center' }}>유저 수</p>
-                            <p className='h10 fc-gray-600' style={{ flex: 2, textAlign: 'center' }}>문의 수</p>
+                            <p className='h7 fc-gray-600' style={{ flex: 1, textAlign: 'center' }}>순위</p>
+                            <p className='h7 fc-gray-600' style={{ flex: 5, textAlign: 'center' }}>상품명</p>
+                            <p className='h7 fc-gray-600' style={{ flex: 2, textAlign: 'center' }}>유저 수</p>
+                            <p className='h7 fc-gray-600' style={{ flex: 2, textAlign: 'center' }}>문의 수</p>
                         </>
                     )
                 }
@@ -190,16 +249,16 @@ const RankAccordion = () => {
                         ) : (
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '4px' }}>
                                 <div style={{ flex: 1, textAlign: 'left' }}>
-                                    <p className='h8'>{item.id + 1}위</p>
+                                    <p className='h6'>{item.id + 1}위</p>
                                 </div>
                                 <div style={{ flex: 5, textAlign: 'left' }}>
-                                    <p className='h10'>{item.productName}</p>
+                                    <p className= {selectedAItem === index ? 'h6' : 'h7'}>{item.productName}</p>
                                 </div>
                                 <div style={{ flex: 2, textAlign: 'center' }}>
-                                    <p className='h10'>{item.userCount}명</p>
+                                    <p className='h7'>{item.userCount}명</p>
                                 </div>
                                 <div style={{ flex: 2, textAlign: 'center' }}>
-                                    <p className='h10'>{item.dialogueCount}건</p>
+                                    <p className='h7'>{item.dialogueCount}건</p>
                                 </div>
                             </div>
                         )}
@@ -217,7 +276,7 @@ const RankAccordion = () => {
             }`}
         >
             <div className={`${style.RankAccordion__StepIndicator} ${style['RankAccordion__StepIndicator--both']}`}>
-                <p className='h12 fc-white t-center-w100'>상품 문의 AI 분석</p>
+                <p className='h9 fc-white t-center-w100'>상품 문의 AI 분석</p>
             </div>
             {
                 isTableBLoading ? (
@@ -230,7 +289,7 @@ const RankAccordion = () => {
                             {
                                 !isSummary ? (
                                     <p 
-                                        className='h8 fc-prim-800'
+                                        className='h6 fc-prim-800'
                                         style={{
                                             display: '-webkit-box',
                                             WebkitLineClamp: 1,
@@ -243,13 +302,13 @@ const RankAccordion = () => {
                                     </p>
                                 ) : (
                                     <>
-                                    <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                    <div style={{ display: 'flex', gap: '3px', alignItems: 'center' }}>
                                         <p className='h6 fc-prim-800'>
                                             {aTableData[selectedAItem]?.productName}
                                         </p>
-                                        <p className='h10 fc-gray-800'>에 대해</p>
+                                        <p className='h7 fc-gray-800'>에 대해</p>
                                     </div>
-                                    <p className='h10 fc-gray-800'>고객들은 이런 걸 궁금해해요</p>
+                                    <p className='h7 fc-gray-800'>고객들은 이런 걸 궁금해해요</p>
                                     </>
                                 )
                             }
@@ -264,7 +323,7 @@ const RankAccordion = () => {
                                 {
                                     !isSummary ? (
                                     <p 
-                                        className= {selectedBItem === item.id ? 'h10 fc-gray-800' : 'h10 fc-gray-500'}
+                                        className= {selectedBItem === item.id ? 'h7 fc-gray-800' : 'h7 fc-gray-500'}
                                         style={{
                                             display: '-webkit-box',
                                             WebkitLineClamp: 1,
@@ -276,8 +335,8 @@ const RankAccordion = () => {
                                         {item.inquiry}
                                     </p>
                                     ) : (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                                        <p className='h9 fc-gray-800'>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
+                                        <p className='h6 fc-gray-800'>
                                             {item.inquiry}
                                         </p>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'space-between' }}>
@@ -285,10 +344,10 @@ const RankAccordion = () => {
                                                 {/* <div className={style.RankAccordion__Badge}>
                                                     <p className='h13 fc-prim-800'>AI 제안</p>
                                                 </div> */}
-                                                <p className='h13 fc-gray-600'>{item.action}</p>
+                                                <p className='h10 fc-gray-600'>{item.actionShort}</p>
                                             </div>
                                             <p 
-                                                className='h13 fc-gray-600'
+                                                className='h10 fc-gray-600'
                                                 style={{
                                                     textDecoration: 'underline',
                                                     width: 'fit-content',
@@ -317,7 +376,7 @@ const RankAccordion = () => {
             }`}
         >
             <div className={`${style.RankAccordion__StepIndicator} ${style['RankAccordion__StepIndicator--left']}`}>
-                <p className='h12 fc-white t-center-w100'>문의 대화 목록</p>
+                <p className='h9 fc-white t-center-w100'>심층 분석 및 대화 목록</p>
             </div>
             {
                 isTableCLoading ? (
@@ -327,11 +386,26 @@ const RankAccordion = () => {
                 ) : (
                     <>
                     <div className={style.RankAccordion__TableHeader}>
-                        <p className='h6 fc-prim-800'>{bTableData.find(item => item.id === selectedBItem)?.inquiry}</p>
-                        <p className='h10 fc-gray-800'>
+                        <p className='h6 fc-gray-800'>
+                            젠투의 AI 에이전트가 고객들의 문의를 분석하고 제안해요
+                        </p>
+                    </div>
+                    <div className='spacing-12' />
+                    <div style={{ padding: '0 8px' }}>
+                        <p className='h7 fc-gray-600'>
+                            {bTableData.find(item => item.id === selectedBItem)?.actionLong}
+                        </p>
+                    </div>
+                    <div className={style.RankAccordion__Divider}/>
+                    <div className={style.RankAccordion__TableHeader}>
+                        <p className='h6 fc-prim-800'>
+                            {bTableData.find(item => item.id === selectedBItem)?.inquiry}
+                        </p>
+                        <p className='h7 fc-gray-800'>
                             관련하여 총 {cTableData.length}건의 문의가 있었어요
                         </p>
                     </div>
+                    <div className='spacing-12' />
                     <div className={style.RankAccordion__Dialogue__Wrap}>
                         <div className={style.RankAccordion__Dialogue__ListWrap} ref={dialogueListRef}>
                             <div className={style.RankAccordion__Dialogue__List}>
@@ -341,15 +415,15 @@ const RankAccordion = () => {
                                         className={selectedCItem === item.id ? style.RankAccordion__TableRow__C__selected : style.RankAccordion__TableRow__C__unselected}
                                         onClick={() => handleCItemClick(item.id)}
                                     >
-                                        <p className={selectedCItem === item.id ? 'h14 fc-gray-800' : 'h14 fc-gray-500'}>
+                                        <p className={selectedCItem === item.id ? 'h12 fc-gray-800' : 'h12 fc-gray-500'}>
                                             {item.date}
                                         </p>
                                         <div className='spacing-4' />
                                         <p 
-                                            className={selectedCItem === item.id ? 'h13 fc-gray-600' : 'h13 fc-gray-500'} 
+                                            className={selectedCItem === item.id ? 'h10 fc-gray-600' : 'h10 fc-gray-500'} 
                                             style={{
                                                 display: '-webkit-box',
-                                                WebkitLineClamp: 2,
+                                                WebkitLineClamp: 1,
                                                 WebkitBoxOrient: 'vertical',
                                                 overflow: 'hidden',
                                                 textOverflow: 'ellipsis' 

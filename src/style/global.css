@@ -51,11 +51,6 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-input::-moz-placeholder, textarea::-moz-placeholder {
-  margin: 0;
-  font-family: "pretendard", sans-serif;
-}
-
 h1, h2, h3, h4, h5, h6, p, .label, span, input::placeholder, textarea::placeholder {
   margin: 0;
   font-family: "pretendard", sans-serif;
@@ -372,6 +367,13 @@ ul, ol {
   min-height: 56px;
 }
 
+.spacing-64 {
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
+}
+
 .spacing-72 {
   width: 72px;
   min-width: 72px;
@@ -443,7 +445,6 @@ ul, ol {
 }
 
 .w-fit-content {
-  width: -moz-fit-content;
   width: fit-content;
 }
 
@@ -481,4 +482,6 @@ ul, ol {
 g:focus,
 path:focus {
   outline: none !important;
-}/*# sourceMappingURL=global.css.map */
+}
+
+/*# sourceMappingURL=global.css.map */

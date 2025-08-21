@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
 import { CustomTooltip } from '../Units/CustomTooltip';
 import RankAccordion from './RankAccordion';
+import { DropdownBasic } from '../Units/Dropdown';
 
 const InsightsTest = () => {
     const { t } = useTranslation();
@@ -14,7 +15,8 @@ const InsightsTest = () => {
     );
     const [endDate, setEndDate] = useState(getFormattedDate());
     const [selectedTab, setSelectedTab] = useState(0);   // 0: pdpProduct, 1: popularProduct, 2: tbc
-
+    const [selectedFeature, setSelectedFeature] = useState('pdpProduct');
+    
     const tabItemList = [
         {
             id: 0,
@@ -27,6 +29,11 @@ const InsightsTest = () => {
             name: t('insights.popularProduct.title'),
             tooltip: t('insights.popularProduct.tooltip'),
         },
+    ]
+
+    const featureChannels = [
+        { title: '상세 문의 상품 분석', value: 'pdpProduct' },
+        { title: '인기 상품 분석', value: 'popularProduct' },
     ]
 
     // dummy data for now;
@@ -119,6 +126,16 @@ const InsightsTest = () => {
                             setEndDate={setEndDate}
                         />
                     </div>
+                    <div className='spacing-24' />
+                    <div className={style.Insights__ControlPanel__Channel}>
+                        <p className='h6 fc-gray-600'>분석 기능 선택</p>
+                        <div className='spacing-8' />
+                        <DropdownBasic
+                            options={featureChannels.map((item) => item.title)}
+                            selectedOption={featureChannels.findIndex((item) => item.value === selectedFeature)}
+                            setSelectedOption={(idx) => setSelectedFeature(featureChannels[idx].value)}
+                        />
+                    </div>
                 </div>
                 <div 
                     className={style.Insights__ControlPanel__DownloadCta} 
@@ -129,29 +146,13 @@ const InsightsTest = () => {
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
                 </div>
             </div>
-            <div className='spacing-56' />
-            <div className={style.Insights__Tab__Container}>
-                <div className={style.Insights__Tab__Wrap}>
-                    {
-                        tabItemList.map((item, index) => (
-                            <div 
-                                className={selectedTab === item.id ? style.Insights__Tab__Item__selected : style.Insights__Tab__Item__unselected} 
-                                key={index}
-                                onClick={() => handleTabClick(item.id)}
-                            >
-                                <p className={selectedTab === item.id ? 'h10 fc-gray-600' : 'h10 fc-gray-500'}>{item.name}</p>
-                            </div>
-                        ))
-                    }
-                </div>
-            </div>
-            <div className='spacing-24' />
+            <div className='spacing-32' />
             <div className={style.Insights__ContentsWrap}>
                 <div className={style.Insights__Content__Header}>
                     <p className='h4 fc-gray-800'>{tabItemList[selectedTab].name}</p>
                     <CustomTooltip tipText={tabItemList[selectedTab].tooltip} />
                 </div>
-                <div className='spacing-56' />
+                <div className='spacing-64' />
                 <RankAccordion />
             </div>
         </div>
