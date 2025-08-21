@@ -41,7 +41,6 @@ const Plans = () => {
   const ptid = sessionStorage.getItem('ptid');
   const shopId = sessionStorage.getItem('sid');
   const ptt = sessionStorage.getItem('ptt');
-  // const [planVisibility] = useState(() => JSON.parse(sessionStorage.getItem('planVisibility')));
   const planType = sessionStorage.getItem('planType');
   const [isMonthlyView, setIsMonthlyView] = useState(planBillingType === 'MONTHLY');
   const viewBillingType = isMonthlyView ? 'MONTHLY' : 'ANNUAL';
@@ -70,30 +69,6 @@ const Plans = () => {
   const [changePlanOnly, setChangePlanOnly] = useState(initialChangePlanOnly);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
-  // const plansForDisplay = useMemo(() => {
-  //   // if (planVisibility?.PRO_LITE) {
-  //   //   const pro = usagePlans.find((plan) => plan.name === 'Pro');
-  //   //   const proLite = usagePlans.find((plan) => plan.name === 'Lite');
-  //   //   const advanced = usagePlans.find((plan) => plan.name === 'Advanced');
-  //   //   return [proLite, pro, advanced];
-  //   // }
-  //   // return usagePlans;
-  //   fetchFeatureFlags(shopId)
-  //     .then((planVisibility) => {
-  //       const planVisibilityList = usagePlans.map((plan) => {
-  //         console.log('[DEBUG] planVisibility', planVisibility[plan.planId], plan.planId);
-  //         if (planVisibility[plan.planId]) {
-  //           return plan;
-  //         }
-  //         return null;
-  //       });
-  //       return planVisibilityList.filter((plan) => plan !== null);
-  //     })
-  //     .catch((error) => {
-  //       console.error('Error fetching feature flags:', error);
-  //       return usagePlans;
-  //     });
-  // }, [usagePlans]);
   const [plansForDisplay, setPlansForDisplay] = useState([]);
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
@@ -102,7 +77,6 @@ const Plans = () => {
     fetchFeatureFlags(shopId)
       .then((planVisibility) => {
         const planVisibilityList = usagePlans.map((plan) => {
-          console.log('[DEBUG] planVisibility', planVisibility[plan.planId], plan.planId);
           if (planVisibility[plan.planId]) {
             return plan;
           }
@@ -167,13 +141,13 @@ const Plans = () => {
   };
 
   const getPlanOptionsCtaText = (plan) => {
-    if (currentPlanId === 0) {
-      return t('settings.plan.pay');
+    if (plan.monthlyPrice < 0) {
+      return t('settings.plan.inquiry');
     }
     if (checkIsCurrentPlan(plan.planId, planType, planBillingType, viewBillingType)) {
       return t('settings.plan.inUse');
     }
-    return t('settings.plan.change');
+    return t('settings.plan.pay');
   };
 
   // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
@@ -211,7 +185,6 @@ const Plans = () => {
   };
 
   const handlePlanOptionCtaClick = async (clickedPlan) => {
-    console.log('[DEBUG] clickedPlan', clickedPlan);
     if (
       !clickedPlan.planId ||
       checkIsCurrentPlan(clickedPlan.planId, planType, planBillingType, viewBillingType) ||
@@ -428,28 +401,48 @@ const Plans = () => {
                             height={24}
                           />
                         </div>
+                        {
+                          plan.monthlyPrice > 0 ? (
+                            <div className={plansStyle.PlanCards__PlanInfo__Details}>
+                              <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                                <p className='h4 fc-gray-800'>
+                                  {isMonthlyView
+                                    ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
+                                    : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
+                                </p>
+                                <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
+                              </div>
+                              <div
+                                className={plansStyle.PlanToggle__DiscountLabel__ground}
+                                style={{ visibility: (isMonthlyView || plan.discount === 0) ? 'hidden' : 'visible' }}
+                              >
+                                <p className='h12 fc-prim-800'>
+                                  {t('settings.plan.discountDesc', { discount: plan.discount })}
+                                </p>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className={plansStyle.PlanCards__PlanInfo__Details}>
+                              <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                                <p className='h4 fc-gray-800'>
+                                  {t('settings.plan.priceInquiry')}
+                                </p>
+                              </div>
+                              <div
+                                className={plansStyle.PlanToggle__DiscountLabel__ground}
+                                style={{ visibility: (isMonthlyView || plan.discount === 0) ? 'hidden' : 'visible' }}
+                              >
+                                <p className='h12 fc-prim-800'>
+                                  {t('settings.plan.discountDesc', { discount: plan.discount })}
+                                </p>
+                              </div>
+                            </div>
+                          )
+                        }
                         <p
                           className={`h12 ${isCurrentPlanAndType ? 'fc-gray-500' : 'fc-gray-400'}`}
                         >
                           {plan.description}
-                        </p>
-                      </div>
-                      <div className={plansStyle.PlanCards__PlanInfo__Details}>
-                        <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                          <p className='h4 fc-gray-800'>
-                            {isMonthlyView
-                              ? `${plan.monthlyPrice}${t('settings.plan.krwUnitsk')}`
-                              : `${plan.yearlyPrice}${t('settings.plan.krwUnitsk')}`}
-                          </p>
-                          <p className='h9 fc-gray-800'>{t('settings.plan.perMonth')}</p>
-                        </div>
-                        <p
-                          className='h9 fc-prim-800'
-                          style={{
-                            visibility: isMonthlyView || plan.discount === 0 ? 'hidden' : 'visible',
-                          }}
-                        >
-                          {t('settings.plan.discountDesc', { discount: plan.discount })}
                         </p>
                       </div>
                     </div>

@@ -69,6 +69,14 @@
         top: 14.5px;
         border-radius: 6px;
         background: $color-prim-50;
+
+        &__ground {
+            @extend .PlanToggle__DiscountLabel;
+            position: relative;
+            right: 0;
+            top: 0;
+            padding: $spacing2;
+        }
     }
 }
 
