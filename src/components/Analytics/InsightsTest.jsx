@@ -151,7 +151,7 @@ const InsightsTest = () => {
                     <p className='h4 fc-gray-800'>{tabItemList[selectedTab].name}</p>
                     <CustomTooltip tipText={tabItemList[selectedTab].tooltip} />
                 </div>
-                <div className='spacing-8' />
+                <div className='spacing-56' />
                 <RankAccordion />
             </div>
         </div>

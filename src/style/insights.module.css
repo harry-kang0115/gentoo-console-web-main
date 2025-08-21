@@ -173,22 +173,134 @@
   flex-direction: column;
   gap: 16px;
 }
-.RankAccordion__TableA, .RankAccordion__TableB, .RankAccordion__TableC {
+.RankAccordion__TablesWrap {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: flex-start;
+  min-height: 400px;
+  padding: 4px;
+}
+.RankAccordion__Table, .RankAccordion__Table__C, .RankAccordion__Table__C--detail, .RankAccordion__Table__C--summary, .RankAccordion__Table__B, .RankAccordion__Table__B--detail, .RankAccordion__Table__B--summary, .RankAccordion__Table__A, .RankAccordion__Table__A--detail, .RankAccordion__Table__A--summary {
   border-radius: 8px;
-  padding: 12px;
+  padding: 16px;
   background: #ffffff;
-  flex: var(--flex-grow) 0 0;
+  min-width: 0;
+  transition: all 1.2s ease-in-out;
+  flex-shrink: 0;
+  min-height: 300px;
+  border: 1px solid #efefef;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+  position: relative;
 }
-.RankAccordion__TableA, .RankAccordion__TableB {
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: width;
+.RankAccordion__Table__A--summary {
+  flex: 5 0 0;
+  max-width: 500px;
+  opacity: 1;
 }
-.RankAccordion__TableC {
-  opacity: var(--table-opacity, 0);
-  transform: var(--table-transform, translateX(30px));
-  pointer-events: var(--pointer-events, none);
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, opacity;
+.RankAccordion__Table__A--detail {
+  flex: 0.8 0 0;
+  max-width: 100px;
+  opacity: 1;
+}
+.RankAccordion__Table__B--summary {
+  flex: 5 0 0;
+  max-width: 500px;
+  opacity: 1;
+}
+.RankAccordion__Table__B--detail {
+  flex: 2 0 0;
+  max-width: 200px;
+  opacity: 1;
+}
+.RankAccordion__Table__C, .RankAccordion__Table__C--detail, .RankAccordion__Table__C--summary {
+  transition: all 1s ease !important;
+}
+.RankAccordion__Table__C--summary {
+  flex: 0 0 0;
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.RankAccordion__Table__C--detail {
+  flex: 7.2 0 0;
+  max-width: 720px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.RankAccordion__StepIndicator {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 32px;
+  background: #154cca;
+  opacity: 0.4;
+  display: flex;
+  padding: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+.RankAccordion__StepIndicator--right {
+  clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
+}
+.RankAccordion__StepIndicator--right:after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 16px;
+  height: 32px;
+  background: #154cca;
+  opacity: 0.4;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+.RankAccordion__StepIndicator--left {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.RankAccordion__StepIndicator--left:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 32px;
+  background: #ffffff;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+.RankAccordion__StepIndicator--both {
+  clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
+}
+.RankAccordion__StepIndicator--both:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 32px;
+  background: #ffffff;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+.RankAccordion__StepIndicator--both:after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 16px;
+  height: 32px;
+  background: #154cca;
+  opacity: 0.4;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+.RankAccordion__Badge {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #e0e6f3;
+  width: fit-content;
+  flex-shrink: 0;
 }
 .RankAccordion__Dialogue__Wrap {
   display: flex;
@@ -223,49 +335,110 @@
   display: flex;
   flex-direction: column;
   flex: 5 0 0;
-  background: #f6f6f6;
+  background: #efefef;
   border-radius: 8px;
   padding: 16px;
   position: relative;
-  gap: 8px;
+  gap: 12px;
+}
+.RankAccordion__Dialogue__BubbleWrap, .RankAccordion__Dialogue__BubbleWrap__user, .RankAccordion__Dialogue__BubbleWrap__assistant {
+  display: flex;
+}
+.RankAccordion__Dialogue__BubbleWrap__assistant {
+  justify-content: flex-start;
+}
+.RankAccordion__Dialogue__BubbleWrap__user {
+  justify-content: flex-end;
 }
 .RankAccordion__Dialogue__Bubble, .RankAccordion__Dialogue__Bubble__user, .RankAccordion__Dialogue__Bubble__assistant {
   display: flex;
   border-radius: 10px;
-  padding: 8px;
+  width: fit-content;
+  max-width: 320px;
+  padding: 10px 12px;
 }
 .RankAccordion__Dialogue__Bubble__assistant {
-  background: #154cca;
+  background: #ffffff;
 }
 .RankAccordion__Dialogue__Bubble__assistant p {
-  color: #ffffff;
-}
-.RankAccordion__Dialogue__Bubble__user {
-  background: #e1e1e1;
-}
-.RankAccordion__Dialogue__Bubble__user p {
   color: #222222;
 }
-.RankAccordion__TableHeader {
+.RankAccordion__Dialogue__Bubble__user {
+  background: #154cca;
+}
+.RankAccordion__Dialogue__Bubble__user p {
+  color: #ffffff;
+}
+.RankAccordion__TableHeader, .RankAccordion__TableHeader__horizontal {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: flex-start;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #efefef;
+  margin-bottom: 8px;
   padding: 8px;
-  height: 60px;
-  min-height: 60px;
-  max-height: 60px;
   gap: 4px;
 }
-.RankAccordion__TableRow {
+.RankAccordion__TableHeader__horizontal {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 8px;
+}
+.RankAccordion__TableRow, .RankAccordion__TableRow__C, .RankAccordion__TableRow__C__unselected, .RankAccordion__TableRow__C__selected, .RankAccordion__TableRow__B, .RankAccordion__TableRow__B__unselected, .RankAccordion__TableRow__B__selected, .RankAccordion__TableRow__A, .RankAccordion__TableRow__A__unselected, .RankAccordion__TableRow__A__selected {
   display: flex;
   align-items: center;
-  transition: all 0.2s ease;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
 }
-.RankAccordion__TableRow:hover {
+.RankAccordion__TableRow__A__selected {
+  background: #e0e6f3;
+  border: 2px solid #154cca;
+}
+.RankAccordion__TableRow__A__selected p {
+  color: #222222;
+}
+.RankAccordion__TableRow__A__unselected {
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+}
+.RankAccordion__TableRow__A__unselected:hover {
+  background: #f6f6f6;
+}
+.RankAccordion__TableRow__A__unselected p {
+  color: #999999;
+}
+.RankAccordion__TableRow__B, .RankAccordion__TableRow__B__unselected, .RankAccordion__TableRow__B__selected {
+  display: flex;
+  justify-content: space-between;
+}
+.RankAccordion__TableRow__B__selected {
+  background: #e0e6f3;
+  border: 2px solid #154cca;
+}
+.RankAccordion__TableRow__B__unselected {
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+}
+.RankAccordion__TableRow__B__unselected:hover {
+  background: #f6f6f6;
+}
+.RankAccordion__TableRow__C, .RankAccordion__TableRow__C__unselected, .RankAccordion__TableRow__C__selected {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.RankAccordion__TableRow__C__selected {
+  background: #e0e6f3;
+  border: 2px solid #154cca;
+}
+.RankAccordion__TableRow__C__unselected {
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+}
+.RankAccordion__TableRow__C__unselected:hover {
   background: #f6f6f6;
 }
 
