@@ -525,6 +525,7 @@
       "exampleSetting": "Sample Prompts",
       "abnormalChatDetect": "Abnormal Conversation Detection & Blocking",
       "console": "Console",
+      "extension": "Extension",
       "interfaceSetting": "Interface Setting",
       "chatDesignSetting": "Chat UI Design",
       "floatingButtonSetting": "Floating Button Position & Message",

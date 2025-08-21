@@ -6,7 +6,7 @@ import {
   requestBillingCustomerKey,
   requestOrder,
 } from '../../apis/api/payment/api';
-import { consoleSubTables, dataSubTables, usagePlans } from '../../data/usagePlans.js';
+import { consoleSubTables, dataSubTables, extensionSubTables, usagePlans } from '../../data/usagePlans.js';
 import plansStyle from '../../style/plans.module.scss';
 import { ConsoleFooter, ConsoleFooterSpacer } from '../Units/ConsoleFooter.jsx';
 import { NoticeBanner } from '../Units/NoticeBanner.jsx';
@@ -45,7 +45,6 @@ const Plans = () => {
   const [isMonthlyView, setIsMonthlyView] = useState(planBillingType === 'MONTHLY');
   const viewBillingType = isMonthlyView ? 'MONTHLY' : 'ANNUAL';
   const [currentPlanId, setCurrentPlanId] = useState(0); // 현재 이용 중인 요금제 id
-  const [planVisibilityList, setPlanVisibilityList] = useState([]); // 3개 plan 각각의 lite plan 노출여부
   // 토스 정기결제 카드등록 process 용
   const monthlyClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_MONTHLY_BILLING_CLIENT_KEY;
   const annualClientKey = import.meta.env.VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY;
@@ -73,7 +72,7 @@ const Plans = () => {
   const plansForDisplay = useMemo(() => {
     if (planVisibility?.PRO_LITE) {
       const pro = usagePlans.find((plan) => plan.name === 'Pro');
-      const proLite = { id: pro.id, ...pro.litePlan, isLite: true };
+      const proLite = usagePlans.find((plan) => plan.name === 'Lite');
       const advanced = usagePlans.find((plan) => plan.name === 'Advanced');
       return [proLite, pro, advanced];
     }
@@ -93,18 +92,6 @@ const Plans = () => {
       setCurrentPlanId(Number(userAccessLevel));
     }
   }, [userAccessLevel]);
-
-  useEffect(() => {
-    if (planVisibility) {
-      if (planVisibility.PRO_LITE) {
-        setPlanVisibilityList([1, 0, 0]);
-      } else {
-        setPlanVisibilityList([0, 0, 0]);
-      }
-    } else {
-      setPlanVisibilityList([0, 0, 0]);
-    }
-  }, [planVisibility]);
 
   useEffect(() => {
     if (!planAuthKey && authKey) {
@@ -134,9 +121,9 @@ const Plans = () => {
     }
   }, [authKey, billingLoadingDone, billingLoadingSuccess]);
 
-  const checkIsCurrentPlan = (plan, planType, planBillingType, viewBillingType) => {
+  const checkIsCurrentPlan = (planId, planType, planBillingType, viewBillingType) => {
     return (
-      plan.name.replace(' ', '_').toUpperCase() === planType && planBillingType === viewBillingType
+      planId === planType && planBillingType === viewBillingType
     );
   };
 
@@ -144,7 +131,7 @@ const Plans = () => {
     if (currentPlanId === 0) {
       return t('settings.plan.pay');
     }
-    if (checkIsCurrentPlan(plan, planType, planBillingType, viewBillingType)) {
+    if (checkIsCurrentPlan(plan.planId, planType, planBillingType, viewBillingType)) {
       return t('settings.plan.inUse');
     }
     return t('settings.plan.change');
@@ -187,7 +174,7 @@ const Plans = () => {
   const handlePlanOptionCtaClick = async (clickedPlan) => {
     if (
       !clickedPlan.id ||
-      checkIsCurrentPlan(clickedPlan, planType, planBillingType, viewBillingType) ||
+      checkIsCurrentPlan(clickedPlan.planId, planType, planBillingType, viewBillingType) ||
       (planBillingType === 'ANNUAL' && viewBillingType === 'MONTHLY')
     ) {
       return;
@@ -372,7 +359,7 @@ const Plans = () => {
               </div>
               {plansForDisplay.map((plan) => {
                 const isCurrentPlanAndType = checkIsCurrentPlan(
-                  plan,
+                  plan.planId,
                   planType,
                   planBillingType,
                   viewBillingType,
@@ -451,11 +438,11 @@ const Plans = () => {
                 <div className={plansStyle.PlanTable__Table__Title}>
                   <p className='h6 fc-gray-600'>{t('settings.plan.data')}</p>
                 </div>
-                {dataSubTables.map((subTable) => (
-                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
+                {dataSubTables.map((subTable, index) => (
+                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={index}>
                     <div
                       className={
-                        subTable.id > 1
+                        index > 1
                           ? plansStyle.PlanTable__SubTable__Title__topBorder
                           : plansStyle.PlanTable__SubTable__Title__default
                       }
@@ -463,42 +450,38 @@ const Plans = () => {
                       <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
                     </div>
                     <div className={plansStyle.PlanTable__SubTable__Columns}>
-                      {subTable.subTableItems.map((item) => {
+                      {subTable.subTableItems.map((item, index) => {
                         return (
-                          <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                          <div className={plansStyle.PlanTable__SubTable__Items} key={index}>
                             <div className={plansStyle.PlanTable__SubTable__Row}>
                               <p className='h7 fc-gray-600'>{item.subTableRow}</p>
                             </div>
                             {item.itemValueIsText
-                              ? item.subTableItemList.map((i) => {
-                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                  const selectedId =
-                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                      ? currentPlanId + 1
-                                      : currentPlanId;
+                              ? item.subTableItemList.map((i, index) => {
+                                  const isVisible = plansForDisplay.some((plan) => plan.planId === i.planId);
+                                  if (!isVisible) {
+                                    return null;
+                                  }
                                   return (
                                     <div
-                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                      key={i.id}
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={index}
                                     >
                                       <p className='h7 fc-gray-600'>
-                                        {planVisibilityList[subTable.id - 1] && i.liteValue
-                                          ? i.liteValue
-                                          : i.value}
+                                        {i.value}
                                       </p>
                                     </div>
                                   );
                                 })
-                              : item.subTableItemList.map((i) => {
-                                  // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                  const selectedId =
-                                    planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                      ? currentPlanId + 1
-                                      : currentPlanId;
+                              : item.subTableItemList.map((i, index) => {
+                                  const isVisible = plansForDisplay.some((plan) => plan.planId === i.planId);
+                                  if (!isVisible) {
+                                    return null;
+                                  }
                                   return (
                                     <div
-                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
-                                      key={i.id}
+                                      className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
+                                      key={index}
                                     >
                                       {i.value && (
                                         <img
@@ -524,7 +507,62 @@ const Plans = () => {
                 <div className={plansStyle.PlanTable__Table__Title}>
                   <p className='h6 fc-gray-600'>{t('settings.plan.console')}</p>
                 </div>
-                {consoleSubTables.map((subTable) => (
+                {consoleSubTables.map((subTable, index) => (
+                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={index}>
+                    <div
+                      className={
+                        index > 1
+                          ? plansStyle.PlanTable__SubTable__Title__topBorder
+                          : plansStyle.PlanTable__SubTable__Title__default
+                      }
+                    >
+                      <p className='h6 fc-gray-700'>{subTable.subTableTitle}</p>
+                    </div>
+                    <div className={plansStyle.PlanTable__SubTable__Columns}>
+                      {subTable.subTableItems.map((item, index) => (
+                        <div className={plansStyle.PlanTable__SubTable__Items} key={index}>
+                          <div className={plansStyle.PlanTable__SubTable__Row}>
+                            <p className='h7 fc-gray-600'>{item.subTableRow}</p>
+                          </div>
+                          {item.itemValueIsText
+                            ? item.subTableItemList.map((i, index) => {
+                                return (
+                                  <div
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
+                                    key={index}
+                                  >
+                                    <p className='h7 fc-gray-600'>{i.value}</p>
+                                  </div>
+                                );
+                              })
+                            : item.subTableItemList.map((i, index) => {
+                                return (
+                                  <div
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
+                                    key={index}
+                                  >
+                                    {i.value && (
+                                      <img
+                                        src='/img/units/check.png'
+                                        alt='check'
+                                        width={24}
+                                        height={24}
+                                      />
+                                    )}
+                                  </div>
+                                );
+                              })}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={plansStyle.PlanTable__Table__Wrap}>
+                <div className={plansStyle.PlanTable__Table__Title}>
+                  <p className='h6 fc-gray-600'>{t('settings.plan.extension')}</p>
+                </div>
+                {extensionSubTables.map((subTable) => (
                   <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
                     <div
                       className={
@@ -543,14 +581,9 @@ const Plans = () => {
                           </div>
                           {item.itemValueIsText
                             ? item.subTableItemList.map((i) => {
-                                // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                const selectedId =
-                                  planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                    ? currentPlanId + 1
-                                    : currentPlanId;
                                 return (
                                   <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
                                     key={i.id}
                                   >
                                     <p className='h7 fc-gray-600'>{i.value}</p>
@@ -558,14 +591,9 @@ const Plans = () => {
                                 );
                               })
                             : item.subTableItemList.map((i) => {
-                                // todo: 현재는 동작하지만, 고유 id로 안전하게 분리 필요.
-                                const selectedId =
-                                  planVisibility?.PRO_LITE && planType !== 'PRO_LITE'
-                                    ? currentPlanId + 1
-                                    : currentPlanId;
                                 return (
                                   <div
-                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === selectedId ? plansStyle.selectedPlan__item : ''}`}
+                                    className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
                                     key={i.id}
                                   >
                                     {i.value && (
