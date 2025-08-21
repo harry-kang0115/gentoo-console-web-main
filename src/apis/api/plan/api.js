@@ -5,6 +5,5 @@ export const fetchFeatureFlags = async (shopId) => {
     `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_FEATURE_FLAG_ENDPOINT}/${shopId}`,
   );
 
-  console.log('[DEBUG] fetchFeatureFlags', response.data.plan.visibility);
   return response.data.plan.visibility;
 };
