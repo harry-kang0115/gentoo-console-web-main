@@ -16,9 +16,8 @@ const Billing = () => {
   const accessLevel = sessionStorage.getItem('l');
   const planBillingType = sessionStorage.getItem('planBillingType');
   const shopId = sessionStorage.getItem('sid');
-  const planVisibility = JSON.parse(sessionStorage.getItem('planVisibility'));
-  const [planName, setPlanName] = useState('');
   const currentPlanType = sessionStorage.getItem('planType');
+  const [planName, setPlanName] = useState(currentPlanType);
   const [isMonthly, setIsMonthly] = useState(planBillingType === 'MONTHLY');
   const [billingHistory, setBillingHistory] = useState([]);
   const [nextBillingDate, setNextBillingDate] = useState('');
@@ -59,15 +58,15 @@ const Billing = () => {
   }, [trackPageView]);
 
   useEffect(() => {
-    if (accessLevel === '3') {
-      setPlanName('Expert');
-    } else if (accessLevel === '2') {
-      setPlanName('Advanced');
-    } else if (accessLevel === '1') {
-      setPlanName(currentPlanType);
-    } else if (accessLevel === '0') {
-      setPlanName('Free');
-    }
+    // if (accessLevel === '3') {
+    //   setPlanName('Expert');
+    // } else if (accessLevel === '2') {
+    //   setPlanName('Advanced');
+    // } else if (accessLevel === '1') {
+    //   setPlanName(currentPlanType);
+    // } else if (accessLevel === '0') {
+    //   setPlanName('Free');
+    // }
 
     getBillingHistory(shopId)
       .then((res) => {
