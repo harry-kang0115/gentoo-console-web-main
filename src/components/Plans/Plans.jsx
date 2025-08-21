@@ -20,6 +20,7 @@ import { getFormattedDate } from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
+import { fetchFeatureFlags } from '@/apis/api/plan/api';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -40,7 +41,7 @@ const Plans = () => {
   const ptid = sessionStorage.getItem('ptid');
   const shopId = sessionStorage.getItem('sid');
   const ptt = sessionStorage.getItem('ptt');
-  const [planVisibility] = useState(() => JSON.parse(sessionStorage.getItem('planVisibility')));
+  // const [planVisibility] = useState(() => JSON.parse(sessionStorage.getItem('planVisibility')));
   const planType = sessionStorage.getItem('planType');
   const [isMonthlyView, setIsMonthlyView] = useState(planBillingType === 'MONTHLY');
   const viewBillingType = isMonthlyView ? 'MONTHLY' : 'ANNUAL';
@@ -69,17 +70,51 @@ const Plans = () => {
   const [changePlanOnly, setChangePlanOnly] = useState(initialChangePlanOnly);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
-  const plansForDisplay = useMemo(() => {
-    if (planVisibility?.PRO_LITE) {
-      const pro = usagePlans.find((plan) => plan.name === 'Pro');
-      const proLite = usagePlans.find((plan) => plan.name === 'Lite');
-      const advanced = usagePlans.find((plan) => plan.name === 'Advanced');
-      return [proLite, pro, advanced];
-    }
-    return usagePlans;
-  }, [planVisibility, usagePlans]);
+  // const plansForDisplay = useMemo(() => {
+  //   // if (planVisibility?.PRO_LITE) {
+  //   //   const pro = usagePlans.find((plan) => plan.name === 'Pro');
+  //   //   const proLite = usagePlans.find((plan) => plan.name === 'Lite');
+  //   //   const advanced = usagePlans.find((plan) => plan.name === 'Advanced');
+  //   //   return [proLite, pro, advanced];
+  //   // }
+  //   // return usagePlans;
+  //   fetchFeatureFlags(shopId)
+  //     .then((planVisibility) => {
+  //       const planVisibilityList = usagePlans.map((plan) => {
+  //         console.log('[DEBUG] planVisibility', planVisibility[plan.planId], plan.planId);
+  //         if (planVisibility[plan.planId]) {
+  //           return plan;
+  //         }
+  //         return null;
+  //       });
+  //       return planVisibilityList.filter((plan) => plan !== null);
+  //     })
+  //     .catch((error) => {
+  //       console.error('Error fetching feature flags:', error);
+  //       return usagePlans;
+  //     });
+  // }, [usagePlans]);
+  const [plansForDisplay, setPlansForDisplay] = useState([]);
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
+
+  useEffect(() => {
+    fetchFeatureFlags(shopId)
+      .then((planVisibility) => {
+        const planVisibilityList = usagePlans.map((plan) => {
+          console.log('[DEBUG] planVisibility', planVisibility[plan.planId], plan.planId);
+          if (planVisibility[plan.planId]) {
+            return plan;
+          }
+          return null;
+        });
+        setPlansForDisplay(planVisibilityList.filter((plan) => plan !== null));
+      })
+      .catch((error) => {
+        console.error('Error fetching feature flags:', error);
+        return usagePlans;
+      });
+  }, []);  
 
   useEffect(() => {
     trackPageView?.('plans');
@@ -92,6 +127,10 @@ const Plans = () => {
       setCurrentPlanId(Number(userAccessLevel));
     }
   }, [userAccessLevel]);
+
+  useEffect(() => {
+    fetchFeatureFlags(shopId);
+  }, []);
 
   useEffect(() => {
     if (!planAuthKey && authKey) {
@@ -172,8 +211,9 @@ const Plans = () => {
   };
 
   const handlePlanOptionCtaClick = async (clickedPlan) => {
+    console.log('[DEBUG] clickedPlan', clickedPlan);
     if (
-      !clickedPlan.id ||
+      !clickedPlan.planId ||
       checkIsCurrentPlan(clickedPlan.planId, planType, planBillingType, viewBillingType) ||
       (planBillingType === 'ANNUAL' && viewBillingType === 'MONTHLY')
     ) {
@@ -357,7 +397,7 @@ const Plans = () => {
                 <div className='spacing-6' />
                 <p className='h12 fc-gray-500'>{t('settings.plan.vatNotice')}</p>
               </div>
-              {plansForDisplay.map((plan) => {
+              {plansForDisplay?.map((plan) => {
                 const isCurrentPlanAndType = checkIsCurrentPlan(
                   plan.planId,
                   planType,
@@ -442,7 +482,7 @@ const Plans = () => {
                   <div className={plansStyle.PlanTable__SubTable__Wrap} key={index}>
                     <div
                       className={
-                        index > 1
+                        index > 0
                           ? plansStyle.PlanTable__SubTable__Title__topBorder
                           : plansStyle.PlanTable__SubTable__Title__default
                       }
@@ -458,7 +498,7 @@ const Plans = () => {
                             </div>
                             {item.itemValueIsText
                               ? item.subTableItemList.map((i, index) => {
-                                  const isVisible = plansForDisplay.some((plan) => plan.planId === i.planId);
+                                  const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
                                   if (!isVisible) {
                                     return null;
                                   }
@@ -474,7 +514,7 @@ const Plans = () => {
                                   );
                                 })
                               : item.subTableItemList.map((i, index) => {
-                                  const isVisible = plansForDisplay.some((plan) => plan.planId === i.planId);
+                                  const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
                                   if (!isVisible) {
                                     return null;
                                   }
@@ -511,7 +551,7 @@ const Plans = () => {
                   <div className={plansStyle.PlanTable__SubTable__Wrap} key={index}>
                     <div
                       className={
-                        index > 1
+                        index > 0
                           ? plansStyle.PlanTable__SubTable__Title__topBorder
                           : plansStyle.PlanTable__SubTable__Title__default
                       }
@@ -526,6 +566,10 @@ const Plans = () => {
                           </div>
                           {item.itemValueIsText
                             ? item.subTableItemList.map((i, index) => {
+                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
+                                if (!isVisible) {
+                                  return null;
+                                }
                                 return (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
@@ -536,6 +580,10 @@ const Plans = () => {
                                 );
                               })
                             : item.subTableItemList.map((i, index) => {
+                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
+                                if (!isVisible) {
+                                  return null;
+                                }
                                 return (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
@@ -558,15 +606,16 @@ const Plans = () => {
                   </div>
                 ))}
               </div>
+              <div className='spacing-32' />
               <div className={plansStyle.PlanTable__Table__Wrap}>
                 <div className={plansStyle.PlanTable__Table__Title}>
                   <p className='h6 fc-gray-600'>{t('settings.plan.extension')}</p>
                 </div>
-                {extensionSubTables.map((subTable) => (
-                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={subTable.id}>
+                {extensionSubTables.map((subTable, index) => (
+                  <div className={plansStyle.PlanTable__SubTable__Wrap} key={index}>
                     <div
                       className={
-                        subTable.id > 1
+                        index > 0
                           ? plansStyle.PlanTable__SubTable__Title__topBorder
                           : plansStyle.PlanTable__SubTable__Title__default
                       }
@@ -581,6 +630,10 @@ const Plans = () => {
                           </div>
                           {item.itemValueIsText
                             ? item.subTableItemList.map((i) => {
+                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
+                                if (!isVisible) {
+                                  return null;
+                                }
                                 return (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
@@ -591,6 +644,10 @@ const Plans = () => {
                                 );
                               })
                             : item.subTableItemList.map((i) => {
+                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
+                                if (!isVisible) {
+                                  return null;
+                                }
                                 return (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
