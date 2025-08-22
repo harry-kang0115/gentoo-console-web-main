@@ -144,7 +144,7 @@ const Plans = () => {
     if (plan.monthlyPrice < 0) {
       return t('settings.plan.inquiry');
     }
-    if (currentPlanId === 0) {
+    if (currentPlanId === 'TRIAL' || currentPlanId === 'FREE') {
       return t('settings.plan.pay');
     }
     if (checkIsCurrentPlan(plan.planId, planType, planBillingType, viewBillingType)) {
