@@ -733,6 +733,15 @@
       "desc": "Need help with the console?"
     }
   },
+  "deployPreviewShop": {
+    "previewNotice": {
+      "title": "Preview for checking floating button position.",
+      "subText": "You can start conversation in the actual store after deployment."
+    },
+    "toast": {
+      "error": "Failed to load store. <br />Please check the position in the demo store."
+    }
+  },
   "imgSrc": {
     "widgetSet": {
       "floatingBubble": "/img/units/designmode-fb-dt-bubble-en.png",

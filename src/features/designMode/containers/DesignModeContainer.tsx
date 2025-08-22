@@ -46,7 +46,7 @@ export const DesignModeContainer = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
-    const { partnerType, partnerId, shopId, accessLevel, initializeState } = usePartnerStore();
+    const { partnerType, partnerId, shopId, accessLevel, initializeState, shopUrl } = usePartnerStore();
     const { chatbotId } = useChatbotStore();
     const { planType, planExpirationTime } = useBillingStore();
     const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
