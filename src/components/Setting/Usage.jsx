@@ -41,15 +41,15 @@ const Usage = () => {
   }, [trackPageView]);
 
   useEffect(() => {
-    if (Number(userAccessLevel) === 3) {
-      setCurrentPlanName('Expert');
-    } else if (Number(userAccessLevel) === 2) {
-      setCurrentPlanName('Advanced');
-    } else if (Number(userAccessLevel) === 1) {
-      setCurrentPlanName(currentPlanType);
-    } else {
-      setCurrentPlanName('Free');
-    }
+    // if (Number(userAccessLevel) === 3) {
+    //   setCurrentPlanName('Expert');
+    // } else if (Number(userAccessLevel) === 2) {
+    //   setCurrentPlanName('Advanced');
+    // } else if (Number(userAccessLevel) === 1) {
+    //   setCurrentPlanName(currentPlanType);
+    // } else {
+    //   setCurrentPlanName('Free');
+    // }
 
     fetchUsagePeriods(shopId, 'DESC')
       .then((res) => {
