@@ -10,6 +10,8 @@ export const getAccessLevel = (planType) => {
       return 1;
     case 'PRO_LITE':
       return 1;
+    case 'STARTER':
+      return 1;
     default:
       return 0;
   }

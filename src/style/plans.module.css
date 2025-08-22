@@ -50,7 +50,7 @@
   border-radius: 999px;
   background: #f6f6f6;
 }
-.PlanToggle__DiscountLabel {
+.PlanToggle__DiscountLabel, .PlanToggle__DiscountLabel__ground {
   display: flex;
   padding: 4px 6px;
   justify-content: center;
@@ -60,6 +60,12 @@
   top: 14.5px;
   border-radius: 6px;
   background: #f2f4fa;
+}
+.PlanToggle__DiscountLabel__ground {
+  position: relative;
+  right: 0;
+  top: 0;
+  padding: 2px;
 }
 
 .PlanCards__Container {
