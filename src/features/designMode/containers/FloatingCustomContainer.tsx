@@ -164,17 +164,6 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
         partnerType={partnerType}
         t={t}
     />
-    {/* {isDeployPreviewShopOpen && (
-      <DeployPreviewShop 
-          setIsDeployPreviewShopOpen={setIsDeployPreviewShopOpen}
-          shopUrl={shopUrl}
-          isMobile={isMobile}
-          posX={isMobile ? mobileFbPos.right : fbPos.right}
-          posY={isMobile ? mobileFbPos.bottom : fbPos.bottom}
-          selectedAvatar={avatarList.find((avatar) => avatar.avatarId === selectedAvatarId) as Avatar}
-          t={t}
-      />
-    )} */}
   </>
   );
 };
