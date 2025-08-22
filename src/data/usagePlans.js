@@ -66,11 +66,11 @@ export const dataSubTables = [
             value: '기본 제공 2천 건',
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: '기본 제공 1만 건',
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: '기본 제공 3만 건',
           },
           {
@@ -93,11 +93,11 @@ export const dataSubTables = [
             value: '5천 개'
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: '1만 개',
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: '5만 개',
           },
           {
@@ -120,12 +120,39 @@ export const dataSubTables = [
             value: true,
           },
           {
+            planId: 'LITE',
+            value: true,
+          },
+          {
             planId: 'PRO',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'ADVANCED',
             value: true,
+          },
+          {
+            planId: 'EXPERT',
+            value: true,
+          },
+        ],
+      },
+      {
+        id: 'PRODUCT_REVIEW',
+        subTableRow: '상품 리뷰',
+        itemValueIsText: false,
+        subTableItemList: [
+          {
+            planId: 'STARTER',
+            value: false,
+          },
+          {
+            planId: 'LITE',
+            value: false,
+          },
+          {
+            planId: 'PRO',
+            value: false,
           },
           {
             planId: 'ADVANCED',
@@ -147,11 +174,11 @@ export const dataSubTables = [
             value: '1회 / 일',
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: '1회 / 일',
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: '1회 / 일',
           },
           {
@@ -180,11 +207,11 @@ export const dataSubTables = [
             value: '최대 15개',
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: '최대 30개',
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: '최대 50개',
           },
           {
@@ -207,11 +234,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -240,11 +267,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -267,11 +294,11 @@ export const dataSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -294,11 +321,11 @@ export const dataSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -321,11 +348,11 @@ export const dataSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -346,7 +373,7 @@ export const dataSubTables = [
     subTableItems: [
       {
         id: 'REAL_TIME_SEARCH',
-        subTableRow: '실시간 웹 검색',
+        subTableRow: '상품 단위 쿠폰/할인',
         itemValueIsText: false,
         subTableItemList: [
           {
@@ -354,11 +381,11 @@ export const dataSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -381,11 +408,11 @@ export const dataSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -414,11 +441,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -441,11 +468,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -468,11 +495,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -495,11 +522,11 @@ export const dataSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -531,11 +558,11 @@ export const consoleSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -558,11 +585,11 @@ export const consoleSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -591,11 +618,11 @@ export const consoleSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -618,11 +645,11 @@ export const consoleSubTables = [
             value: true,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: true,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: true,
           },
           {
@@ -645,11 +672,11 @@ export const consoleSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -681,11 +708,11 @@ export const extensionSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
@@ -708,11 +735,11 @@ export const extensionSubTables = [
             value: false,
           },
           {
-            planId: 'PRO',
+            planId: 'LITE',
             value: false,
           },
           {
-            planId: 'LITE',
+            planId: 'PRO',
             value: false,
           },
           {
