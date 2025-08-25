@@ -739,7 +739,7 @@
       "subText": "You can start conversation in the actual store after deployment."
     },
     "toast": {
-      "error": "Failed to load store. <br />Please check the position in the demo store."
+      "error": "Failed to load store. <br />Please refresh the page, or check the position in the demo store."
     }
   },
   "imgSrc": {
