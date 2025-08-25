@@ -58,7 +58,6 @@ const DeployPreviewShop = ({
     }, [showDemoShop, isIframeSettled]);
 
     useEffect(() => {
-        console.log('[DEBUG] selectedAvatar', selectedAvatar);
         if (selectedAvatar?.floatingAsset) {
             setFloatingAsset(selectedAvatar.floatingAsset);
         } else {
@@ -115,14 +114,6 @@ const DeployPreviewShop = ({
                                 style={{ paddingBottom: '4px' }}
                             />
                             {/* Lottie Block */}
-                            {
-                                (() => {
-                                    console.log('[DEBUG] floatingAsset', floatingAsset);
-                                    return (
-                                        <></>
-                                    )
-                                })()
-                            }
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
                                 key={floatingAsset}
@@ -171,14 +162,6 @@ const DeployPreviewShop = ({
                                 }
                             />
                             {/* Lottie Block */}
-                            {
-                                (() => {
-                                    console.log('[DEBUG] floatingAsset', floatingAsset);
-                                    return (
-                                        <></>
-                                    )
-                                })()
-                            }
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
                                 key={floatingAsset}
