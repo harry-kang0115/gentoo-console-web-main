@@ -1,8 +1,9 @@
 import style from '../styles/designMode.module.scss';
 import type { Avatar } from '../types/designMode.types';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import { useState, type CSSProperties } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
 import Toast from '@/components/Units/Toast';
+import { checkIframeEmbeddable } from '../utils/iframeUtils';
 
 const DeployPreviewShop = ({
     shopUrl,
@@ -22,14 +23,34 @@ const DeployPreviewShop = ({
     t: (key: string) => string;
 }) => {
 
+    const [isErrorToastVisible, setIsErrorToastVisible] = useState(true);
+    const [embedError, setEmbedError] = useState<string | null>(null);
+
     // '건강기능 와들' 쇼핑몰 for no shop url or fail to embed in iframe
     const demoShopUrl = 'https://waddlelab.cafe24.com';   
     const showDemoShop = !shopUrl 
         || shopUrl === '' 
         || shopUrl === 'undefined'
         || shopUrl === 'null'
-        || !shopUrl.includes('.');
-    const [isErrorToastVisible, setIsErrorToastVisible] = useState(true);
+        || !shopUrl.includes('.')
+        || embedError !== null;
+
+    useEffect(() => {
+        const checkEmbedding = async () => {
+            if (!showDemoShop) {
+                const fullUrl = shopUrl.includes('http') ? shopUrl : `https://${shopUrl}`;
+                const result = await checkIframeEmbeddable(fullUrl);
+                if (!result.canEmbed) {
+                    setEmbedError(result.reason || 'Cannot embed this website');
+                    console.warn(result.reason);
+                } else {
+                    setEmbedError(null);
+                }
+            }
+        };
+
+        checkEmbedding();
+    }, [shopUrl, showDemoShop]);
 
     return (
         <div className={style.DeployPreviewShop__Wrap}>
