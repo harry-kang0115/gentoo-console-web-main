@@ -389,13 +389,13 @@ export const postShopifyRedirect = async (token) => {
   }
 };
 
-export const getCafe24StoreByPartnerId = async (partnerId) => {
+export const getCafe24StoreByMallId = async (mallId) => {
   try {
     const params = {
       shop_no: 1,
     };
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}/cafe24/store/${partnerId}`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}/cafe24/store/${mallId}`,
       {
         params,
         headers: {
@@ -406,7 +406,7 @@ export const getCafe24StoreByPartnerId = async (partnerId) => {
     return response.data;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling getCafe24StoreByPartnerId API: ${error}`);
+    console.error(`Error while calling getCafe24StoreByMallId API: ${error}`);
     throw error;
   }
 };

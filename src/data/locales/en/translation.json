@@ -718,9 +718,9 @@
       "loginError": "Please check your email and password."
     },
     "errorModal": {
-      "title": "이미 가입된 계정입니다",
-      "message": "해당 계정은 이미 가입이 완료되어 있습니다. 이용에 어려움이 있으시면 support@waddlelab.com 으로 문의해 주시기 바랍니다.",
-      "buttonText": "확인"
+      "title": "Signup failed",
+      "message": "Please contact support@waddlelab.com or use the Zendesk button in the bottom right corner.",
+      "buttonText": "Confirm"
     },
     "toast": {
       "signupV2Error": "Error occurred. <br/>Please try again later or contact support@waddlelab.com."

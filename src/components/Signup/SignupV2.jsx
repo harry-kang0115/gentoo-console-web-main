@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import signupStyle from '../../style/signup.module.scss';
 import {
-  getCafe24StoreByPartnerId,
+  getCafe24StoreByMallId,
 } from '../../apis/api/auth/api';
 import RequiredSignupStep from './RequiredSignupStep';
 import OptionalSignupInfoStep from './OptionalSignupInfoStep';
@@ -22,7 +22,6 @@ const SignupV2 = () => {
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
   const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
-  const partnerId = redirectedSignupUser?.partnerId;
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
   const partnerIdRef = useRef(null);
@@ -34,20 +33,24 @@ const SignupV2 = () => {
   }, [trackPageView, TRACKING_EVENTS]);
 
   useEffect(() => {
-    console.log('partnerId', partnerId);
-    console.log('provider', provider);
+    console.log('provider', provider, 'mallId', mallId);
     if (provider === 'cafe24') {
       const getCafe24StoreInfo = async () => {
         try {
-          if (partnerId) {
-            const storeInfo = await getCafe24StoreByPartnerId(partnerId);
+          if (mallId) {
+            const storeInfo = await getCafe24StoreByMallId(mallId);
+            trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_cafe24_store_info_fetched`, { storeInfo });
+
             if (import.meta.env.VITE_ENV === 'development') {
               console.log('storeInfo', storeInfo);
             }
-            
+
             const signupPayload = transformCafe24StoreToSignupPayload(storeInfo, signupUser);
             setSignupUser(signupPayload);
             trackSignupV2Visited(signupPayload);
+          } else {
+            console.log('mallId is not found');
+            trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_mall_id_not_found`, { mallId });
           }
         } catch (error) {
           console.error(error);
