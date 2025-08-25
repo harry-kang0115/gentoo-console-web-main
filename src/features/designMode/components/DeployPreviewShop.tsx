@@ -23,6 +23,7 @@ const DeployPreviewShop = ({
 }) => {
     const [isErrorToastVisible, setIsErrorToastVisible] = useState(true);
     const [isIframeSettled, setIsIframeSettled] = useState(false);
+    const [floatingAsset, setFloatingAsset] = useState<string>();
 
     // '건강기능 와들' 쇼핑몰 for no shop url or fail to embed in iframe
     const demoShopUrl = 'https://waddlelab.cafe24.com';   
@@ -54,7 +55,16 @@ const DeployPreviewShop = ({
         }, 5000);
       
         return () => clearTimeout(timeout);
-      }, [showDemoShop, isIframeSettled]);
+    }, [showDemoShop, isIframeSettled]);
+
+    useEffect(() => {
+        console.log('[DEBUG] selectedAvatar', selectedAvatar);
+        if (selectedAvatar?.floatingAsset) {
+            setFloatingAsset(selectedAvatar.floatingAsset);
+        } else {
+            setFloatingAsset('/img/deployPreview/gentoo-floating.lottie');
+        }
+    }, [selectedAvatar]);
 
     return (
         <div className={style.DeployPreviewShop__Wrap}>            
@@ -105,9 +115,9 @@ const DeployPreviewShop = ({
                                 style={{ paddingBottom: '4px' }}
                             />
                             {/* Lottie Block */}
-                            {!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie') ? (
+                            {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
-                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
+                                src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
                                 style={{
@@ -117,7 +127,7 @@ const DeployPreviewShop = ({
                             />
                             ) : (
                             <img
-                                src={selectedAvatar?.floatingAsset}
+                                src={floatingAsset}
                                 alt='floating button'
                                 style={{
                                     width: 68,
@@ -152,9 +162,9 @@ const DeployPreviewShop = ({
                             }
                             />
                             {/* Lottie Block */}
-                            {!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie') ? (
+                            {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
-                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
+                                src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
                                 style={{
@@ -164,7 +174,7 @@ const DeployPreviewShop = ({
                             />
                             ) : (
                             <img
-                                src={selectedAvatar?.floatingAsset}
+                                src={floatingAsset}
                                 alt='floating button'
                                 style={{
                                     width: 94,
