@@ -27,7 +27,7 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
     setErrorToastHasCta,
   } = props.compProps;
 
-  const { partnerType, partnerId, accessLevel } = usePartnerStore();
+  const { partnerType, partnerId, accessLevel, shopUrl } = usePartnerStore();
   const { chatbotId } = useChatbotStore();
   const { t } = useTranslation();
 
@@ -86,10 +86,22 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
 
   const handlePreviewClick = () => {
     const currentPos = isMobile ? mobileFbPos : fbPos;
-    window.open(
-      `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}`,
-      '_blank'
-    );
+    if (isMobile) {
+      const mobileWidth = 375;
+      const mobileHeight = 667;
+      const mobileLeft = (window.innerWidth - mobileWidth) / 2;
+      const mobileTop = (window.innerHeight - mobileHeight) / 2;
+      window.open(
+        `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}&left=${mobileLeft}&top=${mobileTop}`,
+        '_blank',
+        `width=${mobileWidth},height=${mobileHeight},left=${mobileLeft},top=${mobileTop},resizable=yes,scrollbars=yes`
+      );
+    } else {
+      window.open(
+        `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}`,
+        '_blank'
+      );
+    }
   };
 
   const handleDeployClick = () => {
@@ -134,6 +146,7 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
   };
 
   return (
+    <>
     <FloatingCustom
         isMobile={isMobile}
         fbPos={fbPos}
@@ -151,5 +164,6 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
         partnerType={partnerType}
         t={t}
     />
+  </>
   );
 };
