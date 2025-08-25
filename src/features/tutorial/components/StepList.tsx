@@ -79,8 +79,8 @@ export const StepList = ({
                       >
                         {t(step.stepTitle)}
                       </p>
-                      {(tutorialStatus.steps[0].status === 'inProgress' ||
-                        tutorialStatus.steps[0].status === 'notStarted') && (
+                      {(tutorialStatus?.steps[0].status === 'inProgress' ||
+                        tutorialStatus?.steps[0].status === 'notStarted') && (
                         <>
                           <div className='spacing-12' />
                           <div className={style.Tutorial__Menu__ProgressBar}>
@@ -119,8 +119,8 @@ export const StepList = ({
               <div className='spacing-16' />
               <div className={style.Tutorial__View__Content}>
                 {clickedStepId === 1 &&
-                  (tutorialStatus.steps[0].status === 'inProgress' ||
-                    tutorialStatus.steps[0].status === 'notStarted') && (
+                  (tutorialStatus?.steps[0].status === 'inProgress' ||
+                    tutorialStatus?.steps[0].status === 'notStarted') && (
                     <>
                       <div className={style.Tutorial__Menu__ProgressBar}>
                         {Array.from({ length: 10 }).map((_, index) => (
