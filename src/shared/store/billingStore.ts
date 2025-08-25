@@ -1,5 +1,5 @@
 import { create, StateCreator } from 'zustand';
-import { devtools } from 'zustand/middleware';
+import { createJSONStorage, devtools, persist } from 'zustand/middleware';
 
 interface BillingStore {
     billingInfo: any;
@@ -16,20 +16,23 @@ interface BillingStore {
 
 export const useBillingStore = create<BillingStore>()(
     devtools(
-        (set) => ({
-            billingInfo: {},
-            setBillingInfo: (billingInfo: any) => set({ billingInfo }),
-            planType: '',
-            setPlanType: (planType: string) => set({ planType }),
-            planExpirationTime: '',
-            setPlanExpirationTime: (planExpirationTime: string) => set({ planExpirationTime }),
-            planBillingType: '',
-            setPlanBillingType: (planBillingType: string) => set({ planBillingType }),
-            planVisibility: '',
-            setPlanVisibility: (planVisibility: string) => set({ planVisibility }),
-        }),
-        {
-            name: 'billingStore',
-        },
+        persist(
+            (set) => ({
+                billingInfo: {},
+                setBillingInfo: (billingInfo: any) => set({ billingInfo }),
+                planType: '',
+                setPlanType: (planType: string) => set({ planType }),
+                planExpirationTime: '',
+                setPlanExpirationTime: (planExpirationTime: string) => set({ planExpirationTime }),
+                planBillingType: '',
+                setPlanBillingType: (planBillingType: string) => set({ planBillingType }),
+                planVisibility: '',
+                setPlanVisibility: (planVisibility: string) => set({ planVisibility }),
+            }),
+            {
+                name: 'billing-store',
+                storage: createJSONStorage(() => sessionStorage),
+            }
+        )
     )
 );
