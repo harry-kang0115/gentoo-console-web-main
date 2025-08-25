@@ -5,6 +5,7 @@ import { requestBillingKey, requestOrder } from '../../apis/api/payment/api';
 import { storeInitData } from '../../apis/services/init';
 import plansStyle from '../../style/plans.module.css';
 import { useTranslation } from 'react-i18next';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 // customerKey, authKey
 // https://docs.tosspayments.com/reference#authkey%EB%A1%9C-%EC%B9%B4%EB%93%9C-%EB%B9%8C%EB%A7%81%ED%82%A4-%EB%B0%9C%EA%B8%89
@@ -40,7 +41,10 @@ export const BillingLoading = (props) => {
             setBillingLoadingDone(true);
             setBillingLoadingSuccess(true);
             getAccountInfo(ptid)
-              .then((res) => storeInitData(res))
+              .then((res) => {
+                storeInitData(res);
+                mapPartnerInfoToStore(res);
+              })
               .catch((err) => {
                 console.log('getAccountInfo error: ', err);
               });

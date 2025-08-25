@@ -5,6 +5,7 @@ import { storeInitData } from '../apis/services/init';
 import i18n from '../i18n.jsx';
 import { getTutorialStatus } from '@/features/tutorial/apis/api';
 import { useQueryClient } from '@tanstack/react-query';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 const RedirectShopify = () => {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ const RedirectShopify = () => {
       const partnerData = await postShopifyRedirect(consoleLoginToken);
       if (partnerData) {
         storeInitData(partnerData);
+        mapPartnerInfoToStore(partnerData);
         queryClient.fetchQuery({
           queryKey: ['tutorialStatus', partnerData.partnerId],
           queryFn: () => getTutorialStatus(partnerData.partnerId),

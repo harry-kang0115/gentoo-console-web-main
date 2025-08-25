@@ -10,6 +10,7 @@ import { fetchTutorialStatus } from '@/features/tutorial/queries/tutorialQueries
 import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import { InfoModal } from '../Units/Modal';
 import ReactDOM from 'react-dom';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
   const { t } = useTranslation();
@@ -153,6 +154,7 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
     if (res.partnerId) {
       sessionStorage.setItem('ptid', res.partnerId);
       storeInitData(res);
+      mapPartnerInfoToStore(res);
 
       if (TUTORIAL_PARTNER_TYPES.includes(res.partnerType)) {
         const { data, progress } = await fetchTutorialStatus({
