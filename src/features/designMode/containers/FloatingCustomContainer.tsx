@@ -87,19 +87,19 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
   const handlePreviewClick = () => {
     const currentPos = isMobile ? mobileFbPos : fbPos;
     if (isMobile) {
-      const mobileWidth = 375;
-      const mobileHeight = 667;
+      const mobileWidth = 400;
+      const mobileHeight = 700;
       const mobileLeft = (window.innerWidth - mobileWidth) / 2;
       const mobileTop = (window.innerHeight - mobileHeight) / 2;
       window.open(
         `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}&left=${mobileLeft}&top=${mobileTop}`,
-        '_blank',
-        `width=${mobileWidth},height=${mobileHeight},left=${mobileLeft},top=${mobileTop},resizable=yes,scrollbars=yes`
+        'deployPreviewMobile',
+        `width=${mobileWidth},height=${mobileHeight},left=${mobileLeft},top=${mobileTop},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`
       );
     } else {
       window.open(
         `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}`,
-        '_blank'
+        'deployPreviewDesktop'
       );
     }
   };
