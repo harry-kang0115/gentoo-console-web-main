@@ -94,7 +94,7 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
       window.open(
         `/deploy-preview?isMobile=${isMobile}&posX=${currentPos.right}&posY=${currentPos.bottom}&avatarId=${selectedAvatarId}&left=${mobileLeft}&top=${mobileTop}`,
         'deployPreviewMobile',
-        `width=${mobileWidth},height=${mobileHeight},left=${mobileLeft},top=${mobileTop},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`
+        `width=${mobileWidth},height=${mobileHeight},left=${mobileLeft},top=${mobileTop},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no,popup=yes`
       );
     } else {
       window.open(

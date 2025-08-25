@@ -127,10 +127,11 @@
             align-items: flex-end;
             width: 208px; 
             height: 60px; 
-            position: absolute; 
+            position: fixed; 
             bottom: calc(var(--posY) * 1px); 
-            left: calc(50% + (400px/2) - (var(--posX) * 1px)); // 400px is width of the mobile container
-            transform: translateX(-100%);
+            //left: calc(50% + (400px/2) - (var(--posX) * 1px)); // 400px is width of the mobile container
+            right: calc(var(--posX) * 1px + 5px);      // 5px is the width of the scrollbar
+            //transform: translateX(-100%);
             z-index: 1008;
         }
 
@@ -140,9 +141,9 @@
             align-items: flex-end;
             width: 274px;
             height: 80px;
-            position: absolute;
+            position: fixed;
             bottom: calc(var(--posY) * 1px);
-            right: calc(var(--posX) * 1px);
+            right: calc(var(--posX) * 1px + 15px);      // 15px is the width of the scrollbar
             z-index: 1008;
         }
     }
