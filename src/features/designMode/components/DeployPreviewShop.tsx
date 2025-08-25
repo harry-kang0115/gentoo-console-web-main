@@ -57,7 +57,8 @@ const DeployPreviewShop = ({
       }, [showDemoShop, isIframeSettled]);
 
     return (
-        <div className={style.DeployPreviewShop__Wrap}>            {/* showing demo mall toast */}
+        <div className={style.DeployPreviewShop__Wrap}>            
+            {/* showing demo mall toast */}
             {
                 showDemoShop && (
                     <Toast

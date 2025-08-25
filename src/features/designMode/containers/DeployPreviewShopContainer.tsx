@@ -22,8 +22,12 @@ const DeployPreviewShopContainer = () => {
 
     useEffect(() => {
     fetchDesignModeSetting(shopId).then((res) => {
+        console.log('[DEBUG] avatarList from API', res.avatarList);
+        console.log('[DEBUG] avatarId from URL', avatarId);
+        const found = res.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId);
+        console.log('[DEBUG] found', found);    
         setAvatarList(res.avatarList);
-        setSelectedAvatar(res.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId) as Avatar);
+        setSelectedAvatar(found as Avatar);
         setIsLoading(false);
     });
     }, []);
