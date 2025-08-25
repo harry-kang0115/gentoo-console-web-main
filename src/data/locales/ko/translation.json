@@ -715,7 +715,7 @@
     },
     "errorModal": {
       "title": "가입이 완료되지 않았어요",
-      "message": "우측 하단 Zendesk 버튼을 통해 문의 주시거나, support@waddlelab.com 으로 문의해 주시기 바랍니다.",
+      "message": "우측 하단 '문의하기' 버튼을 통해 문의 주시거나, support@waddlelab.com 으로 문의해 주시기 바랍니다.",
       "buttonText": "확인"
     },
     "toast": {

@@ -16,8 +16,10 @@ import {
 } from './utils/signupHelpers';
 import Toast from '../Units/Toast';
 import { feCustomErrorCode } from '../../data/errorCode';
+import { useTranslation } from 'react-i18next';
 
 const SignupV2 = () => {
+  const { t } = useTranslation();
   const { trackPageView, trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
@@ -27,6 +29,14 @@ const SignupV2 = () => {
   const partnerIdRef = useRef(null);
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
+
+  const handleZendeskClick = () => {
+    if (window.zE) {
+      window.zE('messenger', 'open');
+    } else {
+      console.warn('Zendesk SDK not found');
+    }
+  };
 
   useEffect(() => {
     trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
@@ -111,6 +121,18 @@ const SignupV2 = () => {
           provider={provider}
           partnerIdRef={partnerIdRef}
         />
+        {/* Zendesk Floating Button */}
+        <div className={signupStyle.SignupV2__ZendeskFloat}>
+          <div 
+            className={signupStyle.SignupV2__ZendeskButton}
+            onClick={handleZendeskClick}
+          >
+            <img src='/img/main/main-zendesk.png' width={18} height={18} alt='zendesk' />
+            <span className={signupStyle.SignupV2__ZendeskText}>
+              {t('other.zendesk.subTitle')}
+            </span>
+          </div>
+        </div>
       </div>
     );
   }
@@ -131,6 +153,18 @@ const SignupV2 = () => {
           signupUser={signupUser}
           partnerIdRef={partnerIdRef}
         />
+        {/* Zendesk Floating Button */}
+        <div className={signupStyle.SignupV2__ZendeskFloat}>
+          <div 
+            className={signupStyle.SignupV2__ZendeskButton}
+            onClick={handleZendeskClick}
+          >
+            <img src='/img/main/main-zendesk.png' width={18} height={18} alt='zendesk' />
+            <span className={signupStyle.SignupV2__ZendeskText}>
+              {t('other.zendesk.subTitle')}
+            </span>
+          </div>
+        </div>
       </div>
     );
   }
