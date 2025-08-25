@@ -115,8 +115,17 @@ const DeployPreviewShop = ({
                                 style={{ paddingBottom: '4px' }}
                             />
                             {/* Lottie Block */}
+                            {
+                                (() => {
+                                    console.log('[DEBUG] floatingAsset', floatingAsset);
+                                    return (
+                                        <></>
+                                    )
+                                })()
+                            }
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
+                                key={floatingAsset}
                                 src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
@@ -147,23 +156,32 @@ const DeployPreviewShop = ({
                             } as CSSProperties }
                         >
                             <img
-                            src={
-                                selectedAvatar?.type === 'GENTOO'
-                                ? t('imgSrc.widgetSet.floatingBubble')
-                                : t('imgSrc.widgetSet.floatingBubbleGray')
-                            }
-                            alt='gentoo-floating-preview'
-                            width={180}
-                            height={64}
-                            style={
-                                selectedAvatar?.type === 'GENTOO'
-                                ? { height: 64, paddingBottom: '6px' }
-                                : { height: 76, paddingBottom: '18px' }
-                            }
+                                src={
+                                    selectedAvatar?.type === 'GENTOO'
+                                    ? t('imgSrc.widgetSet.floatingBubble')
+                                    : t('imgSrc.widgetSet.floatingBubbleGray')
+                                }
+                                alt='gentoo-floating-preview'
+                                width={180}
+                                height={64}
+                                style={
+                                    selectedAvatar?.type === 'GENTOO'
+                                    ? { height: 64, paddingBottom: '6px' }
+                                    : { height: 76, paddingBottom: '18px' }
+                                }
                             />
                             {/* Lottie Block */}
+                            {
+                                (() => {
+                                    console.log('[DEBUG] floatingAsset', floatingAsset);
+                                    return (
+                                        <></>
+                                    )
+                                })()
+                            }
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
+                                key={floatingAsset}
                                 src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
