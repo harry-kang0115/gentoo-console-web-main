@@ -2,8 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import signupStyle from '../../style/signup.module.scss';
 import {
-  getCafe24AccessTokenByMallId,
-  getCafe24StoreByMallId,
+  getCafe24StoreByPartnerId,
 } from '../../apis/api/auth/api';
 import RequiredSignupStep from './RequiredSignupStep';
 import OptionalSignupInfoStep from './OptionalSignupInfoStep';
@@ -23,6 +22,7 @@ const SignupV2 = () => {
   const [currentSignupStep, setCurrentSignupStep] = useState(INITIAL_SIGNUP_STEP);
   const [signupUser, setSignupUser] = useState(INITIAL_SIGNUP_USER);
   const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
+  const partnerId = redirectedSignupUser?.partnerId;
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
   const partnerIdRef = useRef(null);
@@ -34,13 +34,13 @@ const SignupV2 = () => {
   }, [trackPageView, TRACKING_EVENTS]);
 
   useEffect(() => {
+    console.log('partnerId', partnerId);
+    console.log('provider', provider);
     if (provider === 'cafe24') {
-      const getCafe24AccessToken = async () => {
+      const getCafe24StoreInfo = async () => {
         try {
-          const mallId = redirectedSignupUser.mallId;
-          if (mallId) {
-            const res = await getCafe24AccessTokenByMallId(mallId);
-            const storeInfo = await getCafe24StoreByMallId(mallId, res.accessToken);
+          if (partnerId) {
+            const storeInfo = await getCafe24StoreByPartnerId(partnerId);
             if (import.meta.env.VITE_ENV === 'development') {
               console.log('storeInfo', storeInfo);
             }
@@ -55,7 +55,7 @@ const SignupV2 = () => {
           setIsErrorToastVisible(true);
         }
       };
-      getCafe24AccessToken();
+      getCafe24StoreInfo();
     } else if (provider === 'godomall') {
       // 'godomall signup'
     } else {
