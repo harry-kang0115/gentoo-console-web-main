@@ -67,6 +67,7 @@
 .DeployPreviewShop__Container, .DeployPreviewShop__Container__dt, .DeployPreviewShop__Container__mo {
   margin: auto;
   background: #ffffff;
+  position: relative;
   z-index: 10;
 }
 .DeployPreviewShop__Container__mo {
@@ -105,9 +106,9 @@
   align-items: flex-end;
   width: 208px;
   height: 60px;
-  position: fixed;
+  position: absolute;
   bottom: calc(var(--posY) * 1px);
-  right: calc(var(--posX) * 1px + 5px);
+  right: calc(var(--posX) * 1px + 10px);
   z-index: 1008;
 }
 .DeployPreviewShop__Fb__dt {
@@ -116,9 +117,9 @@
   align-items: flex-end;
   width: 274px;
   height: 80px;
-  position: fixed;
+  position: absolute;
   bottom: calc(var(--posY) * 1px);
-  right: calc(var(--posX) * 1px + 15px);
+  right: calc(var(--posX) * 1px + 10px);
   z-index: 1008;
 }
 
