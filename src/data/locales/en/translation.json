@@ -736,7 +736,8 @@
   "deployPreviewShop": {
     "previewNotice": {
       "title": "Preview for checking floating button position.",
-      "subText": "You can start conversation in the actual store after deployment."
+      "subText": "You can start conversation in the actual store after deployment.",
+      "warning": "The preview may have minor differences from actual deployment position."
     },
     "toast": {
       "error": "Failed to load store. <br />Please refresh the page, or check the position in the demo store."
