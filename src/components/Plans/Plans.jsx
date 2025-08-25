@@ -21,6 +21,7 @@ import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
 import { fetchFeatureFlags } from '@/apis/api/plan/api';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -247,6 +248,7 @@ const Plans = () => {
         setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false });
         const res = await getAccountInfo(ptid);
         storeInitData(res);
+        mapPartnerInfoToStore(res);
         const newAccessLevel = sessionStorage.getItem('l');
         const newPlanBillingType = sessionStorage.getItem('planBillingType');
         if (Number(newAccessLevel) > 3) {

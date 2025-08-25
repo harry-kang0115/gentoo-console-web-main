@@ -9,6 +9,7 @@ import { usePostHogTracking } from '../hooks/usePostHogTracking';
 import { TUTORIAL_PARTNER_TYPES } from '@/features/tutorial/constants/tutorialConfig';
 import Toast from '../components/Units/Toast';
 import { conflictErrorCode, notFoundErrorCode, feCustomErrorCode } from '../data/errorCode';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 const Signup = () => {
   // auto-fill
@@ -469,6 +470,7 @@ const SignupButton = (props) => {
             setIsErrorToastVisible(true);
           } else {
             storeInitData(loginRes);
+            mapPartnerInfoToStore(loginRes);
             if (TUTORIAL_PARTNER_TYPES.includes(loginRes.partnerType)) {
               const tutorialRes = await queryClient.fetchQuery({
                 queryKey: ['tutorialStatus', loginRes.partnerId],
