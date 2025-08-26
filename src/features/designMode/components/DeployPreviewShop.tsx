@@ -23,6 +23,7 @@ const DeployPreviewShop = ({
 }) => {
     const [isErrorToastVisible, setIsErrorToastVisible] = useState(true);
     const [isIframeSettled, setIsIframeSettled] = useState(false);
+    const [floatingAsset, setFloatingAsset] = useState<string>();
 
     // '건강기능 와들' 쇼핑몰 for no shop url or fail to embed in iframe
     const demoShopUrl = 'https://waddlelab.cafe24.com';   
@@ -54,10 +55,19 @@ const DeployPreviewShop = ({
         }, 5000);
       
         return () => clearTimeout(timeout);
-      }, [showDemoShop, isIframeSettled]);
+    }, [showDemoShop, isIframeSettled]);
+
+    useEffect(() => {
+        if (selectedAvatar?.floatingAsset) {
+            setFloatingAsset(selectedAvatar.floatingAsset);
+        } else {
+            setFloatingAsset('/img/deployPreview/gentoo-floating.lottie');
+        }
+    }, [selectedAvatar]);
 
     return (
-        <div className={style.DeployPreviewShop__Wrap}>            {/* showing demo mall toast */}
+        <div className={style.DeployPreviewShop__Wrap}>            
+            {/* showing demo mall toast */}
             {
                 showDemoShop && (
                     <Toast
@@ -71,7 +81,8 @@ const DeployPreviewShop = ({
             }
             <div className={style.DeployPreviewShop__PreviewNotice}>
                 <p className='h6 fc-gray-600'>{t('deployPreviewShop.previewNotice.title')}</p>
-                <p className='h7 fc-gray-600'>{t('deployPreviewShop.previewNotice.subText')}</p>
+                {/* <p className='h7 fc-gray-600'>{t('deployPreviewShop.previewNotice.subText')}</p> */}
+                <p className='h10 fc-gray-600'>{t('deployPreviewShop.previewNotice.warning')}</p>
             </div>
             <div className={isMobile ? style.DeployPreviewShop__Container__mo : style.DeployPreviewShop__Container__dt}>
                 <iframe
@@ -104,9 +115,10 @@ const DeployPreviewShop = ({
                                 style={{ paddingBottom: '4px' }}
                             />
                             {/* Lottie Block */}
-                            {!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie') ? (
+                            {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
-                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
+                                key={floatingAsset}
+                                src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
                                 style={{
@@ -116,7 +128,7 @@ const DeployPreviewShop = ({
                             />
                             ) : (
                             <img
-                                src={selectedAvatar?.floatingAsset}
+                                src={floatingAsset}
                                 alt='floating button'
                                 style={{
                                     width: 68,
@@ -136,24 +148,25 @@ const DeployPreviewShop = ({
                             } as CSSProperties }
                         >
                             <img
-                            src={
-                                selectedAvatar?.type === 'GENTOO'
-                                ? t('imgSrc.widgetSet.floatingBubble')
-                                : t('imgSrc.widgetSet.floatingBubbleGray')
-                            }
-                            alt='gentoo-floating-preview'
-                            width={180}
-                            height={64}
-                            style={
-                                selectedAvatar?.type === 'GENTOO'
-                                ? { height: 64, paddingBottom: '6px' }
-                                : { height: 76, paddingBottom: '18px' }
-                            }
+                                src={
+                                    selectedAvatar?.type === 'GENTOO'
+                                    ? t('imgSrc.widgetSet.floatingBubble')
+                                    : t('imgSrc.widgetSet.floatingBubbleGray')
+                                }
+                                alt='gentoo-floating-preview'
+                                width={180}
+                                height={64}
+                                style={
+                                    selectedAvatar?.type === 'GENTOO'
+                                    ? { height: 64, paddingBottom: '6px' }
+                                    : { height: 76, paddingBottom: '18px' }
+                                }
                             />
                             {/* Lottie Block */}
-                            {!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie') ? (
+                            {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
-                                src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
+                                key={floatingAsset}
+                                src={floatingAsset}
                                 autoplay={true}
                                 loop={true}
                                 style={{
@@ -163,7 +176,7 @@ const DeployPreviewShop = ({
                             />
                             ) : (
                             <img
-                                src={selectedAvatar?.floatingAsset}
+                                src={floatingAsset}
                                 alt='floating button'
                                 style={{
                                     width: 94,

@@ -22,8 +22,9 @@ const DeployPreviewShopContainer = () => {
 
     useEffect(() => {
     fetchDesignModeSetting(shopId).then((res) => {
+        const found = res.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId);
         setAvatarList(res.avatarList);
-        setSelectedAvatar(res.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId) as Avatar);
+        setSelectedAvatar(found as Avatar);
         setIsLoading(false);
     });
     }, []);

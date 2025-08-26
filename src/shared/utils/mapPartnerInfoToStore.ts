@@ -28,10 +28,15 @@ export const mapPartnerInfoToStore = (partnerInfo: any) => {
     chatbotStore.setChatbotId(chatbotId);
     chatbotStore.setChatAgent(chatAgent);
     
-    useBillingStore.getState().setBillingInfo({
+    const billingStore = useBillingStore.getState();
+    billingStore.setBillingInfo({
         planType: partnerInfo.planType,
         planExpirationTime: partnerInfo.planExpirationTime,
         planBillingType: partnerInfo.planBillingType,
         planVisibility: partnerInfo.planVisibility,
     });
+    billingStore.setPlanType(partnerInfo.planType);
+    billingStore.setPlanExpirationTime(partnerInfo.planExpirationTime);
+    billingStore.setPlanBillingType(partnerInfo.planBillingType);
+    billingStore.setPlanVisibility(partnerInfo.planVisibility);
 };
