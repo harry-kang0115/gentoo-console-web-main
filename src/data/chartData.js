@@ -283,6 +283,7 @@ export const DBBarGraphLOption = {
       enabled: false,
     },
     labels: {
+      hideOverlappingLabels: false,
       style: {
         colors: [graphColors.gray_700],
         fontSize: '14px',

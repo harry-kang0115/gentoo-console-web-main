@@ -67,6 +67,7 @@
 .DeployPreviewShop__Container, .DeployPreviewShop__Container__dt, .DeployPreviewShop__Container__mo {
   margin: auto;
   background: #ffffff;
+  position: relative;
   z-index: 10;
 }
 .DeployPreviewShop__Container__mo {
@@ -94,7 +95,6 @@
   height: 100%;
   z-index: 15;
   border: none;
-  position: relative;
   min-width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -107,8 +107,7 @@
   height: 60px;
   position: absolute;
   bottom: calc(var(--posY) * 1px);
-  left: calc(50% + 200px - var(--posX) * 1px);
-  transform: translateX(-100%);
+  right: calc(var(--posX) * 1px + 10px);
   z-index: 1008;
 }
 .DeployPreviewShop__Fb__dt {
@@ -119,7 +118,7 @@
   height: 80px;
   position: absolute;
   bottom: calc(var(--posY) * 1px);
-  right: calc(var(--posX) * 1px);
+  right: calc(var(--posX) * 1px + 10px);
   z-index: 1008;
 }
 

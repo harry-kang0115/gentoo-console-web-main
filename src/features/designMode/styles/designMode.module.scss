@@ -81,6 +81,7 @@
     &__Container {
         margin: auto;
         background: $color-white;
+        position: relative;
         z-index:10;
 
         &__mo {
@@ -114,7 +115,6 @@
         height: 100%;
         z-index: 15;
         border: none;
-        position: relative;
         min-width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -129,8 +129,9 @@
             height: 60px; 
             position: absolute; 
             bottom: calc(var(--posY) * 1px); 
-            left: calc(50% + (400px/2) - (var(--posX) * 1px)); // 400px is width of the mobile container
-            transform: translateX(-100%);
+            //left: calc(50% + (400px/2) - (var(--posX) * 1px)); // 400px is width of the mobile container
+            right: calc(var(--posX) * 1px + 10px);      // 10px is the width of the scrollbar
+            //transform: translateX(-100%);
             z-index: 1008;
         }
 
@@ -142,7 +143,7 @@
             height: 80px;
             position: absolute;
             bottom: calc(var(--posY) * 1px);
-            right: calc(var(--posX) * 1px);
+            right: calc(var(--posX) * 1px + 10px);  // 10px is the width of the scrollbar
             z-index: 1008;
         }
     }
