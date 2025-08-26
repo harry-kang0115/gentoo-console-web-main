@@ -4,7 +4,6 @@ import './style/global.css';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AgentBuilder } from './components/Agent/AgentBuilder.jsx';
 import Analytics from './components/Analytics/Analytics.jsx';
-import Insights from './components/Analytics/Insights.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
 import Plans from './components/Plans/Plans.jsx';
@@ -65,10 +64,6 @@ const routes = [
       },
       {
         path: 'analytics/insights',
-        element: <Insights />,
-      },
-      {
-        path: 'analytics/insights/test',
         element: <InsightsTest />,
       },
       {

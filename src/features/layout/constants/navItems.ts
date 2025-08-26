@@ -80,15 +80,6 @@ export const NAV_ITEMS = {
         accessLevel: 0,
         exceptPartnerType: [] as string[],
         action: 'navigate' as const,
-      },
-      {
-        parentId: 'analytics',
-        id: 'analytics-insights-test',
-        path: '/home/analytics/insights/test',
-        name: t('sidebar.analytics.insights'),
-        accessLevel: 0,
-        exceptPartnerType: [] as string[],
-        action: 'navigate' as const,
       }
     ]
   },
@@ -142,10 +133,6 @@ export const TOP_NAV_ITEMS = {
           iconUrl: '/img/main/main-analytics.png',
   },
   '/home/analytics/insights': {
-          title: t('sidebar.analytics.analytics'),
-          iconUrl: '/img/main/main-analytics.png',
-  },
-  '/home/analytics/insights/test': {
           title: t('sidebar.analytics.analytics'),
           iconUrl: '/img/main/main-analytics.png',
   },
