@@ -134,19 +134,9 @@ export const getAccountInfo = async (partnerId) => {
 
 export const updatePartnerInfo = async (partnerId, payload) => {
   try {
-    const res = await getCafe24AccessTokenByPartnerId(partnerId);
-    if (!res.accessToken) {
-      return;
-    }
-
     const response = await axios.patch(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ACCOUNTINFO_ENDPOINT}/${partnerId}`,
-      payload,
-      {
-        headers: {
-          Authorization: `Bearer ${res.accessToken}`,
-        },
-      },
+      payload
     );
     return response.data;
   } catch (error) {
@@ -399,19 +389,17 @@ export const postShopifyRedirect = async (token) => {
   }
 };
 
-export const getCafe24StoreByMallId = async (mallId, token) => {
+export const getCafe24StoreByMallId = async (mallId) => {
   try {
     const params = {
       shop_no: 1,
-      'x-cafe24-api-version': '2025-06-01',
     };
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}/cafe24/store/${mallId}`,
       {
         params,
         headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
+          'x-cafe24-api-version': '2025-06-01',
         },
       },
     );
@@ -419,31 +407,6 @@ export const getCafe24StoreByMallId = async (mallId, token) => {
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
     console.error(`Error while calling getCafe24StoreByMallId API: ${error}`);
-    throw error;
-  }
-};
-
-export const getCafe24AccessTokenByPartnerId = async (partnerId) => {
-  try {
-    const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/${partnerId}`,
-    );
-    return response.data;
-  } catch (error) {
-    !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling getCafe24AccessTokenByPartnerId API: ${error}`);
-  }
-};
-
-export const getCafe24AccessTokenByMallId = async (mallId) => {
-  try {
-    const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}/api/auth/internal/oauth/cafe24/${mallId}`,
-    );
-    return response.data;
-  } catch (error) {
-    !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling getCafe24AccessTokenByMallId API: ${error}`);
     throw error;
   }
 };

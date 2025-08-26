@@ -12,7 +12,7 @@ import { TestRedirectFail, TestRedirectSuccess } from './components/Plans/TestRe
 import Billing from './components/Setting/Billing.jsx';
 import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
-import DeployPreview from './pages/DeployPreview.jsx';
+import DeployPreviewShopContainer from './features/designMode/containers/DeployPreviewShopContainer';
 import Login from './pages/Login.jsx';
 import PasswordReset from './pages/PasswordReset.jsx';
 import Signup from './pages/Signup.jsx';
@@ -129,7 +129,7 @@ const routes = [
   },
   {
     path: 'deploy-preview',
-    element: <DeployPreview />,
+    element: <DeployPreviewShopContainer />,
   },
   {
     path: 'shopify-redirect',

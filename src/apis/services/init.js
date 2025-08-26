@@ -8,7 +8,11 @@ export const getAccessLevel = (planType) => {
       return 2;
     case 'PRO':
       return 1;
-    case 'PRO_LITE':
+    case 'LITE':
+      return 1;
+    case 'PRO_LITE':  // deprecated plan type
+      return 1;
+    case 'STARTER':
       return 1;
     default:
       return 0;

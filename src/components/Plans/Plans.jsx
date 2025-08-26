@@ -21,6 +21,7 @@ import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
 import { fetchFeatureFlags } from '@/apis/api/plan/api';
+import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
 const initialChangePlanOnly = {
   clickedPlan: {
@@ -144,10 +145,13 @@ const Plans = () => {
     if (plan.monthlyPrice < 0) {
       return t('settings.plan.inquiry');
     }
+    if (currentPlanId === 'TRIAL' || currentPlanId === 'FREE') {
+      return t('settings.plan.pay');
+    }
     if (checkIsCurrentPlan(plan.planId, planType, planBillingType, viewBillingType)) {
       return t('settings.plan.inUse');
     }
-    return t('settings.plan.pay');
+    return t('settings.plan.change');
   };
 
   // ------ '카드 등록하기' 버튼 누르면 결제창 띄우기 ------
@@ -185,6 +189,10 @@ const Plans = () => {
   };
 
   const handlePlanOptionCtaClick = async (clickedPlan) => {
+    if (clickedPlan.monthlyPrice < 0) {
+      window.open(clickedPlan.ctaLink, '_blank');
+      return;
+    }
     if (
       !clickedPlan.planId ||
       checkIsCurrentPlan(clickedPlan.planId, planType, planBillingType, viewBillingType) ||
@@ -240,6 +248,7 @@ const Plans = () => {
         setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false });
         const res = await getAccountInfo(ptid);
         storeInitData(res);
+        mapPartnerInfoToStore(res);
         const newAccessLevel = sessionStorage.getItem('l');
         const newPlanBillingType = sessionStorage.getItem('planBillingType');
         if (Number(newAccessLevel) > 3) {
@@ -366,7 +375,7 @@ const Plans = () => {
           <div className={plansStyle.Plans__PlanBody}>
             <div className={plansStyle.PlanCards__Container}>
               <div className={plansStyle.PlanCards__CateCard}>
-                <p className='h4 fc-gray-600'>{t('settings.plan.planOverview')}</p>
+                <p className='h6 fc-gray-600'>{t('settings.plan.planOverview')}</p>
                 <div className='spacing-6' />
                 <p className='h12 fc-gray-500'>{t('settings.plan.vatNotice')}</p>
               </div>
