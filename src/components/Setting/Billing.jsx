@@ -235,19 +235,19 @@ const Billing = () => {
                     </div>
                   )}
                 </div>
-                <div style={{ height: '29px' }} />
+                <div className='spacing-24' />
                 <p className='h7 fc-gray-600'>
-                  {accessLevel === '0' || !nextBillingDate ? (
-                    <>-</>
-                  ) : (
-                    <>
-                      {t('settings.billing.renewalDesc', {
-                        year: nextBillingDate.split('-')[0],
-                        month: nextBillingDate.split('-')[1],
-                        day: nextBillingDate.split('-')[2],
-                      })}
-                    </>
-                  )}
+                  {(accessLevel === '0' || !nextBillingDate) ? 
+                    `${t('settings.billing.planPeriod')}: - ` : 
+                    `${t('settings.billing.planPeriod')}: ${nextBillingDate.split('-').join('/')} - ${nextBillingDate.split('-').join('/')}`
+                  }
+                </p>
+                <div className='spacing-4' />
+                <p className='h7 fc-gray-600'>
+                  {(accessLevel === '0' || !nextBillingDate) ? 
+                    `${t('settings.billing.nextPaymentDate')}: - ` : 
+                    `${t('settings.billing.nextPaymentDate')}: ${nextBillingDate.split('-').join('/')}`
+                  }
                 </p>
               </div>
             </div>
