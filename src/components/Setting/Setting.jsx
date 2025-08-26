@@ -23,6 +23,14 @@ const Setting = () => {
     trackPageView?.('setting');
   }, [trackPageView]);
 
+  useEffect(() => {
+    return () => {
+      if (window.zE) {
+        window.zE('messenger', 'close');
+      }
+    };
+  }, []);
+
   const routes = {
     top: [
       {
@@ -234,7 +242,7 @@ const Setting = () => {
                         if (window.zE) {
                           window.zE('messenger', 'open');
                         } else {
-                          alert('Zendesk SDK not found');
+                          console.warn('Zendesk SDK not found');
                         }
                       }}
                       style={{ display: 'flex', alignItems: 'center', width: '100%' }}

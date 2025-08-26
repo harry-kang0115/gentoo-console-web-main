@@ -719,7 +719,7 @@
     },
     "errorModal": {
       "title": "Signup failed",
-      "message": "Please contact support@waddlelab.com or use the 'Contact Team' button in the bottom right corner.",
+      "message": "Please contact support@waddlelab.com or use the 'Contact Team' button in the bottom.",
       "buttonText": "Confirm"
     },
     "toast": {
