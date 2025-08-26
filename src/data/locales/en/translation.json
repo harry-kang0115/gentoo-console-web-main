@@ -737,10 +737,10 @@
     "previewNotice": {
       "title": "Preview for checking floating button position.",
       "subText": "You can start conversation in the actual store after deployment.",
-      "warning": "The preview may have minor differences from actual deployment position."
+      "warning": "The preview may have small discrepancies depending on browser settings."
     },
     "toast": {
-      "error": "Failed to load store. <br />Please refresh the page, or check the position in the demo store."
+      "error": "Failed to load store. <br />Please refresh the page, or check the <br />position in the demo store."
     }
   },
   "imgSrc": {
