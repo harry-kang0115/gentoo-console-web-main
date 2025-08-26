@@ -81,9 +81,8 @@ const DeployPreviewShop = ({
             }
             <div className={style.DeployPreviewShop__PreviewNotice}>
                 <p className='h6 fc-gray-600'>{t('deployPreviewShop.previewNotice.title')}</p>
-                <p className='h7 fc-gray-600'>{t('deployPreviewShop.previewNotice.subText')}</p>
-                {/* <div className='spacing-8'/>
-                <p className='h10 fc-gray-600'>{t('deployPreviewShop.previewNotice.warning')}</p> */}
+                {/* <p className='h7 fc-gray-600'>{t('deployPreviewShop.previewNotice.subText')}</p> */}
+                <p className='h10 fc-gray-600'>{t('deployPreviewShop.previewNotice.warning')}</p>
             </div>
             <div className={isMobile ? style.DeployPreviewShop__Container__mo : style.DeployPreviewShop__Container__dt}>
                 <iframe
