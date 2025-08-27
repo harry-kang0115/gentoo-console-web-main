@@ -13,6 +13,19 @@ const RankAccordion = () => {
     const [isDetailSectionLoading, setIsDetailSectionLoading] = useState(false);
     const [isDetailExpanding, setIsDetailExpanding] = useState(false);
     const MAX_DISPLAYED_DIALOGUES = 3;
+    const [currentSummaryTableMicrocopyId, setCurrentSummaryTableMicrocopyId] = useState(0);
+    const [currentDetailSectionMicrocopyId, setCurrentDetailSectionMicrocopyId] = useState(0);
+
+    const summaryTableMicrocopyList = [
+        '고객 문의 내역 가져오는 중...',
+        '젠투 AI가 문의 분석 중...',
+        '문의 분석 결과 요약 중...'
+    ]
+    const detailSectionMicrocopyList = [
+        '젠투 AI가 개선 방안 생각 중...',
+        '연관 문의 내역 정리 중...',
+        'AI 분석 결과 작성 중...'
+    ]
 
     // DUMMY: Mock data for tables
     const rankTableColumns = [
@@ -240,7 +253,7 @@ const RankAccordion = () => {
         if (isSummaryTableLoading) {
             setTimeout(() => {
                 setIsSummaryTableLoading(false);
-            }, 2000);
+            }, 6000);
         }
     }, [isSummaryTableLoading]);
 
@@ -249,9 +262,29 @@ const RankAccordion = () => {
         if (isDetailSectionLoading) {
             setTimeout(() => {
                 setIsDetailSectionLoading(false);
-            }, 2000);
+            }, 6000);
         }
     }, [isDetailSectionLoading]);
+
+    useEffect(() => {
+        if (isSummaryTableLoading) {
+            const timer = setTimeout(() => {
+                const nextId = (currentSummaryTableMicrocopyId + 1) % summaryTableMicrocopyList.length;
+                setCurrentSummaryTableMicrocopyId(nextId);
+            }, 2000);
+            return () => clearTimeout(timer);
+        }
+    }, [isSummaryTableLoading, currentSummaryTableMicrocopyId]);
+
+    useEffect(() => {
+        if (isDetailSectionLoading) {
+            const timer = setTimeout(() => {
+                const nextId = (currentDetailSectionMicrocopyId + 1) % detailSectionMicrocopyList.length;
+                setCurrentDetailSectionMicrocopyId(nextId);
+            }, 2000);
+            return () => clearTimeout(timer);
+        }
+    }, [isDetailSectionLoading, currentDetailSectionMicrocopyId]);
 
     // Stop expand animation after it completes
     useEffect(() => {
@@ -328,8 +361,11 @@ const RankAccordion = () => {
     const DetailSection = () => (
         <div className={`${style.RankAccordion__DetailSection} ${isDetailExpanding ? style['RankAccordion__DetailSection--expanding'] : ''}`}>
             {isDetailSectionLoading ? (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '200px', padding: '32px' }}>
-                    <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '200px' }} />
+                <div className={style.RankAccordion__DetailSection__Loading__Wrapper}>
+                    <div className={style.RankAccordion__DetailSection__Loading__Image}>
+                        <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '200px' }} />
+                    </div>
+                    <p className='h7 fc-gray-600'>{detailSectionMicrocopyList[currentDetailSectionMicrocopyId]}</p>
                 </div>
             ) : (
                 <>
@@ -408,8 +444,11 @@ const RankAccordion = () => {
             ref={summaryTableRef}
         >
             {isSummaryTableLoading ? (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', padding: '32px' }}>
-                    <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '300px' }} />
+                <div className={style.RankAccordion__SummaryTable__Loading__Wrapper}>
+                    <div className={style.RankAccordion__SummaryTable__Loading__Image}>
+                        <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '300px' }} />
+                    </div>
+                    <p className='h7 fc-gray-600'>{summaryTableMicrocopyList[currentSummaryTableMicrocopyId]}</p>
                 </div>
             ) : (
                 <>

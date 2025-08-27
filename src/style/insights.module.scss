@@ -300,6 +300,28 @@
             align-items: center;
             gap: $spacing8;
         }
+
+        &__Loading {
+
+            &__Wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 250px;
+                padding: $spacing32;
+                gap: $spacing12;
+            }
+
+            &__Image {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                padding: $spacing8;
+            }
+        }
     }
 
     @keyframes expandIn {
@@ -503,6 +525,29 @@
     }
 
     &__SummaryTable {
+
+        &__Loading {
+
+            &__Wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                flex: 1;
+                padding: $spacing32;
+                gap: $spacing12;
+            }
+
+            &__Image {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                padding: $spacing8;
+            }
+        }
+
         &__Wrapper {
             display: flex;
             flex-direction: column;
