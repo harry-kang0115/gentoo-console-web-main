@@ -147,6 +147,29 @@ export const updatePartnerInfo = async (partnerId, payload) => {
 
 export const postScript = async (partnerId, chatbotId, partnerType) => {
   if (partnerType === 'cafe24') {
+    /* glacier 적용 고객사를 위한 임시 분기 처리: 아가방, 이바나헬싱키 */
+    if (partnerId === '685a33a786fe0d9bb8685541' || partnerId === '67d6b5c010678137d77e6d6e') {
+      try {
+        const response = await axios.post(
+          `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+          {
+            shopNo: 1,
+            src: `${import.meta.env.VITE_SDK_HOST_URL}/sdk-cafe24-glacier.js`,
+            displayLocation: ['MAIN', 'PRODUCT_LIST', 'PRODUCT_DETAIL'],
+            excludePath: [],
+          },
+          {
+            headers: {},
+          },
+        );
+        return response;
+      } catch (error) {
+        !is4xxError(error) && Sentry.captureException(error);
+        console.error(`Error while calling postScriptTest api: ${error}`);
+        throw error;
+      }
+    }
+
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SCRIPTTAG_ENDPOINT}/${partnerId}`,
