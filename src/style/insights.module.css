@@ -167,23 +167,24 @@
   background: #f6f6f6;
 }
 
-.RankAccordion__Wrap {
+.RankAccordion__Container {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
-.RankAccordion__TablesWrap {
+.RankAccordion__TableWrapper {
   display: flex;
   gap: 12px;
   width: 100%;
   align-items: flex-start;
+  justify-content: center;
   min-height: 400px;
   padding: 4px;
 }
-.RankAccordion__Table, .RankAccordion__Table__C, .RankAccordion__Table__C--detail, .RankAccordion__Table__C--summary, .RankAccordion__Table__B, .RankAccordion__Table__B--detail, .RankAccordion__Table__B--summary, .RankAccordion__Table__A, .RankAccordion__Table__A--detail, .RankAccordion__Table__A--summary {
-  border-radius: 8px;
-  padding: 16px;
+.RankAccordion__Table, .RankAccordion__Table__B, .RankAccordion__Table__Rank {
+  border-radius: 10px;
+  padding: 24px;
   background: #ffffff;
   min-width: 0;
   transition: all 1.2s ease-in-out;
@@ -191,128 +192,74 @@
   border: 1px solid #efefef;
   box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
   position: relative;
+  overflow-y: auto;
 }
-.RankAccordion__Table__A, .RankAccordion__Table__A--detail, .RankAccordion__Table__A--summary {
-  min-height: 400px;
-  max-height: 400px;
-  height: 400px;
+.RankAccordion__Table::-webkit-scrollbar, .RankAccordion__Table__B::-webkit-scrollbar, .RankAccordion__Table__Rank::-webkit-scrollbar {
+  width: 11px;
 }
-.RankAccordion__Table__A--summary {
-  flex: 5 0 0;
-  max-width: 500px;
-  opacity: 1;
+.RankAccordion__Table::-webkit-scrollbar-thumb, .RankAccordion__Table__B::-webkit-scrollbar-thumb, .RankAccordion__Table__Rank::-webkit-scrollbar-thumb {
+  border: 2px solid #ffffff;
+  background: #e1e1e1;
+  border-radius: 6px;
 }
-.RankAccordion__Table__A--detail {
-  flex: 0.8 0 0;
-  max-width: 100px;
-  opacity: 1;
+.RankAccordion__Table::-webkit-scrollbar-track, .RankAccordion__Table__B::-webkit-scrollbar-track, .RankAccordion__Table__Rank::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 2px 0;
 }
-.RankAccordion__Table__B, .RankAccordion__Table__B--detail, .RankAccordion__Table__B--summary {
-  min-height: 400px;
-  max-height: 400px;
-  height: 400px;
-}
-.RankAccordion__Table__B--summary {
-  flex: 5 0 0;
-  max-width: 500px;
-  opacity: 1;
-}
-.RankAccordion__Table__B--detail {
-  flex: 1.5 0 0;
-  max-width: 200px;
-  opacity: 1;
-}
-.RankAccordion__Table__C, .RankAccordion__Table__C--detail, .RankAccordion__Table__C--summary {
+.RankAccordion__Table__Rank {
+  flex: 1 0 0;
   display: flex;
   flex-direction: column;
-  min-height: 400px;
-  transition: all 1s ease !important;
+  min-height: 500px;
+  max-height: 500px;
+  height: 500px;
 }
-.RankAccordion__Table__C--summary {
-  flex: 0 0 0;
-  max-width: 0;
-  max-height: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.RankAccordion__Table__C--detail {
-  flex: 7.7 0 0;
-  max-width: 720px;
-  opacity: 1;
-  pointer-events: auto;
-}
-.RankAccordion__StepIndicator {
-  position: absolute;
-  top: -45px;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 32px;
-  background: #154cca;
-  opacity: 0.4;
+.RankAccordion__Table__B {
+  flex: 2 0 0;
+  min-height: 500px;
+  max-height: 600px;
   display: flex;
-  padding: 8px;
+  flex-direction: column;
+}
+.RankAccordion__DetailSection {
+  border: 2px solid #efefef;
+  border-radius: 8px;
+  margin: 12px 8px 8px 8px;
+  padding: 16px;
+}
+.RankAccordion__DetailSection--expanding {
+  animation: expandIn 0.3s ease-out;
+}
+@keyframes expandIn {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 800px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+.RankAccordion__Badge, .RankAccordion__Badge__rect, .RankAccordion__Badge__circle {
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 2px;
-}
-.RankAccordion__StepIndicator--right {
-  clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
-}
-.RankAccordion__StepIndicator--right:after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  top: 0;
-  width: 16px;
-  height: 32px;
-  background: #154cca;
-  opacity: 0.4;
-  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-}
-.RankAccordion__StepIndicator--left {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-}
-.RankAccordion__StepIndicator--left:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 16px;
-  height: 32px;
-  background: #ffffff;
-  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-}
-.RankAccordion__StepIndicator--both {
-  clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
-}
-.RankAccordion__StepIndicator--both:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 16px;
-  height: 32px;
-  background: #ffffff;
-  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-}
-.RankAccordion__StepIndicator--both:after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  top: 0;
-  width: 16px;
-  height: 32px;
-  background: #154cca;
-  opacity: 0.4;
-  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-}
-.RankAccordion__Badge {
-  padding: 4px 6px;
-  border-radius: 4px;
-  background: #e0e6f3;
-  width: fit-content;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
   flex-shrink: 0;
+}
+.RankAccordion__Badge__circle {
+  border-radius: 50%;
+  padding: 8px;
+  background: #efefef;
+}
+.RankAccordion__Badge__rect {
+  background: #efefef;
 }
 .RankAccordion__Divider {
   width: 100%;
@@ -321,34 +268,60 @@
   margin-top: 24px;
   margin-bottom: 24px;
 }
+.RankAccordion__ConversationCarousel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.RankAccordion__Carousel__Header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+.RankAccordion__Carousel__Controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.RankAccordion__Carousel__Button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.RankAccordion__Carousel__Button:hover:not(:disabled) {
+  background: #f6f6f6;
+  border-color: #c0c0c0;
+}
+.RankAccordion__Carousel__Button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.RankAccordion__Carousel__Button svg {
+  color: #666666;
+}
+.RankAccordion__ConversationView {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.2s ease-in-out;
+}
+.RankAccordion__ConversationInfo {
+  padding: 8px 12px;
+  background: #f6f6f6;
+  border-radius: 6px;
+}
 .RankAccordion__Dialogue__Wrap {
   display: flex;
   gap: 16px;
-}
-.RankAccordion__Dialogue__ListWrap {
-  flex: 1 0 0;
-  overflow: auto;
-  max-height: 300px;
-  min-height: 200px;
-}
-.RankAccordion__Dialogue__ListWrap::-webkit-scrollbar {
-  width: 11px;
-}
-.RankAccordion__Dialogue__ListWrap::-webkit-scrollbar-thumb {
-  background: #e1e1e1;
-  border-radius: 8px;
-  border: 2px solid #ffffff;
-}
-.RankAccordion__Dialogue__ListWrap::-webkit-scrollbar-track {
-  background: transparent;
-}
-.RankAccordion__Dialogue__List {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  height: fit-content;
-  overflow-y: visible;
 }
 .RankAccordion__Dialogue__Board {
   display: flex;
@@ -362,12 +335,14 @@
 }
 .RankAccordion__Dialogue__BubbleWrap, .RankAccordion__Dialogue__BubbleWrap__user, .RankAccordion__Dialogue__BubbleWrap__assistant {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .RankAccordion__Dialogue__BubbleWrap__assistant {
-  justify-content: flex-start;
+  align-self: flex-start;
 }
 .RankAccordion__Dialogue__BubbleWrap__user {
-  justify-content: flex-end;
+  align-self: flex-end;
 }
 .RankAccordion__Dialogue__Bubble, .RankAccordion__Dialogue__Bubble__user, .RankAccordion__Dialogue__Bubble__assistant {
   display: flex;
@@ -387,6 +362,17 @@
 }
 .RankAccordion__Dialogue__Bubble__user p {
   color: #ffffff;
+}
+.RankAccordion__Dialogue__BubbleTime, .RankAccordion__Dialogue__BubbleTime__user, .RankAccordion__Dialogue__BubbleTime__assistant {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.RankAccordion__Dialogue__BubbleTime__assistant {
+  justify-content: flex-start;
+}
+.RankAccordion__Dialogue__BubbleTime__user {
+  justify-content: flex-end;
 }
 .RankAccordion__TableHeader, .RankAccordion__TableHeader__horizontal {
   display: flex;

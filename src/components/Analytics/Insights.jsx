@@ -7,7 +7,7 @@ import { CustomTooltip } from '../Units/CustomTooltip';
 import RankAccordion from './RankAccordion';
 import { DropdownBasic } from '../Units/Dropdown';
 
-const InsightsTest = () => {
+const Insights = () => {
     const { t } = useTranslation();
     const [startDate, setStartDate] = useState(
         getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000),
@@ -16,7 +16,7 @@ const InsightsTest = () => {
     const [selectedFeature, setSelectedFeature] = useState('pdpProduct');
 
     const featureChannels = [
-        { title: '상세 문의 상품 분석', value: 'pdpProduct', tooltip: t('insights.pdpProduct.tooltip') },
+        { title: '문의량 상위 상품 분석', value: 'pdpProduct', tooltip: t('insights.pdpProduct.tooltip') },
         { title: '인기 상품 분석', value: 'popularProduct', tooltip: t('insights.popularProduct.tooltip') },
     ]
 
@@ -59,17 +59,17 @@ const InsightsTest = () => {
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
                 </div>
             </div>
-            <div className='spacing-32' />
+            <div className='spacing-40' />
             <div className={style.Insights__ContentsWrap}>
                 <div className={style.Insights__Content__Header}>
                     <p className='h4 fc-gray-800'>{featureChannels.find((item) => item.value === selectedFeature)?.title}</p>
-                    <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} />
+                    {/* <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} /> */}
                 </div>
-                <div className='spacing-64' />
+                <div className='spacing-24' />
                 <RankAccordion />
             </div>
         </div>
     );
 };
 
-export default InsightsTest;
+export default Insights;
