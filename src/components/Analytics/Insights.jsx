@@ -59,13 +59,13 @@ const Insights = () => {
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
                 </div>
             </div>
-            <div className='spacing-40' />
+            <div className='spacing-32' />
             <div className={style.Insights__ContentsWrap}>
                 <div className={style.Insights__Content__Header}>
                     <p className='h4 fc-gray-800'>{featureChannels.find((item) => item.value === selectedFeature)?.title}</p>
                     {/* <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} /> */}
                 </div>
-                <div className='spacing-24' />
+                <div className='spacing-16' />
                 <RankAccordion />
             </div>
         </div>
