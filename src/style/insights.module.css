@@ -263,14 +263,6 @@
   width: 100%;
   height: 250px;
   padding: 32px;
-  gap: 12px;
-}
-.RankAccordion__DetailSection__Loading__Image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 8px;
 }
 @keyframes expandIn {
   from {

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import style from '../../style/insights.module.css';
 import { CustomTooltip } from '../Units/CustomTooltip';
 import { MarkDownConverter } from '../Units/MarkdownConverter';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 const RankAccordion = () => {
     const [selectedRankTableItemId, setSelectedRankTableItemId] = useState(0);  // 첫번째 아이템 default selected
@@ -26,6 +27,15 @@ const RankAccordion = () => {
         '연관 문의 내역 정리 중...',
         'AI 분석 결과 작성 중...'
     ]
+
+    const LoadingText = ({ microcopyList, currentId }) => {
+        return (
+            <p 
+                className="h7 fc-gray-600"> 
+                {microcopyList[currentId]}
+            </p>
+        );
+    };      
 
     // DUMMY: Mock data for tables
     const rankTableColumns = [
@@ -271,7 +281,7 @@ const RankAccordion = () => {
             const timer = setTimeout(() => {
                 const nextId = (currentSummaryTableMicrocopyId + 1) % summaryTableMicrocopyList.length;
                 setCurrentSummaryTableMicrocopyId(nextId);
-            }, 2000);
+            }, 5000);
             return () => clearTimeout(timer);
         }
     }, [isSummaryTableLoading, currentSummaryTableMicrocopyId]);
@@ -281,7 +291,7 @@ const RankAccordion = () => {
             const timer = setTimeout(() => {
                 const nextId = (currentDetailSectionMicrocopyId + 1) % detailSectionMicrocopyList.length;
                 setCurrentDetailSectionMicrocopyId(nextId);
-            }, 2000);
+            }, 5000);
             return () => clearTimeout(timer);
         }
     }, [isDetailSectionLoading, currentDetailSectionMicrocopyId]);
@@ -362,10 +372,11 @@ const RankAccordion = () => {
         <div className={`${style.RankAccordion__DetailSection} ${isDetailExpanding ? style['RankAccordion__DetailSection--expanding'] : ''}`}>
             {isDetailSectionLoading ? (
                 <div className={style.RankAccordion__DetailSection__Loading__Wrapper}>
-                    <div className={style.RankAccordion__DetailSection__Loading__Image}>
-                        <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '200px' }} />
-                    </div>
-                    <p className='h7 fc-gray-600'>{detailSectionMicrocopyList[currentDetailSectionMicrocopyId]}</p>
+                    <LoadingLottie />
+                    <LoadingText 
+                        microcopyList={detailSectionMicrocopyList} 
+                        currentId={currentDetailSectionMicrocopyId} 
+                    />
                 </div>
             ) : (
                 <>
@@ -445,10 +456,11 @@ const RankAccordion = () => {
         >
             {isSummaryTableLoading ? (
                 <div className={style.RankAccordion__SummaryTable__Loading__Wrapper}>
-                    <div className={style.RankAccordion__SummaryTable__Loading__Image}>
-                        <img src='/img/units/loading-ani-L.gif' alt='loading' style={{ width: '300px' }} />
-                    </div>
-                    <p className='h7 fc-gray-600'>{summaryTableMicrocopyList[currentSummaryTableMicrocopyId]}</p>
+                    <LoadingLottie />
+                    <LoadingText 
+                        microcopyList={summaryTableMicrocopyList} 
+                        currentId={currentSummaryTableMicrocopyId} 
+                    />
                 </div>
             ) : (
                 <>
@@ -498,5 +510,19 @@ const RankAccordion = () => {
         </div>
     )
 }
+
+const LoadingLottie = () => (
+    <DotLottieReact
+        src={'/img/units/loading-ani-ai-chat.lottie'}
+        autoplay={true}
+        loop={true}
+        style={{
+            width: 250,
+            height: 250,
+            marginBottom: -40,
+            marginTop: -40,
+        }}
+    />
+);
 
 export default RankAccordion;
