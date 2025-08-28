@@ -274,7 +274,7 @@ const Billing = () => {
                       className={style.Billing__BillingContainer__EditButton}
                       onClick={requestTossBillingAuthReplace}
                     >
-                      <img src='/img/units/icon-edit.png' alt='edit' width={16} height={16} />
+                      <img src='/img/units/icon-pencil-gray600.png' alt='edit' width={16} height={16} />
                       <div className='spacing-4' />
                       <p className='h7 fc-gray-600'>{t('settings.billing.updatePaymentMethod')}</p>
                     </div>

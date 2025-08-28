@@ -11,28 +11,18 @@ import type {
   CarouselType,
   ColorPickerChangeEvent
 } from "@/features/designMode/types/designMode.types";
-import type { ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
 import style from "@/features/designMode/styles/agentCustom.module.scss";
 
 
 export const AgentCustom = ({
-    partnerId,
     partnerType,
     initSettings,
     updateSetting,
-    isContentOpen,
-    setIsContentOpen,
-    setIsFloatingCustomOpen,
-    setClickedButton,
-    setUnsavedChanges,
     avatarList,
     selectedAvatarId,
     setSelectedAvatarId,
     previewState,
     setPreviewState,
-    setIsNoticeBannerVisible,
-    chatbotTrainStatus,
-    generateStartExample,
     t,
     ready,
     // Examples business logic props
@@ -53,23 +43,14 @@ export const AgentCustom = ({
     carouselSelected,
     onCarouselTypeClick,
 }: {
-    partnerId: string;
     partnerType: string;
     initSettings: ChatbotInitSettings;
     updateSetting: UpdateSettingFn;
-    isContentOpen: boolean;
-    setIsContentOpen: (isContentOpen: boolean) => void;
-    setIsFloatingCustomOpen: (isFloatingCustomOpen: boolean) => void;
-    setClickedButton: (clickedButton: [boolean, boolean]) => void;
-    setUnsavedChanges: (unsavedChanges: boolean) => void;
     avatarList: Array<Avatar>;
     selectedAvatarId: string;
     setSelectedAvatarId: (selectedAvatarId: string) => void;
     previewState: PreviewState;
     setPreviewState: PreviewStateFn;
-    setIsNoticeBannerVisible: (isNoticeBannerVisible: boolean) => void;
-    chatbotTrainStatus: ChatbotTrainStatus;
-    generateStartExample: (partnerId: string, count: number) => Promise<{ examples?: string[] }>;
     t: (key: string) => string;
     ready: boolean;
     // Examples business logic props
@@ -157,20 +138,7 @@ export const AgentCustom = ({
                 onCarouselTypeClick={onCarouselTypeClick}
                 t={t}
               />
-              <div className='spacing-48' />
-              <div className={style.AgentCustom__ButtonWrap}>
-                <button
-                  type='button'
-                  className={style.AgentCustom__Button}
-                  onClick={() => {
-                    setIsContentOpen(false);
-                    setIsFloatingCustomOpen(true);
-                    setClickedButton([true, false]);
-                  }}
-                >
-                  <p className='h4 fc-white'>{t('general.cta.next')}</p>
-                </button>
-              </div>
+              <div className='spacing-12' />
             </div>
           </div>
         </div>
