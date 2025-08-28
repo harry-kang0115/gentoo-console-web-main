@@ -41,12 +41,13 @@ import {
     useDesignModeSettingQuery, 
     useChatbotInfoQuery 
 } from "../queries/designModeQueries";
+import FixedPositionFooter from "../components/FixedPositionFooter";
 
 export const DesignModeContainer = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const { chatbotTrainStatus } = useOutletContext<{ chatbotTrainStatus: ChatbotTrainStatus }>();
-    const { partnerType, partnerId, shopId, accessLevel, initializeState, shopUrl } = usePartnerStore();
+    const { partnerType, partnerId, accessLevel, initializeState } = usePartnerStore();
     const { chatbotId } = useChatbotStore();
     const { planType, planExpirationTime } = useBillingStore();
     const shouldFetchTutorial = TUTORIAL_PARTNER_TYPES.includes(partnerType) && !!partnerId;
@@ -55,8 +56,8 @@ export const DesignModeContainer = () => {
     const { showLoadingToast, isLoadingToastVisible } = useGlobalToast() as GlobalToastContextType;
     const { trackPageView } = usePostHogTracking();
 
-    const [isModalVisible, setIsModalVisible] = useState(false);
-    const [unsavedChanges, setUnsavedChanges] = useState(false);
+    const [isDeployConfirmModalVisible, setIsDeployConfirmModalVisible] = useState(false);
+    const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
     const [isToastVisible, setIsToastVisible] = useState(false);
     const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
     const [errorToastMessage, setErrorToastMessage] = useState('');
@@ -66,23 +67,21 @@ export const DesignModeContainer = () => {
     const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
     const [avatarList, setAvatarList] = useState<Avatar[]>([]);
     const [selectedAvatarId, setSelectedAvatarId] = useState<string>('');
-    const [clickedButton, setClickedButton] = useState<[boolean, boolean]>([false, false]);
-    const [isAgentCustomOpen, setIsAgentCustomOpen] = useState(true);
-    const [isFloatingCustomOpen, setIsFloatingCustomOpen] = useState(false);
     const { data: designModeSetting, isLoading: isDesignModeSettingLoading, isError: isDesignModeSettingError } = useDesignModeSettingQuery();
     const { data: chatbotInfo, isLoading: isChatbotInfoLoading, isError: isChatbotInfoError } = useChatbotInfoQuery();
 
-    const isAllowedTrialDeploy = planType === 'TRIAL' && new Date(planExpirationTime) > new Date();
-    const deployBtnDisabled = isAllowedTrialDeploy
-        ? false
-        : !initializeState || isAgentNoticeBannerVisible;
-  
+    const trialPlanExpired = planType === 'TRIAL' && new Date(planExpirationTime) < new Date();
+    const [deployBtnDisabled, setDeployBtnDisabled] = useState<boolean>(trialPlanExpired
+        || chatbotTrainStatus.status === 'NONE'
+        || isAgentNoticeBannerVisible
+        || !hasUnsavedChanges);
+
     // 창 닫기 (document navigation) 감지 blocker
-    usePreventClose({ unsavedChanges });
+    usePreventClose({ unsavedChanges: hasUnsavedChanges });
     // 라우팅 네비게이션 blocker
     const blocker = useBlocker(
         ({ currentLocation, nextLocation }) =>
-        unsavedChanges && currentLocation.pathname !== nextLocation.pathname,
+        hasUnsavedChanges && currentLocation.pathname !== nextLocation.pathname,
     ) as Blocker;
       
     // ------- helper functions -------
@@ -110,7 +109,7 @@ export const DesignModeContainer = () => {
             }
 
             if (isChanged) {
-                setUnsavedChanges(true);
+                setHasUnsavedChanges(true);
             }
 
             return {
@@ -120,23 +119,23 @@ export const DesignModeContainer = () => {
         });
     };
 
-    const sendQuery = () => {
+    const deployCustomSettings = () => {
         if (partnerType === 'cafe24') {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
                 .catch((error) => {
-                    setIsModalVisible(false);
+                    setIsDeployConfirmModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
                         setErrorToastMessage,
                         setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
-                    setUnsavedChanges(false);
+                    setHasUnsavedChanges(false);
                     return;
                 });
             postScript(partnerId, chatbotId, partnerType)
                 .then((res) => {
-                    setIsModalVisible(false);
+                    setIsDeployConfirmModalVisible(false);
         
                     const isFirstDeploy =
                         tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
@@ -155,42 +154,42 @@ export const DesignModeContainer = () => {
                                     });
                                     setIsToastVisible(true);
                                 });
-                            setUnsavedChanges(false);
+                            setHasUnsavedChanges(false);
                             sessionStorage.setItem('set', JSON.stringify(initSettings));
                         }
                     } else {
                         setIsToastVisible(true);
-                        setUnsavedChanges(false);
+                        setHasUnsavedChanges(false);
                         sessionStorage.setItem('set', JSON.stringify(initSettings));
                     }
                 })
                 .catch((error) => {
-                    setIsModalVisible(false);
+                    setIsDeployConfirmModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
                         setErrorToastMessage,
                         setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
-                    setUnsavedChanges(false);
+                    setHasUnsavedChanges(false);
                     return;
                 });
         } else if (partnerType === 'godomall') {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
                 .catch((error) => {
-                    setIsModalVisible(false);
+                    setIsDeployConfirmModalVisible(false);
                     handleSetErrorToastMessage({
                         errorCode: feCustomErrorCode.designModeDeployError.code as string,
                         setErrorToastMessage,
                         setErrorToastHasCta
                     });
                     setIsErrorToastVisible(true);
-                    setUnsavedChanges(false);
+                    setHasUnsavedChanges(false);
                     return;
                 });
             postScript(partnerId, chatbotId, partnerType)
             .then((res) => {
-                setIsModalVisible(false);
+                setIsDeployConfirmModalVisible(false);
     
                 const isFirstDeploy =
                     tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
@@ -204,58 +203,92 @@ export const DesignModeContainer = () => {
                         required: true,
                     });
                     setIsToastVisible(true);
-                    setUnsavedChanges(false);
+                    setHasUnsavedChanges(false);
                     sessionStorage.setItem('set', JSON.stringify(initSettings));
                 } else {
                     setIsToastVisible(true);
-                    setUnsavedChanges(false);
+                    setHasUnsavedChanges(false);
                     sessionStorage.setItem('set', JSON.stringify(initSettings));
                 }
             })
             .catch((error) => {
-                setIsModalVisible(false);
+                setIsDeployConfirmModalVisible(false);
                 handleSetErrorToastMessage({
                     errorCode: feCustomErrorCode.designModeDeployError.code as string,
                     setErrorToastMessage,
                     setErrorToastHasCta
                 });
                 setIsErrorToastVisible(true);
-                setUnsavedChanges(false);
+                setHasUnsavedChanges(false);
                 return;
             });
         } else {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
             .then((res) => {
-                setIsModalVisible(false);
+                setIsDeployConfirmModalVisible(false);
                 setIsToastVisible(true);
-                setUnsavedChanges(false);
+                setHasUnsavedChanges(false);
                 sessionStorage.setItem('set', JSON.stringify(initSettings));
             })
             .catch((error) => {
-                setIsModalVisible(false);
+                setIsDeployConfirmModalVisible(false);
                 handleSetErrorToastMessage({
                     errorCode: feCustomErrorCode.designModeDeployError.code as string,
                     setErrorToastMessage,
                     setErrorToastHasCta
                 });
                 setIsErrorToastVisible(true);
-                setUnsavedChanges(false);
+                setHasUnsavedChanges(false);
                 return;
             });
         }
     };
 
-    const handleConfirm = () => {
-        if (blocker.state === 'blocked') {
-            blocker.proceed();
-            setUnsavedChanges(false);
-        }
-    };
-
-    const handleContactSupportLinkClick = () => {
+    const openSupportZendeskChat = () => {
         if (window.zE) {
           window.zE('messenger', 'open');
           setIsErrorToastVisible(false);
+        }
+    };
+
+    const processDeployBtnClick = () => {
+        if (deployBtnDisabled) return;
+    
+        if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
+            updateChatbotInfo(partnerId, initSettings, chatbotId)
+                .then((res) => {
+                if (res.status === 200) {
+                    setIsToastVisible(true);
+                    setHasUnsavedChanges(false);
+                    if (tutorialStatus?.currentStep === 2 && tutorialStatus?.steps[1].status === 'notStarted') {
+                    updateTutorialStatusMutation.mutate({
+                        partnerId,
+                        stepTitle: "Customize",
+                        stepSeq: 2,
+                        binaryStatus: true,
+                        statusValue: "completed",
+                        required: true
+                    });
+                    }
+                }
+                })
+                .catch((error) => {
+                    setIsDeployConfirmModalVisible(false);
+                    handleSetErrorToastMessage({
+                        errorCode: feCustomErrorCode.designModeDeployError.code as string, 
+                        setErrorToastMessage,
+                        setErrorToastHasCta
+                    });
+                    setIsErrorToastVisible(true);
+                    setHasUnsavedChanges(false);
+                });
+        } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
+            if (accessLevel === 0) {
+                setHasUnsavedChanges(false);
+            }
+            setIsDeployConfirmModalVisible(true);
+        } else if (partnerType === 'gentoo' || partnerType === 'fastfive') {
+            setIsDeployConfirmModalVisible(true);
         }
     };
 
@@ -279,6 +312,13 @@ export const DesignModeContainer = () => {
         trackPageView?.('design_mode');
     }, [trackPageView]);
     
+    useEffect(() => {
+        setDeployBtnDisabled(trialPlanExpired
+            || chatbotTrainStatus.status === 'NONE'
+            || isAgentNoticeBannerVisible
+            || !hasUnsavedChanges);
+    }, [trialPlanExpired, chatbotTrainStatus.status, isAgentNoticeBannerVisible, hasUnsavedChanges]);
+  
     useEffect(() => {
         if (isDesignModeSettingLoading || isChatbotInfoLoading) {
             return;
@@ -329,26 +369,26 @@ export const DesignModeContainer = () => {
     useEffect(() => {
         if (partnerType === 'cafe24' || partnerType === 'godomall') {
           if (accessLevel === 0) {
-            if (isAllowedTrialDeploy) {
-              setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
-            } else {
+            if (trialPlanExpired) {
               setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.free');
+            } else {
+              setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
             }
           } else {
             setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.paid');
           }
         } else if (partnerType !== 'shopify' && partnerType !== 'shopifyTest') {
           if (accessLevel === 0) {
-            if (isAllowedTrialDeploy) {
-              setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
-            } else {
+            if (trialPlanExpired) {
               setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.free');
+            } else {
+              setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
             }
           } else {
             setDeployConfirmModalType('designMode.deployConfirmModal.pttGentoo.paid');
           }
         }
-    }, [partnerType, accessLevel]);
+    }, [accessLevel]);
 
     // ------- props -------
 
@@ -368,7 +408,12 @@ export const DesignModeContainer = () => {
                         <ConfirmModal
                             title={t('general.infoMessage.saveChanges')}
                             subText={t('general.infoMessage.saveChangesDesc')}
-                            submitFunc={handleConfirm}
+                            submitFunc={() => {
+                                if (blocker.state === 'blocked') {
+                                    blocker.proceed();
+                                    setHasUnsavedChanges(false);
+                                }
+                            }}
                             cancelFunc={() => blocker.reset()}
                             setIsModalVisible={() => {}}
                             confirmText={t('general.cta.leave')}
@@ -378,7 +423,7 @@ export const DesignModeContainer = () => {
                 </div>
             )}
             {/* Deploy Confirm Modal */}
-            {isModalVisible && (
+            {isDeployConfirmModalVisible && (
                 <div className={designModeStyle.Modal__Background}>
                     <div className={designModeStyle.Modal__Wrap}>
                         <ConfirmModal
@@ -388,13 +433,13 @@ export const DesignModeContainer = () => {
                                 if (deployConfirmModalType.includes('free')) {
                                     navigate('/setting/plans');
                                 } else {
-                                    sendQuery();
+                                    deployCustomSettings();
                                 }
                             }}
                             cancelFunc={() => {
-                                setIsModalVisible(false);
+                                setIsDeployConfirmModalVisible(false);
                             }}
-                            setIsModalVisible={setIsModalVisible}
+                            setIsModalVisible={setIsDeployConfirmModalVisible}
                             confirmText={t(`${deployConfirmModalType}.confirmText`)}
                             cancelText={t(`${deployConfirmModalType}.cancelText`)}
                         />
@@ -422,7 +467,7 @@ export const DesignModeContainer = () => {
                         setIsVisible={setIsErrorToastVisible}
                         hasCloseButton={errorToastHasCta}
                         linkText={t('general.toast.contactSupport')}
-                        handleLinkClick={handleContactSupportLinkClick}
+                        handleLinkClick={openSupportZendeskChat}
                         autoHideDuration={5000}
                     />
                 )}
@@ -431,11 +476,6 @@ export const DesignModeContainer = () => {
                         const agentCustomContainerProps: any = {
                             initSettings: initSettings,
                             updateSetting: updateSetting,
-                            isContentOpen: isAgentCustomOpen,
-                            setIsContentOpen: setIsAgentCustomOpen,
-                            setIsFloatingCustomOpen: setIsFloatingCustomOpen,
-                            setClickedButton: setClickedButton,
-                            setUnsavedChanges: setUnsavedChanges,
                             avatarList: avatarList,
                             selectedAvatarId: selectedAvatarId,
                             setSelectedAvatarId: setSelectedAvatarId,
@@ -444,32 +484,17 @@ export const DesignModeContainer = () => {
                         const floatingCustomContainerProps: FloatingCustomContainerProps = {
                             initSettings: initSettings,
                             updateSetting: updateSetting,
-                            isContentOpen: isFloatingCustomOpen,
-                            setIsContentOpen: setIsFloatingCustomOpen,
-                            setIsToastVisible: setIsToastVisible,
-                            setIsModalVisible: setIsModalVisible,
-                            setUnsavedChanges: setUnsavedChanges,
-                            deployBtnDisabled: deployBtnDisabled,
                             avatarList: avatarList,
                             selectedAvatarId: selectedAvatarId,
-                            updateChatbotInfo: updateChatbotInfo,
-                            handleSetErrorToastMessage: (errorCode: string) => {
-                                handleSetErrorToastMessage({
-                                    errorCode: errorCode,
-                                    setErrorToastMessage: setErrorToastMessage,
-                                    setErrorToastHasCta: setErrorToastHasCta
-                                });
-                            },
-                            setIsErrorToastVisible: setIsErrorToastVisible,
-                            setErrorToastMessage: setErrorToastMessage,
-                            setErrorToastHasCta: setErrorToastHasCta,
                         };
 
                         return (
                             <>
                                 <TopAccodian
                                     title={t('designMode.titleStep1')}
-                                    badgeText={'Step 1'}
+                                    isFoldable={false}
+                                    isBadgeText={false}
+                                    badgeIcon={'/img/units/icon-pencil-gray700.png'}
                                     ContentComp={AgentCustomContainer}
                                     noticeBannerProps={agentNoticeBannerProps}
                                     compProps={agentCustomContainerProps}
@@ -477,15 +502,24 @@ export const DesignModeContainer = () => {
                                 <div className='spacing-32' />
                                 <TopAccodian
                                     title={t('designMode.titleStep2')}
-                                    badgeText={'Step 2'}
+                                    isFoldable={false}
+                                    isBadgeText={false}
+                                    badgeIcon={'/img/units/icon-position.png'}
                                     ContentComp={FloatingCustomContainer}
                                     compProps={floatingCustomContainerProps}
                                 />
+                                <div style={{ height: '82px' }}/>
                             </>
                         );
                     })()}
                 </div>
             </div>
+            <FixedPositionFooter 
+                partnerType={partnerType}
+                deployBtnDisabled={deployBtnDisabled}
+                processDeployBtnClick={processDeployBtnClick}
+                t={t}
+            />
         </div>
     );
 }
