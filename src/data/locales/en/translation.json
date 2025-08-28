@@ -662,6 +662,7 @@
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
+      "deploySuccess": "Deployment completed",
       "saveChangesDesc": "Changes may not be saved",
       "saveChanges": "Are you sure you want to leave?",
       "deploying": "Deploying... First deploy will take about 5 minutes.",

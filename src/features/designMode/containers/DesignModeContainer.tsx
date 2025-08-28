@@ -20,7 +20,7 @@ import { usePartnerStore } from "@/shared/store/partnerStore";
 import {
     updateChatbotInfo,
 } from "@/apis/services/create/api";
-import { postScript } from "@/apis/api/auth/api";
+import { postSDKScriptTag } from "@/apis/api/auth/api";
 import { handleSetErrorToastMessage } from "@/shared/utils/handleSetErrorToastMessage";
 import { feCustomErrorCode } from "@/data/errorCode";
 import { useChatbotStore } from "@/shared/store/chatbotStore";
@@ -58,7 +58,7 @@ export const DesignModeContainer = () => {
 
     const [isDeployConfirmModalVisible, setIsDeployConfirmModalVisible] = useState(false);
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-    const [isToastVisible, setIsToastVisible] = useState(false);
+    const [isSuccessToastVisible, setIsSuccessToastVisible] = useState(false);
     const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
     const [errorToastMessage, setErrorToastMessage] = useState('');
     const [errorToastHasCta, setErrorToastHasCta] = useState(true);
@@ -70,11 +70,14 @@ export const DesignModeContainer = () => {
     const { data: designModeSetting, isLoading: isDesignModeSettingLoading, isError: isDesignModeSettingError } = useDesignModeSettingQuery();
     const { data: chatbotInfo, isLoading: isChatbotInfoLoading, isError: isChatbotInfoError } = useChatbotInfoQuery();
 
+    const SCRIPTTAG_DEPLOY_PARTNER_TYPES = ['cafe24', 'godomall'];
     const trialPlanExpired = planType === 'TRIAL' && new Date(planExpirationTime) < new Date();
+    const [isFirstDeploy, setIsFirstDeploy] = useState<boolean | undefined>();
     const [deployBtnDisabled, setDeployBtnDisabled] = useState<boolean>(trialPlanExpired
         || chatbotTrainStatus.status === 'NONE'
         || isAgentNoticeBannerVisible
-        || !hasUnsavedChanges);
+        || (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType) ? (!hasUnsavedChanges && !isFirstDeploy) : !hasUnsavedChanges)
+    );
 
     // 창 닫기 (document navigation) 감지 blocker
     usePreventClose({ unsavedChanges: hasUnsavedChanges });
@@ -133,12 +136,9 @@ export const DesignModeContainer = () => {
                     setHasUnsavedChanges(false);
                     return;
                 });
-            postScript(partnerId, chatbotId, partnerType)
+            postSDKScriptTag(partnerId, chatbotId, partnerType)
                 .then((res) => {
                     setIsDeployConfirmModalVisible(false);
-        
-                    const isFirstDeploy =
-                        tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
                     if (isFirstDeploy) {
                         if (!isLoadingToastVisible) {
                             showLoadingToast(
@@ -152,13 +152,13 @@ export const DesignModeContainer = () => {
                                         statusValue: 'completed',
                                         required: true,
                                     });
-                                    setIsToastVisible(true);
+                                    setIsSuccessToastVisible(true);
                                 });
                             setHasUnsavedChanges(false);
                             sessionStorage.setItem('set', JSON.stringify(initSettings));
                         }
                     } else {
-                        setIsToastVisible(true);
+                        setIsSuccessToastVisible(true);
                         setHasUnsavedChanges(false);
                         sessionStorage.setItem('set', JSON.stringify(initSettings));
                     }
@@ -187,46 +187,43 @@ export const DesignModeContainer = () => {
                     setHasUnsavedChanges(false);
                     return;
                 });
-            postScript(partnerId, chatbotId, partnerType)
-            .then((res) => {
-                setIsDeployConfirmModalVisible(false);
-    
-                const isFirstDeploy =
-                    tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted';
-                if (isFirstDeploy) {
-                    updateTutorialStatusMutation.mutate({
-                        partnerId,
-                        stepTitle: 'Deployed',
-                        stepSeq: 3,
-                        binaryStatus: true,
-                        statusValue: 'completed',
-                        required: true,
+            postSDKScriptTag(partnerId, chatbotId, partnerType)
+                .then((res) => {
+                    setIsDeployConfirmModalVisible(false);
+                    if (isFirstDeploy) {
+                        updateTutorialStatusMutation.mutate({
+                            partnerId,
+                            stepTitle: 'Deployed',
+                            stepSeq: 3,
+                            binaryStatus: true,
+                            statusValue: 'completed',
+                            required: true,
+                        });
+                        setIsSuccessToastVisible(true);
+                        setHasUnsavedChanges(false);
+                        sessionStorage.setItem('set', JSON.stringify(initSettings));
+                    } else {
+                        setIsSuccessToastVisible(true);
+                        setHasUnsavedChanges(false);
+                        sessionStorage.setItem('set', JSON.stringify(initSettings));
+                    }
+                })
+                .catch((error) => {
+                    setIsDeployConfirmModalVisible(false);
+                    handleSetErrorToastMessage({
+                        errorCode: feCustomErrorCode.designModeDeployError.code as string,
+                        setErrorToastMessage,
+                        setErrorToastHasCta
                     });
-                    setIsToastVisible(true);
+                    setIsErrorToastVisible(true);
                     setHasUnsavedChanges(false);
-                    sessionStorage.setItem('set', JSON.stringify(initSettings));
-                } else {
-                    setIsToastVisible(true);
-                    setHasUnsavedChanges(false);
-                    sessionStorage.setItem('set', JSON.stringify(initSettings));
-                }
-            })
-            .catch((error) => {
-                setIsDeployConfirmModalVisible(false);
-                handleSetErrorToastMessage({
-                    errorCode: feCustomErrorCode.designModeDeployError.code as string,
-                    setErrorToastMessage,
-                    setErrorToastHasCta
+                    return;
                 });
-                setIsErrorToastVisible(true);
-                setHasUnsavedChanges(false);
-                return;
-            });
         } else {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
             .then((res) => {
                 setIsDeployConfirmModalVisible(false);
-                setIsToastVisible(true);
+                setIsSuccessToastVisible(true);
                 setHasUnsavedChanges(false);
                 sessionStorage.setItem('set', JSON.stringify(initSettings));
             })
@@ -258,7 +255,7 @@ export const DesignModeContainer = () => {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
                 .then((res) => {
                 if (res.status === 200) {
-                    setIsToastVisible(true);
+                    setIsSuccessToastVisible(true);
                     setHasUnsavedChanges(false);
                     if (tutorialStatus?.currentStep === 2 && tutorialStatus?.steps[1].status === 'notStarted') {
                     updateTutorialStatusMutation.mutate({
@@ -282,12 +279,12 @@ export const DesignModeContainer = () => {
                     setIsErrorToastVisible(true);
                     setHasUnsavedChanges(false);
                 });
-        } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
+        } else if (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType)) {
             if (accessLevel === 0) {
                 setHasUnsavedChanges(false);
             }
             setIsDeployConfirmModalVisible(true);
-        } else if (partnerType === 'gentoo' || partnerType === 'fastfive') {
+        } else {
             setIsDeployConfirmModalVisible(true);
         }
     };
@@ -316,9 +313,18 @@ export const DesignModeContainer = () => {
         setDeployBtnDisabled(trialPlanExpired
             || chatbotTrainStatus.status === 'NONE'
             || isAgentNoticeBannerVisible
-            || !hasUnsavedChanges);
-    }, [trialPlanExpired, chatbotTrainStatus.status, isAgentNoticeBannerVisible, hasUnsavedChanges]);
+            || (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType) ? (!hasUnsavedChanges && !isFirstDeploy) : !hasUnsavedChanges)
+        );
+    }, [trialPlanExpired, chatbotTrainStatus.status, isAgentNoticeBannerVisible, hasUnsavedChanges, isFirstDeploy]);
   
+    useEffect(() => {
+        if (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType)) {
+            setIsFirstDeploy(tutorialStatus?.currentStep > 1 && tutorialStatus?.steps[2].status === 'notStarted');
+        } else {
+            setIsFirstDeploy(false);
+        }
+    }, [tutorialStatus]);
+
     useEffect(() => {
         if (isDesignModeSettingLoading || isChatbotInfoLoading) {
             return;
@@ -367,7 +373,7 @@ export const DesignModeContainer = () => {
     }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
     useEffect(() => {
-        if (partnerType === 'cafe24' || partnerType === 'godomall') {
+        if (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType)) {
           if (accessLevel === 0) {
             if (trialPlanExpired) {
               setDeployConfirmModalType('designMode.deployConfirmModal.pttCafe24.free');
@@ -389,8 +395,6 @@ export const DesignModeContainer = () => {
           }
         }
     }, [accessLevel]);
-
-    // ------- props -------
 
     const agentNoticeBannerProps: NoticeBannerProps = {
         isVisible: isAgentNoticeBannerVisible,
@@ -448,13 +452,13 @@ export const DesignModeContainer = () => {
             )}
             <div className={designModeStyle.DesignMode__Container}>
                 {/* Success Toast */}
-                {isToastVisible && (
+                {isSuccessToastVisible && (
                     <Toast
                         status={'success'}
-                        message={t('general.infoMessage.saveSuccess')}
+                        message={SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType) ? t('general.infoMessage.deploySuccess') : t('general.infoMessage.saveSuccess')}
                         isLinkable={false}
-                        isVisible={isToastVisible}
-                        setIsVisible={setIsToastVisible}
+                        isVisible={isSuccessToastVisible}
+                        setIsVisible={setIsSuccessToastVisible}
                     />
                 )}
                 {/* Error Toast */}
