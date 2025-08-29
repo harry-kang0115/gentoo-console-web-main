@@ -1,7 +1,7 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { PositionRangeInput } from '@/features/designMode/components/AgentCustomSet';
-import agentStyle from '../styles/agentCustom.module.scss';
 import floatingStyle from '../styles/floatingCustom.module.scss';
+import agentStyle from '../styles/agentCustom.module.scss';
 import type { CSSProperties } from 'react';
 import type { 
     FloatingCustomProps
@@ -10,19 +10,15 @@ import type {
 export const FloatingCustom = (props: FloatingCustomProps) => {
   const {
     isMobile,
+    setIsMobile,
     fbPos,
     mobileFbPos,
     deployedPositions,
     setFbPos,
     setMobileFbPos,
-    handleDtTabClick,
-    handleMoTabClick,
-    handlePreviewClick,
-    handleDeployClick,
-    deployBtnDisabled,
+    openDeployPreviewWindow,
     avatarList,
     selectedAvatarId,
-    partnerType,
     t
   } = props;
 
@@ -87,7 +83,11 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
         <div className={floatingStyle.FloatingCustom__FbPos__TabGroup}>
           <div
             className={isMobile ? floatingStyle.FloatingCustom__FbPos__TabWrap__unselected : floatingStyle.FloatingCustom__FbPos__TabWrap__selected}
-            onClick={handleDtTabClick}
+            onClick={() => {
+              if (isMobile) {
+                setIsMobile(false);
+              }
+            }}
           >
             <div className={isMobile ? floatingStyle.FloatingCustom__FbPos__Tab__unselected : floatingStyle.FloatingCustom__FbPos__Tab__selected}>
               <p className={isMobile ? 'h9 fc-gray-500' : 'h8 fc-prim-800'} style={{ textAlign: 'center' }}>
@@ -97,7 +97,11 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
           </div>
           <div
             className={isMobile ? floatingStyle.FloatingCustom__FbPos__TabWrap__selected : floatingStyle.FloatingCustom__FbPos__TabWrap__unselected}
-            onClick={handleMoTabClick}
+            onClick={() => {
+              if (!isMobile) {
+                setIsMobile(true);
+              }
+            }}
           >
             <div className={isMobile ? floatingStyle.FloatingCustom__FbPos__Tab__selected : floatingStyle.FloatingCustom__FbPos__Tab__unselected}>
               <p className={isMobile ? 'h8 fc-prim-800' : 'h9 fc-gray-500'} style={{ textAlign: 'center' }}>
@@ -129,56 +133,25 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
               max={200}
           />
         </div>
+        <div className='spacing-40' />
+        <div className={agentStyle.AgentCustom__ButtonWrap}>
+          <button
+              type='button'
+              className={floatingStyle.FloatingCustom__PreviewButton}
+              onClick={openDeployPreviewWindow}
+          >
+              <p className='h8 fc-prim-800'>{t('designMode.preview')}</p>
+              <img
+                  src='/img/deployPreview/preview-open.png'
+                  width={16}
+                  height={16}
+                  alt='preview-open'
+              />
+          </button>
+        </div>
       </div>
     </div>
-    <div className='spacing-48' />
-    <div className={agentStyle.AgentCustom__ButtonWrap}>
-      <button
-          type='button'
-          className={floatingStyle.FloatingCustom__PreviewButton}
-          onClick={handlePreviewClick}
-      >
-          <p className='h4 fc-prim-800'>{t('designMode.preview')}</p>
-          <img
-              src='/img/deployPreview/preview-open.png'
-              width={24}
-              height={24}
-              alt='preview-open'
-          />
-      </button>
-      <div className='spacing-8' />
-      {/* Shopify deploy button */}
-      {(partnerType === 'shopify' || partnerType === 'shopifyTest') && (
-          <button
-              type='button'
-              className={deployBtnDisabled ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button}
-              onClick={handleDeployClick}
-          >
-              <p className='h4 fc-white'>{t('designMode.save')}</p>
-          </button>
-      )}
-      {/* Cafe24, Godomall deploy button */}
-      {(partnerType === 'cafe24' || partnerType === 'godomall') && (
-          <button
-              type='button'
-              className={deployBtnDisabled ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button}
-              onClick={handleDeployClick}
-          >
-              <p className='h4 fc-white'>{t('designMode.deploy')}</p>
-          </button>
-      )}
-      {/* General customer deploy button */}
-      {(partnerType === 'gentoo' || partnerType === 'fastfive') && (
-          <button
-              type='button'
-              className={deployBtnDisabled ? agentStyle.AgentCustom__Button__Inactive : agentStyle.AgentCustom__Button}
-              onClick={handleDeployClick}
-          >
-              <p className='h4 fc-white'>{t('designMode.save')}</p>
-          </button>
-      )}
-    </div>
-    <div className='spacing-24' />
+    <div className='spacing-12' />
     </>
   );
 };
