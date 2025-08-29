@@ -55,13 +55,6 @@
         display: flex;
         justify-content: flex-end;
 
-        &__col {
-            @extend .AgentCustom__ButtonWrap;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-end;
-        }
-
         &__betaFeatures {
             @extend .AgentCustom__ButtonWrap;
             padding: $spacing48 0 $spacing12 0;

@@ -81,14 +81,6 @@ export const DefaultInfo = () => {
           />
         </div>
       </div>
-      {/* <div className={agentStyle.AgentCustom__ButtonWrap} style={{padding: '48px 0 12px 0'}}>
-                <button 
-                    className={agentStyle.AgentCustom__Button} 
-                    onClick={() => {}}
-                >
-                    <p className='h4 fc-white'>저장</p>
-                </button>
-            </div> */}
       <div className='spacing-12' />
     </>
   );

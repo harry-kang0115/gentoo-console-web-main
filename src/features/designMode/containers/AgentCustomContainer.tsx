@@ -4,7 +4,6 @@ import { usePartnerStore } from "@/shared/store/partnerStore";
 import { AgentCustom } from "@/features/designMode/components/AgentCustom";
 import type { 
     PreviewState, 
-    AgentCustomContainerProps
 } from "@/features/designMode/types/designMode.types";
 import { useOutletContext } from "react-router-dom";
 import { generateStartExample } from "@/apis/services/create/api";
@@ -13,7 +12,7 @@ import { useExamplesLogic } from "../hooks/useExamplesLogic";
 import { useColorLogic } from "../hooks/useColorLogic";
 import { useCarouselTypeLogic } from "../hooks/useCarouselTypeLogic";
 
-export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
+export const AgentCustomContainer = (props: any) => {
     const { 
         compProps,
         noticeBannerProps,
@@ -31,7 +30,7 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
     }, []);
 
     // Store data
-    const { partnerId, accessLevel, partnerType } = usePartnerStore();
+    const { partnerId, partnerType } = usePartnerStore();
     
     // Examples business logic via custom hook
     const isFinalPreviewTrained = chatbotTrainStatus.status === 'ALL';
@@ -80,23 +79,14 @@ export const AgentCustomContainer = (props: AgentCustomContainerProps) => {
 
     return (
         <AgentCustom
-            partnerId={partnerId}
             partnerType={partnerType}
             initSettings={compProps.initSettings}
             updateSetting={compProps.updateSetting}
-            isContentOpen={compProps.isContentOpen}
-            setIsContentOpen={compProps.setIsContentOpen}
-            setIsFloatingCustomOpen={compProps.setIsFloatingCustomOpen}
-            setClickedButton={compProps.setClickedButton}
-            setUnsavedChanges={compProps.setUnsavedChanges}
             avatarList={compProps.avatarList}
             selectedAvatarId={compProps.selectedAvatarId}
             setSelectedAvatarId={compProps.setSelectedAvatarId}
             previewState={previewState}
             setPreviewState={setPreviewState}
-            setIsNoticeBannerVisible={noticeBannerProps.setIsVisible}
-            chatbotTrainStatus={chatbotTrainStatus}
-            generateStartExample={generateStartExample}
             t={t}
             ready={ready}
             // Examples business logic props
