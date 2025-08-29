@@ -404,7 +404,7 @@ export const DesignModeContainer = () => {
     };
     
     return (
-        <div className={designModeStyle.DesignMode__Wrap}>
+        <div className={designModeStyle.DesignMode__Container}>
             {/* Leave Unsaved Changes Modal */}
             {blocker.state === 'blocked' && (
                 <div className={designModeStyle.Modal__Background}>
@@ -450,7 +450,7 @@ export const DesignModeContainer = () => {
                     </div>
                 </div>
             )}
-            <div className={designModeStyle.DesignMode__Container}>
+            <div className={designModeStyle.DesignMode__SettingsWrapper}>
                 {/* Success Toast */}
                 {isSuccessToastVisible && (
                     <Toast
@@ -475,48 +475,46 @@ export const DesignModeContainer = () => {
                         autoHideDuration={5000}
                     />
                 )}
-                <div className={designModeStyle.DesignMode__InterfaceSetting}>
-                    {initSettings && (() => {
-                        const agentCustomContainerProps: any = {
-                            initSettings: initSettings,
-                            updateSetting: updateSetting,
-                            avatarList: avatarList,
-                            selectedAvatarId: selectedAvatarId,
-                            setSelectedAvatarId: setSelectedAvatarId,
-                        };
+                {initSettings && (() => {
+                    const agentCustomContainerProps: any = {
+                        initSettings: initSettings,
+                        updateSetting: updateSetting,
+                        avatarList: avatarList,
+                        selectedAvatarId: selectedAvatarId,
+                        setSelectedAvatarId: setSelectedAvatarId,
+                    };
 
-                        const floatingCustomContainerProps: FloatingCustomContainerProps = {
-                            initSettings: initSettings,
-                            updateSetting: updateSetting,
-                            avatarList: avatarList,
-                            selectedAvatarId: selectedAvatarId,
-                        };
+                    const floatingCustomContainerProps: FloatingCustomContainerProps = {
+                        initSettings: initSettings,
+                        updateSetting: updateSetting,
+                        avatarList: avatarList,
+                        selectedAvatarId: selectedAvatarId,
+                    };
 
-                        return (
-                            <>
-                                <TopAccodian
-                                    title={t('designMode.titleStep1')}
-                                    isFoldable={false}
-                                    isBadgeText={false}
-                                    badgeIcon={'/img/units/icon-pencil-gray700.png'}
-                                    ContentComp={AgentCustomContainer}
-                                    noticeBannerProps={agentNoticeBannerProps}
-                                    compProps={agentCustomContainerProps}
-                                />
-                                <div className='spacing-32' />
-                                <TopAccodian
-                                    title={t('designMode.titleStep2')}
-                                    isFoldable={false}
-                                    isBadgeText={false}
-                                    badgeIcon={'/img/units/icon-position.png'}
-                                    ContentComp={FloatingCustomContainer}
-                                    compProps={floatingCustomContainerProps}
-                                />
-                                <div style={{ height: '82px' }}/>
-                            </>
-                        );
-                    })()}
-                </div>
+                    return (
+                        <>
+                            <TopAccodian
+                                title={t('designMode.titleStep1')}
+                                isFoldable={false}
+                                isBadgeText={false}
+                                badgeIcon={'/img/units/icon-pencil-gray700.png'}
+                                ContentComp={AgentCustomContainer}
+                                noticeBannerProps={agentNoticeBannerProps}
+                                compProps={agentCustomContainerProps}
+                            />
+                            <div className='spacing-32' />
+                            <TopAccodian
+                                title={t('designMode.titleStep2')}
+                                isFoldable={false}
+                                isBadgeText={false}
+                                badgeIcon={'/img/units/icon-position.png'}
+                                ContentComp={FloatingCustomContainer}
+                                compProps={floatingCustomContainerProps}
+                            />
+                            <div style={{ height: '82px' }}/>
+                        </>
+                    );
+                })()}
             </div>
             <FixedPositionFooter 
                 partnerType={partnerType}

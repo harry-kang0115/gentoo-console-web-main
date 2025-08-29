@@ -74,7 +74,7 @@ export const AgentCustom = ({
 
     return (
         <div className={style.AgentCustom__Container}>
-          <div className={style.AgentCustom__Wrap}>
+          <div className={style.AgentCustom__Wrapper}>
             <div className={style.AgentCustom__Left}>
               <AgentCustomPreview
                 initSettings={initSettings}
