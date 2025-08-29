@@ -321,10 +321,10 @@
     "titleStep2": "Floating Button Settings",
     "desktop": "Desktop",
     "mobile": "Mobile",
-    "positionAdjust": "Adjust Position",
+    "positionAdjust": "Adjust Button Position",
     "horizontal": "X-axis",
     "vertical": "Y-axis",
-    "preview": "Preview",
+    "preview": "Preview Button Position",
     "deploy": "Publish",
     "save": "Save",
     "upgradeToPaid": "Upgrade to Paid and Deploy",
@@ -662,6 +662,7 @@
     },
     "infoMessage": {
       "saveSuccess": "Changes have been applied",
+      "deploySuccess": "Deployment completed",
       "saveChangesDesc": "Changes may not be saved",
       "saveChanges": "Are you sure you want to leave?",
       "deploying": "Deploying... First deploy will take about 5 minutes.",
@@ -719,7 +720,7 @@
     },
     "errorModal": {
       "title": "Signup failed",
-      "message": "Please contact support@waddlelab.com or use the 'Contact Team' button in the bottom right corner.",
+      "message": "Please contact support@waddlelab.com or use the 'Contact Team' button in the bottom.",
       "buttonText": "Confirm"
     },
     "toast": {

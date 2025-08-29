@@ -20,7 +20,7 @@
         }
     }
     
-    &__Wrap {
+    &__Wrapper {
         width: 100%;
         display: flex;
         justify-content: center;
@@ -54,13 +54,6 @@
         height: fit-content;
         display: flex;
         justify-content: flex-end;
-
-        &__col {
-            @extend .AgentCustom__ButtonWrap;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-end;
-        }
 
         &__betaFeatures {
             @extend .AgentCustom__ButtonWrap;

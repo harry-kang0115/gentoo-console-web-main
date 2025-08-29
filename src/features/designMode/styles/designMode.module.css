@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-.DesignMode__Wrap {
+.DesignMode__Container {
   width: 100%;
   height: fit-content;
   max-width: 1108px;
@@ -25,15 +25,31 @@
   padding: 32px;
   position: relative;
 }
-.DesignMode__Container {
+.DesignMode__SettingsWrapper {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.DesignMode__InterfaceSetting {
-  width: 100%;
   position: relative;
+}
+
+.FixedPositionFooter__Container {
+  position: fixed;
+  bottom: 0;
+  left: 230px;
+  right: 0;
+  background: #ffffff;
+  z-index: 10;
+  border-top: 1px solid #e1e1e1;
+}
+.FixedPositionFooter__Wrapper {
+  width: 100%;
+  height: fit-content;
+  max-width: 1108px;
+  min-width: 1010px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 16px 32px;
 }
 
 .DeployPreviewShop__Wrap {
