@@ -18,10 +18,16 @@ export const fetchDialogueSummaryBySession = async ({
       return;
     }
 
-    const { startTime: formattedStartTime, endTime: formattedEndTime } = getLocalDateRangeISO(
-      startDate,
-      endDate,
-    );
+    let formattedStartTime;
+    let formattedEndTime;
+    try {
+      const dateRange = getLocalDateRangeISO(startDate, endDate);
+      formattedStartTime = dateRange.startTime;
+      formattedEndTime = dateRange.endTime;
+    } catch (dateError) {
+      console.error('Date formatting error:', dateError);
+      throw dateError;
+    }
     const params = {
       shopId,
       limit,
