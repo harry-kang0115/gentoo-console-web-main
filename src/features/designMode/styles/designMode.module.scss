@@ -22,7 +22,7 @@
 }
 
 .DesignMode {
-    &__Wrap {
+    &__Container {
         width: 100%;
         height: fit-content;
         max-width: calc(1044px + 32px * 2);
@@ -33,15 +33,11 @@
         position: relative;
     }
 
-    &__Container {
+    &__SettingsWrapper {
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-    }
-
-    &__InterfaceSetting {
-        width: 100%;
         position: relative;
     }
 }

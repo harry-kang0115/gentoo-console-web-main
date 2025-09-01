@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-.DesignMode__Wrap {
+.DesignMode__Container {
   width: 100%;
   height: fit-content;
   max-width: 1108px;
@@ -25,14 +25,11 @@
   padding: 32px;
   position: relative;
 }
-.DesignMode__Container {
+.DesignMode__SettingsWrapper {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.DesignMode__InterfaceSetting {
-  width: 100%;
   position: relative;
 }
 
