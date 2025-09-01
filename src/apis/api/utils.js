@@ -11,9 +11,18 @@ export const debounce = (fn, delay) => {
 export const toLocalDate = (dateInput, hour, min, sec) => {
   if (typeof dateInput === 'string') {
     const [y, m, d] = dateInput.split('-').map(Number);
-    return new Date(y, m - 1, d, hour, min, sec);
+    const date = new Date(y, m - 1, d, hour, min, sec);
+    if (Number.isNaN(date.getTime())) {
+      console.error('유효하지 않은 날짜 입력:', dateInput);
+      return null;
+    }
+    return date;
   }
   if (dateInput instanceof Date) {
+    if (Number.isNaN(dateInput.getTime())) {
+      console.error('유효하지 않은 날짜 입력:', dateInput);
+      return null;
+    }
     return new Date(
       dateInput.getFullYear(),
       dateInput.getMonth(),
@@ -23,15 +32,32 @@ export const toLocalDate = (dateInput, hour, min, sec) => {
       sec,
     );
   }
-  console.error('유효하지 않은 날짜 입력');
+  if (typeof dateInput === 'number') {
+    const date = new Date(dateInput);
+    if (Number.isNaN(date.getTime())) {
+      console.error('유효하지 않은 날짜 입력:', dateInput);
+      return null;
+    }
+    return new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      hour,
+      min,
+      sec,
+    );
+  }
+  console.error('유효하지 않은 날짜 입력:', dateInput);
+  return null;
 };
 
 export const getLocalDateRangeISO = (start, end) => {
   const startDate = toLocalDate(start, 0, 0, 0);
   const endDate = toLocalDate(end, 23, 59, 59);
 
-  if (Number.isNaN(startDate) || Number.isNaN(endDate)) {
-    console.error('유효하지 않은 날짜 형식');
+  if (!startDate || !endDate || Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
+    console.error('유효하지 않은 날짜 형식:', { start, end });
+    throw new Error('Invalid date format provided to getLocalDateRangeISO');
   }
 
   return {
