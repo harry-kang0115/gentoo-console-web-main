@@ -7,7 +7,6 @@ import { differenceInDays } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
 const MAX_RANGE_DAYS = 31;
-const ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 
 const DateRangePicker = (props) => {
   const { t } = useTranslation();
@@ -62,7 +61,7 @@ const DateRangePicker = (props) => {
             startDate={startDate}
             endDate={endDate}
             selectsRange
-            maxDate={new Date() - ONE_DAY_IN_MILLISECONDS * 1}
+            maxDate={new Date()}
             customInput={<CustomPicker className={unitsStyle.DateRangePicker__CustomPicker} />}
             onCalendarClose={handleCalendarClose}
             onCalendarOpen={handleCalendarOpen}
