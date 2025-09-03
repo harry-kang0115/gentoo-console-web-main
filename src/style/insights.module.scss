@@ -197,7 +197,7 @@
     }
 }
 
-.RankAccordion {
+.PdpProductInsight {
     &__Container {
         width: 100%;
         display: flex;
@@ -243,7 +243,7 @@
         }
         
         &__Rank {
-            @extend .RankAccordion__Table;
+            @extend .PdpProductInsight__Table;
             flex: 1 0 0;
             display: flex;
             flex-direction: column;
@@ -253,7 +253,7 @@
         }
 
         &__Summary {
-            @extend .RankAccordion__Table;
+            @extend .PdpProductInsight__Table;
             flex: 2 0 0;
             min-height: 500px;
             max-height: 600px;
@@ -300,19 +300,6 @@
             align-items: center;
             gap: $spacing8;
         }
-
-        &__Loading {
-
-            &__Wrapper {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                height: 250px;
-                padding: $spacing32;
-            }
-        }
     }
 
     @keyframes expandIn {
@@ -340,51 +327,15 @@
         flex-shrink: 0;
 
         &__circle {
-            @extend .RankAccordion__Badge;
+            @extend .PdpProductInsight__Badge;
             border-radius: 50%;
             padding: 8px;
             background: $color-prim-100;
         }
 
         &__rect {
-            @extend .RankAccordion__Badge;
+            @extend .PdpProductInsight__Badge;
             background: $color-gray-200;
-        }
-    }
-
-    &__DialogueCarousel {
-        display: flex;
-        flex-direction: column;
-        gap: $spacing16;
-        width: 100%;
-
-        &__Controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: $spacing8;
-        }
-
-        &__ControlButton {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border: none;
-            border-radius: 8px;
-            background: $color-white;
-            cursor: pointer;
-            transition: all 0.2s ease;
-
-            &:hover:not(:disabled) {
-                background: $color-gray-100;
-            }
-
-            &:disabled {
-                opacity: 0.4;
-                cursor: not-allowed;
-            }
         }
     }
 
@@ -409,17 +360,19 @@
 
         &__BubbleWrap {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
             gap: $spacing8;
 
             &__assistant {
-                @extend .RankAccordion__Dialogue__BubbleWrap;
+                @extend .PdpProductInsight__Dialogue__BubbleWrap;
                 align-self: flex-start;
             }
 
             &__user {
-                @extend .RankAccordion__Dialogue__BubbleWrap;
-                align-self: flex-end;
+                @extend .PdpProductInsight__Dialogue__BubbleWrap;
+                align-self: flex-start;
             }
         }
 
@@ -431,7 +384,7 @@
             padding: 10px $spacing12;
 
             &__assistant {
-                @extend .RankAccordion__Dialogue__Bubble;
+                @extend .PdpProductInsight__Dialogue__Bubble;
                 background: $color-white;
 
                 p {
@@ -440,7 +393,7 @@
             }
 
             &__user {
-                @extend .RankAccordion__Dialogue__Bubble;
+                @extend .PdpProductInsight__Dialogue__Bubble;
                 background: $color-prim-800;
 
                 p {
@@ -455,12 +408,12 @@
             width: 100%;
 
             &__assistant {
-                @extend .RankAccordion__Dialogue__BubbleTime;
+                @extend .PdpProductInsight__Dialogue__BubbleTime;
                 justify-content: flex-start;
             }
 
             &__user {
-                @extend .RankAccordion__Dialogue__BubbleTime;
+                @extend .PdpProductInsight__Dialogue__BubbleTime;
                 justify-content: flex-end;
             }
         }
@@ -482,7 +435,7 @@
             cursor: pointer;
 
             &__selected {
-                @extend .RankAccordion__RankTable__Item;
+                @extend .PdpProductInsight__RankTable__Item;
                 background: $color-prim-100;
                 border: 2px solid $color-prim-800;
 
@@ -492,7 +445,7 @@
             }
 
             &__default {
-                @extend .RankAccordion__RankTable__Item;
+                @extend .PdpProductInsight__RankTable__Item;
                 background: $color-white;
                 border: 1px solid $color-gray-200;
     
@@ -515,29 +468,22 @@
         }
     }
 
-    &__SummaryTable {
+    &__Loading {
 
-        &__Loading {
-
-            &__Wrapper {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                flex: 1;
-                padding: $spacing32;
-                gap: $spacing12;
-            }
-
-            &__Image {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                padding: $spacing8;
-            }
+        &__Wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            flex: 1;
+            padding: $spacing32;
+            gap: $spacing12;
         }
+
+    }
+
+    &__SummaryTable {
 
         &__Wrapper {
             display: flex;
@@ -555,13 +501,13 @@
             justify-content: space-between;
 
             &__selected {
-                @extend .RankAccordion__SummaryTable__Item;
+                @extend .PdpProductInsight__SummaryTable__Item;
                 background: $color-prim-100;
                 border: 2px solid $color-prim-800;
             }
 
             &__default {
-                @extend .RankAccordion__SummaryTable__Item;
+                @extend .PdpProductInsight__SummaryTable__Item;
                 background: $color-white;
                 border: 1px solid $color-gray-200;
     
