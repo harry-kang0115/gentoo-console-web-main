@@ -15,7 +15,6 @@ export function usePdpInsightRankingQuery(startDate, endDate) {
         refetchOnReconnect: false,
         refetchInterval: false,
     });
-    console.log('[DEBUG] ranking data', data);
     return { data: data?.data?.data, isLoading, isError, error };
 }
 
@@ -32,6 +31,5 @@ export function usePdpInsightSummaryQuery(startDate, endDate, productId) {
         refetchOnReconnect: false,
         refetchInterval: false,
     });
-    console.log('[DEBUG] summary data', data);
     return { data: data?.data?.insights, isLoading, isError, error };
 }
