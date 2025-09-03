@@ -39,6 +39,12 @@ const SignupV2 = () => {
   };
 
   useEffect(() => {
+    if (window.zE) {
+      window.zE('messenger', 'close');
+    }
+  }, [currentSignupStep]);
+
+  useEffect(() => {
     trackPageView?.(TRACKING_EVENTS.user.SIGNUP_V2);
   }, [trackPageView, TRACKING_EVENTS]);
 

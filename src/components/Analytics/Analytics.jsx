@@ -13,7 +13,8 @@ import DialogueDetailList from './DialogueDetailList';
 import AnalyticsHeader from './AnalyticsHeader';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
-const ONE_WEEK_AGO_DATE = getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000);
+const ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
+const dayBeforeCurrentDate = new Date(Date.now() - ONE_DAY_IN_MILLISECONDS);
 const LATEST_DIALOGUE_INDEX = 0;
 
 const Analytics = () => {
@@ -26,8 +27,8 @@ const Analytics = () => {
     { title: t('analytics.recommendedProductClickTip'), value: 'onlyPdpItem' },
   ];
 
-  const [startDate, setStartDate] = useState(ONE_WEEK_AGO_DATE);
-  const [endDate, setEndDate] = useState(getFormattedDate());
+  const [startDate, setStartDate] = useState(getFormattedDate(new Date(dayBeforeCurrentDate.getTime() - ONE_DAY_IN_MILLISECONDS * 7)));
+  const [endDate, setEndDate] = useState(getFormattedDate(dayBeforeCurrentDate));
   const [inputValue, setInputValue] = useState('');
   const [searchKeyword, setSearchKeyword] = useState('');
   const [selectedFilterOptions, setSelectedFilterOptions] = useState([FILTER_OPTIONS[0]]);

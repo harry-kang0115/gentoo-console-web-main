@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 export type ColorCode = {
     hex: string;
@@ -82,59 +82,23 @@ export type DeployConfirmModalType =
     'designMode.deployConfirmModal.pttGentoo.paid' | 
     'designMode.deployConfirmModal.pttGentoo.free';
 
-export interface AgentCustomContainerProps {
-    compProps: {
-        initSettings: ChatbotInitSettings;
-        updateSetting: UpdateSettingFn;
-        isContentOpen: boolean;
-        setIsContentOpen: (isContentOpen: boolean) => void;
-        setIsFloatingCustomOpen: (isFloatingCustomOpen: boolean) => void;
-        setClickedButton: (clickedButton: [boolean, boolean]) => void;
-        setUnsavedChanges: (unsavedChanges: boolean) => void;
-        avatarList: Array<Avatar>;
-        selectedAvatarId: string;
-        setSelectedAvatarId: (selectedAvatarId: string) => void;
-    };
-    noticeBannerProps: {
-        isVisible: boolean;
-        setIsVisible: (isVisible: boolean) => void;
-        bannerType: string;
-        text: string;
-    };
-}
-
 export interface FloatingCustomContainerProps {
     initSettings: ChatbotInitSettings;
     updateSetting: UpdateSettingFn;
-    isContentOpen: boolean;
-    setIsContentOpen: (isContentOpen: boolean) => void;
-    setIsToastVisible: (visible: boolean) => void;
-    setIsModalVisible: (visible: boolean) => void;
-    setUnsavedChanges: (unsaved: boolean) => void;
-    deployBtnDisabled: boolean;
     avatarList: Avatar[];
     selectedAvatarId: string;
-    updateChatbotInfo: (partnerId: string, settings: ChatbotInitSettings, chatbotId: string) => Promise<any>;
-    handleSetErrorToastMessage: (code: string, setErrorToastMessage: (message: string) => void, setErrorToastHasCta?: (hasCta: boolean) => void) => void;
-    setIsErrorToastVisible: (visible: boolean) => void;
-    setErrorToastMessage: (message: string) => void;
-    setErrorToastHasCta: (hasCta: boolean) => void;
   }
 
 export interface FloatingCustomProps {
     isMobile: boolean;
+    setIsMobile: Dispatch<SetStateAction<boolean>>;
     fbPos: FloatingButtonPosition;
     mobileFbPos: FloatingButtonPosition;
     deployedPositions: FloatingButtonPosition[];
     setFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
     setMobileFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
-    handleDtTabClick: () => void;
-    handleMoTabClick: () => void;
-    handlePreviewClick: () => void;
-    handleDeployClick: () => void;
-    deployBtnDisabled: boolean;
+    openDeployPreviewWindow: () => void;
     avatarList: Avatar[];
     selectedAvatarId: string;
-    partnerType: string;
     t: (key: string) => string;
 }

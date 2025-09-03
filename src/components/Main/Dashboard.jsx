@@ -33,10 +33,10 @@ const Dashboard = () => {
   const shopId = sessionStorage.getItem('sid');
   const partnerType = sessionStorage.getItem('ptt');
   const { t } = useTranslation();
-  const [startDate, setStartDate] = useState(
-    getFormattedDate(Date.now() - 7 * 24 * 60 * 60 * 1000),
-  );
-  const [endDate, setEndDate] = useState(getFormattedDate());
+  const ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
+  const dayBeforeCurrentDate = new Date(Date.now() - ONE_DAY_IN_MILLISECONDS);
+  const [startDate, setStartDate] = useState(getFormattedDate(new Date(dayBeforeCurrentDate.getTime() - ONE_DAY_IN_MILLISECONDS * 7)));
+  const [endDate, setEndDate] = useState(getFormattedDate(dayBeforeCurrentDate));
   const channels = [
     { title: t('dashboard.all'), value: 'all' },
     { title: t('dashboard.mobile'), value: 'mobile' },
@@ -51,6 +51,17 @@ const Dashboard = () => {
   const [funnelToggleId, setFunnelToggleId] = useState(0); // 0, 1
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
+
+  const cartPurchaseToggleOptions = [
+    { id: 0, title: 'dashboard.all', value: 'total' },
+    { id: 1, title: 'dashboard.explore', value: 'pdp' },
+    { id: 2, title: 'dashboard.recommend', value: 'curated' },
+  ];
+  const funnelToggleOptions = [
+    { id: 0, title: 'dashboard.userUnit', value: 'user' },
+    { id: 1, title: 'dashboard.sessionUnit', value: 'session' },
+  ]
+
   const dbLineGraphLTextContents = [
     t('dashboard.cartProductCount'),
     t('dashboard.cartAmount'),
@@ -136,9 +147,8 @@ const Dashboard = () => {
     if (!endDate) return;
     const formattedEndDate = getFormattedDate(endDate);
 
-    const cartPurchaseToggleParameter =
-      cartPurchaseToggleId === 0 ? 'total' : cartPurchaseToggleId === 1 ? 'pdp' : 'curated';
-    const funnelToggleParameter = funnelToggleId === 0 ? 'session' : 'user';
+    const cartPurchaseToggleParameter = cartPurchaseToggleOptions[cartPurchaseToggleId].value;
+    const funnelToggleParameter = funnelToggleOptions[funnelToggleId].value;
 
     fetchDashboardData(
       formattedStartDate,
@@ -198,8 +208,7 @@ const Dashboard = () => {
     if (!endDate) return;
     const formattedEndDate = getFormattedDate(endDate);
 
-    const cartPurchaseToggleParameter =
-      cartPurchaseToggleId === 0 ? 'total' : cartPurchaseToggleId === 1 ? 'pdp' : 'curated';
+    const cartPurchaseToggleParameter = cartPurchaseToggleOptions[cartPurchaseToggleId].value;
 
     fetchCartPurchaseData(
       formattedStartDate,
@@ -249,7 +258,7 @@ const Dashboard = () => {
     if (!endDate) return;
     const formattedEndDate = getFormattedDate(endDate);
 
-    const funnelToggleParameter = funnelToggleId === 0 ? 'session' : 'user';
+    const funnelToggleParameter = funnelToggleOptions[funnelToggleId].value;
 
     fetchFunnelData(
       formattedStartDate,
@@ -457,7 +466,7 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(0)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                {t('dashboard.all')}
+                {t(cartPurchaseToggleOptions[0].title)}
               </p>
               <div className='spacing-2' />
               <CustomTooltip tipText={t('dashboard.allTip')} />
@@ -468,7 +477,7 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(1)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                {t('dashboard.explore')}
+                {t(cartPurchaseToggleOptions[1].title)}
               </p>
               <div className='spacing-2' />
               <CustomTooltip tipText={t('dashboard.exploreTip')} />
@@ -479,7 +488,7 @@ const Dashboard = () => {
               onClick={() => setCartPurchaseToggleId(2)}
             >
               <p className={`h8 ${cartPurchaseToggleId === 2 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                {t('dashboard.recommend')}
+                {t(cartPurchaseToggleOptions[2].title)}
               </p>
               <div className='spacing-2' />
               <CustomTooltip tipText={t('dashboard.recommendTip')} />
@@ -548,7 +557,7 @@ const Dashboard = () => {
               onClick={() => setFunnelToggleId(0)}
             >
               <p className={`h8 ${funnelToggleId === 0 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                {t('dashboard.sessionUnit')}
+                {t(funnelToggleOptions[0].title)}
               </p>
             </div>
             <div className='spacing-8' />
@@ -557,7 +566,7 @@ const Dashboard = () => {
               onClick={() => setFunnelToggleId(1)}
             >
               <p className={`h8 ${funnelToggleId === 1 ? 'fc-gray-800' : 'fc-gray-500'}`}>
-                {t('dashboard.userUnit')}
+                {t(funnelToggleOptions[1].title)}
               </p>
             </div>
           </div>

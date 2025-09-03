@@ -5,6 +5,7 @@ export const TopAccodian = (props) => {
   const {
     title,
     isBadgeText = true,
+    isFoldable = true,
     badgeText = '',
     badgeIcon = '',
     ContentComp,
@@ -18,16 +19,14 @@ export const TopAccodian = (props) => {
   const setIsContentOpen = compProps?.setIsContentOpen;
   const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
 
-  const openContents = () => {
-    setIsContentOpen((prev) => !prev);
-  };
-
   return (
     <div className={unitsStyle.Accodian__Container}>
       <div
-        className={`${unitsStyle.Accodian__TopWrapper} pointer`}
+        className={`${unitsStyle.Accodian__TopWrapper} ${isFoldable ? 'pointer' : ''}`}
         onClick={() => {
-          openContents();
+          if (isFoldable) {
+            setIsContentOpen((prev) => !prev);
+          }
         }}
       >
         <div className={unitsStyle.Accodian__TopLeft}>
@@ -56,17 +55,21 @@ export const TopAccodian = (props) => {
               text={noticeBannerProps?.text}
             />
           )}
-          <div className='spacing-32' />
-          <img
-            src={isContentOpen ? arrowDownUrl : arrowRightUrl}
-            width={24}
-            height={24}
-            className='pointer'
-            alt='pointer'
-          />
+          {
+            isFoldable && <>
+            <div className='spacing-32' />
+            <img
+              src={isContentOpen ? arrowDownUrl : arrowRightUrl}
+              width={24}
+              height={24}
+              className='pointer'
+              alt='pointer'
+            />
+            </>
+          }
         </div>
       </div>
-      {isContentOpen && (
+      {(!isFoldable || isContentOpen) && (
         <div className={unitsStyle.Accodian__BottomWrapper}>
           <ContentComp compProps={compProps} noticeBannerProps={noticeBannerProps} />
         </div>

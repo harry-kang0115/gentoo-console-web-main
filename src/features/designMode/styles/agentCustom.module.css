@@ -1,6 +1,5 @@
 .AgentCustom__Container, .AgentCustom__Container__mobile {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   min-height: 100%;
   background: #ffffff;
@@ -15,7 +14,7 @@
   justify-content: center;
   min-width: 100%;
 }
-.AgentCustom__Wrap {
+.AgentCustom__Wrapper {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -31,7 +30,6 @@
   width: 100%;
   max-width: 529px;
   min-width: 0;
-  height: -moz-fit-content;
   height: fit-content;
   border-radius: 10px;
   overflow: visible;
@@ -41,25 +39,17 @@
   width: 100%;
   border: 1px solid #efefef;
 }
-.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures, .AgentCustom__ButtonWrap__col {
+.AgentCustom__ButtonWrap, .AgentCustom__ButtonWrap__betaFeatures {
   width: 100%;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   justify-content: flex-end;
-}
-.AgentCustom__ButtonWrap__col {
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
 }
 .AgentCustom__ButtonWrap__betaFeatures {
   padding: 48px 0 12px 0;
 }
 .AgentCustom__Button, .AgentCustom__Button__Inactive {
-  width: -moz-fit-content;
   width: fit-content;
-  height: -moz-fit-content;
   height: fit-content;
   padding: 12px 20px;
   background: #154cca;
@@ -168,7 +158,6 @@
   flex-direction: column;
 }
 .Preview__Bubble__bot, .Preview__Bubble__bot__followUp {
-  width: -moz-fit-content;
   width: fit-content;
   background: #efefef;
   border-radius: 10px;
@@ -183,7 +172,6 @@
   justify-content: flex-end;
 }
 .Preview__Bubble__user {
-  width: -moz-fit-content;
   width: fit-content;
   background: rgba(var(--colorCode-0-r), var(--colorCode-0-g), var(--colorCode-0-b), var(--colorCode-0-a));
   border-radius: 10px;
@@ -201,14 +189,12 @@
   height: 0px;
 }
 .Preview__ExampleWrap {
-  width: -moz-fit-content;
   width: fit-content;
   padding: 0 16px 15px 16px;
   gap: 8px;
   display: flex;
 }
 .Preview__Example {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   align-items: center;
@@ -251,14 +237,12 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1/1;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 
 .CustomSet__Container {
   width: 100%;
   min-width: 0;
-  height: -moz-fit-content;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -326,7 +310,6 @@
   cursor: default;
 }
 .CustomSet__LogoInput__AvatarItems {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-shrink: 0;
@@ -395,7 +378,6 @@
 .CustomSet__CrsTypeScrollWrap {
   width: 100%;
   overflow: hidden;
-  height: -moz-fit-content;
   height: fit-content;
   padding-right: 36px;
 }
@@ -420,7 +402,6 @@
   background: transparent;
 }
 .CustomSet__CrsTypeItems {
-  width: -moz-fit-content;
   width: fit-content;
   display: flex;
   flex-direction: row;
@@ -579,7 +560,6 @@
 .CustomSet__ExInput__ExTextWrap {
   display: flex;
   align-items: center;
-  height: -moz-fit-content;
   height: fit-content;
   flex: 1 0 0;
   cursor: default;
@@ -662,8 +642,7 @@
   width: 100%;
   height: 10px;
   background: transparent;
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   position: relative;
   z-index: 10;
@@ -690,7 +669,6 @@
   border-radius: 50%;
   cursor: pointer;
   margin-top: -7px;
-  -webkit-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input::-moz-range-thumb {
@@ -700,7 +678,6 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  -moz-transition: transform 0.3s ease;
   transition: transform 0.3s ease;
 }
 .CustomRange__Input:disabled {
@@ -721,7 +698,6 @@
   cursor: not-allowed;
 }
 .CustomRange__Tooltip {
-  width: -moz-fit-content;
   width: fit-content;
   height: 22px;
   position: absolute;
@@ -749,4 +725,6 @@
   position: absolute;
   top: 0px;
   left: var(--deployed-position);
-}/*# sourceMappingURL=agentCustom.module.css.map */
+}
+
+/*# sourceMappingURL=agentCustom.module.css.map */
