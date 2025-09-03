@@ -6,7 +6,7 @@ export const MenuList = (props: {
     onClick: (path: string) => void,
     activeSubMenu: string | null,
     currentPage: string,
-    mode: string,
+    mode: string | null,
     handleToggleSubMenu: (parentId: string) => void,
 }) => {
     const { item, onClick, activeSubMenu, currentPage, mode, handleToggleSubMenu } = props;
@@ -20,9 +20,11 @@ export const MenuList = (props: {
                     type='radio'
                     name='menu'
                     onClick={() => {
-                        onClick(item.path);
+                        //onClick(item.path);
                         if (item.child) {
                             handleToggleSubMenu(item.id);
+                        } else {
+                            onClick(item.path);
                         }
                     }}
                     checked={!item.child && currentPage === item.path}
@@ -64,7 +66,10 @@ export const MenuList = (props: {
                                     name='submenu'
                                     onClick={() => onClick(subRoute.path)}
                                     checked={
-                                        subRoute.path.includes(currentPage) && subRoute.mode === mode
+                                        (!subRoute.mode && subRoute.path === currentPage) ||
+                                        (subRoute.mode && 
+                                            subRoute.mode === mode && 
+                                            subRoute.path.includes(currentPage))
                                     }
                                     onChange={() => { }}
                                 />

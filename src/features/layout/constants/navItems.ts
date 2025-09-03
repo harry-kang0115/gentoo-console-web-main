@@ -57,11 +57,31 @@ export const NAV_ITEMS = {
     id: 'analytics',
     position: 'top',
     path: '/home/analytics',
-    name: t('sidebar.analytics'),
+    name: t('sidebar.analytics.analytics'),
     imgSrc: '/img/main/main-analytics.png',
     accessLevel: 0,
     exceptPartnerType: [] as string[],
     action: 'navigate' as const,
+    child: [
+      {
+        parentId: 'analytics',
+        id: 'analytics-conversations',
+        path: '/home/analytics/conversations',
+        name: t('sidebar.analytics.conversations'),
+        accessLevel: 0,
+        exceptPartnerType: [] as string[],
+        action: 'navigate' as const,
+      },
+      {
+        parentId: 'analytics',
+        id: 'analytics-insights',
+        path: '/home/analytics/insights',
+        name: t('sidebar.analytics.insights'),
+        accessLevel: 0,
+        exceptPartnerType: [] as string[],
+        action: 'navigate' as const,
+      }
+    ]
   },
   tutorial: {
     id: 'tutorial',
@@ -108,8 +128,12 @@ export const TOP_NAV_ITEMS = {
           title: t('sidebar.dashboard'),
           iconUrl: '/img/main/main-dashboard.png',
   },
-  '/home/analytics': {
-          title: t('sidebar.analytics'),
+  '/home/analytics/conversations': {
+          title: t('sidebar.analytics.analytics'),
+          iconUrl: '/img/main/main-analytics.png',
+  },
+  '/home/analytics/insights': {
+          title: t('sidebar.analytics.analytics'),
           iconUrl: '/img/main/main-analytics.png',
   },
   '/setting/plans': {

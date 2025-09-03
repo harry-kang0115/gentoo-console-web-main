@@ -180,7 +180,11 @@
     },
     "designMode": "Design Mode",
     "dashboard": "Dashboard",
-    "analytics": "Insights",
+    "analytics": {
+      "analytics": "Analytics",
+      "conversations": "Conversation List",
+      "insights": "Insights"
+    },
     "devGuide": "Developer Guide",
     "tutorial": "Get Started",
     "lab": "Labs",
@@ -456,6 +460,45 @@
     "maxRange": "1 month limit for data",
     "clicked": "clicked",
     "productClicked": "Product Clicked"
+  },
+  "insights": {
+    "dateSetting": "Date Range",
+    "featureSelection": "Insight Feature Selection",
+    "downloadData": "Download Data",
+    "popularProduct": {
+      "title": "Popular Recommended Product Rank",
+      "tooltip": "Top 10 products recommended by Gentoo"
+    },
+    "pdpProduct": {
+      "title": "Top-Inquiry Products Analysis",
+      "tooltip": "Top 5 products that received the most inquiries on the product detail page",
+      "summary": "AI Summary of Product Inquiries",
+      "summaryTooltip": "Gentoo AI summarizes all customer inquiries for the product, providing an overview of the top-inquired concerns.",
+      "viewMoreAnalysis": "View AI Analysis",
+      "actionNotice": "Gentoo AI's improvement suggestion",
+      "inquiryNotice": "Check the actual customers' inquiries",
+      "inquiryTooltip": "Representative inquiries from the related customer inquiries"
+    },
+    "microcopy": {
+      "rankTable": {
+        "loading": "Fetching all product inquiries...",
+        "writing": "Calculating product ranking..."
+      },
+      "summaryTable": {
+        "loading": "Fetching customer inquiry history...",
+        "analyzing": "Gentoo AI is analyzing inquiries...",
+        "writing": "Summarizing the inquiry analysis result..."
+      }
+    },
+    "productRankTable": {
+      "ranking": "Ranking",
+      "rankingUnit": "",
+      "productName": "Product Name",
+      "inquireCount": "Inquiries",
+      "inquireCountUnit": "",
+      "productRanking": "Product Ranking",
+      "tooltip": "The ranked products are the most inquired products via product detail page by customers during the setup period."
+    }
   },
   "experiment": {
     "featureSettings": "Feature Settings",

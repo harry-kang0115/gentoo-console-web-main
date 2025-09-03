@@ -27,6 +27,7 @@ import * as Sentry from '@sentry/react';
 import { LayoutContainer } from '@/features/layout/containers/LayoutContainer';
 import { TutorialContainer } from '@/features/tutorial/containers/TutorialContainer';
 import { DesignModeContainer } from './features/designMode/containers/DesignModeContainer';
+import Insights from './components/Analytics/Insights';
 
 Sentry.init({
   dsn: import.meta.env.SENTRY_DSN,
@@ -58,8 +59,12 @@ const routes = [
         element: <DesignModeContainer />,
       },
       {
-        path: 'analytics',
+        path: 'analytics/conversations',
         element: <Analytics />,
+      },
+      {
+        path: 'analytics/insights',
+        element: <Insights />,
       },
       {
         path: 'tutorial',

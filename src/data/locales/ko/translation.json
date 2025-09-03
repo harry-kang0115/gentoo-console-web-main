@@ -176,7 +176,11 @@
     },
     "designMode": "디자인 모드",
     "dashboard": "대시보드",
-    "analytics": "분석",
+    "analytics": {
+      "analytics": "분석",
+      "conversations": "대화 목록",
+      "insights": "인사이트"
+    },
     "devGuide": "개발 가이드",
     "lab": "실험실",
     "tutorial": "젠투 튜토리얼",
@@ -451,6 +455,45 @@
     "maxRange": "최대 1개월까지 조회할 수 있습니다.",
     "clicked": "클릭",
     "productClicked": "추천 상품 클릭됨"
+  },
+  "insights": {
+    "dateSetting": "날짜 설정",
+    "featureSelection": "인사이트 기능 선택",
+    "downloadData": "데이터 다운로드",
+    "popularProduct": {
+      "title": "인기 추천 상품 순위",
+      "tooltip": "젠투가 가장 많이 추천한 상품 Top 10"
+    },
+    "pdpProduct": {
+      "title": "문의량 상위 상품 분석",
+      "tooltip": "상세 페이지에서 젠투에게 가장 많은 문의가 있었던 상품 Top 5",
+      "summary": "상품 문의 AI 요약",
+      "summaryTooltip": "젠투 AI가 상품에 대한 모든 고객 문의를 요약하여 핵심 문의 사항들을 정리합니다.",
+      "viewMoreAnalysis": "AI 분석 보기",
+      "actionNotice": "젠투 AI 분석의 개선 제안이에요",
+      "inquiryNotice": "실제 고객들의 문의 내역을 확인해보세요",
+      "inquiryTooltip": "관련 전체 문의 내역 중 대표 문의를 보여드립니다."
+    },
+    "microcopy": {
+      "rankTable": {
+        "loading": "상품 문의 내역 가져오는 중...",
+        "writing": "상품 순위 계산 중..."
+      },
+      "summaryTable": {
+        "loading": "고객 문의 내역 가져오는 중...",
+        "analyzing": "젠투 AI가 문의 분석 중...",
+        "writing": "문의 분석 결과 요약 중..."
+      }
+    },
+    "productRankTable": {
+      "ranking": "순위",
+      "rankingUnit": "위",
+      "productName": "상품명",
+      "inquireCount": "문의 수",
+      "inquireCountUnit": "건",
+      "productRanking": "상품 순위",
+      "tooltip": "설정 기간 동안 고객이 상세 페이지로 진입하여 젠투에게 문의한 내역이 가장 많은 상품 순위입니다."
+    }
   },
   "experiment": {
     "featureSettings": "기능 설정",
