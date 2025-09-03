@@ -108,6 +108,15 @@ const PdpProductInsight = (props) => {
         return (!productSummaryActionInquiryList || productSummaryActionInquiryList.length === 0 || isProductSummaryActionInquiryListError);
     }
 
+    // Reset selection when date range changes
+    useEffect(() => {
+        setSelectedRankTableItemId(0);
+        setSelectedProductId(null);
+        setExpandedSummaryTableItemId(null);
+        setExpandedSummaryTableInquiryList([]);
+        setIsDetailExpanding(false);
+    }, [startDate, endDate]);
+
     useEffect(() => {
         /* console.log('[DEBUG] productRankingList', productRankingList);
         console.log('[DEBUG] selectedRankTableItemId', selectedRankTableItemId);
