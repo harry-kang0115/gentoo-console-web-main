@@ -16,8 +16,8 @@ const PdpProductInsight = (props) => {
     const [expandedSummaryTableItemId, setExpandedSummaryTableItemId] = useState(null); 
     const [expandedSummaryTableInquiryList, setExpandedSummaryTableInquiryList] = useState([]);
     const [isDetailExpanding, setIsDetailExpanding] = useState(false);
+    const [currentRankTableMicrocopyId, setCurrentRankTableMicrocopyId] = useState(0);
     const [currentSummaryTableMicrocopyId, setCurrentSummaryTableMicrocopyId] = useState(0);
-    const [currentDetailSectionMicrocopyId, setCurrentDetailSectionMicrocopyId] = useState(0);
 
     const { 
         data: productRankingList, 
@@ -32,25 +32,15 @@ const PdpProductInsight = (props) => {
         error: productSummaryActionInquiryListError 
     } = usePdpInsightSummaryQuery(startDate, endDate, selectedProductId);
 
+    const rankTableMicrocopyList = [
+        t('insights.microcopy.rankTable.loading'),
+        t('insights.microcopy.rankTable.writing'),
+    ]
     const summaryTableMicrocopyList = [
         t('insights.microcopy.summaryTable.loading'),
         t('insights.microcopy.summaryTable.analyzing'),
         t('insights.microcopy.summaryTable.writing'),
     ]
-    const detailSectionMicrocopyList = [
-        t('insights.microcopy.detailSection.loading'),
-        t('insights.microcopy.detailSection.analyzing'),
-        t('insights.microcopy.detailSection.writing'),
-    ]
-
-    const LoadingText = ({ microcopyList, currentId }) => {
-        return (
-            <p 
-                className="h7 fc-gray-600"> 
-                {microcopyList[currentId]}
-            </p>
-        );
-    };      
 
     const rankTableColumns = [
         {
@@ -69,6 +59,15 @@ const PdpProductInsight = (props) => {
             flex: 2,
         },
     ]
+
+    const LoadingText = ({ microcopyList, currentId }) => {
+        return (
+            <p 
+                className="h7 fc-gray-600"> 
+                {microcopyList[currentId]}
+            </p>
+        );
+    };      
 
     const processRankTableItemClick = (itemId) => {
         if (selectedRankTableItemId === itemId) {
@@ -95,34 +94,48 @@ const PdpProductInsight = (props) => {
         }
     };
 
+    const isProductRankingListEmptyOrError = () => {
+        if (isProductRankingListError) {
+            console.warn('productRankingList error', productRankingListError);
+        }
+        return (!productRankingList || productRankingList.length === 0 || isProductRankingListError);
+    }
+
+    const isProductSummaryActionInquiryListEmptyOrError = () => {
+        if (isProductSummaryActionInquiryListError) {
+            console.warn('productSummaryActionInquiryList error', productSummaryActionInquiryListError);
+        }
+        return (!productSummaryActionInquiryList || productSummaryActionInquiryList.length === 0 || isProductSummaryActionInquiryListError);
+    }
+
     useEffect(() => {
-        console.log('[DEBUG] productRankingList', productRankingList);
+        /* console.log('[DEBUG] productRankingList', productRankingList);
         console.log('[DEBUG] selectedRankTableItemId', selectedRankTableItemId);
-        console.log('[DEBUG] selectedProductId', selectedProductId);
+        console.log('[DEBUG] selectedProductId', selectedProductId); */
         if (productRankingList && selectedRankTableItemId !== null) {
             setSelectedProductId(productRankingList[selectedRankTableItemId]?.productId);
         }
     }, [selectedRankTableItemId, productRankingList]);
 
-    /* useEffect(() => {
-        if (isSummaryTableLoading) {
+    useEffect(() => {
+        if (isProductRankingListLoading) {
+            const timer = setTimeout(() => {
+                const nextId = (currentRankTableMicrocopyId + 1) % rankTableMicrocopyList.length;
+                setCurrentRankTableMicrocopyId(nextId);
+            }, 4000);
+            return () => clearTimeout(timer);
+        }
+    }, [isProductRankingListLoading, currentRankTableMicrocopyId]);
+
+    useEffect(() => {
+        if (isProductSummaryActionInquiryListLoading) {
             const timer = setTimeout(() => {
                 const nextId = (currentSummaryTableMicrocopyId + 1) % summaryTableMicrocopyList.length;
                 setCurrentSummaryTableMicrocopyId(nextId);
-            }, 5000);
+            }, 4000);
             return () => clearTimeout(timer);
         }
-    }, [isSummaryTableLoading, currentSummaryTableMicrocopyId]);
-
-    useEffect(() => {
-        if (isDetailSectionLoading) {
-            const timer = setTimeout(() => {
-                const nextId = (currentDetailSectionMicrocopyId + 1) % detailSectionMicrocopyList.length;
-                setCurrentDetailSectionMicrocopyId(nextId);
-            }, 5000);
-            return () => clearTimeout(timer);
-        }
-    }, [isDetailSectionLoading, currentDetailSectionMicrocopyId]); */
+    }, [isProductSummaryActionInquiryListLoading, currentSummaryTableMicrocopyId]);
 
     // Stop expand animation after it completes
     useEffect(() => {
@@ -145,52 +158,64 @@ const PdpProductInsight = (props) => {
                 <div className={style.PdpProductInsight__Loading__Wrapper}>
                     <LoadingLottie />
                     <LoadingText 
-                        microcopyList={summaryTableMicrocopyList} 
-                        currentId={currentSummaryTableMicrocopyId} 
+                        microcopyList={rankTableMicrocopyList} 
+                        currentId={currentRankTableMicrocopyId} 
                     />
                 </div>
             ) : (
             <>
-            <div className={style.PdpProductInsight__Table__HeaderRow}>
-                {rankTableColumns.map((column) => (
-                    <p 
-                        className='h7 fc-gray-600' 
-                        style={{ flexGrow: column.flex, textAlign: 'center' }}
-                        key={column.key}
-                    >
-                        {column.name}
-                    </p>
-                ))}
-            </div>
+            {isProductRankingListEmptyOrError() ? 
+                null : 
+                <div className={style.PdpProductInsight__Table__HeaderRow}>
+                    {rankTableColumns.map((column) => (
+                        <p 
+                            className='h7 fc-gray-600' 
+                            style={{ flexGrow: column.flex, textAlign: 'center' }}
+                            key={column.key}
+                        >
+                            {column.name}
+                        </p>
+                    ))}
+                </div>
+            }
             <div className={style.PdpProductInsight__RankTable__Wrapper}>
-                {productRankingList && productRankingList.length > 0 && productRankingList.map((item, index) => (
-                    <div 
-                        key={item.ranking}
-                        className={selectedRankTableItemId === index ? 
-                            style.PdpProductInsight__RankTable__Item__selected : 
-                            style.PdpProductInsight__RankTable__Item__default
-                        }
-                        onClick={() => processRankTableItemClick(index)}
-                    >
-                        <div className={style.PdpProductInsight__RankTable__Item__ContentWrapper}>
-                            <div style={{ flex: rankTableColumns[0].flex, textAlign: 'left' }}>
-                                <p className='h7'>
-                                    {item.ranking}{t('insights.productRankTable.rankingUnit')}
-                                </p>
-                            </div>
-                            <div style={{ flex: rankTableColumns[1].flex, textAlign: 'left' }}>
-                                <p className= {selectedRankTableItemId === index ? 'h6' : 'h7'}>
-                                    {item.productName}
-                                </p>
-                            </div>
-                            <div style={{ flex: rankTableColumns[2].flex, textAlign: 'center' }}>
-                                <p className='h7'>
-                                    {item.inquireCount}{t('insights.productRankTable.inquireCountUnit')}
-                                </p>
+            {
+                isProductRankingListEmptyOrError() ?
+                    <div className={style.PdpProductInsight__NoData__Wrapper}>
+                        <p className='h3 fc-gray-600'>
+                            No data
+                        </p>
+                    </div> :
+                    productRankingList.sort((a, b) => b.inquireCount - a.inquireCount).map((item, index) => (
+                        <div 
+                            key={item.ranking}
+                            className={selectedRankTableItemId === index ? 
+                                style.PdpProductInsight__RankTable__Item__selected : 
+                                style.PdpProductInsight__RankTable__Item__default
+                            }
+                            onClick={() => processRankTableItemClick(index)}
+                        >
+                            <div className={style.PdpProductInsight__RankTable__Item__ContentWrapper}>
+                                <div style={{ flex: rankTableColumns[0].flex, textAlign: 'left' }}>
+                                    <p className='h7'>
+                                        {item.ranking}{t('insights.productRankTable.rankingUnit')}
+                                    </p>
+                                </div>
+                                <div style={{ flex: rankTableColumns[1].flex, textAlign: 'left' }}>
+                                    <p className= {selectedRankTableItemId === index ? 'h6' : 'h7'}>
+                                        {item.productName}
+                                    </p>
+                                </div>
+                                <div style={{ flex: rankTableColumns[2].flex, textAlign: 'center' }}>
+                                    <p className='h7'>
+                                        {item.inquireCount}{t('insights.productRankTable.inquireCountUnit')}
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))}
+                    )
+                )
+            }
             </div>
             </>
             )}
@@ -254,31 +279,40 @@ const PdpProductInsight = (props) => {
                 </div>
             ) : (
                 <div className={style.PdpProductInsight__SummaryTable__Wrapper}>
-                    { productSummaryActionInquiryList && productSummaryActionInquiryList.length > 0 && productSummaryActionInquiryList.map((item, index) => (
-                        <div key={index}>
-                            <div 
-                                className={expandedSummaryTableItemId === index ? 
-                                    style.PdpProductInsight__SummaryTable__Item__selected : 
-                                    style.PdpProductInsight__SummaryTable__Item__default
-                                }
-                                onClick={() => processSummaryTableItemClick(index)}
-                            >
-                                <div className={style.PdpProductInsight__SummaryTable__ContentWrapper}>
-                                    <p className={(expandedSummaryTableItemId === null || expandedSummaryTableItemId === index) ? 'h7 fc-gray-800' : 'h7 fc-gray-500'}>
-                                        <MarkDownConverter text={item.summary} />
-                                    </p>
-                                    <div className={style.PdpProductInsight__Badge__rect}>
-                                        <img src='/img/units/icon-ai-prim.png' alt='ai' width={16} height={16}/>
-                                        <p className='h9 fc-prim-800'>{t('insights.pdpProduct.viewMoreAnalysis')}</p>
+                { 
+                    isProductSummaryActionInquiryListEmptyOrError() ?
+                        <div className={style.PdpProductInsight__NoData__Wrapper}>
+                            <p className='h3 fc-gray-600'>
+                                No data
+                            </p>
+                        </div> :
+                        productSummaryActionInquiryList.map((item, index) => (
+                            <div key={index}>
+                                <div 
+                                    className={expandedSummaryTableItemId === index ? 
+                                        style.PdpProductInsight__SummaryTable__Item__selected : 
+                                        style.PdpProductInsight__SummaryTable__Item__default
+                                    }
+                                    onClick={() => processSummaryTableItemClick(index)}
+                                >
+                                    <div className={style.PdpProductInsight__SummaryTable__ContentWrapper}>
+                                        <p className={(expandedSummaryTableItemId === null || expandedSummaryTableItemId === index) ? 'h7 fc-gray-800' : 'h7 fc-gray-500'}>
+                                            <MarkDownConverter text={item.summary} />
+                                        </p>
+                                        <div className={style.PdpProductInsight__Badge__rect}>
+                                            <img src='/img/units/icon-ai-prim.png' alt='ai' width={16} height={16}/>
+                                            <p className='h9 fc-prim-800'>{t('insights.pdpProduct.viewMoreAnalysis')}</p>
+                                        </div>
                                     </div>
                                 </div>
+                                {
+                                    expandedSummaryTableItemId === index && 
+                                    <DetailSection />
+                                }
                             </div>
-                            {
-                                expandedSummaryTableItemId === index && 
-                                <DetailSection />
-                            }
-                        </div>
-                    ))}
+                        )
+                    )
+                }
                 </div>
             )}
         </div>
@@ -300,10 +334,10 @@ const LoadingLottie = () => (
         autoplay={true}
         loop={true}
         style={{
-            width: 250,
-            height: 250,
-            marginBottom: -40,
-            marginTop: -40,
+            width: 300,
+            height: 300,
+            marginBottom: -60,
+            marginTop: -80,
         }}
     />
 );

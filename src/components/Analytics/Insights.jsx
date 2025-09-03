@@ -51,14 +51,14 @@ const Insights = () => {
                         />
                     </div>
                 </div>
-                <div 
+                {/* <div 
                     className={style.Insights__ControlPanel__DownloadCta} 
                     onClick={downloadInsight}
                 >
                     <p className='h10 fc-gray-700 w-fit-content'>{t('insights.downloadData')}</p>
                     <div className='spacing-4' />
                     <img src='/img/units/icon-download.png' width={20} height={20} alt='icon-download' />
-                </div>
+                </div> */}
             </div>
             <div className='spacing-32' />
             <div className={style.Insights__ContentsWrap}>

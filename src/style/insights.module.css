@@ -217,7 +217,7 @@
 .PdpProductInsight__Table__Summary {
   flex: 2 0 0;
   min-height: 500px;
-  max-height: 600px;
+  max-height: 500px;
   display: flex;
   flex-direction: column;
 }
@@ -286,21 +286,6 @@
 .PdpProductInsight__Badge__rect {
   background: #efefef;
 }
-.PdpProductInsight__Dialogue__Board {
-  display: flex;
-  flex-direction: column;
-  flex: 3 0 0;
-  background: #efefef;
-  border-radius: 8px;
-  padding: 16px;
-  position: relative;
-  gap: 12px;
-}
-.PdpProductInsight__Dialogue__UserInfo {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: column;
-}
 .PdpProductInsight__Dialogue__BubbleWrap, .PdpProductInsight__Dialogue__BubbleWrap__user, .PdpProductInsight__Dialogue__BubbleWrap__assistant {
   display: flex;
   flex-direction: row;
@@ -333,21 +318,11 @@
 .PdpProductInsight__Dialogue__Bubble__user p {
   color: #ffffff;
 }
-.PdpProductInsight__Dialogue__BubbleTime, .PdpProductInsight__Dialogue__BubbleTime__user, .PdpProductInsight__Dialogue__BubbleTime__assistant {
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-.PdpProductInsight__Dialogue__BubbleTime__assistant {
-  justify-content: flex-start;
-}
-.PdpProductInsight__Dialogue__BubbleTime__user {
-  justify-content: flex-end;
-}
 .PdpProductInsight__RankTable__Wrapper {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
 }
 .PdpProductInsight__RankTable__Item, .PdpProductInsight__RankTable__Item__default, .PdpProductInsight__RankTable__Item__selected {
   display: flex;
@@ -390,10 +365,20 @@
   padding: 32px;
   gap: 12px;
 }
+.PdpProductInsight__NoData__Wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  flex-grow: 1;
+}
 .PdpProductInsight__SummaryTable__Wrapper {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
+  flex-grow: 1;
 }
 .PdpProductInsight__SummaryTable__Item, .PdpProductInsight__SummaryTable__Item__default, .PdpProductInsight__SummaryTable__Item__selected {
   display: flex;

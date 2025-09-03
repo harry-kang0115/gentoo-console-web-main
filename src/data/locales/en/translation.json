@@ -480,15 +480,14 @@
       "inquiryTooltip": "Representative inquiries from the related customer inquiries"
     },
     "microcopy": {
+      "rankTable": {
+        "loading": "Fetching all product inquiries...",
+        "writing": "Calculating product ranking..."
+      },
       "summaryTable": {
         "loading": "Fetching customer inquiry history...",
         "analyzing": "Gentoo AI is analyzing inquiries...",
         "writing": "Summarizing the inquiry analysis result..."
-      },
-      "detailSection": {
-        "loading": "Fetching related customer inquiries...",
-        "analyzing": "Thinking how to improve...",
-        "writing": "Writing the AI analysis result..."
       }
     },
     "productRankTable": {
