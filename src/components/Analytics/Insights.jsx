@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getFormattedDate } from '../../apis/api/utils';
 import PdpProductInsight from './PdpProductInsight';
 import { DropdownBasic } from '../Units/Dropdown';
+import { CustomTooltip } from '../Units/CustomTooltip';
 
 const Insights = () => {
     const { t } = useTranslation();
@@ -17,7 +18,11 @@ const Insights = () => {
     const [selectedFeature, setSelectedFeature] = useState(INSIGHT_FEATURE_VALUE_LIST[0]);
 
     const featureChannels = [
-        { title: t('insights.pdpProduct.title'), value: INSIGHT_FEATURE_VALUE_LIST[0], tooltip: t('insights.pdpProduct.tooltip') },
+        { 
+            title: t('insights.pdpProduct.title'), 
+            value: INSIGHT_FEATURE_VALUE_LIST[0], 
+            tooltip: t('insights.pdpProduct.tooltip') 
+        },
         /* { title`: '인기 상품 분석', value: 'popularProduct', tooltip: t('insights.popularProduct.tooltip') }, */
     ]
 
@@ -63,8 +68,10 @@ const Insights = () => {
             <div className='spacing-32' />
             <div className={style.Insights__ContentsWrap}>
                 <div className={style.Insights__Content__Header}>
-                    <p className='h4 fc-gray-800'>{featureChannels.find((item) => item.value === selectedFeature)?.title}</p>
-                    {/* <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} /> */}
+                    <p className='h4 fc-gray-800'>
+                        {featureChannels.find((item) => item.value === selectedFeature)?.title}
+                    </p>
+                    <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} />
                 </div>
                 <div className='spacing-16' />
                 <PdpProductInsight 

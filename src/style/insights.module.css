@@ -11,53 +11,6 @@
   padding: 32px;
   position: relative;
 }
-.Insights__RightSideTab {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 60%;
-  max-width: 600px;
-  min-width: 200px;
-  height: 100vh;
-  background: #ffffff;
-  border-left: 1px solid #efefef;
-  z-index: 1000;
-  border-radius: 20px 0 0 20px;
-  box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.2);
-  padding: 32px;
-}
-.Insights__RightSideTab__DimBg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.Insights__RightSideTab__Header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-.Insights__RightSideTab__CloseBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid #e1e1e1;
-}
-.Insights__RightSideTab__CloseBtn:hover {
-  background: #efefef;
-}
 .Insights__ControlPanel {
   width: 100%;
   display: flex;
@@ -114,57 +67,6 @@
   justify-content: flex-start;
   width: 100%;
   gap: 8px;
-  padding: 0 4px;
-}
-.Insights__TableHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 8px;
-}
-.Insights__TableHeader__Item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 25%;
-}
-.Insights__Tab__Container {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  border-bottom: 1px solid #e1e1e1;
-}
-.Insights__Tab__Wrap {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  gap: 8px;
-  position: absolute;
-  bottom: -1px;
-}
-.Insights__Tab__Item, .Insights__Tab__Item__unselected, .Insights__Tab__Item__selected {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 150px;
-  padding: 8px;
-  border-radius: 10px 10px 0 0;
-  border: 1px solid #e1e1e1;
-  border-bottom: none;
-  cursor: pointer;
-}
-.Insights__Tab__Item__selected {
-  border-bottom: 1px solid #ffffff;
-  cursor: default;
-  background: #ffffff;
-}
-.Insights__Tab__Item__unselected {
-  border: 1px solid #e1e1e1;
-  background: #f6f6f6;
 }
 
 .PdpProductInsight__Container {
@@ -253,7 +155,12 @@
 .PdpProductInsight__DetailSection__Title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+}
+.PdpProductInsight__DetailSection__ActionBg {
+  padding: 12px;
+  background: #efefef;
+  border-radius: 8px;
 }
 @keyframes expandIn {
   from {

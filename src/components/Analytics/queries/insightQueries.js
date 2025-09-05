@@ -18,12 +18,12 @@ export function usePdpInsightRankingQuery(startDate, endDate) {
     return { data: data?.data?.data, isLoading, isError, error };
 }
 
-export function usePdpInsightSummaryQuery(startDate, endDate, productId) {
+export function usePdpInsightSummaryQuery(startDate, endDate, productId, enabled = true) {
     const { shopId } = usePartnerStore();
     const { data, isLoading, isError, error } = useQuery({
         queryKey: ['pdpInsightSummary', startDate, endDate, productId, shopId],
         queryFn: () => getPdpInsightSummary(startDate, endDate, productId, shopId),
-        enabled: !!shopId && !!startDate && !!endDate && !!productId,
+        enabled: !!shopId && !!startDate && !!endDate && !!productId && enabled,
         staleTime: 1000 * 60 * 20,
         gcTime: 1000 * 60 * 30,
         refetchOnWindowFocus: false,
