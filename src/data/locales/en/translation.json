@@ -471,13 +471,15 @@
     },
     "pdpProduct": {
       "title": "Top-Inquiry Products Analysis",
-      "tooltip": "Top 5 products that received the most inquiries on the product detail page",
+      "tooltip": "Gentoo analyzes customer inquiries for each product to find insights for product improvement and marketing.",
       "summary": "AI Summary of Product Inquiries",
       "summaryTooltip": "Gentoo AI summarizes all customer inquiries for the product, providing an overview of the top-inquired concerns.",
       "viewMoreAnalysis": "View AI Analysis",
-      "actionNotice": "Gentoo AI's improvement suggestion",
-      "inquiryNotice": "Check the actual customers' inquiries",
-      "inquiryTooltip": "Representative inquiries from the related customer inquiries"
+      "actionNotice": "AI Insight",
+      "inquiryNotice": "Customer Inquiry Example",
+      "inquiryTooltip": "Representative inquiries from the related customer inquiries",
+      "minInquiryCountNotice": "For accurate analysis, only products with 10 or more inquiries are provided with insights.",
+      "actionEmptyNotice": "No insights yet. More inquiries will result in new insights."
     },
     "microcopy": {
       "rankTable": {

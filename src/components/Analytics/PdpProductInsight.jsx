@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import style from '../../style/insights.module.css';
 import { CustomTooltip } from '../Units/CustomTooltip';
 import { MarkDownConverter } from '../Units/MarkdownConverter';
@@ -6,6 +6,8 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { getFormattedDateTime } from '../../apis/api/utils';
 import { useTranslation } from 'react-i18next';
 import { usePdpInsightRankingQuery, usePdpInsightSummaryQuery } from './queries/insightQueries';
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 const PdpProductInsight = (props) => {
     const { startDate, endDate } = props;
@@ -18,6 +20,11 @@ const PdpProductInsight = (props) => {
     const [isDetailExpanding, setIsDetailExpanding] = useState(false);
     const [currentRankTableMicrocopyId, setCurrentRankTableMicrocopyId] = useState(0);
     const [currentSummaryTableMicrocopyId, setCurrentSummaryTableMicrocopyId] = useState(0);
+    const [isEndDateNull, setIsEndDateNull] = useState(false);
+    
+    gsap.registerPlugin(useGSAP);
+    const rankItemGroupRef = useRef(null);
+    const summaryItemGroupRef = useRef(null);
 
     const { 
         data: productRankingList, 
@@ -30,7 +37,7 @@ const PdpProductInsight = (props) => {
         isLoading: isProductSummaryActionInquiryListLoading, 
         isError: isProductSummaryActionInquiryListError, 
         error: productSummaryActionInquiryListError 
-    } = usePdpInsightSummaryQuery(startDate, endDate, selectedProductId);
+    } = usePdpInsightSummaryQuery(startDate, endDate, selectedProductId, productRankingList && productRankingList[selectedRankTableItemId]?.inquireCount >= 10);
 
     const rankTableMicrocopyList = [
         t('insights.microcopy.rankTable.loading'),
@@ -60,10 +67,10 @@ const PdpProductInsight = (props) => {
         },
     ]
 
-    const LoadingText = ({ microcopyList, currentId }) => {
+    const LoadingText = ({ microcopyList, currentId, visible = true }) => {
         return (
             <p 
-                className="h7 fc-gray-600"> 
+                className="h7 fc-gray-600" style={{ visibility: visible ? 'visible' : 'hidden' }}> 
                 {microcopyList[currentId]}
             </p>
         );
@@ -75,7 +82,7 @@ const PdpProductInsight = (props) => {
         }
         setSelectedRankTableItemId(itemId);
         setSelectedProductId(productRankingList[itemId]?.productId);
-        //setIsSummaryTableLoading(true);
+        setCurrentSummaryTableMicrocopyId(0);
         setExpandedSummaryTableItemId(null);
         setIsDetailExpanding(false);
         setExpandedSummaryTableInquiryList([]);
@@ -92,6 +99,7 @@ const PdpProductInsight = (props) => {
             //setIsDetailSectionLoading(true);
             setIsDetailExpanding(true); // Trigger expand animation only when first opening
         }
+        setCurrentSummaryTableMicrocopyId(0);
     };
 
     const isProductRankingListEmptyOrError = () => {
@@ -108,6 +116,20 @@ const PdpProductInsight = (props) => {
         return (!productSummaryActionInquiryList || productSummaryActionInquiryList.length === 0 || isProductSummaryActionInquiryListError);
     }
 
+    const getExpandedSummaryActionList = () => {
+        if (productSummaryActionInquiryList && productSummaryActionInquiryList.length > 0 && expandedSummaryTableItemId !== null) {
+            return productSummaryActionInquiryList[expandedSummaryTableItemId]?.action || [];
+        }
+        return [];
+    }
+
+    const getExpandedSummaryInquiryList = () => {
+        if (productSummaryActionInquiryList && productSummaryActionInquiryList.length > 0 && expandedSummaryTableItemId !== null) {
+            return productSummaryActionInquiryList[expandedSummaryTableItemId]?.inquiry || [];
+        }
+        return [];
+    }
+
     // Reset selection when date range changes
     useEffect(() => {
         setSelectedRankTableItemId(0);
@@ -115,12 +137,20 @@ const PdpProductInsight = (props) => {
         setExpandedSummaryTableItemId(null);
         setExpandedSummaryTableInquiryList([]);
         setIsDetailExpanding(false);
+        setCurrentSummaryTableMicrocopyId(0);
+        setCurrentRankTableMicrocopyId(0);
     }, [startDate, endDate]);
 
     useEffect(() => {
-        /* console.log('[DEBUG] productRankingList', productRankingList);
-        console.log('[DEBUG] selectedRankTableItemId', selectedRankTableItemId);
-        console.log('[DEBUG] selectedProductId', selectedProductId); */
+        console.log('[DEBUG] endDate', endDate);
+        if (endDate == null) {
+            setIsEndDateNull(true);
+        } else {
+            setIsEndDateNull(false);
+        }
+    }, [endDate]);
+
+    useEffect(() => {
         if (productRankingList && selectedRankTableItemId !== null) {
             setSelectedProductId(productRankingList[selectedRankTableItemId]?.productId);
         }
@@ -156,19 +186,65 @@ const PdpProductInsight = (props) => {
         }
     }, [isDetailExpanding]);
 
+    useGSAP(() => {
+        if (rankItemGroupRef.current && productRankingList && productRankingList.length > 0) {
+            gsap.fromTo(".PdpProductInsight__RankTable__Item", 
+                {
+                    opacity: 0, 
+                    y: 30
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: "power2.out"
+                }
+            );
+        }
+    }, { 
+        scope: rankItemGroupRef,
+        dependencies: [productRankingList]
+    })
+
+    useGSAP(() => {
+        if (summaryItemGroupRef.current && productSummaryActionInquiryList && productSummaryActionInquiryList.length > 0) {
+            gsap.fromTo(".PdpProductInsight__SummaryTable__Item", 
+                {
+                    opacity: 0, 
+                    y: 30
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: "power2.out"
+                }
+            );
+        }
+    }, { 
+        scope: summaryItemGroupRef,
+        dependencies: [productSummaryActionInquiryList, selectedProductId]
+    })
+
     const RankTable = () => (
-        <div className={style.PdpProductInsight__Table__Rank}>
+        <div 
+            className={style.PdpProductInsight__Table__Rank}
+            ref={rankItemGroupRef}
+        >
             <div className={style.PdpProductInsight__Table__TitleWrapper}>
                 <p className='h6 fc-gray-600'>{t('insights.productRankTable.productRanking')}</p>
                 <CustomTooltip tipText={t('insights.productRankTable.tooltip')}/>
             </div>
             <div className='spacing-16' />
-            {isProductRankingListLoading ? (
+            {isEndDateNull || isProductRankingListLoading ? (
                 <div className={style.PdpProductInsight__Loading__Wrapper}>
                     <LoadingLottie />
                     <LoadingText 
                         microcopyList={rankTableMicrocopyList} 
                         currentId={currentRankTableMicrocopyId} 
+                        visible={!isEndDateNull}
                     />
                 </div>
             ) : (
@@ -195,13 +271,15 @@ const PdpProductInsight = (props) => {
                             No data
                         </p>
                     </div> :
-                    productRankingList.sort((a, b) => b.inquireCount - a.inquireCount).map((item, index) => (
+                    productRankingList
+                    .sort((a, b) => b.inquireCount - a.inquireCount)
+                    .map((item, index) => (
                         <div 
                             key={item.ranking}
-                            className={selectedRankTableItemId === index ? 
+                            className={`PdpProductInsight__RankTable__Item ${selectedRankTableItemId === index ? 
                                 style.PdpProductInsight__RankTable__Item__selected : 
                                 style.PdpProductInsight__RankTable__Item__default
-                            }
+                            }`}
                             onClick={() => processRankTableItemClick(index)}
                         >
                             <div className={style.PdpProductInsight__RankTable__Item__ContentWrapper}>
@@ -231,83 +309,55 @@ const PdpProductInsight = (props) => {
         </div>
     );
 
-    const DetailSection = () => (
-        <div className={`${style.PdpProductInsight__DetailSection} ${isDetailExpanding ? style['PdpProductInsight__DetailSection--expanding'] : ''}`}>
-            <div className={style.PdpProductInsight__DetailSection__SubsectionWrapper}>
-                <div className={style.PdpProductInsight__DetailSection__Title}>
-                    <div className={style.PdpProductInsight__Badge__circle}>
-                        <img src='/img/units/icon-ai-prim.png' alt='ai' width={16} height={16}/>
-                    </div>
-                    <p className='h6 fc-gray-800'>{t('insights.pdpProduct.actionNotice')}</p>
-                </div>
-                <p className='h7 fc-gray-600'>
-                    {productSummaryActionInquiryList[expandedSummaryTableItemId]?.action}
-                </p>
-            </div>
-            <div className='spacing-32' />
-            <div className={style.PdpProductInsight__DetailSection__SubsectionWrapper}>
-                <div className={style.PdpProductInsight__DetailSection__Title} style={{ gap: '4px'}}>
-                    <p className='h6 fc-gray-800'>{t('insights.pdpProduct.inquiryNotice')}</p>
-                    <CustomTooltip tipText={t('insights.pdpProduct.inquiryTooltip')}/>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {
-                        expandedSummaryTableInquiryList && expandedSummaryTableInquiryList.length > 0 && expandedSummaryTableInquiryList.map((inquiry, index) => (
-                            <div 
-                                key={index}
-                                className={style.PdpProductInsight__Dialogue__BubbleWrap__user}    
-                            >
-                                <div className={style.PdpProductInsight__Dialogue__Bubble__user}>
-                                    <p className='h10'>{inquiry?.chatContents[0]?.content || ''}</p>
-                                </div>
-                                <p className='h10 fc-gray-600' style={{ marginTop   : '6px' }}>
-                                    {inquiry?.chatContents[0]?.createdAt ? getFormattedDateTime(inquiry.chatContents[0].createdAt) : ''}
-                                </p>
-                            </div>
-                        ))
-                    }
-                </div>
-            </div>
-        </div>
-    );
-
     const SummaryTable = () => (
-        <div className={style.PdpProductInsight__Table__Summary}>
+        <div 
+            className={style.PdpProductInsight__Table__Summary}
+            ref={summaryItemGroupRef}
+        >
             <div className={style.PdpProductInsight__Table__TitleWrapper}>
                 <p className='h6 fc-gray-600'>{t('insights.pdpProduct.summary')}</p>
                 <CustomTooltip tipText={t('insights.pdpProduct.summaryTooltip')}/>
             </div>
             <div className='spacing-24' />
-            {isProductSummaryActionInquiryListLoading ? (
+            {isEndDateNull || isProductSummaryActionInquiryListLoading ? (
                 <div className={style.PdpProductInsight__Loading__Wrapper}>
                     <LoadingLottie />
                     <LoadingText 
                         microcopyList={summaryTableMicrocopyList} 
                         currentId={currentSummaryTableMicrocopyId} 
+                        visible={!isEndDateNull}
                     />
                 </div>
             ) : (
                 <div className={style.PdpProductInsight__SummaryTable__Wrapper}>
                 { 
-                    isProductSummaryActionInquiryListEmptyOrError() ?
+                    productRankingList && productRankingList[selectedRankTableItemId]?.inquireCount < 10 ?
+                        (<div className={style.PdpProductInsight__NoData__Wrapper}>
+                            <p className='h7 fc-gray-600'>
+                                {t('insights.pdpProduct.minInquiryCountNotice')}
+                            </p>
+                        </div>) :
+                        isProductSummaryActionInquiryListEmptyOrError() ?
                         <div className={style.PdpProductInsight__NoData__Wrapper}>
                             <p className='h3 fc-gray-600'>
                                 No data
                             </p>
                         </div> :
-                        productSummaryActionInquiryList.map((item, index) => (
+                        productSummaryActionInquiryList
+                        .map((item, index) => (
                             <div key={index}>
                                 <div 
-                                    className={expandedSummaryTableItemId === index ? 
+                                    className={`PdpProductInsight__SummaryTable__Item ${expandedSummaryTableItemId === index ? 
                                         style.PdpProductInsight__SummaryTable__Item__selected : 
                                         style.PdpProductInsight__SummaryTable__Item__default
-                                    }
+                                    }`}
                                     onClick={() => processSummaryTableItemClick(index)}
                                 >
                                     <div className={style.PdpProductInsight__SummaryTable__ContentWrapper}>
-                                        <p className={(expandedSummaryTableItemId === null || expandedSummaryTableItemId === index) ? 'h7 fc-gray-800' : 'h7 fc-gray-500'}>
-                                            <MarkDownConverter text={item.summary} />
-                                        </p>
+                                        <MarkDownConverter 
+                                            text={item.summary} 
+                                            className={(expandedSummaryTableItemId === null || expandedSummaryTableItemId === index) ? 'h7 fc-gray-800' : 'h7 fc-gray-500'} 
+                                        />
                                         <div className={style.PdpProductInsight__Badge__rect}>
                                             <img src='/img/units/icon-ai-prim.png' alt='ai' width={16} height={16}/>
                                             <p className='h9 fc-prim-800'>{t('insights.pdpProduct.viewMoreAnalysis')}</p>
@@ -324,6 +374,75 @@ const PdpProductInsight = (props) => {
                 }
                 </div>
             )}
+        </div>
+    );
+
+    const DetailSection = () => (
+        <div className={`${style.PdpProductInsight__DetailSection} 
+            ${isDetailExpanding ? 
+            style['PdpProductInsight__DetailSection--expanding'] : 
+            ''}`}
+        >
+            <div className={style.PdpProductInsight__DetailSection__SubsectionWrapper}>
+                <div className={style.PdpProductInsight__DetailSection__Title}>
+                    <img 
+                        src='/img/units/icon-ai-prim.png' 
+                        alt='ai' 
+                        width={16} 
+                        height={16} 
+                        style={{ filter: 'brightness(0.2)' }}
+                    />
+                    {/* <div className={style.PdpProductInsight__Badge__circle}>
+                        <img src='/img/units/icon-ai-prim.png' alt='ai' width={16} height={16}/>
+                    </div> */}
+                    <p className='h6 fc-gray-800'>{t('insights.pdpProduct.actionNotice')}</p>
+                </div>
+                <div className={style.PdpProductInsight__DetailSection__ActionBg}>
+                    {
+                        getExpandedSummaryActionList().length === 0 ?
+                        <p className='h7 fc-gray-600'>
+                            {t('insights.pdpProduct.actionEmptyNotice')}
+                        </p> :
+                        getExpandedSummaryActionList().map((action, index) => (
+                            <MarkDownConverter 
+                                text={action} 
+                                className='h7 fc-gray-800' 
+                                key={index}
+                            />
+                        ))
+                    }
+                </div>
+            </div>
+            <div className='spacing-24' />
+            <div className={style.PdpProductInsight__DetailSection__SubsectionWrapper}>
+                <div className={style.PdpProductInsight__DetailSection__Title}>
+                    <img 
+                        src='/img/units/icon-inquiry.png' 
+                        alt='inquiry' 
+                        width={16} 
+                        height={16} 
+                    />
+                    <p className='h6 fc-gray-800'>{t('insights.pdpProduct.inquiryNotice')}</p>
+                    {/* <CustomTooltip tipText={t('insights.pdpProduct.inquiryTooltip')}/> */}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {
+                        getExpandedSummaryInquiryList().length > 0 && getExpandedSummaryInquiryList().map((inquiry, index) => (
+                            <div 
+                                key={index}
+                                className={style.PdpProductInsight__Dialogue__BubbleWrap__user}    
+                            >
+                                <div className={style.PdpProductInsight__Dialogue__Bubble__user}>
+                                    <p className='h10'>{inquiry?.chatContents[0]?.content || ''}</p>
+                                </div>
+                                <p className='h10 fc-gray-600' style={{ marginTop   : '6px' }}>
+                                    {inquiry?.chatContents[0]?.createdAt && getFormattedDateTime(inquiry.chatContents[0].createdAt)}
+                                </p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
         </div>
     );
 
