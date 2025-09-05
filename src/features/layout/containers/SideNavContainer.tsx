@@ -16,6 +16,8 @@ import { useTourStore, useTutorialModalUIStore } from "@/features/tutorial/store
 import { fetchChatbotInfo } from "@/apis/services/create/api";
 import { fetchTrainCategoryName, fetchTrainType } from "@/features/tutorial/apis/api";
 import { useTrainingStore } from "@/features/tutorial/stores/trainingStore";
+import { NAV_ITEMS } from "../constants/navItems";
+import type { NavItem } from "../utils/navActionHandlers";
 
 export const SideNavContainer = (props: { 
         currentPage: string, 
@@ -147,6 +149,18 @@ export const SideNavContainer = (props: {
             setShouldStartTour(true);
         }
     }, [currentPage, location.state]);
+
+    useEffect(() => {
+        // set activeSubMenu to parentId of currentPage if currentPage is a child of a parentId ; else 'home'
+        const navItemsWithChild = Object.values(NAV_ITEMS).filter((item: any) => item.child);
+        const isChild = navItemsWithChild.some((item: any) => item.child?.some((child: any) => child.path === currentPage));
+        if (isChild) {
+            const parentId = navItemsWithChild.find((item: any) => item.child?.some((child: any) => child.path === currentPage))?.id;
+            setActiveSubMenu(parentId || 'home');
+        } else {
+            setActiveSubMenu('home');
+        }
+    }, [currentPage]);
 
     const handleNavigate = (path: string) => {
         navigate(path);

@@ -16,7 +16,7 @@ export const SideNav = (props: {
     userAccessLevel: number,
     partnerType: string,
     initializeState: boolean,
-    mode: string,
+    mode: string | null,
     handleNavigate: (path: string) => void,
     handleToggleSubMenu: (parentId: string) => void,
     handleClickTutorialMenu: () => void,

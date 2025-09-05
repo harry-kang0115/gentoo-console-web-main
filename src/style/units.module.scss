@@ -2167,8 +2167,9 @@
     }
 
     &__Wrap {
-        width: 250px;
-        height: 100%;
+        padding: $spacing24 0;
+        width: 100%;
+        height: fit-content;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -2179,16 +2180,17 @@
 
     &__TextWrap {
         display: flex;
+        width: 100%;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         align-self: stretch;
         cursor: default;
     }
 
     &__SmallText {
-        width: 250px;
+        width: fit-content;
         text-align: center;
-        white-space: pre-line;
+        white-space: nowrap;
     }
 
     &__BetaCta {
@@ -2484,5 +2486,38 @@
         text-align: center;
         width: fit-content;
         height: fit-content;
+    }
+}
+
+.Toggle {
+    &__Container {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        justify-content: center;
+        padding: $spacing4;
+        border-radius: 10px;
+        background: $color-gray-200;
+    }
+
+    &__Item {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 8px;
+        
+        &__active {
+            @extend .Toggle__Item;
+            background: $color-white;
+            cursor: default;    
+        }
+
+        &__inactive {
+            @extend .Toggle__Item;
+            background: transparent;
+            cursor: pointer;
+        }
     }
 }
