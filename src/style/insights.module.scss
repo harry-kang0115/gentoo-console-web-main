@@ -1,0 +1,404 @@
+@use './guideVar.scss' as *;
+
+.Insights {
+    &__Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: calc(946px + 32px * 2);
+        max-width: calc(1044px + 32px * 2);
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+        padding: $spacing32;
+        position: relative;
+    }
+
+    &__ControlPanel {
+        width: 100%;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+
+        &__Wrapper {
+            width: fit-content;
+            display: flex;
+            align-items: start;
+        }
+    
+        &__Date {
+            display: flex;
+            flex-direction: column;
+        }
+    
+        &__Channel {
+            display: flex;
+            flex-direction: column;
+            width: fit-content;
+            align-items: flex-start;
+        }
+
+        &__DownloadCta {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            padding: 11px $spacing16;
+            border-radius: 8px;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            cursor: pointer;
+        }
+    }
+
+    &__ContentsWrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__Content {
+        &__Container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background: $color-white;
+            border-radius: 10px;
+            border: 1px solid $color-gray-200;
+            box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            align-self: stretch;
+            padding: $spacing32;
+        }
+
+        &__Header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            gap: $spacing8;
+        }
+    }
+
+}
+
+.PdpProductInsight {
+    &__Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing16;
+    }
+
+    &__TableWrapper {
+        display: flex;
+        gap: $spacing12;
+        width: 100%;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 400px;
+        padding: $spacing4;
+    }
+
+    &__Table {
+        border-radius: 10px;
+        padding: $spacing24;
+        background: $color-white;
+        min-width: 0;
+        transition: all 1.2s ease-in-out;
+        flex-shrink: 0;
+        border: 1px solid $color-gray-200;
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+            width: 11px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border: 2px solid $color-white;
+            background: $color-gray-300;
+            border-radius: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 2px 0;
+        }
+        
+        &__Rank {
+            @extend .PdpProductInsight__Table;
+            flex: 1 0 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+            max-height: 500px;
+            height: 500px;
+        }
+
+        &__Summary {
+            @extend .PdpProductInsight__Table;
+            flex: 2 0 0;
+            min-height: 500px;
+            max-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__TitleWrapper {
+            display: flex;
+            align-items: center;
+            gap: $spacing4;
+        }
+
+        &__HeaderRow {
+            display: flex;
+            margin-bottom: $spacing4;
+            gap: $spacing4;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+            padding: $spacing8;
+        }
+    }
+
+    &__DetailSection {
+        border: 2px solid $color-gray-200;
+        border-radius: 8px;
+        margin: $spacing12 $spacing8 $spacing8 $spacing8;
+        padding: $spacing16;
+        
+        &--expanding {
+            animation: expandIn 0.3s ease-out;
+        }
+
+        &__SubsectionWrapper {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing12;
+        }
+
+        &__Title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        &__ActionBg {
+            padding: $spacing12;
+            background: $color-gray-200;
+            border-radius: 8px;
+        }
+    }
+
+    @keyframes expandIn {
+        from {
+            opacity: 0;
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        to {
+            opacity: 1;
+            max-height: 800px;
+            padding-top: $spacing16;
+            padding-bottom: $spacing16;
+        }
+    }
+
+    &__Badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        flex-shrink: 0;
+
+        &__circle {
+            @extend .PdpProductInsight__Badge;
+            border-radius: 50%;
+            padding: 8px;
+            background: $color-prim-100;
+        }
+
+        &__rect {
+            @extend .PdpProductInsight__Badge;
+            background: $color-gray-200;
+        }
+    }
+
+    &__Dialogue {
+
+        &__BubbleWrap {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: $spacing8;
+
+            &__assistant {
+                @extend .PdpProductInsight__Dialogue__BubbleWrap;
+                align-self: flex-start;
+            }
+
+            &__user {
+                @extend .PdpProductInsight__Dialogue__BubbleWrap;
+                align-self: flex-start;
+            }
+        }
+
+        &__Bubble {
+            display: flex;
+            border-radius: 10px;
+            width: fit-content;
+            max-width: 300px;
+            padding: 10px $spacing12;
+
+            &__assistant {
+                @extend .PdpProductInsight__Dialogue__Bubble;
+                background: $color-white;
+
+                p {
+                    color: $color-gray-800;
+                }
+            }
+
+            &__user {
+                @extend .PdpProductInsight__Dialogue__Bubble;
+                background: $color-prim-800;
+
+                p {
+                    color: $color-white;
+                }
+            }
+        }
+
+    }
+
+    &__RankTable {
+
+        &__Wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing8;
+            height: 100%;
+        }
+
+        &__Item {
+            display: flex;
+            align-items: center;
+            padding: $spacing12;
+            border-radius: 8px;
+            cursor: pointer;
+
+            &__selected {
+                @extend .PdpProductInsight__RankTable__Item;
+                background: $color-prim-100;
+                border: 2px solid $color-prim-800;
+
+                p {
+                    color: $color-gray-800;
+                }
+            }
+
+            &__default {
+                @extend .PdpProductInsight__RankTable__Item;
+                background: $color-white;
+                border: 1px solid $color-gray-200;
+    
+                &:hover {
+                    background: $color-gray-200;
+                }
+
+                p {
+                    color: $color-gray-500;
+                }
+            }
+
+            &__ContentWrapper {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: $spacing4;
+            }
+        }
+    }
+
+    &__Loading {
+
+        &__Wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            flex: 1;
+            padding: $spacing32;
+            gap: $spacing12;
+        }
+
+    }
+
+    &__NoData {
+
+        &__Wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            flex-grow: 1;
+        }
+    }
+
+    &__SummaryTable {
+
+        &__Wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing8;
+            height: 100%;
+            flex-grow: 1;
+        }
+
+        &__Item {
+            display: flex;
+            align-items: center;
+            padding: $spacing12;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+
+            &__selected {
+                @extend .PdpProductInsight__SummaryTable__Item;
+                background: $color-prim-100;
+                border: 2px solid $color-prim-800;
+            }
+
+            &__default {
+                @extend .PdpProductInsight__SummaryTable__Item;
+                background: $color-white;
+                border: 1px solid $color-gray-200;
+    
+                &:hover {
+                    background: $color-gray-200;
+                }
+            }
+        }
+
+        &__ContentWrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: $spacing16;
+        }
+    }
+}

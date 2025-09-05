@@ -67,21 +67,39 @@ export const getLocalDateRangeISO = (start, end) => {
 };
 
 export const getFormattedDate = (date = new Date(), type = 'full') => {
-  // type: 'full', 'semi'
+  // type: 'full', 'semi', 'iso'(ISO 8601)
   const refDate = new Date(date);
 
   const year = refDate.getFullYear();
   const month = String(refDate.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 1을 더해줌
   const day = String(refDate.getDate()).padStart(2, '0');
 
-  const formattedDate = type === 'full' ? `${year}-${month}-${day}` : `${month}-${day}`;
-
-  return formattedDate;
+  switch (type) {
+    case 'full':
+      return `${year}-${month}-${day}`;
+    case 'semi':
+      return `${month}-${day}`;
+    case 'iso':
+      return refDate.toISOString();
+    default:
+      return refDate.toISOString();
+  }
 };
 
 export const getFormattedDateTime = (dateStr) => {
-  const date = parseISO(dateStr);
-  return format(date, 'yyyy-MM-dd HH:mm');
+  if (!dateStr) {
+    return '';
+  }
+  try {
+    const date = parseISO(dateStr);
+    if (!isValid(date)) {
+      return '';
+    }
+    return format(date, 'yyyy-MM-dd HH:mm');
+  } catch (error) {
+    console.error('Error formatting date:', error);
+    return '';
+  }
 };
 
 export const getRecentMonday = () => {

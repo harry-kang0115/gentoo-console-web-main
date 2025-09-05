@@ -37,7 +37,7 @@ export const TopNav = () => {
         setIcon('/img/main/main-dashboard.png');
         break;
       case location.includes('analytics'):
-        setPage(t('sidebar.analytics'));
+        setPage(t('sidebar.analytics.analytics'));
         setIcon('/img/main/main-analytics.png');
         break;
       case location.includes('plans'):
