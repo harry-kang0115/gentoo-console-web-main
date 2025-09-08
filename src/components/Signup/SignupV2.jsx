@@ -86,7 +86,7 @@ const SignupV2 = () => {
           mallUrl: redirectedSignupUser.mallUrl,
           phoneNumber: redirectedSignupUser.phone,
           partnerCompanyName: redirectedSignupUser.companyName,
-          manager: redirectedSignupUser.manager,
+          manager: redirectedSignupUser.presidentName,
         };
 
         const signupPayload = transformGodomallStoreToSignupPayload(storeInfo, signupUser);
