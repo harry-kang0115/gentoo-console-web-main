@@ -51,9 +51,9 @@ const SignupV2 = () => {
   }, [trackPageView, TRACKING_EVENTS]);
 
   useEffect(() => {
-    console.log('provider', provider, 'mallId', mallId);
+    /* console.log('provider', provider, 'mallId', mallId);
     console.log('godomallMallId', godomallMallId);
-    console.log('redirectedSignupUser', redirectedSignupUser);
+    console.log('redirectedSignupUser', redirectedSignupUser); */
     if (provider === 'cafe24') {
       const getCafe24StoreInfo = async () => {
         try {

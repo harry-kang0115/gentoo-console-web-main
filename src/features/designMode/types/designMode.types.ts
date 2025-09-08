@@ -58,7 +58,7 @@ export type FloatingButtonPosition = {
 }
 
 export type ChatbotSettingKey = keyof NonNullable<ChatbotInitSettings>;
-export type UpdateSettingFn = (key: ChatbotSettingKey, value: unknown) => void;
+export type UpdateSettingFn = (key: ChatbotSettingKey, value: unknown, skipCheckingUnsavedChange?: boolean) => void;
 
 export type PreviewStateFn = (state: PreviewState) => void;
 
