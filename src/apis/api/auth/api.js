@@ -8,6 +8,7 @@ export const signup = async (
   mallId = '',
   shopUserId = '',
   godomallMallId = '',
+  imwebMallId = '',
 ) => {
   const payload = {};
   for (const [key, val] of Object.entries(inputList)) {
@@ -41,6 +42,7 @@ export const signup = async (
         cafe24UserId: shopUserId,
         cafe24DefaultShopNo: 1,
         godomallMallId: godomallMallId,
+        imwebMallId: imwebMallId,
       },
       {
         headers: {},
