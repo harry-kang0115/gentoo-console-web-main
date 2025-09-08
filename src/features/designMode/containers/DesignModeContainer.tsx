@@ -89,7 +89,7 @@ export const DesignModeContainer = () => {
       
     // ------- helper functions -------
 
-    const updateSetting: UpdateSettingFn = (key: ChatbotSettingKey, newValue: unknown) => {
+    const updateSetting: UpdateSettingFn = (key: ChatbotSettingKey, newValue: unknown, skipCheckingUnsavedChange = false) => {
         setInitSettings((prev: any) => {
             if (key === 'avatar') {
                 if (newValue && typeof newValue === 'object' && 'avatarId' in newValue) {
@@ -111,7 +111,7 @@ export const DesignModeContainer = () => {
                 isChanged = prevValue !== newValue;
             }
 
-            if (isChanged) {
+            if (isChanged && !skipCheckingUnsavedChange) {
                 setHasUnsavedChanges(true);
             }
 
@@ -348,27 +348,27 @@ export const DesignModeContainer = () => {
 
         if (!chatbotInfo) {
             const initSettings = chatBotInitSettings;
-            updateSetting('profileImg', initSettings.profileImg);
-            updateSetting('name', initSettings.name);
-            updateSetting('colorCode', initSettings.colorCode);
-            updateSetting('greetingMessage', initSettings.greetingMessage);
-            updateSetting('carouselType', initSettings.carouselType);
-            updateSetting('exceptKeyword', initSettings.exceptKeyword);
-            updateSetting('examples', initSettings.examples);
-            updateSetting('position', initSettings.position);
-            updateSetting('mobilePosition', initSettings.mobilePosition);
-            updateSetting('avatar', initSettings.avatar);
+            updateSetting('profileImg', initSettings.profileImg, true);
+            updateSetting('name', initSettings.name, true);
+            updateSetting('colorCode', initSettings.colorCode, true);
+            updateSetting('greetingMessage', initSettings.greetingMessage, true);
+            updateSetting('carouselType', initSettings.carouselType, true);
+            updateSetting('exceptKeyword', initSettings.exceptKeyword, true);
+            updateSetting('examples', initSettings.examples, true);
+            updateSetting('position', initSettings.position, true);   
+            updateSetting('mobilePosition', initSettings.mobilePosition, true);
+            updateSetting('avatar', initSettings.avatar, true);
         } else {
-            updateSetting('profileImg', chatbotInfo.profileImg);
-            updateSetting('name', chatbotInfo.name);
-            updateSetting('colorCode', chatbotInfo.colorCode);
-            updateSetting('greetingMessage', chatbotInfo.greetingMessage);
-            updateSetting('carouselType', chatbotInfo.carouselType);
-            updateSetting('exceptKeyword', chatbotInfo.exceptKeyword);
-            updateSetting('examples', chatbotInfo.examples);
-            updateSetting('position', chatbotInfo.position);
-            updateSetting('mobilePosition', chatbotInfo.mobilePosition);
-            updateSetting('avatar', chatbotInfo.avatar);
+            updateSetting('profileImg', chatbotInfo.profileImg, true);
+            updateSetting('name', chatbotInfo.name, true);
+            updateSetting('colorCode', chatbotInfo.colorCode, true);
+            updateSetting('greetingMessage', chatbotInfo.greetingMessage, true);
+            updateSetting('carouselType', chatbotInfo.carouselType, true);
+            updateSetting('exceptKeyword', chatbotInfo.exceptKeyword, true);
+            updateSetting('examples', chatbotInfo.examples, true);
+            updateSetting('position', chatbotInfo.position, true);
+            updateSetting('mobilePosition', chatbotInfo.mobilePosition, true);
+            updateSetting('avatar', chatbotInfo.avatar, true);
         }
     }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
