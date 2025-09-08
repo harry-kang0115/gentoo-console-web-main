@@ -12,6 +12,7 @@ import {
 } from './constants/signupConfig';
 import { 
   transformCafe24StoreToSignupPayload, 
+  transformGodomallStoreToSignupPayload,
   extractTrackingData 
 } from './utils/signupHelpers';
 import Toast from '../Units/Toast';
@@ -50,6 +51,7 @@ const SignupV2 = () => {
 
   useEffect(() => {
     console.log('provider', provider, 'mallId', mallId);
+    console.log('redirectedSignupUser', redirectedSignupUser);
     if (provider === 'cafe24') {
       const getCafe24StoreInfo = async () => {
         try {
@@ -76,7 +78,24 @@ const SignupV2 = () => {
       };
       getCafe24StoreInfo();
     } else if (provider === 'godomall') {
-      // 'godomall signup'
+      if (mallId) {
+        const storeInfo = {
+          email: redirectedSignupUser.email,
+          mallUrl: redirectedSignupUser.mallUrl,
+          phoneNumber: redirectedSignupUser.phone,
+          partnerCompanyName: redirectedSignupUser.companyName,
+          manager: redirectedSignupUser.manager,
+        };
+
+        const signupPayload = transformGodomallStoreToSignupPayload(storeInfo, signupUser);
+        setSignupUser(signupPayload);
+        trackSignupV2Visited(signupPayload);
+      } else {
+        console.log('mallId is not found');
+        trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_mall_id_not_found`, { mallId });
+        handleSetErrorToastMessage(feCustomErrorCode.signupV2Error.code);
+        setIsErrorToastVisible(true);
+      }
     } else {
       handleSetErrorToastMessage(feCustomErrorCode.signupV2Error.code);
       setIsErrorToastVisible(true);
