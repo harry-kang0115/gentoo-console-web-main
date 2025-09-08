@@ -68,7 +68,7 @@ const Transaction = () => {
       if (accountObj.isPartner) {
         navigate('/login');
       } else {
-        if (accountObj.provider === 'cafe24') {
+        if (accountObj.provider === 'cafe24' || accountObj.provider === 'godomall') {
           navigate('/signup/v2');
         } else {
           navigate('/signup');
