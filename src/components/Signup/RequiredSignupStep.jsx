@@ -53,7 +53,7 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
     setIsLoadingSignup(true);
     try {
       if (provider === 'cafe24') {
-        const res = await signupV2(mallId, payload, trackEvent, TRACKING_EVENTS);
+        const res = await signupV2(provider, mallId, payload, trackEvent, TRACKING_EVENTS);
 
         if (res?.success) {
           partnerIdRef.current = res.partnerId;
@@ -65,6 +65,25 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
               ...prev,
               isRequired: true,
               error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }),
+            }));
+          } else {
+            setIsErrorModalVisible(true);
+          }
+        }
+      } else if (provider === 'godomall') {
+        const res = await signupV2(provider, mallId, payload, trackEvent, TRACKING_EVENTS);
+
+        if (res?.success) {
+          partnerIdRef.current = res.partnerId;
+          trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_completed`, res, payload);
+          onContinue();
+        }
+        else {
+          if (res?.code === 'EMAIL_DUPLICATED') {
+            setAlternativeEmail((prev) => ({ 
+              ...prev, 
+              isRequired: true, 
+              error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }) 
             }));
           } else {
             setIsErrorModalVisible(true);

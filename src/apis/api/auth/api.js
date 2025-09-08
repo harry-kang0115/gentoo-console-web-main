@@ -56,7 +56,7 @@ export const signup = async (
   }
 };
 
-export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) => {
+export const signupV2 = async (provider, mallId, signupUser, trackEvent, TRACKING_EVENTS) => {
   try {
     if (!signupUser?.mallUrl) {
       console.error('mallUrl is required');
@@ -71,7 +71,7 @@ export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) 
       },
     );
     const versionData = versionResponse.data;
-    const signupPayload = {
+    const signupPayloadCafe24 = {
       ...signupUser,
       tosVersion: versionData.version,
       tosAgree: true,
@@ -80,10 +80,18 @@ export const signupV2 = async (mallId, signupUser, trackEvent, TRACKING_EVENTS) 
       cafe24DefaultShopNo: 1,
       godomallMallId: '',
     };
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayload);
+
+    const signupPayloadGodomall = {
+      ...signupUser,
+      tosVersion: versionData.version,
+      tosAgree: true,
+      godomallMallId: mallId,
+    };
+
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayloadCafe24);
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SIGNUP_ALL_ENDPOINT}`,
-      signupPayload,
+      provider === 'cafe24' ? signupPayloadCafe24 : signupPayloadGodomall,
       {
         headers: {},
       },
