@@ -20,6 +20,7 @@ const Transaction = () => {
     shopId: searchParams.get('shopId'),
     mallId: searchParams.get('mallId'),
     godomallMallId: searchParams.get('godomallMallId'),
+    imwebMallId: searchParams.get('imwebMallId'),
     email: searchParams.get('email'),
     phone: searchParams.get('phone'),
     shopUserId: searchParams.get('userId'),
