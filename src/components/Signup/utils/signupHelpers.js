@@ -47,3 +47,29 @@ export const extractTrackingData = (signupPayload) => {
     manager,
   };
 };
+
+
+export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser) => {
+  const {
+    email,
+    mallUrl,
+    phoneNumber,
+    partnerCompanyName,
+    manager,
+  } = storeInfo;
+
+  const normalizedMallUrl =
+    mallUrl?.startsWith('http')
+      ? mallUrl
+      : `https://${mallUrl}`;
+
+  return {
+    ...baseSignupUser,
+    provider: 'godomall',
+    email,
+    mallUrl: normalizedMallUrl,
+    phoneNumber: stripHyphens(phoneNumber),
+    partnerCompanyName,
+    manager,
+  };
+};
