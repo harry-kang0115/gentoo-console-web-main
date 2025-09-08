@@ -59,7 +59,7 @@ export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser)
   } = storeInfo;
 
   const normalizedMallUrl =
-    mallUrl.startsWith('http')
+    mallUrl?.startsWith('http')
       ? mallUrl
       : `https://${mallUrl}`;
 
