@@ -27,6 +27,7 @@ const SignupV2 = () => {
   const redirectedSignupUser = JSON.parse(sessionStorage.getItem('accountObj'));
   const provider = redirectedSignupUser?.provider;
   const mallId = redirectedSignupUser?.mallId;
+  const godomallMallId = redirectedSignupUser?.godomallMallId;
   const partnerIdRef = useRef(null);
   const [isErrorToastVisible, setIsErrorToastVisible] = useState(false);
   const [errorToastMessage, setErrorToastMessage] = useState('');
@@ -51,6 +52,7 @@ const SignupV2 = () => {
 
   useEffect(() => {
     console.log('provider', provider, 'mallId', mallId);
+    console.log('godomallMallId', godomallMallId);
     console.log('redirectedSignupUser', redirectedSignupUser);
     if (provider === 'cafe24') {
       const getCafe24StoreInfo = async () => {
@@ -78,7 +80,7 @@ const SignupV2 = () => {
       };
       getCafe24StoreInfo();
     } else if (provider === 'godomall') {
-      if (mallId) {
+      if (godomallMallId) {
         const storeInfo = {
           email: redirectedSignupUser.email,
           mallUrl: redirectedSignupUser.mallUrl,
@@ -91,8 +93,8 @@ const SignupV2 = () => {
         setSignupUser(signupPayload);
         trackSignupV2Visited(signupPayload);
       } else {
-        console.log('mallId is not found');
-        trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_mall_id_not_found`, { mallId });
+        console.log('godomallMallId is not found');
+        trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_mall_id_not_found`, { godomallMallId });
         handleSetErrorToastMessage(feCustomErrorCode.signupV2Error.code);
         setIsErrorToastVisible(true);
       }
@@ -140,7 +142,7 @@ const SignupV2 = () => {
           />
         )}
         <RequiredSignupStep
-          mallId={mallId}
+          mallId={provider === 'cafe24' ? mallId : godomallMallId}
           signupUser={signupUser}
           onContinue={handleClickNextStep}
           provider={provider}
