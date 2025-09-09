@@ -70,7 +70,7 @@ export const DesignModeContainer = () => {
     const { data: designModeSetting, isLoading: isDesignModeSettingLoading, isError: isDesignModeSettingError } = useDesignModeSettingQuery();
     const { data: chatbotInfo, isLoading: isChatbotInfoLoading, isError: isChatbotInfoError } = useChatbotInfoQuery();
 
-    const SCRIPTTAG_DEPLOY_PARTNER_TYPES = ['cafe24', 'godomall'];
+    const SCRIPTTAG_DEPLOY_PARTNER_TYPES = ['cafe24', 'godomall', 'imweb'];
     const trialPlanExpired = planType === 'TRIAL' && new Date(planExpirationTime) < new Date();
     const [isFirstDeploy, setIsFirstDeploy] = useState<boolean | undefined>();
     const [deployBtnDisabled, setDeployBtnDisabled] = useState<boolean>(trialPlanExpired
@@ -174,7 +174,7 @@ export const DesignModeContainer = () => {
                     setHasUnsavedChanges(false);
                     return;
                 });
-        } else if (partnerType === 'godomall') {
+        } else if (partnerType === 'godomall' || partnerType === 'imweb') {
             updateChatbotInfo(partnerId, initSettings, chatbotId)
                 .catch((error) => {
                     setIsDeployConfirmModalVisible(false);

@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { usePartnerStore } from '@/shared/store/partnerStore';
 import { useTutorialStore } from '../stores/tutorialStore';
+import { TUTORIAL_PARTNER_TYPES } from '../constants/tutorialConfig';
 
 const TutorialModal = (props) => {
   const {
@@ -66,7 +67,7 @@ const TutorialModal = (props) => {
         updateTutorialStepUpdateMutation.mutate({ partnerId, value: false });
       }
     }
-    if (partnerType === 'shopify') {
+    if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
       if (completedStepIds.includes(stepId)) {
         navigate('/home/tutorial');
       } else {
@@ -92,7 +93,7 @@ const TutorialModal = (props) => {
           }
         }
       }
-    } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
+    } else if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
       if (completedStepIds.includes(stepId)) {
         navigate('/home/tutorial');
       } else if (stepId === 4) {

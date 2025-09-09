@@ -284,9 +284,29 @@ export const postSDKScriptTag = async (partnerId, chatbotId, partnerType) => {
       return response;
     } catch (error) {
       !is4xxError(error) && Sentry.captureException(error);
-      console.error(`Error while calling postSDKScriptTag api: ${error}`);
+      console.error(`Error while calling godomall postSDKScriptTag api: ${error}`);
       throw error;
     }
+  } else if (partnerType === 'imweb') {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_IMWEB_SCRIPTTAG_ENDPOINT}/${partnerId}`,
+        {
+          scriptContent: `<script type="text/javascript" async src="${import.meta.env.VITE_SDK_HOST_URL}/sdk-imweb.js"></script>`,
+          position: 'body',
+        },
+        {
+          headers: {},
+        },
+      );
+      return response;
+    } catch (error) {
+      !is4xxError(error) && Sentry.captureException(error);
+      console.error(`Error while calling imweb postSDKScriptTag api: ${error}`);
+      throw error;
+    }
+  } else {
+    throw new Error('Invalid partner type');
   }
 };
 
