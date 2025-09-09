@@ -479,6 +479,8 @@
       "inquiryNotice": "Customer Inquiry Example",
       "inquiryTooltip": "Representative inquiries from the related customer inquiries",
       "minInquiryCountNotice": "For accurate analysis, only products with 10 or more inquiries are provided with insights.",
+      "rankingEmptyNotice": "No inquiries from product detail page<br/>were made during the setup period.",
+      "insightEmptyNotice": "For reliable analysis, more data is needed. <br/>Extend the analysis period to get more accurate insights.",
       "actionEmptyNotice": "No insights yet. More inquiries will result in new insights."
     },
     "microcopy": {

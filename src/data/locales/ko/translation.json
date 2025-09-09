@@ -474,6 +474,8 @@
       "inquiryNotice": "고객 문의 예시",
       "inquiryTooltip": "관련 전체 문의 내역 중 대표 문의를 보여드립니다.",
       "minInquiryCountNotice": "정확한 분석을 위해 문의가 10건 이상인 상품에만 인사이트가 제공돼요.",
+      "rankingEmptyNotice": "설정 기간 동안 고객이 상세 페이지로 진입하여<br/>젠투에게 문의한 내역이 없어요.",
+      "insightEmptyNotice": "신뢰할 수 있는 분석을 위해 더 많은 데이터가 필요해요. <br/>분석 기간을 연장하여 더 정확한 인사이트를 확인해보세요.",
       "actionEmptyNotice": "아직 인사이트를 추출하지 못했어요. 더 많은 문의가 모이면 다시 시도해주세요."
     },
     "microcopy": {

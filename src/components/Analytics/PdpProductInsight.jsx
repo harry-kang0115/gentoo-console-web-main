@@ -4,7 +4,7 @@ import { CustomTooltip } from '../Units/CustomTooltip';
 import { MarkDownConverter } from '../Units/MarkdownConverter';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { getFormattedDateTime } from '../../apis/api/utils';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { usePdpInsightRankingQuery, usePdpInsightSummaryQuery } from './queries/insightQueries';
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -142,7 +142,6 @@ const PdpProductInsight = (props) => {
     }, [startDate, endDate]);
 
     useEffect(() => {
-        console.log('[DEBUG] endDate', endDate);
         if (endDate == null) {
             setIsEndDateNull(true);
         } else {
@@ -267,8 +266,13 @@ const PdpProductInsight = (props) => {
             {
                 isProductRankingListEmptyOrError() ?
                     <div className={style.PdpProductInsight__NoData__Wrapper}>
-                        <p className='h3 fc-gray-600'>
-                            No data
+                        <p 
+                            className='h7 fc-gray-600'
+                            style={{ textAlign: 'center' }}
+                        >
+                            <Trans>
+                                {'insights.pdpProduct.rankingEmptyNotice'}
+                            </Trans>
                         </p>
                     </div> :
                     productRankingList
@@ -339,8 +343,13 @@ const PdpProductInsight = (props) => {
                         </div>) :
                         isProductSummaryActionInquiryListEmptyOrError() ?
                         <div className={style.PdpProductInsight__NoData__Wrapper}>
-                            <p className='h3 fc-gray-600'>
-                                No data
+                            <p 
+                                className='h7 fc-gray-600'
+                                style={{ textAlign: 'center' }}
+                            >
+                                <Trans>
+                                    {'insights.pdpProduct.insightEmptyNotice'}
+                                </Trans>
                             </p>
                         </div> :
                         productSummaryActionInquiryList
