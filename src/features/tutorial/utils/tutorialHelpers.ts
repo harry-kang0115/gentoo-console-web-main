@@ -1,11 +1,12 @@
 import { tutorialDataShopify, tutorialDataCafe24 } from "../data/tutorialData";
-import { tutorialPartnerType } from "../constants/tutorialConfig";
-
+import type { tutorialPartnerType } from "../constants/tutorialConfig";
+import { TUTORIAL_PARTNER_TYPES } from "../constants/tutorialConfig";
 
 export const getStepsByPartner = (partnerType: string) => {
     if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
         return tutorialDataShopify;
-    } else if (partnerType === 'cafe24' || partnerType === 'cafe24Test' || partnerType === 'godomall') {
+    } 
+    if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
         return tutorialDataCafe24;
     }
     return tutorialDataCafe24;
@@ -33,12 +34,12 @@ export const computeButtonVisibility = (options: {
         isExploreDisabled = false;
       } else {
         isSkipVisible = false;
-        isExploreDisabled = clickedStepId === 1 ? false : true;
+        isExploreDisabled = clickedStepId !== 1;
       }
-    } else { // cafe24, godomall 등
+    } else { // cafe24, godomall, imweb 등
       if (!completedStepIds.includes(1)) {
         isSkipVisible = false;
-        isExploreDisabled = clickedStepId === 1 ? false : true;
+        isExploreDisabled = clickedStepId !== 1;
       } else {
         isSkipVisible = true;
         isExploreDisabled = false;
