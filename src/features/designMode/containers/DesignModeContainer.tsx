@@ -319,7 +319,7 @@ export const DesignModeContainer = () => {
         console.log('[debug] (!hasUnsavedChanges && !isFirstDeploy)', (!hasUnsavedChanges && !isFirstDeploy));
         console.log('[debug] deployBtnDisabled', deployBtnDisabled);
         setDeployBtnDisabled(trialPlanExpired
-            || chatbotTrainStatus.status === 'NONE'
+            /* || chatbotTrainStatus.status === 'NONE' */
             || isAgentNoticeBannerVisible
             || (SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType) ? (!hasUnsavedChanges && !isFirstDeploy) : !hasUnsavedChanges)
         );
