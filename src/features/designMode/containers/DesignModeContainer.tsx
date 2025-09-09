@@ -310,6 +310,14 @@ export const DesignModeContainer = () => {
     }, [trackPageView]);
     
     useEffect(() => {
+        console.log('[debug] trialPlanExpired', trialPlanExpired);
+        console.log('[debug] chatbotTrainStatus.status', chatbotTrainStatus.status);
+        console.log('[debug] isAgentNoticeBannerVisible', isAgentNoticeBannerVisible);
+        console.log('[debug] hasUnsavedChanges', hasUnsavedChanges);
+        console.log('[debug] isFirstDeploy', isFirstDeploy);
+        console.log('[debug] SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType)', SCRIPTTAG_DEPLOY_PARTNER_TYPES.includes(partnerType));
+        console.log('[debug] (!hasUnsavedChanges && !isFirstDeploy)', (!hasUnsavedChanges && !isFirstDeploy));
+        console.log('[debug] deployBtnDisabled', deployBtnDisabled);
         setDeployBtnDisabled(trialPlanExpired
             || chatbotTrainStatus.status === 'NONE'
             || isAgentNoticeBannerVisible
