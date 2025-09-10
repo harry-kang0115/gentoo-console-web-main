@@ -22,10 +22,15 @@ export const transformCafe24StoreToSignupPayload = (storeInfo, baseSignupUser) =
           : `https://${baseDomain}`
         : '';
 
+  const safeEmail = 
+    (!email || email.trim() === '') 
+      ? normalizedMallUrl+'@cafe24.com'
+      : email;
+
   return {
     ...baseSignupUser,
     provider: 'cafe24',
-    email,
+    email: safeEmail,
     mallUrl: normalizedMallUrl,
     phoneNumber: stripHyphens(phoneNumber),
     partnerCompanyName,
@@ -63,10 +68,15 @@ export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser)
       ? mallUrl
       : `https://${mallUrl}`;
 
+  const safeEmail = 
+    (!email || email.trim() === '') 
+      ? normalizedMallUrl+'@godomall.com'
+      : email;
+
   return {
     ...baseSignupUser,
     provider: 'godomall',
-    email,
+    email: safeEmail,
     mallUrl: normalizedMallUrl,
     phoneNumber: stripHyphens(phoneNumber),
     partnerCompanyName,
