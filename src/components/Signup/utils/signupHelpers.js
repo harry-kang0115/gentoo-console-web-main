@@ -25,7 +25,7 @@ export const transformCafe24StoreToSignupPayload = (storeInfo, baseSignupUser) =
 
   const safeEmail = 
     (!email || email.trim() === '') 
-      ? mallId+'@cafe24.com'
+      ? mallId+'@noemail.cafe24.com'
       : email;
 
   return {
@@ -72,7 +72,7 @@ export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser)
 
   const safeEmail = 
     (!email || email.trim() === '') 
-      ? godomallMallId+'@godomall.com'
+      ? godomallMallId+'@noemail.godomall.com'
       : email;
 
   return {
