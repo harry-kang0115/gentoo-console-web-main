@@ -138,7 +138,7 @@ export const ConfirmModal = (props) => {
 };
 
 export const InfoModal = (props) => {
-  const { title, subText, confirmText, setIsModalVisible } = props;
+  const { title, subText, confirmText, setIsModalVisible, onConfirm = () => {} } = props;
 
   return (
     <div className={unitsStyle.InfoModal__Container}>
@@ -152,6 +152,7 @@ export const InfoModal = (props) => {
           className={unitsStyle.ConfirmModal__ConfirmBtn}
           onClick={() => {
             setIsModalVisible(false);
+            onConfirm();
           }}
         >
           <p className='h6 fc-white'>{confirmText}</p>

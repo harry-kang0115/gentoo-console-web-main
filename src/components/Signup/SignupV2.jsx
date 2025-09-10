@@ -65,7 +65,11 @@ const SignupV2 = () => {
               console.log('storeInfo', storeInfo);
             }
 
-            const signupPayload = transformCafe24StoreToSignupPayload(storeInfo, signupUser);
+            const storeInfoWithMallId = {
+              ...storeInfo,
+              mallId: mallId,
+            };
+            const signupPayload = transformCafe24StoreToSignupPayload(storeInfoWithMallId, signupUser);
             setSignupUser(signupPayload);
             trackSignupV2Visited(signupPayload);
           } else {
@@ -81,7 +85,8 @@ const SignupV2 = () => {
       getCafe24StoreInfo();
     } else if (provider === 'godomall') {
       if (godomallMallId) {
-        const storeInfo = {
+        const storeInfoWithMallId = {
+          godomallMallId: godomallMallId,
           email: redirectedSignupUser.email,
           mallUrl: redirectedSignupUser.mallUrl,
           phoneNumber: redirectedSignupUser.phone,
@@ -89,7 +94,7 @@ const SignupV2 = () => {
           manager: redirectedSignupUser.presidentName,
         };
 
-        const signupPayload = transformGodomallStoreToSignupPayload(storeInfo, signupUser);
+        const signupPayload = transformGodomallStoreToSignupPayload(storeInfoWithMallId, signupUser);
         setSignupUser(signupPayload);
         trackSignupV2Visited(signupPayload);
       } else {

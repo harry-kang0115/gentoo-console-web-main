@@ -254,20 +254,19 @@ const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
           }}
         >
           <InfoModal
-            title={t('signupV2.errorModal.title')}
+            title='쇼핑몰 정보를 가져오지 못했어요'
             subText={
               <div>
                 <p className='h7 fc-gray-700'>
-                  잠시 후 다시 시도해주시거나,<br />문제가 지속될 경우 아래 이메일로 문의해주세요.
-                </p>
-                <div className='spacing-8' />
-                <p className='h6 fc-primary-800' style={{ fontWeight: 'bold' }}>
-                  {t('signupV2.errorModal.email')}
+                  필수 정보가 없어 가입이 완료되지 않았어요. 직접 입력하기 위한 회원가입 페이지로 이동합니다.
                 </p>
               </div>
             }
-            confirmText={t('signupV2.errorModal.buttonText')}
+            confirmText='이동하기'
             setIsModalVisible={setIsErrorModalVisible}
+            onConfirm={() => {
+              navigate('/signup');
+            }}
           />
         </div>,
         document.body
