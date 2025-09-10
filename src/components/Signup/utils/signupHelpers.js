@@ -5,6 +5,7 @@ import { stripHyphens } from '../../../apis/services/utils.jsx';
  */
 export const transformCafe24StoreToSignupPayload = (storeInfo, baseSignupUser) => {
   const {
+    mallId,
     email,
     mall_url: mallUrl,
     phone: phoneNumber,
@@ -24,7 +25,7 @@ export const transformCafe24StoreToSignupPayload = (storeInfo, baseSignupUser) =
 
   const safeEmail = 
     (!email || email.trim() === '') 
-      ? normalizedMallUrl+'@cafe24.com'
+      ? mallId+'@cafe24.com'
       : email;
 
   return {
@@ -56,6 +57,7 @@ export const extractTrackingData = (signupPayload) => {
 
 export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser) => {
   const {
+    godomallMallId,
     email,
     mallUrl,
     phoneNumber,
@@ -70,7 +72,7 @@ export const transformGodomallStoreToSignupPayload = (storeInfo, baseSignupUser)
 
   const safeEmail = 
     (!email || email.trim() === '') 
-      ? normalizedMallUrl+'@godomall.com'
+      ? godomallMallId+'@godomall.com'
       : email;
 
   return {
