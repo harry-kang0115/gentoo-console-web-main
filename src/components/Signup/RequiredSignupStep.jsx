@@ -218,15 +218,18 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
             }}
           >
             <InfoModal
-              title={t('signupV2.errorModal.title')}
+              title='쇼핑몰 정보를 가져오지 못했어요'
               subText={
                 <div>
-                  <p className='h7 fc-gray-700'>{t('signupV2.errorModal.message')}</p>
+                  <p className='h7 fc-gray-700'>필수 정보가 없어 가입이 완료되지 않았어요. 직접 입력하기 위한 회원가입 페이지로 이동합니다.</p>
                   <div className='spacing-8' />
                 </div>
               }
-              confirmText={t('signupV2.errorModal.buttonText')}
+              confirmText='이동하기'
               setIsModalVisible={setIsErrorModalVisible}
+              onConfirm={() => {
+                navigate('/signup');
+              }}
             />
           </div>,
           document.body,
