@@ -71,6 +71,9 @@ const Insights = () => {
                     <p className='h4 fc-gray-800'>
                         {featureChannels.find((item) => item.value === selectedFeature)?.title}
                     </p>
+                    <div className={style.Insights__BetaBadge}>
+                        <p className='h9 fc-prim-800'>Beta</p>
+                    </div>
                     <CustomTooltip tipText={featureChannels.find((item) => item.value === selectedFeature)?.tooltip} />
                 </div>
                 <div className='spacing-16' />

@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { createJSONStorage, devtools, persist } from 'zustand/middleware';
+
 
 export type ChatbotTrainStatusType = 'ALL' | 'PREVIEW' | 'NONE';
 
@@ -12,10 +14,19 @@ export interface TrainingStore {
     setChatbotTrainStatus: (chatbotTrainStatus: ChatbotTrainStatus) => void;
 }
 
-export const useTrainingStore = create<TrainingStore>((set) => ({
-    chatbotTrainStatus: {
-        status: 'NONE',
-        categoryName: '',
-    },
-    setChatbotTrainStatus: (chatbotTrainStatus: ChatbotTrainStatus) => set({ chatbotTrainStatus }),
-}));
+export const useTrainingStore = create<TrainingStore>()(
+    devtools(
+        persist(
+        (set) => ({
+            chatbotTrainStatus: {
+                status: 'NONE',
+                categoryName: '',
+            },
+            setChatbotTrainStatus: (chatbotTrainStatus: ChatbotTrainStatus) => set({ chatbotTrainStatus }),
+        }),
+        {
+            name: 'trainingStore',
+            storage: createJSONStorage(() => sessionStorage),
+        }
+    ))
+);

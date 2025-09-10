@@ -11,6 +11,7 @@ import { updateTrainingToastShown } from '../apis/api';
 import { usePartnerStore } from '@/shared/store/partnerStore';
 import { useTutorialStore, useTutorialUIStore } from '../stores/tutorialStore';
 import Tutorial from '../components/Tutorial';
+import { TUTORIAL_PARTNER_TYPES } from '../constants/tutorialConfig';
 
 export const TutorialContainer = () => {
     const { partnerType, partnerId, shopUrl } = usePartnerStore();
@@ -62,7 +63,7 @@ export const TutorialContainer = () => {
     useEffect(() => {
         if (partnerType === 'shopify' || partnerType === 'shopifyTest') {
             setClickedStepData(tutorialDataShopify[clickedStepId - 1] as any);
-        } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
+        } else if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
             setClickedStepData(tutorialDataCafe24[clickedStepId - 1] as any);
         }
     }, [clickedStepId]);
@@ -83,7 +84,7 @@ export const TutorialContainer = () => {
                     setExploreButtonDisabled(true);
                 }
             }
-        } else if (partnerType === 'cafe24' || partnerType === 'godomall') {
+        } else if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
             if (!completedStepIds.includes(1 as any)) {
                 if (clickedStepId === 1) {
                     setIsSkipButtonVisible(false);

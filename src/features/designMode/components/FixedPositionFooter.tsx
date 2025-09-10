@@ -26,7 +26,7 @@ const FixedPositionFooter = ({
                     >
                         <p className='h4 fc-white'>
                             {
-                                (partnerType === 'cafe24' || partnerType === 'godomall') ? 
+                                (partnerType === 'cafe24' || partnerType === 'godomall' || partnerType === 'imweb') ? 
                                     t('designMode.deploy') : 
                                     t('designMode.save')
                             }

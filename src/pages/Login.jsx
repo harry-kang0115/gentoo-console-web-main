@@ -133,7 +133,7 @@ const Login = () => {
               : false;
             sessionStorage.setItem('cpt', customPromptActivated);
           });
-          // Prefetch tutorial data for shopify, cafe24, godomall partners
+          // Prefetch tutorial data for shopify, cafe24, godomall, imweb partners
           if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
             queryClient.fetchQuery({
               queryKey: ['tutorialStatus', partnerId],
