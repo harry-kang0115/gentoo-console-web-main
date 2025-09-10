@@ -2,6 +2,7 @@ import { DefaultButton } from "@/components/Units/Button";
 import style from '@/style/tutorial.module.scss';
 import { useTranslation, Trans } from "react-i18next";
 import { getStepsByPartner } from "../utils/tutorialHelpers";
+import { TUTORIAL_PARTNER_TYPES } from '../constants/tutorialConfig';
 
 export const StepList = ({
     clickedStepId,
@@ -186,7 +187,7 @@ export const StepList = ({
                                 navigate(route, { state: { fromTutorial: true } });
                             }
                             }
-                        } else if (partnerType === 'cafe24' || partnerType === 'cafe24Test' || partnerType === 'godomall') {
+                        } else if (TUTORIAL_PARTNER_TYPES.includes(partnerType)) {
                             if (clickedStepId === 4) {
                                 const absoluteShopUrl = shopUrl?.startsWith('http') ? shopUrl : `https://${shopUrl}`;
                                 window.open(absoluteShopUrl, '_blank');
