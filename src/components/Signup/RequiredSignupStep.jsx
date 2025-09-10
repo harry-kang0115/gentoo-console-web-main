@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import signupStyle from '../../style/signup.module.scss';
 import IconCheckCircle from '../Units/IconCheckCircle';
@@ -10,6 +11,7 @@ import ReactDOM from 'react-dom';
 
 const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
   const [alternativeEmail, setAlternativeEmail] = useState({
