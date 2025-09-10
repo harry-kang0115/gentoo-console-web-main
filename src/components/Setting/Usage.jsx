@@ -173,34 +173,16 @@ const Usage = () => {
                 setSelectedOption={(idx) => setSelectedSubscriptionLogId(periodOptions[idx].subscriptionLogId)}
               />
             </div>
-            <div className='spacing-24' />
-            <div className={usageStyle.Usage__CurrentPlan}>
-              <p className='h7 fc-gray-600'>{t('settings.usage.currentPlan')}</p>
-              <div className='spacing-20' />
-              <div className={usageStyle.Usage__CurrentPlan__Info}>
-                <p className='h6 fc-gray-800'>{currentPlanName}</p>
-                <div className='spacing-4' />
-                {currentPlanName !== 'Free' && (
-                  <div className={usageStyle.Usage__CurrentPlan__Label}>
-                    <p className='h12 fc-gray-600'>
-                      {planBillingType === 'MONTHLY'
-                        ? t('settings.usage.monthlyPayment')
-                        : t('settings.usage.annualPayment')}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
           </div>
           <div className='spacing-24' />
           <div className={usageStyle.Usage__TopInfo}>
             <div className={usageStyle.Usage__TopInfo__Box}>
               <div className={usageStyle.Usage__TopInfo__Head}>
-                <p className='h6 fc-gray-600'>{t('settings.usage.subscriptionPeriod')}</p>
+                <p className='h6 fc-gray-600'>{t('settings.usage.selectedPeriodPlanInfo')}</p>
                 <div className='spacing-8' />
                 <div className={usageStyle.Usage__TopInfo__Head__PlanName}>
                   <p className='h3 fc-gray-800'>
-                    {selectedUsageData?.subscriptionType === 'FREE'
+                    {((selectedUsageData?.subscriptionType === 'FREE') || (selectedUsageData?.subscriptionType === 'TRIAL'))
                       ? t('settings.usage.free')
                       : selectedUsageData?.subscriptionType.includes('_')
                         ? selectedUsageData?.subscriptionType
@@ -213,7 +195,7 @@ const Usage = () => {
                           selectedUsageData?.subscriptionType.slice(1).toLowerCase()}
                   </p>
                   <div className='spacing-8' />
-                  {selectedUsageData?.subscriptionType !== 'FREE' && (
+                  {((selectedUsageData?.subscriptionType !== 'FREE') && (selectedUsageData?.subscriptionType !== 'TRIAL')) && (
                     <div className={usageStyle.Usage__TopInfo__Head__Label}>
                       <p className='h11 fc-gray-500'>
                         {selectedUsageData?.subscriptionPeriod === 'MONTHLY'
@@ -224,21 +206,17 @@ const Usage = () => {
                   )}
                 </div>
               </div>
-              <div style={{ height: '29px' }} />
-              <div className={usageStyle.Usage__TopInfo__Body}>
-                <p className='h7 fc-gray-600'>
-                  {t('settings.usage.subscriptionPeriod')} :{' '}
-                  {selectedUsageData?.subscriptionType === 'FREE'
-                    ? '-'
-                    : periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label}
-                </p>
-                <div className='spacing-4' />
-                <p className='h7 fc-gray-600'>
-                  {selectedSubscriptionLogId === null || selectedUsageData?.subscriptionType === 'FREE'
-                    ? `${t('settings.usage.nextPaymentDate')} : -`
-                    : `${t('settings.usage.nextPaymentDate')} : ${nextPaymentDate}`}
-                </p>
-              </div>
+              <div style={{ height: '25px' }} />
+              <p className='h7 fc-gray-600'>
+                {
+                  ((currentPlanName === 'FREE') || (currentPlanName === 'TRIAL'))
+                    ? t('settings.usage.currentFreePlan')
+                    : t('settings.usage.currentPlanInfo', {
+                      planName: currentPlanName[0] + currentPlanName.slice(1).toLowerCase(),
+                      planBillingType: planBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.annualPayment'),
+                    })
+                }
+              </p>
             </div>
             <div className='spacing-24' />
             <div className={usageStyle.Usage__TopInfo__Box}>
@@ -285,23 +263,6 @@ const Usage = () => {
                     }}
                   />
                 </div>
-                <div className='spacing-8' />
-                <p className='h7 fc-gray-500'>
-                  {selectedUsageData?.subscriptionType === 'FREE'
-                    ? t('settings.usage.usageResetInfo', { date: '-' })
-                    : selectedSubscriptionLogId !== null
-                      ? t('settings.usage.usageInfo', {
-                          startDate: periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label
-                            .split(' - ')[0]
-                            .split('-')
-                            .join('/'),
-                          endDate: periodOptions.find((opt) => opt.subscriptionLogId === selectedSubscriptionLogId)?.label
-                            .split(' - ')[1]
-                            .split('-')
-                            .join('/'),
-                        })
-                      : t('settings.usage.usageResetInfo', { date: nextPaymentDate.split('/')[2] })}
-                </p>
               </div>
             </div>
           </div>
