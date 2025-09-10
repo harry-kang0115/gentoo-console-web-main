@@ -79,13 +79,18 @@ export const signupV2 = async (provider, mallId, signupUser, trackEvent, TRACKIN
       cafe24UserId: mallId,
       cafe24DefaultShopNo: 1,
       godomallMallId: '',
+      imwebMallId: '',
     };
 
     const signupPayloadGodomall = {
       ...signupUser,
       tosVersion: versionData.version,
       tosAgree: true,
+      cafe24MallId: '',
+      cafe24UserId: '',
+      cafe24DefaultShopNo: 1,
       godomallMallId: mallId,
+      imwebMallId: '',
     };
 
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayloadCafe24);
