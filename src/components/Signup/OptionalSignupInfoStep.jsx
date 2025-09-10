@@ -12,7 +12,7 @@ import { InfoModal } from '../Units/Modal';
 import ReactDOM from 'react-dom';
 import { mapPartnerInfoToStore } from '@/shared/utils/mapPartnerInfoToStore';
 
-const OptionalSignupInfoStep = ({ signupUser, partnerIdRef, setIsErrorToastVisible, setErrorToastMessage }) => {
+const OptionalSignupInfoStep = ({ signupUser, partnerIdRef }) => {
   const { t } = useTranslation();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [phoneNumberInput, setPhoneNumberInput] = useState('');
