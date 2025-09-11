@@ -4,13 +4,10 @@ import { is4xxError } from '../../services/create/utils';
 
 export const getUsagePeriodList = async (shopId) => {
   try {
-    console.log('[debug] shopId', shopId);
     const response = await axios.get(
       `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_USAGE_ENDPOINT}/log/list`,
       {
         params: {},
-      },
-      {
         headers: {
           Authorization: `Bearer ${shopId}`,
         },
@@ -33,8 +30,6 @@ export const getSelectedPeriodUsage = async (shopId, startDate, endDate) => {
           startDate: startDate,
           endDate: endDate,
         },
-      },
-      {
         headers: {
           Authorization: `Bearer ${shopId}`,
         },

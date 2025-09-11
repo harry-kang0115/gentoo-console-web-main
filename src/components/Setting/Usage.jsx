@@ -14,7 +14,6 @@ import {
 import usageStyle from '../../style/usage.module.css';
 import { DropdownBasic } from '../Units/Dropdown';
 import { useTranslation } from 'react-i18next';
-import { getFormattedDate } from '../../apis/api/utils';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import Toast from '../Units/Toast';
 import { feCustomErrorCode } from '../../data/errorCode';
@@ -24,13 +23,11 @@ import { useBillingStore } from '../../shared/store/billingStore';
 const Usage = () => {
   const { t } = useTranslation();
   const { trackPageView } = usePostHogTracking();
-  const { shopId, accessLevel } = usePartnerStore();
+  const { shopId } = usePartnerStore();
   const { planBillingType: subscribingPlanBillingType, planType: subscribingPlanType } = useBillingStore();
   
   const [usagePeriodList, setUsagePeriodList] = useState();
   const [selectedPeriodIdx, setSelectedPeriodIdx] = useState(0);
-  const [selectedPeriodStartDate, setSelectedPeriodStartDate] = useState();
-  const [selectedPeriodEndDate, setSelectedPeriodEndDate] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedPeriodPlanType, setSelectedPeriodPlanType] = useState();
   const [selectedPeriodPlanBillingType, setSelectedPeriodPlanBillingType] = useState();
@@ -61,20 +58,21 @@ const Usage = () => {
         }) || [];
         setUsagePeriodList(usagePeriodList);
         setSelectedPeriodIdx(0);
+        return usagePeriodList;
       })
-      .then(() => {
+      .then((usagePeriodList) => {
         if (usagePeriodList.length > 0) {
-          getSelectedPeriodUsage(shopId, selectedPeriodStartDate, selectedPeriodEndDate)
-          .then((response) => {
-            setSelectedPeriodPlanAndUsageData(response.data);
-          })
-          .catch((error) => {
-            handleSetErrorToastMessage(feCustomErrorCode.usageDataError.code);
-            setIsErrorToastVisible(true);
-          });
+          getSelectedPeriodUsage(shopId, usagePeriodList[0].startDate, usagePeriodList[0].endDate)
+            .then((response) => {
+              setSelectedPeriodPlanAndUsageWithData(response.data);
+            })
+            .catch((error) => {
+              handleSetErrorToastMessage(feCustomErrorCode.usageDataError.code);
+              setIsErrorToastVisible(true);
+            });
         } else {
           // 결제 기록이 없음 (무료)
-          setSelectedPeriodPlanAndUsageData({}, true);
+          setSelectedPeriodPlanAndUsageWithPlaceholder();
           setIsLoading(false);
         }
       })
@@ -82,16 +80,13 @@ const Usage = () => {
         handleSetErrorToastMessage(feCustomErrorCode.usagePeriodError.code);
         setIsErrorToastVisible(true);
       })
-      .finally(() => {
-        setIsLoading(false);
-      });
   }, []);
 
   useEffect(() => {
     if (!isLoading && usagePeriodList.length > 0 && selectedPeriodIdx < usagePeriodList.length) {
       getSelectedPeriodUsage(shopId, usagePeriodList[selectedPeriodIdx].startDate, usagePeriodList[selectedPeriodIdx].endDate)
         .then((response) => {
-          setSelectedPeriodPlanAndUsageData(response.data);
+          setSelectedPeriodPlanAndUsageWithData(response.data);
         })
         .catch((error) => {
           handleSetErrorToastMessage(feCustomErrorCode.usageDataError.code);
@@ -100,50 +95,48 @@ const Usage = () => {
     }
   }, [selectedPeriodIdx]);
 
-  /* useEffect(() => {
-    if (selectedUsageData) {
+  useEffect(() => {
+    if (selectedPeriodPlanType) {
       setIsLoading(false);
     }
-  }, [selectedUsageData]); */
+  }, [selectedPeriodPlanType]);
 
-  const setSelectedPeriodPlanAndUsageData = (usageResponseData, isPlaceholder = false) => {
-    if (isPlaceholder) {
-      const currentDate = new Date();
-      const oneMonthBeforeDate = new Date(
-        currentDate.getFullYear(),
-        currentDate.getMonth() - 1,
-        currentDate.getDate(),
-      );
-      setSelectedPeriodStartDate(oneMonthBeforeDate);
-      setSelectedPeriodEndDate(currentDate);
-      const placeholderDailyUsageList = [
-        {
-          date: `${oneMonthBeforeDate.getFullYear()}-${oneMonthBeforeDate.getMonth() + 1}-${oneMonthBeforeDate.getDate()}`,
-          usageAmount: 0,
-        },
-        {
-          date: `${currentDate.getFullYear()}-${currentDate.getMonth() + 1}-${currentDate.getDate()}`,
-          usageAmount: 0,
-        },
-      ]
-      setSelectedPeriodPlanType('FREE');
-      setSelectedPeriodPlanBillingType(null);
+  const setSelectedPeriodPlanAndUsageWithData = (usageResponseData) => {
+    if (usageResponseData) {
+      setSelectedPeriodPlanType(usageResponseData.planData?.plan);
+      setSelectedPeriodPlanBillingType(usageResponseData.planData?.billingCycle);
       setSelectedPeriodTotalUsage({
-        usageAmount: 0,
-        limitAmount: 0,
+        usageAmount: usageResponseData.totalUsage?.usageAmount,
+        limitAmount: usageResponseData.totalUsage?.limitAmount,
       });
-      setSelectedPeriodDailyUsageList(placeholderDailyUsageList);
-    } else {
-      if (usageResponseData) {
-        setSelectedPeriodPlanType(usageResponseData.planData?.plan);
-        setSelectedPeriodPlanBillingType(usageResponseData.planData?.billingCycle);
-        setSelectedPeriodTotalUsage({
-          usageAmount: usageResponseData.totalUsage?.usageAmount,
-          limitAmount: usageResponseData.totalUsage?.limitAmount,
-        });
-        setSelectedPeriodDailyUsageList(usageResponseData.dailyUsage);
-      }
+      setSelectedPeriodDailyUsageList(usageResponseData.dailyUsage);
     }
+  }
+
+  const setSelectedPeriodPlanAndUsageWithPlaceholder = () => {
+    const currentDate = new Date();
+    const oneMonthBeforeDate = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth() - 1,
+      currentDate.getDate(),
+    );
+    const placeholderDailyUsageList = [
+      {
+        date: `${oneMonthBeforeDate.getFullYear()}-${oneMonthBeforeDate.getMonth() + 1}-${oneMonthBeforeDate.getDate()}`,
+        usageAmount: 0,
+      },
+      {
+        date: `${currentDate.getFullYear()}-${currentDate.getMonth() + 1}-${currentDate.getDate()}`,
+        usageAmount: 0,
+      },
+    ]
+    setSelectedPeriodPlanType('FREE');
+    setSelectedPeriodPlanBillingType(null);
+    setSelectedPeriodTotalUsage({
+      usageAmount: 0,
+      limitAmount: 0,
+    });
+    setSelectedPeriodDailyUsageList(placeholderDailyUsageList);
   }
 
   const handleSetErrorToastMessage = (errorCode) => {
@@ -201,8 +194,8 @@ const Usage = () => {
                   <p className='h3 fc-gray-800'>
                     {UNPAID_PLAN_TYPE_LIST.includes(selectedPeriodPlanType)
                       ? t('settings.usage.free')
-                      : selectedPeriodPlanType[0].toUpperCase() +
-                          selectedPeriodPlanType.slice(1).toLowerCase()}
+                      : selectedPeriodPlanType?.charAt(0).toUpperCase() +
+                          selectedPeriodPlanType?.slice(1).toLowerCase()}
                   </p>
                   <div className='spacing-8' />
                   {!UNPAID_PLAN_TYPE_LIST.includes(selectedPeriodPlanType) && (
@@ -222,7 +215,7 @@ const Usage = () => {
                   UNPAID_PLAN_TYPE_LIST.includes(subscribingPlanType)
                     ? t('settings.usage.currentFreePlan')
                     : t('settings.usage.currentPlanInfo', {
-                      planName: subscribingPlanType[0] + subscribingPlanType.slice(1).toLowerCase(),
+                      planName: subscribingPlanType?.charAt(0) + subscribingPlanType?.slice(1).toLowerCase(),
                       planBillingType: subscribingPlanBillingType === 'MONTHLY' ? t('settings.usage.monthlyPayment') : t('settings.usage.annualPayment'),
                     })
                 }
@@ -283,9 +276,9 @@ const Usage = () => {
             </div>
             <div className={usageStyle.Usage__PerDay__Body}>
               <UsagePerDayChart
-                data={selectedPeriodDailyUsageList.map((item) => {
+                data={selectedPeriodDailyUsageList?.map((item) => {
                   return {
-                    x: item.date,
+                    x: item.date.split('T')[0],
                     y: item.usageAmount,
                   };
                 })}
