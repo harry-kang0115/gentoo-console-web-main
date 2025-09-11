@@ -16,7 +16,10 @@ import PlanToggle from './PlanToggle.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
-import { getFormattedDate } from '../../apis/api/utils.js';
+import { 
+  getFormattedDate, 
+  getFormattedDateFromDateObj,
+} from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
@@ -219,7 +222,7 @@ const Plans = () => {
           },
           isInstantRefund,
           refundAmount: planChangeCalculation?.amount ?? 0,
-          nextPaymentDate: planChangeCalculation?.nextPaymentDate ?? '',
+          nextPaymentDate: getFormattedDateFromDateObj(planChangeCalculation?.nextPaymentDate),
         });
       } catch (error) {
         const errorCode = error?.response?.data?.code || null;

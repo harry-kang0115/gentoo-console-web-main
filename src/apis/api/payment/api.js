@@ -6,8 +6,8 @@ export const postRequestBillingCustomerKey = async (shopId) => {
   try {
     const response = await axios.post(
       `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/customer-key`,
+      {},
       {
-        params: {},
         headers: {
           Authorization: `Bearer ${shopId}`,
         }

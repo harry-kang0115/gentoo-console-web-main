@@ -86,6 +86,22 @@ export const getFormattedDate = (date = new Date(), type = 'full', delimiter = '
   }
 };
 
+export const getFormattedDateFromDateObj = (dateObj) => {
+  if (!dateObj) return '';  
+  const year = dateObj._year;
+  const month = dateObj._month;
+  const day = dateObj._day;
+  
+  if (!year || !month || !day || 
+      typeof year !== 'number' || 
+      typeof month !== 'number' || 
+      typeof day !== 'number') {
+    return '';
+  }
+  
+  return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+}
+
 export const getFormattedDateTime = (dateStr) => {
   if (!dateStr) {
     return '';
