@@ -145,7 +145,7 @@ export const AgentBuilder = () => {
           required: true,
         });
       } else if (
-        (partnerType === 'cafe24' || partnerType === 'godomall') &&
+        (partnerType === 'cafe24' || partnerType === 'godomall' || partnerType === 'imweb') &&
         tutorialStatus?.currentStep > 1 &&
         tutorialStatus?.steps[1].status === 'notStarted'
       ) {
