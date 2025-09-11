@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   getPaymentInfoAndBillingRecord, 
-  requestBillingCustomerKey 
+  postRequestBillingCustomerKey 
 } from '../../apis/api/payment/api';
 import { getFormattedNumberValue } from '../../apis/api/utils';
 import style from '../../style/billing.module.css';
@@ -105,10 +105,10 @@ const Billing = () => {
     // clear parameters first
     setSearchParams({}, { replace: true });
     // initialize payment
-    const res = await requestBillingCustomerKey(shopId);
+    const response = await postRequestBillingCustomerKey(shopId);
     const tossPayments = await loadTossPayments(planBillingType === 'MONTHLY' ? monthlyClientKey : annualClientKey);
     const payment = tossPayments.payment({
-      customerKey: res.customerKey,
+      customerKey: response.data.customerKey,
     });
     // 결제를 요청하기 전에 orderId, amount를 서버에 저장하세요.
     // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.

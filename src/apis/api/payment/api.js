@@ -2,47 +2,48 @@ import axios from 'axios';
 import * as Sentry from '@sentry/react';
 import { is4xxError } from '../../services/create/utils';
 
-export const requestBillingCustomerKey = async (shopId) => {
+export const postRequestBillingCustomerKey = async (shopId) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/customer-key`,
+      `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/customer-key`,
       {
-        shopId: shopId,
-      },
-      {
-        headers: {},
+        params: {},
+        headers: {
+          Authorization: `Bearer ${shopId}`,
+        }
       },
     );
-    return response.data;
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling requestBillingCustomerKey api: ${error}`);
+    console.error(`Error while calling postRequestBillingCustomerKey api: ${error}`);
     throw error;
   }
 };
 
-export const requestBillingKey = async (shopId, authKey, customerKey, billingType) => {
+export const postRequestBillingKey = async (shopId, authKey, customerKey, billingType) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key`,
+      `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/billing-key`,
       {
-        shopId: shopId,
         authKey: authKey,
         customerKey: customerKey,
         billingCycle: billingType,
       },
       {
-        headers: {},
+        headers: {
+          Authorization: `Bearer ${shopId}`,
+        },
       },
     );
-    return response.data;
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling requestBillingKey api: ${error}`);
+    console.error(`Error while calling postRequestBillingKey api: ${error}`);
   }
 };
 
-export const requestOrder = async (
+export const postRequestOrder = async (
   shopId,
   planType,
   billingCycle,
@@ -50,18 +51,22 @@ export const requestOrder = async (
 ) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order`,
+      `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/order`,
       {
-        shopId,
         planType,
         billingCycle,
         ignoreRefundableAmount,
       },
+      {
+        headers: {
+          Authorization: `Bearer ${shopId}`,
+        },
+      },
     );
-    return response.data;
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling requestOrder api: ${error}`);
+    console.error(`Error while calling postRequestOrder api: ${error}`);
     throw error;
   }
 };
@@ -84,35 +89,25 @@ export const getPaymentInfoAndBillingRecord = async (shopId) => {
   }
 };
 
-export const getRefundAmount = async (shopId) => {
-  try {
-    const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order/refund-amount/${shopId}`,
-    );
-    return response.data;
-  } catch (error) {
-    !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling getRefundAmount api: ${error}`);
-  }
-};
-
-export const getCalculatedOrderInfo = async (shopId, planType, billingCycle) => {
+export const getPlanChangeCalculation = async (shopId, planType, billingCycle) => {
   try {
     const params = {
-      shopId,
       planType,
       billingCycle,
     };
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order/calculate/${shopId}`,
+      `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/order/preview`,
       {
         params,
+        headers: {
+          Authorization: `Bearer ${shopId}`,
+        },
       },
     );
-    return response.data;
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error(`Error while calling getCalculatedOrderInfo api: ${error}`);
+    console.error(`Error while calling getPlanChangeCalculation api: ${error}`);
     throw error;
   }
 };
