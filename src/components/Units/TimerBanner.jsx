@@ -18,7 +18,7 @@ export const TimerBanner = (props) => {
   const shopId = sessionStorage.getItem('sid');
   const { planBillingType, planType } = useBillingStore();
   const [currentUsageAndLimit, setCurrentUsageAndLimit] = useState({
-    usageAmount: INITIAL_PLAN_AMOUNT,
+    remainingUsageAmount: INITIAL_PLAN_AMOUNT,
     limitAmount: INITIAL_PLAN_AMOUNT,
   });
   const [remainingUsagePercentage, setRemainingUsagePercentage] = useState(0);
@@ -28,10 +28,10 @@ export const TimerBanner = (props) => {
       const setCurrentUsageAndLimitAndPercentage = async () => {
         try {
           const response = await getCurrentUsageAndLimit(shopId);
-          const usageAmount = response.data?.usageAmount;
+          const remainingUsageAmount = response.data?.usageAmount;
           const limitAmount = response.data?.limitAmount;
-          setCurrentUsageAndLimit({ usageAmount, limitAmount });
-          const newRemainingUsagePercentage = limitAmount > 0 ? ((limitAmount - usageAmount) / limitAmount) * 100 : 0;
+          setCurrentUsageAndLimit({ remainingUsageAmount, limitAmount });
+          const newRemainingUsagePercentage = limitAmount > 0 ? (remainingUsageAmount / limitAmount) * 100 : 0;
           setRemainingUsagePercentage(newRemainingUsagePercentage);
         } catch (error) {
           console.error('Error in getCurrentPlanStatus:', error);
