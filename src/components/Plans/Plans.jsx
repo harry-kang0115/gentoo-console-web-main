@@ -18,7 +18,6 @@ import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
 import { 
   getFormattedDate, 
-  getFormattedDateFromDateObj,
 } from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
@@ -222,7 +221,7 @@ const Plans = () => {
           },
           isInstantRefund,
           refundAmount: planChangeCalculation?.amount ?? 0,
-          nextPaymentDate: getFormattedDateFromDateObj(planChangeCalculation?.nextPaymentDate),
+          nextPaymentDate: planChangeCalculation?.nextPaymentDate,
         });
       } catch (error) {
         const errorCode = error?.response?.data?.code || null;
