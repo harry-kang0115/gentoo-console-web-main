@@ -43,16 +43,16 @@ export const getSelectedPeriodUsage = async (shopId, startDate, endDate) => {
   }
 };
 
-export const fetchCurrentPlanStatus = async (shopId) => {
+export const getCurrentUsageAndLimit = async (shopId) => {
   try {
-    const params = { shopId };
     const response = await axios.get(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v1/usage/remain/${shopId}`,
-      { params },
+      `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_USAGE_ENDPOINT}/current`,
+      { headers: { Authorization: `Bearer ${shopId}` } },
     );
-    return response.data;
+    return response;
   } catch (error) {
     !is4xxError(error) && Sentry.captureException(error);
-    console.error('Error fetching remain usage:', error);
+    console.error('Error while calling getCurrentUsageAndLimit api:', error);
+    throw error;
   }
 };

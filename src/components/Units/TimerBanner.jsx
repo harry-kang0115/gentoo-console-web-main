@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import unitStyle from '../../style/units.module.css';
 import { useTranslation, Trans } from 'react-i18next';
-import { fetchCurrentPlanStatus } from '../../apis/api/usage/api';
+import { getCurrentUsageAndLimit } from '../../apis/api/usage/api';
+import { useBillingStore } from '../../shared/store/billingStore';
 
 const TRIAL_PERIOD_DAYS = 14;
 const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
@@ -15,28 +16,29 @@ export const TimerBanner = (props) => {
   const [isHover, setIsHover] = useState(false);
   const [isExp, setIsExp] = useState(false);
   const shopId = sessionStorage.getItem('sid');
-  const [currentPlanStatus, setCurrentPlanStatus] = useState({
-    remainAmount: INITIAL_PLAN_AMOUNT,
-    totalAmount: INITIAL_PLAN_AMOUNT,
-    planType: '',
-    billingCycle: '',
+  const { planBillingType, planType } = useBillingStore();
+  const [currentUsageAndLimit, setCurrentUsageAndLimit] = useState({
+    usageAmount: INITIAL_PLAN_AMOUNT,
+    limitAmount: INITIAL_PLAN_AMOUNT,
   });
-  const remainUsagePercentage =
-    currentPlanStatus.totalAmount > 0
-      ? (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100
-      : 0;
+  const [remainingUsagePercentage, setRemainingUsagePercentage] = useState(0);
 
   useEffect(() => {
     if (shopId) {
-      const getCurrentPlanStatus = async () => {
+      const setCurrentUsageAndLimitAndPercentage = async () => {
         try {
-          const res = await fetchCurrentPlanStatus(shopId);
-          setCurrentPlanStatus(res);
+          const response = await getCurrentUsageAndLimit(shopId);
+          const usageAmount = response.data?.usageAmount;
+          const limitAmount = response.data?.limitAmount;
+          setCurrentUsageAndLimit({ usageAmount, limitAmount });
+          const newRemainingUsagePercentage = limitAmount > 0 ? ((limitAmount - usageAmount) / limitAmount) * 100 : 0;
+          setRemainingUsagePercentage(newRemainingUsagePercentage);
         } catch (error) {
           console.error('Error in getCurrentPlanStatus:', error);
         }
       };
-      getCurrentPlanStatus();
+      
+      setCurrentUsageAndLimitAndPercentage();
     }
   }, [shopId]);
 
@@ -47,7 +49,7 @@ export const TimerBanner = (props) => {
           <Trans
             i18nKey='timebanner.remainingUsage'
             components={{ 1: <span className='h11 fc-prim-900' /> }}
-            values={{ remainingUsage: `${remainUsagePercentage.toFixed(0)}%` }}
+            values={{ remainingUsage: `${remainingUsagePercentage.toFixed(0)}%` }}
           />
         </p>
         <div className='spacing-8' />
@@ -55,7 +57,7 @@ export const TimerBanner = (props) => {
           <div
             className={unitStyle.TimeProgress__Bar}
             style={{
-              width: `${remainUsagePercentage}%`,
+              width: `${remainingUsagePercentage}%`,
             }}
           />
         </div>
@@ -91,7 +93,7 @@ export const TimerBanner = (props) => {
           <div className={unitStyle.TimerBanner__Trial__Box}>
             <TrialProgress
               setIsExp={setIsExp}
-              remainUsagePercentage={remainUsagePercentage}
+              remainUsagePercentage={remainingUsagePercentage}
             />
           </div>
         )}
