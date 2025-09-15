@@ -8,11 +8,13 @@ import { Trans, useTranslation } from 'react-i18next';
 import { usePdpInsightRankingQuery, usePdpInsightSummaryQuery } from './queries/insightQueries';
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const PdpProductInsight = (props) => {
     const { startDate, endDate } = props;
 
     const { t } = useTranslation();
+    const { trackEvent } = usePostHogTracking();
     const [selectedRankTableItemId, setSelectedRankTableItemId] = useState(0);  // 첫번째 아이템 default selected
     const [selectedProductId, setSelectedProductId] = useState(null);
     const [expandedSummaryTableItemId, setExpandedSummaryTableItemId] = useState(null); 
@@ -86,6 +88,16 @@ const PdpProductInsight = (props) => {
         setExpandedSummaryTableItemId(null);
         setIsDetailExpanding(false);
         setExpandedSummaryTableInquiryList([]);
+        trackEvent?.('insights_pdp_rank_item_clicked', {
+            product_id: productRankingList[itemId]?.productId,
+            product_name: productRankingList[itemId]?.productName,
+            product_rank: productRankingList[itemId]?.ranking,
+            inquire_count: productRankingList[itemId]?.inquireCount,
+            search_context: {
+                start_date: startDate,
+                end_date: endDate,
+            },
+        });
     };
 
     const processSummaryTableItemClick = (itemId) => {
@@ -98,6 +110,17 @@ const PdpProductInsight = (props) => {
             setExpandedSummaryTableInquiryList(productSummaryActionInquiryList[itemId]?.inquiry)
             //setIsDetailSectionLoading(true);
             setIsDetailExpanding(true); // Trigger expand animation only when first opening
+            trackEvent?.('insights_pdp_summary_item_clicked', {
+                summary_index: itemId,
+                summary_content: productSummaryActionInquiryList[itemId]?.summary,
+                search_context: {
+                    product_id: productRankingList[selectedRankTableItemId]?.productId,
+                    product_name: productRankingList[selectedRankTableItemId]?.productName,
+                    product_rank: productRankingList[selectedRankTableItemId]?.ranking,
+                    start_date: startDate,
+                    end_date: endDate,
+                },
+            });
         }
         setCurrentSummaryTableMicrocopyId(0);
     };
