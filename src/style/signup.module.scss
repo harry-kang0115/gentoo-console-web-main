@@ -201,8 +201,9 @@
     &__Consent {
         width: 100%;
         display: flex;
-        align-items: center;
-        gap: 4px;
+        flex-direction: column;
+        align-items: start;
+        gap: 12px;
     }
 
     &__Checkbox {
