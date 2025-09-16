@@ -66,7 +66,7 @@ export const getLocalDateRangeISO = (start, end) => {
   };
 };
 
-export const getFormattedDate = (date = new Date(), type = 'full') => {
+export const getFormattedDate = (date = new Date(), type = 'full', delimiter = '-') => {
   // type: 'full', 'semi', 'iso'(ISO 8601)
   const refDate = new Date(date);
 
@@ -76,9 +76,9 @@ export const getFormattedDate = (date = new Date(), type = 'full') => {
 
   switch (type) {
     case 'full':
-      return `${year}-${month}-${day}`;
+      return `${year}${delimiter}${month}${delimiter}${day}`;
     case 'semi':
-      return `${month}-${day}`;
+      return `${month}${delimiter}${day}`;
     case 'iso':
       return refDate.toISOString();
     default:
