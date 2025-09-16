@@ -420,7 +420,7 @@ export const UsagePerDayGraphOption = {
     labels: {
       show: true,
       formatter: (val) => {
-        if ((val / 100) % 2 === 0) {
+        if ((val / 100) % 10 === 0) {
           return `${(val / 1_000).toFixed(0)}K`;
         }
         // biome-ignore lint/style/noUselessElse: <explanation>
