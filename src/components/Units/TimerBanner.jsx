@@ -109,26 +109,22 @@ const TrialProgress = (props) => {
   const expirationTime = sessionStorage.getItem('expirationTime');
   const { t } = useTranslation();
   const navigate = useNavigate();
+  console.log('inside TrialProgress');
 
   useEffect(() => {
+    console.log('expirationTime', expirationTime);
+    console.log('remainUsagePercentage', remainUsagePercentage);
     const time = new Date(expirationTime);
     const now = new Date();
     const totalDuration = TRIAL_PERIOD_DAYS * MILLISECONDS_IN_A_DAY;
     const remainingTime = time - now;
     setRemainingDay(remainingTime < 0 ? 0 : Math.floor(remainingTime / MILLISECONDS_IN_A_DAY));
 
-    // Debug logging
-    console.log('TimerBanner Debug:', {
-      expirationTime,
-      parsedTime: time.toISOString(),
-      currentTime: now.toISOString(),
-      remainingTime,
-      remainUsagePercentage,
-      timeExpired: remainingTime <= 0,
-      usageExpired: remainUsagePercentage <= 0,
-      willExpire: remainingTime <= 0 || remainUsagePercentage <= 0
-    });
-
+    console.log('time', time);
+    console.log('now', now);
+    console.log('remainingTime', remainingTime);
+    console.log('remainUsagePercentage', remainUsagePercentage);
+    console.log('remainingTime <= 0 || remainUsagePercentage <= 0', remainingTime <= 0 || remainUsagePercentage <= 0);
     if (remainingTime <= 0 || remainUsagePercentage <= 0) {
       setPercentage(0);
       sessionStorage.setItem('isExp', true);
