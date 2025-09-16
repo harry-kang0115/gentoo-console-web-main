@@ -16,6 +16,9 @@ export const TimerBanner = (props) => {
   const [isHover, setIsHover] = useState(false);
   const [isExp, setIsExp] = useState(false);
   const shopId = sessionStorage.getItem('sid');
+  
+  // Debug logging
+  console.log('TimerBanner rendered with:', { userAccessLevel, initializeState, shopId });
   const { planBillingType, planType } = useBillingStore();
   const [currentUsageAndLimit, setCurrentUsageAndLimit] = useState({
     remainingUsageAmount: INITIAL_PLAN_AMOUNT,
@@ -30,15 +33,20 @@ export const TimerBanner = (props) => {
     if (shopId) {
       const setCurrentUsageAndLimitAndPercentage = async () => {
         try {
+          console.log('Fetching usage data...');
           const response = await getCurrentUsageAndLimit(shopId);
           const remainingUsageAmount = response.data?.usageAmount;
           const limitAmount = response.data?.limitAmount;
+          console.log('Got usage data:', { remainingUsageAmount, limitAmount });
           setCurrentUsageAndLimit({ remainingUsageAmount, limitAmount });
           const newRemainingUsagePercentage = limitAmount > 0 ? (remainingUsageAmount / limitAmount) * 100 : 0;
           setRemainingUsagePercentage(newRemainingUsagePercentage);
           setIsUsageDataLoaded(true);
+          console.log('Set isUsageDataLoaded to true');
         } catch (error) {
           console.error('Error in getCurrentPlanStatus:', error);
+          // Set loaded to true even on error to prevent indefinite waiting
+          setIsUsageDataLoaded(true);
         }
       };
       
@@ -46,7 +54,9 @@ export const TimerBanner = (props) => {
     }
   }, [shopId]);
 
+  console.log('Checking userAccessLevel > 0:', userAccessLevel > 0);
   if (userAccessLevel > 0) {
+    console.log('Returning early - userAccessLevel > 0');
     return (
       <div className={unitStyle.TimerBanner__Trial__Box}>
         <p className='h11 fc-gray-600'>
@@ -69,12 +79,16 @@ export const TimerBanner = (props) => {
     );
   }
 
+  console.log('Checking initializeState < 2:', initializeState < 2);
   if (initializeState < 2) {
+    console.log('Returning early - initializeState < 2');
     return;
   }
 
   const isTrial = userAccessLevel === 0 && initializeState > 1;
+  console.log('isTrial check:', { userAccessLevel, initializeState, isTrial });
   if (isTrial) {
+    console.log('Rendering TrialProgress component');
     return (
       <div
         onMouseOver={() => {

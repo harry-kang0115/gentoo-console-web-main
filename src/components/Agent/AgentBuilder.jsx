@@ -277,6 +277,7 @@ export const AgentBuilder = () => {
   }, [networkLog]);
 
   const getChatPreview = () => {
+    console.log('isExpired in AgentBuilder', isExpired);
     if (isExpired) {
       return (
         <div id='chat-preview-container' className={chatPreviewStyle.ChatPreview__Container}>
