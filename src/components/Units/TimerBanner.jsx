@@ -21,7 +21,9 @@ export const TimerBanner = (props) => {
     remainingUsageAmount: INITIAL_PLAN_AMOUNT,
     limitAmount: INITIAL_PLAN_AMOUNT,
   });
-  const [remainingUsagePercentage, setRemainingUsagePercentage] = useState(0);
+  const [remainingUsagePercentage, setRemainingUsagePercentage] = useState( currentUsageAndLimit.limitAmount > 0
+    ? (currentUsageAndLimit.remainingUsageAmount / currentUsageAndLimit.limitAmount) * 100
+    : 0);
 
   useEffect(() => {
     if (shopId) {
@@ -109,11 +111,8 @@ const TrialProgress = (props) => {
   const expirationTime = sessionStorage.getItem('expirationTime');
   const { t } = useTranslation();
   const navigate = useNavigate();
-  console.log('inside TrialProgress');
 
   useEffect(() => {
-    console.log('expirationTime', expirationTime);
-    console.log('remainUsagePercentage', remainUsagePercentage);
     const time = new Date(expirationTime);
     const now = new Date();
     const totalDuration = TRIAL_PERIOD_DAYS * MILLISECONDS_IN_A_DAY;
