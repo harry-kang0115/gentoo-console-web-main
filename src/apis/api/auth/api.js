@@ -93,7 +93,13 @@ export const signupV2 = async (provider, mallId, signupUser, trackEvent, TRACKIN
       imwebMallId: '',
     };
 
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayloadCafe24);
+    if (provider === 'cafe24') {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayloadCafe24);
+    }
+    if (provider === 'godomall') {
+      trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_signup_triggered`, signupPayloadGodomall);
+    }
+
     const response = await axios.post(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_SIGNUP_ALL_ENDPOINT}`,
       provider === 'cafe24' ? signupPayloadCafe24 : signupPayloadGodomall,
