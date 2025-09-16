@@ -7,7 +7,6 @@ import Analytics from './components/Analytics/Analytics.jsx';
 import Experiment from './components/Experiment/Experiment.jsx';
 import Dashboard from './components/Main/Dashboard.jsx';
 import Plans from './components/Plans/Plans.jsx';
-import { TestRedirectFail, TestRedirectSuccess } from './components/Plans/TestRedirect.jsx';
 import Billing from './components/Setting/Billing.jsx';
 import General from './components/Setting/General.jsx';
 import Setting from './components/Setting/Setting.jsx';
@@ -83,14 +82,6 @@ const routes = [
       {
         path: 'plans',
         element: <Plans />,
-      },
-      {
-        path: 'test-redirect-success',
-        element: <TestRedirectSuccess />,
-      },
-      {
-        path: 'test-redirect-fail',
-        element: <TestRedirectFail />,
       },
       {
         path: 'billing',

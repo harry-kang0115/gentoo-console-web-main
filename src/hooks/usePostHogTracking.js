@@ -28,6 +28,10 @@ export const TRACKING_EVENTS = {
     VIEWED: 'analytics_viewed',
     DATE_RANGE_CHANGED: 'date_range_changed',
   },
+  insights: {
+    VIEWED: 'insights_viewed',
+    DATE_RANGE_CHANGED: 'date_range_changed',
+  },
   payment: {
     PLAN_CLICKED: 'plan_clicked',
     SUCCESS: 'payment_success',

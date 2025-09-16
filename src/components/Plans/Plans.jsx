@@ -1,10 +1,10 @@
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  getCalculatedOrderInfo,
-  requestBillingCustomerKey,
-  requestOrder,
+  getPlanChangeCalculation,
+  postRequestBillingCustomerKey,
+  postRequestOrder,
 } from '../../apis/api/payment/api';
 import { consoleSubTables, dataSubTables, extensionSubTables, usagePlans } from '../../data/usagePlans.js';
 import plansStyle from '../../style/plans.module.scss';
@@ -16,7 +16,9 @@ import PlanToggle from './PlanToggle.jsx';
 import { ConfirmModal } from '../Units/Modal.jsx';
 import { getAccountInfo } from '../../apis/api/auth/api.js';
 import { storeInitData } from '../../apis/services/init.js';
-import { getFormattedDate } from '../../apis/api/utils.js';
+import { 
+  getFormattedDate, 
+} from '../../apis/api/utils.js';
 import Toast from '../Units/Toast.jsx';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 import { forbiddenErrorCode, notFoundErrorCode } from '../../data/errorCode';
@@ -158,10 +160,10 @@ const Plans = () => {
   // @docs https://docs.tosspayments.com/sdk/v2/js#paymentrequestpayment
   async function requestTossBillingAuth() {
     // initialize payment
-    const res = await requestBillingCustomerKey(shopId);
+    const response = await postRequestBillingCustomerKey(shopId);
     const tossPayments = await loadTossPayments(isMonthlyView ? monthlyClientKey : annualClientKey);
     const payment = tossPayments.payment({
-      customerKey: res.customerKey,
+      customerKey: response.data.customerKey,
     });
     // 결제를 요청하기 전에 orderId, amount를 서버에 저장하세요.
     // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
@@ -203,13 +205,14 @@ const Plans = () => {
     const hasBillingKey = planBillingType === viewBillingType;
     if (hasBillingKey) {
       try {
-        const calculatedOrderInfo = await getCalculatedOrderInfo(
+        const planChangeCalculationResponse = await getPlanChangeCalculation(
           shopId,
           clickedPlan.name.replace(' ', '_').toUpperCase(),
           viewBillingType,
         );
+        const planChangeCalculation = planChangeCalculationResponse.data;
         
-        const isInstantRefund = !calculatedOrderInfo.isDelayed;
+        const isInstantRefund = !planChangeCalculation.isDelayed;
         setIsConfirmModalOpen(true);
         setChangePlanOnly({
           clickedPlan: {
@@ -217,8 +220,8 @@ const Plans = () => {
             billingType: viewBillingType,
           },
           isInstantRefund,
-          refundAmount: calculatedOrderInfo?.amount ?? 0,
-          nextPaymentDate: calculatedOrderInfo?.nextPaymentDate ?? '',
+          refundAmount: planChangeCalculation?.amount ?? 0,
+          nextPaymentDate: planChangeCalculation?.nextPaymentDate,
         });
       } catch (error) {
         const errorCode = error?.response?.data?.code || null;
@@ -243,7 +246,8 @@ const Plans = () => {
     const clickedPlanBillingType = changePlanOnly.clickedPlan.billingType;
     try {
       setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: true });
-      const resOrder = await requestOrder(shopId, clickedPlanType, clickedPlanBillingType);
+      const resOrderResponse = await postRequestOrder(shopId, clickedPlanType, clickedPlanBillingType);
+      const resOrder = resOrderResponse.data;
       if (resOrder.orderId) {
         setIsChangePlanStatus({ ...isChangePlanStatus, isLoading: false });
         const res = await getAccountInfo(ptid);
@@ -626,34 +630,30 @@ const Plans = () => {
                     </div>
                     <div className={plansStyle.PlanTable__SubTable__Columns}>
                       {subTable.subTableItems.map((item) => (
-                        <div className={plansStyle.PlanTable__SubTable__Items} key={item.id}>
+                        <div 
+                          className={plansStyle.PlanTable__SubTable__Items} 
+                          key={`subTableItem-${item.id}`}
+                        >
                           <div className={plansStyle.PlanTable__SubTable__Row}>
                             <p className='h7 fc-gray-600'>{item.subTableRow}</p>
                           </div>
                           {item.itemValueIsText
-                            ? item.subTableItemList.map((i) => {
-                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
-                                if (!isVisible) {
-                                  return null;
-                                }
-                                return (
+                            ? item.subTableItemList
+                                .filter((i) => plansForDisplay?.some((plan) => plan.planId === i.planId))
+                                .map((i, index) => (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
+                                    key={`subTableItemList-item-text-${index}`}
                                   >
                                     <p className='h7 fc-gray-600'>{i.value}</p>
                                   </div>
-                                );
-                              })
-                            : item.subTableItemList.map((i) => {
-                                const isVisible = plansForDisplay?.some((plan) => plan.planId === i.planId);
-                                if (!isVisible) {
-                                  return null;
-                                }
-                                return (
+                                ))
+                            : item.subTableItemList
+                                .filter((i) => plansForDisplay?.some((plan) => plan.planId === i.planId))
+                                .map((i, index) => (
                                   <div
                                     className={`${plansStyle.PlanTable__SubTable__Item} ${i.id === currentPlanId ? plansStyle.selectedPlan__item : ''}`}
-                                    key={i.id}
+                                    key={`subTableItemList-item-bool-${index}`}
                                   >
                                     {i.value && (
                                       <img
@@ -664,8 +664,7 @@ const Plans = () => {
                                       />
                                     )}
                                   </div>
-                                );
-                              })}
+                                ))}
                         </div>
                       ))}
                     </div>
