@@ -9,11 +9,12 @@ import { signupV2 } from '../../apis/api/auth/api';
 import { InfoModal } from '../Units/Modal';
 import ReactDOM from 'react-dom';
 
-const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerIdRef }) => {
+const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, provider, partnerIdRef }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
+  const [isAgreeInitialAutoDeploy, setIsAgreeInitialAutoDeploy] = useState(true);
   const [alternativeEmail, setAlternativeEmail] = useState({
     isRequired: false,
     value: '',
@@ -23,8 +24,16 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
   const [isLoadingSignup, setIsLoadingSignup] = useState(false);
 
   const handlePrivacyPolicy = () => {
-    setIsAgreePrivacyPolicy(!isAgreePrivacyPolicy);
+    const valueToChange = !isAgreePrivacyPolicy;
+    setSignupUser((prev) => ({ ...prev, tosAgree: valueToChange }));
+    setIsAgreePrivacyPolicy(valueToChange);
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
+  };
+  const handleInitialAutoDeploy = () => {
+    const valueToChange = !isAgreeInitialAutoDeploy;
+    setSignupUser((prev) => ({ ...prev, isInitialAutoDeploy: valueToChange }));
+    setIsAgreeInitialAutoDeploy(valueToChange);
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_auto_deploy_toggle`, { isAgreeInitialAutoDeploy });
   };
 
   const handleSignupConfirm = async () => {
@@ -82,10 +91,10 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
         }
         else {
           if (res?.code === 'EMAIL_DUPLICATED') {
-            setAlternativeEmail((prev) => ({ 
-              ...prev, 
-              isRequired: true, 
-              error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email }) 
+            setAlternativeEmail((prev) => ({
+              ...prev,
+              isRequired: true,
+              error: t('signupV2.requiredStep.emailDuplicateError', { email: signupUser.email })
             }));
           } else {
             setIsErrorModalVisible(true);
@@ -113,26 +122,40 @@ const RequiredSignupStep = ({ mallId, signupUser, onContinue, provider, partnerI
         </div>
         <div className='spacing-24' />
         <div className={signupStyle.SignupV2__Consent}>
-          <div className={signupStyle.SignupV2__Checkbox}>
-            <IconCheckCircle
-              onClick={handlePrivacyPolicy}
-              fill={isAgreePrivacyPolicy ? '#222222' : '#C0C0C0'}
-              stroke={isAgreePrivacyPolicy ? '#000' : '#C0C0C0'}
-            />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div className={signupStyle.SignupV2__Checkbox}>
+              <IconCheckCircle
+                onClick={handlePrivacyPolicy}
+                fill={isAgreePrivacyPolicy ? '#222222' : '#C0C0C0'}
+                stroke={isAgreePrivacyPolicy ? '#000' : '#C0C0C0'}
+              />
+            </div>
+            <p className='h10 fc-gray-700'>
+              {t('signupV2.requiredStep.privacyConsent')}{' '}
+              <a
+                href={PRIVACY_POLICY_URL}
+                className='h9 fc-gray-700'
+                style={{ textDecoration: 'underline' }}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                {t('signupV2.requiredStep.privacyPolicy')}
+              </a>{' '}
+              {t('signupV2.requiredStep.privacyRequired')}
+            </p>
           </div>
-          <p className='h10 fc-gray-700'>
-            {t('signupV2.requiredStep.privacyConsent')}{' '}
-            <a
-              href={PRIVACY_POLICY_URL}
-              className='h9 fc-gray-700'
-              style={{ textDecoration: 'underline' }}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              {t('signupV2.requiredStep.privacyPolicy')}
-            </a>{' '}
-            {t('signupV2.requiredStep.privacyRequired')}
-          </p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div className={signupStyle.SignupV2__Checkbox}>
+              <IconCheckCircle
+                onClick={handleInitialAutoDeploy}
+                fill={isAgreeInitialAutoDeploy ? '#222222' : '#C0C0C0'}
+                stroke={isAgreeInitialAutoDeploy ? '#000' : '#C0C0C0'}
+              />
+            </div>
+            <p className='h10 fc-gray-700'>
+              {t('signupV2.requiredStep.autoDeployConsent')}
+            </p>
+          </div>
         </div>
         {alternativeEmail.isRequired && (
           <>
