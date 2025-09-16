@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import style from '../../style/insights.module.css';
 import DateRangePicker from '../Units/DateRangePicker';
 import { useTranslation } from 'react-i18next';
@@ -6,9 +6,11 @@ import { getFormattedDate } from '../../apis/api/utils';
 import PdpProductInsight from './PdpProductInsight';
 import { DropdownBasic } from '../Units/Dropdown';
 import { CustomTooltip } from '../Units/CustomTooltip';
+import { usePostHogTracking } from '../../hooks/usePostHogTracking';
 
 const Insights = () => {
     const { t } = useTranslation();
+    const { trackPageView, trackEvent } = usePostHogTracking();
     const ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
     const INSIGHT_FEATURE_VALUE_LIST = ['pdpProduct'];
     const [startDate, setStartDate] = useState(
@@ -30,6 +32,20 @@ const Insights = () => {
     const downloadInsight = () => {
         console.log('download');
     }
+    
+    useEffect(() => {
+        trackPageView?.('insights');
+    }, [trackPageView]);
+
+    useEffect(() => {
+        if (startDate && endDate) {
+            trackEvent?.('insights_date_range_changed', {
+                    feature_type: selectedFeature,
+                    start_date: startDate,
+                    end_date: endDate,
+                });
+        }
+    }, [startDate, endDate]);
 
     return (
         <div className={style.Insights__Container}>

@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getAccountInfo } from '../../apis/api/auth/api';
-import { requestBillingKey, requestOrder } from '../../apis/api/payment/api';
+import { 
+  postRequestBillingKey, 
+  postRequestOrder 
+} from '../../apis/api/payment/api';
 import { storeInitData } from '../../apis/services/init';
 import plansStyle from '../../style/plans.module.css';
 import { useTranslation } from 'react-i18next';
@@ -25,16 +28,16 @@ export const BillingLoading = (props) => {
   useEffect(() => {
     const processBilling = async () => {
       try {
-        const res = await requestBillingKey(
+        const response = await postRequestBillingKey(
           shopId,
           authKey,
           customerKey,
           clickedCtaInfo?.billingType ?? currentBillingType,
         );
 
-        if (res?.success) {
+        if (response?.data?.success) {
           if (isPaymentFlow) {
-            await requestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType);
+            await postRequestOrder(shopId, clickedCtaInfo?.planType, clickedCtaInfo?.billingType);
           }
 
           setTimeout(() => {
