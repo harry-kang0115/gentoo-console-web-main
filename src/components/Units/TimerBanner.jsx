@@ -26,6 +26,14 @@ export const TimerBanner = (props) => {
       ? (currentPlanStatus.remainAmount / currentPlanStatus.totalAmount) * 100
       : 0;
 
+  // Debug logging for plan status
+  console.log('TimerBanner Plan Status:', {
+    currentPlanStatus,
+    remainUsagePercentage,
+    totalAmount: currentPlanStatus.totalAmount,
+    remainAmount: currentPlanStatus.remainAmount
+  });
+
   useEffect(() => {
     if (shopId) {
       const getCurrentPlanStatus = async () => {
@@ -114,6 +122,18 @@ const TrialProgress = (props) => {
     const totalDuration = TRIAL_PERIOD_DAYS * MILLISECONDS_IN_A_DAY;
     const remainingTime = time - now;
     setRemainingDay(remainingTime < 0 ? 0 : Math.floor(remainingTime / MILLISECONDS_IN_A_DAY));
+
+    // Debug logging
+    console.log('TimerBanner Debug:', {
+      expirationTime,
+      parsedTime: time.toISOString(),
+      currentTime: now.toISOString(),
+      remainingTime,
+      remainUsagePercentage,
+      timeExpired: remainingTime <= 0,
+      usageExpired: remainUsagePercentage <= 0,
+      willExpire: remainingTime <= 0 || remainUsagePercentage <= 0
+    });
 
     if (remainingTime <= 0 || remainUsagePercentage <= 0) {
       setPercentage(0);
