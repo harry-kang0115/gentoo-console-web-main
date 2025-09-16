@@ -23,14 +23,6 @@ export const TimerBanner = (props) => {
   });
   const [remainingUsagePercentage, setRemainingUsagePercentage] = useState(0);
 
-  // Debug logging for plan status
-  console.log('TimerBanner Plan Status:', {
-    currentPlanStatus,
-    remainUsagePercentage,
-    totalAmount: currentPlanStatus.totalAmount,
-    remainAmount: currentPlanStatus.remainAmount
-  });
-
   useEffect(() => {
     if (shopId) {
       const setCurrentUsageAndLimitAndPercentage = async () => {
