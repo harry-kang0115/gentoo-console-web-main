@@ -16,12 +16,16 @@ export const TimerBanner = (props) => {
   const [isHover, setIsHover] = useState(false);
   const [isExp, setIsExp] = useState(false);
   const shopId = sessionStorage.getItem('sid');
+  
   const { planBillingType, planType } = useBillingStore();
   const [currentUsageAndLimit, setCurrentUsageAndLimit] = useState({
     remainingUsageAmount: INITIAL_PLAN_AMOUNT,
     limitAmount: INITIAL_PLAN_AMOUNT,
   });
-  const [remainingUsagePercentage, setRemainingUsagePercentage] = useState(0);
+  const [remainingUsagePercentage, setRemainingUsagePercentage] = useState( currentUsageAndLimit.limitAmount > 0
+    ? (currentUsageAndLimit.remainingUsageAmount / currentUsageAndLimit.limitAmount) * 100
+    : 0);
+  const [isUsageDataLoaded, setIsUsageDataLoaded] = useState(false);
 
   useEffect(() => {
     if (shopId) {
@@ -33,8 +37,11 @@ export const TimerBanner = (props) => {
           setCurrentUsageAndLimit({ remainingUsageAmount, limitAmount });
           const newRemainingUsagePercentage = limitAmount > 0 ? (remainingUsageAmount / limitAmount) * 100 : 0;
           setRemainingUsagePercentage(newRemainingUsagePercentage);
+          setIsUsageDataLoaded(true);
         } catch (error) {
           console.error('Error in getCurrentPlanStatus:', error);
+          // Set loaded to true even on error to prevent indefinite waiting
+          setIsUsageDataLoaded(true);
         }
       };
       
@@ -94,6 +101,7 @@ export const TimerBanner = (props) => {
             <TrialProgress
               setIsExp={setIsExp}
               remainUsagePercentage={remainingUsagePercentage}
+              isUsageDataLoaded={isUsageDataLoaded}
             />
           </div>
         )}
@@ -103,7 +111,7 @@ export const TimerBanner = (props) => {
 };
 
 const TrialProgress = (props) => {
-  const { setIsExp, remainUsagePercentage } = props;
+  const { setIsExp, remainUsagePercentage, isUsageDataLoaded } = props;
   const [percentage, setPercentage] = useState();
   const [remainingDay, setRemainingDay] = useState();
   const expirationTime = sessionStorage.getItem('expirationTime');
@@ -111,6 +119,11 @@ const TrialProgress = (props) => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Don't update expiration status until we have actual usage data
+    if (!isUsageDataLoaded) {
+      return;
+    }
+
     const time = new Date(expirationTime);
     const now = new Date();
     const totalDuration = TRIAL_PERIOD_DAYS * MILLISECONDS_IN_A_DAY;
@@ -127,7 +140,7 @@ const TrialProgress = (props) => {
       sessionStorage.setItem('isExp', false);
       setIsExp(false);
     }
-  }, [remainUsagePercentage]);
+  }, [remainUsagePercentage, isUsageDataLoaded]);
 
   return (
     <>
