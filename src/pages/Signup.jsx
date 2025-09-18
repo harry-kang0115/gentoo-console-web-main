@@ -457,7 +457,7 @@ const SignupButton = (props) => {
         accountObj?.mallId || inputList['signup-input-0'].value,
         accountObj?.shopUserId || inputList['signup-input-0'].value,
         accountObj?.godomallMallId || inputList['signup-input-0'].value,
-        accountObj?.imwebMallId,
+        accountObj?.imwebMallId || inputList['signup-input-0'].value,
       );
       if (res.success) {
         sessionStorage.setItem('ptid', res.partnerId);
