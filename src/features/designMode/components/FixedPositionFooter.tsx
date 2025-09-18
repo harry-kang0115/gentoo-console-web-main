@@ -3,11 +3,13 @@ import agentStyle from '../styles/agentCustom.module.scss';
 
 const FixedPositionFooter = ({
     partnerType,
+    isFirstDeploy,
     deployBtnDisabled,
     processDeployBtnClick,
     t,
 }: {
     partnerType: string;
+    isFirstDeploy: boolean | undefined;
     deployBtnDisabled: boolean;
     processDeployBtnClick: () => void;
     t: (key: string) => string;

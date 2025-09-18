@@ -178,7 +178,7 @@
       "guidelines": "Guidelines",
       "createGuideline": "Create Guideline"
     },
-    "designMode": "Design Mode",
+    "designMode": "Deploy",
     "dashboard": "Dashboard",
     "analytics": {
       "analytics": "Analytics",
@@ -211,7 +211,7 @@
   },
   "topnav": {
     "agentBuilder": "Agent Builder",
-    "designMode": "Design Mode",
+    "designMode": "Deploy",
     "dashboard": "Dashboard",
     "analytics": "Insights",
     "devGuide": "Developer Guide",
@@ -329,6 +329,7 @@
     "horizontal": "X-axis",
     "vertical": "Y-axis",
     "preview": "Preview Button Position",
+    "floatingCustomVisibilityToggleText": "Show button in my store",
     "deploy": "Publish",
     "save": "Save",
     "upgradeToPaid": "Upgrade to Paid and Deploy",

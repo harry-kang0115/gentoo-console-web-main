@@ -10,14 +10,63 @@ export const TopAccodian = (props) => {
     badgeIcon = '',
     ContentComp,
     subText,
-    noticeBannerProps,
+    headerRightCompProps,
     compProps,
   } = props;
+
+  /* 
+  headerRightCompProps: {
+    type: 'none' | 'noticeBanner' | 'toggle',
+    noticeBannerProps: {
+      isVisible: boolean,
+      setIsVisible: (isVisible: boolean) => void,
+      bannerType: 'success' | 'warning' | string,
+      text: string,
+    } | null,
+    toggleProps: {
+      toggleText: string,
+      isActive: boolean,
+      setIsActive: (isActive: boolean) => void,
+    } | null,
+  }
+  */
   const arrowRightUrl = '/img/units/accodian_arrow_right.png';
   const arrowDownUrl = '/img/units/accodian_arrow_down.png';
   const isContentOpen = compProps?.isContentOpen;
   const setIsContentOpen = compProps?.setIsContentOpen;
-  const isNoticeBannerVisible = noticeBannerProps?.isVisible || false;
+  const isNoticeBannerVisible = headerRightCompProps?.noticeBannerProps?.isVisible || false;
+
+  const getHeaderRightCompBasedOnType = () => {
+    switch (headerRightCompProps?.type) {
+      case 'noticeBanner':
+        return (<>
+          {isNoticeBannerVisible && (
+            <NoticeBannerSmall
+              bannerType={headerRightCompProps?.noticeBannerProps?.bannerType}
+              text={headerRightCompProps?.noticeBannerProps?.text}
+            />
+          )}
+        </>);
+      case 'toggle':
+        return (<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'}}>
+          <p className='h9 fc-gray-500'>
+            {headerRightCompProps?.toggleProps?.toggleText}
+          </p>
+          <img 
+            src={headerRightCompProps?.toggleProps?.isActive ? '/img/units/switch-active-on.png' : '/img/units/switch-active-off.png'} 
+            alt='toggle' 
+            width={50}
+            height={30}
+            onClick={() => headerRightCompProps?.toggleProps?.setIsActive(!headerRightCompProps?.toggleProps?.isActive)}
+            style={{ cursor: 'pointer' }}
+          />
+        </div>);
+      case 'none':
+        return null;
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className={unitsStyle.Accodian__Container}>
@@ -49,12 +98,9 @@ export const TopAccodian = (props) => {
           )}
         </div>
         <div className={unitsStyle.Accodian__TopRight}>
-          {isNoticeBannerVisible && (
-            <NoticeBannerSmall
-              bannerType={noticeBannerProps?.bannerType}
-              text={noticeBannerProps?.text}
-            />
-          )}
+          {
+            getHeaderRightCompBasedOnType()
+          }
           {
             isFoldable && <>
             <div className='spacing-32' />
@@ -71,7 +117,10 @@ export const TopAccodian = (props) => {
       </div>
       {(!isFoldable || isContentOpen) && (
         <div className={unitsStyle.Accodian__BottomWrapper}>
-          <ContentComp compProps={compProps} noticeBannerProps={noticeBannerProps} />
+          <ContentComp 
+            compProps={compProps} 
+            accodianHeaderRightCompProps={headerRightCompProps} 
+          />
         </div>
       )}
     </div>

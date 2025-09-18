@@ -81,24 +81,3 @@ export type DeployConfirmModalType =
     'designMode.deployConfirmModal.pttCafe24.free' | 
     'designMode.deployConfirmModal.pttGentoo.paid' | 
     'designMode.deployConfirmModal.pttGentoo.free';
-
-export interface FloatingCustomContainerProps {
-    initSettings: ChatbotInitSettings;
-    updateSetting: UpdateSettingFn;
-    avatarList: Avatar[];
-    selectedAvatarId: string;
-  }
-
-export interface FloatingCustomProps {
-    isMobile: boolean;
-    setIsMobile: Dispatch<SetStateAction<boolean>>;
-    fbPos: FloatingButtonPosition;
-    mobileFbPos: FloatingButtonPosition;
-    deployedPositions: FloatingButtonPosition[];
-    setFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
-    setMobileFbPos: Dispatch<SetStateAction<FloatingButtonPosition>>;
-    openDeployPreviewWindow: () => void;
-    avatarList: Avatar[];
-    selectedAvatarId: string;
-    t: (key: string) => string;
-}

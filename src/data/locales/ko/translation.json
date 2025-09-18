@@ -174,7 +174,7 @@
       "guidelines": "가이드라인 목록",
       "createGuideline": "가이드라인 작성"
     },
-    "designMode": "디자인 모드",
+    "designMode": "배포",
     "dashboard": "대시보드",
     "analytics": {
       "analytics": "분석",
@@ -207,7 +207,7 @@
   },
   "topnav": {
     "agentBuilder": "에이전트 빌더",
-    "designMode": "디자인 모드",
+    "designMode": "배포",
     "dashboard": "대시보드",
     "analytics": "분석",
     "devGuide": "개발 가이드",
@@ -325,6 +325,7 @@
     "horizontal": "가로",
     "vertical": "세로",
     "preview": "위치 미리보기",
+    "floatingCustomVisibilityToggleText": "내 쇼핑몰에 버튼 노출하기",
     "deploy": "배포하기",
     "save": "저장하기",
     "upgradeToPaid": "유료 전환하고 배포하기",
