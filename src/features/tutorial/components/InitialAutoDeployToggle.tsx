@@ -1,7 +1,7 @@
 import IconCheck from "@/components/Units/IconCheck";
 import { updateShopInfo } from "@/apis/api/shop/api";
 import { usePartnerStore } from "@/shared/store/partnerStore";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePostHogTracking } from "@/hooks/usePostHogTracking";
 
 interface InitialAutoDeployToggleProps {
@@ -15,20 +15,30 @@ export const InitialAutoDeployToggle = (props: InitialAutoDeployToggleProps) => 
   const [isEnabledInitialAutoDeploy, setIsEnabledInitialAutoDeploy] = useState(isInitialAutoDeploy);
   const { trackEvent } = usePostHogTracking();
 
+  useEffect(() => {
+    setIsEnabledInitialAutoDeploy(isInitialAutoDeploy);
+  }, [isInitialAutoDeploy]);
+
   const handleToggleClick = async () => {
     if (isDeployed) {
       return;
     }
-    const paramsToUpdate = !isEnabledInitialAutoDeploy
+    const originalValue = isEnabledInitialAutoDeploy;
+    const paramsToUpdate = !originalValue;
 
     setIsEnabledInitialAutoDeploy(paramsToUpdate);
-    if (shopId) {
-      await updateShopInfo(shopId as string, { isInitialAutoDeploy: paramsToUpdate });
+
+    try {
+      if (shopId) {
+        await updateShopInfo(shopId as string, { isInitialAutoDeploy: paramsToUpdate });
+      }
+      trackEvent("tutorial_auto_deploy_toggle", {
+        before: originalValue,
+        after: paramsToUpdate,
+      });
+    } catch (error) {
+      setIsEnabledInitialAutoDeploy(originalValue);
     }
-    trackEvent("tutorial_auto_deploy_toggle", {
-      before: isEnabledInitialAutoDeploy,
-      after: paramsToUpdate,
-    });
   };
 
   return (
