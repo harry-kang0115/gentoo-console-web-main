@@ -14,7 +14,7 @@ const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, pro
   const navigate = useNavigate();
   const { trackEvent, TRACKING_EVENTS } = usePostHogTracking();
   const [isAgreePrivacyPolicy, setIsAgreePrivacyPolicy] = useState(true);
-  const [isAgreeInitialAutoDeploy, setIsAgreeInitialAutoDeploy] = useState(true);
+  // const [isAgreeInitialAutoDeploy, setIsAgreeInitialAutoDeploy] = useState(true);
   const [alternativeEmail, setAlternativeEmail] = useState({
     isRequired: false,
     value: '',
@@ -29,12 +29,12 @@ const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, pro
     setIsAgreePrivacyPolicy(valueToChange);
     trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { valueToChange });
   };
-  const handleInitialAutoDeploy = () => {
-    const valueToChange = !isAgreeInitialAutoDeploy;
-    setSignupUser((prev) => ({ ...prev, isInitialAutoDeploy: valueToChange }));
-    setIsAgreeInitialAutoDeploy(valueToChange);
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_auto_deploy_toggle`, { valueToChange });
-  };
+  // const handleInitialAutoDeploy = () => {
+  //   const valueToChange = !isAgreeInitialAutoDeploy;
+  //   setSignupUser((prev) => ({ ...prev, isInitialAutoDeploy: valueToChange }));
+  //   setIsAgreeInitialAutoDeploy(valueToChange);
+  //   trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_auto_deploy_toggle`, { valueToChange });
+  // };
 
   const handleSignupConfirm = async () => {
     if (!isAgreePrivacyPolicy) {
@@ -144,7 +144,7 @@ const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, pro
               {t('signupV2.requiredStep.privacyRequired')}
             </p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          {/* <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             <div className={signupStyle.SignupV2__Checkbox}>
               <IconCheckCircle
                 onClick={handleInitialAutoDeploy}
@@ -155,7 +155,7 @@ const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, pro
             <p className='h10 fc-gray-700'>
               {t('signupV2.requiredStep.autoDeployConsent')}
             </p>
-          </div>
+          </div> */}
         </div>
         {alternativeEmail.isRequired && (
           <>
