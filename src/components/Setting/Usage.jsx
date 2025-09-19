@@ -48,14 +48,16 @@ const Usage = () => {
   useEffect(() => {
     getUsagePeriodList(shopId)
       .then((response) => {
-        const usagePeriodList = response.data?.list?.map((item, idx) => {
-          return {
-            idx: idx,
-            visibleText: `${item.startDate.split('T')[0].split('-').join('/')} - ${item.endDate.split('T')[0].split('-').join('/')}`,
-            startDate: item.startDate,
-            endDate: item.endDate,
-          }
-        }) || [];
+        const usagePeriodList = response.data?.list
+          ?.sort((a, b) => new Date(b.endDate) - new Date(a.endDate))
+          ?.map((item, idx) => {
+            return {
+              idx: idx,
+              visibleText: `${item.startDate.split('T')[0].split('-').join('/')} - ${item.endDate.split('T')[0].split('-').join('/')}`,
+              startDate: item.startDate,
+              endDate: item.endDate,
+            }
+          }) || [];
         setUsagePeriodList(usagePeriodList);
         setSelectedPeriodIdx(0);
         return usagePeriodList;
