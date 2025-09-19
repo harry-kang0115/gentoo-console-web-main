@@ -130,9 +130,8 @@ export const TutorialContainer = () => {
   }, [dotLottieRef]);
 
   useEffect(() => {
-    // 마운트시마다 최신 파트너 정보로 storeInitData 업데이트
     refetchPartnerInfo();
-  });
+  }, []);
 
   const dotLottieRefCallback = (dotLottie: any) => {
     setDotLottieRef(dotLottie);
