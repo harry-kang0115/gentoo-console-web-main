@@ -117,7 +117,7 @@ export const StepList = ({
         ))}
       </div>
       <div className={style.Tutorial__View}>
-        {clickedStepId === 1 && (
+        {clickedStepId === 1 && shopInfo?.shopId && isInitialAutoDeploy !== undefined && (
           <InitialAutoDeployToggle shopId={shopInfo?.shopId as string} isInitialAutoDeploy={isInitialAutoDeploy as boolean} />
         )}
         <div
