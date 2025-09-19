@@ -219,9 +219,11 @@ export const AgentBuilder = () => {
     }
     setIsAdminMode(mode === 'admin');
 
-    // 페이지 뷰 트래킹
-    trackPageView('agent_builder', { mode });
-  }, [mode, trackPageView]);
+  }, [mode]);
+
+  useEffect(() => {
+    trackPageView('agent_builder');
+  }, [trackPageView]);
 
   useEffect(() => {
     window.addEventListener('message', (e) => {

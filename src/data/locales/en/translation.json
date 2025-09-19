@@ -749,7 +749,8 @@
       "emailFormatError": "Please enter a valid email address",
       "continueButton": "Continue",
       "loadingButton": "Signing up...",
-      "signupLog": "Signup"
+      "signupLog": "Signup",
+      "autoDeployConsent": "Agree to auto-deployment after data training (Optional)"
     },
     "optionalStep": {
       "title1": "We'll notify you when your AI agent is ready.",
