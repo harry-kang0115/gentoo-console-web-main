@@ -146,6 +146,7 @@ const SignupV2 = () => {
         <RequiredSignupStep
           mallId={provider === 'cafe24' ? mallId : godomallMallId}
           signupUser={signupUser}
+          setSignupUser={setSignupUser}
           onContinue={handleClickNextStep}
           provider={provider}
           partnerIdRef={partnerIdRef}

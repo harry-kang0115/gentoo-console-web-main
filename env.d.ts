@@ -64,6 +64,7 @@ interface ImportMetaEnv {
     readonly VITE_ANALYTICS_ENDPOINT_V1: string;
     readonly VITE_ANALYTICS_ENDPOINT_V2: string;
     readonly VITE_API_CHAT_BASE_URL: string;
+    readonly VITE_API_CONSOLE_BASE_URL: string;
     readonly VITE_API_MAIN_BASE_URL: string;
     readonly VITE_AUTH_ENDPOINT: string;
     readonly VITE_BILLING_ENDPOINT: string;
@@ -88,6 +89,7 @@ interface ImportMetaEnv {
     readonly VITE_SHOPIFY_ADMIN_TOKEN_ENDPOINT: string;
     readonly VITE_SHOPIFY_THEME_ENDPOINT: string;
     readonly VITE_SHOP_ENDPOINT: string;
+    readonly VITE_SHOP_ENDPOINT_V1: string;
     readonly VITE_SIGNUP_ALL_ENDPOINT: string;
     readonly VITE_SIGNUP_ENDPOINT: string;
     readonly VITE_TOSS_PAYMENT_TEST_ANNUAL_BILLING_CLIENT_KEY: string;
