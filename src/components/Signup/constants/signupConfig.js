@@ -12,7 +12,7 @@ export const INITIAL_SIGNUP_USER = {
   tosVersion: '',
   tosAgree: true,
   isTest: false,
-  isInitialAutoDeploy: true,
+  // isInitialAutoDeploy: true,
 };
 
 export const EMAIL_REGEX = /^[a-zA-Z0-9+\-_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
