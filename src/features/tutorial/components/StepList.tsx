@@ -1,5 +1,5 @@
 import { DefaultButton } from "@/components/Units/Button";
-// import { InitialAutoDeployToggle } from "@/features/tutorial/components/InitialAutoDeployToggle";
+import { InitialAutoDeployToggle } from "@/features/tutorial/components/InitialAutoDeployToggle";
 import style from '@/style/tutorial.module.scss';
 import { useTranslation, Trans } from "react-i18next";
 import { getStepsByPartner } from "../utils/tutorialHelpers";
@@ -117,9 +117,9 @@ export const StepList = ({
         ))}
       </div>
       <div className={style.Tutorial__View}>
-        {/* {clickedStepId === 1 && shopInfo?.shopId && isInitialAutoDeploy !== undefined && (
+        {clickedStepId === 1 && shopInfo?.shopId && isInitialAutoDeploy !== undefined && (
           <InitialAutoDeployToggle shopId={shopInfo?.shopId as string} isInitialAutoDeploy={isInitialAutoDeploy as boolean} />
-        )} */}
+        )}
         <div
           className={`${style[`Tutorial__View__ImageContainer__${t(clickedStepData?.imgSrc as string).split('-')[1]}`]}`}
         >
