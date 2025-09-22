@@ -15,7 +15,7 @@ export const postRequestBillingCustomerKey = async (shopId) => {
     );
     return response; */
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT_DEPRECATED}/customer-key`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/customer-key`,
       {
         shopId: shopId,
       },
@@ -48,7 +48,7 @@ export const postRequestBillingKey = async (shopId, authKey, customerKey, billin
     );
     return response; */
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT_DEPRECATED}/billing-key`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key`,
       {
         shopId: shopId,
         authKey: authKey,
@@ -88,7 +88,7 @@ export const postRequestOrder = async (
     );
     return response; */
     const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT_DEPRECATED}/order`,
+      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order`,
       {
         shopId,
         planType,
