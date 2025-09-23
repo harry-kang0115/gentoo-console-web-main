@@ -70,6 +70,7 @@ const Plans = () => {
     isError: false,
   });
   const [changePlanOnly, setChangePlanOnly] = useState(initialChangePlanOnly);
+  const [hasBillingKey, setHasBillingKey] = useState(false);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const planAuthKey = sessionStorage.getItem('planAuthKey') || null;
   const [plansForDisplay, setPlansForDisplay] = useState([]);
@@ -180,6 +181,28 @@ const Plans = () => {
       });
   }
 
+  const handleSetErrorToastMessage = (errorCode) => {
+    if (!errorCode) {
+      setErrorToastMessage('general.toast.fallbackError');
+      return;
+    }
+
+    switch (errorCode) {
+      case forbiddenErrorCode.paymentAnnualChange.code:
+        setErrorToastMessage(forbiddenErrorCode.paymentAnnualChange.message);
+        break;
+      case forbiddenErrorCode.paymentRefund.code:
+        setErrorToastMessage(forbiddenErrorCode.paymentRefund.message);
+        break;
+      case notFoundErrorCode.plan.code:
+        setErrorToastMessage(notFoundErrorCode.plan.message);
+        break;
+      default:
+        setErrorToastMessage('general.toast.fallbackError');
+        break;
+    }
+  }
+
   const handleMonthlyViewToggle = () => {
     if (planBillingType === 'ANNUAL') {
       setIsMonthlyView(false);
@@ -202,7 +225,58 @@ const Plans = () => {
     ) {
       return;
     }
-    const hasBillingKey = planBillingType === viewBillingType;
+
+    const clickedSameBillingType = planBillingType === viewBillingType;
+
+    if (clickedSameBillingType) {
+      try {
+        const planChangeCalculationResponse = await getPlanChangeCalculation(
+          shopId,
+          clickedPlan.name.replace(' ', '_').toUpperCase(),
+          viewBillingType,
+        );
+        const planChangeCalculation = planChangeCalculationResponse.data;
+        
+        const isInstantRefund = !planChangeCalculation.isDelayed;
+        setHasBillingKey(planChangeCalculation.hasBillingKey);
+
+        setIsConfirmModalOpen(true);
+        setChangePlanOnly({
+          clickedPlan: {
+            planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+            billingType: viewBillingType,
+          },
+          isInstantRefund,
+          refundAmount: planChangeCalculation?.amount ?? 0,
+          nextPaymentDate: planChangeCalculation?.nextPaymentDate,
+        });
+        if (!hasBillingKey) {
+          sessionStorage.setItem(
+            'clickedCtaInfo',
+            JSON.stringify({
+              planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+              billingType: viewBillingType,
+            }),
+          );
+          setSearchParams({}, { replace: true });
+        } 
+      } catch (error) {
+        const errorCode = error?.response?.data?.code || null;
+        handleSetErrorToastMessage(errorCode);
+        setIsErrorToastVisible(true);
+      }
+    } else {
+      sessionStorage.setItem(
+        'clickedCtaInfo',
+        JSON.stringify({
+          planType: clickedPlan.name.replace(' ', '_').toUpperCase(),
+          billingType: viewBillingType,
+        }),
+      );
+      setSearchParams({}, { replace: true });
+      requestTossBillingAuth();
+    }
+    /* const hasBillingKey = planBillingType === viewBillingType;
     if (hasBillingKey) {
       try {
         const planChangeCalculationResponse = await getPlanChangeCalculation(
@@ -238,7 +312,7 @@ const Plans = () => {
       );
       setSearchParams({}, { replace: true });
       requestTossBillingAuth();
-    }
+    } */
   };
 
   const handleChangePlanOnlySubmit = async () => {
@@ -275,28 +349,6 @@ const Plans = () => {
       setIsErrorToastVisible(true);
     }
   };
-
-  const handleSetErrorToastMessage = (errorCode) => {
-    if (!errorCode) {
-      setErrorToastMessage('general.toast.fallbackError');
-      return;
-    }
-
-    switch (errorCode) {
-      case forbiddenErrorCode.paymentAnnualChange.code:
-        setErrorToastMessage(forbiddenErrorCode.paymentAnnualChange.message);
-        break;
-      case forbiddenErrorCode.paymentRefund.code:
-        setErrorToastMessage(forbiddenErrorCode.paymentRefund.message);
-        break;
-      case notFoundErrorCode.plan.code:
-        setErrorToastMessage(notFoundErrorCode.plan.message);
-        break;
-      default:
-        setErrorToastMessage('general.toast.fallbackError');
-        break;
-    }
-  }
 
   if (isChangePlanStatus.isLoading) {
     return (
@@ -338,6 +390,10 @@ const Plans = () => {
                 })
           }
           submitFunc={() => {
+            if ((planBillingType === viewBillingType) && !hasBillingKey) {
+              requestTossBillingAuth();
+              return;
+            }
             handleChangePlanOnlySubmit();
           }}
           cancelFunc={() => setIsConfirmModalOpen(false)}
