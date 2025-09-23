@@ -4,23 +4,13 @@ import { is4xxError } from '../../services/create/utils';
 
 export const postRequestBillingCustomerKey = async (shopId) => {
   try {
-    /* const response = await axios.post(
+    const response = await axios.post(
       `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/customer-key`,
       {},
       {
         headers: {
           Authorization: `Bearer ${shopId}`,
         }
-      },
-    );
-    return response; */
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/customer-key`,
-      {
-        shopId: shopId,
-      },
-      {
-        headers: {},
       },
     );
     return response;
@@ -33,7 +23,7 @@ export const postRequestBillingCustomerKey = async (shopId) => {
 
 export const postRequestBillingKey = async (shopId, authKey, customerKey, billingType) => {
   try {
-    /* const response = await axios.post(
+    const response = await axios.post(
       `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/billing-key`,
       {
         authKey: authKey,
@@ -44,19 +34,6 @@ export const postRequestBillingKey = async (shopId, authKey, customerKey, billin
         headers: {
           Authorization: `Bearer ${shopId}`,
         },
-      },
-    );
-    return response; */
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/billing-key`,
-      {
-        shopId: shopId,
-        authKey: authKey,
-        customerKey: customerKey,
-        billingCycle: billingType,
-      },
-      {
-        headers: {},
       },
     );
     return response;
@@ -73,7 +50,7 @@ export const postRequestOrder = async (
   ignoreRefundableAmount = false,
 ) => {
   try {
-    /* const response = await axios.post(
+    const response = await axios.post(
       `${import.meta.env.VITE_API_CONSOLE_BASE_URL}${import.meta.env.VITE_PAYMENT_ENDPOINT}/billing/order`,
       {
         planType,
@@ -84,16 +61,6 @@ export const postRequestOrder = async (
         headers: {
           Authorization: `Bearer ${shopId}`,
         },
-      },
-    );
-    return response; */
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_BILLING_ENDPOINT}/order`,
-      {
-        shopId,
-        planType,
-        billingCycle,
-        ignoreRefundableAmount,
       },
     );
     return response;
