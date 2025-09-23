@@ -27,13 +27,13 @@ const RequiredSignupStep = ({ mallId, signupUser, setSignupUser, onContinue, pro
     const valueToChange = !isAgreePrivacyPolicy;
     setSignupUser((prev) => ({ ...prev, tosAgree: valueToChange }));
     setIsAgreePrivacyPolicy(valueToChange);
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { isAgreePrivacyPolicy });
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_privacy_toggle`, { valueToChange });
   };
   const handleInitialAutoDeploy = () => {
     const valueToChange = !isAgreeInitialAutoDeploy;
     setSignupUser((prev) => ({ ...prev, isInitialAutoDeploy: valueToChange }));
     setIsAgreeInitialAutoDeploy(valueToChange);
-    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_auto_deploy_toggle`, { isAgreeInitialAutoDeploy });
+    trackEvent?.(`${TRACKING_EVENTS.user.SIGNUP_V2}_auto_deploy_toggle`, { valueToChange });
   };
 
   const handleSignupConfirm = async () => {
