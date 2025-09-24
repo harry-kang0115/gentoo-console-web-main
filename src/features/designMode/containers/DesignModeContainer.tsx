@@ -301,6 +301,36 @@ export const DesignModeContainer = () => {
           return t(`${deployConfirmModalType}.subTextBeforeFirstPreview`);
         }
     };
+
+    const getSDKInstallInfoSection = () => {
+        return (
+        <div className={designModeStyle.Modal__YellowInfoSection}>
+            <img 
+                src='/img/units/icon-exclamation-mark-yellow.png' 
+                alt='warning' 
+                width={24} 
+            />
+            <div className='flexcol'>
+                <p className='h6 fc-gray-700'>
+                    {t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionTitle')}
+                </p>
+                <div className='spacing-4' />
+                <li className='h10 fc-gray-700' style={{ listStyle: 'disc', marginLeft: '16px' }}>
+                    {t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionSubText')} <br />
+                    <a 
+                        href='https://gentoo.gitbook.io/gentoo/self-hosted/sdk-javascript/init' 
+                        target='_blank' 
+                        rel='noopener noreferrer'
+                        className='h9'
+                        style={{ color: '#154CCA'}}
+                    >
+                        [{t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionLinkText')}]
+                    </a>
+                </li>
+            </div>
+        </div>
+        )
+    }
  
     // ------- useEffect -------
 
@@ -457,6 +487,11 @@ export const DesignModeContainer = () => {
                             setIsModalVisible={setIsDeployConfirmModalVisible}
                             confirmText={t(`${deployConfirmModalType}.confirmText`)}
                             cancelText={t(`${deployConfirmModalType}.cancelText`)}
+                            infoSection={
+                                deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.paid' ? 
+                                    getSDKInstallInfoSection() : 
+                                    null
+                            }
                         />
                     </div>
                 </div>

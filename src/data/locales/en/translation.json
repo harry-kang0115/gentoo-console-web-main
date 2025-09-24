@@ -178,7 +178,7 @@
       "guidelines": "Guidelines",
       "createGuideline": "Create Guideline"
     },
-    "designMode": "Deploy",
+    "designMode": "Gentoo Deploy & Settings",
     "dashboard": "Dashboard",
     "analytics": {
       "analytics": "Analytics",
@@ -332,22 +332,22 @@
     "floatingCustomVisibilityToggleText": "Show button in my store",
     "deploy": "Publish",
     "save": "Save",
+    "applyOnShop": "Apply on My Store",
     "upgradeToPaid": "Upgrade to Paid and Deploy",
     "deployConfirmModal": {
-      "title": "To deploy changes to your store, you need to install the SDK. Have you completed the installation?",
-      "subText": "If you don't apply the changes, your work will not be saved. If you need to install the SDK, please refer to the guide.",
-      "confirmText": "Yes, deploy",
-      "cancelText": "No, go to installation guide",
       "pttGentoo": {
         "paid": {
-          "title": "Save changes to your store?",
-          "subText": "Changes will be saved, but will not be applied to your store if the SDK is not installed. If the SDK is installed, the changes will be applied to your store immediately.",
-          "confirmText": "Yes, save",
+          "title": "Apply changes to your store?",
+          "subText": "Changes will be applied to your store when you click [Yes, apply].",
+          "infoSectionTitle": "Wait, is Gentoo SDK installed?",
+          "infoSectionSubText": "If SDK is not installed, changes will not be applied to your store.",
+          "infoSectionLinkText": "Installation Guide",
+          "confirmText": "Yes, apply",
           "cancelText": "No"
         },
         "free": {
-          "title": "Upgrade to paid plan to save changes",
-          "subText": "Your customization can be saved after upgrading to a paid plan. Would you like to upgrade your plan now?",
+          "title": "Upgrade to paid plan to apply changes",
+          "subText": "Your customization can be applied after upgrading to a paid plan. Would you like to upgrade your plan now?",
           "confirmText": "Yes, upgrade",
           "cancelText": "No"
         }
@@ -357,14 +357,14 @@
           "title": "Apply changes to your store?",
           "titleBeforeFinalPreview": "⚠️ Full product learning is not yet complete.",
           "subText": "If you don't apply the changes, your work will not be saved.",
-          "subTextBeforeFinalPreview": "Currently, Gentoo has only trained on the specific category {{categoryName}}. If you deploy now, some questions may receive inaccurate or incomplete answers.",
-          "subTextBeforeFirstPreview": "Gentoo is still training, so its answers may not be complete yet. Would you like to deploy in this state? Training will continue even after deployment.",
-          "confirmText": "Yes, deploy",
+          "subTextBeforeFinalPreview": "Currently, Gentoo has only trained on the specific category {{categoryName}}. If you apply now, some questions may receive inaccurate or incomplete answers.",
+          "subTextBeforeFirstPreview": "Gentoo is still training, so its answers may not be complete yet. Would you like to apply in this state? Training will continue even after deployment.",
+          "confirmText": "Yes, apply",
           "cancelText": "No"
         },
         "free": {
           "title": "Upgrade to paid plan to apply changes to your store",
-          "subText": "Your customization can be saved and deployed after upgrading to a paid plan. Would you like to upgrade your plan now?",
+          "subText": "Your customization can be applied after upgrading to a paid plan. Would you like to upgrade your plan now?",
           "confirmText": "Yes, upgrade",
           "cancelText": "No"
         }

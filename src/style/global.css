@@ -418,6 +418,7 @@ ul, ol {
 }
 
 .flexcol {
+  display: flex;
   flex-direction: column;
 }
 
