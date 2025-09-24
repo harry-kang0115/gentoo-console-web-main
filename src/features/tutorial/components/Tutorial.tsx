@@ -8,32 +8,32 @@ import { usePostHogTracking } from '@/hooks/usePostHogTracking';
 import { StepList } from './StepList';
 
 const Tutorial = ({
-    tutorialStatus,
-    partnerType,
-    partnerId,
-    shopUrl,
-    shopifyTheme,
-    currentStepId,
-    progressBarStatus,
-    completedStepIds,
-    clickedStepId,
-    setClickedStepId,
-    clickedStepData,
-    exploreButtonDisabled,
-    isSkipButtonVisible,
-    isUpdateAnimationVisible,
-    isToastVisible,
-    setIsToastVisible,
-    updateTutorialStatusMutation,
-    navigate,
-    dotLottieRefCallback,
+  tutorialStatus,
+  partnerType,
+  partnerId,
+  shopUrl,
+  shopifyTheme,
+  currentStepId,
+  progressBarStatus,
+  completedStepIds,
+  clickedStepId,
+  setClickedStepId,
+  clickedStepData,
+  exploreButtonDisabled,
+  isSkipButtonVisible,
+  isUpdateAnimationVisible,
+  isToastVisible,
+  setIsToastVisible,
+  updateTutorialStatusMutation,
+  navigate,
+  dotLottieRefCallback,
 }: any) => {
   const { t } = useTranslation();
   const { trackPageView } = usePostHogTracking();
-  
+
   useEffect(() => {
     trackPageView?.('tutorial');
-}, [trackPageView]);
+  }, [trackPageView]);
 
   return (
     <>
@@ -89,16 +89,16 @@ const Tutorial = ({
           />
         </div>
       )
-    }
-    {isToastVisible && (
-      <Toast
-        status={'warning'}
-        message={t('general.toast.trainingError')}
-        isLinkable={false}
-        isVisible={isToastVisible}
-        setIsVisible={setIsToastVisible}
-      />
-    )}
+      }
+      {isToastVisible && (
+        <Toast
+          status={'warning'}
+          message={t('general.toast.trainingError')}
+          isLinkable={false}
+          isVisible={isToastVisible}
+          setIsVisible={setIsToastVisible}
+        />
+      )}
     </>
   );
 };
