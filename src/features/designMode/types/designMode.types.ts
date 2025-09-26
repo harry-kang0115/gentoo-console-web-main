@@ -73,6 +73,7 @@ export type ChatbotInitSettings = {
     position: FloatingButtonPosition;
     mobilePosition: FloatingButtonPosition;
     avatar: Avatar;
+    isFloatingVisible: boolean;
 } | null;
 
 export type DeployConfirmModalType = 

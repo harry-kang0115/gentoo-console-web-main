@@ -387,6 +387,8 @@ export const DesignModeContainer = () => {
             updateSetting('position', initSettings.position, true);   
             updateSetting('mobilePosition', initSettings.mobilePosition, true);
             updateSetting('avatar', initSettings.avatar, true);
+            updateSetting('isFloatingVisible', initSettings.isFloatingVisible, true);
+            setIsFloatingButtonVisibilityToggleActive(initSettings.isFloatingVisible);
         } else {
             updateSetting('profileImg', chatbotInfo.profileImg, true);
             updateSetting('name', chatbotInfo.name, true);
@@ -398,6 +400,8 @@ export const DesignModeContainer = () => {
             updateSetting('position', chatbotInfo.position, true);
             updateSetting('mobilePosition', chatbotInfo.mobilePosition, true);
             updateSetting('avatar', chatbotInfo.avatar, true);
+            updateSetting('isFloatingVisible', chatbotInfo.isFloatingVisible || chatBotInitSettings.isFloatingVisible, true);    // BE not ready
+            setIsFloatingButtonVisibilityToggleActive(chatbotInfo.isFloatingVisible || chatBotInitSettings.isFloatingVisible);
         }
     }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
@@ -440,7 +444,10 @@ export const DesignModeContainer = () => {
         toggleProps: {
             toggleText: t('designMode.floatingCustomVisibilityToggleText'),
             isActive: isFloatingButtonVisibilityToggleActive,
-            setIsActive: setIsFloatingButtonVisibilityToggleActive,
+            setIsActive: (isActive: boolean) => {
+                setIsFloatingButtonVisibilityToggleActive(isActive);
+                updateSetting('isFloatingVisible', isActive);
+            },
         },
     };
     
