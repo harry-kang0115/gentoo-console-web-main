@@ -7,10 +7,11 @@ import { usePostHogTracking } from "@/hooks/usePostHogTracking";
 interface InitialAutoDeployToggleProps {
   shopId: string;
   isInitialAutoDeploy: boolean;
+  isTrainingCompleted: boolean;
 }
 
 export const InitialAutoDeployToggle = (props: InitialAutoDeployToggleProps) => {
-  const { shopId, isInitialAutoDeploy } = props;
+  const { shopId, isInitialAutoDeploy, isTrainingCompleted } = props;
   const isDeployed = usePartnerStore(state => state.isDeployed);
   const [isEnabledInitialAutoDeploy, setIsEnabledInitialAutoDeploy] = useState(isInitialAutoDeploy);
   const { trackEvent } = usePostHogTracking();
@@ -18,6 +19,10 @@ export const InitialAutoDeployToggle = (props: InitialAutoDeployToggleProps) => 
   useEffect(() => {
     setIsEnabledInitialAutoDeploy(isInitialAutoDeploy);
   }, [isInitialAutoDeploy]);
+
+  if (isTrainingCompleted && !isInitialAutoDeploy) {
+    return null;
+  }
 
   const handleToggleClick = async () => {
     if (isDeployed) {

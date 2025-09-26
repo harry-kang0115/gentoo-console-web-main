@@ -15,12 +15,12 @@ import Tutorial from '../components/Tutorial';
 import { TUTORIAL_PARTNER_TYPES } from '../constants/tutorialConfig';
 
 export const TutorialContainer = () => {
-  const { partnerType, partnerId, shopUrl } = usePartnerStore();
+  const { partnerType, partnerId, shopUrl, isDeployed } = usePartnerStore();
   const { refetch: refetchPartnerInfo } = usePartnerInfoQuery();
   const { completedStepIds, setCompletedStepIds, currentStepId, setCurrentStepId, progressBarStatus, setProgressBarStatus } = useTutorialStore();
   const { clickedStepId, setClickedStepId, clickedStepData, setClickedStepData, exploreButtonDisabled, setExploreButtonDisabled, isSkipButtonVisible, setIsSkipButtonVisible, isUpdateAnimationVisible, setIsUpdateAnimationVisible, isToastVisible, setIsToastVisible } = useTutorialUIStore();
 
-  const { tutorialStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(
+  const { tutorialStatus, refetchTrainingStatus, trainingStatus, shopifyTheme, isLoading, isError } = useTutorialData(
     partnerId,
     partnerType,
   );
@@ -54,6 +54,12 @@ export const TutorialContainer = () => {
       }
     }
   }, [trainingStatus]);
+
+  useEffect(() => {
+    if (isDeployed) {
+      refetchTrainingStatus();
+    }
+  }, [isDeployed]);
 
   useEffect(() => {
     if (isToastVisible) {
