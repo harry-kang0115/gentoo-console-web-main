@@ -69,4 +69,5 @@ export const chatBotInitSettings = {
     ownerShopId: null,
     type: 'GENTOO',
   },
+  isFloatingVisible: true,
 };

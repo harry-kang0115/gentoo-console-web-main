@@ -86,11 +86,16 @@
   height: 51px;
   align-items: flex-end;
 }
-.FloatingCustom__FbPos__ButtonSettingWrap {
+.FloatingCustom__FbPos__ButtonSettingWrap, .FloatingCustom__FbPos__ButtonSettingWrap__disabled, .FloatingCustom__FbPos__ButtonSettingWrap__default {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   flex: 1 0 0;
+}
+.FloatingCustom__FbPos__ButtonSettingWrap__disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
 }
 .FloatingCustom__FbPos__TabGroup {
   display: flex;

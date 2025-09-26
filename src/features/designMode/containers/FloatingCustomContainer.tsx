@@ -1,15 +1,21 @@
 import { useState, useEffect } from 'react';
 import { FloatingCustom } from '../components/FloatingCustom';
 import { useTranslation } from 'react-i18next';
-import type { FloatingButtonPosition, FloatingCustomContainerProps } from '@/features/designMode/types/designMode.types';
+import type { FloatingButtonPosition } from '@/features/designMode/types/designMode.types';
 
-export const FloatingCustomContainer = (props: { compProps: FloatingCustomContainerProps }) => {
+export const FloatingCustomContainer = (props: any) => {
+  const {
+    compProps,
+    accodianHeaderRightCompProps,
+  } = props;
+
   const {
     initSettings,
     updateSetting,
     avatarList,
     selectedAvatarId,
-  } = props.compProps;
+  } = compProps;
+  const isFloatingButtonVisiblityToggleActive = accodianHeaderRightCompProps?.toggleProps?.isActive;
 
   const { t } = useTranslation();
 
@@ -78,6 +84,7 @@ export const FloatingCustomContainer = (props: { compProps: FloatingCustomContai
         openDeployPreviewWindow={openDeployPreviewWindow}
         avatarList={avatarList}
         selectedAvatarId={selectedAvatarId}
+        isFloatingButtonVisiblityToggleActive={isFloatingButtonVisiblityToggleActive}
         t={t}
     />
   )
