@@ -173,6 +173,7 @@ export function useTutorialData(partnerId, partnerType) {
   return {
     tutorialStatus: tutorialQuery.data,
     trainingStatus: trainingQuery.data,
+    refetchTrainingStatus: trainingQuery.refetch,
     shopifyTheme: shopifyThemeQuery.data,
     isLoading: tutorialQuery.isLoading || 
                trainingQuery.isLoading ||
