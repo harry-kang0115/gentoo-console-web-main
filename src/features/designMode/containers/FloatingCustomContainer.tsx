@@ -44,11 +44,20 @@ export const FloatingCustomContainer = (props: any) => {
   const [deployedPositions, setDeployedPositions] = useState<FloatingButtonPosition[]>([fbPos, mobileFbPos]);
 
   useEffect(() => {
+    if (!initSettings?.position || Object.keys(initSettings.position).length === 0) {
+      updateSetting('position', fbPos, true);
+    } else {
+      updateSetting('position', fbPos);
+    }
     updateSetting('position', fbPos);
   }, [fbPos]);
 
   useEffect(() => {
-    updateSetting('mobilePosition', mobileFbPos);
+    if (!initSettings?.mobilePosition || Object.keys(initSettings.mobilePosition).length === 0) {
+      updateSetting('mobilePosition', mobileFbPos, true);
+    } else {
+      updateSetting('mobilePosition', mobileFbPos);
+    }
   }, [mobileFbPos]);
 
   const openDeployPreviewWindow = () => {
