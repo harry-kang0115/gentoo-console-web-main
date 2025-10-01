@@ -27,6 +27,7 @@ export const StepList = ({
   const tutorialData = getStepsByPartner(partnerType);
   const { data: shopInfo } = useShopInfoQuery();
   const isInitialAutoDeploy = shopInfo?.isInitialAutoDeploy;
+  const isTrainingCompleted = tutorialStatus?.steps[0].status === 'completed';
 
   return (
     <div className={style.Tutorial__Board}>
@@ -118,7 +119,7 @@ export const StepList = ({
       </div>
       <div className={style.Tutorial__View}>
         {clickedStepId === 1 && shopInfo?.shopId && isInitialAutoDeploy !== undefined && (
-          <InitialAutoDeployToggle shopId={shopInfo?.shopId as string} isInitialAutoDeploy={isInitialAutoDeploy as boolean} />
+          <InitialAutoDeployToggle shopId={shopInfo?.shopId as string} isInitialAutoDeploy={isInitialAutoDeploy as boolean} isTrainingCompleted={isTrainingCompleted as boolean} />
         )}
         <div
           className={`${style[`Tutorial__View__ImageContainer__${t(clickedStepData?.imgSrc as string).split('-')[1]}`]}`}

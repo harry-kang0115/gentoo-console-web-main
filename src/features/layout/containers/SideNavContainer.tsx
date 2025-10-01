@@ -53,7 +53,7 @@ export const SideNavContainer = (props: {
         isHoveringTutorialModal,
         setIsHoveringTutorialModal,
     } = props;
-    const { partnerType, partnerId, accessLevel, initializeState } = usePartnerStore();
+    const { partnerType, partnerId, accessLevel, initializeState, isDeployed } = usePartnerStore();
     const { setShouldStartTour } = useTourStore();
     const { setChatbotTrainStatus } = useTrainingStore();
     const { topNavItems, bottomNavItems } = splitNavLayout();
@@ -102,10 +102,10 @@ export const SideNavContainer = (props: {
     };
 
     useEffect(() => {
-        if (partnerId) {
+        if (partnerId || isDeployed) {
             fetchTrainStatus();
         }
-    }, [partnerId]);
+    }, [partnerId, isDeployed]);
 
     useEffect(() => {
         if (shouldFetchTutorial) {
