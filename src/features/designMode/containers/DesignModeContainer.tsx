@@ -400,8 +400,8 @@ export const DesignModeContainer = () => {
             updateSetting('position', chatbotInfo.position, true);
             updateSetting('mobilePosition', chatbotInfo.mobilePosition, true);
             updateSetting('avatar', chatbotInfo.avatar, true);
-            updateSetting('isFloatingVisible', chatbotInfo.isFloatingVisible || chatBotInitSettings.isFloatingVisible, true);    // BE not ready
-            setIsFloatingButtonVisibilityToggleActive(chatbotInfo.isFloatingVisible || chatBotInitSettings.isFloatingVisible);
+            updateSetting('isFloatingVisible', chatbotInfo.isFloatingVisible, true);  
+            setIsFloatingButtonVisibilityToggleActive(chatbotInfo.isFloatingVisible);
         }
     }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
