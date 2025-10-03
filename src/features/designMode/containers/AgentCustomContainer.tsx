@@ -15,7 +15,7 @@ import { useCarouselTypeLogic } from "../hooks/useCarouselTypeLogic";
 export const AgentCustomContainer = (props: any) => {
     const { 
         compProps,
-        noticeBannerProps,
+        accodianHeaderRightCompProps,
     } = props;
     
     const { t, ready } = useTranslation();
@@ -46,7 +46,7 @@ export const AgentCustomContainer = (props: any) => {
         initExamples: compProps.initSettings?.examples,
         updateSetting: compProps.updateSetting,
         setPreviewState: stableSetPreviewState,
-        setIsNoticeBannerVisible: noticeBannerProps.setIsVisible,
+        setIsNoticeBannerVisible: accodianHeaderRightCompProps.noticeBannerProps.setIsVisible,
         generateStartExample,
         partnerId,
         generatingText,

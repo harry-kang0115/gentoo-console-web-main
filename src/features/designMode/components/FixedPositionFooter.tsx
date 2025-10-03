@@ -3,11 +3,13 @@ import agentStyle from '../styles/agentCustom.module.scss';
 
 const FixedPositionFooter = ({
     partnerType,
+    isFirstDeploy,
     deployBtnDisabled,
     processDeployBtnClick,
     t,
 }: {
     partnerType: string;
+    isFirstDeploy: boolean | undefined;
     deployBtnDisabled: boolean;
     processDeployBtnClick: () => void;
     t: (key: string) => string;
@@ -25,11 +27,7 @@ const FixedPositionFooter = ({
                         onClick={processDeployBtnClick}
                     >
                         <p className='h4 fc-white'>
-                            {
-                                (partnerType === 'cafe24' || partnerType === 'godomall' || partnerType === 'imweb') ? 
-                                    t('designMode.deploy') : 
-                                    t('designMode.save')
-                            }
+                            {t('designMode.applyOnShop')}
                         </p>
                     </button>
                 </div>

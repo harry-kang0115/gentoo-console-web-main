@@ -14,6 +14,14 @@
   align-items: center;
   justify-content: center;
 }
+.Modal__YellowInfoSection {
+  display: flex;
+  background: #FFF4D9;
+  padding: 16px;
+  border-radius: 10px;
+  gap: 10px;
+  align-items: center;
+}
 
 .DesignMode__Container {
   width: 100%;

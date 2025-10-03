@@ -3,11 +3,9 @@ import { PositionRangeInput } from '@/features/designMode/components/AgentCustom
 import floatingStyle from '../styles/floatingCustom.module.scss';
 import agentStyle from '../styles/agentCustom.module.scss';
 import type { CSSProperties } from 'react';
-import type { 
-    FloatingCustomProps
-} from '@/features/designMode/types/designMode.types';
+import type { Avatar } from '@/features/designMode/types/designMode.types';
 
-export const FloatingCustom = (props: FloatingCustomProps) => {
+export const FloatingCustom = (props: any) => {
   const {
     isMobile,
     setIsMobile,
@@ -19,12 +17,17 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
     openDeployPreviewWindow,
     avatarList,
     selectedAvatarId,
+    isFloatingButtonVisiblityToggleActive,
     t
   } = props;
 
   const renderFloatingButton = () => {
+    if (!isFloatingButtonVisiblityToggleActive) {
+      return null;
+    }
+
     const currentPos = isMobile ? mobileFbPos : fbPos;
-    const selectedAvatar = avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId);
+    const selectedAvatar = avatarList?.find((avatar: Avatar) => avatar.avatarId === selectedAvatarId);
     const isGentooType = selectedAvatar?.type === 'GENTOO';
 
     return (
@@ -79,7 +82,10 @@ export const FloatingCustom = (props: FloatingCustomProps) => {
         </div>
       </div>
       <div className='spacing-48' />
-      <div className={floatingStyle.FloatingCustom__FbPos__ButtonSettingWrap}>
+      <div className={isFloatingButtonVisiblityToggleActive ? 
+        floatingStyle.FloatingCustom__FbPos__ButtonSettingWrap__default : 
+        floatingStyle.FloatingCustom__FbPos__ButtonSettingWrap__disabled}
+      >
         <div className={floatingStyle.FloatingCustom__FbPos__TabGroup}>
           <div
             className={isMobile ? floatingStyle.FloatingCustom__FbPos__TabWrap__unselected : floatingStyle.FloatingCustom__FbPos__TabWrap__selected}

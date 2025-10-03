@@ -11,11 +11,9 @@ import type {
     ChatbotInitSettings,
     Avatar,
     UpdateSettingFn,
-    FloatingCustomContainerProps,
     ChatbotSettingKey
 } from "@/features/designMode/types/designMode.types";
 import type { ChatbotTrainStatusType, ChatbotTrainStatus } from "@/features/tutorial/stores/trainingStore";
-import type { NoticeBannerProps } from "@/shared/types/shared.types";
 import { usePartnerStore } from "@/shared/store/partnerStore";
 import {
     updateChatbotInfo,
@@ -65,6 +63,7 @@ export const DesignModeContainer = () => {
     const [initSettings, setInitSettings] = useState<ChatbotInitSettings>(null);
     const [deployConfirmModalType, setDeployConfirmModalType] = useState<DeployConfirmModalType>('designMode.deployConfirmModal');
     const [isAgentNoticeBannerVisible, setIsAgentNoticeBannerVisible] = useState(false);
+    const [isFloatingButtonVisibilityToggleActive, setIsFloatingButtonVisibilityToggleActive] = useState(true);     // TODO: 메타데이터에 추가되면 store에 설정 값 저장하여 가져오기
     const [avatarList, setAvatarList] = useState<Avatar[]>([]);
     const [selectedAvatarId, setSelectedAvatarId] = useState<string>('');
     const { data: designModeSetting, isLoading: isDesignModeSettingLoading, isError: isDesignModeSettingError } = useDesignModeSettingQuery();
@@ -302,6 +301,36 @@ export const DesignModeContainer = () => {
           return t(`${deployConfirmModalType}.subTextBeforeFirstPreview`);
         }
     };
+
+    const getSDKInstallInfoSection = () => {
+        return (
+        <div className={designModeStyle.Modal__YellowInfoSection}>
+            <img 
+                src='/img/units/icon-exclamation-mark-yellow.png' 
+                alt='warning' 
+                width={24} 
+            />
+            <div className='flexcol'>
+                <p className='h6 fc-gray-700'>
+                    {t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionTitle')}
+                </p>
+                <div className='spacing-4' />
+                <li className='h10 fc-gray-700' style={{ listStyle: 'disc', marginLeft: '16px' }}>
+                    {t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionSubText')} <br />
+                    <a 
+                        href='https://gentoo.gitbook.io/gentoo/self-hosted/sdk-javascript/init' 
+                        target='_blank' 
+                        rel='noopener noreferrer'
+                        className='h9'
+                        style={{ color: '#154CCA'}}
+                    >
+                        [{t('designMode.deployConfirmModal.pttGentoo.paid.infoSectionLinkText')}]
+                    </a>
+                </li>
+            </div>
+        </div>
+        )
+    }
  
     // ------- useEffect -------
 
@@ -358,6 +387,8 @@ export const DesignModeContainer = () => {
             updateSetting('position', initSettings.position, true);   
             updateSetting('mobilePosition', initSettings.mobilePosition, true);
             updateSetting('avatar', initSettings.avatar, true);
+            updateSetting('isFloatingVisible', initSettings.isFloatingVisible, true);
+            setIsFloatingButtonVisibilityToggleActive(initSettings.isFloatingVisible);
         } else {
             updateSetting('profileImg', chatbotInfo.profileImg, true);
             updateSetting('name', chatbotInfo.name, true);
@@ -369,6 +400,8 @@ export const DesignModeContainer = () => {
             updateSetting('position', chatbotInfo.position, true);
             updateSetting('mobilePosition', chatbotInfo.mobilePosition, true);
             updateSetting('avatar', chatbotInfo.avatar, true);
+            updateSetting('isFloatingVisible', chatbotInfo.isFloatingVisible, true);  
+            setIsFloatingButtonVisibilityToggleActive(chatbotInfo.isFloatingVisible);
         }
     }, [isDesignModeSettingLoading, isChatbotInfoLoading]);
     
@@ -396,11 +429,26 @@ export const DesignModeContainer = () => {
         }
     }, [accessLevel]);
 
-    const agentNoticeBannerProps: NoticeBannerProps = {
-        isVisible: isAgentNoticeBannerVisible,
-        setIsVisible: setIsAgentNoticeBannerVisible,
-        bannerType: 'warning',
-        text: t('designMode.needModification'),
+    const agentCustomHeaderRightCompProps: any = {
+        type: 'noticeBanner',
+        noticeBannerProps: {
+            isVisible: isAgentNoticeBannerVisible,
+            setIsVisible: setIsAgentNoticeBannerVisible,
+            bannerType: 'warning',
+            text: t('designMode.needModification'),
+        },
+    };
+
+    const floatingCustomHeaderRightCompProps: any = {
+        type: 'toggle',
+        toggleProps: {
+            toggleText: t('designMode.floatingCustomVisibilityToggleText'),
+            isActive: isFloatingButtonVisibilityToggleActive,
+            setIsActive: (isActive: boolean) => {
+                setIsFloatingButtonVisibilityToggleActive(isActive);
+                updateSetting('isFloatingVisible', isActive);
+            },
+        },
     };
     
     return (
@@ -446,6 +494,11 @@ export const DesignModeContainer = () => {
                             setIsModalVisible={setIsDeployConfirmModalVisible}
                             confirmText={t(`${deployConfirmModalType}.confirmText`)}
                             cancelText={t(`${deployConfirmModalType}.cancelText`)}
+                            infoSection={
+                                deployConfirmModalType === 'designMode.deployConfirmModal.pttGentoo.paid' ? 
+                                    getSDKInstallInfoSection() : 
+                                    null
+                            }
                         />
                     </div>
                 </div>
@@ -484,7 +537,7 @@ export const DesignModeContainer = () => {
                         setSelectedAvatarId: setSelectedAvatarId,
                     };
 
-                    const floatingCustomContainerProps: FloatingCustomContainerProps = {
+                    const floatingCustomContainerProps: any = {
                         initSettings: initSettings,
                         updateSetting: updateSetting,
                         avatarList: avatarList,
@@ -499,7 +552,7 @@ export const DesignModeContainer = () => {
                                 isBadgeText={false}
                                 badgeIcon={'/img/units/icon-pencil-gray700.png'}
                                 ContentComp={AgentCustomContainer}
-                                noticeBannerProps={agentNoticeBannerProps}
+                                headerRightCompProps={agentCustomHeaderRightCompProps}
                                 compProps={agentCustomContainerProps}
                             />
                             <div className='spacing-32' />
@@ -509,6 +562,7 @@ export const DesignModeContainer = () => {
                                 isBadgeText={false}
                                 badgeIcon={'/img/units/icon-position.png'}
                                 ContentComp={FloatingCustomContainer}
+                                headerRightCompProps={floatingCustomHeaderRightCompProps}
                                 compProps={floatingCustomContainerProps}
                             />
                             <div style={{ height: '82px' }}/>
@@ -518,6 +572,7 @@ export const DesignModeContainer = () => {
             </div>
             <FixedPositionFooter 
                 partnerType={partnerType}
+                isFirstDeploy={isFirstDeploy}
                 deployBtnDisabled={deployBtnDisabled}
                 processDeployBtnClick={processDeployBtnClick}
                 t={t}

@@ -121,6 +121,17 @@
             flex-direction: column;
             align-items: flex-start;
             flex: 1 0 0;
+
+            &__default {
+                @extend .FloatingCustom__FbPos__ButtonSettingWrap;
+            }
+
+            &__disabled {
+                @extend .FloatingCustom__FbPos__ButtonSettingWrap;
+                opacity: 0.4;
+                cursor: default;
+                pointer-events: none;
+            }
         }
 
         &__TabGroup {
