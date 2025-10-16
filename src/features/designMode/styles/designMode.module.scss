@@ -153,8 +153,8 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            width: 208px; 
-            height: 60px; 
+            width: fit-content; 
+            height: fit-content; 
             position: absolute; 
             bottom: calc(var(--posY) * 1px); 
             //left: calc(50% + (400px/2) - (var(--posX) * 1px)); // 400px is width of the mobile container
@@ -167,8 +167,8 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            width: 274px;
-            height: 80px;
+            width: fit-content;
+            height: fit-content;
             position: absolute;
             bottom: calc(var(--posY) * 1px);
             right: calc(var(--posX) * 1px + 10px);  // 10px is the width of the scrollbar

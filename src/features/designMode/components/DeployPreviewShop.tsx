@@ -10,6 +10,7 @@ const DeployPreviewShop = ({
     posX,
     posY,
     selectedAvatar,
+    isFloatingButtonZoomActivated,
     isLoading,
     t,
 }: {
@@ -18,6 +19,7 @@ const DeployPreviewShop = ({
     posX: number | null;
     posY: number | null;
     selectedAvatar: Avatar;
+    isFloatingButtonZoomActivated: boolean;
     isLoading: boolean;
     t: (key: string) => string;
 }) => {
@@ -103,17 +105,19 @@ const DeployPreviewShop = ({
                                 '--posY': posY,
                             } as CSSProperties }
                         >
-                            <img
-                                src={
-                                    selectedAvatar?.type === 'GENTOO'
-                                    ? t('imgSrc.widgetSet.floatingBubbleMobile')
-                                    : t('imgSrc.widgetSet.floatingBubbleMobileGray')
-                                }
-                                alt='gentoo-floating-preview'
-                                width={140}
-                                height={62}
-                                style={{ paddingBottom: '4px' }}
-                            />
+                            <div style={{
+                                padding: '8px 12px',
+                                marginBottom: isFloatingButtonZoomActivated ? 30 : 4,
+                                backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
+                                borderRadius: selectedAvatar?.type === 'GENTOO' ? '8px 0px 8px 8px' : '8px',
+                            }}>
+                                <p 
+                                    className={isFloatingButtonZoomActivated ? 'h9 fc-white' : 'h12 fc-white'}
+                                    style={{ maxWidth: isFloatingButtonZoomActivated ? 160 : 120  }}
+                                >
+                                    {t('deployPreviewShop.floatingText')}
+                                </p>
+                            </div>
                             {/* Lottie Block */}
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
@@ -122,8 +126,8 @@ const DeployPreviewShop = ({
                                 autoplay={true}
                                 loop={true}
                                 style={{
-                                    width: 68,
-                                    height: 68,
+                                    width: isFloatingButtonZoomActivated ? 120 : 68,
+                                    height: isFloatingButtonZoomActivated ? 120 : 68,
                                 }}
                             />
                             ) : (
@@ -131,8 +135,8 @@ const DeployPreviewShop = ({
                                 src={floatingAsset}
                                 alt='floating button'
                                 style={{
-                                    width: 68,
-                                    height: 68,
+                                    width: isFloatingButtonZoomActivated ? 120 : 68,
+                                    height: isFloatingButtonZoomActivated ? 120 : 68,
                                 }}
                             />
                             )}
@@ -147,21 +151,19 @@ const DeployPreviewShop = ({
                             '--posY': posY,
                             } as CSSProperties }
                         >
-                            <img
-                                src={
-                                    selectedAvatar?.type === 'GENTOO'
-                                    ? t('imgSrc.widgetSet.floatingBubble')
-                                    : t('imgSrc.widgetSet.floatingBubbleGray')
-                                }
-                                alt='gentoo-floating-preview'
-                                width={180}
-                                height={64}
-                                style={
-                                    selectedAvatar?.type === 'GENTOO'
-                                    ? { height: 64, paddingBottom: '6px' }
-                                    : { height: 76, paddingBottom: '18px' }
-                                }
-                            />
+                            <div style={{
+                                padding: '12px 14px',
+                                marginBottom: selectedAvatar?.type === 'GENTOO' ? 6 : 18,
+                                backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
+                                borderRadius: selectedAvatar?.type === 'GENTOO' ? '12px 0px 12px 12px' : '12px',
+                            }}>
+                                <p 
+                                    className={isFloatingButtonZoomActivated ? 'h6 fc-white' : 'h8 fc-white'}
+                                    style={{ maxWidth: isFloatingButtonZoomActivated ? 180 : 152, fontSize: isFloatingButtonZoomActivated ? 16 : 14 }}
+                                >
+                                    {t('deployPreviewShop.floatingText')}
+                                </p>
+                            </div>
                             {/* Lottie Block */}
                             {floatingAsset?.endsWith('.lottie') ? (
                             <DotLottieReact
@@ -170,8 +172,8 @@ const DeployPreviewShop = ({
                                 autoplay={true}
                                 loop={true}
                                 style={{
-                                    width: 94,
-                                    height: 94,
+                                    width: isFloatingButtonZoomActivated ? 120 : 94,
+                                    height: isFloatingButtonZoomActivated ? 120 : 94,
                                 }}
                             />
                             ) : (
@@ -179,8 +181,8 @@ const DeployPreviewShop = ({
                                 src={floatingAsset}
                                 alt='floating button'
                                 style={{
-                                    width: 94,
-                                    height: 94,
+                                    width: isFloatingButtonZoomActivated ? 120 : 94,
+                                    height: isFloatingButtonZoomActivated ? 120 : 94,
                                 }}
                             />
                             )}

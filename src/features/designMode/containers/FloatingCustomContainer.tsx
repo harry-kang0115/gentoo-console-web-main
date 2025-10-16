@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { FloatingCustom } from '../components/FloatingCustom';
 import { useTranslation } from 'react-i18next';
 import type { FloatingButtonPosition } from '@/features/designMode/types/designMode.types';
+import { fetchExperimentInfo } from '@/apis/services/create/api';
+import { usePartnerStore } from '@/shared/store/partnerStore';
+import { useChatbotStore } from '@/shared/store/chatbotStore';
 
 export const FloatingCustomContainer = (props: any) => {
   const {
@@ -18,6 +21,8 @@ export const FloatingCustomContainer = (props: any) => {
   const isFloatingButtonVisiblityToggleActive = accodianHeaderRightCompProps?.toggleProps?.isActive;
 
   const { t } = useTranslation();
+  const { partnerId } = usePartnerStore();
+  const { chatbotId } = useChatbotStore();
 
   // State management
   const [isMobile, setIsMobile] = useState(false);
@@ -42,6 +47,7 @@ export const FloatingCustomContainer = (props: any) => {
         }
   );
   const [deployedPositions, setDeployedPositions] = useState<FloatingButtonPosition[]>([fbPos, mobileFbPos]);
+  const [isFloatingButtonZoomActivated, setIsFloatingButtonZoomActivated] = useState<boolean>(false);
 
   useEffect(() => {
     if (!initSettings?.position || Object.keys(initSettings.position).length === 0) {
@@ -59,6 +65,13 @@ export const FloatingCustomContainer = (props: any) => {
       updateSetting('mobilePosition', mobileFbPos);
     }
   }, [mobileFbPos]);
+
+  useEffect(() => {
+    fetchExperimentInfo(partnerId, chatbotId).then((res) => {
+      const floatingZoom = res.find((item: any) => item.key === "floatingZoom");
+      setIsFloatingButtonZoomActivated(floatingZoom?.activated);
+    });
+  }, []);
 
   const openDeployPreviewWindow = () => {
     const currentPos = isMobile ? mobileFbPos : fbPos;
@@ -94,6 +107,7 @@ export const FloatingCustomContainer = (props: any) => {
         avatarList={avatarList}
         selectedAvatarId={selectedAvatarId}
         isFloatingButtonVisiblityToggleActive={isFloatingButtonVisiblityToggleActive}
+        isFloatingButtonZoomActivated={isFloatingButtonZoomActivated}
         t={t}
     />
   )

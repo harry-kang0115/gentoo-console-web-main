@@ -42,17 +42,17 @@
 }
 .FloatingCustom__FbPos__ScreenBg, .FloatingCustom__FbPos__ScreenBg__mo, .FloatingCustom__FbPos__ScreenBg__dt {
   width: 600px;
-  height: 540px;
+  height: 600px;
   background: #efefef;
   border: 1px solid #e1e1e1;
   border-radius: 20px;
   overflow: hidden;
 }
 .FloatingCustom__FbPos__ScreenBg__dt {
-  padding: 0px 36px 45px 0px;
+  padding: 0px 48px 48px 0px;
 }
 .FloatingCustom__FbPos__ScreenBg__mo {
-  padding: 60px 180px 0px 180px;
+  padding: 70px 120px 0px 120px;
 }
 .FloatingCustom__FbPos__AppScreen, .FloatingCustom__FbPos__AppScreen__mo, .FloatingCustom__FbPos__AppScreen__dt {
   border-radius: 0 0 30px 0;
@@ -61,29 +61,29 @@
   position: relative;
 }
 .FloatingCustom__FbPos__AppScreen__dt {
-  width: 564px;
-  height: 495px;
+  width: 552px;
+  height: 552px;
 }
 .FloatingCustom__FbPos__AppScreen__mo {
-  width: 240px;
-  height: 480px;
+  width: 360px;
+  height: 530px;
   border-radius: 20px 20px 0 0;
 }
 .FloatingCustom__FbPos__FbImg, .FloatingCustom__FbPos__FbImg__mo, .FloatingCustom__FbPos__FbImg__dt {
   position: absolute;
-  bottom: calc(var(--fb-pos-bottom) * 0.75px);
-  right: calc(var(--fb-pos-right) * 0.75px);
+  bottom: calc(var(--fb-pos-bottom) * 1px);
+  right: calc(var(--fb-pos-right) * 1px);
   display: flex;
   justify-content: center;
 }
 .FloatingCustom__FbPos__FbImg__dt {
-  width: 205px;
-  height: 70px;
+  width: fit-content;
+  height: fit-content;
   align-items: flex-end;
 }
 .FloatingCustom__FbPos__FbImg__mo {
-  width: 156px;
-  height: 51px;
+  width: fit-content;
+  height: fit-content;
   align-items: flex-end;
 }
 .FloatingCustom__FbPos__ButtonSettingWrap, .FloatingCustom__FbPos__ButtonSettingWrap__disabled, .FloatingCustom__FbPos__ButtonSettingWrap__default {
