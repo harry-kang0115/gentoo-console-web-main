@@ -57,7 +57,7 @@
 
         &__ScreenBg {
             width: 600px;
-            height: 540px;
+            height: 600px;
             background: $color-gray-200;
             border: 1px solid $color-gray-300;
             border-radius: 20px;
@@ -65,12 +65,12 @@
 
             &__dt {
                 @extend .FloatingCustom__FbPos__ScreenBg;
-                padding: 0px 36px 45px 0px;
+                padding: 0px 48px 48px 0px;
             }
 
             &__mo {
                 @extend .FloatingCustom__FbPos__ScreenBg;
-                padding: 60px 180px 0px 180px;
+                padding: 70px 120px 0px 120px;
             }
         }
 
@@ -82,36 +82,36 @@
 
             &__dt {
                 @extend .FloatingCustom__FbPos__AppScreen;
-                width: 564px;
-                height: 495px;
+                width: 552px;
+                height: 552px;
             }
 
             &__mo {
                 @extend .FloatingCustom__FbPos__AppScreen;
-                width: 240px;
-                height: 480px;
+                width: 360px;
+                height: 530px;
                 border-radius: 20px 20px 0 0;
             }
         }
 
         &__FbImg {
             position: absolute;
-            bottom: calc(var(--fb-pos-bottom) * 0.75px);
-            right: calc(var(--fb-pos-right) * 0.75px);
+            bottom: calc(var(--fb-pos-bottom) * 1px);
+            right: calc(var(--fb-pos-right) * 1px);
             display: flex;
             justify-content: center;
 
             &__dt {
                 @extend .FloatingCustom__FbPos__FbImg;
-                width: 205px;
-                height: 70px;
+                width: fit-content;
+                height: fit-content;
                 align-items: flex-end;
             }
 
             &__mo {
                 @extend .FloatingCustom__FbPos__FbImg;
-                width: 156px;
-                height: 51px;
+                width: fit-content;
+                height: fit-content;
                 align-items: flex-end;
             }
         }
