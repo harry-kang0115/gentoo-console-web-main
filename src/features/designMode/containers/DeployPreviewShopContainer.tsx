@@ -2,9 +2,10 @@ import { useTranslation } from "react-i18next";
 import DeployPreviewShop from "../components/DeployPreviewShop";
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { fetchDesignModeSetting } from "@/apis/services/create/api";
+import { fetchDesignModeSetting, fetchExperimentInfo } from "@/apis/services/create/api";
 import type { Avatar } from "../types/designMode.types";
 import { usePartnerStore } from "@/shared/store/partnerStore";
+import { useChatbotStore } from "@/shared/store/chatbotStore";
 
 const DeployPreviewShopContainer = () => {
 
@@ -15,18 +16,25 @@ const DeployPreviewShopContainer = () => {
     const posX = searchParams.get('posX') || 0;
     const posY = searchParams.get('posY') || 66;
     const avatarId = searchParams.get('avatarId');
-    const [avatarList, setAvatarList] = useState([]);
     const [selectedAvatar, setSelectedAvatar] = useState<Avatar>();
+    const [isFloatingButtonZoomActivated, setIsFloatingButtonZoomActivated] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState(true);
-    const { shopUrl } = usePartnerStore();
+    const { shopUrl, partnerId } = usePartnerStore();
+    const { chatbotId } = useChatbotStore();
 
     useEffect(() => {
-    fetchDesignModeSetting(shopId).then((res) => {
-        const found = res.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId);
-        setAvatarList(res.avatarList);
-        setSelectedAvatar(found as Avatar);
-        setIsLoading(false);
-    });
+        Promise.all([
+            fetchDesignModeSetting(shopId),
+            fetchExperimentInfo(partnerId, chatbotId)
+        ]).then(([designModeSetting, experimentInfo]) => {
+            const found = designModeSetting.avatarList.find((avatar: Avatar) => avatar.avatarId === avatarId);
+            setSelectedAvatar(found as Avatar);
+
+            const floatingZoom = experimentInfo.find((item: any) => item.key === "floatingZoom");
+            setIsFloatingButtonZoomActivated(floatingZoom?.activated);
+        }).finally(() => {
+            setIsLoading(false);
+        });
     }, []);
   
     return (
@@ -36,6 +44,7 @@ const DeployPreviewShopContainer = () => {
             posX={Number(posX)}
             posY={Number(posY)}
             selectedAvatar={selectedAvatar as Avatar}
+            isFloatingButtonZoomActivated={isFloatingButtonZoomActivated}
             isLoading={isLoading}
             t={t}
         />

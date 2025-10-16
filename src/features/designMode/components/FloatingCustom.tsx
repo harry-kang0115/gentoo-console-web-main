@@ -18,6 +18,7 @@ export const FloatingCustom = (props: any) => {
     avatarList,
     selectedAvatarId,
     isFloatingButtonVisiblityToggleActive,
+    isFloatingButtonZoomActivated,
     t
   } = props;
 
@@ -38,25 +39,45 @@ export const FloatingCustom = (props: any) => {
           '--fb-pos-right': currentPos.right,
         } as CSSProperties}
       >
-        <img
-          src={
-            isGentooType
-              ? t(isMobile ? 'imgSrc.widgetSet.floatingBubbleMobile' : 'imgSrc.widgetSet.floatingBubble')
-              : t(isMobile ? 'imgSrc.widgetSet.floatingBubbleMobileGray' : 'imgSrc.widgetSet.floatingBubbleGray')
-          }
-          width={isMobile ? 105 : 135}
-          height={isMobile ? 46.5 : isGentooType ? 48 : 57}
-          style={isMobile ? { paddingBottom: '3px' } : { paddingBottom: isGentooType ? '4px' : '13px' }}
-          alt={isMobile ? 'mobile floating button' : 'desktop floating button'}
-        />
+        {
+          isMobile ? (
+            <div style={{
+              padding: '8px 12px',
+              marginBottom: isFloatingButtonZoomActivated ? 30 : 4,
+              backgroundColor: isGentooType ? '#222' : '#444',
+              borderRadius: isGentooType ? '8px 0px 8px 8px' : '8px',
+            }}>
+                <p 
+                    className={isFloatingButtonZoomActivated ? 'h9 fc-white' : 'h12 fc-white'}
+                    style={{ maxWidth: isFloatingButtonZoomActivated ? 160 : 120  }}
+                >
+                    {t('deployPreviewShop.floatingText')}
+                </p>
+            </div>
+          ) : (
+            <div style={{
+              padding: '12px 14px',
+              marginBottom: isGentooType ? 6 : 18,
+              backgroundColor: isGentooType ? '#222' : '#444',
+              borderRadius: isGentooType ? '12px 0px 12px 12px' : '12px',
+            }}>
+                <p 
+                    className={isFloatingButtonZoomActivated ? 'h6 fc-white' : 'h8 fc-white'}
+                    style={{ maxWidth: isFloatingButtonZoomActivated ? 180 : 152, fontSize: isFloatingButtonZoomActivated ? 16 : 14 }}
+                >
+                    {t('deployPreviewShop.floatingText')}
+                </p>
+            </div>
+          )
+        }
         {(!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie')) ? (
           <DotLottieReact
             src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
             autoplay={true}
             loop={true}
             style={{
-              width: isMobile ? 51 : 70,
-              height: isMobile ? 51 : 70,
+              width: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
+              height: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
             }}
           />
         ) : (
@@ -64,8 +85,8 @@ export const FloatingCustom = (props: any) => {
             src={selectedAvatar?.floatingAsset}
             alt='floating button'
             style={{
-              width: isMobile ? 51 : 70,
-              height: isMobile ? 51 : 70,
+              width: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
+              height: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
             }}
           />
         )}
