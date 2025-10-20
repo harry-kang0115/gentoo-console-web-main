@@ -105,18 +105,25 @@ const DeployPreviewShop = ({
                                 '--posY': posY,
                             } as CSSProperties }
                         >
-                            <div style={{
-                                padding: '8px 12px',
-                                marginBottom: isFloatingButtonZoomActivated ? 30 : 4,
-                                backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
-                                borderRadius: selectedAvatar?.type === 'GENTOO' ? '8px 0px 8px 8px' : '8px',
+                            <div style={{ 
+                                width: 'fit-content',
+                                height: isFloatingButtonZoomActivated ? 120 : 68,
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
                             }}>
-                                <p 
-                                    className={isFloatingButtonZoomActivated ? 'h9 fc-white' : 'h12 fc-white'}
-                                    style={{ maxWidth: isFloatingButtonZoomActivated ? 160 : 120  }}
-                                >
-                                    {t('deployPreviewShop.floatingText')}
-                                </p>
+                                <div style={{
+                                    padding: '8px 12px',
+                                    backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
+                                    borderRadius: selectedAvatar?.type === 'GENTOO' ? '8px 0px 8px 8px' : '8px',
+                                }}>
+                                    <p 
+                                        className={isFloatingButtonZoomActivated ? 'h9 fc-white' : 'h12 fc-white'}
+                                        style={{ maxWidth: isFloatingButtonZoomActivated ? 160 : 120  }}
+                                    >
+                                        {t('deployPreviewShop.floatingText')}
+                                    </p>
+                                </div>
                             </div>
                             {/* Lottie Block */}
                             {floatingAsset?.endsWith('.lottie') ? (
@@ -151,18 +158,25 @@ const DeployPreviewShop = ({
                             '--posY': posY,
                             } as CSSProperties }
                         >
-                            <div style={{
-                                padding: '12px 14px',
-                                marginBottom: selectedAvatar?.type === 'GENTOO' ? 6 : 18,
-                                backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
-                                borderRadius: selectedAvatar?.type === 'GENTOO' ? '12px 0px 12px 12px' : '12px',
+                            <div style={{ 
+                                width: 'fit-content',
+                                height: isFloatingButtonZoomActivated ? 120 : 94,
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
                             }}>
-                                <p 
-                                    className={isFloatingButtonZoomActivated ? 'h6 fc-white' : 'h8 fc-white'}
-                                    style={{ maxWidth: isFloatingButtonZoomActivated ? 180 : 152, fontSize: isFloatingButtonZoomActivated ? 16 : 14 }}
-                                >
-                                    {t('deployPreviewShop.floatingText')}
-                                </p>
+                                <div style={{
+                                    padding: '12px 14px',
+                                    backgroundColor: selectedAvatar?.type === 'GENTOO' ? '#222' : '#444',
+                                    borderRadius: selectedAvatar?.type === 'GENTOO' ? '12px 0px 12px 12px' : '12px',
+                                }}>
+                                    <p 
+                                        className={isFloatingButtonZoomActivated ? 'h6 fc-white' : 'h8 fc-white'}
+                                        style={{ maxWidth: isFloatingButtonZoomActivated ? 180 : 152, fontSize: isFloatingButtonZoomActivated ? 16 : 14 }}
+                                    >
+                                        {t('deployPreviewShop.floatingText')}
+                                    </p>
+                                </div>
                             </div>
                             {/* Lottie Block */}
                             {floatingAsset?.endsWith('.lottie') ? (

@@ -39,11 +39,17 @@ export const FloatingCustom = (props: any) => {
           '--fb-pos-right': currentPos.right,
         } as CSSProperties}
       >
+        <div style={{ 
+          width: 'fit-content',
+          height: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
         {
           isMobile ? (
             <div style={{
               padding: '8px 12px',
-              marginBottom: isFloatingButtonZoomActivated ? 30 : 4,
               backgroundColor: isGentooType ? '#222' : '#444',
               borderRadius: isGentooType ? '8px 0px 8px 8px' : '8px',
             }}>
@@ -57,7 +63,6 @@ export const FloatingCustom = (props: any) => {
           ) : (
             <div style={{
               padding: '12px 14px',
-              marginBottom: isGentooType ? 6 : 18,
               backgroundColor: isGentooType ? '#222' : '#444',
               borderRadius: isGentooType ? '12px 0px 12px 12px' : '12px',
             }}>
@@ -70,6 +75,7 @@ export const FloatingCustom = (props: any) => {
             </div>
           )
         }
+        </div>
         {(!selectedAvatar?.floatingAsset || selectedAvatar?.floatingAsset.endsWith('.lottie')) ? (
           <DotLottieReact
             src={selectedAvatar?.floatingAsset || '/img/deployPreview/gentoo-floating.lottie'}
