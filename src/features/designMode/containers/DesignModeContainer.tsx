@@ -369,10 +369,16 @@ export const DesignModeContainer = () => {
             return;
         }
 
-        if (!designModeSetting || !designModeSetting?.avatarList) {
+        if (!designModeSetting || !designModeSetting?.avatarList || designModeSetting.avatarList.length === 0) {
+            // avatarList가 없거나 비어있으면 기본 Gentoo 아바타 사용
             setAvatarList([chatBotInitSettings.avatar as Avatar]);
+            setSelectedAvatarId('default'); // 기본 아바타 선택
         } else {
             setAvatarList(designModeSetting.avatarList);
+            // avatarList가 있으면 첫 번째 아바타 선택 (selectedAvatarId가 없을 때)
+            if (!selectedAvatarId && designModeSetting.avatarList.length > 0) {
+                setSelectedAvatarId(designModeSetting.avatarList[0].avatarId);
+            }
         }
 
         if (!chatbotInfo) {
@@ -386,9 +392,13 @@ export const DesignModeContainer = () => {
             updateSetting('examples', initSettings.examples, true);
             updateSetting('position', initSettings.position, true);   
             updateSetting('mobilePosition', initSettings.mobilePosition, true);
-            updateSetting('avatar', initSettings.avatar, true);
+            updateSetting('avatar', chatBotInitSettings.avatar, true); // 기본 아바타 사용
             updateSetting('isFloatingVisible', initSettings.isFloatingVisible, true);
             setIsFloatingButtonVisibilityToggleActive(initSettings.isFloatingVisible);
+            // 기본 아바타 선택
+            if (!selectedAvatarId) {
+                setSelectedAvatarId('default');
+            }
         } else {
             updateSetting('profileImg', chatbotInfo.profileImg, true);
             updateSetting('name', chatbotInfo.name, true);

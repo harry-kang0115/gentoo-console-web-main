@@ -35,5 +35,13 @@ export default defineConfig({
     fs: {
       allow: ['.'],
     },
+    proxy: {
+      // Avatar API만 로컬 Backend로 프록시
+      '/api/v1/avatar': {
+        target: 'http://localhost:3006',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/v1\/avatar/, '/api/v1/avatar'),
+      },
+    },
   },
 });

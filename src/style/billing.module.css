@@ -86,7 +86,7 @@
   width: 100%;
   align-items: center;
 }
-.Billing__BillingTable__BillingLabel, .Billing__BillingTable__BillingLabel__failed, .Billing__BillingTable__BillingLabel__success {
+.Billing__BillingTable__BillingLabel, .Billing__BillingTable__BillingLabel__failed, .Billing__BillingTable__BillingLabel__cancel, .Billing__BillingTable__BillingLabel__success {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,6 +95,9 @@
 }
 .Billing__BillingTable__BillingLabel__success {
   background: #d6eddc;
+}
+.Billing__BillingTable__BillingLabel__cancel {
+  background: #FFFBF0;
 }
 .Billing__BillingTable__BillingLabel__failed {
   background: #ffeeee;
@@ -111,4 +114,6 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 999;
-}/*# sourceMappingURL=billing.module.css.map */
+}
+
+/*# sourceMappingURL=billing.module.css.map */

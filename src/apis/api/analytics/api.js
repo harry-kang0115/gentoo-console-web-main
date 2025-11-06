@@ -12,6 +12,7 @@ export const fetchDialogueSummaryBySession = async ({
   searchKeyword,
   isOnlyClickedItem,
   isOnlyPdp,
+  isOnlyCsInquiry,
 }) => {
   try {
     if (!startDate || !endDate) {
@@ -37,6 +38,7 @@ export const fetchDialogueSummaryBySession = async ({
       searchKeyword,
       isOnlyClickedItem,
       isOnlyPdp,
+      isOnlyCsInquiry,
     };
     const response = await axios.get(
       `${import.meta.env.VITE_API_MAIN_BASE_URL}${import.meta.env.VITE_ANALYTICS_ENDPOINT}/v3/dialogues/sessions`,

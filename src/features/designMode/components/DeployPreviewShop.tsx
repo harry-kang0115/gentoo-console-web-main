@@ -188,6 +188,8 @@ const DeployPreviewShop = ({
                                 style={{
                                     width: isFloatingButtonZoomActivated ? 120 : 94,
                                     height: isFloatingButtonZoomActivated ? 120 : 94,
+                                    objectFit: 'contain',
+                                    objectPosition: 'center',
                                 }}
                             />
                             ) : (
@@ -197,6 +199,8 @@ const DeployPreviewShop = ({
                                 style={{
                                     width: isFloatingButtonZoomActivated ? 120 : 94,
                                     height: isFloatingButtonZoomActivated ? 120 : 94,
+                                    objectFit: 'contain',
+                                    objectPosition: 'center',
                                 }}
                             />
                             )}

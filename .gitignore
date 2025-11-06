@@ -29,3 +29,13 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 .env*.local
+node_modules/
+dist/
+.env*
+.DS_Store
+
+node_modules/
+dist/
+.env*
+.DS_Store
+

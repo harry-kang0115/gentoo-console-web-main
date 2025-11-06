@@ -84,6 +84,8 @@ export const FloatingCustom = (props: any) => {
             style={{
               width: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
               height: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
+              objectFit: 'contain',
+              objectPosition: 'center',
             }}
           />
         ) : (
@@ -93,6 +95,8 @@ export const FloatingCustom = (props: any) => {
             style={{
               width: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
               height: isFloatingButtonZoomActivated ? 120 : isMobile ? 68 : 94,
+              objectFit: 'contain',
+              objectPosition: 'center',
             }}
           />
         )}

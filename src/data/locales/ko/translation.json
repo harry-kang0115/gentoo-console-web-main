@@ -377,6 +377,27 @@
     "toast": {
       "deployError": "배포 중 오류가 발생했습니다. <br/>다시 시도하거나 고객센터에 문의해주세요.",
       "fetchError": "디자인 데이터 조회 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
+    },
+    "addCustomAvatarModal": {
+      "title": "커스텀 아바타 추가하기",
+      "profileImage": "프로필 이미지",
+      "floatingButtonImage": "플로팅 버튼 이미지",
+      "loadingAnimation": "로딩 애니메이션",
+      "fileUpload": "파일 업로드",
+      "select": "선택",
+      "required": "*",
+      "guideText": "모든 항목을 설정해야 아바타를 추가할 수 있습니다",
+      "guideLinkText": "각 항목에 맞는 파일 제작 방법은 가이드 문서에서 확인하실 수 있습니다  ",
+      "guideLink": "[🔗 제작 가이드]",
+      "cancel": "취소하기",
+      "add": "추가하기",
+      "uploadNewAnimation": "+ 새 애니메이션 업로드하기",
+      "directUpload": "+ 직접 업로드",
+      "expandedImage": "확장형 이미지",
+      "collapsedImage": "축소형 이미지",
+      "addSuccess": "아바타 세트가 추가되었습니다. 현재 창을 새로고침해 주세요",
+      "addFailed": "아바타 세트 추가에 실패했습니다. 다시 시도해주세요",
+      "formatError": "파일 형식이 맞지 않습니다. 다시 시도해주세요"
     }
   },
   "dashboard": {
@@ -455,7 +476,8 @@
     "noResponse": "응답이 생성되지 않았습니다.",
     "maxRange": "최대 1개월까지 조회할 수 있습니다.",
     "clicked": "클릭",
-    "productClicked": "추천 상품 클릭됨"
+    "productClicked": "추천 상품 클릭됨",
+    "csInquiry": "고객 문의가 포함된 대화 세션"
   },
   "insights": {
     "dateSetting": "날짜 설정",
@@ -625,7 +647,8 @@
       "updatePaymentMethod": "결제 방식 업데이트",
       "paymentHistory": "결제 내역",
       "date": "날짜",
-      "paymentSuccess": "결제됨",
+      "paymentSuccess": "결제 성공",
+      "paymentCancel": "결제 취소",
       "paymentFailed": "결제 실패",
       "plan": "요금제",
       "amount": "결제 금액",

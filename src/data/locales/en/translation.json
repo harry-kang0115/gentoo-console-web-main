@@ -381,6 +381,27 @@
     "toast": {
       "deployError": "Failed to deploy. <br/>Please try again or contact customer support.",
       "fetchError": "Failed to retrieve design data. Please try again later."
+    },
+    "addCustomAvatarModal": {
+      "title": "Add Custom Avatar",
+      "profileImage": "Profile Image",
+      "floatingButtonImage": "Floating Button Image",
+      "loadingAnimation": "Loading Animation",
+      "fileUpload": "File Upload",
+      "select": "Select",
+      "required": "*",
+      "guideText": "All items must be set to add an avatar",
+      "guideLinkText": "You can check the file creation method for each item in the guide document  ",
+      "guideLink": "[🔗 Creation Guide]",
+      "cancel": "Cancel",
+      "add": "Add",
+      "uploadNewAnimation": "+ Upload New Animation",
+      "directUpload": "+ Direct Upload",
+      "expandedImage": "Expanded Image",
+      "collapsedImage": "Collapsed Image",
+      "addSuccess": "Avatar set has been added. Please refresh the page",
+      "addFailed": "Failed to add avatar set. Please try again",
+      "formatError": "Invalid file format. Please try again"
     }
   },
   "dashboard": {
@@ -460,7 +481,8 @@
     "needModification": "Need Modification",
     "maxRange": "1 month limit for data",
     "clicked": "clicked",
-    "productClicked": "Product Clicked"
+    "productClicked": "Product Clicked",
+    "csInquiry": "Chat Session with Customer Inquiry"
   },
   "insights": {
     "dateSetting": "Date Range",
@@ -630,6 +652,7 @@
       "paymentHistory": "Payment History",
       "date": "Date",
       "paymentSuccess": "Success",
+      "paymentCancel": "Cancel",
       "paymentFailed": "Failed",
       "plan": "Plan",
       "amount": "Amount",

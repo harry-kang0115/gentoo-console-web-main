@@ -118,6 +118,11 @@
                 background: $color-positive-300;
             }
 
+            &__cancel {
+                @extend .Billing__BillingTable__BillingLabel;
+                background: #FFFBF0;
+            }
+
             &__failed {
                 @extend .Billing__BillingTable__BillingLabel;
                 background:#ffeeee;

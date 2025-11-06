@@ -326,15 +326,23 @@ const Billing = () => {
                         className={
                           data.status === 'SUCCESS'
                             ? style.Billing__BillingTable__BillingLabel__success
-                            : style.Billing__BillingTable__BillingLabel__failed
+                            : ((data.status === 'CANCELED') || data.status === 'CANCEL' )
+                              ? style.Billing__BillingTable__BillingLabel__cancel 
+                              : style.Billing__BillingTable__BillingLabel__failed
                         }
                       >
                         <p
-                          className={`h11 ${data.status === 'SUCCESS' ? 'fc-positive-900' : 'fc-warning'}`}
+                          className={`h11 ${data.status === 'SUCCESS' 
+                            ? 'fc-positive-900' 
+                            : ((data.status === 'CANCELED') || data.status === 'CANCEL') 
+                              ? 'fc-review' 
+                              : 'fc-warning'}`}
                         >
                           {data.status === 'SUCCESS'
                             ? t('settings.billing.paymentSuccess')
-                            : t('settings.billing.paymentFailed')}
+                            : ((data.status === 'CANCELED') || data.status === 'CANCEL') 
+                              ? t('settings.billing.paymentCancel')
+                              : t('settings.billing.paymentFailed')}
                         </p>
                       </div>
                     </div>

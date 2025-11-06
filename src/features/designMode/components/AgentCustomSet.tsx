@@ -3,6 +3,9 @@ import type { ChangeEvent, MouseEvent, CSSProperties, FormEvent, Dispatch, SetSt
 import { useState, useEffect, useRef } from "react";
 import customStyle from "../styles/agentCustom.module.scss";
 import { CustomColorPicker } from "@/components/Units/CustomColorPicker";
+import { AddCustomAvatarModal } from "./AddCustomAvatarModal";
+import { uploadCustomAvatar } from '@/apis/api/avatar/api';
+import { useQueryClient } from '@tanstack/react-query';
 import type { 
   Avatar, 
   CarouselType, 
@@ -36,10 +39,91 @@ export const LogoInput = (props: LogoInputProps) => {
       t
     } = props;
     const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const queryClient = useQueryClient();
     
     const handlePickerClose = (e: MouseEvent<HTMLDivElement>) => {
       e?.stopPropagation();
       setAvatarPickerVisible(false);
+    };
+
+    const handleAddAvatar = async (avatarData: {
+      profileImage: File | null;
+      floatingButtonImage: File | null;
+      loadingAnimation: string;
+      expandedImage?: File | null;
+      collapsedImage?: File | null;
+    }) => {
+      console.log('[AgentCustomSet] handleAddAvatar called with:', {
+        profileImage: avatarData.profileImage?.name,
+        floatingButtonImage: avatarData.floatingButtonImage?.name,
+        loadingAnimation: avatarData.loadingAnimation,
+        expandedImage: avatarData.expandedImage?.name,
+        collapsedImage: avatarData.collapsedImage?.name,
+      });
+
+      // 필수 파일 검증
+      if (!avatarData.profileImage || !avatarData.floatingButtonImage) {
+        console.error('[AgentCustomSet] 필수 파일 누락');
+        throw new Error('필수 파일이 누락되었습니다.');
+      }
+
+      // shopId 가져오기
+      const shopId = sessionStorage.getItem('sid');
+      console.log('[AgentCustomSet] shopId:', shopId);
+      
+      if (!shopId) {
+        console.error('[AgentCustomSet] shopId 없음');
+        throw new Error('Shop ID를 찾을 수 없습니다.');
+      }
+
+      try {
+        console.log('[AgentCustomSet] Calling uploadCustomAvatar...');
+        
+        // Avatar 업로드 API 호출
+        const response = await uploadCustomAvatar(shopId, avatarData);
+        
+        console.log('✅ [AgentCustomSet] Avatar uploaded successfully:', response);
+        
+        // 응답에서 avatar 객체를 받아서 캐시에 직접 추가
+        if (response.avatar) {
+          console.log('[AgentCustomSet] Adding avatar to cache:', response.avatar);
+          
+          // 현재 designModeSetting 캐시 데이터 가져오기
+          const currentData = queryClient.getQueryData(['designModeSetting']);
+          
+          if (currentData && currentData.avatarList) {
+            // 새 아바타를 avatarList에 추가 (선택은 하지 않음)
+            const updatedData = {
+              ...currentData,
+              avatarList: [...currentData.avatarList, response.avatar],
+            };
+            
+            // 캐시 직접 업데이트
+            queryClient.setQueryData(['designModeSetting'], updatedData);
+            console.log('[AgentCustomSet] Cache updated with new avatar');
+            console.log('[AgentCustomSet] 새 아바타가 목록에 추가되었습니다. 사용자가 수동으로 선택해야 합니다.');
+          } else {
+            // 캐시가 없으면 invalidate로 refetch
+            await queryClient.invalidateQueries(['designModeSetting']);
+          }
+        } else {
+          // avatar 객체가 없으면 기존 방식대로 invalidate
+          console.log('[AgentCustomSet] No avatar in response, invalidating queries...');
+          await queryClient.invalidateQueries(['designModeSetting']);
+        }
+        
+        console.log('[AgentCustomSet] Upload complete!');
+        // 성공 후 모달이 자동으로 닫히고 토스트 표시됨 (AddCustomAvatarModal에서 처리)
+      } catch (error) {
+        console.error('❌ [AgentCustomSet] Failed to upload avatar:', error);
+        if (error instanceof Error) {
+          console.error('Error message:', error.message);
+          console.error('Error stack:', error.stack);
+        }
+        // 에러는 AddCustomAvatarModal에서 토스트로 표시됨
+        throw error;
+      }
     };
   
     return (
@@ -66,6 +150,10 @@ export const LogoInput = (props: LogoInputProps) => {
               width={80}
               height={80}
               alt='avatar'
+              style={{
+                objectFit: 'cover',
+                objectPosition: 'center',
+              }}
             />
             {avatarPickerVisible && (
               <>
@@ -82,24 +170,25 @@ export const LogoInput = (props: LogoInputProps) => {
                             updateSetting('avatar', avatar);
                           }}
                         >
-                          <img src={avatar.profileAsset} width={40} height={40} alt='avatar' />
+                          <img 
+                            src={avatar.profileAsset} 
+                            width={40} 
+                            height={40} 
+                            alt='avatar'
+                            style={{
+                              objectFit: 'cover',
+                              objectPosition: 'center',
+                            }}
+                          />
                         </div>
                       );
                     })}
                     <div
                       className={customStyle.CustomSet__LogoInput__AvatarItem__default}
-                      onClick={() => {
-                        if (partnerType === 'gentoo') {
-                          window.open(
-                            'https://gentoo.gitbook.io/gentoo/self-hosted/tutorial/design/custom',
-                            '_blank',
-                          );
-                        } else {
-                          window.open(
-                            'https://gentoo.gitbook.io/gentoo/tutorial/design/custom',
-                            '_blank',
-                          );
-                        }
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setAvatarPickerVisible(false);
+                        setIsAddModalOpen(true);
                       }}
                     >
                       <img
@@ -125,6 +214,12 @@ export const LogoInput = (props: LogoInputProps) => {
           <div className='spacing-8' />
           <p className='h12 fc-gray-500'>{t('designMode.setAvatar')}</p>
         </div>
+        <AddCustomAvatarModal
+          isOpen={isAddModalOpen}
+          onClose={() => setIsAddModalOpen(false)}
+          onAdd={handleAddAvatar}
+          partnerType={partnerType}
+        />
       </div>
     );
   };

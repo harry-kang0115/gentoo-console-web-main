@@ -13,6 +13,7 @@ export function useDialogueSummariesInfiniteQuery({
   searchKeyword,
   isOnlyClickedItem,
   isOnlyPdp,
+  isOnlyCsInquiry,
   trackEvent,
 }) {
   return useInfiniteQuery({
@@ -23,6 +24,7 @@ export function useDialogueSummariesInfiniteQuery({
       searchKeyword,
       isOnlyClickedItem,
       isOnlyPdp,
+      isOnlyCsInquiry,
     ],
     queryFn: ({ pageParam = 0 }) => {
       // API 호출 시점 로깅
@@ -46,6 +48,7 @@ export function useDialogueSummariesInfiniteQuery({
         searchKeyword,
         isOnlyClickedItem,
         isOnlyPdp,
+        isOnlyCsInquiry,
       });
     },
     getNextPageParam: (lastPage, allPages) => {

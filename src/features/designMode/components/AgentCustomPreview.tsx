@@ -67,6 +67,10 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                     width={32}
                     height={32}
                     alt='avatar'
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                    }}
                   />
                   <div className='spacing-8' />
                   <div className={style.Preview__BubbleWrap}>
@@ -182,9 +186,13 @@ export const AgentCustomPreview = (props: AgentCustomPreviewProps) => {
                       avatarList?.find((avatar) => avatar.avatarId === selectedAvatarId)
                         ?.loadingAsset.expand
                     }
-                    width={320}
-                    height={142}
                     alt='loading'
+                    style={{
+                      width: '320px',
+                      height: '142px',
+                      objectFit: 'contain',
+                      objectPosition: 'center',
+                    }}
                   />
                 </div>
                 <div className='spacing-4' />

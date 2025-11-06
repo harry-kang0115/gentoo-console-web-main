@@ -117,10 +117,10 @@ const routes = [
     path: 'deploy-preview',
     element: <DeployPreviewShopContainer />,
   },
-  {
-    path: 'shopify-redirect',
-    element: <RedirectShopify />,
-  },
+      {
+        path: 'shopify-redirect',
+        element: <RedirectShopify />,
+      },
 ];
 
 const router = createBrowserRouter(routes);

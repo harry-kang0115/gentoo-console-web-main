@@ -36,7 +36,7 @@ const Toast = (props) => {
       enterTimeoutRef.current = setTimeout(() => {
         setAnimationState('visible');
         
-        if (!hasCloseButton && !disableAutoHide) {
+        if (!disableAutoHide) {
           hideTimeoutRef.current = setTimeout(() => {
             setAnimationState('exiting');
             setTimeout(() => {
@@ -73,23 +73,24 @@ const Toast = (props) => {
     };
   }, [isVisible, hasCloseButton, disableAutoHide, autoHideDuration, setIsVisible]); 
 
-  // Separate effect for hasCloseButton changes
+  // Separate effect for auto-hide when visible
   useEffect(() => {
-    if (isVisible && animationState === 'visible') {
-      if (!hasCloseButton && !disableAutoHide && !hideTimeoutRef.current) {
-        hideTimeoutRef.current = setTimeout(() => {
-          setAnimationState('exiting');
-          setTimeout(() => {
-            setIsVisible(false);
-            setAnimationState('hidden');
-          }, 300);
-        }, autoHideDuration);
-      } else if (hasCloseButton && hideTimeoutRef.current) {
+    if (isVisible && animationState === 'visible' && !disableAutoHide && !hideTimeoutRef.current) {
+      hideTimeoutRef.current = setTimeout(() => {
+        setAnimationState('exiting');
+        setTimeout(() => {
+          setIsVisible(false);
+          setAnimationState('hidden');
+        }, 300);
+      }, autoHideDuration);
+    }
+    return () => {
+      if (hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current);
         hideTimeoutRef.current = null;
       }
-    }
-  }, [hasCloseButton, disableAutoHide, autoHideDuration, isVisible, animationState, setIsVisible]);
+    };
+  }, [isVisible, animationState, disableAutoHide, autoHideDuration, setIsVisible]);
 
   const handleCloseClick = () => {
     setAnimationState('exiting');

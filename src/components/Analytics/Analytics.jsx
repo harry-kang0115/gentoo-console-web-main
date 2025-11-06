@@ -12,6 +12,7 @@ import DialogueSummaryList from './DialogueSummaryList';
 import DialogueDetailList from './DialogueDetailList';
 import AnalyticsHeader from './AnalyticsHeader';
 import { usePostHogTracking } from '../../hooks/usePostHogTracking';
+import CsInquiryInfo from './CsInquiryInfo';
 
 const ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 const dayBeforeCurrentDate = new Date(Date.now() - ONE_DAY_IN_MILLISECONDS);
@@ -25,6 +26,7 @@ const Analytics = () => {
     { title: t('analytics.all'), value: 'all' },
     { title: t('analytics.recommendedProductClick'), value: 'onlyClickedItem' },
     { title: t('analytics.recommendedProductClickTip'), value: 'onlyPdpItem' },
+    { title: t('analytics.csInquiry'), value: 'onlyCsInquiry' },
   ];
 
   const [startDate, setStartDate] = useState(getFormattedDate(new Date(dayBeforeCurrentDate.getTime() - ONE_DAY_IN_MILLISECONDS * 7)));
@@ -32,12 +34,12 @@ const Analytics = () => {
   const [inputValue, setInputValue] = useState('');
   const [searchKeyword, setSearchKeyword] = useState('');
   const [selectedFilterOptions, setSelectedFilterOptions] = useState([FILTER_OPTIONS[0]]);
-  const [filterValues, setFilterValues] = useState([true, true, true]);
+  const [filterValues, setFilterValues] = useState([true, true, true, true]);
   const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(LATEST_DIALOGUE_INDEX);
 
   const isOnlyClickedItem = selectedFilterOptions[0]?.value === 'onlyClickedItem';
   const isOnlyPdp = selectedFilterOptions[0]?.value === 'onlyPdpItem';
-
+  const isOnlyCsInquiry = selectedFilterOptions[0]?.value === 'onlyCsInquiry';
   const {
     data: dialogueSummaries,
     fetchNextPage,
@@ -51,6 +53,7 @@ const Analytics = () => {
     searchKeyword,
     isOnlyClickedItem,
     isOnlyPdp,
+    isOnlyCsInquiry,
     trackEvent,
   });
 
@@ -190,13 +193,22 @@ const Analytics = () => {
           fetchNextPage={fetchNextPage}
           hasNextPage={hasNextPage}
         />
-        <DialogueDetailList
-          dialogueDetailsList={dialogueDetailsList}
-          dialogueDetailsCount={dialogueDetailsCount}
-          isLoading={isDialogueDetailsLoading}
-          isSuccess={isDialogueDetailsSuccess}
-          t={t}
-        />
+        <div style={{flex: '0 0 60%'}}>
+          <CsInquiryInfo
+            csInquiry={dialogueDetails?.csInquiryResponse}
+            isLoading={isDialogueDetailsLoading}
+            isSuccess={isDialogueDetailsSuccess}
+            t={t}
+          />
+          <div className='spacing-16' />
+          <DialogueDetailList
+            dialogueDetailsList={dialogueDetailsList}
+            dialogueDetailsCount={dialogueDetailsCount}
+            isLoading={isDialogueDetailsLoading}
+            isSuccess={isDialogueDetailsSuccess}
+            t={t}
+          />
+        </div>
       </div>
     </div>
   );

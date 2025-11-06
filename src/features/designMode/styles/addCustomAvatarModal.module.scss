@@ -1,0 +1,368 @@
+@use '../../../style/guideVar.scss' as *;
+
+.AddCustomAvatarModal {
+    :global(.Modal__Container) {
+        border-radius: 20px;
+    }
+
+    :global(.Modal__Header) {
+        padding: $spacing24;
+    }
+
+    :global(.Modal__Title) {
+        gap: 12px; // Figma 디자인에 맞춘 gap
+    }
+
+    :global(.Modal__Content) {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    &__Content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 $spacing24 !important;
+    }
+
+    &__InputSection {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 0;
+        min-height: 39px;
+
+        &__loadingAnimation {
+            align-items: center; // 텍스트와 드롭다운의 상하 중심 맞추기
+            padding-top: 0;
+        }
+    }
+
+    &__Label {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        min-width: auto;
+        flex-shrink: 0;
+        
+        // 프로필 이미지 라벨 width (Figma 디자인)
+        &__profileImage {
+            width: 201.5px;
+        }
+    }
+
+    &__DropdownWrapper {
+        width: 265px; // Figma 디자인에 맞춘 드롭다운 너비
+        flex-shrink: 0;
+        position: relative;
+        margin-left: auto; // 우측 정렬
+        margin-right: 0;
+        margin-top: 0;
+        display: flex;
+        align-items: center; // 드롭다운의 상하 중심 맞추기
+    }
+
+    .AnimationDropdown {
+        &__Container {
+            position: relative;
+            width: 265px;
+            height: 57px;
+            border: 1px solid $color-gray-300;
+            border-radius: 8px;
+            cursor: pointer;
+            background: $color-white;
+            z-index: 100;
+
+            &__open {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+        }
+
+        &__Input {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 16px;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            
+            p {
+                margin: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                flex: 1;
+                min-width: 0;
+                max-width: calc(100% - 36px);
+            }
+        }
+
+        &__Arrow {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            position: relative;
+            z-index: 1;
+            margin-left: 8px;
+        }
+
+        &__Options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: $color-white;
+            border: 1px solid $color-gray-300;
+            border-top: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+            margin-top: 0;
+        }
+
+        &__Option {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            height: 57px;
+            width: 100%;
+            box-sizing: border-box;
+
+            &:hover {
+                background: $color-gray-100;
+            }
+
+            &__selected {
+                background: $color-gray-200;
+            }
+
+            &__upload {
+                border-top: 1px solid $color-gray-300;
+                padding-top: 12px;
+                padding-bottom: 12px;
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                
+                p {
+                    font-weight: $font-weight-semibold;
+                }
+            }
+
+            p {
+                margin: 0;
+            }
+        }
+
+        &__Preview {
+            flex-shrink: 0;
+            width: 152px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 0;
+        }
+    }
+
+    &__FileInfoSection {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    &__FileInfo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px;
+        background: $color-gray-100;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        height: 44px;
+        margin-top: 0;
+    }
+
+    &__FileInfoLeft {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex: 1;
+        min-width: 0;
+        
+        p {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin: 0;
+        }
+    }
+
+    &__FileIcon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+    }
+
+    &__FileInfoRight {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+        
+        p {
+            margin: 0;
+            white-space: nowrap;
+        }
+    }
+
+    &__FileClose {
+        cursor: pointer;
+        flex-shrink: 0;
+        
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    &__UploadButton {
+        background: $color-white;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        padding: 10px; // Figma 디자인에 맞춘 패딩
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px; // Figma 디자인 gap
+        min-width: 87px;
+        height: 39px;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+    }
+
+    &__Divider {
+        width: 100%;
+        height: 0;
+        border-top: 1px solid $color-gray-300;
+        margin: 0;
+    }
+
+    &__GuideSection {
+        background: $color-gray-200;
+        border-radius: 10px;
+        padding: $spacing16;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 0;
+    }
+
+    &__GuideIcon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        align-self: flex-start; // Figma 디자인에 맞춘 상단 정렬
+    }
+
+    &__GuideText {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        flex: 1;
+        
+        p {
+            margin: 0;
+            margin-bottom: 0;
+        }
+    }
+    
+    &__GuideList {
+        margin: 0;
+        padding-left: 0;
+        list-style: disc;
+        list-style-position: inside;
+        margin-left: calc(1.5 * 1 * 14px);
+        
+        li {
+            margin: 0;
+            line-height: 17px;
+            padding-left: 0;
+            white-space: pre-wrap;
+        }
+    }
+
+    &__GuideLink {
+        color: $color-prim-800;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+        text-decoration: underline;
+
+        &:hover {
+            color: $color-prim-900;
+        }
+    }
+
+    &__Footer {
+        display: flex;
+        gap: $spacing8;
+        align-items: center;
+        justify-content: flex-end;
+        padding: $spacing16 $spacing24;
+    }
+
+    &__CancelButton {
+        background: $color-white;
+        border: 1px solid $color-gray-300;
+        border-radius: 10px;
+        padding: $spacing14 $spacing16;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 83px;
+        height: 47px;
+
+        &:hover {
+            background: $color-gray-100;
+        }
+    }
+
+    &__AddButton {
+        background: $color-prim-800;
+        border: none;
+        border-radius: 10px;
+        padding: $spacing14 $spacing16;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 83px;
+        height: 47px;
+
+        &:hover {
+            background: $color-prim-900;
+        }
+
+        &__disabled {
+            background: $color-gray-300; // Figma 디자인: #e1e1e1 (비활성화 상태)
+            color: $color-white; // Figma 디자인: text-white
+            cursor: not-allowed;
+
+            &:hover {
+                background: $color-gray-300;
+            }
+        }
+    }
+}
+

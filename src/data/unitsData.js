@@ -59,13 +59,13 @@ export const chatBotInitSettings = {
     right: 0,
   },
   avatar: {
-    profileAsset: '',
-    floatingAsset: '',
+    profileAsset: 'https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-profile.png',
+    floatingAsset: '/img/deployPreview/gentoo-floating.lottie',
     loadingAsset: {
-      expand: '',
-      shrink: '',
+      expand: 'https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-loading-expand.gif',
+      shrink: 'https://gentoo-user-profile.s3.ap-northeast-2.amazonaws.com/avatar/default/default-loading-shrink.gif',
     },
-    avatarId: '',
+    avatarId: 'default',
     ownerShopId: null,
     type: 'GENTOO',
   },
